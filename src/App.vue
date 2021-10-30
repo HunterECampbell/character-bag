@@ -13,5 +13,6 @@
   width: 100vw;
   display: flex;
   color: white;
+  overflow: auto;
 }
 </style>

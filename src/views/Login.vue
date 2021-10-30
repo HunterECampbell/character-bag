@@ -22,7 +22,7 @@
             />
             <button
               type="button"
-              class="icon-button-no-background icon"
+              class="show-password-button icon-button-no-background icon"
               @click="showPassword = !showPassword"
             >
               <mdicon
@@ -43,13 +43,19 @@
             </button>
           </div>
 
-          <router-link id="forgot-password" to="/ForgotPassword">
+          <nav
+            id="forgot-password"
+            tabindex="0"
+            @click="$router.push({ name: 'ForgotPassword' })"
+            @keydown.enter="$router.push({ name: 'ForgotPassword' })"
+          >
             {{ $t("login.buttons.forgot_password") }}
-          </router-link>
+          </nav>
         </form>
 
         <section class="card-footer">
           <button
+            id="login-page-login-button"
             class="primary-button"
             type="button"
             @click="login"
@@ -109,11 +115,18 @@ export default {
         flex-direction: column;
 
         input {
-          width: 90% !important;
+          width: 90%;
         }
 
         #forgot-password {
           margin-top: -16px;
+          text-decoration: underline;
+          transition-duration: 0.5s;
+
+          &:hover {
+            cursor: pointer;
+            color: $green;
+          }
         }
       }
     }
