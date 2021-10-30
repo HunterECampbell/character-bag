@@ -1,9 +1,23 @@
 import Vue from "vue";
 import VueRouter from "vue-router";
 
+import Login from "@/views/Login.vue";
+import ForgotPassword from "@/views/ForgotPassword.vue";
+
 Vue.use(VueRouter);
 
-const routes = [];
+const routes = [
+  {
+    path: "/",
+    name: "Login",
+    component: Login,
+  },
+  {
+    path: "/ForgotPassword",
+    name: "ForgotPassword",
+    component: ForgotPassword,
+  },
+];
 
 const router = new VueRouter({
   mode: "history",

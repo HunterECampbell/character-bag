@@ -6,17 +6,12 @@ $red: #c24141;
 $orange: #e68a00;
 $yellow: #dedb16;
 $green: #41c241;
+$green-hover: #65cd65;
 $teal: #41c2c2;
 $blue: #005ce6;
 $purple: #ad33ff;
 $white: #e6e6e6;
 $brown: #996633;
-
-body {
-  padding: 0;
-  margin: 0;
-  display: flex;
-}
 
 ::-webkit-scrollbar {
   width: 10px;
@@ -28,4 +23,133 @@ body {
 ::-webkit-scrollbar-thumb {
   background: $green;
   border-radius: 8px;
+}
+
+* {
+  transition-duration: 0.5s;
+}
+
+body {
+  padding: 0;
+  margin: 0;
+  display: flex;
+}
+
+a {
+  color: white;
+
+  &:active {
+    color: white;
+  }
+
+  &:hover {
+    color: $green;
+  }
+}
+
+button {
+  border-radius: 8px;
+  padding: 8px 16px;
+  border: none;
+  transition-duration: 0.5s;
+  font-size: 24px;
+  width: fit-content;
+
+  &:hover {
+    cursor: pointer;
+  }
+}
+.primary-button {
+  background: $green;
+  box-shadow: 2px 3px 5px 0 rgba(0, 0, 0, 0.3);
+
+  &:hover {
+    background: $green-hover;
+  }
+
+  &[disabled] {
+    box-shadow: none;
+    color: rgba(0, 0, 0, 0.5);
+    background: $light-grey;
+
+    &:hover {
+      cursor: not-allowed;
+    }
+  }
+}
+.icon-button-no-background {
+  background: none;
+  height: 0;
+  width: 0;
+  padding: 0;
+  color: white;
+
+  &:hover {
+    color: $green;
+  }
+}
+
+canvas {
+  position: absolute;
+  z-index: -1;
+}
+
+input {
+  outline: none;
+  border: solid 3px white;
+  background: transparent;
+  border-radius: 8px;
+  height: 32px;
+  margin-bottom: 24px;
+  padding: 0 16px;
+  font-size: 18px;
+  color: white;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  &:focus {
+    border-color: $green;
+  }
+}
+.input-with-icon {
+  display: flex;
+
+  .icon {
+    margin-left: -40px;
+    margin-top: 3px;
+  }
+}
+
+label {
+  font-size: 28px;
+  padding-bottom: 4px;
+}
+
+.card {
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 2px 3px 5px 0 rgba(0, 0, 0, 0.3);
+}
+.card-header {
+  text-align: center;
+  font-size: 48px;
+  margin: 0;
+  padding-bottom: 32px;
+}
+.card-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding-top: 32px;
+}
+
+.view {
+  padding: 16px;
+  flex-grow: 1;
+  display: flex;
 }
