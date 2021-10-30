@@ -67,7 +67,8 @@ button {
     opacity: 0;
     animation: fade-out 0.5s;
   }
-  &:hover .tooltip {
+  &:hover .tooltip,
+  &:focus .tooltip {
     animation: fade-in 0.5s;
     animation-fill-mode: forwards;
   }

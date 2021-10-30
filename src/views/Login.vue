@@ -25,7 +25,14 @@
               class="icon-button-no-background icon"
               @click="showPassword = !showPassword"
             >
-              <mdicon :name="showPassword ? 'eye-off' : 'eye'" />
+              <mdicon
+                :name="showPassword ? 'eye-off' : 'eye'"
+                :aria-label="
+                  showPassword
+                    ? $t('login.buttons.tooltips.hide_password')
+                    : $t('login.buttons.tooltips.show_password')
+                "
+              />
               <div class="tooltip">
                 {{
                   showPassword

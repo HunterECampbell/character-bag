@@ -1,7 +1,7 @@
 <template>
-  <div id="app">
+  <main id="app">
     <router-view to="/" />
-  </div>
+  </main>
 </template>
 
 <style lang="scss">
