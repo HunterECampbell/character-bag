@@ -1,0 +1,7 @@
+$phone: 375px;
+
+@media (max-width: $phone) {
+  .tooltip {
+    margin-left: -150px !important;
+  }
+}

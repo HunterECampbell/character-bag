@@ -1,9 +1,7 @@
 <template>
-  <div id="app">
-    <transition name="component-fade" mode="out-in">
-      <router-view to="/" />
-    </transition>
-  </div>
+  <main id="app">
+    <router-view to="/" />
+  </main>
 </template>
 
 <style lang="scss">
@@ -11,5 +9,10 @@
 
 #app {
   font-family: Avenir, Helvetica, Arial, sans-serif;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  color: white;
+  overflow: auto;
 }
 </style>
