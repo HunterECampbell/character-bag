@@ -1,3 +1,5 @@
+@import "./animations.scss";
+
 $dark-grey: #262626;
 $grey: #323232;
 $light-grey: #cccccc;
@@ -13,6 +15,10 @@ $purple: #ad33ff;
 $white: #e6e6e6;
 $brown: #996633;
 
+$phone: 375px;
+
+$box-shadow: 2px 3px 5px 0 rgba(0, 0, 0, 0.3);
+
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
@@ -25,10 +31,6 @@ $brown: #996633;
   border-radius: 8px;
 }
 
-* {
-  transition-duration: 0.5s;
-}
-
 body {
   padding: 0;
   margin: 0;
@@ -37,6 +39,7 @@ body {
 
 a {
   color: white;
+  transition-duration: 0.5s;
 
   &:active {
     color: white;
@@ -54,14 +57,24 @@ button {
   transition-duration: 0.5s;
   font-size: 24px;
   width: fit-content;
+  transition-duration: 0.5s;
 
   &:hover {
     cursor: pointer;
   }
+
+  .tooltip {
+    opacity: 0;
+    animation: fade-out 0.5s;
+  }
+  &:hover .tooltip {
+    animation: fade-in 0.5s;
+    animation-fill-mode: forwards;
+  }
 }
 .primary-button {
   background: $green;
-  box-shadow: 2px 3px 5px 0 rgba(0, 0, 0, 0.3);
+  box-shadow: $box-shadow;
 
   &:hover {
     background: $green-hover;
@@ -107,6 +120,7 @@ input {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  transition-duration: 0.5s;
 
   &:focus {
     border-color: $green;
@@ -133,7 +147,7 @@ label {
   padding: 16px;
   display: flex;
   flex-direction: column;
-  box-shadow: 2px 3px 5px 0 rgba(0, 0, 0, 0.3);
+  box-shadow: $box-shadow;
 }
 .card-header {
   text-align: center;
@@ -146,6 +160,19 @@ label {
   justify-content: flex-end;
   align-items: flex-end;
   padding-top: 32px;
+}
+
+.tooltip {
+  background: $white;
+  font-size: 16px;
+  border-radius: 8px;
+  box-shadow: $box-shadow;
+  white-space: nowrap;
+  padding: 8px 16px;
+  color: black;
+  width: 150px;
+  margin-left: -75px;
+  margin-top: 4px;
 }
 
 .view {

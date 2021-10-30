@@ -7,7 +7,11 @@
     },
     "buttons": {
       "forgot_password": "Forgot Password?",
-      "login": "Login"
+      "login": "Login",
+      "tooltips": {
+        "show_password": "Show Password",
+        "hide_password": "Hide Password"
+      }
     }
   }
 }

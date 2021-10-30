@@ -26,6 +26,13 @@
               @click="showPassword = !showPassword"
             >
               <mdicon :name="showPassword ? 'eye-off' : 'eye'" />
+              <div class="tooltip">
+                {{
+                  showPassword
+                    ? $t("login.buttons.tooltips.hide_password")
+                    : $t("login.buttons.tooltips.show_password")
+                }}
+              </div>
             </button>
           </div>
 
@@ -111,6 +118,25 @@ export default {
     align-items: center;
     padding: 32px;
     display: flex;
+  }
+}
+
+@media (max-width: $phone) {
+  #login-page {
+    flex-direction: column;
+
+    #login-left {
+      order: 1;
+      padding: 16px;
+    }
+
+    #login-right {
+      height: 125px;
+
+      svg {
+        transform: scale(0.5);
+      }
+    }
   }
 }
 </style>
