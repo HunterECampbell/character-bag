@@ -9,7 +9,6 @@ $red: #c24141;
 $orange: #e68a00;
 $yellow: #dedb16;
 $green: #41c241;
-$green-hover: #65cd65;
 $teal: #41c2c2;
 $blue: #005ce6;
 $purple: #ad33ff;
@@ -65,7 +64,7 @@ button {
   box-shadow: $box-shadow;
 
   &:hover {
-    background: $green-hover;
+    background: scale-color($green, $lightness: 20%);
   }
 
   &[disabled] {
