@@ -148,6 +148,10 @@ export default {
     #login-left {
       order: 1;
       padding: 16px;
+
+      input {
+        width: 80% !important;
+      }
     }
 
     #login-right {

@@ -1,3 +1,4 @@
+@import "./indexPhone.scss";
 @import "./animations.scss";
 
 $dark-grey: #262626;
@@ -14,8 +15,6 @@ $blue: #005ce6;
 $purple: #ad33ff;
 $white: #e6e6e6;
 $brown: #996633;
-
-$phone: 375px;
 
 $box-shadow: 2px 3px 5px 0 rgba(0, 0, 0, 0.3);
 
@@ -36,19 +35,6 @@ body {
   margin: 0;
   display: flex;
   overflow: hidden;
-}
-
-a {
-  color: white;
-  transition-duration: 0.5s;
-
-  &:active {
-    color: white;
-  }
-
-  &:hover {
-    color: $green;
-  }
 }
 
 button {
