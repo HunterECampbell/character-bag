@@ -2,6 +2,7 @@ import Vue from "vue";
 import VueRouter from "vue-router";
 
 import Login from "@/views/Login.vue";
+import SignUp from "@/views/SignUp.vue";
 import ForgotPassword from "@/views/ForgotPassword.vue";
 
 Vue.use(VueRouter);
@@ -11,6 +12,11 @@ const routes = [
     path: "/",
     name: "Login",
     component: Login,
+  },
+  {
+    path: "/SignUp",
+    name: "SignUp",
+    component: SignUp,
   },
   {
     path: "/ForgotPassword",

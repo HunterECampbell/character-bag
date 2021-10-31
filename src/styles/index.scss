@@ -77,6 +77,25 @@ button {
     }
   }
 }
+.icon-button {
+  height: 48px;
+  width: 48px;
+  border-radius: 50%;
+  padding: 0;
+  background: none;
+
+  &:hover {
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(5px);
+  }
+
+  svg {
+    position: absolute;
+    margin-top: -16px;
+    margin-left: -15px;
+  }
+}
 .icon-button-no-background {
   background: none;
   height: 0;
@@ -164,6 +183,7 @@ label {
 
 .view {
   padding: 16px;
+  margin-top: 48px;
   flex-grow: 1;
   display: flex;
 }

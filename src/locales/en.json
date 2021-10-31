@@ -1,4 +1,10 @@
 {
+  "header": {
+    "buttons": {
+      "sign_up": "Sign Up",
+      "login": "Login"
+    }
+  },
   "login": {
     "header": "Login",
     "inputs": {
