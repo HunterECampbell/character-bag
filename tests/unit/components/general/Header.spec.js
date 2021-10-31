@@ -2,8 +2,10 @@ import { shallowMount, createLocalVue } from "@vue/test-utils";
 import VueRouter from "vue-router";
 
 import Header from "@/components/general/Header.vue";
+
 import Login from "@/views/Login.vue";
 import SignUp from "@/views/SignUp.vue";
+import ForgotPassword from "@/views/ForgotPassword.vue";
 
 const localVue = createLocalVue();
 localVue.use(VueRouter);
@@ -18,6 +20,11 @@ const router = new VueRouter({
       path: "/SignUp",
       name: "SignUp",
       component: SignUp,
+    },
+    {
+      path: "/ForgotPassword",
+      name: "ForgotPassword",
+      component: ForgotPassword,
     },
   ],
 });
@@ -44,6 +51,13 @@ describe("Header Component", () => {
     wrapper.vm.$router.push({ name: "SignUp" });
     await wrapper.vm.$nextTick();
     expect(wrapper.vm.$route.path).toBe("/SignUp");
+    expect(wrapper).toMatchSnapshot();
+  });
+
+  it("Snapshot - Header on Forgot Password Page", async () => {
+    wrapper.vm.$router.push({ name: "ForgotPassword" });
+    await wrapper.vm.$nextTick();
+    expect(wrapper.vm.$route.path).toBe("/ForgotPassword");
     expect(wrapper).toMatchSnapshot();
   });
 
