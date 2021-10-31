@@ -1,5 +1,5 @@
 <template>
-  <div id="header">
+  <header id="header">
     <div id="header-left">
       <BagLogo v-if="$route.path === '/'" id="header-bag-logo" />
       <button
@@ -35,7 +35,7 @@
         {{ $t("header.buttons.login") }}
       </button>
     </div>
-  </div>
+  </header>
 </template>
 
 <script>
