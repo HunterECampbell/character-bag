@@ -1,0 +1,29 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Header Component Snapshot - Header on Login Page 1`] = `
+<div id="header">
+  <div id="header-left">
+    <baglogo-stub id="header-bag-logo"></baglogo-stub>
+  </div>
+  <div id="header-center"></div>
+  <div id="header-right"><button id="header-sign-up-button" type="button" class="primary-button">
+      header.buttons.sign_up
+    </button>
+    <!---->
+  </div>
+</div>
+`;
+
+exports[`Header Component Snapshot - Header on Sign Up Page 1`] = `
+<div id="header">
+  <div id="header-left"><button id="header-logo-button" type="button" class="icon-button">
+      <baglogo-stub id="header-bag-logo"></baglogo-stub>
+    </button></div>
+  <div id="header-center"></div>
+  <div id="header-right">
+    <!----> <button id="header-login-button" type="button" class="primary-button">
+      header.buttons.login
+    </button>
+  </div>
+</div>
+`;
