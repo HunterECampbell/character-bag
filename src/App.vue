@@ -1,8 +1,21 @@
 <template>
   <main id="app">
+    <Header />
+
     <router-view to="/" />
   </main>
 </template>
+
+<script>
+import Header from "@/components/general/Header.vue";
+
+export default {
+  name: "App",
+  components: {
+    Header,
+  },
+};
+</script>
 
 <style lang="scss">
 @import "@/styles/index.scss";
