@@ -7,6 +7,7 @@
         id="header-logo-button"
         class="icon-button"
         type="button"
+        :title="$t('header.buttons.titles.logo')"
         @click="routeTo('Login')"
       >
         <BagLogo id="header-bag-logo" />
@@ -64,6 +65,7 @@ export default {
   padding: 16px 0;
   width: 100%;
   position: absolute;
+  z-index: 1;
 
   #header-left {
     align-self: flex-start;

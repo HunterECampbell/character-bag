@@ -52,18 +52,6 @@ describe("Login Page", () => {
     expect(wrapper).toMatchSnapshot();
   });
 
-  it("Login Button - Enabled & Disabled", async () => {
-    expect(wrapper.find("#login-page-login-button").attributes().disabled).toBe(
-      "disabled"
-    );
-    wrapper.vm.usernameOrEmail = "test";
-    wrapper.vm.password = "test";
-    await wrapper.vm.$nextTick();
-    expect(wrapper.find("#login-page-login-button").attributes().disabled).toBe(
-      undefined
-    );
-  });
-
   it("Show Password - Toggles", async () => {
     expect(wrapper.vm.showPassword).toBe(false);
     wrapper.find(".show-password-button").trigger("click");
@@ -80,4 +68,18 @@ describe("Login Page", () => {
     await wrapper.vm.$nextTick();
     expect(wrapper.vm.$route.path).toBe("/ForgotPassword");
   });
+
+  it("Login Button - Enabled & Disabled", async () => {
+    expect(wrapper.find("#login-page-login-button").attributes().disabled).toBe(
+      "disabled"
+    );
+    wrapper.vm.usernameOrEmail = "test";
+    wrapper.vm.password = "test";
+    await wrapper.vm.$nextTick();
+    expect(wrapper.find("#login-page-login-button").attributes().disabled).toBe(
+      undefined
+    );
+  });
+
+  // it("Login Button - Calls Backend", async () => {});
 });
