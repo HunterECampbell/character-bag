@@ -64,6 +64,7 @@ export default {
   padding: 16px 0;
   width: 100%;
   position: absolute;
+  z-index: 1;
 
   #header-left {
     align-self: flex-start;
