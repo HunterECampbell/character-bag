@@ -2,7 +2,10 @@
   "header": {
     "buttons": {
       "sign_up": "Sign Up",
-      "login": "Login"
+      "login": "Login",
+      "titles": {
+        "logo": "Home Button"
+      }
     }
   },
   "login": {
