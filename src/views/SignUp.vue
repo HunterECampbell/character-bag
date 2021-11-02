@@ -4,22 +4,59 @@
       <section id="sign-up-card" class="card">
         <h1 class="card-header">{{ $t("sign_up.header") }}</h1>
         <form id="sign-up-form">
-          <label for="sign-up-username">{{
-            $t("sign_up.inputs.username")
+          <label
+            for="sign-up-username"
+            :class="{ 'error-state': !valid.username }"
+            >{{ $t("sign_up.inputs.username") }}</label
+          ><input
+            id="sign-up-username"
+            :class="{ 'error-state': !valid.username }"
+            type="text"
+            v-model="username"
+            @input="checkValidation"
+          />
+
+          <label for="sign-up-email" :class="{ 'error-state': !valid.email }">{{
+            $t("sign_up.inputs.email")
           }}</label
-          ><input id="sign-up-username" type="text" v-model="username" />
+          ><input
+            id="sign-up-email"
+            :class="{ 'error-state': !valid.email }"
+            type="text"
+            v-model="email"
+            @input="checkValidation"
+          />
 
-          <label for="sign-up-email">{{ $t("sign_up.inputs.email") }}</label
-          ><input id="sign-up-email" type="text" v-model="email" />
-
-          <label for="sign-up-password">{{
-            $t("sign_up.inputs.password")
-          }}</label>
+          <label
+            for="sign-up-password"
+            :class="{
+              'error-state':
+                !valid.username ||
+                !valid.email ||
+                !valid.number ||
+                !valid.cased ||
+                !valid.number ||
+                !valid.match ||
+                !valid.special,
+            }"
+            >{{ $t("sign_up.inputs.password") }}</label
+          >
           <div class="input-with-icon">
             <input
               id="sign-up-password"
+              :class="{
+                'error-state':
+                  !valid.username ||
+                  !valid.email ||
+                  !valid.number ||
+                  !valid.cased ||
+                  !valid.number ||
+                  !valid.match ||
+                  !valid.special,
+              }"
               :type="showPassword ? 'text' : 'password'"
               v-model="password"
+              @input="checkValidation"
             />
             <button
               type="button"
@@ -44,14 +81,18 @@
             </button>
           </div>
 
-          <label for="sign-up-confirm-password">{{
-            $t("sign_up.inputs.confirm_password")
-          }}</label>
+          <label
+            for="sign-up-confirm-password"
+            :class="{ 'error-state': !valid.match }"
+            >{{ $t("sign_up.inputs.confirm_password") }}</label
+          >
           <div class="input-with-icon">
             <input
               id="sign-up-confirm-password"
+              :class="{ 'error-state': !valid.match }"
               :type="showConfirmPassword ? 'text' : 'password'"
               v-model="confirmPassword"
+              @input="checkValidation"
             />
             <button
               type="button"
@@ -78,14 +119,24 @@
         </form>
 
         <div id="password-validation">
-          <p>{{ $t("sign_up.validation.8_characters") }}</p>
-          <p>{{ $t("sign_up.validation.cased") }}</p>
-          <p>{{ $t("sign_up.validation.1_number") }}</p>
-          <p>{{ $t("sign_up.validation.1_special_character") }}</p>
-          <p>
+          <p :class="{ 'error-state': !valid.eight }">
+            {{ $t("sign_up.validation.8_characters") }}
+          </p>
+          <p :class="{ 'error-state': !valid.cased }">
+            {{ $t("sign_up.validation.cased") }}
+          </p>
+          <p :class="{ 'error-state': !valid.number }">
+            {{ $t("sign_up.validation.1_number") }}
+          </p>
+          <p :class="{ 'error-state': !valid.special }">
+            {{ $t("sign_up.validation.1_special_character") }}
+          </p>
+          <p :class="{ 'error-state': !valid.username || !valid.email }">
             {{ $t("sign_up.validation.username_and_password_not_matching") }}
           </p>
-          <p>{{ $t("sign_up.validation.passwords_match") }}</p>
+          <p :class="{ 'error-state': !valid.match }">
+            {{ $t("sign_up.validation.passwords_match") }}
+          </p>
         </div>
 
         <section class="card-footer">
@@ -125,9 +176,42 @@ export default {
       showConfirmPassword: false,
       showPassword: false,
       username: "",
+      valid: {
+        cased: true,
+        eight: true,
+        email: true,
+        special: true,
+        match: true,
+        number: true,
+        username: true,
+      },
     };
   },
   methods: {
+    checkValidation() {
+      let everythingIsValid = true;
+      if (this.password) {
+        if (this.username && this.username === this.password)
+          this.valid.username = false;
+        else if (this.username === "") this.valid.username = true;
+
+        if (this.email && this.email === this.password)
+          this.valid.email = false;
+        else if (this.email === "") this.valid.username = true;
+
+        this.valid.eight = this.password.length >= 8;
+
+        Object.values(this.valid).forEach((value) => {
+          if (!value) everythingIsValid = false;
+        });
+      } else {
+        everythingIsValid = false;
+        Object.keys(this.valid).forEach((val) => (this.valid[val] = true));
+      }
+      console.log("here", this.valid);
+
+      this.isValid = everythingIsValid;
+    },
     signUp() {
       console.log("SIGN UP");
     },
@@ -156,15 +240,30 @@ export default {
         input {
           width: 90%;
         }
+
+        label.error-state {
+          color: tomato !important;
+        }
+        input.error-state {
+          border-color: tomato;
+        }
       }
 
       #password-validation {
-        margin-top: -16px;
+        margin-top: -12px;
 
         p {
           margin: 0;
           margin-bottom: 3px;
         }
+        p.error-state {
+          color: tomato;
+          font-weight: bold;
+        }
+      }
+
+      .card-footer {
+        margin-top: -64px;
       }
     }
   }
@@ -188,6 +287,10 @@ export default {
 
       input {
         width: 80% !important;
+      }
+
+      .card-footer {
+        margin-top: 0 !important;
       }
     }
 
