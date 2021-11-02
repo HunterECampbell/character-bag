@@ -44,7 +44,8 @@
       "1_number": "Password must contain one (1) number.",
       "cased": "Password must contain an Uppercase and a Lowercase letter.",
       "username_and_password_not_matching": "Password must NOT match username or email.",
-      "passwords_match": "Passwords must match."
+      "passwords_match": "Passwords must match.",
+      "valid_email": "Must have a valid email address."
     }
   }
 }

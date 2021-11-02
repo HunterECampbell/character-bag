@@ -2,7 +2,7 @@
 
 exports[`Header Component Snapshot - Header on Forgot Password Page 1`] = `
 <header id="header">
-  <div id="header-left"><button id="header-logo-button" type="button" class="icon-button">
+  <div id="header-left"><button id="header-logo-button" type="button" title="header.buttons.titles.logo" class="icon-button">
       <baglogo-stub id="header-bag-logo"></baglogo-stub>
     </button></div>
   <div id="header-center"></div>
@@ -30,7 +30,7 @@ exports[`Header Component Snapshot - Header on Login Page 1`] = `
 
 exports[`Header Component Snapshot - Header on Sign Up Page 1`] = `
 <header id="header">
-  <div id="header-left"><button id="header-logo-button" type="button" class="icon-button">
+  <div id="header-left"><button id="header-logo-button" type="button" title="header.buttons.titles.logo" class="icon-button">
       <baglogo-stub id="header-bag-logo"></baglogo-stub>
     </button></div>
   <div id="header-center"></div>

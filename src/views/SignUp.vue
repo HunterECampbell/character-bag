@@ -18,11 +18,17 @@
 
           <label
             for="sign-up-email"
-            :class="{ 'error-state': valid.email === false }"
+            :class="{
+              'error-state':
+                valid.emailMatchesPassword === false || valid.email === false,
+            }"
             >{{ $t("sign_up.inputs.email") }}</label
           ><input
             id="sign-up-email"
-            :class="{ 'error-state': valid.email === false }"
+            :class="{
+              'error-state':
+                valid.emailMatchesPassword === false || valid.email === false,
+            }"
             type="text"
             v-model="email"
             @input="checkValidation"
@@ -33,7 +39,7 @@
             :class="{
               'error-state':
                 valid.username === false ||
-                valid.email === false ||
+                valid.emailMatchesPassword === false ||
                 valid.number === false ||
                 valid.cased === false ||
                 valid.eight === false ||
@@ -48,7 +54,7 @@
               :class="{
                 'error-state':
                   valid.username === false ||
-                  valid.email === false ||
+                  valid.emailMatchesPassword === false ||
                   valid.number === false ||
                   valid.cased === false ||
                   valid.eight === false ||
@@ -154,8 +160,11 @@
           </p>
           <p
             :class="{
-              'error-state': valid.username === false || valid.email === false,
-              'valid-state': valid.username === true && valid.email === true,
+              'error-state':
+                valid.username === false ||
+                valid.emailMatchesPassword === false,
+              'valid-state':
+                valid.username === true && valid.emailMatchesPassword === true,
             }"
           >
             {{ $t("sign_up.validation.username_and_password_not_matching") }}
@@ -167,6 +176,14 @@
             }"
           >
             {{ $t("sign_up.validation.passwords_match") }}
+          </p>
+          <p
+            :class="{
+              'error-state': valid.email === false,
+              'valid-state': valid.email === true,
+            }"
+          >
+            {{ $t("sign_up.validation.valid_email") }}
           </p>
         </div>
 
@@ -211,6 +228,7 @@ export default {
         cased: null,
         eight: null,
         email: null,
+        emailMatchesPassword: null,
         special: null,
         match: null,
         number: null,
@@ -223,17 +241,23 @@ export default {
       let everythingIsValid = true;
 
       this.valid.cased = /([A-Z].*[a-z]|[a-z].*[A-Z])/.test(this.password);
+
       if (this.confirmPassword) {
         this.valid.match = this.confirmPassword === this.password;
       } else this.valid.match = null;
+
       this.valid.eight = this.password.length >= 8;
+
       if (this.email) {
-        this.valid.email = this.email !== this.password;
-      } else this.valid.email = null;
+        this.valid.emailMatchesPassword = this.email !== this.password;
+      } else this.valid.emailMatchesPassword = null;
+
       this.valid.number = /[0-9]/.test(this.password);
+
       this.valid.special = /[ `!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?~]/.test(
         this.password
       );
+
       if (this.username) {
         this.valid.username = this.username !== this.password;
       } else this.valid.username = null;
@@ -242,6 +266,13 @@ export default {
         everythingIsValid = false;
         Object.keys(this.valid).forEach((val) => (this.valid[val] = null));
       }
+
+      if (this.email) {
+        this.valid.email =
+          /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/.test(
+            this.email
+          );
+      } else this.valid.email = null;
 
       Object.values(this.valid).forEach((val) => {
         if (!val) everythingIsValid = false;
