@@ -6,22 +6,23 @@
         <form id="sign-up-form">
           <label
             for="sign-up-username"
-            :class="{ 'error-state': !valid.username }"
+            :class="{ 'error-state': valid.username === false }"
             >{{ $t("sign_up.inputs.username") }}</label
           ><input
             id="sign-up-username"
-            :class="{ 'error-state': !valid.username }"
+            :class="{ 'error-state': valid.username === false }"
             type="text"
             v-model="username"
             @input="checkValidation"
           />
 
-          <label for="sign-up-email" :class="{ 'error-state': !valid.email }">{{
-            $t("sign_up.inputs.email")
-          }}</label
+          <label
+            for="sign-up-email"
+            :class="{ 'error-state': valid.email === false }"
+            >{{ $t("sign_up.inputs.email") }}</label
           ><input
             id="sign-up-email"
-            :class="{ 'error-state': !valid.email }"
+            :class="{ 'error-state': valid.email === false }"
             type="text"
             v-model="email"
             @input="checkValidation"
@@ -31,13 +32,13 @@
             for="sign-up-password"
             :class="{
               'error-state':
-                !valid.username ||
-                !valid.email ||
-                !valid.number ||
-                !valid.cased ||
-                !valid.number ||
-                !valid.match ||
-                !valid.special,
+                valid.username === false ||
+                valid.email === false ||
+                valid.number === false ||
+                valid.cased === false ||
+                valid.eight === false ||
+                valid.match === false ||
+                valid.special === false,
             }"
             >{{ $t("sign_up.inputs.password") }}</label
           >
@@ -46,13 +47,13 @@
               id="sign-up-password"
               :class="{
                 'error-state':
-                  !valid.username ||
-                  !valid.email ||
-                  !valid.number ||
-                  !valid.cased ||
-                  !valid.number ||
-                  !valid.match ||
-                  !valid.special,
+                  valid.username === false ||
+                  valid.email === false ||
+                  valid.number === false ||
+                  valid.cased === false ||
+                  valid.eight === false ||
+                  valid.match === false ||
+                  valid.special === false,
               }"
               :type="showPassword ? 'text' : 'password'"
               v-model="password"
@@ -83,13 +84,13 @@
 
           <label
             for="sign-up-confirm-password"
-            :class="{ 'error-state': !valid.match }"
+            :class="{ 'error-state': valid.match === false }"
             >{{ $t("sign_up.inputs.confirm_password") }}</label
           >
           <div class="input-with-icon">
             <input
               id="sign-up-confirm-password"
-              :class="{ 'error-state': !valid.match }"
+              :class="{ 'error-state': valid.match === false }"
               :type="showConfirmPassword ? 'text' : 'password'"
               v-model="confirmPassword"
               @input="checkValidation"
@@ -119,22 +120,52 @@
         </form>
 
         <div id="password-validation">
-          <p :class="{ 'error-state': !valid.eight }">
+          <p
+            :class="{
+              'error-state': valid.eight === false,
+              'valid-state': valid.eight === true,
+            }"
+          >
             {{ $t("sign_up.validation.8_characters") }}
           </p>
-          <p :class="{ 'error-state': !valid.cased }">
+          <p
+            :class="{
+              'error-state': valid.cased === false,
+              'valid-state': valid.cased === true,
+            }"
+          >
             {{ $t("sign_up.validation.cased") }}
           </p>
-          <p :class="{ 'error-state': !valid.number }">
+          <p
+            :class="{
+              'error-state': valid.number === false,
+              'valid-state': valid.number === true,
+            }"
+          >
             {{ $t("sign_up.validation.1_number") }}
           </p>
-          <p :class="{ 'error-state': !valid.special }">
+          <p
+            :class="{
+              'error-state': valid.special === false,
+              'valid-state': valid.special === true,
+            }"
+          >
             {{ $t("sign_up.validation.1_special_character") }}
           </p>
-          <p :class="{ 'error-state': !valid.username || !valid.email }">
+          <p
+            :class="{
+              'error-state': valid.username === false || valid.email === false,
+              'valid-state': valid.username === true && valid.email === true,
+            }"
+          >
             {{ $t("sign_up.validation.username_and_password_not_matching") }}
           </p>
-          <p :class="{ 'error-state': !valid.match }">
+          <p
+            :class="{
+              'error-state': valid.match === false,
+              'valid-state': valid.match === true,
+            }"
+          >
             {{ $t("sign_up.validation.passwords_match") }}
           </p>
         </div>
@@ -177,38 +208,44 @@ export default {
       showPassword: false,
       username: "",
       valid: {
-        cased: true,
-        eight: true,
-        email: true,
-        special: true,
-        match: true,
-        number: true,
-        username: true,
+        cased: null,
+        eight: null,
+        email: null,
+        special: null,
+        match: null,
+        number: null,
+        username: null,
       },
     };
   },
   methods: {
     checkValidation() {
       let everythingIsValid = true;
-      if (this.password) {
-        if (this.username && this.username === this.password)
-          this.valid.username = false;
-        else if (this.username === "") this.valid.username = true;
 
-        if (this.email && this.email === this.password)
-          this.valid.email = false;
-        else if (this.email === "") this.valid.username = true;
+      this.valid.cased = /([A-Z].*[a-z]|[a-z].*[A-Z])/.test(this.password);
+      if (this.confirmPassword) {
+        this.valid.match = this.confirmPassword === this.password;
+      } else this.valid.match = null;
+      this.valid.eight = this.password.length >= 8;
+      if (this.email) {
+        this.valid.email = this.email !== this.password;
+      } else this.valid.email = null;
+      this.valid.number = /[0-9]/.test(this.password);
+      this.valid.special = /[ `!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?~]/.test(
+        this.password
+      );
+      if (this.username) {
+        this.valid.username = this.username !== this.password;
+      } else this.valid.username = null;
 
-        this.valid.eight = this.password.length >= 8;
-
-        Object.values(this.valid).forEach((value) => {
-          if (!value) everythingIsValid = false;
-        });
-      } else {
+      if (this.password === "") {
         everythingIsValid = false;
-        Object.keys(this.valid).forEach((val) => (this.valid[val] = true));
+        Object.keys(this.valid).forEach((val) => (this.valid[val] = null));
       }
-      console.log("here", this.valid);
+
+      Object.values(this.valid).forEach((val) => {
+        if (!val) everythingIsValid = false;
+      });
 
       this.isValid = everythingIsValid;
     },
@@ -255,10 +292,13 @@ export default {
         p {
           margin: 0;
           margin-bottom: 3px;
+          font-weight: bold;
         }
         p.error-state {
           color: tomato;
-          font-weight: bold;
+        }
+        p.valid-state {
+          color: $green;
         }
       }
 
