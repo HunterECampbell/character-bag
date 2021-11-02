@@ -33,6 +33,16 @@
             v-model="email"
             @input="checkValidation"
           />
+          <div id="email-validation">
+            <p
+              :class="{
+                'error-state': valid.email === false,
+                'valid-state': valid.email === true,
+              }"
+            >
+              {{ $t("sign_up.validation.valid_email") }}
+            </p>
+          </div>
 
           <label
             for="sign-up-password"
@@ -177,14 +187,6 @@
           >
             {{ $t("sign_up.validation.passwords_match") }}
           </p>
-          <p
-            :class="{
-              'error-state': valid.email === false,
-              'valid-state': valid.email === true,
-            }"
-          >
-            {{ $t("sign_up.validation.valid_email") }}
-          </p>
         </div>
 
         <section class="card-footer">
@@ -315,10 +317,15 @@ export default {
         input.error-state {
           border-color: tomato;
         }
+
+        #email-validation {
+          margin-bottom: 16px;
+        }
       }
 
-      #password-validation {
-        margin-top: -12px;
+      #password-validation,
+      #email-validation {
+        margin-top: -16px;
 
         p {
           margin: 0;

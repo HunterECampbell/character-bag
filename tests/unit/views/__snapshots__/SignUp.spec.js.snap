@@ -5,7 +5,12 @@ exports[`Sign Up Page Snapshot - Email Does Not Match Password 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="valid-state">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -37,9 +42,6 @@ exports[`Sign Up Page Snapshot - Email Does Not Match Password 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="valid-state">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -58,7 +60,12 @@ exports[`Sign Up Page Snapshot - Email Matches Password 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="error-state">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="error-state"> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="error-state">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="error-state">
+        <div id="email-validation">
+          <p class="valid-state">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -90,9 +97,6 @@ exports[`Sign Up Page Snapshot - Email Matches Password 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="valid-state">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -111,7 +115,12 @@ exports[`Sign Up Page Snapshot - Email Matches Password but Username Does Not 1`
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="error-state">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="error-state"> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="error-state">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="error-state">
+        <div id="email-validation">
+          <p class="valid-state">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -143,9 +152,6 @@ exports[`Sign Up Page Snapshot - Email Matches Password but Username Does Not 1`
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="valid-state">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -164,7 +170,12 @@ exports[`Sign Up Page Snapshot - Email is Not a Valid Email Address 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="error-state">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="error-state"> <label for="sign-up-password" class="">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="error-state">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="error-state">
+        <div id="email-validation">
+          <p class="error-state">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class=""> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -196,9 +207,6 @@ exports[`Sign Up Page Snapshot - Email is Not a Valid Email Address 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="error-state">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -217,7 +225,12 @@ exports[`Sign Up Page Snapshot - Email is a Valid Email Address 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="valid-state">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class=""> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -249,9 +262,6 @@ exports[`Sign Up Page Snapshot - Email is a Valid Email Address 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="valid-state">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -270,7 +280,12 @@ exports[`Sign Up Page Snapshot - Everything is Valid 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="valid-state">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class=""> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -303,9 +318,6 @@ exports[`Sign Up Page Snapshot - Everything is Valid 1`] = `
         <p class="valid-state">
           sign_up.validation.passwords_match
         </p>
-        <p class="valid-state">
-          sign_up.validation.valid_email
-        </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" class="primary-button">
           sign_up.buttons.sign_up
@@ -323,7 +335,12 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: ! 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -355,9 +372,6 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: ! 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -376,7 +390,12 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: " 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -408,9 +427,6 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: " 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -429,7 +445,12 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: # 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -461,9 +482,6 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: # 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -482,7 +500,12 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: $ 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -514,9 +537,6 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: $ 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -535,7 +555,12 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: % 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -567,9 +592,6 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: % 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -588,7 +610,12 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: & 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -620,9 +647,6 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: & 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -641,7 +665,12 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: ' 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -673,9 +702,6 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: ' 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -694,7 +720,12 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: ( 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -726,9 +757,6 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: ( 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -747,7 +775,12 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: ) 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -779,9 +812,6 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: ) 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -800,7 +830,12 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: * 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -832,9 +867,6 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: * 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -853,7 +885,12 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: + 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -885,9 +922,6 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: + 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -906,7 +940,12 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: , 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -938,9 +977,6 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: , 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -959,7 +995,12 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: . 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -991,9 +1032,6 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: . 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -1012,7 +1050,12 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: / 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -1044,9 +1087,6 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: / 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -1065,7 +1105,12 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: : 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -1097,9 +1142,6 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: : 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -1118,7 +1160,12 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: ; 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -1150,9 +1197,6 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: ; 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -1171,7 +1215,12 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: < 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -1203,9 +1252,6 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: < 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -1224,7 +1270,12 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: = 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -1256,9 +1307,6 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: = 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -1277,7 +1325,12 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: > 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -1309,9 +1362,6 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: > 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -1330,7 +1380,12 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: ? 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -1362,9 +1417,6 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: ? 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -1383,7 +1435,12 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: @ 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -1415,9 +1472,6 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: @ 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -1436,7 +1490,12 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: [ 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -1468,9 +1527,6 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: [ 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -1489,7 +1545,12 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: \\ 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -1521,9 +1582,6 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: \\ 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -1542,7 +1600,12 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: ] 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -1574,9 +1637,6 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: ] 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -1595,7 +1655,12 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: ^ 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -1627,9 +1692,6 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: ^ 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -1648,7 +1710,12 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: _ 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -1680,9 +1747,6 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: _ 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -1701,7 +1765,12 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: \` 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -1733,9 +1802,6 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: \` 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -1754,7 +1820,12 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: { 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -1786,9 +1857,6 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: { 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -1807,7 +1875,12 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: {space} 1`
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -1839,9 +1912,6 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: {space} 1`
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -1860,7 +1930,12 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: | 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -1892,9 +1967,6 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: | 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -1913,7 +1985,12 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: } 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -1945,9 +2022,6 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: } 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -1966,7 +2040,12 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: ~ 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -1998,9 +2077,6 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: ~ 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -2019,7 +2095,12 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: - 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -2051,9 +2132,6 @@ exports[`Sign Up Page Snapshot - Password Contains Special Character: - 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -2072,7 +2150,12 @@ exports[`Sign Up Page Snapshot - Password Contains a Number 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -2105,9 +2188,6 @@ exports[`Sign Up Page Snapshot - Password Contains a Number 1`] = `
         <p class="">
           sign_up.validation.passwords_match
         </p>
-        <p class="">
-          sign_up.validation.valid_email
-        </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
           sign_up.buttons.sign_up
@@ -2125,7 +2205,12 @@ exports[`Sign Up Page Snapshot - Password Does Not Contain a Number 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -2157,9 +2242,6 @@ exports[`Sign Up Page Snapshot - Password Does Not Contain a Number 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -2178,7 +2260,12 @@ exports[`Sign Up Page Snapshot - Password Does Not Contain a Special Character 1
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -2211,9 +2298,6 @@ exports[`Sign Up Page Snapshot - Password Does Not Contain a Special Character 1
         <p class="">
           sign_up.validation.passwords_match
         </p>
-        <p class="">
-          sign_up.validation.valid_email
-        </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
           sign_up.buttons.sign_up
@@ -2231,7 +2315,12 @@ exports[`Sign Up Page Snapshot - Password and Confirm Password Do Not Match 1`] 
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -2264,9 +2353,6 @@ exports[`Sign Up Page Snapshot - Password and Confirm Password Do Not Match 1`] 
         <p class="error-state">
           sign_up.validation.passwords_match
         </p>
-        <p class="">
-          sign_up.validation.valid_email
-        </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
           sign_up.buttons.sign_up
@@ -2284,7 +2370,12 @@ exports[`Sign Up Page Snapshot - Password and Confirm Password Match 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -2316,9 +2407,6 @@ exports[`Sign Up Page Snapshot - Password and Confirm Password Match 1`] = `
         </p>
         <p class="valid-state">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -2337,7 +2425,12 @@ exports[`Sign Up Page Snapshot - Password is < Eight (8) Characters Long 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -2369,9 +2462,6 @@ exports[`Sign Up Page Snapshot - Password is < Eight (8) Characters Long 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -2390,7 +2480,12 @@ exports[`Sign Up Page Snapshot - Password is >= Eight (8) Characters Long 1`] = 
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -2422,9 +2517,6 @@ exports[`Sign Up Page Snapshot - Password is >= Eight (8) Characters Long 1`] = 
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -2443,7 +2535,12 @@ exports[`Sign Up Page Snapshot - Password is Cased 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -2476,9 +2573,6 @@ exports[`Sign Up Page Snapshot - Password is Cased 1`] = `
         <p class="">
           sign_up.validation.passwords_match
         </p>
-        <p class="">
-          sign_up.validation.valid_email
-        </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
           sign_up.buttons.sign_up
@@ -2496,7 +2590,12 @@ exports[`Sign Up Page Snapshot - Password is Not Cased 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -2529,9 +2628,6 @@ exports[`Sign Up Page Snapshot - Password is Not Cased 1`] = `
         <p class="">
           sign_up.validation.passwords_match
         </p>
-        <p class="">
-          sign_up.validation.valid_email
-        </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
           sign_up.buttons.sign_up
@@ -2549,7 +2645,12 @@ exports[`Sign Up Page Snapshot - Sign Up Page 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class=""> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -2582,9 +2683,6 @@ exports[`Sign Up Page Snapshot - Sign Up Page 1`] = `
         <p class="">
           sign_up.validation.passwords_match
         </p>
-        <p class="">
-          sign_up.validation.valid_email
-        </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
           sign_up.buttons.sign_up
@@ -2602,7 +2700,12 @@ exports[`Sign Up Page Snapshot - Username Does Not Match Password 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -2634,9 +2737,6 @@ exports[`Sign Up Page Snapshot - Username Does Not Match Password 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -2655,7 +2755,12 @@ exports[`Sign Up Page Snapshot - Username Matches Password 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="error-state">sign_up.inputs.username</label><input id="sign-up-username" type="text" class="error-state"> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="error-state">sign_up.inputs.username</label><input id="sign-up-username" type="text" class="error-state"> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -2687,9 +2792,6 @@ exports[`Sign Up Page Snapshot - Username Matches Password 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -2708,7 +2810,12 @@ exports[`Sign Up Page Snapshot - Username Matches Password but Email Does Not 1`
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="error-state">sign_up.inputs.username</label><input id="sign-up-username" type="text" class="error-state"> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="error-state">sign_up.inputs.username</label><input id="sign-up-username" type="text" class="error-state"> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="valid-state">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -2740,9 +2847,6 @@ exports[`Sign Up Page Snapshot - Username Matches Password but Email Does Not 1`
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="valid-state">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -2761,7 +2865,12 @@ exports[`Sign Up Page Snapshot - Username and Email Does Not Match Password 1`] 
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class=""> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="">sign_up.inputs.username</label><input id="sign-up-username" type="text" class=""> <label for="sign-up-email" class="">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="">
+        <div id="email-validation">
+          <p class="valid-state">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -2793,9 +2902,6 @@ exports[`Sign Up Page Snapshot - Username and Email Does Not Match Password 1`] 
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="valid-state">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
@@ -2814,7 +2920,12 @@ exports[`Sign Up Page Snapshot - Username and Email Matches Password 1`] = `
   <div id="sign-up-left">
     <section id="sign-up-card" class="card">
       <h1 class="card-header">sign_up.header</h1>
-      <form id="sign-up-form"><label for="sign-up-username" class="error-state">sign_up.inputs.username</label><input id="sign-up-username" type="text" class="error-state"> <label for="sign-up-email" class="error-state">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="error-state"> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
+      <form id="sign-up-form"><label for="sign-up-username" class="error-state">sign_up.inputs.username</label><input id="sign-up-username" type="text" class="error-state"> <label for="sign-up-email" class="error-state">sign_up.inputs.email</label><input id="sign-up-email" type="text" class="error-state">
+        <div id="email-validation">
+          <p class="valid-state">
+            sign_up.validation.valid_email
+          </p>
+        </div> <label for="sign-up-password" class="error-state">sign_up.inputs.password</label>
         <div class="input-with-icon"><input id="sign-up-password" type="password" class="error-state"> <button type="button" class="show-password-button icon-button-no-background icon">
             <mdicon-stub name="eye" aria-label="sign_up.buttons.tooltips.show_password"></mdicon-stub>
             <div class="tooltip">
@@ -2846,9 +2957,6 @@ exports[`Sign Up Page Snapshot - Username and Email Matches Password 1`] = `
         </p>
         <p class="">
           sign_up.validation.passwords_match
-        </p>
-        <p class="valid-state">
-          sign_up.validation.valid_email
         </p>
       </div>
       <section class="card-footer"><button id="sign-up-page-sign-up-button" type="button" disabled="disabled" class="primary-button">
