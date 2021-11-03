@@ -1,7 +1,9 @@
 <template>
   <header id="header">
     <div id="header-left">
-      <BagLogo v-if="$route.path === '/'" id="header-bag-logo" />
+      <div v-if="$route.path === '/'" id="no-button-bag-logo-area">
+        <BagLogo id="header-bag-logo" />
+      </div>
       <button
         v-else
         id="header-logo-button"
@@ -10,7 +12,7 @@
         :title="$t('header.buttons.titles.logo')"
         @click="routeTo('Login')"
       >
-        <BagLogo id="header-bag-logo" />
+        <BagLogo id="header-bag-logo-button" />
       </button>
     </div>
 
@@ -67,10 +69,22 @@ export default {
   background-color: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(5px);
   box-shadow: $box-shadow;
+  padding: 4px 0;
 
   #header-left {
     align-self: flex-start;
     padding: 0 16px;
+
+    #no-button-bag-logo-area {
+      height: 48px;
+      width: 48px;
+      border-radius: 50%;
+      padding: 0;
+      background: none;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
   }
 
   #header-center {
@@ -83,7 +97,7 @@ export default {
     align-self: flex-end;
     display: flex;
     align-items: center;
-    height: inherit;
+    height: 100%;
     padding: 0 16px;
 
     button {
