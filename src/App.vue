@@ -26,6 +26,8 @@ export default {
   width: 100vw;
   display: flex;
   color: white;
-  overflow: auto;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 </style>

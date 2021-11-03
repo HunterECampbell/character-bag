@@ -1,7 +1,11 @@
 <template>
   <header id="header">
-    <div id="header-left">
-      <BagLogo v-if="$route.path === '/'" id="header-bag-logo" />
+    <div id="header-left"></div>
+
+    <div id="header-center">
+      <div v-if="$route.path === '/'" id="no-button-bag-logo-area">
+        <BagLogo id="header-bag-logo" />
+      </div>
       <button
         v-else
         id="header-logo-button"
@@ -10,11 +14,9 @@
         :title="$t('header.buttons.titles.logo')"
         @click="routeTo('Login')"
       >
-        <BagLogo id="header-bag-logo" />
+        <BagLogo id="header-bag-logo-button" />
       </button>
     </div>
-
-    <div id="header-center"></div>
 
     <div id="header-right">
       <button
@@ -62,28 +64,47 @@ export default {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px 0;
   width: 100%;
-  position: absolute;
   z-index: 1;
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);
+  box-shadow: $box-shadow;
+  padding: 12px 0;
 
   #header-left {
     align-self: flex-start;
     padding: 0 16px;
+    z-index: 2;
   }
 
   #header-center {
     position: absolute;
     width: 100%;
-    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+
+    #no-button-bag-logo-area {
+      height: 48px;
+      width: 48px;
+      border-radius: 50%;
+      padding: 0;
+      background: none;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-left: 1px;
+    }
   }
 
   #header-right {
     align-self: flex-end;
     display: flex;
     align-items: center;
-    height: inherit;
+    height: 100%;
     padding: 0 16px;
+    z-index: 2;
 
     button {
       height: 32px;
