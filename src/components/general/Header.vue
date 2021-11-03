@@ -62,10 +62,11 @@ export default {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px 0;
   width: 100%;
-  position: absolute;
   z-index: 1;
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);
+  box-shadow: $box-shadow;
 
   #header-left {
     align-self: flex-start;

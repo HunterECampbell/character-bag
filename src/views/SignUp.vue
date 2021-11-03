@@ -299,6 +299,7 @@ export default {
     flex-grow: 3;
     padding: 32px;
     display: flex;
+    height: fit-content;
 
     #sign-up-card {
       flex-grow: 1;
@@ -362,6 +363,7 @@ export default {
     #sign-up-left {
       order: 1;
       padding: 16px;
+      padding-bottom: 32px;
 
       input {
         width: 80% !important;

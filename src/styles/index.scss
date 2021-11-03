@@ -154,6 +154,7 @@ label {
   display: flex;
   flex-direction: column;
   box-shadow: $box-shadow;
+  height: fit-content;
 }
 .card-header {
   text-align: center;
@@ -182,8 +183,6 @@ label {
 }
 
 .view {
-  padding: 16px;
-  margin-top: 48px;
-  flex-grow: 1;
   display: flex;
+  overflow: auto;
 }
