@@ -39,7 +39,7 @@ describe("Header Component", () => {
       },
       localVue,
       router,
-      stubs: ["BagLogo"],
+      stubs: ["BagLogoIcon"],
     });
   });
 

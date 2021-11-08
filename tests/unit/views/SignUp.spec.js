@@ -13,7 +13,7 @@ describe("Sign Up Page", () => {
         $t: (msg) => msg,
       },
       localVue,
-      stubs: ["mdicon", "BagSignUp"],
+      stubs: ["mdicon", "BagSignUpIcon"],
     });
   });
 

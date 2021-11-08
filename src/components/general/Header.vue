@@ -4,7 +4,7 @@
 
     <div id="header-center">
       <div v-if="$route.path === '/'" id="no-button-bag-logo-area">
-        <BagLogo id="header-bag-logo" />
+        <BagLogoIcon id="header-bag-logo" />
       </div>
       <button
         v-else
@@ -14,7 +14,7 @@
         :title="$t('header.buttons.titles.logo')"
         @click="routeTo('Login')"
       >
-        <BagLogo id="header-bag-logo-button" />
+        <BagLogoIcon id="header-bag-logo-button" />
       </button>
     </div>
 
@@ -42,12 +42,12 @@
 </template>
 
 <script>
-import BagLogo from "@/assets/icons/BagLogo.svg";
+import BagLogoIcon from "@/assets/icons/BagLogoIcon.svg";
 
 export default {
   name: "Header",
   components: {
-    BagLogo,
+    BagLogoIcon,
   },
   methods: {
     routeTo(routeName) {
