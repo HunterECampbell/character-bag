@@ -4,7 +4,7 @@ exports[`Header Component Snapshot - Header on Forgot Password Page 1`] = `
 <header id="header">
   <div id="header-left"></div>
   <div id="header-center"><button id="header-logo-button" type="button" title="header.buttons.titles.logo" class="icon-button">
-      <baglogo-stub id="header-bag-logo-button"></baglogo-stub>
+      <baglogoicon-stub id="header-bag-logo-button"></baglogoicon-stub>
     </button></div>
   <div id="header-right">
     <!----> <button id="header-login-button" type="button" class="primary-button">
@@ -19,7 +19,7 @@ exports[`Header Component Snapshot - Header on Login Page 1`] = `
   <div id="header-left"></div>
   <div id="header-center">
     <div id="no-button-bag-logo-area">
-      <baglogo-stub id="header-bag-logo"></baglogo-stub>
+      <baglogoicon-stub id="header-bag-logo"></baglogoicon-stub>
     </div>
   </div>
   <div id="header-right"><button id="header-sign-up-button" type="button" class="primary-button">
@@ -30,11 +30,25 @@ exports[`Header Component Snapshot - Header on Login Page 1`] = `
 </header>
 `;
 
+exports[`Header Component Snapshot - Header on Reset Password Page 1`] = `
+<header id="header">
+  <div id="header-left"></div>
+  <div id="header-center"><button id="header-logo-button" type="button" title="header.buttons.titles.logo" class="icon-button">
+      <baglogoicon-stub id="header-bag-logo-button"></baglogoicon-stub>
+    </button></div>
+  <div id="header-right">
+    <!----> <button id="header-login-button" type="button" class="primary-button">
+      header.buttons.login
+    </button>
+  </div>
+</header>
+`;
+
 exports[`Header Component Snapshot - Header on Sign Up Page 1`] = `
 <header id="header">
   <div id="header-left"></div>
   <div id="header-center"><button id="header-logo-button" type="button" title="header.buttons.titles.logo" class="icon-button">
-      <baglogo-stub id="header-bag-logo-button"></baglogo-stub>
+      <baglogoicon-stub id="header-bag-logo-button"></baglogoicon-stub>
     </button></div>
   <div id="header-right">
     <!----> <button id="header-login-button" type="button" class="primary-button">

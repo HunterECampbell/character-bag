@@ -31,7 +31,7 @@ describe("Login Page", () => {
       },
       localVue,
       router,
-      stubs: ["mdicon", "BagLogin"],
+      stubs: ["mdicon", "BagLoginIcon"],
     });
   });
 

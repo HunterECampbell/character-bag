@@ -204,18 +204,18 @@
     </div>
 
     <div id="sign-up-right">
-      <BagSignUp id="bag-sign-up-icon" />
+      <BagSignUpIcon id="bag-sign-up-icon" />
     </div>
   </div>
 </template>
 
 <script>
-import BagSignUp from "@/assets/icons/BagSignUp.svg";
+import BagSignUpIcon from "@/assets/icons/BagSignUpIcon.svg";
 
 export default {
   name: "SignUp",
   components: {
-    BagSignUp,
+    BagSignUpIcon,
   },
   data() {
     return {

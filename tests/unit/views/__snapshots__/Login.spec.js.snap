@@ -22,7 +22,7 @@ exports[`Login Page Snapshot - Enabled Login Button 1`] = `
     </section>
   </div>
   <div id="login-right">
-    <baglogin-stub id="bag-login-icon"></baglogin-stub>
+    <bagloginicon-stub id="bag-login-icon"></bagloginicon-stub>
   </div>
 </div>
 `;
@@ -49,7 +49,7 @@ exports[`Login Page Snapshot - Login Page 1`] = `
     </section>
   </div>
   <div id="login-right">
-    <baglogin-stub id="bag-login-icon"></baglogin-stub>
+    <bagloginicon-stub id="bag-login-icon"></bagloginicon-stub>
   </div>
 </div>
 `;
@@ -76,7 +76,7 @@ exports[`Login Page Snapshot - Show Password 1`] = `
     </section>
   </div>
   <div id="login-right">
-    <baglogin-stub id="bag-login-icon"></baglogin-stub>
+    <bagloginicon-stub id="bag-login-icon"></bagloginicon-stub>
   </div>
 </div>
 `;

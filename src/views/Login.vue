@@ -68,18 +68,18 @@
     </div>
 
     <div id="login-right">
-      <BagLogin id="bag-login-icon" />
+      <BagLoginIcon id="bag-login-icon" />
     </div>
   </div>
 </template>
 
 <script>
-import BagLogin from "@/assets/icons/BagLogin.svg";
+import BagLoginIcon from "@/assets/icons/BagLoginIcon.svg";
 
 export default {
   name: "Login",
   components: {
-    BagLogin,
+    BagLoginIcon,
   },
   data() {
     return {
