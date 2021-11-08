@@ -175,7 +175,7 @@
 import ResetPasswordIcon from "@/assets/icons/ResetPasswordIcon.svg";
 
 export default {
-  name: "SignUp",
+  name: "ResetPassword",
   components: {
     ResetPasswordIcon,
   },
