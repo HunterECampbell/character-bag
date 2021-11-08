@@ -6,6 +6,7 @@ import Header from "@/components/general/Header.vue";
 import Login from "@/views/Login.vue";
 import SignUp from "@/views/SignUp.vue";
 import ForgotPassword from "@/views/ForgotPassword.vue";
+import ResetPassword from "@/views/ResetPassword.vue";
 
 const localVue = createLocalVue();
 localVue.use(VueRouter);
@@ -25,6 +26,11 @@ const router = new VueRouter({
       path: "/ForgotPassword",
       name: "ForgotPassword",
       component: ForgotPassword,
+    },
+    {
+      path: "/ResetPassword",
+      name: "ResetPassword",
+      component: ResetPassword,
     },
   ],
 });
@@ -58,6 +64,13 @@ describe("Header Component", () => {
     wrapper.vm.$router.push({ name: "ForgotPassword" });
     await wrapper.vm.$nextTick();
     expect(wrapper.vm.$route.path).toBe("/ForgotPassword");
+    expect(wrapper).toMatchSnapshot();
+  });
+
+  it("Snapshot - Header on Reset Password Page", async () => {
+    wrapper.vm.$router.push({ name: "ResetPassword" });
+    await wrapper.vm.$nextTick();
+    expect(wrapper.vm.$route.path).toBe("/ResetPassword");
     expect(wrapper).toMatchSnapshot();
   });
 
