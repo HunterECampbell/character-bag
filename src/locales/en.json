@@ -51,7 +51,7 @@
   "reset_password": {
     "header": "Reset Password",
     "inputs": {
-      "password": "Password",
+      "password": "New Password",
       "confirm_password": "Confirm Password"
     },
     "buttons": {
