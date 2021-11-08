@@ -29,7 +29,11 @@
         {{ $t("header.buttons.sign_up") }}
       </button>
       <button
-        v-if="$route.path === '/SignUp' || $route.path === '/ForgotPassword'"
+        v-if="
+          $route.path.match(/\/SignUp/i) ||
+          $route.path.match(/\/ForgotPassword/i) ||
+          $route.path.match(/\/ResetPassword/i)
+        "
         id="header-login-button"
         class="primary-button"
         type="button"
