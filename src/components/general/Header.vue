@@ -3,11 +3,7 @@
     <div id="header-left"></div>
 
     <div id="header-center">
-      <div v-if="$route.path === '/'" id="no-button-bag-logo-area">
-        <BagLogoIcon id="header-bag-logo" />
-      </div>
       <button
-        v-else
         id="header-logo-button"
         class="icon-button"
         type="button"
@@ -55,7 +51,8 @@ export default {
   },
   methods: {
     routeTo(routeName) {
-      this.$router.push({ name: routeName });
+      if (this.$route.name !== routeName) this.$router.push({ name: routeName });
+      else window.location.reload();
     },
   },
 };
@@ -69,16 +66,17 @@ export default {
   justify-content: space-between;
   align-items: center;
   width: 100%;
+  height: 64px;
   z-index: 1;
   background-color: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(5px);
   box-shadow: $box-shadow;
-  padding: 12px 0;
 
   #header-left {
     align-self: flex-start;
     padding: 0 16px;
     z-index: 2;
+    height: 64px;
   }
 
   #header-center {
@@ -88,6 +86,7 @@ export default {
     align-items: center;
     justify-content: center;
     z-index: 1;
+    height: 64px;
 
     #no-button-bag-logo-area {
       height: 48px;
@@ -109,6 +108,7 @@ export default {
     height: 100%;
     padding: 0 16px;
     z-index: 2;
+    height: 64px;
 
     button {
       height: 32px;
