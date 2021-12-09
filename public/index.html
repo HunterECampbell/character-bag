@@ -18,15 +18,3 @@
     <!-- built files will be auto injected -->
   </body>
 </html>
-
-<script src="https://unpkg.com/trianglify@^4/dist/trianglify.bundle.js"></script>
-<script>
-  const pattern = trianglify({
-    cellSize: 125,
-    variance: 0.75,
-    xColors: ["#323232", "#41C241"],
-    width: window.innerWidth,
-    height: document.documentElement.clientHeight,
-  });
-  document.body.appendChild(pattern.toCanvas());
-</script>
