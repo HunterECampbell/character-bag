@@ -69,5 +69,10 @@
       "username_and_password_not_matching": "Password must NOT match username or email.",
       "passwords_match": "Passwords must match."
     }
+  },
+  "settings": {
+    "headers": {
+      "color_picker": "Color Theme"
+    }
   }
 }
