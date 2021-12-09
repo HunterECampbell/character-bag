@@ -5,6 +5,8 @@
       <div
         id="jasper"
         class="color-div"
+        tabindex="0"
+        @keydown.enter="setBackgroundColor('jasper')"
         @click="setBackgroundColor('jasper')"
       ><div v-if="currentColor === 'jasper'" class="selected" /></div>
     </div>
@@ -13,6 +15,8 @@
         <div
           id="ruby"
           class="color-div"
+        tabindex="0"
+        @keydown.enter="setBackgroundColor('ruby')"
           @click="setBackgroundColor('ruby')"
       ><div v-if="currentColor === 'ruby'" class="selected" /></div>
       </div>
@@ -22,6 +26,8 @@
         <div
           id="amber"
           class="color-div"
+        tabindex="0"
+        @keydown.enter="setBackgroundColor('amber')"
           @click="setBackgroundColor('amber')"
       ><div v-if="currentColor === 'amber'" class="selected" /></div>
       </div>
@@ -30,6 +36,8 @@
         <div
           id="carnelian"
           class="color-div"
+        tabindex="0"
+        @keydown.enter="setBackgroundColor('carnelian')"
           @click="setBackgroundColor('carnelian')"
       ><div v-if="currentColor === 'carnelian'" class="selected" /></div>
       </div>
@@ -38,6 +46,8 @@
         <div
           id="dissonant-diamond"
           class="color-div"
+        tabindex="0"
+        @keydown.enter="setBackgroundColor('dissonantDiamond')"
           @click="setBackgroundColor('dissonantDiamond')"
       ><div v-if="currentColor === 'dissonantDiamond'" class="selected" /></div>
       </div>
@@ -47,6 +57,8 @@
         <div
           id="agate"
           class="color-div"
+        tabindex="0"
+        @keydown.enter="setBackgroundColor('agate')"
           @click="setBackgroundColor('agate')"
       ><div v-if="currentColor === 'agate'" class="selected" /></div>
       </div>
@@ -55,6 +67,8 @@
         <div
           id="citrine-amethyst"
           class="color-div"
+        tabindex="0"
+        @keydown.enter="setBackgroundColor('citrineAmethyst')"
           @click="setBackgroundColor('citrineAmethyst')"
       ><div v-if="currentColor === 'citrineAmethyst'" class="selected" /></div>
       </div>
@@ -64,6 +78,8 @@
         <div
           id="emerald"
           class="color-div"
+        tabindex="0"
+        @keydown.enter="setBackgroundColor('emerald')"
           @click="setBackgroundColor('emerald')"
       ><div v-if="currentColor === 'emerald'" class="selected" /></div>
       </div>
@@ -72,6 +88,8 @@
         <div
           id="opal"
           class="color-div"
+        tabindex="0"
+        @keydown.enter="setBackgroundColor('opal')"
           @click="setBackgroundColor('opal')"
       ><div v-if="currentColor === 'opal'" class="selected" /></div>
       </div>
@@ -81,6 +99,8 @@
         <div
           id="blue-topaz"
           class="color-div"
+        tabindex="0"
+        @keydown.enter="setBackgroundColor('blueTopaz')"
           @click="setBackgroundColor('blueTopaz')"
       ><div v-if="currentColor === 'blueTopaz'" class="selected" /></div>
       </div>
@@ -89,6 +109,8 @@
         <div
           id="lapis-lazuli"
           class="color-div"
+        tabindex="0"
+        @keydown.enter="setBackgroundColor('lapisLazuli')"
           @click="setBackgroundColor('lapisLazuli')"
       ><div v-if="currentColor === 'lapisLazuli'" class="selected" /></div>
       </div>
@@ -97,6 +119,8 @@
         <div
           id="sapphire"
           class="color-div"
+        tabindex="0"
+        @keydown.enter="setBackgroundColor('sapphire')"
           @click="setBackgroundColor('sapphire')"
       ><div v-if="currentColor === 'sapphire'" class="selected" /></div>
       </div>
@@ -106,6 +130,8 @@
         <div
           id="amethyst"
           class="color-div"
+        tabindex="0"
+        @keydown.enter="setBackgroundColor('amethyst')"
           @click="setBackgroundColor('amethyst')"
       ><div v-if="currentColor === 'amethyst'" class="selected" /></div>
       </div>
@@ -114,6 +140,8 @@
         <div
           id="alexandrite"
           class="color-div"
+        tabindex="0"
+        @keydown.enter="setBackgroundColor('alexandrite')"
           @click="setBackgroundColor('alexandrite')"
       ><div v-if="currentColor === 'alexandrite'" class="selected" /></div>
       </div>
@@ -123,6 +151,8 @@
         <div
           id="rose-quartz"
           class="color-div"
+        tabindex="0"
+        @keydown.enter="setBackgroundColor('roseQuartz')"
           @click="setBackgroundColor('roseQuartz')"
       ><div v-if="currentColor === 'roseQuartz'" class="selected" /></div>
       </div>
@@ -131,6 +161,8 @@
         <div
           id="tourmaline"
           class="color-div"
+        tabindex="0"
+        @keydown.enter="setBackgroundColor('tourmaline')"
           @click="setBackgroundColor('tourmaline')"
       ><div v-if="currentColor === 'tourmaline'" class="selected" /></div>
       </div>
@@ -140,6 +172,8 @@
         <div
           id="granite"
           class="color-div"
+        tabindex="0"
+        @keydown.enter="setBackgroundColor('granite')"
           @click="setBackgroundColor('granite')"
       ><div v-if="currentColor === 'granite'" class="selected" /></div>
       </div>
@@ -148,6 +182,8 @@
         <div
           id="moonstone"
           class="color-div"
+        tabindex="0"
+        @keydown.enter="setBackgroundColor('moonstone')"
           @click="setBackgroundColor('moonstone')"
       ><div v-if="currentColor === 'moonstone'" class="selected" /></div>
       </div>
@@ -157,6 +193,8 @@
         <div
           id="crystallized-lava-rock"
           class="color-div"
+        tabindex="0"
+        @keydown.enter="setBackgroundColor('crystallizedLavaRock')"
           @click="setBackgroundColor('crystallizedLavaRock')"
       ><div v-if="currentColor === 'crystallizedLavaRock'" class="selected" /></div>
       </div>
@@ -165,6 +203,8 @@
         <div
           id="onyx"
           class="color-div"
+        tabindex="0"
+        @keydown.enter="setBackgroundColor('onyx')"
           @click="setBackgroundColor('onyx')"
       ><div v-if="currentColor === 'onyx'" class="selected" /></div>
       </div>
@@ -174,6 +214,8 @@
         <div
           id="bronzite"
           class="color-div"
+        tabindex="0"
+        @keydown.enter="setBackgroundColor('bronzite')"
           @click="setBackgroundColor('bronzite')"
       ><div v-if="currentColor === 'bronzite'" class="selected" /></div>
       </div>
@@ -182,6 +224,8 @@
         <div
           id="brick"
           class="color-div"
+        tabindex="0"
+        @keydown.enter="setBackgroundColor('brick')"
           @click="setBackgroundColor('brick')"
       ><div v-if="currentColor === 'brick'" class="selected" /></div>
       </div>
