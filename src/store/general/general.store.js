@@ -22,7 +22,7 @@ function initialState() {
       sapphire: ["#05C7F2", "#0468BF", "#0455BF", "#023059", "#011126"],
       // PURPLE
       amethyst: ["#D4B4D9", "#B988BF", "#7D458C", "#532259"],
-      purpleTourmaline: ["#A49CD9", "#9A6CD9", "#3C038C", "#6204BF", "#1D0259"],
+      alexandrite: ["#67DAC9", "#DD53A3", "#812170", "#C2B6FD", "#35758C"],
       // PINK
       roseQuartz: ["#F2F2F2", "#F2BDBD", "#F2B3BF", "#F28D8D", "#F2808A"],
       tourmaline: ["#73672F", "#F2F2F2", "#BF959D", "#BF3F6E", "#A63856"],
@@ -42,12 +42,19 @@ function initialState() {
       bronzite: ["#BF7E45", "#A66B49", "#8C5E4D", "#592C22"],
       brick: ["#BF814B", "#8C4C27", "#A64F03", "#401E01", "#260F01"],
     },
+    currentColor: '',
   };
 }
 
 const general = {
   namespaced: true,
   state: initialState,
+
+  getters: {
+    currentColor: (state) => {
+      return state.currentColor
+    },
+  },
 
   mutations: {
     setBackgroundColor(state, color = "emerald") {
@@ -61,6 +68,7 @@ const general = {
         height: document.documentElement.clientHeight,
       });
       document.body.appendChild(pattern.toCanvas());
+      state.currentColor = color
     },
   },
 };

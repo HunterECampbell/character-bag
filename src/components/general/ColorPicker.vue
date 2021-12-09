@@ -1,199 +1,200 @@
 <template>
   <section class="color-picker-component">
     <div class="color-div-area">
-      <p class="color-div-label one-line-label">Jasper</p>
+      <p class="color-div-label one-line-label">{{ $t('settings.colors.jasper') }}</p>
       <div
         id="jasper"
         class="color-div"
         @click="setBackgroundColor('jasper')"
-      />
+      ><div v-if="currentColor === 'jasper'" class="selected" /></div>
     </div>
       <div class="color-div-area">
-        <p class="color-div-label one-line-label">Ruby</p>
+        <p class="color-div-label one-line-label">{{ $t('settings.colors.ruby') }}</p>
         <div
           id="ruby"
           class="color-div"
           @click="setBackgroundColor('ruby')"
-        />
+      ><div v-if="currentColor === 'ruby'" class="selected" /></div>
       </div>
 
       <div class="color-div-area">
-        <p class="color-div-label one-line-label">Amber</p>
+        <p class="color-div-label one-line-label">{{ $t('settings.colors.amber') }}</p>
         <div
           id="amber"
           class="color-div"
           @click="setBackgroundColor('amber')"
-        />
+      ><div v-if="currentColor === 'amber'" class="selected" /></div>
       </div>
       <div class="color-div-area">
-        <p class="color-div-label one-line-label">Carnelian</p>
+        <p class="color-div-label one-line-label">{{ $t('settings.colors.carnelian') }}</p>
         <div
           id="carnelian"
           class="color-div"
           @click="setBackgroundColor('carnelian')"
-        />
+      ><div v-if="currentColor === 'carnelian'" class="selected" /></div>
       </div>
       <div class="color-div-area">
-        <p class="color-div-label">Dissonant Diamond</p>
+        <p class="color-div-label">{{ $t('settings.colors.dissonant_diamond') }}</p>
         <div
           id="dissonant-diamond"
           class="color-div"
           @click="setBackgroundColor('dissonantDiamond')"
-        />
+      ><div v-if="currentColor === 'dissonantDiamond'" class="selected" /></div>
       </div>
 
       <div class="color-div-area">
-        <p class="color-div-label one-line-label">Agate</p>
+        <p class="color-div-label one-line-label">{{ $t('settings.colors.agate') }}</p>
         <div
           id="agate"
           class="color-div"
           @click="setBackgroundColor('agate')"
-        />
+      ><div v-if="currentColor === 'agate'" class="selected" /></div>
       </div>
       <div class="color-div-area">
-        <p class="color-div-label">Citrine Amethyst</p>
+        <p class="color-div-label">{{ $t('settings.colors.citrine_amethyst') }}</p>
         <div
           id="citrine-amethyst"
           class="color-div"
           @click="setBackgroundColor('citrineAmethyst')"
-        />
+      ><div v-if="currentColor === 'citrineAmethyst'" class="selected" /></div>
       </div>
 
       <div class="color-div-area">
-        <p class="color-div-label one-line-label">Emerald</p>
+        <p class="color-div-label one-line-label">{{ $t('settings.colors.emerald') }}</p>
         <div
           id="emerald"
           class="color-div"
           @click="setBackgroundColor('emerald')"
-        />
+      ><div v-if="currentColor === 'emerald'" class="selected" /></div>
       </div>
       <div class="color-div-area">
-        <p class="color-div-label one-line-label">Opal</p>
+        <p class="color-div-label one-line-label">{{ $t('settings.colors.opal') }}</p>
         <div
           id="opal"
           class="color-div"
           @click="setBackgroundColor('opal')"
-        />
+      ><div v-if="currentColor === 'opal'" class="selected" /></div>
       </div>
 
       <div class="color-div-area">
-        <p class="color-div-label one-line-label">Blue Topaz</p>
+        <p class="color-div-label one-line-label">{{ $t('settings.colors.blue_topaz') }}</p>
         <div
           id="blue-topaz"
           class="color-div"
           @click="setBackgroundColor('blueTopaz')"
-        />
+      ><div v-if="currentColor === 'blueTopaz'" class="selected" /></div>
       </div>
       <div class="color-div-area">
-        <p class="color-div-label one-line-label">Lapis Lazuli</p>
+        <p class="color-div-label one-line-label">{{ $t('settings.colors.lapis_lazuli') }}</p>
         <div
           id="lapis-lazuli"
           class="color-div"
           @click="setBackgroundColor('lapisLazuli')"
-        />
+      ><div v-if="currentColor === 'lapisLazuli'" class="selected" /></div>
       </div>
       <div class="color-div-area">
-        <p class="color-div-label one-line-label">Sapphire</p>
+        <p class="color-div-label one-line-label">{{ $t('settings.colors.sapphire') }}</p>
         <div
           id="sapphire"
           class="color-div"
           @click="setBackgroundColor('sapphire')"
-        />
+      ><div v-if="currentColor === 'sapphire'" class="selected" /></div>
       </div>
 
       <div class="color-div-area">
-        <p class="color-div-label one-line-label">Amethyst</p>
+        <p class="color-div-label one-line-label">{{ $t('settings.colors.amethyst') }}</p>
         <div
           id="amethyst"
           class="color-div"
           @click="setBackgroundColor('amethyst')"
-        />
+      ><div v-if="currentColor === 'amethyst'" class="selected" /></div>
       </div>
       <div class="color-div-area">
-        <p class="color-div-label">Purple Tourmaline</p>
+        <p class="color-div-label one-line-label">{{ $t('settings.colors.alexandrite') }}</p>
         <div
-          id="purple-tourmaline"
+          id="alexandrite"
           class="color-div"
-          @click="setBackgroundColor('purpleTourmaline')"
-        />
+          @click="setBackgroundColor('alexandrite')"
+      ><div v-if="currentColor === 'alexandrite'" class="selected" /></div>
       </div>
 
       <div class="color-div-area">
-        <p class="color-div-label">Rose Quartz</p>
+        <p class="color-div-label">{{ $t('settings.colors.rose_quartz') }}</p>
         <div
           id="rose-quartz"
           class="color-div"
           @click="setBackgroundColor('roseQuartz')"
-        />
+      ><div v-if="currentColor === 'roseQuartz'" class="selected" /></div>
       </div>
       <div class="color-div-area">
-        <p class="color-div-label one-line-label">Tourmaline</p>
+        <p class="color-div-label one-line-label">{{ $t('settings.colors.tourmaline') }}</p>
         <div
           id="tourmaline"
           class="color-div"
           @click="setBackgroundColor('tourmaline')"
-        />
+      ><div v-if="currentColor === 'tourmaline'" class="selected" /></div>
       </div>
 
       <div class="color-div-area">
-        <p class="color-div-label one-line-label">Granite</p>
+        <p class="color-div-label one-line-label">{{ $t('settings.colors.granite') }}</p>
         <div
           id="granite"
           class="color-div"
           @click="setBackgroundColor('granite')"
-        />
+      ><div v-if="currentColor === 'granite'" class="selected" /></div>
       </div>
       <div class="color-div-area">
-        <p class="color-div-label one-line-label">Moonstone</p>
+        <p class="color-div-label one-line-label">{{ $t('settings.colors.moonstone') }}</p>
         <div
           id="moonstone"
           class="color-div"
           @click="setBackgroundColor('moonstone')"
-        />
+      ><div v-if="currentColor === 'moonstone'" class="selected" /></div>
       </div>
 
       <div class="color-div-area">
-        <p class="color-div-label">Crystallized Lava Rock</p>
+        <p class="color-div-label">{{ $t('settings.colors.crystallized_lava_rock') }}</p>
         <div
           id="crystallized-lava-rock"
           class="color-div"
           @click="setBackgroundColor('crystallizedLavaRock')"
-        />
+      ><div v-if="currentColor === 'crystallizedLavaRock'" class="selected" /></div>
       </div>
       <div class="color-div-area">
-        <p class="color-div-label one-line-label">Onyx</p>
+        <p class="color-div-label one-line-label">{{ $t('settings.colors.onyx') }}</p>
         <div
           id="onyx"
           class="color-div"
           @click="setBackgroundColor('onyx')"
-        />
+      ><div v-if="currentColor === 'onyx'" class="selected" /></div>
       </div>
 
       <div class="color-div-area">
-        <p class="color-div-label one-line-label">Bronzite</p>
+        <p class="color-div-label one-line-label">{{ $t('settings.colors.bronzite') }}</p>
         <div
           id="bronzite"
           class="color-div"
           @click="setBackgroundColor('bronzite')"
-        />
+      ><div v-if="currentColor === 'bronzite'" class="selected" /></div>
       </div>
       <div class="color-div-area">
-        <p class="color-div-label one-line-label">Brick</p>
+        <p class="color-div-label one-line-label">{{ $t('settings.colors.brick') }}</p>
         <div
           id="brick"
           class="color-div"
           @click="setBackgroundColor('brick')"
-        />
+      ><div v-if="currentColor === 'brick'" class="selected" /></div>
       </div>
   </section>
 </template>
 
 <script>
-import { mapMutations, mapState } from "vuex";
+import { mapGetters, mapMutations, mapState } from "vuex";
 
 export default {
   name: "ColorPicker",
   computed: {
+    ...mapGetters("general", ["currentColor"]),
     ...mapState("general", ["colorArrays"]),
   },
   methods: {
@@ -220,12 +221,23 @@ export default {
     .color-div {
       height: 100px;
       width: 100px;
-      border-radius: 50% !important;
+      border-radius: 50%;
       cursor: pointer;
       transition-duration: 0.3s;
+      display: flex;
+      justify-content: center;
+      align-items: center;
 
       &:hover {
         box-shadow: 2px 3px 5px 0 rgba(0, 0, 0, 0.3);
+      }
+
+      .selected {
+        height: 50px;
+        width: 50px;
+        border-radius: 50%;
+        background: white;
+        opacity: 0.6;
       }
     }
 
@@ -372,15 +384,8 @@ export default {
       #532259
     );
   }
-  #purple-tourmaline {
-    background: linear-gradient(
-      to bottom right,
-      #a49cd9,
-      #9a6cd9,
-      #3c038c,
-      #6204bf,
-      #1d0259
-    );
+  #alexandrite {
+    background: linear-gradient(to bottom right, #67DAC9, #DD53A3, #812170, #C2B6FD, #35758C);
   }
 
   #rose-quartz {
