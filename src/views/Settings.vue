@@ -30,10 +30,17 @@ export default {
   padding: 48px 0;
   justify-content: center;
   align-items: center;
+  overflow: none;
+
+  .card-header {
+    padding-bottom: 0;
+  }
 
   #settings-area {
     display: flex;
     width: 80%;
+    height: 80%;
+    overflow: auto;
   }
 }
 </style>
