@@ -42,7 +42,7 @@ function initialState() {
       bronzite: ["#BF7E45", "#A66B49", "#8C5E4D", "#592C22"],
       brick: ["#BF814B", "#8C4C27", "#A64F03", "#401E01", "#260F01"],
     },
-    currentColor: '',
+    currentColor: "",
   };
 }
 
@@ -52,23 +52,31 @@ const general = {
 
   getters: {
     currentColor: (state) => {
-      return state.currentColor
+      return state.currentColor;
     },
   },
 
   mutations: {
-    setBackgroundColor(state, color = "emerald") {
-      const pattern = trianglify({
-        cellSize: 125,
-        variance: 0.75,
-        xColors: state.colorArrays[color]
-          ? state.colorArrays[color]
-          : state.colorArrays.emerald,
-        width: document.documentElement.clientWidth,
-        height: document.documentElement.clientHeight,
-      });
-      document.body.appendChild(pattern.toCanvas());
-      state.currentColor = color
+    setBackgroundColor(state, args = { color: "emerald", testing: false }) {
+      if (!args.testing) {
+        const pattern = trianglify({
+          cellSize: 125,
+          variance: 0.75,
+          xColors: state.colorArrays[args.color ?? "emerald"]
+            ? state.colorArrays[args.color ?? "emerald"]
+            : state.colorArrays.emerald,
+          width:
+            document.documentElement.clientWidth > 0
+              ? document.documentElement.clientWidth
+              : 1920,
+          height:
+            document.documentElement.clientHeight > 0
+              ? document.documentElement.clientHeight
+              : 1080,
+        });
+        document.body.appendChild(pattern.toCanvas());
+      }
+      state.currentColor = args.color ?? "emerald";
     },
   },
 };

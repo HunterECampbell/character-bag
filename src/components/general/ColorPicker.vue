@@ -1,234 +1,502 @@
 <template>
   <section class="color-picker-component">
     <div class="color-div-area">
-      <p class="color-div-label one-line-label">{{ $t('settings.colors.jasper') }}</p>
+      <p class="color-div-label one-line-label">
+        {{ $t("settings.colors.jasper") }}
+      </p>
       <div
         id="jasper"
         class="color-div"
         tabindex="0"
-        @keydown.enter="setBackgroundColor('jasper')"
-        @click="setBackgroundColor('jasper')"
-      ><div v-if="currentColor === 'jasper'" class="selected" /></div>
+        @keydown.enter="
+          setBackgroundColor({ testing: $event.testing, color: 'jasper' })
+        "
+        @click="
+          setBackgroundColor({ testing: $event.testing, color: 'jasper' })
+        "
+      >
+        <div
+          v-if="currentColor === 'jasper'"
+          id="jasper-selected"
+          class="selected"
+        />
+      </div>
     </div>
-      <div class="color-div-area">
-        <p class="color-div-label one-line-label">{{ $t('settings.colors.ruby') }}</p>
-        <div
-          id="ruby"
-          class="color-div"
+    <div class="color-div-area">
+      <p class="color-div-label one-line-label">
+        {{ $t("settings.colors.ruby") }}
+      </p>
+      <div
+        id="ruby"
+        class="color-div"
         tabindex="0"
-        @keydown.enter="setBackgroundColor('ruby')"
-          @click="setBackgroundColor('ruby')"
-      ><div v-if="currentColor === 'ruby'" class="selected" /></div>
+        @keydown.enter="
+          setBackgroundColor({ testing: $event.testing, color: 'ruby' })
+        "
+        @click="setBackgroundColor({ testing: $event.testing, color: 'ruby' })"
+      >
+        <div
+          v-if="currentColor === 'ruby'"
+          id="ruby-selected"
+          class="selected"
+        />
       </div>
+    </div>
 
-      <div class="color-div-area">
-        <p class="color-div-label one-line-label">{{ $t('settings.colors.amber') }}</p>
-        <div
-          id="amber"
-          class="color-div"
+    <div class="color-div-area">
+      <p class="color-div-label one-line-label">
+        {{ $t("settings.colors.amber") }}
+      </p>
+      <div
+        id="amber"
+        class="color-div"
         tabindex="0"
-        @keydown.enter="setBackgroundColor('amber')"
-          @click="setBackgroundColor('amber')"
-      ><div v-if="currentColor === 'amber'" class="selected" /></div>
-      </div>
-      <div class="color-div-area">
-        <p class="color-div-label one-line-label">{{ $t('settings.colors.carnelian') }}</p>
+        @keydown.enter="
+          setBackgroundColor({ testing: $event.testing, color: 'amber' })
+        "
+        @click="setBackgroundColor({ testing: $event.testing, color: 'amber' })"
+      >
         <div
-          id="carnelian"
-          class="color-div"
-        tabindex="0"
-        @keydown.enter="setBackgroundColor('carnelian')"
-          @click="setBackgroundColor('carnelian')"
-      ><div v-if="currentColor === 'carnelian'" class="selected" /></div>
+          v-if="currentColor === 'amber'"
+          id="amber-selected"
+          class="selected"
+        />
       </div>
-      <div class="color-div-area">
-        <p class="color-div-label">{{ $t('settings.colors.dissonant_diamond') }}</p>
+    </div>
+    <div class="color-div-area">
+      <p class="color-div-label one-line-label">
+        {{ $t("settings.colors.carnelian") }}
+      </p>
+      <div
+        id="carnelian"
+        class="color-div"
+        tabindex="0"
+        @keydown.enter="
+          setBackgroundColor({ testing: $event.testing, color: 'carnelian' })
+        "
+        @click="
+          setBackgroundColor({ testing: $event.testing, color: 'carnelian' })
+        "
+      >
         <div
-          id="dissonant-diamond"
-          class="color-div"
-        tabindex="0"
-        @keydown.enter="setBackgroundColor('dissonantDiamond')"
-          @click="setBackgroundColor('dissonantDiamond')"
-      ><div v-if="currentColor === 'dissonantDiamond'" class="selected" /></div>
+          v-if="currentColor === 'carnelian'"
+          id="carnelian-selected"
+          class="selected"
+        />
       </div>
+    </div>
+    <div class="color-div-area">
+      <p class="color-div-label">
+        {{ $t("settings.colors.dissonant_diamond") }}
+      </p>
+      <div
+        id="dissonant-diamond"
+        class="color-div"
+        tabindex="0"
+        @keydown.enter="
+          setBackgroundColor({
+            testing: $event.testing,
+            color: 'dissonantDiamond',
+          })
+        "
+        @click="
+          setBackgroundColor({
+            testing: $event.testing,
+            color: 'dissonantDiamond',
+          })
+        "
+      >
+        <div
+          v-if="currentColor === 'dissonantDiamond'"
+          id="dissonant-diamond-selected"
+          class="selected"
+        />
+      </div>
+    </div>
 
-      <div class="color-div-area">
-        <p class="color-div-label one-line-label">{{ $t('settings.colors.agate') }}</p>
-        <div
-          id="agate"
-          class="color-div"
+    <div class="color-div-area">
+      <p class="color-div-label one-line-label">
+        {{ $t("settings.colors.agate") }}
+      </p>
+      <div
+        id="agate"
+        class="color-div"
         tabindex="0"
-        @keydown.enter="setBackgroundColor('agate')"
-          @click="setBackgroundColor('agate')"
-      ><div v-if="currentColor === 'agate'" class="selected" /></div>
-      </div>
-      <div class="color-div-area">
-        <p class="color-div-label">{{ $t('settings.colors.citrine_amethyst') }}</p>
+        @keydown.enter="
+          setBackgroundColor({ testing: $event.testing, color: 'agate' })
+        "
+        @click="setBackgroundColor({ testing: $event.testing, color: 'agate' })"
+      >
         <div
-          id="citrine-amethyst"
-          class="color-div"
-        tabindex="0"
-        @keydown.enter="setBackgroundColor('citrineAmethyst')"
-          @click="setBackgroundColor('citrineAmethyst')"
-      ><div v-if="currentColor === 'citrineAmethyst'" class="selected" /></div>
+          v-if="currentColor === 'agate'"
+          id="agate-selected"
+          class="selected"
+        />
       </div>
+    </div>
+    <div class="color-div-area">
+      <p class="color-div-label">
+        {{ $t("settings.colors.citrine_amethyst") }}
+      </p>
+      <div
+        id="citrine-amethyst"
+        class="color-div"
+        tabindex="0"
+        @keydown.enter="
+          setBackgroundColor({
+            testing: $event.testing,
+            color: 'citrineAmethyst',
+          })
+        "
+        @click="
+          setBackgroundColor({
+            testing: $event.testing,
+            color: 'citrineAmethyst',
+          })
+        "
+      >
+        <div
+          v-if="currentColor === 'citrineAmethyst'"
+          id="citrine-amethyst-selected"
+          class="selected"
+        />
+      </div>
+    </div>
 
-      <div class="color-div-area">
-        <p class="color-div-label one-line-label">{{ $t('settings.colors.emerald') }}</p>
-        <div
-          id="emerald"
-          class="color-div"
+    <div class="color-div-area">
+      <p class="color-div-label one-line-label">
+        {{ $t("settings.colors.emerald") }}
+      </p>
+      <div
+        id="emerald"
+        class="color-div"
         tabindex="0"
-        @keydown.enter="setBackgroundColor('emerald')"
-          @click="setBackgroundColor('emerald')"
-      ><div v-if="currentColor === 'emerald'" class="selected" /></div>
-      </div>
-      <div class="color-div-area">
-        <p class="color-div-label one-line-label">{{ $t('settings.colors.opal') }}</p>
+        @keydown.enter="
+          setBackgroundColor({ testing: $event.testing, color: 'emerald' })
+        "
+        @click="
+          setBackgroundColor({ testing: $event.testing, color: 'emerald' })
+        "
+      >
         <div
-          id="opal"
-          class="color-div"
-        tabindex="0"
-        @keydown.enter="setBackgroundColor('opal')"
-          @click="setBackgroundColor('opal')"
-      ><div v-if="currentColor === 'opal'" class="selected" /></div>
+          v-if="currentColor === 'emerald'"
+          id="emerald-selected"
+          class="selected"
+        />
       </div>
+    </div>
+    <div class="color-div-area">
+      <p class="color-div-label one-line-label">
+        {{ $t("settings.colors.opal") }}
+      </p>
+      <div
+        id="opal"
+        class="color-div"
+        tabindex="0"
+        @keydown.enter="
+          setBackgroundColor({ testing: $event.testing, color: 'opal' })
+        "
+        @click="setBackgroundColor({ testing: $event.testing, color: 'opal' })"
+      >
+        <div
+          v-if="currentColor === 'opal'"
+          id="opal-selected"
+          class="selected"
+        />
+      </div>
+    </div>
 
-      <div class="color-div-area">
-        <p class="color-div-label one-line-label">{{ $t('settings.colors.blue_topaz') }}</p>
-        <div
-          id="blue-topaz"
-          class="color-div"
+    <div class="color-div-area">
+      <p class="color-div-label one-line-label">
+        {{ $t("settings.colors.blue_topaz") }}
+      </p>
+      <div
+        id="blue-topaz"
+        class="color-div"
         tabindex="0"
-        @keydown.enter="setBackgroundColor('blueTopaz')"
-          @click="setBackgroundColor('blueTopaz')"
-      ><div v-if="currentColor === 'blueTopaz'" class="selected" /></div>
-      </div>
-      <div class="color-div-area">
-        <p class="color-div-label one-line-label">{{ $t('settings.colors.lapis_lazuli') }}</p>
+        @keydown.enter="
+          setBackgroundColor({ testing: $event.testing, color: 'blueTopaz' })
+        "
+        @click="
+          setBackgroundColor({ testing: $event.testing, color: 'blueTopaz' })
+        "
+      >
         <div
-          id="lapis-lazuli"
-          class="color-div"
-        tabindex="0"
-        @keydown.enter="setBackgroundColor('lapisLazuli')"
-          @click="setBackgroundColor('lapisLazuli')"
-      ><div v-if="currentColor === 'lapisLazuli'" class="selected" /></div>
+          v-if="currentColor === 'blueTopaz'"
+          id="blue-topaz-selected"
+          class="selected"
+        />
       </div>
-      <div class="color-div-area">
-        <p class="color-div-label one-line-label">{{ $t('settings.colors.sapphire') }}</p>
+    </div>
+    <div class="color-div-area">
+      <p class="color-div-label one-line-label">
+        {{ $t("settings.colors.lapis_lazuli") }}
+      </p>
+      <div
+        id="lapis-lazuli"
+        class="color-div"
+        tabindex="0"
+        @keydown.enter="
+          setBackgroundColor({ testing: $event.testing, color: 'lapisLazuli' })
+        "
+        @click="
+          setBackgroundColor({ testing: $event.testing, color: 'lapisLazuli' })
+        "
+      >
         <div
-          id="sapphire"
-          class="color-div"
-        tabindex="0"
-        @keydown.enter="setBackgroundColor('sapphire')"
-          @click="setBackgroundColor('sapphire')"
-      ><div v-if="currentColor === 'sapphire'" class="selected" /></div>
+          v-if="currentColor === 'lapisLazuli'"
+          id="lapis-lazuli-selected"
+          class="selected"
+        />
       </div>
+    </div>
+    <div class="color-div-area">
+      <p class="color-div-label one-line-label">
+        {{ $t("settings.colors.sapphire") }}
+      </p>
+      <div
+        id="sapphire"
+        class="color-div"
+        tabindex="0"
+        @keydown.enter="
+          setBackgroundColor({ testing: $event.testing, color: 'sapphire' })
+        "
+        @click="
+          setBackgroundColor({ testing: $event.testing, color: 'sapphire' })
+        "
+      >
+        <div
+          v-if="currentColor === 'sapphire'"
+          id="sapphire-selected"
+          class="selected"
+        />
+      </div>
+    </div>
 
-      <div class="color-div-area">
-        <p class="color-div-label one-line-label">{{ $t('settings.colors.amethyst') }}</p>
-        <div
-          id="amethyst"
-          class="color-div"
+    <div class="color-div-area">
+      <p class="color-div-label one-line-label">
+        {{ $t("settings.colors.amethyst") }}
+      </p>
+      <div
+        id="amethyst"
+        class="color-div"
         tabindex="0"
-        @keydown.enter="setBackgroundColor('amethyst')"
-          @click="setBackgroundColor('amethyst')"
-      ><div v-if="currentColor === 'amethyst'" class="selected" /></div>
-      </div>
-      <div class="color-div-area">
-        <p class="color-div-label one-line-label">{{ $t('settings.colors.alexandrite') }}</p>
+        @keydown.enter="
+          setBackgroundColor({ testing: $event.testing, color: 'amethyst' })
+        "
+        @click="
+          setBackgroundColor({ testing: $event.testing, color: 'amethyst' })
+        "
+      >
         <div
-          id="alexandrite"
-          class="color-div"
-        tabindex="0"
-        @keydown.enter="setBackgroundColor('alexandrite')"
-          @click="setBackgroundColor('alexandrite')"
-      ><div v-if="currentColor === 'alexandrite'" class="selected" /></div>
+          v-if="currentColor === 'amethyst'"
+          id="amethyst-selected"
+          class="selected"
+        />
       </div>
+    </div>
+    <div class="color-div-area">
+      <p class="color-div-label one-line-label">
+        {{ $t("settings.colors.alexandrite") }}
+      </p>
+      <div
+        id="alexandrite"
+        class="color-div"
+        tabindex="0"
+        @keydown.enter="
+          setBackgroundColor({ testing: $event.testing, color: 'alexandrite' })
+        "
+        @click="
+          setBackgroundColor({ testing: $event.testing, color: 'alexandrite' })
+        "
+      >
+        <div
+          v-if="currentColor === 'alexandrite'"
+          id="alexandrite-selected"
+          class="selected"
+        />
+      </div>
+    </div>
 
-      <div class="color-div-area">
-        <p class="color-div-label">{{ $t('settings.colors.rose_quartz') }}</p>
-        <div
-          id="rose-quartz"
-          class="color-div"
+    <div class="color-div-area">
+      <p class="color-div-label">{{ $t("settings.colors.rose_quartz") }}</p>
+      <div
+        id="rose-quartz"
+        class="color-div"
         tabindex="0"
-        @keydown.enter="setBackgroundColor('roseQuartz')"
-          @click="setBackgroundColor('roseQuartz')"
-      ><div v-if="currentColor === 'roseQuartz'" class="selected" /></div>
-      </div>
-      <div class="color-div-area">
-        <p class="color-div-label one-line-label">{{ $t('settings.colors.tourmaline') }}</p>
+        @keydown.enter="
+          setBackgroundColor({ testing: $event.testing, color: 'roseQuartz' })
+        "
+        @click="
+          setBackgroundColor({ testing: $event.testing, color: 'roseQuartz' })
+        "
+      >
         <div
-          id="tourmaline"
-          class="color-div"
-        tabindex="0"
-        @keydown.enter="setBackgroundColor('tourmaline')"
-          @click="setBackgroundColor('tourmaline')"
-      ><div v-if="currentColor === 'tourmaline'" class="selected" /></div>
+          v-if="currentColor === 'roseQuartz'"
+          id="rose-quartz-selected"
+          class="selected"
+        />
       </div>
+    </div>
+    <div class="color-div-area">
+      <p class="color-div-label one-line-label">
+        {{ $t("settings.colors.tourmaline") }}
+      </p>
+      <div
+        id="tourmaline"
+        class="color-div"
+        tabindex="0"
+        @keydown.enter="
+          setBackgroundColor({ testing: $event.testing, color: 'tourmaline' })
+        "
+        @click="
+          setBackgroundColor({ testing: $event.testing, color: 'tourmaline' })
+        "
+      >
+        <div
+          v-if="currentColor === 'tourmaline'"
+          id="tourmaline-selected"
+          class="selected"
+        />
+      </div>
+    </div>
 
-      <div class="color-div-area">
-        <p class="color-div-label one-line-label">{{ $t('settings.colors.granite') }}</p>
-        <div
-          id="granite"
-          class="color-div"
+    <div class="color-div-area">
+      <p class="color-div-label one-line-label">
+        {{ $t("settings.colors.granite") }}
+      </p>
+      <div
+        id="granite"
+        class="color-div"
         tabindex="0"
-        @keydown.enter="setBackgroundColor('granite')"
-          @click="setBackgroundColor('granite')"
-      ><div v-if="currentColor === 'granite'" class="selected" /></div>
-      </div>
-      <div class="color-div-area">
-        <p class="color-div-label one-line-label">{{ $t('settings.colors.moonstone') }}</p>
+        @keydown.enter="
+          setBackgroundColor({ testing: $event.testing, color: 'granite' })
+        "
+        @click="
+          setBackgroundColor({ testing: $event.testing, color: 'granite' })
+        "
+      >
         <div
-          id="moonstone"
-          class="color-div"
-        tabindex="0"
-        @keydown.enter="setBackgroundColor('moonstone')"
-          @click="setBackgroundColor('moonstone')"
-      ><div v-if="currentColor === 'moonstone'" class="selected" /></div>
+          v-if="currentColor === 'granite'"
+          id="granite-selected"
+          class="selected"
+        />
       </div>
+    </div>
+    <div class="color-div-area">
+      <p class="color-div-label one-line-label">
+        {{ $t("settings.colors.moonstone") }}
+      </p>
+      <div
+        id="moonstone"
+        class="color-div"
+        tabindex="0"
+        @keydown.enter="
+          setBackgroundColor({ testing: $event.testing, color: 'moonstone' })
+        "
+        @click="
+          setBackgroundColor({ testing: $event.testing, color: 'moonstone' })
+        "
+      >
+        <div
+          v-if="currentColor === 'moonstone'"
+          id="moonstone-selected"
+          class="selected"
+        />
+      </div>
+    </div>
 
-      <div class="color-div-area">
-        <p class="color-div-label">{{ $t('settings.colors.crystallized_lava_rock') }}</p>
-        <div
-          id="crystallized-lava-rock"
-          class="color-div"
+    <div class="color-div-area">
+      <p class="color-div-label">
+        {{ $t("settings.colors.crystallized_lava_rock") }}
+      </p>
+      <div
+        id="crystallized-lava-rock"
+        class="color-div"
         tabindex="0"
-        @keydown.enter="setBackgroundColor('crystallizedLavaRock')"
-          @click="setBackgroundColor('crystallizedLavaRock')"
-      ><div v-if="currentColor === 'crystallizedLavaRock'" class="selected" /></div>
-      </div>
-      <div class="color-div-area">
-        <p class="color-div-label one-line-label">{{ $t('settings.colors.onyx') }}</p>
+        @keydown.enter="
+          setBackgroundColor({
+            testing: $event.testing,
+            color: 'crystallizedLavaRock',
+          })
+        "
+        @click="
+          setBackgroundColor({
+            testing: $event.testing,
+            color: 'crystallizedLavaRock',
+          })
+        "
+      >
         <div
-          id="onyx"
-          class="color-div"
-        tabindex="0"
-        @keydown.enter="setBackgroundColor('onyx')"
-          @click="setBackgroundColor('onyx')"
-      ><div v-if="currentColor === 'onyx'" class="selected" /></div>
+          v-if="currentColor === 'crystallizedLavaRock'"
+          id="crystallized-lava-rock-selected"
+          class="selected"
+        />
       </div>
+    </div>
+    <div class="color-div-area">
+      <p class="color-div-label one-line-label">
+        {{ $t("settings.colors.onyx") }}
+      </p>
+      <div
+        id="onyx"
+        class="color-div"
+        tabindex="0"
+        @keydown.enter="
+          setBackgroundColor({ testing: $event.testing, color: 'onyx' })
+        "
+        @click="setBackgroundColor({ testing: $event.testing, color: 'onyx' })"
+      >
+        <div
+          v-if="currentColor === 'onyx'"
+          id="onyx-selected"
+          class="selected"
+        />
+      </div>
+    </div>
 
-      <div class="color-div-area">
-        <p class="color-div-label one-line-label">{{ $t('settings.colors.bronzite') }}</p>
-        <div
-          id="bronzite"
-          class="color-div"
+    <div class="color-div-area">
+      <p class="color-div-label one-line-label">
+        {{ $t("settings.colors.bronzite") }}
+      </p>
+      <div
+        id="bronzite"
+        class="color-div"
         tabindex="0"
-        @keydown.enter="setBackgroundColor('bronzite')"
-          @click="setBackgroundColor('bronzite')"
-      ><div v-if="currentColor === 'bronzite'" class="selected" /></div>
-      </div>
-      <div class="color-div-area">
-        <p class="color-div-label one-line-label">{{ $t('settings.colors.brick') }}</p>
+        @keydown.enter="
+          setBackgroundColor({ testing: $event.testing, color: 'bronzite' })
+        "
+        @click="
+          setBackgroundColor({ testing: $event.testing, color: 'bronzite' })
+        "
+      >
         <div
-          id="brick"
-          class="color-div"
-        tabindex="0"
-        @keydown.enter="setBackgroundColor('brick')"
-          @click="setBackgroundColor('brick')"
-      ><div v-if="currentColor === 'brick'" class="selected" /></div>
+          v-if="currentColor === 'bronzite'"
+          id="bronzite-selected"
+          class="selected"
+        />
       </div>
+    </div>
+    <div class="color-div-area">
+      <p class="color-div-label one-line-label">
+        {{ $t("settings.colors.brick") }}
+      </p>
+      <div
+        id="brick"
+        class="color-div"
+        tabindex="0"
+        @keydown.enter="
+          setBackgroundColor({ testing: $event.testing, color: 'brick' })
+        "
+        @click="setBackgroundColor({ testing: $event.testing, color: 'brick' })"
+      >
+        <div
+          v-if="currentColor === 'brick'"
+          id="brick-selected"
+          class="selected"
+        />
+      </div>
+    </div>
   </section>
 </template>
 
@@ -429,7 +697,14 @@ export default {
     );
   }
   #alexandrite {
-    background: linear-gradient(to bottom right, #67DAC9, #DD53A3, #812170, #C2B6FD, #35758C);
+    background: linear-gradient(
+      to bottom right,
+      #67dac9,
+      #dd53a3,
+      #812170,
+      #c2b6fd,
+      #35758c
+    );
   }
 
   #rose-quartz {

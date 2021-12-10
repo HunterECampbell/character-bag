@@ -51,7 +51,8 @@ export default {
   },
   methods: {
     routeTo(routeName) {
-      if (this.$route.name !== routeName) this.$router.push({ name: routeName });
+      if (this.$route.name !== routeName)
+        this.$router.push({ name: routeName });
       else window.location.reload();
     },
   },
