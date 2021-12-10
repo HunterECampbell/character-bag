@@ -98,4 +98,6 @@ describe("Header Component", () => {
     await wrapper.vm.$nextTick();
     expect(wrapper.vm.$route.path).toBe("/");
   });
+
+  // TODO: Test for settings page
 });

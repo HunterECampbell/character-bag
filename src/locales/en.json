@@ -69,5 +69,34 @@
       "username_and_password_not_matching": "Password must NOT match username or email.",
       "passwords_match": "Passwords must match."
     }
+  },
+  "settings": {
+    "headers": {
+      "color_picker": "Color Theme"
+    },
+    "colors": {
+      "jasper": "Jasper",
+      "ruby": "Ruby",
+      "amber": "Amber",
+      "carnelian": "Carnelian",
+      "dissonant_diamond": "Dissonant Diamond",
+      "agate": "Agate",
+      "citrine_amethyst": "Citrine Amethyst",
+      "emerald": "Emerald",
+      "opal": "Opal",
+      "blue_topaz": "Blue Topaz",
+      "lapis_lazuli": "Lapis Lazuli",
+      "sapphire": "Sapphire",
+      "amethyst": "Amethyst",
+      "alexandrite": "Alexandrite",
+      "rose_quartz": "Rose Quartz",
+      "tourmaline": "Tourmaline",
+      "granite": "Granite",
+      "moonstone": "Moonstone",
+      "crystallized_lava_rock": "Crystallized Lava Rock",
+      "onyx": "Onyx",
+      "bronzite": "Bronzite",
+      "brick": "Brick"
+    }
   }
 }

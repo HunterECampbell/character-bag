@@ -7,12 +7,19 @@
 </template>
 
 <script>
+import { mapMutations } from "vuex";
 import Header from "@/components/general/Header.vue";
 
 export default {
   name: "App",
   components: {
     Header,
+  },
+  created() {
+    this.setBackgroundColor();
+  },
+  methods: {
+    ...mapMutations("general", ["setBackgroundColor"]),
   },
 };
 </script>
