@@ -15,7 +15,7 @@
     </div>
 
     <div id="header-right">
-      <button
+      <!-- <button
         v-if="$route.path === '/'"
         id="header-sign-up-button"
         class="primary-button"
@@ -36,7 +36,7 @@
         @click="routeTo('Login')"
       >
         {{ $t("header.buttons.login") }}
-      </button>
+      </button> -->
     </div>
   </header>
 </template>

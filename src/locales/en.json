@@ -9,7 +9,7 @@
     }
   },
   "login": {
-    "header": "Login",
+    "header": "Welcome to Character Bag!",
     "inputs": {
       "username_or_email": "Username or Email",
       "password": "Password"
