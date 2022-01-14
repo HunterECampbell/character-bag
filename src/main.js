@@ -11,13 +11,14 @@ Vue.use(mdiVue, {
   icons: mdijs,
 });
 Vue.use(LoaderPlugin, {
-  client_id:
-    "593569014044-bdc9pd165l34k0vtgc1qul36ttl7t8q5.apps.googleusercontent.com",
+  client_id: process.env.VUE_APP_GOOGLE_CLIENT_ID,
 });
 
 Vue.GoogleAuth.then((auth2) => {
-  console.log(auth2.isSignedIn.get());
-  console.log(auth2.currentUser.get());
+  // console.log(auth2.isSignedIn.get());
+  const userInfo = auth2.currentUser.get();
+  store.commit("auth/setEmail", userInfo.su.ev);
+  store.commit("auth/setUsername", userInfo.su.qf);
 });
 
 Vue.config.productionTip = false;

@@ -1,8 +1,6 @@
 {
   "header": {
     "buttons": {
-      "sign_up": "Sign Up",
-      "login": "Login",
       "titles": {
         "logo": "Home Button"
       }
@@ -10,65 +8,7 @@
   },
   "login": {
     "header": "Welcome to Character Bag!",
-    "inputs": {
-      "username_or_email": "Username or Email",
-      "password": "Password"
-    },
-    "buttons": {
-      "forgot_password": "Forgot Password?",
-      "login": "Login",
-      "tooltips": {
-        "show_password": "Show Password",
-        "hide_password": "Hide Password"
-      }
-    }
-  },
-  "sign_up": {
-    "header": "Sign Up",
-    "inputs": {
-      "username": "Username",
-      "email": "Email",
-      "password": "Password",
-      "confirm_password": "Confirm Password"
-    },
-    "buttons": {
-      "sign_up": "Sign Up",
-      "tooltips": {
-        "show_password": "Show Password",
-        "hide_password": "Hide Password"
-      }
-    },
-    "validation": {
-      "8_characters": "Password must be at least eight (8) characters long.",
-      "1_special_character": "Password must contain one (1) special character.",
-      "1_number": "Password must contain one (1) number.",
-      "cased": "Password must contain an Uppercase and a Lowercase letter.",
-      "username_and_password_not_matching": "Password must NOT match username or email.",
-      "passwords_match": "Passwords must match.",
-      "valid_email": "Must use a valid email address."
-    }
-  },
-  "reset_password": {
-    "header": "Reset Password",
-    "inputs": {
-      "password": "New Password",
-      "confirm_password": "Confirm Password"
-    },
-    "buttons": {
-      "reset": "Reset Password",
-      "tooltips": {
-        "show_password": "Show Password",
-        "hide_password": "Hide Password"
-      }
-    },
-    "validation": {
-      "8_characters": "Password must be at least eight (8) characters long.",
-      "1_special_character": "Password must contain one (1) special character.",
-      "1_number": "Password must contain one (1) number.",
-      "cased": "Password must contain an Uppercase and a Lowercase letter.",
-      "username_and_password_not_matching": "Password must NOT match username or email.",
-      "passwords_match": "Passwords must match."
-    }
+    "subheader": "Keep track of all your D&D Characters in one place."
   },
   "settings": {
     "headers": {

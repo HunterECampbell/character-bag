@@ -2,6 +2,7 @@
   <div id="login-page" class="view">
     <section id="login-card" class="card">
       <h1 class="card-header">{{ $t("login.header") }}</h1>
+      <p class="subheader">{{ $t("login.subheader") }}</p>
       <BagLoginIcon id="bag-login-icon" />
       <GoogleLogin
         class="g-signin2"
@@ -27,8 +28,7 @@ export default {
   data() {
     return {
       googleAuthParams: {
-        client_id:
-          "593569014044-bdc9pd165l34k0vtgc1qul36ttl7t8q5.apps.googleusercontent.com",
+        client_id: process.env.VUE_APP_GOOGLE_CLIENT_ID,
       },
       googleRenderParams: {
         height: 48,
@@ -67,12 +67,21 @@ export default {
     flex-grow: 1;
     padding: 48px 32px;
 
+    .card-header {
+      padding-bottom: 0;
+    }
+
+    .subheader {
+      text-align: center;
+      font-size: 24px;
+      margin: 8px 0 0 0;
+    }
+
     #bag-login-icon {
-      margin: 0 auto;
+      margin: 32px auto;
     }
 
     .g-signin2 {
-      margin-top: 32px;
       font-size: 18px;
 
       .abcRioButton {
