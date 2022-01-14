@@ -1,16 +1,18 @@
 <template>
   <div id="login-page" class="view">
-    <section id="login-card" class="card">
-      <h1 class="card-header">{{ $t("login.header") }}</h1>
-      <p class="subheader">{{ $t("login.subheader") }}</p>
-      <BagLoginIcon id="bag-login-icon" />
-      <GoogleLogin
-        class="g-signin2"
-        :onSuccess="onSignIn"
-        :onFailure="onFailure"
-        :params="googleAuthParams"
-        :renderParams="googleRenderParams"
-      />
+    <section id="login-area">
+      <div id="login-card" class="card">
+        <h1 class="card-header">{{ $t("login.header") }}</h1>
+        <p class="subheader">{{ $t("login.subheader") }}</p>
+        <BagLoginIcon id="bag-login-icon" />
+        <GoogleLogin
+          class="g-signin2"
+          :onSuccess="onSignIn"
+          :onFailure="onFailure"
+          :params="googleAuthParams"
+          :renderParams="googleRenderParams"
+        />
+      </div>
     </section>
   </div>
 </template>
@@ -57,40 +59,42 @@ export default {
 @import "@/styles/index.scss";
 
 #login-page {
-  height: fit-content;
-  width: fit-content;
+  height: 100%;
   display: flex;
   justify-content: center;
-  margin: 64px auto;
 
-  #login-card {
-    flex-grow: 1;
-    padding: 48px 32px;
+  #login-area {
+    margin-top: 64px;
 
-    .card-header {
-      padding-bottom: 0;
-    }
+    #login-card {
+      flex-grow: 1;
+      padding: 48px 32px;
 
-    .subheader {
-      text-align: center;
-      font-size: 24px;
-      margin: 8px 0 0 0;
-    }
-
-    #bag-login-icon {
-      margin: 32px auto;
-    }
-
-    .g-signin2 {
-      font-size: 18px;
-
-      .abcRioButton {
-        margin: 0 auto;
-        border-radius: 8px;
+      .card-header {
+        padding-bottom: 0;
       }
 
-      .abcRioButtonContents {
-        font-size: 18px !important;
+      .subheader {
+        text-align: center;
+        font-size: 24px;
+        margin: 8px 0 0 0;
+      }
+
+      #bag-login-icon {
+        margin: 32px auto;
+      }
+
+      .g-signin2 {
+        font-size: 18px;
+
+        .abcRioButton {
+          margin: 0 auto;
+          border-radius: 8px;
+        }
+
+        .abcRioButtonContents {
+          font-size: 18px !important;
+        }
       }
     }
   }
