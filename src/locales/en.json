@@ -1,6 +1,7 @@
 {
   "header": {
     "buttons": {
+      "logout": "Logout",
       "titles": {
         "logo": "Home Button"
       }

@@ -1,6 +1,6 @@
 import Vue from "vue";
 import VueRouter from "vue-router";
-const { OAuth2Client } = require("google-auth-library");
+// const { OAuth2Client } = require("google-auth-library");
 
 import Login from "@/views/Login.vue";
 
@@ -33,24 +33,14 @@ const router = new VueRouter({
   routes,
 });
 
-const client = new OAuth2Client(process.env.VUE_APP_GOOGLE_CLIENT_ID);
-async function verify() {
-  try {
-    const ticket = await client.verifyIdToken({
-      idToken: localStorage.characterBagToken,
-      audience: process.env.VUE_APP_GOOGLE_CLIENT_ID,
-    });
-    const payload = ticket.getPayload();
-    if (payload) return true;
-  } catch (error) {
-    return false;
-  }
-  // const userid = payload["sub"]; // TODO: Send to backend for DB - Include username and email - Do this on login, not routing
-}
+router.beforeEach((to, from, next) => {
+  let isAuthenticated = false;
 
-router.beforeEach(async (to, from, next) => {
-  // TODO: Prevent login page if authenticated
-  const isAuthenticated = await verify();
+  window.addEventListener("load", function () {
+    const auth2 = window.gapi.auth2.getAuthInstance();
+    isAuthenticated = auth2.isSignedIn.Mb;
+  });
+
   if (to.name === "Login" && isAuthenticated) next({ name: "CharacterBag" });
   else if (to.name !== "Login" && !isAuthenticated) next({ name: "Login" });
   else next();

@@ -41,17 +41,11 @@ export default {
   },
   methods: {
     ...mapMutations("auth", ["setUserData"]),
-    logout() {
-      // eslint-disable-next-line no-undef
-      var auth2 = gapi.auth2.getAuthInstance();
-      auth2.signOut();
-    },
     onFailure() {
       // TODO: Snackbar
     },
     onSignIn(googleUser) {
       googleUser.getBasicProfile();
-
       const payload = {
         email: googleUser.su.ev,
         username: googleUser.su.qf,

@@ -15,28 +15,15 @@
     </div>
 
     <div id="header-right">
-      <!-- <button
-        v-if="$route.path === '/'"
-        id="header-sign-up-button"
-        class="primary-button"
-        type="button"
-        @click="routeTo('SignUp')"
-      >
-        {{ $t("header.buttons.sign_up") }}
-      </button>
       <button
-        v-if="
-          $route.path.match(/\/SignUp/i) ||
-          $route.path.match(/\/ForgotPassword/i) ||
-          $route.path.match(/\/ResetPassword/i)
-        "
-        id="header-login-button"
+        v-if="$route.path !== '/'"
+        id="header-logout-button"
         class="primary-button"
         type="button"
-        @click="routeTo('Login')"
+        @click="logout"
       >
-        {{ $t("header.buttons.login") }}
-      </button> -->
+        {{ $t("header.buttons.logout") }}
+      </button>
     </div>
   </header>
 </template>
@@ -50,6 +37,11 @@ export default {
     BagLogoIcon,
   },
   methods: {
+    async logout() {
+      const auth2 = window.gapi.auth2.getAuthInstance();
+      await auth2.signOut();
+      this.routeTo("Login");
+    },
     routeTo(routeName) {
       if (this.$route.name !== routeName)
         this.$router.push({ name: routeName });

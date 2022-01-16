@@ -35,6 +35,11 @@ describe("Header Component", () => {
     expect(wrapper).toMatchSnapshot();
   });
 
+  // TODO: Make test
+  // it("Logout - Logout button calls logout function", async () => {
+  //   wrapper.find("#header-logout-button").trigger("click");
+  // });
+
   it("Navigation - Logo button navigates to Login Page", async () => {
     // TODO: Redo
     // wrapper.vm.$router.push({ name: "SignUp" });

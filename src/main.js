@@ -31,12 +31,14 @@ axios.interceptors.request.use((config) => {
 Vue.GoogleAuth.then(async (auth2) => {
   const userInfo = auth2.currentUser.get();
 
-  const payload = {
-    email: userInfo.su.ev,
-    username: userInfo.su.qf,
-  };
-  store.commit("auth/setUserData", payload);
-  localStorage.setItem("characterBagToken", userInfo.vc.id_token);
+  if (userInfo.su && userInfo.vc) {
+    const payload = {
+      email: userInfo.su.ev,
+      username: userInfo.su.qf,
+    };
+    store.commit("auth/setUserData", payload);
+    localStorage.setItem("characterBagToken", userInfo.vc.id_token);
+  }
 });
 
 new Vue({
