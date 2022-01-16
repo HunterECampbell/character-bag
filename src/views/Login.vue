@@ -102,6 +102,13 @@ export default {
 
         .abcRioButtonContents {
           font-size: 18px !important;
+
+          span:first-child {
+            display: inline !important;
+          }
+          span:nth-child(2) {
+            display: none;
+          }
         }
       }
     }
