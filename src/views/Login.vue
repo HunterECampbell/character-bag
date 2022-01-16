@@ -18,6 +18,7 @@
 </template>
 
 <script>
+import { mapMutations } from "vuex";
 import BagLoginIcon from "@/assets/icons/BagLoginIcon.svg";
 import GoogleLogin from "vue-google-login";
 
@@ -39,6 +40,7 @@ export default {
     };
   },
   methods: {
+    ...mapMutations("auth", ["setUserData"]),
     logout() {
       // eslint-disable-next-line no-undef
       var auth2 = gapi.auth2.getAuthInstance();
@@ -49,7 +51,13 @@ export default {
     },
     onSignIn(googleUser) {
       googleUser.getBasicProfile();
-      console.log("GOOD", googleUser);
+
+      const payload = {
+        email: googleUser.su.ev,
+        username: googleUser.su.qf,
+      };
+      this.setUserData(payload);
+      localStorage.setItem("characterBagToken", googleUser.vc.id_token);
     },
   },
 };

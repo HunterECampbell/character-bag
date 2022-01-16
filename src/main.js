@@ -2,6 +2,7 @@ import Vue from "vue";
 import App from "./App.vue";
 import router from "./router/router";
 import store from "./store/store";
+import axios from "axios";
 import i18n from "./i18n";
 import mdiVue from "mdi-vue/v2";
 import * as mdijs from "@mdi/js";
@@ -14,14 +15,29 @@ Vue.use(LoaderPlugin, {
   client_id: process.env.VUE_APP_GOOGLE_CLIENT_ID,
 });
 
-Vue.GoogleAuth.then((auth2) => {
-  // console.log(auth2.isSignedIn.get());
-  const userInfo = auth2.currentUser.get();
-  store.commit("auth/setEmail", userInfo.su.ev);
-  store.commit("auth/setUsername", userInfo.su.qf);
+Vue.config.productionTip = false;
+
+axios.defaults.baseURL = process.env.VUE_APP_API_BASE_URL;
+axios.defaults.withCredentials = true;
+
+axios.interceptors.request.use((config) => {
+  console.log("axios", config, localStorage.characterBagToken);
+  const updatedConfig = config;
+  updatedConfig.headers.Authorization = `Bearer ${localStorage.characterBagToken}`;
+  updatedConfig.headers["Content-Type"] = "application/json";
+  return updatedConfig;
 });
 
-Vue.config.productionTip = false;
+Vue.GoogleAuth.then(async (auth2) => {
+  const userInfo = auth2.currentUser.get();
+
+  const payload = {
+    email: userInfo.su.ev,
+    username: userInfo.su.qf,
+  };
+  store.commit("auth/setUserData", payload);
+  localStorage.setItem("characterBagToken", userInfo.vc.id_token);
+});
 
 new Vue({
   router,
