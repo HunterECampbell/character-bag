@@ -4,6 +4,7 @@ import VueRouter from "vue-router";
 import Header from "@/components/general/Header.vue";
 
 import Login from "@/views/Login.vue";
+import CharacterBag from "@/views/CharacterBag.vue";
 
 const localVue = createLocalVue();
 localVue.use(VueRouter);
@@ -13,6 +14,11 @@ const router = new VueRouter({
       path: "/",
       name: "Login",
       component: Login,
+    },
+    {
+      path: "/CharacterBag",
+      name: "CharacterBag",
+      component: CharacterBag,
     },
   ],
 });
@@ -34,21 +40,4 @@ describe("Header Component", () => {
   it("Snapshot - Header on Login Page", () => {
     expect(wrapper).toMatchSnapshot();
   });
-
-  // TODO: Make test
-  // it("Logout - Logout button calls logout function", async () => {
-  //   wrapper.find("#header-logout-button").trigger("click");
-  // });
-
-  it("Navigation - Logo button navigates to Login Page", async () => {
-    // TODO: Redo
-    // wrapper.vm.$router.push({ name: "SignUp" });
-    // await wrapper.vm.$nextTick();
-    // expect(wrapper.vm.$route.path).toBe("/SignUp");
-    // wrapper.find("#header-logo-button").trigger("click");
-    // await wrapper.vm.$nextTick();
-    // expect(wrapper.vm.$route.path).toBe("/");
-  });
-
-  // TODO: Test for settings page
 });

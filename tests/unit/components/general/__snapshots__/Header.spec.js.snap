@@ -1,0 +1,13 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Header Component Snapshot - Header on Login Page 1`] = `
+<header id="header">
+  <div id="header-left"></div>
+  <div id="header-center"><button id="header-logo-button" type="button" title="header.buttons.titles.logo" class="icon-button">
+      <baglogoicon-stub id="header-bag-logo-button"></baglogoicon-stub>
+    </button></div>
+  <div id="header-right">
+    <!---->
+  </div>
+</header>
+`;
