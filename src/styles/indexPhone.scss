@@ -1,7 +1,7 @@
 $phone: 450px;
 
 @media (max-width: $phone) {
-  .tooltip {
-    margin-left: -150px !important;
+  .card-header {
+    font-size: 32px !important;
   }
 }

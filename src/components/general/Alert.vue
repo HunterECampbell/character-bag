@@ -1,7 +1,7 @@
 <template>
   <section class="alert-component">
     <transition name="fade">
-      <div v-if="showSuccess" class="alert-area success-alert-area">
+      <div v-show="showSuccess" class="alert-area success-alert-area">
         <mdicon class="alert-icon" name="check-circle-outline" />
         <p class="alert-message">{{ message }}</p>
       </div>

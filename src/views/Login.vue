@@ -4,7 +4,7 @@
       <div id="login-card" class="card">
         <h1 class="card-header">{{ $t("login.header") }}</h1>
         <p class="subheader">{{ $t("login.subheader") }}</p>
-        <BagLoginIcon id="bag-login-icon" @click="test" />
+        <BagLoginIcon id="bag-login-icon" />
         <GoogleLogin
           class="g-signin2"
           :onSuccess="onSignIn"
@@ -42,9 +42,6 @@ export default {
   methods: {
     ...mapMutations("auth", ["setUserData"]),
     ...mapMutations("general", ["showAlertError"]),
-    test() {
-      this.showAlertError(this.$t("login.login_error"));
-    },
     onFailure() {
       this.showAlertError(this.$t("login.login_error"));
     },
@@ -91,11 +88,17 @@ export default {
       }
 
       .g-signin2 {
-        font-size: 18px;
+        display: flex;
+        justify-content: center;
 
         .abcRioButton {
           margin: 0 auto;
-          border-radius: 8px;
+          border-radius: 8px !important;
+
+          &:hover {
+            box-shadow: none;
+            background: blue;
+          }
         }
 
         .abcRioButtonContents {
@@ -109,6 +112,16 @@ export default {
           }
         }
       }
+    }
+  }
+}
+
+@media (max-width: $phone) {
+  #login-area {
+    max-width: 80%;
+
+    .subheader {
+      font-size: 20px !important;
     }
   }
 }
