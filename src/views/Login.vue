@@ -4,7 +4,7 @@
       <div id="login-card" class="card">
         <h1 class="card-header">{{ $t("login.header") }}</h1>
         <p class="subheader">{{ $t("login.subheader") }}</p>
-        <BagLoginIcon id="bag-login-icon" />
+        <BagLoginIcon id="bag-login-icon" @click="test" />
         <GoogleLogin
           class="g-signin2"
           :onSuccess="onSignIn"
@@ -41,8 +41,12 @@ export default {
   },
   methods: {
     ...mapMutations("auth", ["setUserData"]),
+    ...mapMutations("general", ["showAlertError"]),
+    test() {
+      this.showAlertError(this.$t("login.login_error"));
+    },
     onFailure() {
-      // TODO: Snackbar
+      this.showAlertError(this.$t("login.login_error"));
     },
     onSignIn(googleUser) {
       googleUser.getBasicProfile();

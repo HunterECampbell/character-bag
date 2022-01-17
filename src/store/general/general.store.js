@@ -2,6 +2,7 @@ const trianglify = require("trianglify");
 
 function initialState() {
   return {
+    alertMessage: "",
     colorArrays: {
       // RED
       jasper: ["#D9A3AC", "#A63737", "#730202", "#BF2011"],
@@ -43,6 +44,8 @@ function initialState() {
       brick: ["#BF814B", "#8C4C27", "#A64F03", "#401E01", "#260F01"],
     },
     currentColor: "",
+    showAlertError: true,
+    showAlertSuccess: false,
   };
 }
 
@@ -51,7 +54,16 @@ const general = {
   state: initialState,
 
   getters: {
-    currentColor: (state) => {
+    showAlertError(state) {
+      return state.showAlertError;
+    },
+    alertMessage(state) {
+      return state.alertMessage;
+    },
+    showAlertSuccess(state) {
+      return state.showAlertSuccess;
+    },
+    currentColor(state) {
       return state.currentColor;
     },
   },
@@ -77,6 +89,22 @@ const general = {
         document.body.appendChild(pattern.toCanvas());
       }
       state.currentColor = args.color ?? "emerald";
+    },
+    showAlertError(state, message) {
+      state.alertMessage = message;
+      state.showAlertError = true;
+
+      setTimeout(() => {
+        state.showAlertError = false;
+      }, 5000);
+    },
+    showAlertSuccess(state, message) {
+      state.alertMessage = message;
+      state.showAlertSuccess = true;
+
+      setTimeout(() => {
+        state.showAlertSuccess = false;
+      }, 5000);
     },
   },
 };

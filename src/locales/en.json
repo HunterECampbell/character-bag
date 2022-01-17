@@ -9,7 +9,8 @@
   },
   "login": {
     "header": "Welcome to Character Bag!",
-    "subheader": "Keep track of all your D&D Characters in one place."
+    "subheader": "Keep track of all your D&D Characters in one place.",
+    "login_error": "There was a problem logging in with your Google credentials.  Please try again later."
   },
   "settings": {
     "headers": {
