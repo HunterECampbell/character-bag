@@ -44,7 +44,7 @@ function initialState() {
       brick: ["#BF814B", "#8C4C27", "#A64F03", "#401E01", "#260F01"],
     },
     currentColor: "",
-    showAlertError: true,
+    showAlertError: false,
     showAlertSuccess: false,
   };
 }
