@@ -6,8 +6,8 @@ exports[`Header Component Snapshot - Header on Login Page 1`] = `
   <div id="header-center"><button id="header-logo-button" type="button" title="header.buttons.titles.logo" class="icon-button">
       <baglogoicon-stub id="header-bag-logo-button"></baglogoicon-stub>
     </button></div>
-  <div id="header-right">
-    <!---->
-  </div>
+  <div id="header-right"><button id="header-logout-button" type="button" class="primary-button">
+      header.buttons.logout
+    </button></div>
 </header>
 `;

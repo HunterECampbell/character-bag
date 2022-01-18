@@ -1,14 +1,17 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Login Page Snapshot - Login Page 1`] = `
-<div id="login-page" class="view">
-  <section id="login-area">
-    <div id="login-card" class="card">
-      <h1 class="card-header">login.header</h1>
-      <p class="subheader">login.subheader</p>
-      <bagloginicon-stub id="bag-login-icon"></bagloginicon-stub>
-      <googlelogin-stub params="[object Object]" oncurrentuser="[Function]" onsuccess="[Function]" onfailure="[Function]" renderparams="[object Object]" class="g-signin2"></googlelogin-stub>
-    </div>
-  </section>
+<div>
+  <loader-stub></loader-stub>
+  <div id="login-page" class="view">
+    <section id="login-area">
+      <div id="login-card" class="card">
+        <h1 class="card-header">login.header</h1>
+        <p class="subheader">login.subheader</p>
+        <bagloginicon-stub id="bag-login-icon"></bagloginicon-stub>
+        <googlelogin-stub params="[object Object]" oncurrentuser="[Function]" onsuccess="[Function]" onfailure="[Function]" renderparams="[object Object]" class="g-signin2"></googlelogin-stub>
+      </div>
+    </section>
+  </div>
 </div>
 `;

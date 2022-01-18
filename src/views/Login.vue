@@ -61,8 +61,8 @@ export default {
           email: googleUser.su.ev,
           username: googleUser.su.qf,
           token: googleUser.vc.id_token,
-          isSignedIn: true,
         };
+        localStorage.setItem("isSignedIn", true);
         this.setUserData(payload);
         this.$router.push({ name: "CharacterBag" });
       }

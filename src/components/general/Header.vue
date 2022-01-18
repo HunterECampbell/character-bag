@@ -8,7 +8,7 @@
         class="icon-button"
         type="button"
         :title="$t('header.buttons.titles.logo')"
-        @click="routeTo('Login')"
+        @click="calculatedRouteTo"
       >
         <BagLogoIcon id="header-bag-logo-button" />
       </button>
@@ -42,10 +42,19 @@ export default {
   },
   methods: {
     ...mapMutations("auth", ["setUserData"]),
+    ...mapMutations("general", ["setBackgroundColor"]),
+    calculatedRouteTo() {
+      if (this.isSignedIn) this.routeTo("CharacterBag");
+      else this.routeTo("Login");
+    },
     async logout() {
       const auth2 = window.gapi.auth2.getAuthInstance();
       await auth2.signOut();
+
+      localStorage.setItem("isSignedIn", "");
       this.setUserData({});
+      this.setBackgroundColor();
+
       this.routeTo("Login");
     },
     routeTo(routeName) {
