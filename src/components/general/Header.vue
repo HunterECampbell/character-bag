@@ -16,7 +16,7 @@
 
     <div id="header-right">
       <button
-        v-if="$route.path !== '/'"
+        v-if="isSignedIn"
         id="header-logout-button"
         class="primary-button"
         type="button"
@@ -30,16 +30,22 @@
 
 <script>
 import BagLogoIcon from "@/assets/icons/BagLogoIcon.svg";
+import { mapGetters, mapMutations } from "vuex";
 
 export default {
   name: "Header",
   components: {
     BagLogoIcon,
   },
+  computed: {
+    ...mapGetters("auth", ["isSignedIn"]),
+  },
   methods: {
+    ...mapMutations("auth", ["setUserData"]),
     async logout() {
       const auth2 = window.gapi.auth2.getAuthInstance();
       await auth2.signOut();
+      this.setUserData({});
       this.routeTo("Login");
     },
     routeTo(routeName) {

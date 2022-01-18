@@ -1,6 +1,6 @@
 import Vue from "vue";
 import VueRouter from "vue-router";
-// const { OAuth2Client } = require("google-auth-library");
+import store from "@/store/store";
 
 import Login from "@/views/Login.vue";
 
@@ -34,15 +34,8 @@ const router = new VueRouter({
 });
 
 router.beforeEach((to, from, next) => {
-  let isAuthenticated = false;
-
-  window.addEventListener("load", async () => {
-    await window.gapi.auth2.init();
-    const auth2 = window.gapi.auth2.getAuthInstance();
-    console.log("start", auth2);
-    isAuthenticated = auth2.isSignedIn.get();
-  });
-  console.log("router", isAuthenticated, to);
+  let isAuthenticated = store.state.auth.userData.isSignedIn;
+  console.log("router", to.name, isAuthenticated);
 
   if (to.name === "Login" && isAuthenticated) next({ name: "CharacterBag" });
   else if (to.name !== "Login" && !isAuthenticated) next({ name: "Login" });

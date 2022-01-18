@@ -10,6 +10,12 @@ const auth = {
   namespaced: true,
   state: initialState,
 
+  getters: {
+    isSignedIn(state) {
+      return state.userData.isSignedIn;
+    },
+  },
+
   mutations: {
     setUserData(state, payload) {
       state.userData = payload;

@@ -28,7 +28,7 @@ axios.interceptors.request.use((config) => {
   return updatedConfig;
 });
 
-Vue.GoogleAuth.then(async (auth2) => {
+Vue.GoogleAuth.then((auth2) => {
   const userInfo = auth2.currentUser.get();
 
   if (userInfo.su && userInfo.vc) {
@@ -36,6 +36,7 @@ Vue.GoogleAuth.then(async (auth2) => {
       email: userInfo.su.ev,
       username: userInfo.su.qf,
       token: userInfo.vc.id_token,
+      isSignedIn: auth2.isSignedIn.get(),
     };
     store.commit("auth/setUserData", payload);
     router.push({ name: "CharacterBag" });
