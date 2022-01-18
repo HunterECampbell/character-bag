@@ -103,7 +103,7 @@ const general = {
 
       setTimeout(() => {
         state.showAlertError = false;
-      }, 5000);
+      }, 7000);
     },
     showAlertSuccess(state, message) {
       state.alertMessage = message;
@@ -111,7 +111,7 @@ const general = {
 
       setTimeout(() => {
         state.showAlertSuccess = false;
-      }, 5000);
+      }, 7000);
     },
   },
 };

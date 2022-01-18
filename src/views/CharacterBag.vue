@@ -1,5 +1,5 @@
 <template>
-  <div id="character-bag-page" class="view"></div>
+  <div id="character-bag-page" class="view">Character Bag</div>
 </template>
 
 <script>
