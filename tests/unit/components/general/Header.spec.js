@@ -1,5 +1,6 @@
 import { shallowMount, createLocalVue } from "@vue/test-utils";
 import VueRouter from "vue-router";
+import Vuex from "vuex";
 
 import Header from "@/components/general/Header.vue";
 
@@ -8,6 +9,8 @@ import CharacterBag from "@/views/CharacterBag.vue";
 
 const localVue = createLocalVue();
 localVue.use(VueRouter);
+localVue.use(Vuex);
+
 const router = new VueRouter({
   routes: [
     {
@@ -25,14 +28,43 @@ const router = new VueRouter({
 
 describe("Header Component", () => {
   let wrapper;
+  let store;
+  let getters;
+  let mutations;
 
   beforeEach(() => {
+    getters = {
+      isSignedIn: () => {
+        return true;
+      },
+    };
+
+    mutations = {
+      setUserData: jest.fn(),
+      setBackgroundColor: jest.fn(),
+    };
+
+    store = new Vuex.Store({
+      modules: {
+        auth: {
+          namespaced: true,
+          getters,
+          mutations,
+        },
+        general: {
+          namespaced: true,
+          mutations,
+        },
+      },
+    });
+
     wrapper = shallowMount(Header, {
       mocks: {
         $t: (msg) => msg,
       },
       localVue,
       router,
+      store,
       stubs: ["BagLogoIcon"],
     });
   });
