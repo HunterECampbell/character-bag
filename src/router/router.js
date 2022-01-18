@@ -36,10 +36,13 @@ const router = new VueRouter({
 router.beforeEach((to, from, next) => {
   let isAuthenticated = false;
 
-  window.addEventListener("load", function () {
+  window.addEventListener("load", async () => {
+    await window.gapi.auth2.init();
     const auth2 = window.gapi.auth2.getAuthInstance();
-    isAuthenticated = auth2.isSignedIn.Mb;
+    console.log("start", auth2);
+    isAuthenticated = auth2.isSignedIn.get();
   });
+  console.log("router", isAuthenticated, to);
 
   if (to.name === "Login" && isAuthenticated) next({ name: "CharacterBag" });
   else if (to.name !== "Login" && !isAuthenticated) next({ name: "Login" });

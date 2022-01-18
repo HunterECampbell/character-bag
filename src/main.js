@@ -21,9 +21,9 @@ axios.defaults.baseURL = process.env.VUE_APP_API_BASE_URL;
 axios.defaults.withCredentials = true;
 
 axios.interceptors.request.use((config) => {
-  console.log("axios", config, localStorage.characterBagToken);
+  console.log("axios", config, store.state.auth.userData.token);
   const updatedConfig = config;
-  updatedConfig.headers.Authorization = `Bearer ${localStorage.characterBagToken}`;
+  updatedConfig.headers.Authorization = `Bearer ${store.state.auth.userData.token}`;
   updatedConfig.headers["Content-Type"] = "application/json";
   return updatedConfig;
 });
@@ -35,9 +35,10 @@ Vue.GoogleAuth.then(async (auth2) => {
     const payload = {
       email: userInfo.su.ev,
       username: userInfo.su.qf,
+      token: userInfo.vc.id_token,
     };
     store.commit("auth/setUserData", payload);
-    localStorage.setItem("characterBagToken", userInfo.vc.id_token);
+    router.push({ name: "CharacterBag" });
   }
 });
 

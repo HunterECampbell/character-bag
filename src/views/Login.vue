@@ -47,12 +47,15 @@ export default {
     },
     onSignIn(googleUser) {
       googleUser.getBasicProfile();
-      const payload = {
-        email: googleUser.su.ev,
-        username: googleUser.su.qf,
-      };
-      this.setUserData(payload);
-      localStorage.setItem("characterBagToken", googleUser.vc.id_token);
+      if (googleUser.su && googleUser.vc) {
+        const payload = {
+          email: googleUser.su.ev,
+          username: googleUser.su.qf,
+          token: googleUser.vc.id_token,
+        };
+        this.setUserData(payload);
+        this.$router.push({ name: "CharacterBag" });
+      }
     },
   },
 };
