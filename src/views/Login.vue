@@ -1,32 +1,38 @@
 <template>
-  <div id="login-page" class="view">
-    <section id="login-area">
-      <div id="login-card" class="card">
-        <h1 class="card-header">{{ $t("login.header") }}</h1>
-        <p class="subheader">{{ $t("login.subheader") }}</p>
-        <BagLoginIcon id="bag-login-icon" />
-        <GoogleLogin
-          class="g-signin2"
-          :onSuccess="onSignIn"
-          :onFailure="onFailure"
-          :params="googleAuthParams"
-          :renderParams="googleRenderParams"
-        />
-      </div>
-    </section>
+  <div>
+    <Loader :isLoading="isLoading" />
+
+    <div v-show="!isLoading" id="login-page" class="view">
+      <section id="login-area">
+        <div id="login-card" class="card">
+          <h1 class="card-header">{{ $t("login.header") }}</h1>
+          <p class="subheader">{{ $t("login.subheader") }}</p>
+          <BagLoginIcon id="bag-login-icon" />
+          <GoogleLogin
+            class="g-signin2"
+            :onSuccess="onSignIn"
+            :onFailure="onFailure"
+            :params="googleAuthParams"
+            :renderParams="googleRenderParams"
+          />
+        </div>
+      </section>
+    </div>
   </div>
 </template>
 
 <script>
-import { mapMutations } from "vuex";
+import { mapGetters, mapMutations } from "vuex";
 import BagLoginIcon from "@/assets/icons/BagLoginIcon.svg";
 import GoogleLogin from "vue-google-login";
+import Loader from "@/components/general/Loader.vue";
 
 export default {
   name: "Login",
   components: {
     BagLoginIcon,
     GoogleLogin,
+    Loader,
   },
   data() {
     return {
@@ -38,6 +44,9 @@ export default {
         width: 250,
       },
     };
+  },
+  computed: {
+    ...mapGetters("general", ["isLoading"]),
   },
   methods: {
     ...mapMutations("auth", ["setUserData"]),
@@ -66,7 +75,7 @@ export default {
 @import "@/styles/index.scss";
 
 #login-page {
-  height: 100%;
+  height: 100vh;
   display: flex;
   justify-content: center;
 

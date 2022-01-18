@@ -7,6 +7,9 @@
       }
     }
   },
+  "loading": {
+    "default": "Loading..."
+  },
   "login": {
     "header": "Welcome to Character Bag!",
     "subheader": "Keep track of all your D&D Characters in one place.",

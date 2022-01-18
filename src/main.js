@@ -28,6 +28,7 @@ axios.interceptors.request.use((config) => {
   return updatedConfig;
 });
 
+store.state.general.isLoading = true;
 Vue.GoogleAuth.then((auth2) => {
   const userInfo = auth2.currentUser.get();
 
@@ -41,6 +42,7 @@ Vue.GoogleAuth.then((auth2) => {
     store.commit("auth/setUserData", payload);
     router.push({ name: "CharacterBag" });
   }
+  store.state.general.isLoading = false;
 });
 
 new Vue({

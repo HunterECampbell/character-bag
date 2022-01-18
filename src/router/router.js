@@ -35,7 +35,6 @@ const router = new VueRouter({
 
 router.beforeEach((to, from, next) => {
   let isAuthenticated = store.state.auth.userData.isSignedIn;
-  console.log("router", to.name, isAuthenticated);
 
   if (to.name === "Login" && isAuthenticated) next({ name: "CharacterBag" });
   else if (to.name !== "Login" && !isAuthenticated) next({ name: "Login" });

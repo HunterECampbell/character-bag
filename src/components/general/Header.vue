@@ -29,8 +29,8 @@
 </template>
 
 <script>
-import BagLogoIcon from "@/assets/icons/BagLogoIcon.svg";
 import { mapGetters, mapMutations } from "vuex";
+import BagLogoIcon from "@/assets/icons/BagLogoIcon.svg";
 
 export default {
   name: "Header",

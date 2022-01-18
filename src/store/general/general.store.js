@@ -44,6 +44,7 @@ function initialState() {
       brick: ["#BF814B", "#8C4C27", "#A64F03", "#401E01", "#260F01"],
     },
     currentColor: "",
+    isLoading: false,
     showAlertError: false,
     showAlertSuccess: false,
   };
@@ -54,17 +55,20 @@ const general = {
   state: initialState,
 
   getters: {
-    showAlertError(state) {
-      return state.showAlertError;
-    },
     alertMessage(state) {
       return state.alertMessage;
     },
-    showAlertSuccess(state) {
-      return state.showAlertSuccess;
-    },
     currentColor(state) {
       return state.currentColor;
+    },
+    isLoading(state) {
+      return state.isLoading;
+    },
+    showAlertError(state) {
+      return state.showAlertError;
+    },
+    showAlertSuccess(state) {
+      return state.showAlertSuccess;
     },
   },
 
@@ -89,6 +93,9 @@ const general = {
         document.body.appendChild(pattern.toCanvas());
       }
       state.currentColor = args.color ?? "emerald";
+    },
+    setIsLoading(state, value) {
+      state.isLoading = value;
     },
     showAlertError(state, message) {
       state.alertMessage = message;
