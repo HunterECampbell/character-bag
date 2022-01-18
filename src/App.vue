@@ -3,17 +3,32 @@
     <Header />
 
     <router-view to="/" />
+
+    <Alert
+      :message="alertMessage"
+      :showError="showAlertError"
+      :showSuccess="showAlertSuccess"
+    />
   </main>
 </template>
 
 <script>
-import { mapMutations } from "vuex";
+import { mapGetters, mapMutations } from "vuex";
+import Alert from "@/components/general/Alert.vue";
 import Header from "@/components/general/Header.vue";
 
 export default {
   name: "App",
   components: {
+    Alert,
     Header,
+  },
+  computed: {
+    ...mapGetters("general", [
+      "alertMessage",
+      "showAlertError",
+      "showAlertSuccess",
+    ]),
   },
   created() {
     this.setBackgroundColor();

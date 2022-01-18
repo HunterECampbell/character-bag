@@ -1,0 +1,35 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Alert Component Snapshot - Alert Error 1`] = `
+<section class="alert-component">
+  <transition-stub name="fade">
+    <div class="alert-area success-alert-area" style="display: none;">
+      <mdicon-stub name="check-circle-outline" class="alert-icon"></mdicon-stub>
+      <p class="alert-message">Unit Test</p>
+    </div>
+  </transition-stub>
+  <transition-stub name="fade">
+    <div class="alert-area error-alert-area" style="">
+      <mdicon-stub name="alert-circle-outline" class="alert-icon"></mdicon-stub>
+      <p class="alert-message">Unit Test</p>
+    </div>
+  </transition-stub>
+</section>
+`;
+
+exports[`Alert Component Snapshot - Alert Success 1`] = `
+<section class="alert-component">
+  <transition-stub name="fade">
+    <div class="alert-area success-alert-area" style="">
+      <mdicon-stub name="check-circle-outline" class="alert-icon"></mdicon-stub>
+      <p class="alert-message">Unit Test</p>
+    </div>
+  </transition-stub>
+  <transition-stub name="fade">
+    <div class="alert-area error-alert-area" style="display: none;">
+      <mdicon-stub name="alert-circle-outline" class="alert-icon"></mdicon-stub>
+      <p class="alert-message">Unit Test</p>
+    </div>
+  </transition-stub>
+</section>
+`;

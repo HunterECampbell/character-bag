@@ -1,5 +1,5 @@
 @import "./indexPhone.scss";
-@import "./animations.scss";
+@import "./animations/indexAnimations.scss";
 
 $dark-grey: #262626;
 $grey: #323232;
@@ -14,6 +14,8 @@ $blue: #005ce6;
 $purple: #ad33ff;
 $white: #e6e6e6;
 $brown: #996633;
+
+$error: #ff3333;
 
 $box-shadow: 2px 3px 5px 0 rgba(0, 0, 0, 0.3);
 
@@ -43,7 +45,9 @@ button {
   border: none;
   transition-duration: 0.5s;
   font-size: 24px;
+  font-weight: bold;
   width: fit-content;
+  color: $grey;
   cursor: pointer;
   transition-duration: 0.5s;
 

@@ -1,165 +1,140 @@
 <template>
-  <div id="login-page" class="view">
-    <div id="login-left">
-      <section id="login-card" class="card">
-        <h1 class="card-header">{{ $t("login.header") }}</h1>
-        <form id="login-form">
-          <label for="login-username-or-email">{{
-            $t("login.inputs.username_or_email")
-          }}</label
-          ><input
-            id="login-username-or-email"
-            type="text"
-            v-model="usernameOrEmail"
+  <div>
+    <Loader :isLoading="isLoading" />
+
+    <div v-show="!isLoading" id="login-page" class="view">
+      <section id="login-area">
+        <div id="login-card" class="card">
+          <h1 class="card-header">{{ $t("login.header") }}</h1>
+          <p class="subheader">{{ $t("login.subheader") }}</p>
+          <BagLoginIcon id="bag-login-icon" />
+          <GoogleLogin
+            class="g-signin2"
+            :onSuccess="onSignIn"
+            :onFailure="onFailure"
+            :params="googleAuthParams"
+            :renderParams="googleRenderParams"
           />
-
-          <label for="login-password">{{ $t("login.inputs.password") }}</label>
-          <div class="input-with-icon">
-            <input
-              id="login-password"
-              :type="showPassword ? 'text' : 'password'"
-              v-model="password"
-            />
-            <button
-              type="button"
-              class="show-password-button icon-button-no-background icon"
-              @click="showPassword = !showPassword"
-            >
-              <mdicon
-                :name="showPassword ? 'eye-off' : 'eye'"
-                :aria-label="
-                  showPassword
-                    ? $t('login.buttons.tooltips.hide_password')
-                    : $t('login.buttons.tooltips.show_password')
-                "
-              />
-              <div class="tooltip">
-                {{
-                  showPassword
-                    ? $t("login.buttons.tooltips.hide_password")
-                    : $t("login.buttons.tooltips.show_password")
-                }}
-              </div>
-            </button>
-          </div>
-
-          <nav
-            id="forgot-password"
-            tabindex="0"
-            @click="$router.push({ name: 'ForgotPassword' })"
-            @keydown.enter="$router.push({ name: 'ForgotPassword' })"
-          >
-            {{ $t("login.buttons.forgot_password") }}
-          </nav>
-        </form>
-
-        <section class="card-footer">
-          <button
-            id="login-page-login-button"
-            class="primary-button"
-            type="button"
-            @click="login"
-            :disabled="!usernameOrEmail || !password"
-          >
-            {{ $t("login.buttons.login") }}
-          </button>
-        </section>
+        </div>
       </section>
-    </div>
-
-    <div id="login-right">
-      <BagLoginIcon id="bag-login-icon" />
     </div>
   </div>
 </template>
 
 <script>
+import { mapGetters, mapMutations } from "vuex";
 import BagLoginIcon from "@/assets/icons/BagLoginIcon.svg";
+import GoogleLogin from "vue-google-login";
+import Loader from "@/components/general/Loader.vue";
 
 export default {
   name: "Login",
   components: {
     BagLoginIcon,
+    GoogleLogin,
+    Loader,
   },
   data() {
     return {
-      showPassword: false,
-      password: "",
-      usernameOrEmail: "",
+      googleAuthParams: {
+        client_id: process.env.VUE_APP_GOOGLE_CLIENT_ID,
+      },
+      googleRenderParams: {
+        height: 48,
+        width: 250,
+      },
     };
   },
+  computed: {
+    ...mapGetters("general", ["isLoading"]),
+  },
   methods: {
-    login() {
-      console.log("LOGIN", this.usernameOrEmail, this.password);
+    ...mapMutations("auth", ["setUserData"]),
+    ...mapMutations("general", ["showAlertError"]),
+    onFailure() {
+      this.showAlertError(this.$t("login.login_error"));
+    },
+    onSignIn(googleUser) {
+      googleUser.getBasicProfile();
+      if (googleUser.su && googleUser.vc) {
+        const payload = {
+          email: googleUser.su.ev,
+          username: googleUser.su.qf,
+          token: googleUser.vc.id_token,
+          isSignedIn: true,
+        };
+        this.setUserData(payload);
+        this.$router.push({ name: "CharacterBag" });
+      }
     },
   },
 };
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 @import "@/styles/index.scss";
 
 #login-page {
-  height: fit-content;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
 
-  #login-left {
-    flex-grow: 3;
-    padding: 32px;
-    display: flex;
+  #login-area {
+    margin-top: 64px;
 
     #login-card {
       flex-grow: 1;
+      padding: 48px 32px;
 
-      #login-form {
+      .card-header {
+        padding-bottom: 0;
+      }
+
+      .subheader {
+        text-align: center;
+        font-size: 24px;
+        margin: 8px 0 0 0;
+      }
+
+      #bag-login-icon {
+        margin: 32px auto;
+      }
+
+      .g-signin2 {
         display: flex;
-        flex-direction: column;
+        justify-content: center;
 
-        input {
-          width: 90%;
-        }
-
-        #forgot-password {
-          margin-top: -16px;
-          text-decoration: underline;
-          transition-duration: 0.5s;
+        .abcRioButton {
+          margin: 0 auto;
+          border-radius: 8px !important;
 
           &:hover {
-            cursor: pointer;
-            color: $green;
+            box-shadow: none;
+            background: blue;
+          }
+        }
+
+        .abcRioButtonContents {
+          font-size: 18px !important;
+
+          span:first-child {
+            display: inline !important;
+          }
+          span:nth-child(2) {
+            display: none;
           }
         }
       }
     }
   }
-
-  #login-right {
-    flex-grow: 1;
-    justify-content: center;
-    align-items: center;
-    padding: 32px;
-    display: flex;
-  }
 }
 
 @media (max-width: $phone) {
-  #login-page {
-    flex-direction: column;
+  #login-area {
+    max-width: 80%;
 
-    #login-left {
-      order: 1;
-      padding: 16px;
-
-      input {
-        width: 80% !important;
-      }
-    }
-
-    #login-right {
-      height: 125px;
-
-      svg {
-        transform: scale(0.5);
-      }
+    .subheader {
+      font-size: 20px !important;
     }
   }
 }

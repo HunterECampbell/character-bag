@@ -1,10 +1,10 @@
 import Vue from "vue";
 import VueRouter from "vue-router";
+import store from "@/store/store";
 
 import Login from "@/views/Login.vue";
-import SignUp from "@/views/SignUp.vue";
-import ForgotPassword from "@/views/ForgotPassword.vue";
-import ResetPassword from "@/views/ResetPassword.vue";
+
+import CharacterBag from "@/views/CharacterBag.vue";
 import Settings from "@/views/Settings.vue";
 
 Vue.use(VueRouter);
@@ -16,19 +16,9 @@ const routes = [
     component: Login,
   },
   {
-    path: "/SignUp",
-    name: "SignUp",
-    component: SignUp,
-  },
-  {
-    path: "/ForgotPassword",
-    name: "ForgotPassword",
-    component: ForgotPassword,
-  },
-  {
-    path: "/ResetPassword",
-    name: "ResetPassword",
-    component: ResetPassword,
+    path: "/CharacterBag",
+    name: "CharacterBag",
+    component: CharacterBag,
   },
   {
     path: "/Settings",
@@ -41,6 +31,14 @@ const router = new VueRouter({
   mode: "history",
   base: process.env.BASE_URL,
   routes,
+});
+
+router.beforeEach((to, from, next) => {
+  let isAuthenticated = store.state.auth.userData.isSignedIn;
+
+  if (to.name === "Login" && isAuthenticated) next({ name: "CharacterBag" });
+  else if (to.name !== "Login" && !isAuthenticated) next({ name: "Login" });
+  else next();
 });
 
 export default router;

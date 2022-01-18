@@ -16,32 +16,20 @@
 
     <div id="header-right">
       <button
-        v-if="$route.path === '/'"
-        id="header-sign-up-button"
+        v-if="isSignedIn"
+        id="header-logout-button"
         class="primary-button"
         type="button"
-        @click="routeTo('SignUp')"
+        @click="logout"
       >
-        {{ $t("header.buttons.sign_up") }}
-      </button>
-      <button
-        v-if="
-          $route.path.match(/\/SignUp/i) ||
-          $route.path.match(/\/ForgotPassword/i) ||
-          $route.path.match(/\/ResetPassword/i)
-        "
-        id="header-login-button"
-        class="primary-button"
-        type="button"
-        @click="routeTo('Login')"
-      >
-        {{ $t("header.buttons.login") }}
+        {{ $t("header.buttons.logout") }}
       </button>
     </div>
   </header>
 </template>
 
 <script>
+import { mapGetters, mapMutations } from "vuex";
 import BagLogoIcon from "@/assets/icons/BagLogoIcon.svg";
 
 export default {
@@ -49,7 +37,17 @@ export default {
   components: {
     BagLogoIcon,
   },
+  computed: {
+    ...mapGetters("auth", ["isSignedIn"]),
+  },
   methods: {
+    ...mapMutations("auth", ["setUserData"]),
+    async logout() {
+      const auth2 = window.gapi.auth2.getAuthInstance();
+      await auth2.signOut();
+      this.setUserData({});
+      this.routeTo("Login");
+    },
     routeTo(routeName) {
       if (this.$route.name !== routeName)
         this.$router.push({ name: routeName });
@@ -59,7 +57,7 @@ export default {
 };
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 @import "@/styles/index.scss";
 
 #header {
