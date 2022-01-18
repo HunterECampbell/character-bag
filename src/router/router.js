@@ -1,6 +1,5 @@
 import Vue from "vue";
 import VueRouter from "vue-router";
-import store from "@/store/store";
 
 import Login from "@/views/Login.vue";
 
@@ -34,10 +33,12 @@ const router = new VueRouter({
 });
 
 router.beforeEach((to, from, next) => {
-  let isAuthenticated = store.state.auth.userData.isSignedIn;
+  let isAuthenticated = localStorage.getItem("isSignedIn");
 
-  if (to.name === "Login" && isAuthenticated) next({ name: "CharacterBag" });
-  else if (to.name !== "Login" && !isAuthenticated) next({ name: "Login" });
+  if ((!to.name || to.name === "Login") && isAuthenticated)
+    next({ name: "CharacterBag" });
+  else if ((!to.name || to.name !== "Login") && !isAuthenticated)
+    next({ name: "Login" });
   else next();
 });
 

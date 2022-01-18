@@ -12,7 +12,7 @@ const auth = {
 
   getters: {
     isSignedIn(state) {
-      return state.userData.isSignedIn;
+      return Object.keys(state.userData).length > 0;
     },
   },
 

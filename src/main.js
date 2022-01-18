@@ -37,11 +37,11 @@ Vue.GoogleAuth.then((auth2) => {
       email: userInfo.su.ev,
       username: userInfo.su.qf,
       token: userInfo.vc.id_token,
-      isSignedIn: auth2.isSignedIn.get(),
     };
+    localStorage.setItem("isSignedIn", true);
     store.commit("auth/setUserData", payload);
-    router.push({ name: "CharacterBag" });
-  }
+  } else store.commit("auth/setUserData", {});
+
   store.state.general.isLoading = false;
 });
 
