@@ -46,13 +46,13 @@ describe("Header Component", () => {
 
     store = new Vuex.Store({
       modules: {
-        auth: {
-          namespaced: true,
-          getters,
-          mutations,
-        },
         general: {
           namespaced: true,
+          mutations,
+        },
+        users: {
+          namespaced: true,
+          getters,
           mutations,
         },
       },
