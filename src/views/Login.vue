@@ -22,7 +22,7 @@
 </template>
 
 <script>
-import { mapGetters, mapMutations } from "vuex";
+import { mapActions, mapGetters, mapMutations } from "vuex";
 import BagLoginIcon from "@/assets/icons/BagLoginIcon.svg";
 import GoogleLogin from "vue-google-login";
 import Loader from "@/components/general/Loader.vue";
@@ -49,20 +49,26 @@ export default {
     ...mapGetters("general", ["isLoading"]),
   },
   methods: {
-    ...mapMutations("auth", ["setUserData"]),
+    ...mapActions("users", ["submitUser"]),
+    ...mapMutations("users", ["setUserData"]),
     ...mapMutations("general", ["showAlertError"]),
     onFailure() {
       this.showAlertError(this.$t("login.login_error"));
     },
-    onSignIn(googleUser) {
+    async onSignIn(googleUser) {
       googleUser.getBasicProfile();
       if (googleUser.su && googleUser.vc) {
-        const payload = {
-          email: googleUser.su.ev,
+        let payload = {
           username: googleUser.su.qf,
-          token: googleUser.vc.id_token,
+          email: googleUser.su.ev,
         };
+
+        const userUUID = await this.submitUser(payload);
+
+        payload.uuid = userUUID;
+        payload.token = googleUser.vc.id_token;
         localStorage.setItem("isSignedIn", true);
+
         this.setUserData(payload);
         this.$router.push({ name: "CharacterBag" });
       }

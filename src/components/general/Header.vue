@@ -38,10 +38,10 @@ export default {
     BagLogoIcon,
   },
   computed: {
-    ...mapGetters("auth", ["isSignedIn"]),
+    ...mapGetters("users", ["isSignedIn"]),
   },
   methods: {
-    ...mapMutations("auth", ["setUserData"]),
+    ...mapMutations("users", ["setUserData"]),
     ...mapMutations("general", ["setBackgroundColor"]),
     calculatedRouteTo() {
       if (this.isSignedIn) this.routeTo("CharacterBag");
