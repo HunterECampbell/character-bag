@@ -1,4 +1,4 @@
-// import authApi from "@/store/auth/auth.api";
+import usersApi from "@/store/users/users.api";
 
 function initialState() {
   return {
@@ -19,6 +19,17 @@ const auth = {
   mutations: {
     setUserData(state, payload) {
       state.userData = payload;
+    },
+  },
+
+  actions: {
+    async submitUser(ctx, payload) {
+      try {
+        const response = await usersApi.submitUser(payload);
+        return response.uuid;
+      } catch (err) {
+        console.error("Error Submitting User.", err);
+      }
     },
   },
 };

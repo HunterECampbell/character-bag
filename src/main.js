@@ -21,26 +21,31 @@ axios.defaults.baseURL = process.env.VUE_APP_API_BASE_URL;
 axios.defaults.withCredentials = true;
 
 axios.interceptors.request.use((config) => {
-  console.log("axios", config, store.state.auth.userData.token);
   const updatedConfig = config;
-  updatedConfig.headers.Authorization = `Bearer ${store.state.auth.userData.token}`;
+  updatedConfig.headers.Authorization = `Bearer ${store.state.users.userData.token}`;
   updatedConfig.headers["Content-Type"] = "application/json";
   return updatedConfig;
 });
 
+// Check if user is already authenticated
 store.state.general.isLoading = true;
-Vue.GoogleAuth.then((auth2) => {
+Vue.GoogleAuth.then(async (auth2) => {
   const userInfo = auth2.currentUser.get();
 
   if (userInfo.su && userInfo.vc) {
-    const payload = {
+    let payload = {
       email: userInfo.su.ev,
       username: userInfo.su.qf,
-      token: userInfo.vc.id_token,
     };
+
+    const userUUID = await store.dispatch("users/submitUser", payload);
+
+    payload.uuid = userUUID;
+    payload.token = userInfo.vc.id_token;
     localStorage.setItem("isSignedIn", true);
-    store.commit("auth/setUserData", payload);
-  } else store.commit("auth/setUserData", {});
+
+    store.commit("users/setUserData", payload);
+  } else store.commit("users/setUserData", {});
 
   store.state.general.isLoading = false;
 });

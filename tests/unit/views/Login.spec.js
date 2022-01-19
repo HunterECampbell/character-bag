@@ -31,14 +31,14 @@ describe("Login Page", () => {
 
     store = new Vuex.Store({
       modules: {
-        auth: {
-          namespaced: true,
-          mutations,
-        },
         general: {
           namespaced: true,
           state,
           getters,
+          mutations,
+        },
+        users: {
+          namespaced: true,
           mutations,
         },
       },
