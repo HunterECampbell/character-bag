@@ -85,6 +85,9 @@ button {
   border-radius: 50%;
   padding: 0;
   background: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 
   &:hover {
     cursor: pointer;
@@ -92,9 +95,8 @@ button {
   }
 
   svg {
-    position: absolute;
-    margin-top: -16px;
-    margin-left: -15px;
+    height: 32px;
+    width: 32px;
   }
 }
 .icon-button-no-background {

@@ -1,6 +1,11 @@
 <template>
   <header id="header">
-    <div id="header-left"></div>
+    <div id="header-left">
+      <div class="icon-button">
+        <mdicon name="menu" />
+      </div>
+      <p id="page-header">{{ currentPage }}</p>
+    </div>
 
     <div id="header-center">
       <button
@@ -39,6 +44,38 @@ export default {
   },
   computed: {
     ...mapGetters("users", ["isSignedIn"]),
+    currentPage() {
+      let pageTitle = "";
+
+      if (this.$route.name === "Armor")
+        pageTitle = this.$t("page_titles.armor");
+      if (this.$route.name === "CharacterBag")
+        pageTitle = this.$t("page_titles.character_bag");
+      if (this.$route.name === "DefeatedCreatures")
+        pageTitle = this.$t("page_titles.defeated_creatures");
+      if (this.$route.name === "FeaturesAndTraits")
+        pageTitle = this.$t("page_titles.features_and_traits");
+      if (this.$route.name === "Inventory")
+        pageTitle = this.$t("page_titles.inventory");
+      if (this.$route.name === "Journal")
+        pageTitle = this.$t("page_titles.journal");
+      if (this.$route.name === "Notes")
+        pageTitle = this.$t("page_titles.notes");
+      if (this.$route.name === "Settings")
+        pageTitle = this.$t("page_titles.settings");
+      if (this.$route.name === "SpellLibrary")
+        pageTitle = this.$t("page_titles.spell_library");
+      if (this.$route.name === "Spells")
+        pageTitle = this.$t("page_titles.spells");
+      if (this.$route.name === "Stats")
+        pageTitle = this.$t("page_titles.stats");
+      if (this.$route.name === "Treasure")
+        pageTitle = this.$t("page_titles.treasure");
+      if (this.$route.name === "Weapons")
+        pageTitle = this.$t("page_titles.weapons");
+
+      return pageTitle;
+    },
   },
   methods: {
     ...mapMutations("users", ["setUserData"]),
@@ -85,6 +122,13 @@ export default {
     padding: 0 16px;
     z-index: 2;
     height: 64px;
+    display: flex;
+    align-items: center;
+
+    #page-header {
+      margin-left: 16px;
+      font-size: 24px;
+    }
   }
 
   #header-center {
