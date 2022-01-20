@@ -116,6 +116,29 @@ canvas {
   z-index: -1;
 }
 
+.card {
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: $box-shadow;
+  height: fit-content;
+}
+.card-header {
+  text-align: center;
+  font-size: 48px;
+  margin: 0;
+  padding-bottom: 32px;
+}
+.card-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding-top: 32px;
+}
+
 input {
   outline: none;
   border: solid 3px white;
@@ -147,29 +170,6 @@ input {
 label {
   font-size: 28px;
   padding-bottom: 4px;
-}
-
-.card {
-  background-color: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(5px);
-  border-radius: 16px;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  box-shadow: $box-shadow;
-  height: fit-content;
-}
-.card-header {
-  text-align: center;
-  font-size: 48px;
-  margin: 0;
-  padding-bottom: 32px;
-}
-.card-footer {
-  display: flex;
-  justify-content: flex-end;
-  align-items: flex-end;
-  padding-top: 32px;
 }
 
 .tooltip {

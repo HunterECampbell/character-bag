@@ -1,50 +1,61 @@
 <template>
-  <header id="header">
-    <div id="header-left">
-      <div class="icon-button">
-        <mdicon name="menu" />
+  <div id="header-area">
+    <header id="header">
+      <div id="header-left">
+        <button class="icon-button" @click="showNavMenu = true">
+          <mdicon name="menu" />
+        </button>
+        <p id="page-header">{{ currentPageTitle }}</p>
       </div>
-      <p id="page-header">{{ currentPage }}</p>
-    </div>
 
-    <div id="header-center">
-      <button
-        id="header-logo-button"
-        class="icon-button"
-        type="button"
-        :title="$t('header.buttons.titles.logo')"
-        @click="calculatedRouteTo"
-      >
-        <BagLogoIcon id="header-bag-logo-button" />
-      </button>
-    </div>
+      <div id="header-center">
+        <button
+          id="header-logo-button"
+          class="icon-button"
+          type="button"
+          :title="$t('header.buttons.titles.logo')"
+          @click="routeTo('CharacterBag')"
+        >
+          <BagLogoIcon id="header-bag-logo-button" />
+        </button>
+      </div>
 
-    <div id="header-right">
-      <button
-        v-if="isSignedIn"
-        id="header-logout-button"
-        class="primary-button"
-        type="button"
-        @click="logout"
-      >
-        {{ $t("header.buttons.logout") }}
-      </button>
-    </div>
-  </header>
+      <div id="header-right">
+        <button
+          v-if="$route.name !== 'Login'"
+          id="header-logout-button"
+          class="primary-button"
+          type="button"
+          @click="logout"
+        >
+          {{ $t("header.buttons.logout") }}
+        </button>
+      </div>
+    </header>
+
+    <NavMenu v-if="showNavMenu" @routeChange="showNavMenu = false" />
+  </div>
 </template>
 
 <script>
 import { mapGetters, mapMutations } from "vuex";
 import BagLogoIcon from "@/assets/icons/BagLogoIcon.svg";
+import NavMenu from "@/components/general/NavMenu.vue";
 
 export default {
   name: "Header",
   components: {
     BagLogoIcon,
+    NavMenu,
+  },
+  data() {
+    return {
+      showNavMenu: false,
+    };
   },
   computed: {
     ...mapGetters("users", ["isSignedIn"]),
-    currentPage() {
+    currentPageTitle() {
       let pageTitle = "";
 
       if (this.$route.name === "Armor")
@@ -80,10 +91,6 @@ export default {
   methods: {
     ...mapMutations("users", ["setUserData"]),
     ...mapMutations("general", ["setBackgroundColor"]),
-    calculatedRouteTo() {
-      if (this.isSignedIn) this.routeTo("CharacterBag");
-      else this.routeTo("Login");
-    },
     async logout() {
       const auth2 = window.gapi.auth2.getAuthInstance();
       await auth2.signOut();
@@ -124,6 +131,10 @@ export default {
     height: 64px;
     display: flex;
     align-items: center;
+
+    .icon-button svg {
+      fill: white;
+    }
 
     #page-header {
       margin-left: 16px;
