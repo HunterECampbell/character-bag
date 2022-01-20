@@ -1,8 +1,8 @@
 <template>
   <div id="header-area">
     <header id="header">
-      <div id="header-left">
-        <button class="icon-button" @click="showNavMenu = true">
+      <div v-if="$route.name !== 'Login'" id="header-left">
+        <button class="icon-button" @click="showNavMenu = !showNavMenu">
           <mdicon name="menu" />
         </button>
         <p id="page-header">{{ currentPageTitle }}</p>
@@ -20,9 +20,8 @@
         </button>
       </div>
 
-      <div id="header-right">
+      <div v-if="$route.name !== 'Login'" id="header-right">
         <button
-          v-if="$route.name !== 'Login'"
           id="header-logout-button"
           class="primary-button"
           type="button"
@@ -151,16 +150,13 @@ export default {
     z-index: 1;
     height: 64px;
 
-    #no-button-bag-logo-area {
-      height: 48px;
-      width: 48px;
-      border-radius: 50%;
-      padding: 0;
-      background: none;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin-left: 1px;
+    #header-bag-logo-button {
+      padding-left: 2px;
+
+      path {
+        transform: scale(0.98);
+        padding-left: 2px;
+      }
     }
   }
 
@@ -177,6 +173,14 @@ export default {
       height: 32px;
       font-size: 16px;
     }
+  }
+}
+
+@media (max-width: $phone) {
+  #page-header {
+    margin-left: 8px !important;
+    font-size: 20px !important;
+    max-width: 100px;
   }
 }
 </style>

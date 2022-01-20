@@ -51,11 +51,12 @@ export default {
   methods: {
     ...mapActions("users", ["submitUser"]),
     ...mapMutations("users", ["setUserData"]),
-    ...mapMutations("general", ["showAlertError"]),
+    ...mapMutations("general", ["setIsLoading", "showAlertError"]),
     onFailure() {
       this.showAlertError(this.$t("login.login_error"));
     },
     async onSignIn(googleUser) {
+      this.setIsLoading(true);
       googleUser.getBasicProfile();
       if (googleUser.su && googleUser.vc) {
         let payload = {

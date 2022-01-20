@@ -230,6 +230,7 @@ export default {
       justify-content: center;
       text-align: center;
       padding: 16px !important;
+      background: $green-transparent;
       border: solid 5px transparent;
       transition-duration: 0.3s;
       cursor: pointer;
