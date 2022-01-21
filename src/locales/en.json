@@ -21,7 +21,7 @@
       "journal": "Navigate to Journal",
       "settings": "Navigate to Settings"
     },
-    "logout_error": "There was an error logging out with your Google credentials.  Please try again later."
+    "logout_error": "There was an error logging out.  Please try again later."
   },
   "page_titles": {
     "character_bag": "Character Bag",
