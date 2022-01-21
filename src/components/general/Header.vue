@@ -1,61 +1,114 @@
 <template>
-  <header id="header">
-    <div id="header-left"></div>
+  <div id="header-area">
+    <header id="header">
+      <div v-if="$route.name !== 'Login'" id="header-left">
+        <button
+          id="nav-menu-button"
+          class="icon-button"
+          @click="showNavMenu = !showNavMenu"
+        >
+          <mdicon name="menu" />
+        </button>
+        <p id="page-header">{{ currentPageTitle }}</p>
+      </div>
 
-    <div id="header-center">
-      <button
-        id="header-logo-button"
-        class="icon-button"
-        type="button"
-        :title="$t('header.buttons.titles.logo')"
-        @click="calculatedRouteTo"
-      >
-        <BagLogoIcon id="header-bag-logo-button" />
-      </button>
-    </div>
+      <div id="header-center">
+        <button
+          id="header-logo-button"
+          class="icon-button"
+          type="button"
+          :title="$t('header.buttons.titles.logo')"
+          @click="routeTo('CharacterBag')"
+        >
+          <BagLogoIcon id="header-bag-logo-button" />
+        </button>
+      </div>
 
-    <div id="header-right">
-      <button
-        v-if="isSignedIn"
-        id="header-logout-button"
-        class="primary-button"
-        type="button"
-        @click="logout"
-      >
-        {{ $t("header.buttons.logout") }}
-      </button>
-    </div>
-  </header>
+      <div v-if="$route.name !== 'Login'" id="header-right">
+        <button
+          id="header-logout-button"
+          class="primary-button"
+          type="button"
+          @click="logout"
+        >
+          {{ $t("header.buttons.logout") }}
+        </button>
+      </div>
+    </header>
+
+    <NavMenu
+      id="nav-menu-modal"
+      v-if="showNavMenu"
+      @routeChange="showNavMenu = false"
+    />
+  </div>
 </template>
 
 <script>
 import { mapGetters, mapMutations } from "vuex";
 import BagLogoIcon from "@/assets/icons/BagLogoIcon.svg";
+import NavMenu from "@/components/general/NavMenu.vue";
 
 export default {
   name: "Header",
   components: {
     BagLogoIcon,
+    NavMenu,
+  },
+  data() {
+    return {
+      showNavMenu: false,
+    };
   },
   computed: {
     ...mapGetters("users", ["isSignedIn"]),
+    currentPageTitle() {
+      let pageTitle = "";
+
+      if (this.$route.name === "Armor")
+        pageTitle = this.$t("page_titles.armor");
+      if (this.$route.name === "CharacterBag")
+        pageTitle = this.$t("page_titles.character_bag");
+      if (this.$route.name === "DefeatedCreatures")
+        pageTitle = this.$t("page_titles.defeated_creatures");
+      if (this.$route.name === "FeaturesAndTraits")
+        pageTitle = this.$t("page_titles.features_and_traits");
+      if (this.$route.name === "Inventory")
+        pageTitle = this.$t("page_titles.inventory");
+      if (this.$route.name === "Journal")
+        pageTitle = this.$t("page_titles.journal");
+      if (this.$route.name === "Notes")
+        pageTitle = this.$t("page_titles.notes");
+      if (this.$route.name === "Settings")
+        pageTitle = this.$t("page_titles.settings");
+      if (this.$route.name === "SpellLibrary")
+        pageTitle = this.$t("page_titles.spell_library");
+      if (this.$route.name === "Spells")
+        pageTitle = this.$t("page_titles.spells");
+      if (this.$route.name === "Stats")
+        pageTitle = this.$t("page_titles.stats");
+      if (this.$route.name === "Treasure")
+        pageTitle = this.$t("page_titles.treasure");
+      if (this.$route.name === "Weapons")
+        pageTitle = this.$t("page_titles.weapons");
+
+      return pageTitle;
+    },
   },
   methods: {
     ...mapMutations("users", ["setUserData"]),
-    ...mapMutations("general", ["setBackgroundColor"]),
-    calculatedRouteTo() {
-      if (this.isSignedIn) this.routeTo("CharacterBag");
-      else this.routeTo("Login");
-    },
+    ...mapMutations("general", ["setBackgroundColor", "showAlertError"]),
     async logout() {
-      const auth2 = window.gapi.auth2.getAuthInstance();
-      await auth2.signOut();
+      const auth2 = window?.gapi?.auth2?.getAuthInstance();
+      if (auth2) {
+        await auth2.signOut();
 
-      localStorage.setItem("isSignedIn", "");
-      this.setUserData({});
-      this.setBackgroundColor();
+        localStorage.setItem("isSignedIn", "");
+        this.setUserData({});
+        this.setBackgroundColor();
 
-      this.routeTo("Login");
+        this.routeTo("Login");
+      } else this.showAlertError(this.$t("header.logout_error"));
     },
     routeTo(routeName) {
       if (this.$route.name !== routeName)
@@ -85,6 +138,17 @@ export default {
     padding: 0 16px;
     z-index: 2;
     height: 64px;
+    display: flex;
+    align-items: center;
+
+    .icon-button svg {
+      fill: white;
+    }
+
+    #page-header {
+      margin-left: 16px;
+      font-size: 24px;
+    }
   }
 
   #header-center {
@@ -96,16 +160,13 @@ export default {
     z-index: 1;
     height: 64px;
 
-    #no-button-bag-logo-area {
-      height: 48px;
-      width: 48px;
-      border-radius: 50%;
-      padding: 0;
-      background: none;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin-left: 1px;
+    #header-bag-logo-button {
+      padding-left: 2px;
+
+      path {
+        transform: scale(0.98);
+        padding-left: 2px;
+      }
     }
   }
 
@@ -122,6 +183,14 @@ export default {
       height: 32px;
       font-size: 16px;
     }
+  }
+}
+
+@media (max-width: $phone) {
+  #page-header {
+    margin-left: 8px !important;
+    font-size: 20px !important;
+    max-width: 100px;
   }
 }
 </style>

@@ -5,7 +5,38 @@
       "titles": {
         "logo": "Home Button"
       }
-    }
+    },
+    "nav_accessibility": {
+      "character_bag": "Navigate to Character Bag",
+      "stats": "Navigate to Stats",
+      "features_and_traits": "Navigate to Features and Traits",
+      "treasure": "Navigate to Treasure",
+      "inventory": "Navigate to Inventory",
+      "weapons": "Navigate to Weapons",
+      "armor": "Navigate to Armor",
+      "spells": "Navigate to Spells",
+      "spell_library": "Navigate to Spell Library",
+      "defeated_creatures": "Navigate to Defeated Creatures",
+      "notes": "Navigate to Notes",
+      "journal": "Navigate to Journal",
+      "settings": "Navigate to Settings"
+    },
+    "logout_error": "There was an error logging out.  Please try again later."
+  },
+  "page_titles": {
+    "character_bag": "Character Bag",
+    "stats": "Stats",
+    "features_and_traits": "Features & Traits",
+    "treasure": "Treasure",
+    "inventory": "Inventory",
+    "weapons": "Weapons",
+    "armor": "Armor",
+    "spells": "Spells",
+    "spell_library": "Spell Library",
+    "defeated_creatures": "Defeated Creatures",
+    "notes": "Notes",
+    "journal": "Journal",
+    "settings": "Settings"
   },
   "loading": {
     "default": "Loading..."
