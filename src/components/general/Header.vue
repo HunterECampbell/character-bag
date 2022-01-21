@@ -2,7 +2,11 @@
   <div id="header-area">
     <header id="header">
       <div v-if="$route.name !== 'Login'" id="header-left">
-        <button class="icon-button" @click="showNavMenu = !showNavMenu">
+        <button
+          id="nav-menu-button"
+          class="icon-button"
+          @click="showNavMenu = !showNavMenu"
+        >
           <mdicon name="menu" />
         </button>
         <p id="page-header">{{ currentPageTitle }}</p>
@@ -32,7 +36,11 @@
       </div>
     </header>
 
-    <NavMenu v-if="showNavMenu" @routeChange="showNavMenu = false" />
+    <NavMenu
+      id="nav-menu-modal"
+      v-if="showNavMenu"
+      @routeChange="showNavMenu = false"
+    />
   </div>
 </template>
 
@@ -89,16 +97,18 @@ export default {
   },
   methods: {
     ...mapMutations("users", ["setUserData"]),
-    ...mapMutations("general", ["setBackgroundColor"]),
+    ...mapMutations("general", ["setBackgroundColor", "showAlertError"]),
     async logout() {
-      const auth2 = window.gapi.auth2.getAuthInstance();
-      await auth2.signOut();
+      const auth2 = window?.gapi?.auth2?.getAuthInstance();
+      if (auth2) {
+        await auth2.signOut();
 
-      localStorage.setItem("isSignedIn", "");
-      this.setUserData({});
-      this.setBackgroundColor();
+        localStorage.setItem("isSignedIn", "");
+        this.setUserData({});
+        this.setBackgroundColor();
 
-      this.routeTo("Login");
+        this.routeTo("Login");
+      } else this.showAlertError(this.$t("header.logout_error"));
     },
     routeTo(routeName) {
       if (this.$route.name !== routeName)
