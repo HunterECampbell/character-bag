@@ -142,7 +142,7 @@ export default {
     align-items: center;
 
     .icon-button svg {
-      fill: white;
+      fill: var(--primary-text-color);
     }
 
     #page-header {
@@ -166,6 +166,7 @@ export default {
       path {
         transform: scale(0.98);
         padding-left: 2px;
+        stroke: var(--primary-text-color);
       }
     }
   }

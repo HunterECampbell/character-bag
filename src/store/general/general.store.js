@@ -91,6 +91,7 @@ const general = {
               : 1080,
         });
         document.body.appendChild(pattern.toCanvas());
+        document.documentElement.className = args.color;
       }
       state.currentColor = args.color ?? "emerald";
     },

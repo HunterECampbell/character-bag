@@ -232,21 +232,21 @@ export default {
       justify-content: center;
       text-align: center;
       padding: 16px !important;
-      background: $green-transparent;
+      background: var(--primary-color-transparent);
       border: solid 5px transparent;
       transition-duration: 0.3s;
       cursor: pointer;
 
       &:hover,
       &:focus {
-        border: solid 5px white;
+        border: solid 5px var(--secondary-color);
       }
 
       .nav-icon {
         height: 150px;
         width: 150px;
         margin: 0 auto;
-        fill: white;
+        fill: var(--primary-text-color);
         padding-left: 12px;
 
         path {
@@ -263,7 +263,7 @@ export default {
       }
     }
     .active {
-      border: solid 5px white;
+      border: solid 5px var(--secondary-color);
     }
 
     #character-bag-button .nav-icon {
@@ -271,6 +271,7 @@ export default {
 
       path {
         transform: scale(4.5);
+        stroke: var(--primary-text-color);
       }
     }
 
