@@ -47,7 +47,7 @@ export default {
   height: 100vh;
   width: 100vw;
   display: flex;
-  color: white;
+  color: var(--primary-text-color);
   overflow: hidden;
   display: flex;
   flex-direction: column;

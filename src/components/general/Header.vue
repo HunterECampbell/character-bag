@@ -142,7 +142,7 @@ export default {
     align-items: center;
 
     .icon-button svg {
-      fill: white;
+      fill: var(--primary-text-color);
     }
 
     #page-header {

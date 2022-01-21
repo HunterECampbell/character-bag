@@ -1,23 +1,9 @@
 @import "./indexPhone.scss";
 @import "./animations/indexAnimations.scss";
-
-$dark-grey: #262626;
-$grey: #323232;
-$light-grey: #cccccc;
-$pink: #df53d1;
-$red: #c24141;
-$orange: #e68a00;
-$yellow: #dedb16;
-$green: #41c241;
-$teal: #41c2c2;
-$blue: #005ce6;
-$purple: #ad33ff;
-$white: #e6e6e6;
-$brown: #996633;
-
-$green-transparent: rgba(65, 194, 65, 0.8);
+@import "./themes.scss";
 
 $error: #ff3333;
+$disabled: #cccccc;
 
 $box-shadow: 2px 3px 5px 0 rgba(0, 0, 0, 0.3);
 
@@ -30,7 +16,7 @@ $box-shadow: 2px 3px 5px 0 rgba(0, 0, 0, 0.3);
   border-radius: 8px;
 }
 ::-webkit-scrollbar-thumb {
-  background: $green;
+  background: var(--primary-color);
   border-radius: 8px;
 }
 
@@ -49,7 +35,7 @@ button {
   font-size: 24px;
   font-weight: bold;
   width: fit-content;
-  color: $grey;
+  color: var(--primary-text-color);
   cursor: pointer;
   transition-duration: 0.5s;
 
@@ -64,17 +50,17 @@ button {
   }
 }
 .primary-button {
-  background: $green;
+  background: var(--primary-color);
   box-shadow: $box-shadow;
 
   &:hover {
-    background: scale-color($green, $lightness: 20%);
+    background: var(--primary-color-lighter);
   }
 
   &[disabled] {
     box-shadow: none;
     color: rgba(0, 0, 0, 0.5);
-    background: $light-grey;
+    background: $disabled;
 
     &:hover {
       cursor: not-allowed;
@@ -109,7 +95,7 @@ button {
   color: white;
 
   &:hover {
-    color: $green;
+    color: var(--primary-color);
   }
 }
 
@@ -143,21 +129,21 @@ canvas {
 
 input {
   outline: none;
-  border: solid 3px white;
+  border: solid 3px var(--secondary-color);
   background: transparent;
   border-radius: 8px;
   height: 32px;
   margin-bottom: 24px;
   padding: 0 16px;
   font-size: 18px;
-  color: white;
+  color: var(--primary-text-color);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   transition-duration: 0.5s;
 
   &:focus {
-    border-color: $green;
+    border-color: var(--primary-color);
   }
 }
 .input-with-icon {
@@ -176,13 +162,13 @@ label {
 
 .tooltip {
   visibility: hidden;
-  background: $white;
+  background: var(--secondary-color);
   font-size: 16px;
   border-radius: 8px;
   box-shadow: $box-shadow;
   white-space: nowrap;
   padding: 8px 16px;
-  color: black;
+  color: var(--secondary-text-color);
   width: 150px;
   margin-left: -75px;
   margin-top: 4px;
