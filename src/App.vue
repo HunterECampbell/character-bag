@@ -26,15 +26,20 @@ export default {
   computed: {
     ...mapGetters("general", [
       "alertMessage",
+      "currentColor",
       "showAlertError",
       "showAlertSuccess",
     ]),
   },
   created() {
+    window.addEventListener("resize", this.updateBackground);
     this.setBackgroundColor();
   },
   methods: {
     ...mapMutations("general", ["setBackgroundColor"]),
+    updateBackground() {
+      this.setBackgroundColor({ color: this.currentColor });
+    },
   },
 };
 </script>
