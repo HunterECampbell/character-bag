@@ -40,17 +40,20 @@
       id="nav-menu-modal"
       v-if="showNavMenu"
       @routeChange="showNavMenu = false"
+      v-on-clickaway="closeIfOpen"
     />
   </div>
 </template>
 
 <script>
 import { mapGetters, mapMutations } from "vuex";
+import { mixin as clickaway } from "vue-clickaway";
 import BagLogoIcon from "@/assets/icons/BagLogoIcon.svg";
 import NavMenu from "@/components/general/NavMenu.vue";
 
 export default {
   name: "Header",
+  mixins: [clickaway],
   components: {
     BagLogoIcon,
     NavMenu,
@@ -98,6 +101,9 @@ export default {
   methods: {
     ...mapMutations("users", ["setUserData"]),
     ...mapMutations("general", ["setBackgroundColor", "showAlertError"]),
+    closeIfOpen() {
+      if (this.showNavMenu) this.showNavMenu = false;
+    },
     async logout() {
       const auth2 = window?.gapi?.auth2?.getAuthInstance();
       if (auth2) {
