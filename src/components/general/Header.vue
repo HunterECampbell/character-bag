@@ -166,6 +166,7 @@ export default {
       path {
         transform: scale(0.98);
         padding-left: 2px;
+        stroke: var(--primary-text-color);
       }
     }
   }

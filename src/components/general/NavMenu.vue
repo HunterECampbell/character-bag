@@ -239,7 +239,7 @@ export default {
 
       &:hover,
       &:focus {
-        border: solid 5px var(--primary-text-color);
+        border: solid 5px var(--secondary-color);
       }
 
       .nav-icon {
@@ -271,6 +271,7 @@ export default {
 
       path {
         transform: scale(4.5);
+        stroke: var(--primary-text-color);
       }
     }
 

@@ -69,7 +69,7 @@ export default {
   }
 
   .success-alert-area {
-    background: $green;
+    background: #41c241;
   }
 
   .error-alert-area {
