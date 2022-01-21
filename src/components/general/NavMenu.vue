@@ -1,163 +1,165 @@
 <template>
-  <section id="nav-menu-component" class="card">
-    <div id="nav-buttons-area">
-      <nav
-        id="character-bag-button"
-        class="nav-button card"
-        :class="{ active: $route.name === 'CharacterBag' }"
-        tabindex="0"
-        :aria-label="$t('header.nav_accessibility.character_bag')"
-        @click="routeTo('CharacterBag')"
-      >
-        <BagLogoIcon class="nav-icon" />
-        <p class="icon-title">{{ $t("page_titles.character_bag") }}</p>
-      </nav>
+  <div>
+    <section id="nav-menu-component" class="card">
+      <div id="nav-buttons-area">
+        <nav
+          id="character-bag-button"
+          class="nav-button card"
+          :class="{ active: $route.name === 'CharacterBag' }"
+          tabindex="0"
+          :aria-label="$t('header.nav_accessibility.character_bag')"
+          @click="routeTo('CharacterBag')"
+        >
+          <BagLogoIcon class="nav-icon" />
+          <p class="icon-title">{{ $t("page_titles.character_bag") }}</p>
+        </nav>
 
-      <nav
-        id="stats-button"
-        class="nav-button card"
-        :class="{ active: $route.name === 'Stats' }"
-        tabindex="0"
-        :aria-label="$t('header.nav_accessibility.stats')"
-        @click="routeTo('Stats')"
-      >
-        <StatsIcon class="nav-icon" />
-        <p class="icon-title">{{ $t("page_titles.stats") }}</p>
-      </nav>
+        <nav
+          id="stats-button"
+          class="nav-button card"
+          :class="{ active: $route.name === 'Stats' }"
+          tabindex="0"
+          :aria-label="$t('header.nav_accessibility.stats')"
+          @click="routeTo('Stats')"
+        >
+          <StatsIcon class="nav-icon" />
+          <p class="icon-title">{{ $t("page_titles.stats") }}</p>
+        </nav>
 
-      <nav
-        id="features-and-traits-button"
-        class="nav-button card"
-        :class="{ active: $route.name === 'FeaturesAndTraits' }"
-        tabindex="0"
-        :aria-label="$t('header.nav_accessibility.features_and_traits')"
-        @click="routeTo('FeaturesAndTraits')"
-      >
-        <FeaturesAndTraitsIcon class="nav-icon" />
-        <p class="icon-title">{{ $t("page_titles.features_and_traits") }}</p>
-      </nav>
+        <nav
+          id="features-and-traits-button"
+          class="nav-button card"
+          :class="{ active: $route.name === 'FeaturesAndTraits' }"
+          tabindex="0"
+          :aria-label="$t('header.nav_accessibility.features_and_traits')"
+          @click="routeTo('FeaturesAndTraits')"
+        >
+          <FeaturesAndTraitsIcon class="nav-icon" />
+          <p class="icon-title">{{ $t("page_titles.features_and_traits") }}</p>
+        </nav>
 
-      <nav
-        id="treasure-button"
-        class="nav-button card"
-        :class="{ active: $route.name === 'Treasure' }"
-        tabindex="0"
-        :aria-label="$t('header.nav_accessibility.treasure')"
-        @click="routeTo('Treasure')"
-      >
-        <TreasureIcon class="nav-icon" />
-        <p class="icon-title">{{ $t("page_titles.treasure") }}</p>
-      </nav>
+        <nav
+          id="treasure-button"
+          class="nav-button card"
+          :class="{ active: $route.name === 'Treasure' }"
+          tabindex="0"
+          :aria-label="$t('header.nav_accessibility.treasure')"
+          @click="routeTo('Treasure')"
+        >
+          <TreasureIcon class="nav-icon" />
+          <p class="icon-title">{{ $t("page_titles.treasure") }}</p>
+        </nav>
 
-      <nav
-        id="inventory-button"
-        class="nav-button card"
-        :class="{ active: $route.name === 'Inventory' }"
-        tabindex="0"
-        :aria-label="$t('header.nav_accessibility.inventory')"
-        @click="routeTo('Inventory')"
-      >
-        <InventoryIcon class="nav-icon" />
-        <p class="icon-title">{{ $t("page_titles.inventory") }}</p>
-      </nav>
+        <nav
+          id="inventory-button"
+          class="nav-button card"
+          :class="{ active: $route.name === 'Inventory' }"
+          tabindex="0"
+          :aria-label="$t('header.nav_accessibility.inventory')"
+          @click="routeTo('Inventory')"
+        >
+          <InventoryIcon class="nav-icon" />
+          <p class="icon-title">{{ $t("page_titles.inventory") }}</p>
+        </nav>
 
-      <nav
-        id="weapons-button"
-        class="nav-button card"
-        :class="{ active: $route.name === 'Weapons' }"
-        tabindex="0"
-        :aria-label="$t('header.nav_accessibility.weapons')"
-        @click="routeTo('Weapons')"
-      >
-        <WeaponsIcon class="nav-icon" />
-        <p class="icon-title">{{ $t("page_titles.weapons") }}</p>
-      </nav>
+        <nav
+          id="weapons-button"
+          class="nav-button card"
+          :class="{ active: $route.name === 'Weapons' }"
+          tabindex="0"
+          :aria-label="$t('header.nav_accessibility.weapons')"
+          @click="routeTo('Weapons')"
+        >
+          <WeaponsIcon class="nav-icon" />
+          <p class="icon-title">{{ $t("page_titles.weapons") }}</p>
+        </nav>
 
-      <nav
-        id="armor-button"
-        class="nav-button card"
-        :class="{ active: $route.name === 'Armor' }"
-        tabindex="0"
-        :aria-label="$t('header.nav_accessibility.armor')"
-        @click="routeTo('Armor')"
-      >
-        <ArmorIcon class="nav-icon" />
-        <p class="icon-title">{{ $t("page_titles.armor") }}</p>
-      </nav>
+        <nav
+          id="armor-button"
+          class="nav-button card"
+          :class="{ active: $route.name === 'Armor' }"
+          tabindex="0"
+          :aria-label="$t('header.nav_accessibility.armor')"
+          @click="routeTo('Armor')"
+        >
+          <ArmorIcon class="nav-icon" />
+          <p class="icon-title">{{ $t("page_titles.armor") }}</p>
+        </nav>
 
-      <nav
-        id="spells-button"
-        class="nav-button card"
-        :class="{ active: $route.name === 'Spells' }"
-        tabindex="0"
-        :aria-label="$t('header.nav_accessibility.spells')"
-        @click="routeTo('Spells')"
-      >
-        <SpellsIcon class="nav-icon" />
-        <p class="icon-title">{{ $t("page_titles.spells") }}</p>
-      </nav>
+        <nav
+          id="spells-button"
+          class="nav-button card"
+          :class="{ active: $route.name === 'Spells' }"
+          tabindex="0"
+          :aria-label="$t('header.nav_accessibility.spells')"
+          @click="routeTo('Spells')"
+        >
+          <SpellsIcon class="nav-icon" />
+          <p class="icon-title">{{ $t("page_titles.spells") }}</p>
+        </nav>
 
-      <nav
-        id="spell-library-button"
-        class="nav-button card"
-        :class="{ active: $route.name === 'SpellLibrary' }"
-        tabindex="0"
-        :aria-label="$t('header.nav_accessibility.spell_library')"
-        @click="routeTo('SpellLibrary')"
-      >
-        <SpellLibraryIcon class="nav-icon" />
-        <p class="icon-title">{{ $t("page_titles.spell_library") }}</p>
-      </nav>
+        <nav
+          id="spell-library-button"
+          class="nav-button card"
+          :class="{ active: $route.name === 'SpellLibrary' }"
+          tabindex="0"
+          :aria-label="$t('header.nav_accessibility.spell_library')"
+          @click="routeTo('SpellLibrary')"
+        >
+          <SpellLibraryIcon class="nav-icon" />
+          <p class="icon-title">{{ $t("page_titles.spell_library") }}</p>
+        </nav>
 
-      <nav
-        id="defeated-creatures-button"
-        class="nav-button card"
-        :class="{ active: $route.name === 'DefeatedCreatures' }"
-        tabindex="0"
-        :aria-label="$t('header.nav_accessibility.defeated_creatures')"
-        @click="routeTo('DefeatedCreatures')"
-      >
-        <DefeatedCreaturesIcon class="nav-icon" />
-        <p class="icon-title">{{ $t("page_titles.defeated_creatures") }}</p>
-      </nav>
+        <nav
+          id="defeated-creatures-button"
+          class="nav-button card"
+          :class="{ active: $route.name === 'DefeatedCreatures' }"
+          tabindex="0"
+          :aria-label="$t('header.nav_accessibility.defeated_creatures')"
+          @click="routeTo('DefeatedCreatures')"
+        >
+          <DefeatedCreaturesIcon class="nav-icon" />
+          <p class="icon-title">{{ $t("page_titles.defeated_creatures") }}</p>
+        </nav>
 
-      <nav
-        id="notes-button"
-        class="nav-button card"
-        :class="{ active: $route.name === 'Notes' }"
-        tabindex="0"
-        :aria-label="$t('header.nav_accessibility.notes')"
-        @click="routeTo('Notes')"
-      >
-        <NotesIcon class="nav-icon" />
-        <p class="icon-title">{{ $t("page_titles.notes") }}</p>
-      </nav>
+        <nav
+          id="notes-button"
+          class="nav-button card"
+          :class="{ active: $route.name === 'Notes' }"
+          tabindex="0"
+          :aria-label="$t('header.nav_accessibility.notes')"
+          @click="routeTo('Notes')"
+        >
+          <NotesIcon class="nav-icon" />
+          <p class="icon-title">{{ $t("page_titles.notes") }}</p>
+        </nav>
 
-      <nav
-        id="journal-button"
-        class="nav-button card"
-        :class="{ active: $route.name === 'Journal' }"
-        tabindex="0"
-        :aria-label="$t('header.nav_accessibility.journal')"
-        @click="routeTo('Journal')"
-      >
-        <JournalIcon class="nav-icon" />
-        <p class="icon-title">{{ $t("page_titles.journal") }}</p>
-      </nav>
+        <nav
+          id="journal-button"
+          class="nav-button card"
+          :class="{ active: $route.name === 'Journal' }"
+          tabindex="0"
+          :aria-label="$t('header.nav_accessibility.journal')"
+          @click="routeTo('Journal')"
+        >
+          <JournalIcon class="nav-icon" />
+          <p class="icon-title">{{ $t("page_titles.journal") }}</p>
+        </nav>
 
-      <nav
-        id="settings-button"
-        class="nav-button card"
-        :class="{ active: $route.name === 'Settings' }"
-        tabindex="0"
-        :aria-label="$t('header.nav_accessibility.settings')"
-        @click="routeTo('Settings')"
-      >
-        <mdicon name="cog-outline" class="nav-icon" />
-        <p class="icon-title">{{ $t("page_titles.settings") }}</p>
-      </nav>
-    </div>
-  </section>
+        <nav
+          id="settings-button"
+          class="nav-button card"
+          :class="{ active: $route.name === 'Settings' }"
+          tabindex="0"
+          :aria-label="$t('header.nav_accessibility.settings')"
+          @click="routeTo('Settings')"
+        >
+          <mdicon name="cog-outline" class="nav-icon" />
+          <p class="icon-title">{{ $t("page_titles.settings") }}</p>
+        </nav>
+      </div>
+    </section>
+  </div>
 </template>
 
 <script>
