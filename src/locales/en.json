@@ -46,6 +46,13 @@
     "subheader": "Keep track of all your D&D Characters in one place.",
     "login_error": "There was a problem logging in with your Google credentials.  Please try again later."
   },
+  "character_bag": {
+    "empty": {
+      "welcome_start": "Welcome,",
+      "welcome_end": "!",
+      "press_button": "Press the button above to add a character."
+    }
+  },
   "settings": {
     "headers": {
       "color_picker": "Color Theme"

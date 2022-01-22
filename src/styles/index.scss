@@ -126,6 +126,11 @@ canvas {
   padding-top: 32px;
 }
 
+h1 {
+  font-size: 48px;
+  color: var(--primary-text-color);
+}
+
 input {
   outline: none;
   border: solid 3px var(--secondary-color);
