@@ -90,4 +90,15 @@ export default {
     }
   }
 }
+
+@media (max-width: $phone) {
+  #character-bag-tile-view {
+    max-height: 60%;
+    padding: 0 8px;
+
+    .character-card {
+      margin: 8px !important;
+    }
+  }
+}
 </style>
