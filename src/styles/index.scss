@@ -102,6 +102,17 @@ canvas {
   position: absolute;
   z-index: -1;
 }
+.character-card {
+  canvas {
+    border-radius: 16px;
+    transition-duration: 0.3s;
+    border: solid 4px transparent;
+  }
+
+  &:hover canvas {
+    border: solid 4px var(--primary-text-color);
+  }
+}
 
 .card {
   background-color: rgba(255, 255, 255, 0.1);

@@ -22,6 +22,8 @@
 </template>
 
 <script>
+import { mapMutations } from "vuex";
+
 export default {
   name: "CharacterBagTileView",
   props: {
@@ -30,7 +32,16 @@ export default {
       required: true,
     },
   },
+  mounted() {
+    const characterCards = document.querySelectorAll(".character-card");
+    characterCards.forEach((card) => {
+      this.setElementBackgroundColor({
+        element: card,
+      });
+    });
+  },
   methods: {
+    ...mapMutations("general", ["setElementBackgroundColor"]),
     openCharacter(uuid) {
       // TODO: Open character
       console.log("UUID:", uuid);
@@ -60,7 +71,6 @@ export default {
       height: 290px;
       width: 290px;
       margin: 24px;
-      background: var(--primary-color-transparent);
       border: solid 4px transparent;
       text-align: center;
       display: flex;
@@ -68,10 +78,6 @@ export default {
       align-items: center;
       transition-duration: 0.3s;
       cursor: pointer;
-
-      &:hover {
-        border: solid 4px var(--primary-text-color);
-      }
 
       .character-header {
         margin: 0;
