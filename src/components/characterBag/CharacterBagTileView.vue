@@ -1,14 +1,13 @@
 <template>
   <div id="character-bag-tile-view">
     <section id="characters-area" class="card">
-      <div
+      <button
         class="character-card card"
         :class="`${character.color}`"
         tabindex="0"
         v-for="character in characters"
         :key="character.uuid"
         @click="openCharacter(character.uuid)"
-        @keydown.enter="openCharacter(character.uuid)"
       >
         <h2 class="character-header">{{ character.name }}</h2>
         <p class="character-subheader">
@@ -17,7 +16,7 @@
         <component
           :is="require(`@/assets/icons/RaceIcons/${character.race}.svg`)"
         />
-      </div>
+      </button>
     </section>
   </div>
 </template>
@@ -33,6 +32,7 @@ export default {
   },
   methods: {
     openCharacter(uuid) {
+      // TODO: Open character
       console.log("UUID:", uuid);
     },
   },
@@ -57,8 +57,8 @@ export default {
     padding: 32px 24px;
 
     .character-card {
-      height: 250px;
-      width: 250px;
+      height: 290px;
+      width: 290px;
       margin: 24px;
       background: var(--primary-color-transparent);
       border: solid 4px transparent;

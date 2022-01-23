@@ -3,7 +3,7 @@
     <div id="character-bag-left-area" class="header-section" />
 
     <div id="character-bag-center-area" class="header-section">
-      <button id="add-character-button">
+      <button id="add-character-button" @click="createCharacter">
         <BagAddCharacterIcon id="add-character-icon-button" />
       </button>
     </div>
@@ -19,6 +19,12 @@ export default {
   name: "CharacterBagHeader",
   components: {
     BagAddCharacterIcon,
+  },
+  methods: {
+    createCharacter() {
+      // TODO: Create character
+      console.log("Create Character");
+    },
   },
 };
 </script>
