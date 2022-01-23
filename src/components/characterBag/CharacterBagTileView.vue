@@ -4,8 +4,11 @@
       <div
         class="character-card card"
         :class="`${character.color}`"
+        tabindex="0"
         v-for="character in characters"
         :key="character.uuid"
+        @click="openCharacter(character.uuid)"
+        @keydown.enter="openCharacter(character.uuid)"
       >
         <h2 class="character-header">{{ character.name }}</h2>
         <p class="character-subheader">
@@ -26,6 +29,11 @@ export default {
     characters: {
       type: Array,
       required: true,
+    },
+  },
+  methods: {
+    openCharacter(uuid) {
+      console.log("UUID:", uuid);
     },
   },
 };
