@@ -7,20 +7,14 @@
     <h1 id="empty-header-click">
       {{ $t("character_bag.empty.press_button") }}
     </h1>
-
-    <BagAddCharacterIcon class="add-character-icon" />
   </div>
 </template>
 
 <script>
 import { mapGetters } from "vuex";
-import BagAddCharacterIcon from "@/assets/icons/BagIcons/BagAddCharacterIcon.svg";
 
 export default {
-  name: "EmptyCharacterBag",
-  components: {
-    BagAddCharacterIcon,
-  },
+  name: "CharacterBagEmpty",
   computed: {
     ...mapGetters("users", ["username"]),
   },
@@ -34,7 +28,7 @@ export default {
   text-align: center;
 
   #empty-header-welcome {
-    margin-bottom: 0;
+    margin: 0;
   }
 
   #empty-header-click {
