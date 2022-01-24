@@ -89,11 +89,10 @@ export default {
     overflow: auto;
     justify-content: center;
     align-items: center;
-    padding: 32px 24px;
 
     .character-card {
-      height: 290px;
-      width: 290px;
+      height: 250px;
+      width: 250px;
       margin: 24px;
       border: solid 4px transparent;
       background: transparent;
@@ -117,14 +116,8 @@ export default {
       }
 
       svg {
-        height: 200px;
-        width: 200px;
-        margin: 12px 0;
+        margin: 8px 0;
         fill: white;
-
-        path {
-          transform: scale(0.45);
-        }
       }
     }
     .dragging {

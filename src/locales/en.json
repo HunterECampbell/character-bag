@@ -71,6 +71,11 @@
       }
     }
   },
+  "character_creation": {
+    "races": {
+      "title": "Choose a Race"
+    }
+  },
   "settings": {
     "headers": {
       "color_picker": "Color Theme"
@@ -99,5 +104,80 @@
       "bronzite": "Bronzite",
       "brick": "Brick"
     }
+  },
+  "stats": {
+    "charisma": "Charisma",
+    "constitution": "Constitution",
+    "dexterity": "Dexterity",
+    "intelligence": "Intelligence",
+    "strength": "Strength",
+    "wisdom": "Wisdom",
+    "abbreviated": {
+      "charisma": "CHA",
+      "constitution": "CON",
+      "dexterity": "DEX",
+      "intelligence": "INT",
+      "strength": "STR",
+      "wisdom": "WIS"
+    }
+  },
+  "races": {
+    "aarakocra": "Aarakocra",
+    "aasimar": "Aasimar",
+    "bugbear": "Bugbear",
+    "centaur": "Centaur",
+    "changeling": "Changeling",
+    "dragonborn": "Dragonborn",
+    "dwarf": "Dwarf",
+    "elf": "Elf",
+    "fairy": "Fairy",
+    "genasi": "Genasi",
+    "gnome": "Gnome",
+    "goblin": "Goblin",
+    "half_elf": "Half-Elf",
+    "half_orc": "Half-Orc",
+    "halfling": "Halfling",
+    "hobgoblin": "Hobgoblin",
+    "human": "Human",
+    "kobold": "Kobold",
+    "leonine": "Leonine",
+    "lizardfolk": "Lizardfolk",
+    "minotaur": "Minotaur",
+    "orc": "Orc",
+    "owlfolk": "Owlfolk",
+    "rabbitfolk": "Rabbitfolk",
+    "Satyr": "Satyr",
+    "tiefling": "Tiefling",
+    "triton": "Triton"
+  },
+  "racial_traits": {
+    "brute_force": {
+      "title": "Brute Force",
+      "description": "+1 Weapon Attack"
+    },
+    "charge": {
+      "title": "Charge",
+      "description": "Move 30ft. while attacking to gain a Bonus Action"
+    },
+    "dark_vision": "Dark Vision",
+    "flight": "Flight",
+    "hooves": "Hooves",
+    "surprise_attack": "Surprise Attack",
+    "talons": "Talons"
+  },
+  "damage_types": {
+    "acid": "Acid",
+    "bludgeoning": "Bludgeoning",
+    "cold": "Cold",
+    "fire": "Fire",
+    "force": "Force",
+    "lightning": "Lightning",
+    "necrotic": "Necrotic",
+    "piercing": "Piercing",
+    "poison": "Poison",
+    "psychic": "Psychic",
+    "radiant": "Radiant",
+    "slashing": "Slashing",
+    "thunder": "Thunder"
   }
 }

@@ -1,0 +1,140 @@
+import i18n from "@/i18n";
+
+/*
+  Available Racial Traits:
+    - stats
+      - charisma
+      - constitution
+      - dexterity
+      - intelligence
+      - strength
+      - wisdom
+    - skills
+      - athletics (str)
+      - acrobatics (dex)
+      - sleightOfHand (dex)
+      - stealth (dex)
+      - arcana (int)
+      - history (int)
+      - investigation (int)
+      - nature (int)
+      - religion (int)
+      - animalHandling (wis)
+      - insight (wis)
+      - medicine (wis)
+      - perception (wis)
+      - survival (wis)
+      - deception (cha)
+      - intimidation (cha)
+      - performance (cha)
+      - persuasion (cha)
+    - speed
+    - resistances/immunities/advantages/disadvantages
+      - acid
+      - bludgeoning
+      - cold
+      - fire
+      - force
+      - lightning
+      - necrotic
+      - piercing
+      - poison
+      - psychic
+      - radiant
+      - slashing
+      - thunder
+    - spells
+      - spellID
+    - general
+      - title
+      - value
+*/
+
+const races = [
+  {
+    name: i18n.t("races.aarakocra"),
+    icon: "Aarakocra",
+    racialTraits: {
+      stats: {
+        dexterity: 2,
+        wisdom: 1,
+      },
+      speed: 25,
+      general: [
+        { title: i18n.t("racial_traits.flight"), value: 50 },
+        {
+          title: i18n.t("racial_traits.talons"),
+          value: `1d4 + ${i18n.t("stats.abbreviated.strength")}`,
+        },
+      ],
+    },
+  },
+
+  {
+    name: i18n.t("races.aasimar"),
+    icon: "Aasimar",
+    racialTraits: {
+      stats: {
+        charisma: 2,
+        wisdom: 2,
+      },
+      skills: {
+        diplomacy: 2,
+        perception: 2,
+      },
+      resistances: [
+        i18n.t("damage_types.acid"),
+        i18n.t("damage_types.cold"),
+        i18n.t("damage_types.lightning"),
+        i18n.t("damage_types.thunder"),
+      ],
+      spells: [], // TODO Get ID (Spell: Daylight)
+      speed: 30,
+      general: [{ title: i18n.t("racial_traits.dark_vision"), value: 60 }],
+    },
+  },
+
+  {
+    name: i18n.t("races.bugbear"),
+    icon: "Bugbear",
+    racialTraits: {
+      stats: {
+        strength: 2,
+        dexterity: 1,
+      },
+      speed: 30,
+      general: [
+        { title: i18n.t("racial_traits.dark_vision"), value: 60 },
+        { title: i18n.t("racial_traits.surprise_attack"), value: "+2d6" },
+        {
+          title: i18n.t("racial_traits.brute_force.title"),
+          value: i18n.t("racial_traits.brute_force.description"),
+        },
+      ],
+    },
+  },
+
+  {
+    name: i18n.t("races.centaur"),
+    icon: "Centaur",
+    racialTraits: {
+      stats: {
+        strength: 2,
+        wisdom: 1,
+      },
+      speed: 40,
+      general: [
+        {
+          title: i18n.t("racial_traits.charge.title"),
+          value: i18n.t("racial_traits.charge.description"),
+        },
+        {
+          title: i18n.t("racial_traits.hooves"),
+          value: `1d4 + ${i18n.t("stats.abbreviated.strength")}`,
+        },
+      ],
+    },
+  },
+];
+
+export default races;
