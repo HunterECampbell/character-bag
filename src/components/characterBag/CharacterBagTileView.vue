@@ -79,10 +79,6 @@ export default {
 <style lang="scss" scoped>
 @import "@/styles/index.scss";
 
-// .sortable-fallback {
-//   display: none !important;
-// }
-
 #character-bag-tile-view {
   max-height: 65%;
   padding: 0 32px;
