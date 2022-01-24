@@ -1,0 +1,11 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Character Bag Header Component Snapshot - Character Bag Header 1`] = `
+<div id="character-bag-header">
+  <div id="character-bag-left-area" class="header-section"></div>
+  <div id="character-bag-center-area" class="header-section"><button id="add-character-button">
+      <bagaddcharactericon-stub id="add-character-icon-button"></bagaddcharactericon-stub>
+    </button></div>
+  <div id="character-bag-right-area" class="header-section"></div>
+</div>
+`;
