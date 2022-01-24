@@ -95,6 +95,22 @@ const general = {
       }
       state.currentColor = args.color ?? "emerald";
     },
+    setElementBackgroundColor(state, args = { element: "", testing: false }) {
+      const elementSize = args.element.getBoundingClientRect();
+      if (!args.testing) {
+        const pattern = trianglify({
+          cellSize: 60,
+          variance: 0.75,
+          xColors: state.colorArrays[args.element.classList[2] ?? "emerald"]
+            ? state.colorArrays[args.element.classList[2] ?? "emerald"]
+            : state.colorArrays.emerald,
+          width: elementSize.width,
+          height: elementSize.height,
+        });
+        args.element.appendChild(pattern.toCanvas());
+        args.element.classList.add(args.element.classList[2]);
+      }
+    },
     setIsLoading(state, value) {
       state.isLoading = value;
     },

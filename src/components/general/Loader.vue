@@ -6,7 +6,7 @@
 </template>
 
 <script>
-import BagLogoIcon from "@/assets/icons/BagLogoIcon.svg";
+import BagLogoIcon from "@/assets/icons/BagIcons/BagLogoIcon.svg";
 
 export default {
   name: "Loader",

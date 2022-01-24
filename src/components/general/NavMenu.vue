@@ -164,7 +164,7 @@
 
 <script>
 import ArmorIcon from "@/assets/icons/NavMenuIcons/Armor.svg";
-import BagLogoIcon from "@/assets/icons/BagLogoIcon.svg";
+import BagLogoIcon from "@/assets/icons/BagIcons/BagLogoIcon.svg";
 import DefeatedCreaturesIcon from "@/assets/icons/NavMenuIcons/DefeatedCreatures.svg";
 import FeaturesAndTraitsIcon from "@/assets/icons/NavMenuIcons/FeaturesAndTraits.svg";
 import InventoryIcon from "@/assets/icons/NavMenuIcons/Inventory.svg";

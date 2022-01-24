@@ -1,0 +1,25 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Character Bag Tile View Component Snapshot - Character Bag Tile View 1`] = `
+<div id="character-bag-tile-view">
+  <section id="characters-area" class="card"><button tabindex="0" class="character-card card jasper">
+      <h2 class="character-header">Ragnar the Wise</h2>
+      <p class="character-subheader">
+        Goliath | Barbarian
+      </p>
+      <!---->
+    </button><button tabindex="0" class="character-card card ruby">
+      <h2 class="character-header">Pickle Dragoo</h2>
+      <p class="character-subheader">
+        Dragonborn | Sorcerer
+      </p>
+      <!---->
+    </button><button tabindex="0" class="character-card card amber">
+      <h2 class="character-header">Pickle Dragoo</h2>
+      <p class="character-subheader">
+        Dragonborn | Sorcerer
+      </p>
+      <!---->
+    </button></section>
+</div>
+`;

@@ -23,7 +23,7 @@
 
 <script>
 import { mapActions, mapGetters, mapMutations } from "vuex";
-import BagLoginIcon from "@/assets/icons/BagLoginIcon.svg";
+import BagLoginIcon from "@/assets/icons/BagIcons/BagLoginIcon.svg";
 import GoogleLogin from "vue-google-login";
 import Loader from "@/components/general/Loader.vue";
 

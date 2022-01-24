@@ -1,0 +1,12 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Character Bag Empty Component Snapshot - Character Bag Empty 1`] = `
+<div id="empty-character-bag">
+  <h1 id="empty-header-welcome">
+    character_bag.empty.welcome_start Usercharacter_bag.empty.welcome_end
+  </h1>
+  <h1 id="empty-header-click">
+    character_bag.empty.press_button
+  </h1>
+</div>
+`;

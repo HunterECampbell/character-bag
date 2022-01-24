@@ -48,7 +48,7 @@
 <script>
 import { mapGetters, mapMutations } from "vuex";
 import { mixin as clickaway } from "vue-clickaway";
-import BagLogoIcon from "@/assets/icons/BagLogoIcon.svg";
+import BagLogoIcon from "@/assets/icons/BagIcons/BagLogoIcon.svg";
 import NavMenu from "@/components/general/NavMenu.vue";
 
 export default {
