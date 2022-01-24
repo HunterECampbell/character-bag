@@ -1,12 +1,21 @@
 <template>
   <div id="character-bag-tile-view">
-    <section id="characters-area" class="card">
+    <draggable
+      id="characters-area"
+      class="card"
+      :list="characters"
+      :disabled="!dragging"
+      v-bind="dragOptions"
+    >
       <button
         class="character-card card"
-        :class="`${character.color}`"
+        :class="[`${character.color}`, { dragging }]"
         tabindex="0"
         v-for="character in characters"
         :key="character.uuid"
+        :title="`${$t('character_bag.buttons.titles.character_start')} ${
+          character.name
+        } ${$t('character_bag.buttons.titles.character_end')}`"
         @click="openCharacter(character.uuid)"
       >
         <h2 class="character-header">{{ character.name }}</h2>
@@ -17,15 +26,19 @@
           :is="require(`@/assets/icons/RaceIcons/${character.race}.svg`)"
         />
       </button>
-    </section>
+    </draggable>
   </div>
 </template>
 
 <script>
-import { mapMutations } from "vuex";
+import { mapGetters, mapMutations } from "vuex";
+import draggable from "vuedraggable";
 
 export default {
   name: "CharacterBagTileView",
+  components: {
+    draggable,
+  },
   props: {
     characters: {
       type: Array,
@@ -40,11 +53,27 @@ export default {
       });
     });
   },
+  computed: {
+    ...mapGetters("characters", ["dragging"]),
+    dragOptions() {
+      return {
+        animation: 200,
+        group: "characters",
+        touchStartThreshold: 5,
+        fallbackTolerance: 5,
+        scrollSensitivity: 150,
+        scrollSpeed: 25,
+        forceFallback: true,
+      };
+    },
+  },
   methods: {
     ...mapMutations("general", ["setElementBackgroundColor"]),
     openCharacter(uuid) {
       // TODO: Open character
-      console.log("UUID:", uuid);
+      if (!this.dragging) {
+        console.log("UUID:", uuid);
+      }
     },
   },
 };
@@ -52,6 +81,10 @@ export default {
 
 <style lang="scss" scoped>
 @import "@/styles/index.scss";
+
+// .sortable-fallback {
+//   display: none !important;
+// }
 
 #character-bag-tile-view {
   max-height: 65%;
@@ -102,6 +135,9 @@ export default {
           transform: scale(0.45);
         }
       }
+    }
+    .dragging {
+      cursor: move;
     }
   }
 }

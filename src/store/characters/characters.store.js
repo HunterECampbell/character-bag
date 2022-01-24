@@ -8,7 +8,64 @@ function initialState() {
         class: "Barbarian",
         race: "Goliath",
       },
+      {
+        uuid: "2",
+        name: "Ragnar the Wise II",
+        color: "onyx",
+        class: "Barbarian",
+        race: "Goliath",
+      },
+      {
+        uuid: "3",
+        name: "Ragnar the Wise III",
+        color: "brick",
+        class: "Barbarian",
+        race: "Goliath",
+      },
+      {
+        uuid: "4",
+        name: "Ragnar the Wise IV",
+        color: "jasper",
+        class: "Barbarian",
+        race: "Goliath",
+      },
+      {
+        uuid: "5",
+        name: "Ragnar the Wise V",
+        color: "onyx",
+        class: "Barbarian",
+        race: "Goliath",
+      },
+      {
+        uuid: "6",
+        name: "Ragnar the Wise VI",
+        color: "brick",
+        class: "Barbarian",
+        race: "Goliath",
+      },
+      {
+        uuid: "7",
+        name: "Ragnar the Wise VII",
+        color: "jasper",
+        class: "Barbarian",
+        race: "Goliath",
+      },
+      {
+        uuid: "8",
+        name: "Ragnar the Wise VIII",
+        color: "onyx",
+        class: "Barbarian",
+        race: "Goliath",
+      },
+      {
+        uuid: "9",
+        name: "Ragnar the Wise IX",
+        color: "brick",
+        class: "Barbarian",
+        race: "Goliath",
+      },
     ],
+    dragging: false,
   };
 }
 
@@ -18,7 +75,17 @@ const characters = {
 
   getters: {
     characters(state) {
+      console.log("here", state.characters);
       return state.characters;
+    },
+    dragging(state) {
+      return state.dragging;
+    },
+  },
+
+  mutations: {
+    setDragging(state, value) {
+      state.dragging = value;
     },
   },
 };

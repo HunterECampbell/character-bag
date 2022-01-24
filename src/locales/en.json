@@ -47,10 +47,19 @@
     "login_error": "There was a problem logging in with your Google credentials.  Please try again later."
   },
   "character_bag": {
+    "reordering": "Reordering Characters",
     "empty": {
       "welcome_start": "Welcome,",
       "welcome_end": "!",
       "press_button": "Press the button above to add a character."
+    },
+    "buttons": {
+      "titles": {
+        "character_start": "Open",
+        "character_end": "Button",
+        "create_new_character": "Create New Character Button",
+        "reorder_characters": "Reorder Characters Button"
+      }
     }
   },
   "settings": {

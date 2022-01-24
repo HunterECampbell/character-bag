@@ -86,15 +86,24 @@ button {
     width: 32px;
   }
 }
-.icon-button-no-background {
-  background: none;
-  height: 0;
-  width: 0;
+.icon-button-with-background {
+  height: 48px;
+  width: 48px;
+  border-radius: 50%;
   padding: 0;
-  color: white;
+  background: var(--primary-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: $box-shadow;
 
   &:hover {
-    color: var(--primary-color);
+    background: var(--primary-color-lighter);
+  }
+
+  svg {
+    height: 32px;
+    width: 32px;
   }
 }
 
