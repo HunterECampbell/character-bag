@@ -34,15 +34,9 @@
 
 <script>
 import { mapGetters, mapMutations } from "vuex";
-import BagAddCharacterIcon from "@/assets/icons/BagIcons/BagAddCharacterIcon.svg";
-import DragAndDropIcon from "@/assets/icons/GeneralIcons/DragAndDropIcon.svg";
 
 export default {
   name: "CharacterBagHeader",
-  components: {
-    BagAddCharacterIcon,
-    DragAndDropIcon,
-  },
   computed: {
     ...mapGetters("characters", ["characters", "dragging"]),
   },
@@ -98,7 +92,9 @@ export default {
       margin-right: 24px;
 
       #drag-and-drop-icon {
-        margin-top: 3px;
+        height: 28px;
+        width: 28px;
+        margin-right: 4px;
       }
     }
   }

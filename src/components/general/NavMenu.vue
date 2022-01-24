@@ -163,35 +163,8 @@
 </template>
 
 <script>
-import ArmorIcon from "@/assets/icons/NavMenuIcons/Armor.svg";
-import BagLogoIcon from "@/assets/icons/BagIcons/BagLogoIcon.svg";
-import DefeatedCreaturesIcon from "@/assets/icons/NavMenuIcons/DefeatedCreatures.svg";
-import FeaturesAndTraitsIcon from "@/assets/icons/NavMenuIcons/FeaturesAndTraits.svg";
-import InventoryIcon from "@/assets/icons/NavMenuIcons/Inventory.svg";
-import JournalIcon from "@/assets/icons/NavMenuIcons/Journal.svg";
-import NotesIcon from "@/assets/icons/NavMenuIcons/Notes.svg";
-import SpellLibraryIcon from "@/assets/icons/NavMenuIcons/SpellLibrary.svg";
-import SpellsIcon from "@/assets/icons/NavMenuIcons/Spells.svg";
-import StatsIcon from "@/assets/icons/NavMenuIcons/Stats.svg";
-import TreasureIcon from "@/assets/icons/NavMenuIcons/Treasure.svg";
-import WeaponsIcon from "@/assets/icons/NavMenuIcons/Weapons.svg";
-
 export default {
   name: "NavMenu",
-  components: {
-    ArmorIcon,
-    BagLogoIcon,
-    DefeatedCreaturesIcon,
-    FeaturesAndTraitsIcon,
-    InventoryIcon,
-    JournalIcon,
-    NotesIcon,
-    SpellLibraryIcon,
-    SpellsIcon,
-    StatsIcon,
-    TreasureIcon,
-    WeaponsIcon,
-  },
   methods: {
     routeTo(routeName) {
       this.$emit("routeChange");
@@ -247,7 +220,6 @@ export default {
         width: 150px;
         margin: 0 auto;
         fill: var(--primary-text-color);
-        padding-left: 12px;
 
         path {
           transform: scale(0.4);

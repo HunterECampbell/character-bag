@@ -28,7 +28,31 @@ const registerGlobalComponent = (context) => {
   });
 };
 registerGlobalComponent(
+  require.context("./assets/icons/AlignmentIcons", false, /[\w]+\.vue$/)
+);
+registerGlobalComponent(
+  require.context("./assets/icons/BagIcons", false, /[\w]+\.vue$/)
+);
+registerGlobalComponent(
+  require.context("./assets/icons/ClassIcons", false, /[\w]+\.vue$/)
+);
+registerGlobalComponent(
+  require.context("./assets/icons/CoinIcons", false, /[\w]+\.vue$/)
+);
+registerGlobalComponent(
+  require.context("./assets/icons/GeneralIcons", false, /[\w]+\.vue$/)
+);
+registerGlobalComponent(
+  require.context("./assets/icons/NavMenuIcons", false, /[\w]+\.vue$/)
+);
+registerGlobalComponent(
   require.context("./assets/icons/RaceIcons", false, /[\w]+\.vue$/)
+);
+registerGlobalComponent(
+  require.context("./assets/icons/StatsIcons", false, /[\w]+\.vue$/)
+);
+registerGlobalComponent(
+  require.context("./assets/icons/ToolKitIcons", false, /[\w]+\.vue$/)
 );
 
 axios.defaults.baseURL = process.env.VUE_APP_API_BASE_URL;
