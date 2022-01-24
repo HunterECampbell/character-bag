@@ -105,6 +105,7 @@ export default {
       width: 290px;
       margin: 24px;
       border: solid 4px transparent;
+      background: transparent;
       text-align: center;
       display: flex;
       justify-content: center;
