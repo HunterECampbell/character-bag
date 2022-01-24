@@ -24,9 +24,7 @@
         <p class="character-subheader">
           {{ character.race }} | {{ character.class }}
         </p>
-        <component
-          :is="require(`@/assets/icons/RaceIcons/${character.race}.svg`)"
-        />
+        <component :is="character.race" />
       </button>
     </draggable>
   </div>
@@ -121,8 +119,7 @@ export default {
       svg {
         height: 200px;
         width: 200px;
-        margin-left: 50px;
-        margin-top: 12px;
+        margin: 12px 0;
         fill: white;
 
         path {

@@ -17,6 +17,20 @@ Vue.use(LoaderPlugin, {
 
 Vue.config.productionTip = false;
 
+// Dynamically load components
+const registerGlobalComponent = (context) => {
+  context.keys().forEach((fileName) => {
+    const componentConfig = context(fileName);
+    const updatedFileName = fileName.replace(/^\.\//, "").replace(/\.\w+$/, "");
+
+    // Register component globally
+    Vue.component(updatedFileName, componentConfig.default || componentConfig);
+  });
+};
+registerGlobalComponent(
+  require.context("./assets/icons/RaceIcons", false, /[\w]+\.vue$/)
+);
+
 axios.defaults.baseURL = process.env.VUE_APP_API_BASE_URL;
 axios.defaults.withCredentials = true;
 

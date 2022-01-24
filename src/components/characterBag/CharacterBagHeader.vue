@@ -19,6 +19,7 @@
 
     <div id="character-bag-right-area" class="header-section">
       <button
+        v-if="characters.length > 1"
         id="drag-and-drop-button"
         class="icon-button-with-background"
         type="button"
@@ -43,7 +44,7 @@ export default {
     DragAndDropIcon,
   },
   computed: {
-    ...mapGetters("characters", ["dragging"]),
+    ...mapGetters("characters", ["characters", "dragging"]),
   },
   methods: {
     ...mapMutations("characters", ["setDragging"]),
