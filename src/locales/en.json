@@ -4,6 +4,7 @@
       "logout": "Logout",
       "titles": {
         "logo": "Home Button",
+        "back": "Back Button",
         "apps": "App Picker Button",
         "logout": "Logout Button"
       }
@@ -27,6 +28,7 @@
   },
   "page_titles": {
     "character_bag": "Character Bag",
+    "character_creation": "Character Creation",
     "stats": "Stats",
     "features_and_traits": "Features & Traits",
     "treasure": "Treasure",

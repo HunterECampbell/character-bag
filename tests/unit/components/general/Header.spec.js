@@ -7,6 +7,7 @@ import Header from "@/components/general/Header.vue";
 import Login from "@/views/Login.vue";
 import Armor from "@/views/Armor.vue";
 import CharacterBag from "@/views/CharacterBag.vue";
+import CharacterCreation from "@/views/CharacterCreation.vue";
 import DefeatedCreatures from "@/views/DefeatedCreatures.vue";
 import FeaturesAndTraits from "@/views/FeaturesAndTraits.vue";
 import Inventory from "@/views/Inventory.vue";
@@ -39,6 +40,11 @@ const router = new VueRouter({
       path: "/CharacterBag",
       name: "CharacterBag",
       component: CharacterBag,
+    },
+    {
+      path: "/CharacterCreation",
+      name: "CharacterCreation",
+      component: CharacterCreation,
     },
     {
       path: "/DefeatedCreatures",
@@ -153,6 +159,12 @@ describe("Header Component", () => {
 
   it("Snapshot - Character Bag Page", async () => {
     await router.push({ name: "CharacterBag" });
+    await wrapper.vm.$nextTick();
+    expect(wrapper).toMatchSnapshot();
+  });
+
+  it("Snapshot - Character Creation Page", async () => {
+    await router.push({ name: "CharacterCreation" });
     await wrapper.vm.$nextTick();
     expect(wrapper).toMatchSnapshot();
   });
