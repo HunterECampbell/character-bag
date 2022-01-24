@@ -5,6 +5,7 @@
         <button
           id="nav-menu-button"
           class="icon-button"
+          :title="$t('header.buttons.titles.apps')"
           @click="showNavMenu = !showNavMenu"
         >
           <mdicon name="menu" />
@@ -29,6 +30,7 @@
           id="header-logout-button"
           class="primary-button"
           type="button"
+          :title="$t('header.buttons.titles.logout')"
           @click="logout"
         >
           {{ $t("header.buttons.logout") }}

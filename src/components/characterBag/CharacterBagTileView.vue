@@ -6,6 +6,7 @@
       :list="characters"
       :disabled="!dragging"
       v-bind="dragOptions"
+      @start="setAllElementBackgroundColors('.sortable-fallback')"
     >
       <button
         class="character-card card"
@@ -46,12 +47,7 @@ export default {
     },
   },
   mounted() {
-    const characterCards = document.querySelectorAll(".character-card");
-    characterCards.forEach((card) => {
-      this.setElementBackgroundColor({
-        element: card,
-      });
-    });
+    this.setAllElementBackgroundColors(".character-card");
   },
   computed: {
     ...mapGetters("characters", ["dragging"]),
@@ -74,6 +70,14 @@ export default {
       if (!this.dragging) {
         console.log("UUID:", uuid);
       }
+    },
+    setAllElementBackgroundColors(element) {
+      const characterCards = document.querySelectorAll(element);
+      characterCards.forEach((card) => {
+        this.setElementBackgroundColor({
+          element: card,
+        });
+      });
     },
   },
 };

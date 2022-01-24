@@ -3,7 +3,9 @@
     "buttons": {
       "logout": "Logout",
       "titles": {
-        "logo": "Home Button"
+        "logo": "Home Button",
+        "apps": "App Picker Button",
+        "logout": "Logout Button"
       }
     },
     "nav_accessibility": {
@@ -44,7 +46,12 @@
   "login": {
     "header": "Welcome to Character Bag!",
     "subheader": "Keep track of all your D&D Characters in one place.",
-    "login_error": "There was a problem logging in with your Google credentials.  Please try again later."
+    "login_error": "There was a problem logging in with your Google credentials.  Please try again later.",
+    "buttons": {
+      "titles": {
+        "login": "Sign In Button"
+      }
+    }
   },
   "character_bag": {
     "reordering": "Reordering Characters",

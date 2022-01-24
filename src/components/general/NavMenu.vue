@@ -7,7 +7,7 @@
           class="nav-button card"
           :class="{ active: $route.name === 'CharacterBag' }"
           tabindex="0"
-          :aria-label="$t('header.nav_accessibility.character_bag')"
+          :title="$t('header.nav_accessibility.character_bag')"
           @click="routeTo('CharacterBag')"
         >
           <BagLogoIcon class="nav-icon" />
@@ -19,7 +19,7 @@
           class="nav-button card"
           :class="{ active: $route.name === 'Stats' }"
           tabindex="0"
-          :aria-label="$t('header.nav_accessibility.stats')"
+          :title="$t('header.nav_accessibility.stats')"
           @click="routeTo('Stats')"
         >
           <StatsIcon class="nav-icon" />
@@ -31,7 +31,7 @@
           class="nav-button card"
           :class="{ active: $route.name === 'FeaturesAndTraits' }"
           tabindex="0"
-          :aria-label="$t('header.nav_accessibility.features_and_traits')"
+          :title="$t('header.nav_accessibility.features_and_traits')"
           @click="routeTo('FeaturesAndTraits')"
         >
           <FeaturesAndTraitsIcon class="nav-icon" />
@@ -43,7 +43,7 @@
           class="nav-button card"
           :class="{ active: $route.name === 'Treasure' }"
           tabindex="0"
-          :aria-label="$t('header.nav_accessibility.treasure')"
+          :title="$t('header.nav_accessibility.treasure')"
           @click="routeTo('Treasure')"
         >
           <TreasureIcon class="nav-icon" />
@@ -55,7 +55,7 @@
           class="nav-button card"
           :class="{ active: $route.name === 'Inventory' }"
           tabindex="0"
-          :aria-label="$t('header.nav_accessibility.inventory')"
+          :title="$t('header.nav_accessibility.inventory')"
           @click="routeTo('Inventory')"
         >
           <InventoryIcon class="nav-icon" />
@@ -67,7 +67,7 @@
           class="nav-button card"
           :class="{ active: $route.name === 'Weapons' }"
           tabindex="0"
-          :aria-label="$t('header.nav_accessibility.weapons')"
+          :title="$t('header.nav_accessibility.weapons')"
           @click="routeTo('Weapons')"
         >
           <WeaponsIcon class="nav-icon" />
@@ -79,7 +79,7 @@
           class="nav-button card"
           :class="{ active: $route.name === 'Armor' }"
           tabindex="0"
-          :aria-label="$t('header.nav_accessibility.armor')"
+          :title="$t('header.nav_accessibility.armor')"
           @click="routeTo('Armor')"
         >
           <ArmorIcon class="nav-icon" />
@@ -91,7 +91,7 @@
           class="nav-button card"
           :class="{ active: $route.name === 'Spells' }"
           tabindex="0"
-          :aria-label="$t('header.nav_accessibility.spells')"
+          :title="$t('header.nav_accessibility.spells')"
           @click="routeTo('Spells')"
         >
           <SpellsIcon class="nav-icon" />
@@ -103,7 +103,7 @@
           class="nav-button card"
           :class="{ active: $route.name === 'SpellLibrary' }"
           tabindex="0"
-          :aria-label="$t('header.nav_accessibility.spell_library')"
+          :title="$t('header.nav_accessibility.spell_library')"
           @click="routeTo('SpellLibrary')"
         >
           <SpellLibraryIcon class="nav-icon" />
@@ -115,7 +115,7 @@
           class="nav-button card"
           :class="{ active: $route.name === 'DefeatedCreatures' }"
           tabindex="0"
-          :aria-label="$t('header.nav_accessibility.defeated_creatures')"
+          :title="$t('header.nav_accessibility.defeated_creatures')"
           @click="routeTo('DefeatedCreatures')"
         >
           <DefeatedCreaturesIcon class="nav-icon" />
@@ -127,7 +127,7 @@
           class="nav-button card"
           :class="{ active: $route.name === 'Notes' }"
           tabindex="0"
-          :aria-label="$t('header.nav_accessibility.notes')"
+          :title="$t('header.nav_accessibility.notes')"
           @click="routeTo('Notes')"
         >
           <NotesIcon class="nav-icon" />
@@ -139,7 +139,7 @@
           class="nav-button card"
           :class="{ active: $route.name === 'Journal' }"
           tabindex="0"
-          :aria-label="$t('header.nav_accessibility.journal')"
+          :title="$t('header.nav_accessibility.journal')"
           @click="routeTo('Journal')"
         >
           <JournalIcon class="nav-icon" />
@@ -151,7 +151,7 @@
           class="nav-button card"
           :class="{ active: $route.name === 'Settings' }"
           tabindex="0"
-          :aria-label="$t('header.nav_accessibility.settings')"
+          :title="$t('header.nav_accessibility.settings')"
           @click="routeTo('Settings')"
         >
           <mdicon name="cog-outline" class="nav-icon" />
