@@ -4,6 +4,7 @@ import router from "./router/router";
 import store from "./store/store";
 import axios from "axios";
 import i18n from "./i18n";
+import componentLoader from "./componentLoader";
 import mdiVue from "mdi-vue/v2";
 import * as mdijs from "@mdi/js";
 import { LoaderPlugin } from "vue-google-login";
@@ -54,5 +55,6 @@ new Vue({
   router,
   store,
   i18n,
+  componentLoader,
   render: (h) => h(App),
 }).$mount("#app");

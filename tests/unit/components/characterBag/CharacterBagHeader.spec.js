@@ -15,6 +15,7 @@ describe("Character Bag Header Component", () => {
 
   beforeEach(() => {
     state = {
+      characters: [],
       dragging: false,
     };
 
@@ -45,6 +46,20 @@ describe("Character Bag Header Component", () => {
 
   it("Snapshot - Dragging", async () => {
     state.dragging = true;
+    state.characters.push({
+      uuid: "1",
+      name: "Ragnar the Wise",
+      color: "jasper",
+      class: "Barbarian",
+      race: "Leonine",
+    });
+    state.characters.push({
+      uuid: "2",
+      name: "Ragnar the Wise",
+      color: "jasper",
+      class: "Barbarian",
+      race: "Leonine",
+    });
     await wrapper.vm.$nextTick();
     expect(wrapper).toMatchSnapshot();
   });
@@ -52,6 +67,22 @@ describe("Character Bag Header Component", () => {
   // TODO: Add Button Tests
 
   it("Dragging - Toggles Dragging", async () => {
+    state.characters.push({
+      uuid: "1",
+      name: "Ragnar the Wise",
+      color: "jasper",
+      class: "Barbarian",
+      race: "Leonine",
+    });
+    state.characters.push({
+      uuid: "2",
+      name: "Ragnar the Wise",
+      color: "jasper",
+      class: "Barbarian",
+      race: "Leonine",
+    });
+    await wrapper.vm.$nextTick();
+
     expect(state.dragging).toBe(false);
 
     wrapper.find("#drag-and-drop-button").trigger("click");

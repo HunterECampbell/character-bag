@@ -6,13 +6,8 @@
 </template>
 
 <script>
-import BagLogoIcon from "@/assets/icons/BagIcons/BagLogoIcon.svg";
-
 export default {
   name: "Loader",
-  components: {
-    BagLogoIcon,
-  },
   props: {
     isLoading: {
       type: Boolean,

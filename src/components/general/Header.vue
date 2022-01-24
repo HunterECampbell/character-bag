@@ -50,14 +50,12 @@
 <script>
 import { mapGetters, mapMutations } from "vuex";
 import { mixin as clickaway } from "vue-clickaway";
-import BagLogoIcon from "@/assets/icons/BagIcons/BagLogoIcon.svg";
 import NavMenu from "@/components/general/NavMenu.vue";
 
 export default {
   name: "Header",
   mixins: [clickaway],
   components: {
-    BagLogoIcon,
     NavMenu,
   },
   data() {
@@ -168,14 +166,9 @@ export default {
     z-index: 1;
     height: 64px;
 
-    #header-bag-logo-button {
-      padding-left: 2px;
-
-      path {
-        transform: scale(0.98);
-        padding-left: 2px;
-        stroke: var(--primary-text-color);
-      }
+    #header-bag-logo-button path {
+      transform: scale(0.98);
+      stroke: var(--primary-text-color);
     }
   }
 

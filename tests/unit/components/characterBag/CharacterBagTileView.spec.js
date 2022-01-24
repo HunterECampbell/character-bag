@@ -21,7 +21,7 @@ describe("Character Bag Tile View Component", () => {
           name: "Ragnar the Wise",
           color: "jasper",
           class: "Barbarian",
-          race: "Goliath",
+          race: "Aarakocra",
         },
         {
           uuid: "2",
@@ -35,7 +35,7 @@ describe("Character Bag Tile View Component", () => {
           name: "Pickle Dragoo",
           color: "amber",
           class: "Sorcerer",
-          race: "Dragonborn",
+          race: "Dwarf",
         },
       ],
       dragging: false,
@@ -75,7 +75,7 @@ describe("Character Bag Tile View Component", () => {
       },
       localVue,
       store,
-      stubs: [],
+      stubs: ["Aarakocra", "Dragonborn", "Dwarf"],
     });
   });
 

@@ -19,6 +19,7 @@
 
     <div id="character-bag-right-area" class="header-section">
       <button
+        v-if="characters.length > 1"
         id="drag-and-drop-button"
         class="icon-button-with-background"
         type="button"
@@ -33,17 +34,11 @@
 
 <script>
 import { mapGetters, mapMutations } from "vuex";
-import BagAddCharacterIcon from "@/assets/icons/BagIcons/BagAddCharacterIcon.svg";
-import DragAndDropIcon from "@/assets/icons/GeneralIcons/DragAndDropIcon.svg";
 
 export default {
   name: "CharacterBagHeader",
-  components: {
-    BagAddCharacterIcon,
-    DragAndDropIcon,
-  },
   computed: {
-    ...mapGetters("characters", ["dragging"]),
+    ...mapGetters("characters", ["characters", "dragging"]),
   },
   methods: {
     ...mapMutations("characters", ["setDragging"]),
@@ -97,7 +92,9 @@ export default {
       margin-right: 24px;
 
       #drag-and-drop-icon {
-        margin-top: 3px;
+        height: 28px;
+        width: 28px;
+        margin-right: 4px;
       }
     }
   }
