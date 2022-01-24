@@ -3,7 +3,7 @@
     <CharacterBagHeader />
 
     <CharacterBagEmpty v-if="characters.length === 0" />
-    <CharacterBagTileView v-else :characters="characters" />
+    <CharacterBagTileView v-else />
   </div>
 </template>
 

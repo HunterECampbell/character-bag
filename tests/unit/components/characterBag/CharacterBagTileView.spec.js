@@ -9,15 +9,59 @@ localVue.use(Vuex);
 describe("Character Bag Tile View Component", () => {
   let wrapper;
   let store;
+  let state;
+  let getters;
   let mutations;
 
   beforeEach(() => {
+    state = {
+      characters: [
+        {
+          uuid: "1",
+          name: "Ragnar the Wise",
+          color: "jasper",
+          class: "Barbarian",
+          race: "Goliath",
+        },
+        {
+          uuid: "2",
+          name: "Pickle Dragoo",
+          color: "ruby",
+          class: "Sorcerer",
+          race: "Dragonborn",
+        },
+        {
+          uuid: "3",
+          name: "Pickle Dragoo",
+          color: "amber",
+          class: "Sorcerer",
+          race: "Dragonborn",
+        },
+      ],
+      dragging: false,
+    };
+
+    getters = {
+      characters: () => {
+        return state.characters;
+      },
+      dragging: () => {
+        return state.dragging;
+      },
+    };
+
     mutations = {
       setElementBackgroundColor: jest.fn(),
     };
 
     store = new Vuex.Store({
       modules: {
+        characters: {
+          namespaced: true,
+          state,
+          getters,
+          mutations,
+        },
         general: {
           namespaced: true,
           mutations,
@@ -31,31 +75,6 @@ describe("Character Bag Tile View Component", () => {
       },
       localVue,
       store,
-      propsData: {
-        characters: [
-          {
-            uuid: "1",
-            name: "Ragnar the Wise",
-            color: "jasper",
-            class: "Barbarian",
-            race: "Goliath",
-          },
-          {
-            uuid: "2",
-            name: "Pickle Dragoo",
-            color: "ruby",
-            class: "Sorcerer",
-            race: "Dragonborn",
-          },
-          {
-            uuid: "3",
-            name: "Pickle Dragoo",
-            color: "amber",
-            class: "Sorcerer",
-            race: "Dragonborn",
-          },
-        ],
-      },
       stubs: [],
     });
   });

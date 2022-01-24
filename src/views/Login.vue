@@ -13,6 +13,7 @@
             :onSuccess="onSignIn"
             :onFailure="onFailure"
             :params="googleAuthParams"
+            :title="$t('login.buttons.titles.login')"
             :renderParams="googleRenderParams"
           />
         </div>

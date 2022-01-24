@@ -1,12 +1,23 @@
 <template>
   <div id="character-bag-tile-view">
-    <section id="characters-area" class="card">
+    <draggable
+      id="characters-area"
+      class="card"
+      v-model="charactersList"
+      :disabled="!dragging"
+      :scroll-sensitivity="150"
+      :scroll-speed="50"
+      @start="setAllElementBackgroundColors('.sortable-fallback')"
+    >
       <button
         class="character-card card"
-        :class="`${character.color}`"
+        :class="[`${character.color}`, { dragging }]"
         tabindex="0"
         v-for="character in characters"
         :key="character.uuid"
+        :title="`${$t('character_bag.buttons.titles.character_start')} ${
+          character.name
+        } ${$t('character_bag.buttons.titles.character_end')}`"
         @click="openCharacter(character.uuid)"
       >
         <h2 class="character-header">{{ character.name }}</h2>
@@ -17,34 +28,49 @@
           :is="require(`@/assets/icons/RaceIcons/${character.race}.svg`)"
         />
       </button>
-    </section>
+    </draggable>
   </div>
 </template>
 
 <script>
-import { mapMutations } from "vuex";
+import { mapGetters, mapMutations } from "vuex";
+import draggable from "vuedraggable";
 
 export default {
   name: "CharacterBagTileView",
-  props: {
-    characters: {
-      type: Array,
-      required: true,
-    },
+  components: {
+    draggable,
   },
   mounted() {
-    const characterCards = document.querySelectorAll(".character-card");
-    characterCards.forEach((card) => {
-      this.setElementBackgroundColor({
-        element: card,
-      });
-    });
+    this.setAllElementBackgroundColors(".character-card");
+  },
+  computed: {
+    ...mapGetters("characters", ["characters", "dragging"]),
+    charactersList: {
+      get() {
+        return this.characters;
+      },
+      set(payload) {
+        this.setCharacters(payload);
+      },
+    },
   },
   methods: {
+    ...mapMutations("characters", ["setCharacters"]),
     ...mapMutations("general", ["setElementBackgroundColor"]),
     openCharacter(uuid) {
       // TODO: Open character
-      console.log("UUID:", uuid);
+      if (!this.dragging) {
+        console.log("UUID:", uuid);
+      }
+    },
+    setAllElementBackgroundColors(element) {
+      const characterCards = document.querySelectorAll(element);
+      characterCards.forEach((card) => {
+        this.setElementBackgroundColor({
+          element: card,
+        });
+      });
     },
   },
 };
@@ -72,6 +98,7 @@ export default {
       width: 290px;
       margin: 24px;
       border: solid 4px transparent;
+      background: transparent;
       text-align: center;
       display: flex;
       justify-content: center;
@@ -102,6 +129,9 @@ export default {
           transform: scale(0.45);
         }
       }
+    }
+    .dragging {
+      cursor: move;
     }
   }
 }
