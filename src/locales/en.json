@@ -73,7 +73,19 @@
   },
   "character_creation": {
     "races": {
-      "title": "Choose a Race"
+      "title": "Choose a Race",
+      "buttons": {
+        "titles": {
+          "default": "Button"
+        }
+      },
+      "modal": {
+        "buttons": {
+          "titles": {
+            "close": "Close Modal Button"
+          }
+        }
+      }
     }
   },
   "settings": {

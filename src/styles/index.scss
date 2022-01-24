@@ -178,6 +178,23 @@ label {
   padding-bottom: 4px;
 }
 
+.modal {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.25);
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+.modal-card {
+  background: var(--primary-color-transparent) !important;
+}
+
 .tooltip {
   visibility: hidden;
   background: var(--secondary-color);

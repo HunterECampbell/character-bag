@@ -52,6 +52,7 @@ import i18n from "@/i18n";
 
 const races = [
   {
+    id: 1,
     name: i18n.t("races.aarakocra"),
     icon: "Aarakocra",
     racialTraits: {
@@ -71,6 +72,7 @@ const races = [
   },
 
   {
+    id: 2,
     name: i18n.t("races.aasimar"),
     icon: "Aasimar",
     racialTraits: {
@@ -95,6 +97,7 @@ const races = [
   },
 
   {
+    id: 3,
     name: i18n.t("races.bugbear"),
     icon: "Bugbear",
     racialTraits: {
@@ -115,6 +118,7 @@ const races = [
   },
 
   {
+    id: 4,
     name: i18n.t("races.centaur"),
     icon: "Centaur",
     racialTraits: {

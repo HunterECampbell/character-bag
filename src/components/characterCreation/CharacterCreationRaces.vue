@@ -1,26 +1,78 @@
 <template>
-  <section id="character-creation-races" class="card">
-    <h1 id="creation-races-header" class="card-header">
-      {{ $t("character_creation.races.title") }}
-    </h1>
+  <div>
+    <section id="character-creation-races" class="card">
+      <h1 id="creation-races-header" class="card-header">
+        {{ $t("character_creation.races.title") }}
+      </h1>
 
-    <section id="race-cards-area">
-      <div class="race-card card" v-for="race in races" :key="race.id">
-        <p class="race-name">{{ race.name }}</p>
-        <component class="race-icon" :is="race.icon" />
-      </div>
+      <section id="race-cards-area">
+        <button
+          class="race-card card"
+          :title="`${race.name} ${$t(
+            'character_creation.races.buttons.titles.default'
+          )}`"
+          v-for="race in races"
+          :key="race.id"
+          @click="openModalWithRaceData(race)"
+        >
+          <p class="race-name">{{ race.name }}</p>
+          <component class="race-icon" :is="race.icon" />
+        </button>
+      </section>
     </section>
-  </section>
+
+    <div v-if="showRaceData" id="race-data-modal" class="modal">
+      <div
+        id="race-data-card"
+        class="card modal-card"
+        v-on-clickaway="closeModal"
+      >
+        <div id="race-data-header-area">
+          <h1 id="race-data-header" class="card-header">
+            {{ displayedRaceData.name }}
+          </h1>
+
+          <button
+            id="close-modal-button"
+            class="icon-button"
+            :title="$t('character_creation.races.modal.buttons.titles.close')"
+            @click="closeModal"
+          >
+            <mdicon name="close" />
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 </template>
 
 <script>
+import { mixin as clickaway } from "vue-clickaway";
 import racesJSON from "@/dataJSON/racesJSON";
 
 export default {
   name: "CharacterCreationRaces",
+  mixins: [clickaway],
+  data() {
+    return {
+      selectedRace: {},
+      showRaceData: false,
+      displayedRaceData: {},
+    };
+  },
   computed: {
     races() {
       return racesJSON;
+    },
+  },
+  methods: {
+    closeModal() {
+      this.showRaceData = false;
+      this.displayedRaceData = {};
+    },
+    openModalWithRaceData(race) {
+      this.displayedRaceData = race;
+      this.showRaceData = true;
     },
   },
 };
@@ -30,6 +82,8 @@ export default {
 @import "@/styles/index.scss";
 
 #character-creation-races {
+  overflow: auto;
+
   #race-cards-area {
     display: flex;
     flex-direction: row;
@@ -65,6 +119,22 @@ export default {
         padding: 8px 0;
         fill: var(--primary-text-color);
       }
+    }
+  }
+}
+
+#race-data-card {
+  width: 60%;
+
+  #race-data-header-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    #close-modal-button {
+      align-self: flex-start;
+      position: absolute;
+      right: 16px;
     }
   }
 }
