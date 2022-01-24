@@ -1,20 +1,41 @@
 import { shallowMount, createLocalVue } from "@vue/test-utils";
+import Vuex from "vuex";
+import { cloneDeep } from "lodash";
 
 import CharacterBagHeader from "@/components/characterBag/CharacterBagHeader.vue";
+import characters from "@/store/characters/characters.store";
 
 const localVue = createLocalVue();
+localVue.use(Vuex);
 
 describe("Character Bag Header Component", () => {
   let wrapper;
+  let store;
+  let state;
 
   beforeEach(() => {
+    state = {
+      dragging: false,
+    };
+
+    // Get real store methods, but mock the state
+    let characters_store = cloneDeep(characters);
+    characters_store.state = state;
+
+    store = new Vuex.Store({
+      modules: {
+        characters: characters_store,
+      },
+    });
+
     wrapper = shallowMount(CharacterBagHeader, {
       mocks: {
         $t: (msg) => msg,
       },
       localVue,
+      store,
       propsData: {},
-      stubs: ["BagAddCharacterIcon"],
+      stubs: ["BagAddCharacterIcon", "DragAndDropIcon"],
     });
   });
 
@@ -22,5 +43,23 @@ describe("Character Bag Header Component", () => {
     expect(wrapper).toMatchSnapshot();
   });
 
+  it("Snapshot - Dragging", async () => {
+    state.dragging = true;
+    await wrapper.vm.$nextTick();
+    expect(wrapper).toMatchSnapshot();
+  });
+
   // TODO: Add Button Tests
+
+  it("Dragging - Toggles Dragging", async () => {
+    expect(state.dragging).toBe(false);
+
+    wrapper.find("#drag-and-drop-button").trigger("click");
+    await wrapper.vm.$nextTick();
+    expect(state.dragging).toBe(true);
+
+    wrapper.find("#drag-and-drop-button").trigger("click");
+    await wrapper.vm.$nextTick();
+    expect(state.dragging).toBe(false);
+  });
 });
