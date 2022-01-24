@@ -3,7 +3,7 @@
     <draggable
       id="characters-area"
       class="card"
-      :list="characters"
+      v-model="charactersList"
       :disabled="!dragging"
       v-bind="dragOptions"
       @start="setAllElementBackgroundColors('.sortable-fallback')"
@@ -40,17 +40,19 @@ export default {
   components: {
     draggable,
   },
-  props: {
-    characters: {
-      type: Array,
-      required: true,
-    },
-  },
   mounted() {
     this.setAllElementBackgroundColors(".character-card");
   },
   computed: {
-    ...mapGetters("characters", ["dragging"]),
+    ...mapGetters("characters", ["characters", "dragging"]),
+    charactersList: {
+      get() {
+        return this.characters;
+      },
+      set(payload) {
+        this.setCharacters(payload);
+      },
+    },
     dragOptions() {
       return {
         animation: 200,
@@ -64,6 +66,7 @@ export default {
     },
   },
   methods: {
+    ...mapMutations("characters", ["setCharacters"]),
     ...mapMutations("general", ["setElementBackgroundColor"]),
     openCharacter(uuid) {
       // TODO: Open character

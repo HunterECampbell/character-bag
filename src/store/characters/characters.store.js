@@ -75,7 +75,6 @@ const characters = {
 
   getters: {
     characters(state) {
-      console.log("here", state.characters);
       return state.characters;
     },
     dragging(state) {
@@ -84,6 +83,9 @@ const characters = {
   },
 
   mutations: {
+    setCharacters(state, payload) {
+      state.characters = payload;
+    },
     setDragging(state, value) {
       state.dragging = value;
     },
