@@ -76,6 +76,7 @@ export default {
       display: flex;
       justify-content: center;
       align-items: center;
+      color: white;
       transition-duration: 0.3s;
       cursor: pointer;
 
@@ -95,7 +96,7 @@ export default {
         width: 200px;
         margin-left: 50px;
         margin-top: 12px;
-        fill: var(--primary-text-color);
+        fill: white;
 
         path {
           transform: scale(0.45);
