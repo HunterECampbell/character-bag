@@ -5,7 +5,8 @@
       class="card"
       v-model="charactersList"
       :disabled="!dragging"
-      v-bind="dragOptions"
+      :scroll-sensitivity="150"
+      :scroll-speed="50"
       @start="setAllElementBackgroundColors('.sortable-fallback')"
     >
       <button
@@ -52,17 +53,6 @@ export default {
       set(payload) {
         this.setCharacters(payload);
       },
-    },
-    dragOptions() {
-      return {
-        animation: 200,
-        group: "characters",
-        touchStartThreshold: 5,
-        fallbackTolerance: 5,
-        scrollSensitivity: 150,
-        scrollSpeed: 25,
-        forceFallback: true,
-      };
     },
   },
   methods: {
