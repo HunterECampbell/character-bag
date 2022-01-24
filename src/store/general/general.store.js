@@ -96,7 +96,7 @@ const general = {
       state.currentColor = args.color ?? "emerald";
     },
     setElementBackgroundColor(state, args = { element: "", testing: false }) {
-      const elementSizes = args.element.getBoundingClientRect();
+      const elementSize = args.element.getBoundingClientRect();
       if (!args.testing) {
         const pattern = trianglify({
           cellSize: 60,
@@ -104,8 +104,8 @@ const general = {
           xColors: state.colorArrays[args.element.classList[2] ?? "emerald"]
             ? state.colorArrays[args.element.classList[2] ?? "emerald"]
             : state.colorArrays.emerald,
-          width: elementSizes.width,
-          height: elementSizes.height,
+          width: elementSize.width,
+          height: elementSize.height,
         });
         args.element.appendChild(pattern.toCanvas());
         args.element.classList.add(args.element.classList[2]);
