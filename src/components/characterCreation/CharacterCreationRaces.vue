@@ -8,6 +8,7 @@
       <section id="race-cards-area">
         <button
           class="race-card card"
+          :class="{ 'selected-race': selectedRace.id === race.id }"
           :title="`${race.name} ${$t(
             'character_creation.races.buttons.titles.default'
           )}`"
@@ -21,14 +22,8 @@
       </section>
     </section>
 
-    <RacialTraits />
-
     <div v-if="showRaceData" id="race-data-modal" class="modal">
-      <div
-        id="race-data-card"
-        class="card modal-card"
-        v-on-clickaway="closeModal"
-      >
+      <div id="race-data-card" class="card" v-on-clickaway="closeModal">
         <div id="race-data-header-area">
           <h1 id="race-data-header" class="card-header">
             {{ displayedRaceData.name }}
@@ -41,6 +36,23 @@
             @click="closeModal"
           >
             <mdicon name="close" />
+          </button>
+        </div>
+
+        <div id="race-data-body-area">
+          <RacialTraits :racialData="displayedRaceData" />
+        </div>
+
+        <div id="race-data-footer-area" class="card-footer">
+          <button
+            id="select-character-button"
+            class="primary-button"
+            :title="
+              $t('character_creation.races.modal.buttons.titles.select_race')
+            "
+            @click="selectRace"
+          >
+            {{ $t("character_creation.races.modal.buttons.select_race") }}
           </button>
         </div>
       </div>
@@ -79,6 +91,10 @@ export default {
     openModalWithRaceData(race) {
       this.displayedRaceData = race;
       this.showRaceData = true;
+    },
+    selectRace() {
+      this.selectedRace = this.displayedRaceData;
+      this.closeModal();
     },
   },
 };
@@ -125,6 +141,9 @@ export default {
         padding: 8px 0;
         fill: var(--primary-text-color);
       }
+    }
+    .selected-race {
+      border: solid 4px var(--primary-text-color);
     }
   }
 }

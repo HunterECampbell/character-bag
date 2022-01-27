@@ -18,17 +18,6 @@
       <p class="racial-trait-value-number">+{{ skill[1] }}</p>
     </div>
 
-    <div class="racial-trait card" v-if="resistances.length > 0">
-      <p class="racial-trait-title">{{ $t("general_labels.resistances") }}</p>
-      <li
-        v-for="(resistance, index) in resistances"
-        :key="`resistances-${index}`"
-        class="racial-trait-value-list"
-      >
-        {{ resistance[1] }}
-      </li>
-    </div>
-
     <div class="racial-trait card">
       <p class="racial-trait-title">{{ $t("general_labels.speed") }}</p>
       <p class="racial-trait-value-number">
@@ -46,6 +35,17 @@
       </p>
       <p class="racial-trait-value-text">{{ item[1].value }}</p>
     </div>
+
+    <div class="racial-trait card" v-if="resistances.length > 0">
+      <p class="racial-trait-title">{{ $t("general_labels.resistances") }}</p>
+      <li
+        v-for="(resistance, index) in resistances"
+        :key="`resistances-${index}`"
+        class="racial-trait-value-list"
+      >
+        {{ resistance[1] }}
+      </li>
+    </div>
   </section>
 </template>
 
@@ -54,47 +54,53 @@ import resizeTextForClassOfElements from "@/helperFunctions/resizeTextForClassOf
 
 export default {
   name: "RacialTraits",
-  data() {
-    return {
-      racialData: {
-        id: 2,
-        name: this.$t("races.aasimar"),
-        icon: "Aasimar",
-        racialTraits: {
-          stats: {
-            charisma: 2,
-            wisdom: 2,
-          },
-          skills: {
-            perception: 2,
-          },
-          resistances: [
-            this.$t("damage_types.acid"),
-            this.$t("damage_types.cold"),
-            this.$t("damage_types.lightning"),
-            this.$t("damage_types.thunder"),
-          ],
-          spells: [{ id: 1, name: "Daylight" }], // TODO Get ID (Spell: Daylight)
-          speed: 30,
-          general: [
-            { title: this.$t("racial_traits.dark_vision"), value: 60 },
-            {
-              title: this.$t("racial_traits.talons"),
-              value: `1d4 + 5`,
-            },
-            {
-              title: this.$t("racial_traits.brute_force.title"),
-              value: this.$t("racial_traits.brute_force.description"),
-            },
-            {
-              title: this.$t("racial_traits.charge.title"),
-              value: this.$t("racial_traits.charge.description"),
-            },
-          ],
-        },
-      },
-    };
+  props: {
+    racialData: {
+      type: Object,
+      required: true,
+    },
   },
+  // data() {
+  //   return {
+  //     racialData: {
+  //       id: 2,
+  //       name: this.$t("races.aasimar"),
+  //       icon: "Aasimar",
+  //       racialTraits: {
+  //         stats: {
+  //           charisma: 2,
+  //           wisdom: 2,
+  //         },
+  //         skills: {
+  //           perception: 2,
+  //         },
+  //         resistances: [
+  //           this.$t("damage_types.acid"),
+  //           this.$t("damage_types.cold"),
+  //           this.$t("damage_types.lightning"),
+  //           this.$t("damage_types.thunder"),
+  //         ],
+  //         spells: [{ id: 1, name: "Daylight" }], // TODO Get ID (Spell: Daylight)
+  //         speed: 30,
+  //         general: [
+  //           { title: this.$t("racial_traits.dark_vision"), value: 60 },
+  //           {
+  //             title: this.$t("racial_traits.talons"),
+  //             value: `1d4 + 5`,
+  //           },
+  //           {
+  //             title: this.$t("racial_traits.brute_force.title"),
+  //             value: this.$t("racial_traits.brute_force.description"),
+  //           },
+  //           {
+  //             title: this.$t("racial_traits.charge.title"),
+  //             value: this.$t("racial_traits.charge.description"),
+  //           },
+  //         ],
+  //       },
+  //     },
+  //   };
+  // },
   computed: {
     generalTraits() {
       return this.racialData.racialTraits.general
@@ -137,6 +143,7 @@ export default {
     display: flex;
     flex-direction: column;
     text-align: center;
+    background: var(--primary-color-transparent);
     height: 150px;
     width: 150px;
     margin: 16px;

@@ -81,8 +81,10 @@
       },
       "modal": {
         "buttons": {
+          "select_race": "Select Race",
           "titles": {
-            "close": "Close Modal Button"
+            "close": "Close Modal Button",
+            "select_race": "Select Race Button"
           }
         }
       }
