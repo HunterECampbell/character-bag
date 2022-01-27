@@ -21,6 +21,8 @@
       </section>
     </section>
 
+    <RacialTraits />
+
     <div v-if="showRaceData" id="race-data-modal" class="modal">
       <div
         id="race-data-card"
@@ -49,10 +51,14 @@
 <script>
 import { mixin as clickaway } from "vue-clickaway";
 import racesJSON from "@/dataJSON/racesJSON";
+import RacialTraits from "@/components/featuresAndTraits/RacialTraits.vue";
 
 export default {
   name: "CharacterCreationRaces",
   mixins: [clickaway],
+  components: {
+    RacialTraits,
+  },
   data() {
     return {
       selectedRace: {},

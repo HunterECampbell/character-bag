@@ -50,6 +50,8 @@ import i18n from "@/i18n";
       - value
 */
 
+// !!! TODO: Updated attacks that use "stats.abbreviated" (Import from class/stats?)  Have it say something like: "stats.abbreviated" || importedValue
+
 const races = [
   {
     id: 1,
@@ -81,7 +83,6 @@ const races = [
         wisdom: 2,
       },
       skills: {
-        diplomacy: 2,
         perception: 2,
       },
       resistances: [
