@@ -141,7 +141,8 @@
     "proficiencies": "Proficiencies",
     "speed": "Speed",
     "spells": "Spells",
-    "resistances": "Resistances"
+    "resistances": "Resistances",
+    "your_choice": "of your choice!"
   },
   "languages": {
     "common": "Common",
@@ -183,7 +184,8 @@
     "religion": "Religion",
     "sleight_of_hand": "Sleight of Hand",
     "stealth": "Stealth",
-    "survival": "Survival"
+    "survival": "Survival",
+    "additional": "Additional Skill"
   },
   "spells": {
     "daylight": {
@@ -204,7 +206,8 @@
       "intelligence": "INT",
       "strength": "STR",
       "wisdom": "WIS"
-    }
+    },
+    "additional": "Additional Stat"
   },
   "races": {
     "aarakocra": "Aarakocra",
@@ -251,6 +254,10 @@
     },
     "flight": "Flight",
     "hooves": "Hooves",
+    "shape_changer": {
+      "title": "Shape Changer",
+      "description": "Change your shape and voice but not your size."
+    },
     "surprise_attack": "Surprise Attack",
     "talons": "Talons"
   }

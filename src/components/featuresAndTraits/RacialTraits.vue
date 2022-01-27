@@ -6,7 +6,9 @@
       :key="`stats-${index}`"
     >
       <p class="racial-trait-title">{{ $t(`stats.${stat[0]}`) }}</p>
-      <p class="racial-trait-value-number">+{{ stat[1] }}</p>
+      <p class="racial-trait-value-number">
+        <span v-if="stat[0] !== 'additional'">+</span>{{ stat[1] }}
+      </p>
     </div>
 
     <div
@@ -15,7 +17,9 @@
       :key="`skills-${index}`"
     >
       <p class="racial-trait-title">{{ $t(`skills.${skill[0]}`) }}</p>
-      <p class="racial-trait-value-number">+{{ skill[1] }}</p>
+      <p class="racial-trait-value-number">
+        <span v-if="skill[0] !== 'additional'">+</span>{{ skill[1] }}
+      </p>
     </div>
 
     <div class="racial-trait card">

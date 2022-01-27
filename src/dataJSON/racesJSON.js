@@ -102,7 +102,11 @@ const races = [
       skills: {
         perception: 2,
       },
-      languages: [i18n.t("languages.common"), i18n.t("languages.celestial")],
+      languages: [
+        i18n.t("languages.common"),
+        i18n.t("languages.celestial"),
+        `+1 ${i18n.t("general_labels.your_choice")}`,
+      ],
       resistances: [
         i18n.t("damage_types.acid"),
         i18n.t("damage_types.cold"),
@@ -112,6 +116,19 @@ const races = [
       spells: [{ id: null, name: i18n.t("spells.daylight.name") }], // TODO Get ID (Spell: Daylight)
       speed: 30,
       general: [{ title: i18n.t("racial_traits.dark_vision"), value: 60 }],
+    },
+    bonus: {
+      languages: {
+        choices: [
+          i18n.t("languages.draconic"),
+          i18n.t("languages.dwarvish"),
+          i18n.t("languages.elvish"),
+          i18n.t("languages.gnomish"),
+          i18n.t("languages.halfling"),
+          i18n.t("languages.sylvan"),
+        ],
+        amount: 1,
+      },
     },
   },
 
@@ -150,6 +167,9 @@ const races = [
         strength: 2,
         wisdom: 1,
       },
+      skills: {
+        additional: 1,
+      },
       speed: 40,
       languages: [i18n.t("languages.common"), i18n.t("languages.sylvan")],
       general: [
@@ -166,6 +186,50 @@ const races = [
           value: i18n.t("racial_traits.equine_build.description"),
         },
       ],
+    },
+    bonus: {
+      skills: {
+        choices: [
+          i18n.t("skills.animal_handling"),
+          i18n.t("skills.medicine"),
+          i18n.t("skills.nature"),
+          i18n.t("skills.survival"),
+        ],
+        amount: 1,
+      },
+    },
+  },
+
+  {
+    id: 5,
+    name: i18n.t("races.changeling"),
+    icon: "Changeling",
+    racialTraits: {
+      stats: {
+        charisma: 2,
+        additional: 1,
+      },
+      speed: 30,
+      languages: [
+        i18n.t("languages.common"),
+        `+2 ${i18n.t("general_labels.your_choice")}`,
+      ],
+      general: [
+        {
+          title: i18n.t("racial_traits.shape_changer.title"),
+          value: i18n.t("racial_traits.shape_changer.description"),
+        },
+      ],
+    },
+    bonus: {
+      stats: {
+        choices: ["all"],
+        amount: 1,
+      },
+      languages: {
+        choices: ["all"],
+        amount: 2,
+      },
     },
   },
 ];
