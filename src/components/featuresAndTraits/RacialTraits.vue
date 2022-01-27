@@ -2,7 +2,7 @@
   <section class="racial-traits-area">
     <div
       class="racial-trait card"
-      v-for="(stat, index) in Object.entries(racialData.racialTraits.stats)"
+      v-for="(stat, index) in stats"
       :key="`stats-${index}`"
     >
       <p class="racial-trait-title">{{ $t(`stats.${stat[0]}`) }}</p>
@@ -11,19 +11,17 @@
 
     <div
       class="racial-trait card"
-      v-for="(skill, index) in Object.entries(racialData.racialTraits.skills)"
+      v-for="(skill, index) in skills"
       :key="`skills-${index}`"
     >
       <p class="racial-trait-title">{{ $t(`skills.${skill[0]}`) }}</p>
       <p class="racial-trait-value-number">+{{ skill[1] }}</p>
     </div>
 
-    <div class="racial-trait card">
+    <div class="racial-trait card" v-if="resistances.length > 0">
       <p class="racial-trait-title">{{ $t("general_labels.resistances") }}</p>
       <li
-        v-for="(resistance, index) in Object.entries(
-          racialData.racialTraits.resistances
-        )"
+        v-for="(resistance, index) in resistances"
         :key="`resistances-${index}`"
         class="racial-trait-value-list"
       >
@@ -40,7 +38,7 @@
 
     <div
       class="racial-trait card"
-      v-for="(item, index) in Object.entries(racialData.racialTraits.general)"
+      v-for="(item, index) in generalTraits"
       :key="`general-items-${index}`"
     >
       <p class="racial-trait-title">
@@ -97,35 +95,32 @@ export default {
       },
     };
   },
+  computed: {
+    generalTraits() {
+      return this.racialData.racialTraits.general
+        ? Object.entries(this.racialData.racialTraits.general)
+        : [];
+    },
+    resistances() {
+      return this.racialData.racialTraits.resistances
+        ? Object.entries(this.racialData.racialTraits.resistances)
+        : [];
+    },
+    skills() {
+      return this.racialData.racialTraits.skills
+        ? Object.entries(this.racialData.racialTraits.skills)
+        : [];
+    },
+    stats() {
+      return this.racialData.racialTraits.stats
+        ? Object.entries(this.racialData.racialTraits.stats)
+        : [];
+    },
+  },
   mounted() {
     resizeTextForClassOfElements(
-      document.querySelectorAll(".racial-trait-value-text"),
-      20,
-      48
+      document.querySelectorAll(".racial-trait-value-text")
     );
-  },
-  methods: {
-    resizeText(elements, minSize = 10, maxSize = 250, step = 1, unit = "px") {
-      const isOverflown = ({ clientHeight, scrollHeight }) =>
-        scrollHeight > clientHeight;
-
-      elements.forEach((el) => {
-        let i = minSize;
-        let overflow = false;
-
-        const parent = el.parentNode;
-
-        while (!overflow && i < maxSize) {
-          el.style.fontSize = `${i}${unit}`;
-          overflow = isOverflown(parent);
-
-          if (!overflow) i += step;
-        }
-
-        // revert to last state where no overflow happened
-        el.style.fontSize = `${i - step}${unit}`;
-      });
-    },
   },
 };
 </script>
@@ -135,6 +130,7 @@ export default {
 
 .racial-traits-area {
   display: flex;
+  justify-content: center;
   flex-wrap: wrap;
 
   .racial-trait {
