@@ -119,21 +119,44 @@
       "brick": "Brick"
     }
   },
-  "stats": {
-    "charisma": "Charisma",
-    "constitution": "Constitution",
-    "dexterity": "Dexterity",
-    "intelligence": "Intelligence",
-    "strength": "Strength",
-    "wisdom": "Wisdom",
-    "abbreviated": {
-      "charisma": "CHA",
-      "constitution": "CON",
-      "dexterity": "DEX",
-      "intelligence": "INT",
-      "strength": "STR",
-      "wisdom": "WIS"
-    }
+
+  "damage_types": {
+    "acid": "Acid",
+    "bludgeoning": "Bludgeoning",
+    "cold": "Cold",
+    "fire": "Fire",
+    "force": "Force",
+    "lightning": "Lightning",
+    "necrotic": "Necrotic",
+    "piercing": "Piercing",
+    "poison": "Poison",
+    "psychic": "Psychic",
+    "radiant": "Radiant",
+    "slashing": "Slashing",
+    "thunder": "Thunder"
+  },
+  "general_labels": {
+    "languages": "Languages",
+    "speed": "Speed",
+    "spells": "Spells",
+    "resistances": "Resistances"
+  },
+  "languages": {
+    "common": "Common",
+    "dwarvish": "Dwarvish",
+    "elvish": "Elvish",
+    "giant": "Giant",
+    "gnomish": "Gnomish",
+    "halfling": "Halfling",
+    "orc": "Orc",
+    "abyssal": "Abyssal",
+    "celestial": "Celestial",
+    "draconic": "Draconic",
+    "deep_speech": "Deep Speech",
+    "infernal": "Infernal",
+    "primordial": "Primordial",
+    "sylvan": "Sylvan",
+    "undercommon": "Undercommon"
   },
   "skills": {
     "acrobatics": "Acrobatics",
@@ -154,6 +177,27 @@
     "sleight_of_hand": "Sleight of Hand",
     "stealth": "Stealth",
     "survival": "Survival"
+  },
+  "spells": {
+    "daylight": {
+      "name": "Daylight"
+    }
+  },
+  "stats": {
+    "charisma": "Charisma",
+    "constitution": "Constitution",
+    "dexterity": "Dexterity",
+    "intelligence": "Intelligence",
+    "strength": "Strength",
+    "wisdom": "Wisdom",
+    "abbreviated": {
+      "charisma": "CHA",
+      "constitution": "CON",
+      "dexterity": "DEX",
+      "intelligence": "INT",
+      "strength": "STR",
+      "wisdom": "WIS"
+    }
   },
   "races": {
     "aarakocra": "Aarakocra",
@@ -198,24 +242,5 @@
     "hooves": "Hooves",
     "surprise_attack": "Surprise Attack",
     "talons": "Talons"
-  },
-  "damage_types": {
-    "acid": "Acid",
-    "bludgeoning": "Bludgeoning",
-    "cold": "Cold",
-    "fire": "Fire",
-    "force": "Force",
-    "lightning": "Lightning",
-    "necrotic": "Necrotic",
-    "piercing": "Piercing",
-    "poison": "Poison",
-    "psychic": "Psychic",
-    "radiant": "Radiant",
-    "slashing": "Slashing",
-    "thunder": "Thunder"
-  },
-  "general_labels": {
-    "resistances": "Resistances",
-    "speed": "Speed"
   }
 }

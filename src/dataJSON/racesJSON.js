@@ -29,6 +29,22 @@ import i18n from "@/i18n";
       - performance (cha)
       - persuasion (cha)
     - speed
+    - languages
+      - common
+      - elvish
+      - giant
+      - gnomish
+      - goblin
+      - halfling
+      - orc
+      - abyssal
+      - celestial
+      - draconic
+      - deepSpeech
+      - infernal
+      - primordial
+      - sylvan
+      - undercommon
     - resistances/immunities/advantages/disadvantages
       - acid
       - bludgeoning
@@ -63,6 +79,7 @@ const races = [
         wisdom: 1,
       },
       speed: 25,
+      languages: [i18n.t("languages.common")],
       general: [
         { title: i18n.t("racial_traits.flight"), value: 50 },
         {
@@ -85,13 +102,14 @@ const races = [
       skills: {
         perception: 2,
       },
+      languages: [i18n.t("languages.common"), i18n.t("languages.celestial")],
       resistances: [
         i18n.t("damage_types.acid"),
         i18n.t("damage_types.cold"),
         i18n.t("damage_types.lightning"),
         i18n.t("damage_types.thunder"),
       ],
-      spells: [], // TODO Get ID (Spell: Daylight)
+      spells: [{ id: null, name: i18n.t("spells.daylight.name") }], // TODO Get ID (Spell: Daylight)
       speed: 30,
       general: [{ title: i18n.t("racial_traits.dark_vision"), value: 60 }],
     },

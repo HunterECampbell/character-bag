@@ -43,7 +43,29 @@
         :key="`resistances-${index}`"
         class="racial-trait-value-list"
       >
-        {{ resistance[1] }}
+        {{ resistance }}
+      </li>
+    </div>
+
+    <div class="racial-trait card" v-if="languages.length > 0">
+      <p class="racial-trait-title">{{ $t("general_labels.languages") }}</p>
+      <li
+        v-for="(language, index) in languages"
+        :key="`language-${index}`"
+        class="racial-trait-value-list"
+      >
+        {{ language }}
+      </li>
+    </div>
+
+    <div class="racial-trait card" v-if="spells.length > 0">
+      <p class="racial-trait-title">{{ $t("general_labels.spells") }}</p>
+      <li
+        v-for="(spell, index) in spells"
+        :key="`spell-${index}`"
+        class="racial-trait-value-list"
+      >
+        {{ spell[1].name }}
       </li>
     </div>
   </section>
@@ -107,10 +129,16 @@ export default {
         ? Object.entries(this.racialData.racialTraits.general)
         : [];
     },
-    resistances() {
-      return this.racialData.racialTraits.resistances
-        ? Object.entries(this.racialData.racialTraits.resistances)
+    languages() {
+      return this.racialData.racialTraits.languages ?? [];
+    },
+    spells() {
+      return this.racialData.racialTraits.spells
+        ? Object.entries(this.racialData.racialTraits.spells)
         : [];
+    },
+    resistances() {
+      return this.racialData.racialTraits.resistances ?? [];
     },
     skills() {
       return this.racialData.racialTraits.skills
