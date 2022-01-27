@@ -137,6 +137,8 @@
   },
   "general_labels": {
     "languages": "Languages",
+    "na": "N/A",
+    "proficiencies": "Proficiencies",
     "speed": "Speed",
     "spells": "Spells",
     "resistances": "Resistances"
@@ -147,6 +149,7 @@
     "elvish": "Elvish",
     "giant": "Giant",
     "gnomish": "Gnomish",
+    "goblin": "Goblin",
     "halfling": "Halfling",
     "orc": "Orc",
     "abyssal": "Abyssal",
@@ -157,6 +160,10 @@
     "primordial": "Primordial",
     "sylvan": "Sylvan",
     "undercommon": "Undercommon"
+  },
+  "proficiencies": {
+    "medium_armor": "Medium Armor",
+    "shields": "Shields"
   },
   "skills": {
     "acrobatics": "Acrobatics",
@@ -231,13 +238,17 @@
   "racial_traits": {
     "brute_force": {
       "title": "Brute Force",
-      "description": "+1 Weapon Attack"
+      "description": "+1 Weapon Attack per Short Rest."
     },
     "charge": {
       "title": "Charge",
       "description": "Move 30ft. while attacking to gain a Bonus Action."
     },
     "dark_vision": "Dark Vision",
+    "equine_build": {
+      "title": "Equine Build",
+      "description": "2x Carry Weight.  4x Slower when Climbing."
+    },
     "flight": "Flight",
     "hooves": "Hooves",
     "surprise_attack": "Surprise Attack",

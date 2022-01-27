@@ -125,6 +125,11 @@ const races = [
         dexterity: 1,
       },
       speed: 30,
+      languages: [i18n.t("languages.common"), i18n.t("languages.goblin")],
+      proficiencies: [
+        i18n.t("proficiencies.medium_armor"),
+        i18n.t("proficiencies.shields"),
+      ],
       general: [
         { title: i18n.t("racial_traits.dark_vision"), value: 60 },
         { title: i18n.t("racial_traits.surprise_attack"), value: "+2d6" },
@@ -146,6 +151,7 @@ const races = [
         wisdom: 1,
       },
       speed: 40,
+      languages: [i18n.t("languages.common"), i18n.t("languages.sylvan")],
       general: [
         {
           title: i18n.t("racial_traits.charge.title"),
@@ -154,6 +160,10 @@ const races = [
         {
           title: i18n.t("racial_traits.hooves"),
           value: `1d4 + ${i18n.t("stats.abbreviated.strength")}`,
+        },
+        {
+          title: i18n.t("racial_traits.equine_build.title"),
+          value: i18n.t("racial_traits.equine_build.description"),
         },
       ],
     },

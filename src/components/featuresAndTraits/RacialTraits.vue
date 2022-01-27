@@ -36,14 +36,35 @@
       <p class="racial-trait-value-text">{{ item[1].value }}</p>
     </div>
 
-    <div class="racial-trait card" v-if="resistances.length > 0">
+    <div class="racial-trait card">
       <p class="racial-trait-title">{{ $t("general_labels.resistances") }}</p>
-      <li
-        v-for="(resistance, index) in resistances"
-        :key="`resistances-${index}`"
-        class="racial-trait-value-list"
-      >
-        {{ resistance }}
+      <div v-if="resistances.length > 0">
+        <li
+          v-for="(resistance, index) in resistances"
+          :key="`resistances-${index}`"
+          class="racial-trait-value-list"
+        >
+          {{ resistance }}
+        </li>
+      </div>
+      <li v-else class="racial-trait-value-list">
+        {{ $t("general_labels.na") }}
+      </li>
+    </div>
+
+    <div class="racial-trait card">
+      <p class="racial-trait-title">{{ $t("general_labels.proficiencies") }}</p>
+      <div v-if="proficiencies.length > 0">
+        <li
+          v-for="(proficiency, index) in proficiencies"
+          :key="`proficiency-${index}`"
+          class="racial-trait-value-list"
+        >
+          {{ proficiency }}
+        </li>
+      </div>
+      <li v-else class="racial-trait-value-list">
+        {{ $t("general_labels.na") }}
       </li>
     </div>
 
@@ -132,10 +153,8 @@ export default {
     languages() {
       return this.racialData.racialTraits.languages ?? [];
     },
-    spells() {
-      return this.racialData.racialTraits.spells
-        ? Object.entries(this.racialData.racialTraits.spells)
-        : [];
+    proficiencies() {
+      return this.racialData.racialTraits.proficiencies ?? [];
     },
     resistances() {
       return this.racialData.racialTraits.resistances ?? [];
@@ -143,6 +162,11 @@ export default {
     skills() {
       return this.racialData.racialTraits.skills
         ? Object.entries(this.racialData.racialTraits.skills)
+        : [];
+    },
+    spells() {
+      return this.racialData.racialTraits.spells
+        ? Object.entries(this.racialData.racialTraits.spells)
         : [];
     },
     stats() {
