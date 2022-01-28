@@ -23,7 +23,7 @@
     </section>
 
     <div v-if="showRaceData" id="race-data-modal" class="modal">
-      <div id="race-data-card" class="card" v-on-clickaway="closeDataModal">
+      <div id="race-data-card" class="card" v-on-clickaway="closeModal">
         <div id="race-data-header-area">
           <h1 id="race-data-header" class="card-header">
             {{ displayedRaceData.name }}
@@ -32,7 +32,7 @@
           <button
             class="close-modal-button icon-button"
             :title="$t('character_creation.races.modal.buttons.titles.close')"
-            @click="closeDataModal"
+            @click="closeModal"
           >
             <mdicon name="close" />
           </button>
@@ -40,6 +40,10 @@
 
         <div id="race-data-body-area">
           <RacialTraits :racialData="displayedRaceData" />
+          <BonusSelections
+            v-if="displayedRaceData.bonuses"
+            :racialData="displayedRaceData"
+          />
         </div>
 
         <div id="race-data-footer-area" class="card-footer">
@@ -49,44 +53,10 @@
             :title="
               $t('character_creation.races.modal.buttons.titles.select_race')
             "
+            :disabled="displayedRaceData.bonuses && !bonusesSelected"
             @click="selectRace"
           >
             {{ $t("character_creation.races.modal.buttons.select_race") }}
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <div v-if="showBonuses" id="race-bonus-modal" class="modal">
-      <div id="race-bonus-card" class="card" v-on-clickaway="closeBonusesModal">
-        <div id="race-bonus-header-area">
-          <h1 id="race-bonus-header" class="card-header">
-            {{ displayedRaceData.name }}
-          </h1>
-
-          <button
-            class="close-modal-button icon-button"
-            :title="$t('character_creation.races.modal.buttons.titles.close')"
-            @click="closeBonusesModal"
-          >
-            <mdicon name="close" />
-          </button>
-        </div>
-
-        <div id="race-bonus-body-area">
-          <BonusSelections />
-        </div>
-
-        <div id="race-bonus-footer-area" class="card-footer">
-          <button
-            id="select-character-button"
-            class="primary-button"
-            :title="
-              $t('character_creation.races.modal.buttons.titles.save_bonuses')
-            "
-            @click="closeBonusesModal(true)"
-          >
-            {{ $t("character_creation.races.modal.buttons.save_bonuses") }}
           </button>
         </div>
       </div>
@@ -109,10 +79,9 @@ export default {
   },
   data() {
     return {
-      bonuses: {},
+      bonusesSelected: false,
       displayedRaceData: {},
       selectedRace: {},
-      showBonuses: true,
       showRaceData: false,
     };
   },
@@ -122,15 +91,7 @@ export default {
     },
   },
   methods: {
-    closeBonusesModal(keepBonusSelections = false) {
-      this.showBonuses = false;
-      this.displayedRaceData = {};
-      if (!keepBonusSelections) {
-        this.bonuses = {};
-        this.selectedRace = {};
-      }
-    },
-    closeDataModal() {
+    closeModal() {
       this.showRaceData = false;
       this.displayedRaceData = {};
     },
@@ -141,7 +102,6 @@ export default {
     selectRace() {
       this.selectedRace = this.displayedRaceData;
       this.closeDataModal();
-      if (this.selectedRace.bonus) this.showBonuses = true;
     },
   },
 };
@@ -195,12 +155,11 @@ export default {
   }
 }
 
-#race-data-card,
-#race-bonus-card {
+#race-data-card {
   width: 60%;
+  max-height: 80%;
 
-  #race-data-header-area,
-  #race-bonus-header-area {
+  #race-data-header-area {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -210,6 +169,10 @@ export default {
       position: absolute;
       right: 16px;
     }
+  }
+
+  #race-data-body-area {
+    overflow: auto;
   }
 }
 </style>

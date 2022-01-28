@@ -86,7 +86,8 @@
           "titles": {
             "close": "Close Modal Button",
             "select_race": "Select Race Button",
-            "save_bonuses": "Save Bonuses Button"
+            "save_bonuses": "Save Bonuses Button",
+            "languages_bonus": "Language Bonus Button"
           }
         }
       }
@@ -138,9 +139,12 @@
     "thunder": "Thunder"
   },
   "general_labels": {
+    "choose": "Choose",
+    "language": "Language",
     "languages": "Languages",
     "na": "N/A",
     "proficiencies": "Proficiencies",
+    "select_bonus": "Select Your Bonuses",
     "speed": "Speed",
     "spells": "Spells",
     "resistances": "Resistances",

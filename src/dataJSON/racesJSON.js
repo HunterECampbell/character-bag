@@ -117,7 +117,7 @@ const races = [
       speed: 30,
       general: [{ title: i18n.t("racial_traits.dark_vision"), value: 60 }],
     },
-    bonus: {
+    bonuses: {
       languages: {
         choices: [
           i18n.t("languages.draconic"),
@@ -128,6 +128,7 @@ const races = [
           i18n.t("languages.sylvan"),
         ],
         amount: 1,
+        selected: [],
       },
     },
   },
@@ -187,7 +188,7 @@ const races = [
         },
       ],
     },
-    bonus: {
+    bonuses: {
       skills: {
         choices: [
           i18n.t("skills.animal_handling"),
@@ -196,6 +197,7 @@ const races = [
           i18n.t("skills.survival"),
         ],
         amount: 1,
+        selected: [],
       },
     },
   },
@@ -221,14 +223,16 @@ const races = [
         },
       ],
     },
-    bonus: {
+    bonuses: {
       stats: {
         choices: ["all"],
         amount: 1,
+        selected: [],
       },
       languages: {
         choices: ["all"],
         amount: 2,
+        selected: [],
       },
     },
   },
