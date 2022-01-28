@@ -102,11 +102,7 @@ const races = [
       skills: {
         perception: 2,
       },
-      languages: [
-        i18n.t("languages.common"),
-        i18n.t("languages.celestial"),
-        `+1 ${i18n.t("general_labels.your_choice")}`,
-      ],
+      languages: [i18n.t("languages.common"), i18n.t("languages.celestial")],
       resistances: [
         i18n.t("damage_types.acid"),
         i18n.t("damage_types.cold"),
@@ -168,9 +164,6 @@ const races = [
         strength: 2,
         wisdom: 1,
       },
-      skills: {
-        additional: 1,
-      },
       speed: 40,
       languages: [i18n.t("languages.common"), i18n.t("languages.sylvan")],
       general: [
@@ -209,13 +202,9 @@ const races = [
     racialTraits: {
       stats: {
         charisma: 2,
-        additional: 1,
       },
       speed: 30,
-      languages: [
-        i18n.t("languages.common"),
-        `+2 ${i18n.t("general_labels.your_choice")}`,
-      ],
+      languages: [i18n.t("languages.common")],
       general: [
         {
           title: i18n.t("racial_traits.shape_changer.title"),
@@ -227,7 +216,7 @@ const races = [
       stats: {
         choices: ["all"],
         amount: 1,
-        selected: [],
+        selected: {},
       },
       languages: {
         choices: ["all"],

@@ -87,7 +87,8 @@
             "close": "Close Modal Button",
             "select_race": "Select Race Button",
             "save_bonuses": "Save Bonuses Button",
-            "stats_bonus": "Stat Bonus Button",
+            "stat_plus": "Stat Plus Button",
+            "stat_minus": "Stat Minus Button",
             "languages_bonus": "Language Bonus Button"
           }
         }
@@ -150,8 +151,7 @@
     "spells": "Spells",
     "stat": "Stat",
     "stats": "Stats",
-    "resistances": "Resistances",
-    "your_choice": "of your choice!"
+    "resistances": "Resistances"
   },
   "languages": {
     "common": "Common",

@@ -7,29 +7,46 @@
     <div class="bonus-section" v-if="stats.choices">
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
-        {{ stats.amount }}
+        {{ stats.amount - statUpdateCount }}
         {{
           stats.amount === 1
             ? $t("general_labels.stat")
             : $t("general_labels.stats")
         }}
       </h1>
-      <div class="bonus-item-area">
-        <button
-          class="bonus-item card"
-          :class="{ selected: bonuses.stats.selected.includes(stat) }"
+      <div class="bonus-item-area" :key="updateStats">
+        <div
+          class="bonus-item-counter card"
           v-for="(stat, index) in stats.choices"
           :key="`stat-bonus-${index}`"
-          :title="`${stat} ${$t(
-            'character_creation.races.modal.buttons.titles.stats_bonus'
-          )}`"
-          :disabled="
-            !bonuses.stats.selected.includes(stat) && bonuses.stats.amount === 0
-          "
-          @click="updateStatsSelections(stat)"
         >
           <p class="bonus-item-label">{{ stat }}</p>
-        </button>
+          <p class="bonus-item-value" :key="stats.selected[stat.toLowerCase()]">
+            {{ stats.selected[stat.toLowerCase()] || 0 }}
+          </p>
+          <div class="counter-area">
+            <button
+              class="icon-button minus-button"
+              :title="`${stat} ${$t(
+                'character_creation.races.modal.buttons.titles.stat_minus'
+              )}`"
+              :disabled="!stats.selected[stat.toLowerCase()]"
+              @click="decreaseValue(stat.toLowerCase())"
+            >
+              <mdicon name="minus" />
+            </button>
+            <button
+              class="icon-button plus-button"
+              :title="`${stat} ${$t(
+                'character_creation.races.modal.buttons.titles.stat_plus'
+              )}`"
+              :disabled="statUpdateCount === stats.amount"
+              @click="increaseValue(stat.toLowerCase())"
+            >
+              <mdicon name="plus" />
+            </button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -103,6 +120,8 @@ export default {
         this.$t("stats.wisdom"),
       ],
       bonuses: {},
+      statUpdateCount: 0,
+      updateStats: false,
     };
   },
   computed: {
@@ -119,9 +138,10 @@ export default {
     stats() {
       let choices = [];
       if (this.bonuses.stats) {
-        if (this.bonuses.stats.choices[0] === "all")
+        if (this.bonuses.stats.choices[0] === "all") {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
           this.bonuses.stats.choices = this.availableStats;
+        }
         choices = this.bonuses.stats;
       }
       return choices;
@@ -131,6 +151,18 @@ export default {
     this.bonuses = this.racialData.bonuses;
   },
   methods: {
+    decreaseValue(stat) {
+      if (!this.stats.selected[stat]) this.stats.selected[stat] = 0;
+      this.stats.selected[stat]--;
+      this.statUpdateCount--;
+      this.updateStats = !this.updateStats;
+    },
+    increaseValue(stat) {
+      if (!this.stats.selected[stat]) this.stats.selected[stat] = 0;
+      this.stats.selected[stat]++;
+      this.statUpdateCount++;
+      this.updateStats = !this.updateStats;
+    },
     updateLanguageSelections(language) {
       if (this.bonuses.languages.selected.includes(language)) {
         this.bonuses.languages.selected.splice(
@@ -198,6 +230,49 @@ export default {
   }
   .selected {
     border: solid 4px var(--secondary-color);
+  }
+
+  .bonus-item-counter {
+    height: 150px;
+    width: 150px;
+    margin: 8px;
+    background: var(--primary-color-transparent);
+
+    .bonus-item-label {
+      text-align: center;
+      font-size: 20px;
+      margin: 0;
+      font-weight: bold;
+    }
+
+    .bonus-item-value {
+      text-align: center;
+      font-size: 48px;
+      margin: 24px 0 8px 0;
+    }
+
+    .counter-area {
+      display: flex;
+      justify-content: space-between;
+
+      .minus-button,
+      .plus-button {
+        background-color: rgba(255, 255, 255, 0.3) !important;
+
+        &:disabled {
+          background: transparent !important;
+          cursor: default;
+
+          &:hover {
+            background: transparent !important;
+          }
+        }
+
+        &:hover {
+          background-color: rgba(255, 255, 255, 0.5) !important;
+        }
+      }
+    }
   }
 }
 </style>
