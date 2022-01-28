@@ -184,11 +184,10 @@ const races = [
     bonuses: {
       skills: {
         choices: [
-          "all",
-          // i18n.t("skills.animal_handling"),
-          // i18n.t("skills.medicine"),
-          // i18n.t("skills.nature"),
-          // i18n.t("skills.survival"),
+          i18n.t("skills.animal_handling"),
+          i18n.t("skills.medicine"),
+          i18n.t("skills.nature"),
+          i18n.t("skills.survival"),
         ],
         amount: 1,
         selected: {},

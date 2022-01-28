@@ -230,6 +230,7 @@ export default {
     },
   },
   created() {
+    this.checkIsValid();
     this.bonuses = this.racialData.bonuses;
 
     if (
@@ -250,31 +251,59 @@ export default {
       });
       this.statUpdateCount = count;
     }
+
+    this.checkIsValid();
   },
   methods: {
+    checkIsValid() {
+      let skillsAreValid = false;
+      let statsAreValid = false;
+      let languagesAreValid = false;
+
+      if (Object.entries(this.skills).length > 0) {
+        if (this.skills.amount === this.skillUpdateCount) skillsAreValid = true;
+      } else skillsAreValid = true;
+
+      if (Object.entries(this.stats).length > 0) {
+        if (this.stats.amount === this.statUpdateCount) statsAreValid = true;
+      } else statsAreValid = true;
+
+      if (Object.entries(this.languages).length > 0) {
+        if (this.languages.amount === 0) languagesAreValid = true;
+      } else languagesAreValid = true;
+
+      this.$emit(
+        "allBonusesSelected",
+        skillsAreValid && statsAreValid && languagesAreValid
+      );
+    },
     decreaseSkillValue(skill) {
       if (!this.skills.selected[skill]) this.skills.selected[skill] = 0;
       this.skills.selected[skill]--;
       this.skillUpdateCount--;
       this.updateSkills = !this.updateSkills;
+      this.checkIsValid();
     },
     increaseSkillValue(skill) {
       if (!this.skills.selected[skill]) this.skills.selected[skill] = 0;
       this.skills.selected[skill]++;
       this.skillUpdateCount++;
       this.updateSkills = !this.updateSkills;
+      this.checkIsValid();
     },
     decreaseStatValue(stat) {
       if (!this.stats.selected[stat]) this.stats.selected[stat] = 0;
       this.stats.selected[stat]--;
       this.statUpdateCount--;
       this.updateStats = !this.updateStats;
+      this.checkIsValid();
     },
     increaseStatValue(stat) {
       if (!this.stats.selected[stat]) this.stats.selected[stat] = 0;
       this.stats.selected[stat]++;
       this.statUpdateCount++;
       this.updateStats = !this.updateStats;
+      this.checkIsValid();
     },
     updateLanguageSelections(language) {
       if (this.bonuses.languages.selected.includes(language)) {
@@ -287,18 +316,7 @@ export default {
         this.bonuses.languages.selected.push(language);
         this.bonuses.languages.amount--;
       }
-    },
-    updateStatsSelections(stat) {
-      if (this.bonuses.stats.selected.includes(stat)) {
-        this.bonuses.stats.selected.splice(
-          this.bonuses.stats.selected.indexOf(stat),
-          1
-        );
-        this.bonuses.stats.amount++;
-      } else {
-        this.bonuses.stats.selected.push(stat);
-        this.bonuses.stats.amount--;
-      }
+      this.checkIsValid();
     },
   },
 };

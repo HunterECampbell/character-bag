@@ -43,6 +43,7 @@
           <BonusSelections
             v-if="displayedRaceData.bonuses"
             :racialData="displayedRaceData"
+            @allBonusesSelected="setBonusesAreValid"
           />
         </div>
 
@@ -53,7 +54,7 @@
             :title="
               $t('character_creation.races.modal.buttons.titles.select_race')
             "
-            :disabled="displayedRaceData.bonuses && !bonusesSelected"
+            :disabled="displayedRaceData.bonuses && !bonusesAreValid"
             @click="selectRace"
           >
             {{ $t("character_creation.races.modal.buttons.select_race") }}
@@ -79,7 +80,7 @@ export default {
   },
   data() {
     return {
-      bonusesSelected: false,
+      bonusesAreValid: false,
       displayedRaceData: {},
       selectedRace: {},
       showRaceData: false,
@@ -101,7 +102,10 @@ export default {
     },
     selectRace() {
       this.selectedRace = this.displayedRaceData;
-      this.closeDataModal();
+      this.closeModal();
+    },
+    setBonusesAreValid(e) {
+      this.bonusesAreValid = e;
     },
   },
 };
