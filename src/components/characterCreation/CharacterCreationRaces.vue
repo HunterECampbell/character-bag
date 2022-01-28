@@ -30,8 +30,7 @@
           </h1>
 
           <button
-            id="close-modal-button"
-            class="icon-button"
+            class="close-modal-button icon-button"
             :title="$t('character_creation.races.modal.buttons.titles.close')"
             @click="closeDataModal"
           >
