@@ -107,47 +107,6 @@ export default {
       required: true,
     },
   },
-  // data() {
-  //   return {
-  //     racialData: {
-  //       id: 2,
-  //       name: this.$t("races.aasimar"),
-  //       icon: "Aasimar",
-  //       racialTraits: {
-  //         stats: {
-  //           charisma: 2,
-  //           wisdom: 2,
-  //         },
-  //         skills: {
-  //           perception: 2,
-  //         },
-  //         resistances: [
-  //           this.$t("damage_types.acid"),
-  //           this.$t("damage_types.cold"),
-  //           this.$t("damage_types.lightning"),
-  //           this.$t("damage_types.thunder"),
-  //         ],
-  //         spells: [{ id: 1, name: "Daylight" }], // TODO Get ID (Spell: Daylight)
-  //         speed: 30,
-  //         general: [
-  //           { title: this.$t("racial_traits.dark_vision"), value: 60 },
-  //           {
-  //             title: this.$t("racial_traits.talons"),
-  //             value: `1d4 + 5`,
-  //           },
-  //           {
-  //             title: this.$t("racial_traits.brute_force.title"),
-  //             value: this.$t("racial_traits.brute_force.description"),
-  //           },
-  //           {
-  //             title: this.$t("racial_traits.charge.title"),
-  //             value: this.$t("racial_traits.charge.description"),
-  //           },
-  //         ],
-  //       },
-  //     },
-  //   };
-  // },
   computed: {
     generalTraits() {
       return this.racialData.racialTraits.general

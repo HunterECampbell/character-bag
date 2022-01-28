@@ -82,9 +82,11 @@
       "modal": {
         "buttons": {
           "select_race": "Select Race",
+          "save_bonuses": "Save Bonuses",
           "titles": {
             "close": "Close Modal Button",
-            "select_race": "Select Race Button"
+            "select_race": "Select Race Button",
+            "save_bonuses": "Save Bonuses Button"
           }
         }
       }

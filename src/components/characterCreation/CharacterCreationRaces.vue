@@ -23,7 +23,7 @@
     </section>
 
     <div v-if="showRaceData" id="race-data-modal" class="modal">
-      <div id="race-data-card" class="card" v-on-clickaway="closeModal">
+      <div id="race-data-card" class="card" v-on-clickaway="closeDataModal">
         <div id="race-data-header-area">
           <h1 id="race-data-header" class="card-header">
             {{ displayedRaceData.name }}
@@ -33,7 +33,7 @@
             id="close-modal-button"
             class="icon-button"
             :title="$t('character_creation.races.modal.buttons.titles.close')"
-            @click="closeModal"
+            @click="closeDataModal"
           >
             <mdicon name="close" />
           </button>
@@ -57,25 +57,64 @@
         </div>
       </div>
     </div>
+
+    <div v-if="showBonuses" id="race-bonus-modal" class="modal">
+      <div id="race-bonus-card" class="card" v-on-clickaway="closeBonusesModal">
+        <div id="race-bonus-header-area">
+          <h1 id="race-bonus-header" class="card-header">
+            {{ displayedRaceData.name }}
+          </h1>
+
+          <button
+            class="close-modal-button icon-button"
+            :title="$t('character_creation.races.modal.buttons.titles.close')"
+            @click="closeBonusesModal"
+          >
+            <mdicon name="close" />
+          </button>
+        </div>
+
+        <div id="race-bonus-body-area">
+          <BonusSelections />
+        </div>
+
+        <div id="race-bonus-footer-area" class="card-footer">
+          <button
+            id="select-character-button"
+            class="primary-button"
+            :title="
+              $t('character_creation.races.modal.buttons.titles.save_bonuses')
+            "
+            @click="closeBonusesModal(true)"
+          >
+            {{ $t("character_creation.races.modal.buttons.save_bonuses") }}
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
 <script>
 import { mixin as clickaway } from "vue-clickaway";
 import racesJSON from "@/dataJSON/racesJSON";
+import BonusSelections from "@/components/general/BonusSelections.vue";
 import RacialTraits from "@/components/featuresAndTraits/RacialTraits.vue";
 
 export default {
   name: "CharacterCreationRaces",
   mixins: [clickaway],
   components: {
+    BonusSelections,
     RacialTraits,
   },
   data() {
     return {
-      selectedRace: {},
-      showRaceData: false,
+      bonuses: {},
       displayedRaceData: {},
+      selectedRace: {},
+      showBonuses: true,
+      showRaceData: false,
     };
   },
   computed: {
@@ -84,7 +123,15 @@ export default {
     },
   },
   methods: {
-    closeModal() {
+    closeBonusesModal(keepBonusSelections = false) {
+      this.showBonuses = false;
+      this.displayedRaceData = {};
+      if (!keepBonusSelections) {
+        this.bonuses = {};
+        this.selectedRace = {};
+      }
+    },
+    closeDataModal() {
       this.showRaceData = false;
       this.displayedRaceData = {};
     },
@@ -94,7 +141,8 @@ export default {
     },
     selectRace() {
       this.selectedRace = this.displayedRaceData;
-      this.closeModal();
+      this.closeDataModal();
+      if (this.selectedRace.bonus) this.showBonuses = true;
     },
   },
 };
@@ -148,15 +196,17 @@ export default {
   }
 }
 
-#race-data-card {
+#race-data-card,
+#race-bonus-card {
   width: 60%;
 
-  #race-data-header-area {
+  #race-data-header-area,
+  #race-bonus-header-area {
     display: flex;
     justify-content: center;
     align-items: center;
 
-    #close-modal-button {
+    .close-modal-button {
       align-self: flex-start;
       position: absolute;
       right: 16px;
