@@ -31,7 +31,7 @@
                 'character_creation.races.modal.buttons.titles.stat_minus'
               )}`"
               :disabled="!stats.selected[stat.toLowerCase()]"
-              @click="decreaseValue(stat.toLowerCase())"
+              @click="decreaseStatValue(stat.toLowerCase())"
             >
               <mdicon name="minus" />
             </button>
@@ -41,7 +41,56 @@
                 'character_creation.races.modal.buttons.titles.stat_plus'
               )}`"
               :disabled="statUpdateCount === stats.amount"
-              @click="increaseValue(stat.toLowerCase())"
+              @click="increaseStatValue(stat.toLowerCase())"
+            >
+              <mdicon name="plus" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bonus-section" v-if="skills.choices">
+      <h1 class="card-subheader">
+        {{ $t("general_labels.choose") }}
+        {{ skills.amount - skillUpdateCount }}
+        {{
+          skills.amount === 1
+            ? $t("general_labels.skill")
+            : $t("general_labels.skills")
+        }}
+      </h1>
+      <div class="bonus-item-area" :key="updateSkills">
+        <div
+          class="bonus-item-counter card"
+          v-for="(skill, index) in skills.choices"
+          :key="`skill-bonus-${index}`"
+        >
+          <p class="bonus-item-label">{{ skill }}</p>
+          <p
+            class="bonus-item-value"
+            :key="skills.selected[skill.toLowerCase()]"
+          >
+            {{ skills.selected[skill.toLowerCase()] || 0 }}
+          </p>
+          <div class="counter-area">
+            <button
+              class="icon-button minus-button"
+              :title="`${skill} ${$t(
+                'character_creation.races.modal.buttons.titles.skill_minus'
+              )}`"
+              :disabled="!skills.selected[skill.toLowerCase()]"
+              @click="decreaseSkillValue(skill.toLowerCase())"
+            >
+              <mdicon name="minus" />
+            </button>
+            <button
+              class="icon-button plus-button"
+              :title="`${skills} ${$t(
+                'character_creation.races.modal.buttons.titles.skill_plus'
+              )}`"
+              :disabled="skillUpdateCount === skills.amount"
+              @click="increaseSkillValue(skill.toLowerCase())"
             >
               <mdicon name="plus" />
             </button>
@@ -111,6 +160,26 @@ export default {
         this.$t("languages.sylvan"),
         this.$t("languages.undercommon"),
       ],
+      availableSkills: [
+        this.$t("skills.acrobatics"),
+        this.$t("skills.animal_handling"),
+        this.$t("skills.arcana"),
+        this.$t("skills.athletics"),
+        this.$t("skills.deception"),
+        this.$t("skills.history"),
+        this.$t("skills.insight"),
+        this.$t("skills.intimidation"),
+        this.$t("skills.investigation"),
+        this.$t("skills.medicine"),
+        this.$t("skills.nature"),
+        this.$t("skills.perception"),
+        this.$t("skills.performance"),
+        this.$t("skills.persuasion"),
+        this.$t("skills.religion"),
+        this.$t("skills.sleight_of_hand"),
+        this.$t("skills.stealth"),
+        this.$t("skills.survival"),
+      ],
       availableStats: [
         this.$t("stats.charisma"),
         this.$t("stats.constitution"),
@@ -120,7 +189,9 @@ export default {
         this.$t("stats.wisdom"),
       ],
       bonuses: {},
+      skillUpdateCount: 0,
       statUpdateCount: 0,
+      updateSkills: false,
       updateStats: false,
     };
   },
@@ -132,6 +203,17 @@ export default {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
           this.bonuses.languages.choices = this.availableLanguages;
         choices = this.bonuses.languages;
+      }
+      return choices;
+    },
+    skills() {
+      let choices = [];
+      if (this.bonuses.skills) {
+        if (this.bonuses.skills.choices[0] === "all") {
+          // eslint-disable-next-line vue/no-side-effects-in-computed-properties
+          this.bonuses.skills.choices = this.availableSkills;
+        }
+        choices = this.bonuses.skills;
       }
       return choices;
     },
@@ -149,15 +231,46 @@ export default {
   },
   created() {
     this.bonuses = this.racialData.bonuses;
+
+    if (
+      this.skills.selected &&
+      Object.values(this.skills.selected).length > 0
+    ) {
+      let count = 0;
+      Object.values(this.skills.selected).forEach((skill) => {
+        count += skill;
+      });
+      this.skillUpdateCount = count;
+    }
+
+    if (this.stats.selected && Object.values(this.stats.selected).length > 0) {
+      let count = 0;
+      Object.values(this.stats.selected).forEach((stat) => {
+        count += stat;
+      });
+      this.statUpdateCount = count;
+    }
   },
   methods: {
-    decreaseValue(stat) {
+    decreaseSkillValue(skill) {
+      if (!this.skills.selected[skill]) this.skills.selected[skill] = 0;
+      this.skills.selected[skill]--;
+      this.skillUpdateCount--;
+      this.updateSkills = !this.updateSkills;
+    },
+    increaseSkillValue(skill) {
+      if (!this.skills.selected[skill]) this.skills.selected[skill] = 0;
+      this.skills.selected[skill]++;
+      this.skillUpdateCount++;
+      this.updateSkills = !this.updateSkills;
+    },
+    decreaseStatValue(stat) {
       if (!this.stats.selected[stat]) this.stats.selected[stat] = 0;
       this.stats.selected[stat]--;
       this.statUpdateCount--;
       this.updateStats = !this.updateStats;
     },
-    increaseValue(stat) {
+    increaseStatValue(stat) {
       if (!this.stats.selected[stat]) this.stats.selected[stat] = 0;
       this.stats.selected[stat]++;
       this.statUpdateCount++;
@@ -240,7 +353,7 @@ export default {
 
     .bonus-item-label {
       text-align: center;
-      font-size: 20px;
+      font-size: 18px;
       margin: 0;
       font-weight: bold;
     }
