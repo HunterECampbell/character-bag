@@ -225,6 +225,33 @@ const races = [
       },
     },
   },
+
+  {
+    id: 6,
+    name: i18n.t("races.dragonborn"),
+    icon: "Dragonborn",
+    racialTraits: {
+      stats: {
+        strength: 2,
+        charisma: 1,
+      },
+      speed: 30,
+      languages: [i18n.t("languages.common"), i18n.t("languages.draconic")],
+      general: [
+        {
+          title: i18n.t("racial_traits.breath_weapon.title"),
+          value: i18n.t("racial_traits.breath_weapon.description"),
+        },
+      ],
+    },
+    bonuses: {
+      general: {
+        choices: ["all"],
+        amount: 1,
+        selected: {},
+      },
+    },
+  },
 ];
 
 export default races;

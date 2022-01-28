@@ -250,6 +250,10 @@
     "triton": "Triton"
   },
   "racial_traits": {
+    "breath_weapon": {
+      "title": "Breath Weapon",
+      "description": "Damage"
+    },
     "brute_force": {
       "title": "Brute Force",
       "description": "+1 Weapon Attack per Short Rest."
