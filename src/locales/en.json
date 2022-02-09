@@ -97,6 +97,7 @@
             "skill_minus": "Skill Minus Button",
             "stat_plus": "Stat Plus Button",
             "stat_minus": "Stat Minus Button",
+            "proficiency_bonus": "Proficiency Bonus Button",
             "languages_bonus": "Language Bonus Button"
           }
         }
@@ -155,10 +156,12 @@
   },
 
   "general_labels": {
+    "advantages": "Advantages",
     "choose": "Choose",
     "language": "Language",
     "languages": "Languages",
     "na": "N/A",
+    "proficiency": "Proficiency",
     "proficiencies": "Proficiencies",
     "select_bonus": "Select Your Bonuses",
     "skill": "Skill",
@@ -190,8 +193,12 @@
   },
 
   "proficiencies": {
+    "battleaxe": "Battleaxe",
+    "handaxe": "Handaxe",
+    "light_hammer": "Light Hammer",
     "medium_armor": "Medium Armor",
-    "shields": "Shields"
+    "shields": "Shields",
+    "warhammer": "Warhammer"
   },
 
   "skills": {
@@ -279,8 +286,8 @@
     },
     "dark_vision": "Dark Vision",
     "draconic_ancestry": {
-      "label_singular": "Draconic Ancestry",
-      "label_plural": "Draconic Ancestries",
+      "label": "Draconic Ancestry",
+      "resistance": "Equal to your Draconic Ancestry's Breath Weapon",
       "black": {
         "title": "Black Dragon",
         "value": "Acid Breath"
@@ -334,5 +341,17 @@
     },
     "surprise_attack": "Surprise Attack",
     "talons": "Talons"
+  },
+
+  "tool_kits": {
+    "artisan_tools": "Artisan Tools",
+    "disguise_kit": "Disguise Kit",
+    "forgery_kit": "Forgery Kit",
+    "gaming_set": "Gaming Set",
+    "herbalism_set": "Herbalism Set",
+    "musical_instrument": "Musical Instrument",
+    "navigator_tools": "Navigator Tools",
+    "poisoners_kit": "Poisoners Kit",
+    "thieving_tools": "Thieving Tools"
   }
 }

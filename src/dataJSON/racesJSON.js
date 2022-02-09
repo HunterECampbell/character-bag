@@ -252,11 +252,11 @@ const races = [
       },
       speed: `6 ${i18n.t("damage_types.squares")}`,
       languages: [i18n.t("languages.common"), i18n.t("languages.draconic")],
+      resistances: [i18n.t("racial_traits.draconic_ancestry.resistance")], // TODO: Figure out a way to display this after their draconic ancestry selection
     },
     bonuses: {
       general: {
-        labelSingular: i18n.t("racial_traits.draconic_ancestry.label_singular"),
-        labelPlural: i18n.t("racial_traits.draconic_ancestry.label_plural"),
+        label: i18n.t("racial_traits.draconic_ancestry.label"),
         choices: [
           [
             i18n.t("racial_traits.draconic_ancestry.black.title"),
@@ -308,6 +308,43 @@ const races = [
             i18n.t("racial_traits.draconic_ancestry.white.value"),
             `3 ${i18n.t("damage_types.cone")}`,
           ],
+        ],
+        amount: 1,
+        selected: [],
+      },
+    },
+  },
+
+  {
+    id: 7,
+    name: i18n.t("races.dwarf"),
+    icon: "Dwarf",
+    racialTraits: {
+      stats: {
+        constitution: 2,
+      },
+      speed: `5 ${i18n.t("damage_types.squares")}`,
+      languages: [i18n.t("languages.common"), i18n.t("languages.dwarvish")],
+      advantages: [i18n.t("damage_types.poison")],
+      resistances: [i18n.t("damage_types.poison")],
+      proficiencies: [
+        i18n.t("proficiencies.battleaxe"),
+        i18n.t("proficiencies.handaxe"),
+        i18n.t("proficiencies.light_hammer"),
+        i18n.t("proficiencies.warhammer"),
+      ],
+      general: [
+        {
+          title: i18n.t("racial_traits.dark_vision"),
+          value: `12 ${i18n.t("damage_types.squares")}`,
+        },
+      ],
+    },
+    bonuses: {
+      proficiencies: {
+        choices: [
+          i18n.t("tool_kits.artisan_tools"),
+          i18n.t("tool_kits.herbalism_set"),
         ],
         amount: 1,
         selected: [],

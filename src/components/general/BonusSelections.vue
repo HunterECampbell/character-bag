@@ -99,6 +99,38 @@
       </div>
     </div>
 
+    <div class="bonus-section" v-if="proficiencies && proficiencies.choices">
+      <h1 class="card-subheader">
+        {{ $t("general_labels.choose") }}
+        {{ proficiencies.amount }}
+        {{
+          proficiencies.amount === 1
+            ? $t("general_labels.proficiency")
+            : $t("general_labels.proficiencies")
+        }}
+      </h1>
+      <div class="bonus-item-area">
+        <button
+          class="bonus-item card"
+          :class="{
+            selected: bonuses.proficiencies.selected.includes(proficiency),
+          }"
+          v-for="(proficiency, index) in proficiencies.choices"
+          :key="`proficiency-bonus-${index}`"
+          :title="`${proficiency} ${$t(
+            'character_creation.races.modal.buttons.titles.proficiency_bonus'
+          )}`"
+          :disabled="
+            !bonuses.proficiencies.selected.includes(proficiency) &&
+            bonuses.proficiencies.amount === 0
+          "
+          @click="updateProficiencySelections(proficiency)"
+        >
+          <p class="bonus-item-label">{{ proficiency }}</p>
+        </button>
+      </div>
+    </div>
+
     <div class="bonus-section" v-if="languages && languages.choices">
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
@@ -133,7 +165,7 @@
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
         {{ general.amount }}
-        {{ general.amount === 1 ? general.labelSingular : general.labelPlural }}
+        {{ general.label }}
       </h1>
       <div class="bonus-item-area">
         <button
@@ -239,6 +271,9 @@ export default {
       }
       return choices;
     },
+    proficiencies() {
+      return this.bonuses.proficiencies;
+    },
     skills() {
       let choices = [];
       if (this.bonuses.skills) {
@@ -291,6 +326,7 @@ export default {
     checkIsValid() {
       let skillsAreValid = false;
       let statsAreValid = false;
+      let proficienciesAreValid = false;
       let languagesAreValid = false;
       let generalSelectionsAreValid = false;
 
@@ -301,6 +337,10 @@ export default {
       if (this.stats && Object.entries(this.stats).length > 0) {
         if (this.stats.amount === this.statUpdateCount) statsAreValid = true;
       } else statsAreValid = true;
+
+      if (this.proficiencies && Object.entries(this.proficiencies).length > 0) {
+        if (this.proficiencies.amount === 0) proficienciesAreValid = true;
+      } else proficienciesAreValid = true;
 
       if (this.languages && Object.entries(this.languages).length > 0) {
         if (this.languages.amount === 0) languagesAreValid = true;
@@ -314,6 +354,7 @@ export default {
         "allBonusesSelected",
         skillsAreValid &&
           statsAreValid &&
+          proficienciesAreValid &&
           languagesAreValid &&
           generalSelectionsAreValid
       );
@@ -369,6 +410,19 @@ export default {
       } else {
         this.bonuses.languages.selected.push(language);
         this.bonuses.languages.amount--;
+      }
+      this.checkIsValid();
+    },
+    updateProficiencySelections(proficiency) {
+      if (this.bonuses.proficiencies.selected.includes(proficiency)) {
+        this.bonuses.proficiencies.selected.splice(
+          this.bonuses.proficiencies.selected.indexOf(proficiency),
+          1
+        );
+        this.bonuses.proficiencies.amount++;
+      } else {
+        this.bonuses.proficiencies.selected.push(proficiency);
+        this.bonuses.proficiencies.amount--;
       }
       this.checkIsValid();
     },
