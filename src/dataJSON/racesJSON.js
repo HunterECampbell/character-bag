@@ -154,15 +154,15 @@ const races = [
       ],
       general: [
         {
-          title: i18n.t("racial_traits.dark_vision"),
-          value: `12 ${i18n.t("damage_types.squares")}`,
-        },
-        { title: i18n.t("racial_traits.surprise_attack"), value: "+2d6" },
-        {
           title: i18n.t("racial_traits.brute_force.title"),
           value: i18n.t("racial_traits.brute_force.description"),
           description: true,
         },
+        {
+          title: i18n.t("racial_traits.dark_vision"),
+          value: `12 ${i18n.t("damage_types.squares")}`,
+        },
+        { title: i18n.t("racial_traits.surprise_attack"), value: "+2d6" },
       ],
     },
   },
@@ -178,6 +178,7 @@ const races = [
       },
       speed: `8 ${i18n.t("damage_types.squares")}`,
       languages: [i18n.t("languages.common"), i18n.t("languages.sylvan")],
+      advantages: [i18n.t("effects.charmed")],
       general: [
         {
           title: i18n.t("racial_traits.charge.title"),
@@ -185,13 +186,18 @@ const races = [
           description: true,
         },
         {
-          title: i18n.t("racial_traits.hooves"),
-          value: `1d4 + ${i18n.t("stats.abbreviated.strength")}`,
-        },
-        {
           title: i18n.t("racial_traits.equine_build.title"),
           value: i18n.t("racial_traits.equine_build.description"),
           description: true,
+        },
+        {
+          title: i18n.t("racial_traits.fey_ancestry.title"),
+          value: i18n.t("racial_traits.fey_ancestry.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.hooves"),
+          value: `1d4 + ${i18n.t("stats.abbreviated.strength")}`,
         },
       ],
     },
@@ -349,6 +355,33 @@ const races = [
         amount: 1,
         selected: [],
       },
+    },
+  },
+
+  {
+    id: 8,
+    name: i18n.t("races.elf"),
+    icon: "Elf",
+    racialTraits: {
+      stats: {
+        dexterity: 2,
+      },
+      speed: `6 ${i18n.t("damage_types.squares")}`,
+      languages: [i18n.t("languages.common"), i18n.t("languages.elvish")],
+      advantages: [i18n.t("effects.charmed")],
+      proficiencies: [i18n.t("skills.perception")],
+      general: [
+        {
+          title: i18n.t("racial_traits.fey_ancestry.title"),
+          value: i18n.t("racial_traits.fey_ancestry.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.trance.title"),
+          value: i18n.t("racial_traits.trance.description"),
+          description: true,
+        },
+      ],
     },
   },
 ];

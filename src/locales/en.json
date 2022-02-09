@@ -155,6 +155,10 @@
     "cone": "Square Cone"
   },
 
+  "effects": {
+    "charmed": "Charmed"
+  },
+
   "general_labels": {
     "advantages": "Advantages",
     "choose": "Choose",
@@ -333,6 +337,10 @@
       "title": "Equine Build",
       "description": "2x Carry Weight.  4x Slower when Climbing."
     },
+    "fey_ancestry": {
+      "title": "Fey Ancestry",
+      "description": "Magic can't put you to sleep."
+    },
     "flight": "Flight",
     "hooves": "Hooves",
     "shape_changer": {
@@ -340,7 +348,11 @@
       "description": "Change your shape and voice but not your size."
     },
     "surprise_attack": "Surprise Attack",
-    "talons": "Talons"
+    "talons": "Talons",
+    "trance": {
+      "title": "Trance",
+      "description": "Mediate instead of sleep. Get 2x the amount of rest."
+    }
   },
 
   "tool_kits": {
