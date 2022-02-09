@@ -84,6 +84,7 @@
           "select_race": "Select Race",
           "save_bonuses": "Save Bonuses",
           "titles": {
+            "general": "Button",
             "close": "Close Modal Button",
             "select_race": "Select Race Button",
             "save_bonuses": "Save Bonuses Button",
@@ -263,6 +264,50 @@
       "description": "Move 30ft. while attacking to gain a Bonus Action."
     },
     "dark_vision": "Dark Vision",
+    "draconic_ancestry": {
+      "label_singular": "Draconic Ancestry",
+      "label_plural": "Draconic Ancestries",
+      "black": {
+        "title": "Black Dragon",
+        "value": "Acid Breath"
+      },
+      "blue": {
+        "title": "Blue Dragon",
+        "value": "Lightning Breath"
+      },
+      "brass": {
+        "title": "Brass Dragon",
+        "value": "Fire Breath"
+      },
+      "bronze": {
+        "title": "Bronze Dragon",
+        "value": "Lightning Breath"
+      },
+      "copper": {
+        "title": "Copper Dragon",
+        "value": "Acid Breath"
+      },
+      "gold": {
+        "title": "Gold Dragon",
+        "value": "Fire Breath"
+      },
+      "green": {
+        "title": "Green Dragon",
+        "value": "Poison Breath"
+      },
+      "red": {
+        "title": "Red Dragon",
+        "value": "Fire Breath"
+      },
+      "silver": {
+        "title": "Silver Dragon",
+        "value": "Cold Breath"
+      },
+      "white": {
+        "title": "White Dragon",
+        "value": "Cold Breath"
+      }
+    },
     "equine_build": {
       "title": "Equine Build",
       "description": "2x Carry Weight.  4x Slower when Climbing."

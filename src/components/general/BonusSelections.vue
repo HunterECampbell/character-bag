@@ -4,7 +4,7 @@
       {{ $t("general_labels.select_bonus") }}
     </h1>
 
-    <div class="bonus-section" v-if="stats.choices">
+    <div class="bonus-section" v-if="stats && stats.choices">
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
         {{ stats.amount - statUpdateCount }}
@@ -50,7 +50,7 @@
       </div>
     </div>
 
-    <div class="bonus-section" v-if="skills.choices">
+    <div class="bonus-section" v-if="skills && skills.choices">
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
         {{ skills.amount - skillUpdateCount }}
@@ -99,7 +99,7 @@
       </div>
     </div>
 
-    <div class="bonus-section" v-if="languages.choices">
+    <div class="bonus-section" v-if="languages && languages.choices">
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
         {{ languages.amount }}
@@ -125,6 +125,35 @@
           @click="updateLanguageSelections(language)"
         >
           <p class="bonus-item-label">{{ language }}</p>
+        </button>
+      </div>
+    </div>
+
+    <div class="bonus-section" v-if="general && general.choices">
+      <h1 class="card-subheader">
+        {{ $t("general_labels.choose") }}
+        {{ general.amount }}
+        {{ general.amount === 1 ? general.labelSingular : general.labelPlural }}
+      </h1>
+      <div class="bonus-item-area">
+        <button
+          class="general-bonus-item bonus-item card"
+          :class="{ selected: bonuses.general.selected.includes(item) }"
+          v-for="(item, index) in general.choices"
+          :key="`general-bonus-${index}`"
+          :title="`${item.title} ${$t(
+            'character_creation.races.modal.buttons.titles.general'
+          )}`"
+          :disabled="
+            !bonuses.general.selected.includes(item) &&
+            bonuses.general.amount === 0
+          "
+          @click="updateGeneralSelections(item)"
+        >
+          <p class="bonus-item-label">{{ item.title }}</p>
+          <p class="bonus-item-value">
+            {{ item.value }}
+          </p>
         </button>
       </div>
     </div>
@@ -196,6 +225,9 @@ export default {
     };
   },
   computed: {
+    general() {
+      return this.bonuses.general;
+    },
     languages() {
       let choices = [];
       if (this.bonuses.languages) {
@@ -259,22 +291,30 @@ export default {
       let skillsAreValid = false;
       let statsAreValid = false;
       let languagesAreValid = false;
+      let generalSelectionsAreValid = false;
 
-      if (Object.entries(this.skills).length > 0) {
+      if (this.skills && Object.entries(this.skills).length > 0) {
         if (this.skills.amount === this.skillUpdateCount) skillsAreValid = true;
       } else skillsAreValid = true;
 
-      if (Object.entries(this.stats).length > 0) {
+      if (this.stats && Object.entries(this.stats).length > 0) {
         if (this.stats.amount === this.statUpdateCount) statsAreValid = true;
       } else statsAreValid = true;
 
-      if (Object.entries(this.languages).length > 0) {
+      if (this.languages && Object.entries(this.languages).length > 0) {
         if (this.languages.amount === 0) languagesAreValid = true;
       } else languagesAreValid = true;
 
+      if (this.general && Object.entries(this.general).length > 0) {
+        if (this.general.amount === 0) generalSelectionsAreValid = true;
+      } else generalSelectionsAreValid = true;
+
       this.$emit(
         "allBonusesSelected",
-        skillsAreValid && statsAreValid && languagesAreValid
+        skillsAreValid &&
+          statsAreValid &&
+          languagesAreValid &&
+          generalSelectionsAreValid
       );
     },
     decreaseSkillValue(skill) {
@@ -303,6 +343,19 @@ export default {
       this.stats.selected[stat]++;
       this.statUpdateCount++;
       this.updateStats = !this.updateStats;
+      this.checkIsValid();
+    },
+    updateGeneralSelections(item) {
+      if (this.bonuses.general.selected.includes(item)) {
+        this.bonuses.general.selected.splice(
+          this.bonuses.general.selected.indexOf(item),
+          1
+        );
+        this.bonuses.general.amount++;
+      } else {
+        this.bonuses.general.selected.push(item);
+        this.bonuses.general.amount--;
+      }
       this.checkIsValid();
     },
     updateLanguageSelections(language) {
@@ -403,6 +456,21 @@ export default {
           background-color: rgba(255, 255, 255, 0.5) !important;
         }
       }
+    }
+  }
+
+  .general-bonus-item {
+    .bonus-item-label {
+      text-align: center;
+      font-size: 20px;
+      margin-top: 0;
+      font-weight: bold;
+    }
+
+    .bonus-item-value {
+      text-align: center;
+      font-size: 20px;
+      margin: 0;
     }
   }
 }

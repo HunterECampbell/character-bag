@@ -245,10 +245,55 @@ const races = [
       ],
     },
     bonuses: {
+      // TODO:
+      // ! Restructure as a list if there are no other general bonuses
       general: {
-        choices: ["all"],
+        labelSingular: i18n.t("racial_traits.draconic_ancestry.label_singular"),
+        labelPlural: i18n.t("racial_traits.draconic_ancestry.label_plural"),
+        choices: [
+          {
+            title: i18n.t("racial_traits.draconic_ancestry.black.title"),
+            value: i18n.t("racial_traits.draconic_ancestry.black.value"),
+          },
+          {
+            title: i18n.t("racial_traits.draconic_ancestry.blue.title"),
+            value: i18n.t("racial_traits.draconic_ancestry.blue.value"),
+          },
+          {
+            title: i18n.t("racial_traits.draconic_ancestry.brass.title"),
+            value: i18n.t("racial_traits.draconic_ancestry.brass.value"),
+          },
+          {
+            title: i18n.t("racial_traits.draconic_ancestry.bronze.title"),
+            value: i18n.t("racial_traits.draconic_ancestry.bronze.value"),
+          },
+          {
+            title: i18n.t("racial_traits.draconic_ancestry.copper.title"),
+            value: i18n.t("racial_traits.draconic_ancestry.copper.value"),
+          },
+          {
+            title: i18n.t("racial_traits.draconic_ancestry.gold.title"),
+            value: i18n.t("racial_traits.draconic_ancestry.gold.value"),
+          },
+          {
+            title: i18n.t("racial_traits.draconic_ancestry.green.title"),
+            value: i18n.t("racial_traits.draconic_ancestry.green.value"),
+          },
+          {
+            title: i18n.t("racial_traits.draconic_ancestry.red.title"),
+            value: i18n.t("racial_traits.draconic_ancestry.red.value"),
+          },
+          {
+            title: i18n.t("racial_traits.draconic_ancestry.silver.title"),
+            value: i18n.t("racial_traits.draconic_ancestry.silver.value"),
+          },
+          {
+            title: i18n.t("racial_traits.draconic_ancestry.white.title"),
+            value: i18n.t("racial_traits.draconic_ancestry.white.value"),
+          },
+        ],
         amount: 1,
-        selected: {},
+        selected: [],
       },
     },
   },
