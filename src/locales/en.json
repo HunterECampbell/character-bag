@@ -149,8 +149,6 @@
     "radiant": "Radiant",
     "slashing": "Slashing",
     "thunder": "Thunder",
-    "square": "Square",
-    "squares": "Squares",
     "line": "Line of Squares",
     "cone": "Square Cone"
   },
@@ -172,9 +170,14 @@
     "skill": "Skill",
     "skills": "Skills",
     "speed": "Speed",
+    "spell": "Spell",
     "spells": "Spells",
+    "square": "Square",
+    "squares": "Squares",
     "stat": "Stat",
     "stats": "Stats",
+    "swimming_speed": "Swimming Speed",
+    "resistance": "Resistance",
     "resistances": "Resistances"
   },
 
@@ -230,6 +233,18 @@
   "spells": {
     "daylight": {
       "name": "Daylight"
+    },
+    "levitate": {
+      "name": "Levitate"
+    },
+    "pass_without_trace": {
+      "name": "Pass Without Trace"
+    },
+    "produce_flame": {
+      "name": "Produce Flame"
+    },
+    "shape_water": {
+      "name": "Shape Water"
     }
   },
 
@@ -343,6 +358,16 @@
       "description": "Magic can't put you to sleep."
     },
     "flight": "Flight",
+    "genasi_subrace": {
+      "label": "Genasi Subrace",
+      "air": "Air Genasi",
+      "earth": "Earth Genasi",
+      "fire": "Fire Genasi",
+      "water": "Water Genasi",
+      "hold_breath": "Hold Breath Indefinitely",
+      "difficult_terrain": "Unaffected by Difficult Terrain",
+      "air_and_water": "Breath Air and Water"
+    },
     "hooves": "Hooves",
     "shape_changer": {
       "title": "Shape Changer",

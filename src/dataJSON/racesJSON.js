@@ -66,7 +66,9 @@ import i18n from "@/i18n";
       - value
 */
 
-// !!! TODO: Updated attacks that use "stats.abbreviated" (Import from class/stats?)  Have it say something like: "stats.abbreviated" || importedValue
+// TODO:
+// ! Updated attacks that use "stats.abbreviated" (Import from class/stats?)  Have it say something like: "stats.abbreviated" || importedValue
+// ! Create links for spells?
 
 const races = [
   {
@@ -78,12 +80,12 @@ const races = [
         dexterity: 2,
         wisdom: 1,
       },
-      speed: `5 ${i18n.t("damage_types.squares")}`,
+      speed: `5 ${i18n.t("general_labels.squares")}`,
       languages: [i18n.t("languages.common")],
       general: [
         {
           title: i18n.t("racial_traits.flight"),
-          value: `10 ${i18n.t("damage_types.squares")}`,
+          value: `10 ${i18n.t("general_labels.squares")}`,
         },
         {
           title: i18n.t("racial_traits.talons"),
@@ -113,11 +115,11 @@ const races = [
         i18n.t("damage_types.thunder"),
       ],
       spells: [{ id: null, name: i18n.t("spells.daylight.name") }], // TODO Get ID (Spell: Daylight)
-      speed: `6 ${i18n.t("damage_types.squares")}`,
+      speed: `6 ${i18n.t("general_labels.squares")}`,
       general: [
         {
           title: i18n.t("racial_traits.dark_vision"),
-          value: `12 ${i18n.t("damage_types.squares")}`,
+          value: `12 ${i18n.t("general_labels.squares")}`,
         },
       ],
     },
@@ -146,7 +148,7 @@ const races = [
         strength: 2,
         dexterity: 1,
       },
-      speed: `6 ${i18n.t("damage_types.squares")}`,
+      speed: `6 ${i18n.t("general_labels.squares")}`,
       languages: [i18n.t("languages.common"), i18n.t("languages.goblin")],
       proficiencies: [
         i18n.t("proficiencies.medium_armor"),
@@ -160,7 +162,7 @@ const races = [
         },
         {
           title: i18n.t("racial_traits.dark_vision"),
-          value: `12 ${i18n.t("damage_types.squares")}`,
+          value: `12 ${i18n.t("general_labels.squares")}`,
         },
         { title: i18n.t("racial_traits.surprise_attack"), value: "+2d6" },
       ],
@@ -176,7 +178,7 @@ const races = [
         strength: 2,
         wisdom: 1,
       },
-      speed: `8 ${i18n.t("damage_types.squares")}`,
+      speed: `8 ${i18n.t("general_labels.squares")}`,
       languages: [i18n.t("languages.common"), i18n.t("languages.sylvan")],
       advantages: [i18n.t("effects.charmed")],
       general: [
@@ -223,7 +225,7 @@ const races = [
       stats: {
         charisma: 2,
       },
-      speed: `6 ${i18n.t("damage_types.squares")}`,
+      speed: `6 ${i18n.t("general_labels.squares")}`,
       languages: [i18n.t("languages.common")],
       general: [
         {
@@ -256,13 +258,14 @@ const races = [
         strength: 2,
         charisma: 1,
       },
-      speed: `6 ${i18n.t("damage_types.squares")}`,
+      speed: `6 ${i18n.t("general_labels.squares")}`,
       languages: [i18n.t("languages.common"), i18n.t("languages.draconic")],
       resistances: [i18n.t("racial_traits.draconic_ancestry.resistance")], // TODO: Figure out a way to display this after their draconic ancestry selection
     },
     bonuses: {
       general: {
         label: i18n.t("racial_traits.draconic_ancestry.label"),
+        displayType: "list",
         choices: [
           [
             i18n.t("racial_traits.draconic_ancestry.black.title"),
@@ -329,7 +332,7 @@ const races = [
       stats: {
         constitution: 2,
       },
-      speed: `5 ${i18n.t("damage_types.squares")}`,
+      speed: `5 ${i18n.t("general_labels.squares")}`,
       languages: [i18n.t("languages.common"), i18n.t("languages.dwarvish")],
       advantages: [i18n.t("damage_types.poison")],
       resistances: [i18n.t("damage_types.poison")],
@@ -342,7 +345,7 @@ const races = [
       general: [
         {
           title: i18n.t("racial_traits.dark_vision"),
-          value: `12 ${i18n.t("damage_types.squares")}`,
+          value: `12 ${i18n.t("general_labels.squares")}`,
         },
       ],
     },
@@ -366,7 +369,7 @@ const races = [
       stats: {
         dexterity: 2,
       },
-      speed: `6 ${i18n.t("damage_types.squares")}`,
+      speed: `6 ${i18n.t("general_labels.squares")}`,
       languages: [i18n.t("languages.common"), i18n.t("languages.elvish")],
       advantages: [i18n.t("effects.charmed")],
       proficiencies: [i18n.t("skills.perception")],
@@ -393,7 +396,7 @@ const races = [
       stats: {
         dexterity: 2,
       },
-      speed: `2 ${i18n.t("damage_types.squares")}`,
+      speed: `2 ${i18n.t("general_labels.squares")}`,
       languages: [
         i18n.t("languages.common"),
         i18n.t("languages.elvish"),
@@ -406,7 +409,7 @@ const races = [
       general: [
         {
           title: i18n.t("racial_traits.dark_vision"),
-          value: `12 ${i18n.t("damage_types.squares")}`,
+          value: `12 ${i18n.t("general_labels.squares")}`,
         },
         {
           title: i18n.t("racial_traits.fey_ancestry.title"),
@@ -415,7 +418,7 @@ const races = [
         },
         {
           title: i18n.t("racial_traits.flight"),
-          value: `6 ${i18n.t("damage_types.squares")}`,
+          value: `6 ${i18n.t("general_labels.squares")}`,
         },
         {
           title: i18n.t("racial_traits.shrink.title"),
@@ -423,6 +426,74 @@ const races = [
           description: true,
         },
       ],
+    },
+  },
+
+  {
+    id: 10,
+    name: i18n.t("races.genasi"),
+    icon: "Genasi",
+    racialTraits: {
+      stats: {
+        constitution: 2,
+      },
+      speed: `6 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common"), i18n.t("languages.primordial")],
+    },
+    bonuses: {
+      general: {
+        label: i18n.t("racial_traits.genasi_subrace.label"),
+        displayType: "list",
+        choices: [
+          [
+            i18n.t("racial_traits.genasi_subrace.air"),
+            `+1 ${i18n.t("stats.dexterity")}`,
+            i18n.t("racial_traits.genasi_subrace.hold_breath"),
+            `${i18n.t("general_labels.spell")}: ${i18n.t(
+              "spells.levitate.name"
+            )}`,
+          ],
+          [
+            i18n.t("racial_traits.genasi_subrace.earth"),
+            `+1 ${i18n.t("stats.strength")}`,
+            i18n.t("racial_traits.genasi_subrace.difficult_terrain"),
+            `${i18n.t("general_labels.spell")}: ${i18n.t(
+              "spells.pass_without_trace.name"
+            )}`,
+          ],
+          [
+            i18n.t("racial_traits.genasi_subrace.fire"),
+            `+1 ${i18n.t("stats.intelligence")}`,
+            `12 ${i18n.t("general_labels.squares")} ${i18n.t(
+              "racial_traits.dark_vision"
+            )}`,
+            `${i18n.t("damage_types.fire")} ${i18n.t(
+              "general_labels.resistance"
+            )}`,
+            // TODO: Check for 3rd level spell
+            `${i18n.t("general_labels.spell")}: ${i18n.t(
+              "spells.produce_flame.name"
+            )}`,
+          ],
+          [
+            i18n.t("racial_traits.genasi_subrace.water"),
+            `+1 ${i18n.t("stats.wisdom")}`,
+            `${i18n.t("damage_types.acid")} ${i18n.t(
+              "general_labels.resistance"
+            )}`,
+            i18n.t("racial_traits.genasi_subrace.air_and_water"),
+            `6 ${i18n.t("general_labels.square")} ${i18n.t(
+              "general_labels.swimming_speed"
+            )}`,
+            // TODO: Check for 2rd level spell
+            `${i18n.t("general_labels.spell")}: ${i18n.t(
+              "spells.shape_water.name"
+            )}`,
+          ],
+        ],
+        amount: 1,
+        selected: [],
+      },
     },
   },
 ];
