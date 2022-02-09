@@ -74,6 +74,24 @@
     </div>
 
     <div class="racial-trait card">
+      <p class="racial-trait-title-smaller">
+        {{ $t("general_labels.disadvantages") }}
+      </p>
+      <div v-if="disadvantages.length > 0">
+        <li
+          v-for="(disadvantage, index) in disadvantages"
+          :key="`disadvantages-${index}`"
+          class="racial-trait-value-list"
+        >
+          {{ disadvantage }}
+        </li>
+      </div>
+      <li v-else class="racial-trait-value-list">
+        {{ $t("general_labels.na") }}
+      </li>
+    </div>
+
+    <div class="racial-trait card">
       <p class="racial-trait-title">{{ $t("general_labels.resistances") }}</p>
       <div v-if="resistances.length > 0">
         <li
@@ -127,6 +145,9 @@ export default {
   computed: {
     advantages() {
       return this.racialData.racialTraits.advantages ?? [];
+    },
+    disadvantages() {
+      return this.racialData.racialTraits.disadvantages ?? [];
     },
     generalTraits() {
       return this.racialData.racialTraits.general
@@ -185,6 +206,11 @@ export default {
 
     .racial-trait-title {
       font-size: 28px;
+      margin-top: 0;
+      margin-bottom: 4px;
+    }
+    .racial-trait-title-smaller {
+      font-size: 24px;
       margin-top: 0;
       margin-bottom: 4px;
     }

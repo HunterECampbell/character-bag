@@ -384,6 +384,47 @@ const races = [
       ],
     },
   },
+
+  {
+    id: 9,
+    name: i18n.t("races.fairy"),
+    icon: "Fairy",
+    racialTraits: {
+      stats: {
+        dexterity: 2,
+      },
+      speed: `2 ${i18n.t("damage_types.squares")}`,
+      languages: [
+        i18n.t("languages.common"),
+        i18n.t("languages.elvish"),
+        i18n.t("languages.sylvan"),
+      ],
+      advantages: [i18n.t("effects.charmed")],
+      disadvantages: [i18n.t("skills.athletics")],
+      proficiencies: [i18n.t("skills.sleight_of_hand")],
+      // TODO: Add invisibility spell at 3rd level
+      general: [
+        {
+          title: i18n.t("racial_traits.dark_vision"),
+          value: `12 ${i18n.t("damage_types.squares")}`,
+        },
+        {
+          title: i18n.t("racial_traits.fey_ancestry.title"),
+          value: i18n.t("racial_traits.fey_ancestry.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.flight"),
+          value: `6 ${i18n.t("damage_types.squares")}`,
+        },
+        {
+          title: i18n.t("racial_traits.shrink.title"),
+          value: i18n.t("racial_traits.shrink.description"),
+          description: true,
+        },
+      ],
+    },
+  },
 ];
 
 export default races;

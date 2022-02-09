@@ -162,6 +162,7 @@
   "general_labels": {
     "advantages": "Advantages",
     "choose": "Choose",
+    "disadvantages": "Disadvantages",
     "language": "Language",
     "languages": "Languages",
     "na": "N/A",
@@ -348,6 +349,10 @@
       "description": "Change your shape and voice but not your size."
     },
     "surprise_attack": "Surprise Attack",
+    "shrink": {
+      "title": "Shrink",
+      "description": "Touch a medium or smaller object to shrink it to an appropriate size."
+    },
     "talons": "Talons",
     "trance": {
       "title": "Trance",
