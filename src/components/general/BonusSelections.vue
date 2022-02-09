@@ -17,6 +17,12 @@
       <div class="bonus-item-area" :key="updateStats">
         <div
           class="bonus-item-counter card"
+          :class="{
+            selected: stats.selected[stat.toLowerCase()] > 0,
+            disabled:
+              !stats.selected[stat.toLowerCase()] &&
+              statUpdateCount === stats.amount,
+          }"
           v-for="(stat, index) in stats.choices"
           :key="`stat-bonus-${index}`"
         >
@@ -63,6 +69,12 @@
       <div class="bonus-item-area" :key="updateSkills">
         <div
           class="bonus-item-counter card"
+          :class="{
+            selected: skills.selected[skill.toLowerCase()] > 0,
+            disabled:
+              !skills.selected[skill.toLowerCase()] &&
+              skillUpdateCount === skills.amount,
+          }"
           v-for="(skill, index) in skills.choices"
           :key="`skill-bonus-${index}`"
         >
@@ -355,6 +367,7 @@ export default {
       if (this.general && Object.entries(this.general).length > 0) {
         if (this.general.amount === 0) generalSelectionsAreValid = true;
       } else generalSelectionsAreValid = true;
+      console.log("here", this.skills);
 
       this.$emit(
         "allBonusesSelected",
@@ -481,6 +494,7 @@ export default {
     height: 150px;
     width: 150px;
     margin: 8px;
+    border: solid 4px transparent;
     background: var(--primary-color-transparent);
 
     .bonus-item-label {
@@ -517,6 +531,19 @@ export default {
           background-color: rgba(255, 255, 255, 0.5) !important;
         }
       }
+    }
+  }
+  .bonus-item-counter.selected {
+    border: solid 4px var(--secondary-color);
+  }
+  .bonus-item-counter.disabled {
+    background: $disabled;
+    color: var(--secondary-text-color);
+    box-shadow: none !important;
+
+    .minus-button,
+    .plus-button {
+      color: black;
     }
   }
 

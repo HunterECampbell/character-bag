@@ -586,6 +586,49 @@ const races = [
       ],
     },
   },
+
+  {
+    id: 16,
+    name: i18n.t("races.half_elf"),
+    icon: "Half-Elf",
+    racialTraits: {
+      stats: {
+        charisma: 2,
+      },
+      size: i18n.t("sizes.medium"),
+      speed: `5 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common"), i18n.t("languages.elvish")],
+      advantages: [i18n.t("effects.charmed")],
+      general: [
+        {
+          title: i18n.t("racial_traits.dark_vision"),
+          value: `12 ${i18n.t("general_labels.squares")}`,
+        },
+        {
+          title: i18n.t("racial_traits.fey_ancestry.title"),
+          value: i18n.t("racial_traits.fey_ancestry.description"),
+          description: true,
+        },
+      ],
+    },
+    bonuses: {
+      stats: {
+        choices: ["all"],
+        amount: 2,
+        selected: {},
+      },
+      skills: {
+        choices: ["all"],
+        amount: 2,
+        selected: {},
+      },
+      languages: {
+        choices: ["all"],
+        amount: 1,
+        selected: [],
+      },
+    },
+  },
 ];
 
 export default races;
