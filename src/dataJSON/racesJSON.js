@@ -80,6 +80,7 @@ const races = [
         dexterity: 2,
         wisdom: 1,
       },
+      size: i18n.t("sizes.medium"),
       speed: `5 ${i18n.t("general_labels.squares")}`,
       languages: [i18n.t("languages.common")],
       general: [
@@ -114,7 +115,8 @@ const races = [
         i18n.t("damage_types.lightning"),
         i18n.t("damage_types.thunder"),
       ],
-      spells: [{ id: null, name: i18n.t("spells.daylight.name") }], // TODO Get ID (Spell: Daylight)
+      spells: [{ id: null, name: i18n.t("spells.daylight.name") }], // TODO: Get ID (Spell: Daylight)
+      size: i18n.t("sizes.medium"),
       speed: `6 ${i18n.t("general_labels.squares")}`,
       general: [
         {
@@ -148,6 +150,7 @@ const races = [
         strength: 2,
         dexterity: 1,
       },
+      size: i18n.t("sizes.medium"),
       speed: `6 ${i18n.t("general_labels.squares")}`,
       languages: [i18n.t("languages.common"), i18n.t("languages.goblin")],
       proficiencies: [
@@ -178,6 +181,7 @@ const races = [
         strength: 2,
         wisdom: 1,
       },
+      size: i18n.t("sizes.medium"),
       speed: `8 ${i18n.t("general_labels.squares")}`,
       languages: [i18n.t("languages.common"), i18n.t("languages.sylvan")],
       advantages: [i18n.t("effects.charmed")],
@@ -225,6 +229,7 @@ const races = [
       stats: {
         charisma: 2,
       },
+      size: i18n.t("sizes.medium"),
       speed: `6 ${i18n.t("general_labels.squares")}`,
       languages: [i18n.t("languages.common")],
       general: [
@@ -258,6 +263,7 @@ const races = [
         strength: 2,
         charisma: 1,
       },
+      size: i18n.t("sizes.medium"),
       speed: `6 ${i18n.t("general_labels.squares")}`,
       languages: [i18n.t("languages.common"), i18n.t("languages.draconic")],
       resistances: [i18n.t("racial_traits.draconic_ancestry.resistance")], // TODO: Figure out a way to display this after their draconic ancestry selection
@@ -332,6 +338,7 @@ const races = [
       stats: {
         constitution: 2,
       },
+      size: i18n.t("sizes.medium"),
       speed: `5 ${i18n.t("general_labels.squares")}`,
       languages: [i18n.t("languages.common"), i18n.t("languages.dwarvish")],
       advantages: [i18n.t("damage_types.poison")],
@@ -369,6 +376,7 @@ const races = [
       stats: {
         dexterity: 2,
       },
+      size: i18n.t("sizes.medium"),
       speed: `6 ${i18n.t("general_labels.squares")}`,
       languages: [i18n.t("languages.common"), i18n.t("languages.elvish")],
       advantages: [i18n.t("effects.charmed")],
@@ -396,6 +404,7 @@ const races = [
       stats: {
         dexterity: 2,
       },
+      size: i18n.t("sizes.tiny"),
       speed: `2 ${i18n.t("general_labels.squares")}`,
       languages: [
         i18n.t("languages.common"),
@@ -431,69 +440,150 @@ const races = [
 
   {
     id: 10,
-    name: i18n.t("races.genasi"),
+    name: i18n.t("races.genasi_air"),
     icon: "Genasi",
     racialTraits: {
       stats: {
         constitution: 2,
+        dexterity: 1,
       },
+      size: i18n.t("sizes.medium"),
       speed: `6 ${i18n.t("general_labels.squares")}`,
       languages: [i18n.t("languages.common"), i18n.t("languages.primordial")],
+      spells: [{ id: null, name: i18n.t("spells.levitate.name") }], // TODO: Get ID (Spell: Levitate)
+      general: [
+        {
+          title: i18n.t("racial_traits.unending_breath.title"),
+          value: i18n.t("racial_traits.unending_breath.description"),
+          description: true,
+        },
+      ],
     },
-    bonuses: {
-      general: {
-        label: i18n.t("racial_traits.genasi_subrace.label"),
-        displayType: "list",
-        choices: [
-          [
-            i18n.t("racial_traits.genasi_subrace.air"),
-            `+1 ${i18n.t("stats.dexterity")}`,
-            i18n.t("racial_traits.genasi_subrace.hold_breath"),
-            `${i18n.t("general_labels.spell")}: ${i18n.t(
-              "spells.levitate.name"
-            )}`,
-          ],
-          [
-            i18n.t("racial_traits.genasi_subrace.earth"),
-            `+1 ${i18n.t("stats.strength")}`,
-            i18n.t("racial_traits.genasi_subrace.difficult_terrain"),
-            `${i18n.t("general_labels.spell")}: ${i18n.t(
-              "spells.pass_without_trace.name"
-            )}`,
-          ],
-          [
-            i18n.t("racial_traits.genasi_subrace.fire"),
-            `+1 ${i18n.t("stats.intelligence")}`,
-            `12 ${i18n.t("general_labels.squares")} ${i18n.t(
-              "racial_traits.dark_vision"
-            )}`,
-            `${i18n.t("damage_types.fire")} ${i18n.t(
-              "general_labels.resistance"
-            )}`,
-            // TODO: Check for 3rd level spell
-            `${i18n.t("general_labels.spell")}: ${i18n.t(
-              "spells.produce_flame.name"
-            )}`,
-          ],
-          [
-            i18n.t("racial_traits.genasi_subrace.water"),
-            `+1 ${i18n.t("stats.wisdom")}`,
-            `${i18n.t("damage_types.acid")} ${i18n.t(
-              "general_labels.resistance"
-            )}`,
-            i18n.t("racial_traits.genasi_subrace.air_and_water"),
-            `6 ${i18n.t("general_labels.square")} ${i18n.t(
-              "general_labels.swimming_speed"
-            )}`,
-            // TODO: Check for 2rd level spell
-            `${i18n.t("general_labels.spell")}: ${i18n.t(
-              "spells.shape_water.name"
-            )}`,
-          ],
-        ],
-        amount: 1,
-        selected: [],
+  },
+
+  {
+    id: 11,
+    name: i18n.t("races.genasi_earth"),
+    icon: "Genasi",
+    racialTraits: {
+      stats: {
+        constitution: 2,
+        strength: 1,
       },
+      size: i18n.t("sizes.medium"),
+      speed: `6 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common"), i18n.t("languages.primordial")],
+      spells: [{ id: null, name: i18n.t("spells.pass_without_trace.name") }], // TODO: Get ID (Spell: Pass Without Trace)
+      general: [
+        {
+          title: i18n.t("racial_traits.earth_walk.title"),
+          value: i18n.t("racial_traits.earth_walk.description"),
+          description: true,
+        },
+      ],
+    },
+  },
+
+  {
+    id: 12,
+    name: i18n.t("races.genasi_fire"),
+    icon: "Genasi",
+    racialTraits: {
+      stats: {
+        constitution: 2,
+        intelligence: 1,
+      },
+      size: i18n.t("sizes.medium"),
+      speed: `6 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common"), i18n.t("languages.primordial")],
+      resistances: [i18n.t("damage_types.fire")],
+      // TODO: Check for spell unlocked at 3rd level (Spell: Burning Hands)
+      spells: [{ id: null, name: i18n.t("spells.produce_flame.name") }], // TODO: Get ID (Spell: Produce Flame)
+      general: [
+        {
+          title: i18n.t("racial_traits.dark_vision"),
+          value: `12 ${i18n.t("general_labels.squares")}`,
+        },
+      ],
+    },
+  },
+
+  {
+    id: 13,
+    name: i18n.t("races.genasi_water"),
+    icon: "Genasi",
+    racialTraits: {
+      stats: {
+        constitution: 2,
+        wisdom: 1,
+      },
+      size: i18n.t("sizes.medium"),
+      speed: `6 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common"), i18n.t("languages.primordial")],
+      resistances: [i18n.t("damage_types.acid")],
+      // TODO: Check for spell unlocked at 2rd level (Spell: Create or Destroy Water)
+      spells: [{ id: null, name: i18n.t("spells.shape_water.name") }], // TODO: Get ID (Spell: Shape Water)
+      general: [
+        {
+          title: i18n.t("racial_traits.amphibious.title"),
+          value: i18n.t("racial_traits.amphibious.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.swim"),
+          value: `6 ${i18n.t("general_labels.squares")}`,
+        },
+      ],
+    },
+  },
+
+  {
+    id: 14,
+    name: i18n.t("races.gnome"),
+    icon: "Gnome",
+    racialTraits: {
+      stats: {
+        intelligence: 2,
+      },
+      size: i18n.t("sizes.small"),
+      speed: `5 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common"), i18n.t("languages.gnomish")],
+      advantages: [
+        i18n.t("stats.charisma"),
+        i18n.t("stats.intelligence"),
+        i18n.t("stats.wisdom"),
+      ],
+      general: [
+        {
+          title: i18n.t("racial_traits.dark_vision"),
+          value: `12 ${i18n.t("general_labels.squares")}`,
+        },
+      ],
+    },
+  },
+
+  {
+    id: 15,
+    name: i18n.t("races.goblin"),
+    icon: "Goblin",
+    racialTraits: {
+      // TODO: Update AC (11 plus DEX)
+      stats: {
+        constitution: 2,
+      },
+      size: i18n.t("sizes.small"),
+      speed: `5 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common"), i18n.t("languages.goblin")],
+      resistances: [
+        i18n.t("damage_types.fire"),
+        i18n.t("damage_types.psychic"),
+      ],
+      general: [
+        {
+          title: i18n.t("racial_traits.dark_vision"),
+          value: `12 ${i18n.t("general_labels.squares")}`,
+        },
+      ],
     },
   },
 ];

@@ -1,5 +1,12 @@
 <template>
   <section class="racial-traits-area">
+    <div class="racial-trait card">
+      <p class="racial-trait-title">{{ $t("general_labels.size") }}</p>
+      <p class="racial-trait-value-number-string">
+        {{ racialData.racialTraits.size }}
+      </p>
+    </div>
+
     <div
       class="racial-trait card"
       v-for="(stat, index) in stats"

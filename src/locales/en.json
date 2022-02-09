@@ -167,10 +167,10 @@
     "proficiency": "Proficiency",
     "proficiencies": "Proficiencies",
     "select_bonus": "Select Your Bonuses",
+    "size": "Size",
     "skill": "Skill",
     "skills": "Skills",
     "speed": "Speed",
-    "spell": "Spell",
     "spells": "Spells",
     "square": "Square",
     "squares": "Squares",
@@ -207,6 +207,12 @@
     "medium_armor": "Medium Armor",
     "shields": "Shields",
     "warhammer": "Warhammer"
+  },
+
+  "sizes": {
+    "tiny": "Tiny",
+    "small": "Small",
+    "medium": "Medium"
   },
 
   "skills": {
@@ -275,8 +281,13 @@
     "dwarf": "Dwarf",
     "elf": "Elf",
     "fairy": "Fairy",
-    "genasi": "Genasi",
+    "genasi_air": "Genasi - Air",
+    "genasi_earth": "Genasi - Earth",
+    "genasi_fire": "Genasi - Fire",
+    "genasi_water": "Genasi - Water",
     "gnome": "Gnome",
+    "gnome_deep": "Gnome - Deep",
+    "gnome_rock": "Gnome - Rock",
     "goblin": "Goblin",
     "half_elf": "Half-Elf",
     "half_orc": "Half-Orc",
@@ -296,6 +307,10 @@
   },
 
   "racial_traits": {
+    "amphibious": {
+      "title": "Amphibious",
+      "description": "Breathe air or water"
+    },
     "brute_force": {
       "title": "Brute Force",
       "description": "+1 Weapon Attack per Short Rest."
@@ -305,6 +320,7 @@
       "description": "Move 30ft. while attacking to gain a Bonus Action."
     },
     "dark_vision": "Dark Vision",
+    "dark_vision_superior": "Superior Dark Vision",
     "draconic_ancestry": {
       "label": "Draconic Ancestry",
       "resistance": "Equal to your Draconic Ancestry's Breath Weapon",
@@ -349,6 +365,10 @@
         "value": "Cold Breath"
       }
     },
+    "earth_walk": {
+      "title": "Earth Walk",
+      "description": "Unaffected by difficult terrain over earth or stone."
+    },
     "equine_build": {
       "title": "Equine Build",
       "description": "2x Carry Weight.  4x Slower when Climbing."
@@ -358,25 +378,20 @@
       "description": "Magic can't put you to sleep."
     },
     "flight": "Flight",
-    "genasi_subrace": {
-      "label": "Genasi Subrace",
-      "air": "Air Genasi",
-      "earth": "Earth Genasi",
-      "fire": "Fire Genasi",
-      "water": "Water Genasi",
-      "hold_breath": "Hold Breath Indefinitely",
-      "difficult_terrain": "Unaffected by Difficult Terrain",
-      "air_and_water": "Breath Air and Water"
-    },
     "hooves": "Hooves",
     "shape_changer": {
       "title": "Shape Changer",
       "description": "Change your shape and voice but not your size."
     },
-    "surprise_attack": "Surprise Attack",
     "shrink": {
       "title": "Shrink",
       "description": "Touch a medium or smaller object to shrink it to an appropriate size."
+    },
+    "surprise_attack": "Surprise Attack",
+    "swim": "Swim",
+    "unending_breath": {
+      "title": "Unending Breath",
+      "description": "Hold your breath indefinitely while not incapacitated."
     },
     "talons": "Talons",
     "trance": {
