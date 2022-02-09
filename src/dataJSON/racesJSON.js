@@ -78,10 +78,13 @@ const races = [
         dexterity: 2,
         wisdom: 1,
       },
-      speed: 25,
+      speed: `5 ${i18n.t("damage_types.squares")}`,
       languages: [i18n.t("languages.common")],
       general: [
-        { title: i18n.t("racial_traits.flight"), value: 50 },
+        {
+          title: i18n.t("racial_traits.flight"),
+          value: `10 ${i18n.t("damage_types.squares")}`,
+        },
         {
           title: i18n.t("racial_traits.talons"),
           value: `1d4 + ${i18n.t("stats.abbreviated.strength")}`,
@@ -110,8 +113,13 @@ const races = [
         i18n.t("damage_types.thunder"),
       ],
       spells: [{ id: null, name: i18n.t("spells.daylight.name") }], // TODO Get ID (Spell: Daylight)
-      speed: 30,
-      general: [{ title: i18n.t("racial_traits.dark_vision"), value: 60 }],
+      speed: `6 ${i18n.t("damage_types.squares")}`,
+      general: [
+        {
+          title: i18n.t("racial_traits.dark_vision"),
+          value: `12 ${i18n.t("damage_types.squares")}`,
+        },
+      ],
     },
     bonuses: {
       languages: {
@@ -138,18 +146,22 @@ const races = [
         strength: 2,
         dexterity: 1,
       },
-      speed: 30,
+      speed: `6 ${i18n.t("damage_types.squares")}`,
       languages: [i18n.t("languages.common"), i18n.t("languages.goblin")],
       proficiencies: [
         i18n.t("proficiencies.medium_armor"),
         i18n.t("proficiencies.shields"),
       ],
       general: [
-        { title: i18n.t("racial_traits.dark_vision"), value: 60 },
+        {
+          title: i18n.t("racial_traits.dark_vision"),
+          value: `12 ${i18n.t("damage_types.squares")}`,
+        },
         { title: i18n.t("racial_traits.surprise_attack"), value: "+2d6" },
         {
           title: i18n.t("racial_traits.brute_force.title"),
           value: i18n.t("racial_traits.brute_force.description"),
+          description: true,
         },
       ],
     },
@@ -164,12 +176,13 @@ const races = [
         strength: 2,
         wisdom: 1,
       },
-      speed: 40,
+      speed: `8 ${i18n.t("damage_types.squares")}`,
       languages: [i18n.t("languages.common"), i18n.t("languages.sylvan")],
       general: [
         {
           title: i18n.t("racial_traits.charge.title"),
           value: i18n.t("racial_traits.charge.description"),
+          description: true,
         },
         {
           title: i18n.t("racial_traits.hooves"),
@@ -178,6 +191,7 @@ const races = [
         {
           title: i18n.t("racial_traits.equine_build.title"),
           value: i18n.t("racial_traits.equine_build.description"),
+          description: true,
         },
       ],
     },
@@ -203,12 +217,13 @@ const races = [
       stats: {
         charisma: 2,
       },
-      speed: 30,
+      speed: `6 ${i18n.t("damage_types.squares")}`,
       languages: [i18n.t("languages.common")],
       general: [
         {
           title: i18n.t("racial_traits.shape_changer.title"),
           value: i18n.t("racial_traits.shape_changer.description"),
+          description: true,
         },
       ],
     },
@@ -235,62 +250,64 @@ const races = [
         strength: 2,
         charisma: 1,
       },
-      speed: 30,
+      speed: `6 ${i18n.t("damage_types.squares")}`,
       languages: [i18n.t("languages.common"), i18n.t("languages.draconic")],
-      general: [
-        {
-          title: i18n.t("racial_traits.breath_weapon.title"),
-          value: i18n.t("racial_traits.breath_weapon.description"),
-        },
-      ],
     },
     bonuses: {
-      // TODO:
-      // ! Restructure as a list if there are no other general bonuses
       general: {
         labelSingular: i18n.t("racial_traits.draconic_ancestry.label_singular"),
         labelPlural: i18n.t("racial_traits.draconic_ancestry.label_plural"),
         choices: [
-          {
-            title: i18n.t("racial_traits.draconic_ancestry.black.title"),
-            value: i18n.t("racial_traits.draconic_ancestry.black.value"),
-          },
-          {
-            title: i18n.t("racial_traits.draconic_ancestry.blue.title"),
-            value: i18n.t("racial_traits.draconic_ancestry.blue.value"),
-          },
-          {
-            title: i18n.t("racial_traits.draconic_ancestry.brass.title"),
-            value: i18n.t("racial_traits.draconic_ancestry.brass.value"),
-          },
-          {
-            title: i18n.t("racial_traits.draconic_ancestry.bronze.title"),
-            value: i18n.t("racial_traits.draconic_ancestry.bronze.value"),
-          },
-          {
-            title: i18n.t("racial_traits.draconic_ancestry.copper.title"),
-            value: i18n.t("racial_traits.draconic_ancestry.copper.value"),
-          },
-          {
-            title: i18n.t("racial_traits.draconic_ancestry.gold.title"),
-            value: i18n.t("racial_traits.draconic_ancestry.gold.value"),
-          },
-          {
-            title: i18n.t("racial_traits.draconic_ancestry.green.title"),
-            value: i18n.t("racial_traits.draconic_ancestry.green.value"),
-          },
-          {
-            title: i18n.t("racial_traits.draconic_ancestry.red.title"),
-            value: i18n.t("racial_traits.draconic_ancestry.red.value"),
-          },
-          {
-            title: i18n.t("racial_traits.draconic_ancestry.silver.title"),
-            value: i18n.t("racial_traits.draconic_ancestry.silver.value"),
-          },
-          {
-            title: i18n.t("racial_traits.draconic_ancestry.white.title"),
-            value: i18n.t("racial_traits.draconic_ancestry.white.value"),
-          },
+          [
+            i18n.t("racial_traits.draconic_ancestry.black.title"),
+            i18n.t("racial_traits.draconic_ancestry.black.value"),
+            `1x6 ${i18n.t("damage_types.line")}`,
+          ],
+          [
+            i18n.t("racial_traits.draconic_ancestry.blue.title"),
+            i18n.t("racial_traits.draconic_ancestry.blue.value"),
+            `1x6 ${i18n.t("damage_types.line")}`,
+          ],
+          [
+            i18n.t("racial_traits.draconic_ancestry.brass.title"),
+            i18n.t("racial_traits.draconic_ancestry.brass.value"),
+            `1x6 ${i18n.t("damage_types.line")}`,
+          ],
+          [
+            i18n.t("racial_traits.draconic_ancestry.bronze.title"),
+            i18n.t("racial_traits.draconic_ancestry.bronze.value"),
+            `1x6 ${i18n.t("damage_types.line")}`,
+          ],
+          [
+            i18n.t("racial_traits.draconic_ancestry.copper.title"),
+            i18n.t("racial_traits.draconic_ancestry.copper.value"),
+            `1x6 ${i18n.t("damage_types.line")}`,
+          ],
+          [
+            i18n.t("racial_traits.draconic_ancestry.gold.title"),
+            i18n.t("racial_traits.draconic_ancestry.gold.value"),
+            `3 ${i18n.t("damage_types.cone")}`,
+          ],
+          [
+            i18n.t("racial_traits.draconic_ancestry.green.title"),
+            i18n.t("racial_traits.draconic_ancestry.green.value"),
+            `3 ${i18n.t("damage_types.cone")}`,
+          ],
+          [
+            i18n.t("racial_traits.draconic_ancestry.red.title"),
+            i18n.t("racial_traits.draconic_ancestry.red.value"),
+            `3 ${i18n.t("damage_types.cone")}`,
+          ],
+          [
+            i18n.t("racial_traits.draconic_ancestry.silver.title"),
+            i18n.t("racial_traits.draconic_ancestry.silver.value"),
+            `3 ${i18n.t("damage_types.cone")}`,
+          ],
+          [
+            i18n.t("racial_traits.draconic_ancestry.white.title"),
+            i18n.t("racial_traits.draconic_ancestry.white.value"),
+            `3 ${i18n.t("damage_types.cone")}`,
+          ],
         ],
         amount: 1,
         selected: [],

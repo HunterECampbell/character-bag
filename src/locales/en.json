@@ -26,6 +26,7 @@
     },
     "logout_error": "There was an error logging out.  Please try again later."
   },
+
   "page_titles": {
     "character_bag": "Character Bag",
     "character_creation": "Character Creation",
@@ -42,9 +43,11 @@
     "journal": "Journal",
     "settings": "Settings"
   },
+
   "loading": {
     "default": "Loading..."
   },
+
   "login": {
     "header": "Welcome to Character Bag!",
     "subheader": "Keep track of all your D&D Characters in one place.",
@@ -55,6 +58,7 @@
       }
     }
   },
+
   "character_bag": {
     "reordering": "Reordering Characters",
     "empty": {
@@ -71,6 +75,7 @@
       }
     }
   },
+
   "character_creation": {
     "races": {
       "title": "Choose a Race",
@@ -98,6 +103,7 @@
       }
     }
   },
+
   "settings": {
     "headers": {
       "color_picker": "Color Theme"
@@ -141,8 +147,13 @@
     "psychic": "Psychic",
     "radiant": "Radiant",
     "slashing": "Slashing",
-    "thunder": "Thunder"
+    "thunder": "Thunder",
+    "square": "Square",
+    "squares": "Squares",
+    "line": "Line of Squares",
+    "cone": "Square Cone"
   },
+
   "general_labels": {
     "choose": "Choose",
     "language": "Language",
@@ -158,6 +169,7 @@
     "stats": "Stats",
     "resistances": "Resistances"
   },
+
   "languages": {
     "common": "Common",
     "dwarvish": "Dwarvish",
@@ -176,10 +188,12 @@
     "sylvan": "Sylvan",
     "undercommon": "Undercommon"
   },
+
   "proficiencies": {
     "medium_armor": "Medium Armor",
     "shields": "Shields"
   },
+
   "skills": {
     "acrobatics": "Acrobatics",
     "animal_handling": "Animal Handling",
@@ -200,11 +214,13 @@
     "stealth": "Stealth",
     "survival": "Survival"
   },
+
   "spells": {
     "daylight": {
       "name": "Daylight"
     }
   },
+
   "stats": {
     "charisma": "Charisma",
     "constitution": "Constitution",
@@ -221,6 +237,7 @@
       "wisdom": "WIS"
     }
   },
+
   "races": {
     "aarakocra": "Aarakocra",
     "aasimar": "Aasimar",
@@ -250,11 +267,8 @@
     "tiefling": "Tiefling",
     "triton": "Triton"
   },
+
   "racial_traits": {
-    "breath_weapon": {
-      "title": "Breath Weapon",
-      "description": "Damage"
-    },
     "brute_force": {
       "title": "Brute Force",
       "description": "+1 Weapon Attack per Short Rest."

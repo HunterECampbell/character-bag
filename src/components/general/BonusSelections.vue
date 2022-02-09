@@ -138,22 +138,23 @@
       <div class="bonus-item-area">
         <button
           class="general-bonus-item bonus-item card"
-          :class="{ selected: bonuses.general.selected.includes(item) }"
-          v-for="(item, index) in general.choices"
+          :class="{ selected: bonuses.general.selected.includes(choice) }"
+          v-for="(choice, index) in general.choices"
           :key="`general-bonus-${index}`"
-          :title="`${item.title} ${$t(
+          :title="`${choice.title} ${$t(
             'character_creation.races.modal.buttons.titles.general'
           )}`"
           :disabled="
-            !bonuses.general.selected.includes(item) &&
+            !bonuses.general.selected.includes(choice) &&
             bonuses.general.amount === 0
           "
-          @click="updateGeneralSelections(item)"
+          @click="updateGeneralSelections(choice)"
         >
-          <p class="bonus-item-label">{{ item.title }}</p>
-          <p class="bonus-item-value">
-            {{ item.value }}
-          </p>
+          <ul class="bonus-list">
+            <li class="bonus-item-list" v-for="item in choice" :key="item">
+              {{ item }}
+            </li>
+          </ul>
         </button>
       </div>
     </div>
@@ -460,17 +461,13 @@ export default {
   }
 
   .general-bonus-item {
-    .bonus-item-label {
-      text-align: center;
-      font-size: 20px;
-      margin-top: 0;
-      font-weight: bold;
+    .bonus-list {
+      padding-left: 16px;
+      text-align: left;
     }
-
-    .bonus-item-value {
-      text-align: center;
-      font-size: 20px;
-      margin: 0;
+    .bonus-item-list {
+      font-size: 18px;
+      font-weight: normal;
     }
   }
 }

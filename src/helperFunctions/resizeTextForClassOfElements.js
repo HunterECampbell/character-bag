@@ -15,7 +15,7 @@ function resizeTextForClassOfElements(
     const parent = el.parentNode;
 
     while (!overflow && i < maxSize) {
-      el.style.fontSize = `${i}${unit}`;
+      el.style.fontSize = `${i}${unit} !important`;
       overflow = isOverflown(parent);
 
       if (!overflow) i += step;

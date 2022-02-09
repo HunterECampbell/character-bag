@@ -20,7 +20,7 @@
 
     <div class="racial-trait card">
       <p class="racial-trait-title">{{ $t("general_labels.speed") }}</p>
-      <p class="racial-trait-value-number">
+      <p class="racial-trait-value-number-string">
         {{ racialData.racialTraits.speed }}
       </p>
     </div>
@@ -33,7 +33,12 @@
       <p class="racial-trait-title">
         {{ item[1].title }}
       </p>
-      <p class="racial-trait-value-text">{{ item[1].value }}</p>
+      <p
+        class="racial-trait-value-number-string"
+        :class="{ 'racial-trait-value-text': item[1].description }"
+      >
+        {{ item[1].value }}
+      </p>
     </div>
 
     <div class="racial-trait card">
@@ -105,6 +110,7 @@ export default {
   },
   computed: {
     generalTraits() {
+      console.log("here", this.racialData.racialTraits.general);
       return this.racialData.racialTraits.general
         ? Object.entries(this.racialData.racialTraits.general)
         : [];
@@ -167,6 +173,10 @@ export default {
 
     .racial-trait-value-number {
       font-size: 48px;
+      margin: auto;
+    }
+    .racial-trait-value-number-string {
+      font-size: 36px;
       margin: auto;
     }
     .racial-trait-value-list {
