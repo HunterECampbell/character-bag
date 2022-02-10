@@ -4,6 +4,7 @@
 
 $disabled: #cccccc;
 $error: #ff3333;
+$error-lighter: hsl(0, 100%, 70%);
 
 $box-shadow: 2px 3px 5px 0 rgba(0, 0, 0, 0.3);
 
@@ -64,6 +65,14 @@ button {
     &:hover {
       cursor: not-allowed;
     }
+  }
+}
+.red-button {
+  background: $error;
+  box-shadow: $box-shadow;
+
+  &:hover {
+    background: $error-lighter;
   }
 }
 .icon-button {

@@ -87,11 +87,13 @@
       "modal": {
         "buttons": {
           "select_race": "Select Race",
+          "deselect_race": "Deselect Race",
           "save_bonuses": "Save Bonuses",
           "titles": {
             "general": "Button",
             "close": "Close Modal Button",
             "select_race": "Select Race Button",
+            "deselect_race": "Deselect Race Button",
             "save_bonuses": "Save Bonuses Button",
             "skill_plus": "Skill Plus Button",
             "skill_minus": "Skill Minus Button",

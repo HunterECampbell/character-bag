@@ -5,6 +5,18 @@
         {{ $t("character_creation.races.title") }}
       </h1>
 
+      <button
+        v-if="selectedRace.id"
+        id="deselect-character-button-top"
+        class="red-button"
+        :title="
+          $t('character_creation.races.modal.buttons.titles.deselect_race')
+        "
+        @click="deselectRace"
+      >
+        {{ $t("character_creation.races.modal.buttons.deselect_race") }}
+      </button>
+
       <section id="race-cards-area">
         <button
           class="race-card card"
@@ -14,6 +26,7 @@
           )}`"
           v-for="race in races"
           :key="race.id"
+          :disabled="selectedRace.id && selectedRace.id !== race.id"
           @click="openModalWithRaceData(race)"
         >
           <p class="race-name">{{ race.name }}</p>
@@ -49,6 +62,7 @@
 
         <div id="race-data-footer-area" class="card-footer">
           <button
+            v-if="selectedRace.id !== displayedRaceData.id"
             id="select-character-button"
             class="primary-button"
             :title="
@@ -58,6 +72,18 @@
             @click="selectRace"
           >
             {{ $t("character_creation.races.modal.buttons.select_race") }}
+          </button>
+
+          <button
+            v-else
+            id="deselect-character-button"
+            class="red-button"
+            :title="
+              $t('character_creation.races.modal.buttons.titles.deselect_race')
+            "
+            @click="deselectRace"
+          >
+            {{ $t("character_creation.races.modal.buttons.deselect_race") }}
           </button>
         </div>
       </div>
@@ -96,6 +122,10 @@ export default {
       this.showRaceData = false;
       this.displayedRaceData = {};
     },
+    deselectRace() {
+      this.selectedRace = {};
+      this.closeModal();
+    },
     openModalWithRaceData(race) {
       this.displayedRaceData = race;
       this.showRaceData = true;
@@ -116,6 +146,10 @@ export default {
 
 #character-creation-races {
   overflow: auto;
+
+  #deselect-character-button-top {
+    margin: 0 auto;
+  }
 
   #race-cards-area {
     display: flex;
@@ -140,6 +174,21 @@ export default {
 
       &:hover {
         border: solid 4px var(--primary-text-color);
+      }
+
+      &:disabled {
+        background: $disabled;
+        cursor: default !important;
+        border: solid 4px transparent !important;
+        box-shadow: none !important;
+
+        .race-name {
+          color: var(--secondary-text-color);
+        }
+
+        .race-icon {
+          fill: var(--secondary-text-color);
+        }
       }
 
       .race-name {
