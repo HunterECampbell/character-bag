@@ -156,7 +156,20 @@
   },
 
   "effects": {
-    "charmed": "Charmed"
+    "blinded": "Blinded",
+    "charmed": "Charmed",
+    "deafened": "Deafened",
+    "frightened": "Frightened",
+    "grappled": "Grappled",
+    "incapacitated": "Incapacitated",
+    "invisible": "Invisible",
+    "paralyzed": "Paralyzed",
+    "petrified": "Petrified",
+    "poisoned": "Poisoned",
+    "prone": "Prone",
+    "restrained": "Restrained",
+    "stunned": "Stunned",
+    "unconscious": "Unconscious"
   },
 
   "general_labels": {
@@ -380,7 +393,15 @@
       "description": "Magic can't put you to sleep."
     },
     "flight": "Flight",
+    "halfling_nimbleness": {
+      "title": "Halfling Nimbleness",
+      "description": "Move through the space of a larger creature."
+    },
     "hooves": "Hooves",
+    "lucky": {
+      "title": "Lucky",
+      "description": "If you roll a 1 on any check, reroll your d20 and use the new roll."
+    },
     "relentless_endurance": {
       "title": "Relentless Endurance",
       "description": "Per Long Rest, drop to 1HP instead of 0HP."

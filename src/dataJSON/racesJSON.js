@@ -661,6 +661,33 @@ const races = [
       ],
     },
   },
+
+  {
+    id: 18,
+    name: i18n.t("races.halfling"),
+    icon: "Halfling",
+    racialTraits: {
+      stats: {
+        dexterity: 2,
+      },
+      size: i18n.t("sizes.small"),
+      speed: `5 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common"), i18n.t("languages.halfling")],
+      advantages: [i18n.t("effects.frightened")],
+      general: [
+        {
+          title: i18n.t("racial_traits.halfling_nimbleness.title"),
+          value: i18n.t("racial_traits.halfling_nimbleness.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.lucky.title"),
+          value: i18n.t("racial_traits.lucky.description"),
+          description: true,
+        },
+      ],
+    },
+  },
 ];
 
 export default races;
