@@ -147,8 +147,8 @@ const races = [
     icon: "Bugbear",
     racialTraits: {
       stats: {
-        strength: 2,
         dexterity: 1,
+        strength: 2,
       },
       size: i18n.t("sizes.medium"),
       speed: `6 ${i18n.t("general_labels.squares")}`,
@@ -260,8 +260,8 @@ const races = [
     icon: "Dragonborn",
     racialTraits: {
       stats: {
-        strength: 2,
         charisma: 1,
+        strength: 2,
       },
       size: i18n.t("sizes.medium"),
       speed: `6 ${i18n.t("general_labels.squares")}`,
@@ -636,8 +636,8 @@ const races = [
     icon: "Half-Orc",
     racialTraits: {
       stats: {
-        strength: 2,
         constitution: 1,
+        strength: 2,
       },
       size: i18n.t("sizes.medium"),
       speed: `6 ${i18n.t("general_labels.squares")}`,
@@ -695,9 +695,9 @@ const races = [
     icon: "Hobgoblin",
     racialTraits: {
       stats: {
-        strength: 1,
         constitution: 1,
         intelligence: 1,
+        strength: 1,
       },
       size: i18n.t("sizes.medium"),
       speed: `6 ${i18n.t("general_labels.squares")}`,
@@ -725,6 +725,32 @@ const races = [
       proficiencies: {
         choices: ["all weapons"],
         amount: 2,
+        selected: [],
+      },
+    },
+  },
+
+  {
+    id: 20,
+    name: i18n.t("races.human"),
+    icon: "Human",
+    racialTraits: {
+      stats: {
+        charisma: 1,
+        constitution: 1,
+        dexterity: 1,
+        intelligence: 1,
+        strength: 1,
+        wisdom: 1,
+      },
+      size: i18n.t("sizes.medium"),
+      speed: `6 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common")],
+    },
+    bonuses: {
+      languages: {
+        choices: ["all"],
+        amount: 1,
         selected: [],
       },
     },
