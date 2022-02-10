@@ -813,8 +813,8 @@ const races = [
           value: `12 ${i18n.t("general_labels.squares")}`,
         },
         {
-          title: i18n.t("racial_traits.daunting_roar.title"),
-          value: i18n.t("racial_traits.daunting_roar.description"),
+          title: i18n.t("racial_traits.roar.title"),
+          value: i18n.t("racial_traits.roar.description"),
           description: true,
         },
       ],
@@ -828,6 +828,60 @@ const races = [
           i18n.t("skills.survival"),
         ],
         amount: 1,
+        selected: [],
+      },
+    },
+  },
+
+  {
+    id: 23,
+    name: i18n.t("races.lizardfolk"),
+    icon: "Lizardfolk",
+    racialTraits: {
+      stats: {
+        constitution: 2,
+        wisdom: 1,
+      },
+      size: i18n.t("sizes.medium"),
+      speed: `6 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common"), i18n.t("languages.draconic")],
+      general: [
+        {
+          title: i18n.t("racial_traits.bite"),
+          value: `1d6 + ${i18n.t("stats.abbreviated.strength")}`,
+        },
+        {
+          title: i18n.t("racial_traits.cunning_artisan.title"),
+          value: i18n.t("racial_traits.cunning_artisan.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.hold_breath.title"),
+          value: i18n.t("racial_traits.hold_breath.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.hungry_jaws.title"),
+          value: i18n.t("racial_traits.hungry_jaws.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.natural_armor"),
+          value: `${i18n.t("stats.abbreviated.armor_class")} 13 + ${i18n.t(
+            "stats.abbreviated.dexterity"
+          )}`,
+        },
+      ],
+    },
+    bonuses: {
+      skills: {
+        choices: [
+          i18n.t("skills.animal_handling"),
+          i18n.t("skills.nature"),
+          i18n.t("skills.perception"),
+          i18n.t("skills.stealth"),
+        ],
+        amount: 2,
         selected: [],
       },
     },

@@ -305,6 +305,7 @@
   },
 
   "stats": {
+    "armor_class": "Armor Class",
     "charisma": "Charisma",
     "constitution": "Constitution",
     "dexterity": "Dexterity",
@@ -312,6 +313,7 @@
     "strength": "Strength",
     "wisdom": "Wisdom",
     "abbreviated": {
+      "armor_class": "AC",
       "charisma": "CHA",
       "constitution": "CON",
       "dexterity": "DEX",
@@ -361,6 +363,7 @@
       "title": "Amphibious",
       "description": "Breathe air or water"
     },
+    "bite": "Bite",
     "brute_force": {
       "title": "Brute Force",
       "description": "+1 Weapon Attack per Short Rest."
@@ -370,15 +373,15 @@
       "description": "Move 30ft. while attacking to gain a Bonus Action."
     },
     "claws": "Claws",
+    "cunning_artisan": {
+      "title": "Cunning Artisan",
+      "description": "During a short rest you can craft a shield, club, javelin, or darts."
+    },
     "dark_vision": "Dark Vision",
     "dark_vision_superior": "Superior Dark Vision",
-    "daunting_roar": {
-      "title": "Daunting Roar",
-      "description": "Per rest, enemies 2 squares away are frightened for 1 turn."
-    },
     "distract": {
       "title": "Distract",
-      "description": "Per rest, this action distracts enemies and gives allies advantage."
+      "description": "Once per rest, this action distracts enemies and gives allies advantage."
     },
     "draconic_ancestry": {
       "label": "Draconic Ancestry",
@@ -441,7 +444,15 @@
       "title": "Halfling Nimbleness",
       "description": "Move through the space of a larger creature."
     },
+    "hold_breath": {
+      "title": "Hold Breath",
+      "description": "You can hold your breath for 15 minutes."
+    },
     "hooves": "Hooves",
+    "hungry_jaws": {
+      "title": "Hungry Jaws",
+      "description": "Once per rest, your bite heals you as much as your CON bonus."
+    },
     "lucky": {
       "title": "Lucky",
       "description": "If you roll a 1 on any check, reroll your d20 and use the new roll."
@@ -454,6 +465,7 @@
       "title": "Military Genius",
       "description": "Once per rest, on a missed attack, add your INT."
     },
+    "natural_armor": "Natural Armor",
     "pack_tactics": {
       "title": "Pack Tactics",
       "description": "Gain advantage on your attacks while allies are 1 square from you."
@@ -461,6 +473,10 @@
     "relentless_endurance": {
       "title": "Relentless Endurance",
       "description": "Per Long Rest, drop to 1HP instead of 0HP."
+    },
+    "roar": {
+      "title": "Roar",
+      "description": "Once per rest, creatures 2 squares away are frightened for 1 turn."
     },
     "savage_attacks": {
       "title": "Savage Attacks",
