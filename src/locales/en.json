@@ -440,6 +440,10 @@
       "description": "Magic can't put you to sleep."
     },
     "flight": "Flight",
+    "goring_rush": {
+      "title": "Goring Rush",
+      "description": "If you dash and move 4 squares, bonus attack with your horns."
+    },
     "halfling_nimbleness": {
       "title": "Halfling Nimbleness",
       "description": "Move through the space of a larger creature."
@@ -449,6 +453,11 @@
       "description": "You can hold your breath for 15 minutes."
     },
     "hooves": "Hooves",
+    "horn_push": {
+      "title": "Horn Push",
+      "description": "As a bonus action, use your horns to push a target 1-2 squares away."
+    },
+    "horns": "Horns",
     "hungry_jaws": {
       "title": "Hungry Jaws",
       "description": "Once per rest, your bite heals you as much as your CON bonus."

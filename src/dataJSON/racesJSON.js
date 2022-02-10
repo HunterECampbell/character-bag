@@ -886,6 +886,44 @@ const races = [
       },
     },
   },
+
+  {
+    id: 24,
+    name: i18n.t("races.minotaur"),
+    icon: "Minotaur",
+    racialTraits: {
+      stats: {
+        constitution: 1,
+        strength: 2,
+      },
+      size: i18n.t("sizes.medium"),
+      speed: `6 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common")],
+      general: [
+        {
+          title: i18n.t("racial_traits.goring_rush.title"),
+          value: i18n.t("racial_traits.goring_rush.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.horn_push.title"),
+          value: i18n.t("racial_traits.horn_push.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.horns"),
+          value: `1d6 + ${i18n.t("stats.abbreviated.strength")}`,
+        },
+      ],
+    },
+    bonuses: {
+      skills: {
+        choices: [i18n.t("skills.intimidation"), i18n.t("skills.persuasion")],
+        amount: 1,
+        selected: [],
+      },
+    },
+  },
 ];
 
 export default races;
