@@ -924,6 +924,38 @@ const races = [
       },
     },
   },
+
+  {
+    id: 25,
+    name: i18n.t("races.orc"),
+    icon: "Orc",
+    racialTraits: {
+      stats: {
+        constitution: 1,
+        strength: 2,
+      },
+      size: i18n.t("sizes.medium"),
+      speed: `6 ${i18n.t("general_labels.squares")}`,
+      proficiencies: [i18n.t("skills.intimidation")],
+      languages: [i18n.t("languages.common"), i18n.t("languages.orc")],
+      general: [
+        {
+          title: i18n.t("racial_traits.dark_vision"),
+          value: `12 ${i18n.t("general_labels.squares")}`,
+        },
+        {
+          title: i18n.t("racial_traits.relentless_endurance.title"),
+          value: i18n.t("racial_traits.relentless_endurance.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.savage_attacks.title"),
+          value: i18n.t("racial_traits.savage_attacks.description"),
+          description: true,
+        },
+      ],
+    },
+  },
 ];
 
 export default races;
