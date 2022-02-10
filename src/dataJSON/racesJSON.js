@@ -1005,6 +1005,46 @@ const races = [
       ],
     },
   },
+
+  {
+    id: 30,
+    name: i18n.t("races.triton"),
+    icon: "Triton",
+    racialTraits: {
+      stats: {
+        charisma: 1,
+        constitution: 1,
+        strength: 1,
+      },
+      size: i18n.t("sizes.medium"),
+      speed: `6 ${i18n.t("general_labels.squares")}`,
+      resistances: [i18n.t("damage_types.cold")],
+      languages: [i18n.t("languages.common")],
+      // TODO: At 3rd level unlock (Spell: Gust of Wind)
+      // TODO: At 5th level unlock (Spell: Wall of Water)
+      spells: [{ id: null, name: i18n.t("spells.fog_cloud.name") }], // TODO: Get ID (Spell: Fog Cloud)
+      general: [
+        {
+          title: i18n.t("racial_traits.amphibious.title"),
+          value: i18n.t("racial_traits.amphibious.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.dark_vision"),
+          value: `12 ${i18n.t("general_labels.squares")}`,
+        },
+        {
+          title: i18n.t("racial_traits.emissary_of_the_sea.title"),
+          value: i18n.t("racial_traits.emissary_of_the_sea.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.swim"),
+          value: `6 ${i18n.t("general_labels.squares")}`,
+        },
+      ],
+    },
+  },
 ];
 
 export default races;

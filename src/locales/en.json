@@ -294,6 +294,9 @@
     "detect_magic": {
       "name": "Detect Magic"
     },
+    "fog_cloud": {
+      "name": "Fog Cloud"
+    },
     "levitate": {
       "name": "Levitate"
     },
@@ -437,6 +440,10 @@
     "earth_walk": {
       "title": "Earth Walk",
       "description": "Unaffected by difficult terrain over earth or stone."
+    },
+    "emissary_of_the_sea": {
+      "title": "Emissary of the Sea",
+      "description": "You can speak to beasts that breath water."
     },
     "equine_build": {
       "title": "Equine Build",
