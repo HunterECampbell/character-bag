@@ -144,6 +144,7 @@
     "fire": "Fire",
     "force": "Force",
     "lightning": "Lightning",
+    "magic": "Magic",
     "necrotic": "Necrotic",
     "piercing": "Piercing",
     "poison": "Poison",
@@ -356,7 +357,7 @@
     "orc": "Orc",
     "owlfolk": "Owlfolk",
     "rabbitfolk": "Rabbitfolk",
-    "Satyr": "Satyr",
+    "satyr": "Satyr",
     "tiefling": "Tiefling",
     "triton": "Triton"
   },

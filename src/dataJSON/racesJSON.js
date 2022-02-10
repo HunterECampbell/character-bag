@@ -900,7 +900,7 @@ const races = [
         intelligence: 1,
         wisdom: 2,
       },
-      size: i18n.t("sizes.medium"),
+      size: i18n.t("sizes.small"),
       speed: `6 ${i18n.t("general_labels.squares")}`,
       proficiencies: [i18n.t("skills.stealth")],
       languages: [i18n.t("languages.common")],
@@ -939,7 +939,7 @@ const races = [
         charisma: 1,
         dexterity: 2,
       },
-      size: i18n.t("sizes.medium"),
+      size: i18n.t("sizes.small"),
       speed: `6 ${i18n.t("general_labels.squares")}`,
       proficiencies: [i18n.t("skills.perception")],
       languages: [i18n.t("languages.common")],
@@ -962,6 +962,22 @@ const races = [
         amount: 1,
         selected: [],
       },
+    },
+  },
+
+  {
+    id: 28,
+    name: i18n.t("races.satyr"),
+    icon: "Satyr",
+    racialTraits: {
+      stats: {
+        charisma: 1,
+        dexterity: 2,
+      },
+      size: i18n.t("sizes.medium"),
+      speed: `8 ${i18n.t("general_labels.squares")}`,
+      resistances: [i18n.t("damage_types.magic")],
+      languages: [i18n.t("languages.common"), i18n.t("languages.sylvan")],
     },
   },
 ];
