@@ -157,6 +157,7 @@ export default {
     justify-content: center;
     text-align: center;
     flex-wrap: wrap;
+    padding: 0 16px;
 
     .race-card {
       height: 250px;
