@@ -755,6 +755,41 @@ const races = [
       },
     },
   },
+
+  {
+    id: 21,
+    name: i18n.t("races.kobold"),
+    icon: "Kobold",
+    racialTraits: {
+      stats: {
+        dexterity: 2,
+      },
+      size: i18n.t("sizes.small"),
+      speed: `6 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common"), i18n.t("languages.draconic")],
+      general: [
+        {
+          title: i18n.t("racial_traits.dark_vision"),
+          value: `12 ${i18n.t("general_labels.squares")}`,
+        },
+        {
+          title: i18n.t("racial_traits.distract.title"),
+          value: i18n.t("racial_traits.distract.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.pack_tactics.title"),
+          value: i18n.t("racial_traits.pack_tactics.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.sunlight_sensitivity.title"),
+          value: i18n.t("racial_traits.sunlight_sensitivity.description"),
+          description: true,
+        },
+      ],
+    },
+  },
 ];
 
 export default races;

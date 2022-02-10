@@ -237,7 +237,7 @@ export default {
     .racial-trait-value-text {
       margin: auto;
       max-height: 80%;
-      padding: 16px 0;
+      padding: 8px 0;
     }
   }
 }

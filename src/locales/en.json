@@ -371,6 +371,10 @@
     },
     "dark_vision": "Dark Vision",
     "dark_vision_superior": "Superior Dark Vision",
+    "distract": {
+      "title": "Distract",
+      "description": "Per rest, this action distracts enemies and gives allies advantage."
+    },
     "draconic_ancestry": {
       "label": "Draconic Ancestry",
       "resistance": "Equal to your Draconic Ancestry's Breath Weapon",
@@ -445,6 +449,10 @@
       "title": "Military Genius",
       "description": "Once per rest, on a missed attack, add your INT."
     },
+    "pack_tactics": {
+      "title": "Pack Tactics",
+      "description": "Gain advantage on your attacks while allies are 1 square from you."
+    },
     "relentless_endurance": {
       "title": "Relentless Endurance",
       "description": "Per Long Rest, drop to 1HP instead of 0HP."
@@ -460,6 +468,10 @@
     "shrink": {
       "title": "Shrink",
       "description": "Touch a medium or smaller object to shrink it to an appropriate size."
+    },
+    "sunlight_sensitivity": {
+      "title": "Sunlight Sensitivity",
+      "description": "While in sunlight you have disadvantage on WIS checks."
     },
     "surprise_attack": "Surprise Attack",
     "swim": "Swim",
