@@ -6,7 +6,7 @@ function initialState() {
         name: "Ragnar the Wise",
         color: "jasper",
         class: "Barbarian",
-        race: "Leonine",
+        race: "Leonin",
       },
       {
         uuid: "2",

@@ -1,71 +1,5 @@
 import i18n from "@/i18n";
 
-/*
-  Available Racial Traits:
-    - stats
-      - charisma
-      - constitution
-      - dexterity
-      - intelligence
-      - strength
-      - wisdom
-    - skills
-      - athletics (str)
-      - acrobatics (dex)
-      - sleightOfHand (dex)
-      - stealth (dex)
-      - arcana (int)
-      - history (int)
-      - investigation (int)
-      - nature (int)
-      - religion (int)
-      - animalHandling (wis)
-      - insight (wis)
-      - medicine (wis)
-      - perception (wis)
-      - survival (wis)
-      - deception (cha)
-      - intimidation (cha)
-      - performance (cha)
-      - persuasion (cha)
-    - speed
-    - languages
-      - common
-      - elvish
-      - giant
-      - gnomish
-      - goblin
-      - halfling
-      - orc
-      - abyssal
-      - celestial
-      - draconic
-      - deepSpeech
-      - infernal
-      - primordial
-      - sylvan
-      - undercommon
-    - resistances/immunities/advantages/disadvantages
-      - acid
-      - bludgeoning
-      - cold
-      - fire
-      - force
-      - lightning
-      - necrotic
-      - piercing
-      - poison
-      - psychic
-      - radiant
-      - slashing
-      - thunder
-    - spells
-      - spellID
-    - general
-      - title
-      - value
-*/
-
 // TODO:
 // ! Updated attacks that use "stats.abbreviated" (Import from class/stats?)  Have it say something like: "stats.abbreviated" || importedValue
 // ! Create links for spells?
@@ -954,6 +888,80 @@ const races = [
           description: true,
         },
       ],
+    },
+  },
+
+  {
+    id: 26,
+    name: i18n.t("races.owlfolk"),
+    icon: "Owlfolk",
+    racialTraits: {
+      stats: {
+        intelligence: 1,
+        wisdom: 2,
+      },
+      size: i18n.t("sizes.medium"),
+      speed: `6 ${i18n.t("general_labels.squares")}`,
+      proficiencies: [i18n.t("skills.stealth")],
+      languages: [i18n.t("languages.common")],
+      spells: [{ id: null, name: i18n.t("spells.detect_magic.name") }], // TODO: Get ID (Spell: Detect Magic)
+      general: [
+        {
+          title: i18n.t("racial_traits.dark_vision"),
+          value: `12 ${i18n.t("general_labels.squares")}`,
+        },
+        {
+          title: i18n.t("racial_traits.flight"),
+          value: `6 ${i18n.t("general_labels.squares")}`,
+        },
+        {
+          title: i18n.t("racial_traits.magic_sight.title"),
+          value: i18n.t("racial_traits.magic_sight.description"),
+          description: true,
+        },
+      ],
+    },
+    bonuses: {
+      languages: {
+        choices: ["all"],
+        amount: 1,
+        selected: [],
+      },
+    },
+  },
+
+  {
+    id: 27,
+    name: i18n.t("races.rabbitfolk"),
+    icon: "Rabbitfolk",
+    racialTraits: {
+      stats: {
+        charisma: 1,
+        dexterity: 2,
+      },
+      size: i18n.t("sizes.medium"),
+      speed: `6 ${i18n.t("general_labels.squares")}`,
+      proficiencies: [i18n.t("skills.perception")],
+      languages: [i18n.t("languages.common")],
+      general: [
+        {
+          title: i18n.t("racial_traits.lucky_footwork.title"),
+          value: i18n.t("racial_traits.lucky_footwork.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.rabbit_hop.title"),
+          value: i18n.t("racial_traits.rabbit_hop.description"),
+          description: true,
+        },
+      ],
+    },
+    bonuses: {
+      languages: {
+        choices: ["all"],
+        amount: 1,
+        selected: [],
+      },
     },
   },
 ];

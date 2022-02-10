@@ -290,6 +290,9 @@
     "daylight": {
       "name": "Daylight"
     },
+    "detect_magic": {
+      "name": "Detect Magic"
+    },
     "levitate": {
       "name": "Levitate"
     },
@@ -466,6 +469,14 @@
       "title": "Lucky",
       "description": "If you roll a 1 on any check, reroll your d20 and use the new roll."
     },
+    "lucky_footwork": {
+      "title": "Lucky Footwork",
+      "description": "If you fail a DEX check, roll 1d4 and add it to your total."
+    },
+    "magic_sight": {
+      "title": "Magic Sight",
+      "description": "You can cast Detect Magic with any spell slot."
+    },
     "martial_adept": {
       "title": "Martial Adept Feat",
       "description": "This feat allows special combat maneuvers."
@@ -478,6 +489,10 @@
     "pack_tactics": {
       "title": "Pack Tactics",
       "description": "Gain advantage on your attacks while allies are 1 square from you."
+    },
+    "rabbit_hop": {
+      "title": "Rabbit Hop",
+      "description": "While moving, roll 1d12 and move that many additional feet."
     },
     "relentless_endurance": {
       "title": "Relentless Endurance",
