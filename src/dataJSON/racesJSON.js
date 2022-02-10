@@ -596,7 +596,7 @@ const races = [
         charisma: 2,
       },
       size: i18n.t("sizes.medium"),
-      speed: `5 ${i18n.t("general_labels.squares")}`,
+      speed: `6 ${i18n.t("general_labels.squares")}`,
       languages: [i18n.t("languages.common"), i18n.t("languages.elvish")],
       advantages: [i18n.t("effects.charmed")],
       general: [
@@ -627,6 +627,38 @@ const races = [
         amount: 1,
         selected: [],
       },
+    },
+  },
+
+  {
+    id: 17,
+    name: i18n.t("races.half_orc"),
+    icon: "Half-Orc",
+    racialTraits: {
+      stats: {
+        strength: 2,
+        constitution: 1,
+      },
+      size: i18n.t("sizes.medium"),
+      speed: `6 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common"), i18n.t("languages.orc")],
+      advantages: [i18n.t("skills.intimidation")],
+      general: [
+        {
+          title: i18n.t("racial_traits.dark_vision"),
+          value: `12 ${i18n.t("general_labels.squares")}`,
+        },
+        {
+          title: i18n.t("racial_traits.relentless_endurance.title"),
+          value: i18n.t("racial_traits.relentless_endurance.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.savage_attacks.title"),
+          value: i18n.t("racial_traits.savage_attacks.description"),
+          description: true,
+        },
+      ],
     },
   },
 ];

@@ -379,6 +379,14 @@
     },
     "flight": "Flight",
     "hooves": "Hooves",
+    "relentless_endurance": {
+      "title": "Relentless Endurance",
+      "description": "Per Long Rest, drop to 1HP instead of 0HP."
+    },
+    "savage_attacks": {
+      "title": "Savage Attacks",
+      "description": "Roll one additional dice on a critical hit."
+    },
     "shape_changer": {
       "title": "Shape Changer",
       "description": "Change your shape and voice but not your size."
