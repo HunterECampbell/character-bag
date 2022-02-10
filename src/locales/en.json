@@ -305,6 +305,9 @@
     },
     "shape_water": {
       "name": "Shape Water"
+    },
+    "thaumaturgy": {
+      "name": "Thaumaturgy"
     }
   },
 

@@ -980,6 +980,31 @@ const races = [
       languages: [i18n.t("languages.common"), i18n.t("languages.sylvan")],
     },
   },
+
+  {
+    id: 29,
+    name: i18n.t("races.tiefling"),
+    icon: "Tiefling",
+    racialTraits: {
+      stats: {
+        charisma: 2,
+        intelligence: 1,
+      },
+      size: i18n.t("sizes.medium"),
+      speed: `6 ${i18n.t("general_labels.squares")}`,
+      resistances: [i18n.t("damage_types.fire")],
+      languages: [i18n.t("languages.common"), i18n.t("languages.infernal")],
+      // TODO: At 2nd level unlock (Spell: Hellish Rebuke)
+      // TODO: At 5th level unlock (Spell: Darkness)
+      spells: [{ id: null, name: i18n.t("spells.thaumaturgy.name") }], // TODO: Get ID (Spell: Thaumaturgy)
+      general: [
+        {
+          title: i18n.t("racial_traits.dark_vision"),
+          value: `12 ${i18n.t("general_labels.squares")}`,
+        },
+      ],
+    },
+  },
 ];
 
 export default races;
