@@ -217,11 +217,46 @@
 
   "proficiencies": {
     "battleaxe": "Battleaxe",
+    "blowgun": "Blowgun",
+    "club": "Club",
+    "dagger": "Dagger",
+    "dart": "Dart",
+    "flail": "Flail",
+    "glaive": "Glaive",
+    "greataxe": "Greataxe",
+    "greatclub": "Greatclub",
+    "greatsword": "Greatsword",
+    "halberd": "Halberd",
     "handaxe": "Handaxe",
+    "hand_crossbow": "Hand Crossbow",
+    "heavy_armor": "Heavy Armor",
+    "heavy_crossbow": "Heavy Crossbow",
+    "javelin": "Javelin",
+    "lance": "Lance",
+    "light_armor": "Light Armor",
+    "light_crossbow": "Light Crossbow",
     "light_hammer": "Light Hammer",
+    "longbow": "Longbow",
+    "longsword": "Longsword",
+    "mace": "Mace",
+    "maul": "Maul",
     "medium_armor": "Medium Armor",
+    "morningstar": "Morningstar",
+    "net": "Net",
+    "pike": "Pike",
+    "quarterstaff": "Quarterstaff",
+    "rapier": "Rapier",
+    "scimitar": "Scimitar",
     "shields": "Shields",
-    "warhammer": "Warhammer"
+    "shortbow": "Shortbow",
+    "shortsword": "Shortsword",
+    "sickle": "Sickle",
+    "sling": "Sling",
+    "spear": "Spear",
+    "trident": "Trident",
+    "warhammer": "Warhammer",
+    "war_pick": "War Pick",
+    "whip": "Whip"
   },
 
   "sizes": {
@@ -401,6 +436,14 @@
     "lucky": {
       "title": "Lucky",
       "description": "If you roll a 1 on any check, reroll your d20 and use the new roll."
+    },
+    "martial_adept": {
+      "title": "Martial Adept Feat",
+      "description": "This feat allows special combat maneuvers."
+    },
+    "military_genius": {
+      "title": "Military Genius",
+      "description": "Once per rest, on a missed attack, add your INT."
     },
     "relentless_endurance": {
       "title": "Relentless Endurance",

@@ -688,6 +688,47 @@ const races = [
       ],
     },
   },
+
+  {
+    id: 19,
+    name: i18n.t("races.hobgoblin"),
+    icon: "Hobgoblin",
+    racialTraits: {
+      stats: {
+        strength: 1,
+        constitution: 1,
+        intelligence: 1,
+      },
+      size: i18n.t("sizes.medium"),
+      speed: `6 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common"), i18n.t("languages.goblin")],
+      proficiencies: [i18n.t("proficiencies.light_armor")],
+      general: [
+        {
+          title: i18n.t("racial_traits.dark_vision"),
+          value: `12 ${i18n.t("general_labels.squares")}`,
+        },
+        // TODO: Add Martial Adept Feat Descriptions
+        {
+          title: i18n.t("racial_traits.martial_adept.title"),
+          value: i18n.t("racial_traits.martial_adept.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.military_genius.title"),
+          value: i18n.t("racial_traits.military_genius.description"),
+          description: true,
+        },
+      ],
+    },
+    bonuses: {
+      proficiencies: {
+        choices: ["all weapons"],
+        amount: 2,
+        selected: [],
+      },
+    },
+  },
 ];
 
 export default races;

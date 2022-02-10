@@ -268,6 +268,45 @@ export default {
         this.$t("stats.strength"),
         this.$t("stats.wisdom"),
       ],
+      availableWeaponProficiencies: [
+        this.$t("proficiencies.battleaxe"),
+        this.$t("proficiencies.blowgun"),
+        this.$t("proficiencies.club"),
+        this.$t("proficiencies.dagger"),
+        this.$t("proficiencies.dart"),
+        this.$t("proficiencies.flail"),
+        this.$t("proficiencies.glaive"),
+        this.$t("proficiencies.greataxe"),
+        this.$t("proficiencies.greatclub"),
+        this.$t("proficiencies.greatsword"),
+        this.$t("proficiencies.halberd"),
+        this.$t("proficiencies.handaxe"),
+        this.$t("proficiencies.hand_crossbow"),
+        this.$t("proficiencies.heavy_crossbow"),
+        this.$t("proficiencies.javelin"),
+        this.$t("proficiencies.lance"),
+        this.$t("proficiencies.light_crossbow"),
+        this.$t("proficiencies.light_hammer"),
+        this.$t("proficiencies.longbow"),
+        this.$t("proficiencies.longsword"),
+        this.$t("proficiencies.mace"),
+        this.$t("proficiencies.maul"),
+        this.$t("proficiencies.morningstar"),
+        this.$t("proficiencies.net"),
+        this.$t("proficiencies.pike"),
+        this.$t("proficiencies.quarterstaff"),
+        this.$t("proficiencies.rapier"),
+        this.$t("proficiencies.scimitar"),
+        this.$t("proficiencies.shortbow"),
+        this.$t("proficiencies.shortsword"),
+        this.$t("proficiencies.sickle"),
+        this.$t("proficiencies.sling"),
+        this.$t("proficiencies.spear"),
+        this.$t("proficiencies.trident"),
+        this.$t("proficiencies.warhammer"),
+        this.$t("proficiencies.war_pick"),
+        this.$t("proficiencies.whip"),
+      ],
       bonuses: {},
       skillUpdateCount: 0,
       statUpdateCount: 0,
@@ -290,7 +329,16 @@ export default {
       return choices;
     },
     proficiencies() {
-      return this.bonuses.proficiencies;
+      let choices = [];
+      if (this.bonuses.proficiencies) {
+        if (this.bonuses.proficiencies.choices[0] === "all weapons") {
+          // eslint-disable-next-line vue/no-side-effects-in-computed-properties
+          this.bonuses.proficiencies.choices =
+            this.availableWeaponProficiencies;
+        }
+        choices = this.bonuses.proficiencies;
+      }
+      return choices;
     },
     skills() {
       let choices = [];
@@ -367,7 +415,6 @@ export default {
       if (this.general && Object.entries(this.general).length > 0) {
         if (this.general.amount === 0) generalSelectionsAreValid = true;
       } else generalSelectionsAreValid = true;
-      console.log("here", this.skills);
 
       this.$emit(
         "allBonusesSelected",
