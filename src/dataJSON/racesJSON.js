@@ -790,6 +790,48 @@ const races = [
       ],
     },
   },
+
+  {
+    id: 22,
+    name: i18n.t("races.leonin"),
+    icon: "Leonin",
+    racialTraits: {
+      stats: {
+        constitution: 2,
+        strength: 1,
+      },
+      size: i18n.t("sizes.medium"),
+      speed: `7 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common")],
+      general: [
+        {
+          title: i18n.t("racial_traits.claws"),
+          value: `1d4 + ${i18n.t("stats.abbreviated.strength")}`,
+        },
+        {
+          title: i18n.t("racial_traits.dark_vision"),
+          value: `12 ${i18n.t("general_labels.squares")}`,
+        },
+        {
+          title: i18n.t("racial_traits.daunting_roar.title"),
+          value: i18n.t("racial_traits.daunting_roar.description"),
+          description: true,
+        },
+      ],
+    },
+    bonuses: {
+      skills: {
+        choices: [
+          i18n.t("skills.athletics"),
+          i18n.t("skills.intimidation"),
+          i18n.t("skills.perception"),
+          i18n.t("skills.survival"),
+        ],
+        amount: 1,
+        selected: [],
+      },
+    },
+  },
 ];
 
 export default races;

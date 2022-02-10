@@ -345,7 +345,7 @@
     "hobgoblin": "Hobgoblin",
     "human": "Human",
     "kobold": "Kobold",
-    "leonine": "Leonine",
+    "leonin": "Leonin",
     "lizardfolk": "Lizardfolk",
     "minotaur": "Minotaur",
     "orc": "Orc",
@@ -369,8 +369,13 @@
       "title": "Charge",
       "description": "Move 30ft. while attacking to gain a Bonus Action."
     },
+    "claws": "Claws",
     "dark_vision": "Dark Vision",
     "dark_vision_superior": "Superior Dark Vision",
+    "daunting_roar": {
+      "title": "Daunting Roar",
+      "description": "Per rest, enemies 2 squares away are frightened for 1 turn."
+    },
     "distract": {
       "title": "Distract",
       "description": "Per rest, this action distracts enemies and gives allies advantage."
