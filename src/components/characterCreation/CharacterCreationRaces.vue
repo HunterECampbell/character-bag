@@ -108,15 +108,9 @@ export default {
     return {
       bonusesAreValid: false,
       displayedRaceData: {},
-      races: [],
       selectedRace: {},
       showRaceData: false,
     };
-  },
-  created() {
-    this.races = racesJSON.map((race) => {
-      return { id: race.id, name: race.name, icon: race.icon };
-    });
   },
   methods: {
     closeModal() {
