@@ -79,7 +79,7 @@ describe("Character Bag Header Component", () => {
       name: "Ragnar the Wise",
       color: "jasper",
       class: "Barbarian",
-      race: "Leonine",
+      race: "Leonin",
     });
     await wrapper.vm.$nextTick();
 

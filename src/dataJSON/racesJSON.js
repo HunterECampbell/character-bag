@@ -2,9 +2,9 @@ import i18n from "@/i18n";
 
 // TODO:
 // ! Updated attacks that use "stats.abbreviated" (Import from class/stats?)  Have it say something like: "stats.abbreviated" || importedValue
-// ! Create links for spells?
 
 const races = [
+  // TODO: Add custom race as id 0
   {
     id: 1,
     name: i18n.t("races.aarakocra"),
