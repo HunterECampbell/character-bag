@@ -6,6 +6,10 @@ import i18n from "@/i18n";
 const races = [
   // TODO: Add custom race as id 0
   {
+    id: 0,
+  },
+
+  {
     id: 1,
     name: i18n.t("races.aarakocra"),
     icon: "Aarakocra",

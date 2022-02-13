@@ -9,6 +9,7 @@ import mdiVue from "mdi-vue/v2";
 import * as mdijs from "@mdi/js";
 import { LoaderPlugin } from "vue-google-login";
 
+// TODO: Rethink how to import mdi icons
 Vue.use(mdiVue, {
   icons: mdijs,
 });
