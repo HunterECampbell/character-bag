@@ -140,8 +140,6 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import "@/styles/index.scss";
-
 #header {
   display: flex;
   justify-content: space-between;

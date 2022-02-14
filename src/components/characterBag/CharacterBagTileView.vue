@@ -75,8 +75,6 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import "@/styles/index.scss";
-
 #character-bag-tile-view {
   max-height: 65%;
   padding: 0 32px;

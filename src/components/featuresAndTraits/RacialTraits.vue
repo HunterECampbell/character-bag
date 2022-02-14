@@ -195,8 +195,6 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import "@/styles/index.scss";
-
 .racial-traits-area {
   display: flex;
   justify-content: center;

@@ -177,8 +177,6 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import "@/styles/index.scss";
-
 #nav-menu-component {
   position: absolute;
   top: 0px;

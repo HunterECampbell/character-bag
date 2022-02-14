@@ -8,6 +8,4 @@ export default {
 };
 </script>
 
-<style lang="scss" scoped>
-@import "@/styles/index.scss";
-</style>
+<style lang="scss" scoped></style>

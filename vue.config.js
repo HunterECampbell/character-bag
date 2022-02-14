@@ -1,14 +1,4 @@
 module.exports = {
-  pluginOptions: {
-    i18n: {
-      locale: "en",
-      fallbackLocale: "en",
-      localeDir: "locales",
-      enableInSFC: true,
-      includeLocales: false,
-      enableBridge: true,
-    },
-  },
   chainWebpack: (config) => {
     config.module.rules.delete("svg");
   },
@@ -20,6 +10,23 @@ module.exports = {
           loader: "vue-svg-loader",
         },
       ],
+    },
+  },
+  css: {
+    loaderOptions: {
+      sass: {
+        data: `@import "@/styles/index.scss";`,
+      },
+    },
+  },
+  pluginOptions: {
+    i18n: {
+      locale: "en",
+      fallbackLocale: "en",
+      localeDir: "locales",
+      enableInSFC: true,
+      includeLocales: false,
+      enableBridge: true,
     },
   },
 };
