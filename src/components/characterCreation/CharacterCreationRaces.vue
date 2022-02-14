@@ -214,13 +214,16 @@ export default {
 
   #race-data-header-area {
     display: flex;
-    justify-content: center;
+    justify-content: flex-end;
     align-items: center;
+
+    .card-header {
+      width: 100%;
+      margin-right: -48px;
+    }
 
     .close-modal-button {
       align-self: flex-start;
-      position: absolute;
-      right: 16px;
     }
   }
 
