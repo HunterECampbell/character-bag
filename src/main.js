@@ -6,12 +6,12 @@ import axios from "axios";
 import i18n from "./i18n";
 import componentLoader from "./componentLoader";
 import mdiVue from "mdi-vue/v2";
-import * as mdijs from "@mdi/js";
+import mdiUsedIcons from "./assets/icons/mdiUsedIcons";
 import { LoaderPlugin } from "vue-google-login";
 
 // TODO: Rethink how to import mdi icons
 Vue.use(mdiVue, {
-  icons: mdijs,
+  icons: mdiUsedIcons,
 });
 Vue.use(LoaderPlugin, {
   client_id: process.env.VUE_APP_GOOGLE_CLIENT_ID,
