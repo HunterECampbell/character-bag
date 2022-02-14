@@ -17,50 +17,7 @@
         {{ $t("character_creation.races.modal.buttons.deselect_race") }}
       </button>
 
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-      <AarakocraRace />
-
-      <!-- <section id="race-cards-area">
+      <section id="race-cards-area">
         <button
           class="race-card card"
           :class="{ 'selected-race': selectedRace.id === race.id }"
@@ -75,10 +32,10 @@
           <p class="race-name">{{ race.name }}</p>
           <component class="race-icon" :is="race.icon" />
         </button>
-      </section> -->
+      </section>
     </section>
 
-    <!-- <div v-if="showRaceData" id="race-data-modal" class="modal">
+    <div v-if="showRaceData" id="race-data-modal" class="modal">
       <div id="race-data-card" class="card" v-on-clickaway="closeModal">
         <div id="race-data-header-area">
           <h1 id="race-data-header" class="card-header">
@@ -130,32 +87,36 @@
           </button>
         </div>
       </div>
-    </div> -->
+    </div>
   </div>
 </template>
 
 <script>
 import { mixin as clickaway } from "vue-clickaway";
-import AarakocraRace from "@/components/races/AarakocraRace.vue";
-// import racesJSON from "@/dataJSON/racesJSON";
-// import BonusSelections from "@/components/general/BonusSelections.vue";
-// import RacialTraits from "@/components/featuresAndTraits/RacialTraits.vue";
+import racesJSON from "@/dataJSON/racesJSON";
+import BonusSelections from "@/components/general/BonusSelections.vue";
+import RacialTraits from "@/components/featuresAndTraits/RacialTraits.vue";
 
 export default {
   name: "CharacterCreationRaces",
   mixins: [clickaway],
   components: {
-    AarakocraRace,
-    // BonusSelections,
-    // RacialTraits,
+    BonusSelections,
+    RacialTraits,
   },
   data() {
     return {
       bonusesAreValid: false,
       displayedRaceData: {},
+      races: [],
       selectedRace: {},
       showRaceData: false,
     };
+  },
+  created() {
+    this.races = racesJSON.map((race) => {
+      return { id: race.id, name: race.name, icon: race.icon };
+    });
   },
   methods: {
     closeModal() {
@@ -166,10 +127,10 @@ export default {
       this.selectedRace = {};
       this.closeModal();
     },
-    // openModalWithRaceData(race) {
-    //   this.displayedRaceData = racesJSON[race.id];
-    //   this.showRaceData = true;
-    // },
+    openModalWithRaceData(race) {
+      this.displayedRaceData = racesJSON[race.id];
+      this.showRaceData = true;
+    },
     selectRace() {
       this.selectedRace = this.displayedRaceData;
       this.closeModal();
