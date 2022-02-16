@@ -19,7 +19,7 @@
           :title="$t('header.buttons.titles.back')"
           @click="routeTo('CharacterBag')"
         >
-          <mdicon name="keyboard-backspace" />
+          <mdicon name="close" />
         </button>
 
         <p id="page-header">{{ currentPageTitle }}</p>

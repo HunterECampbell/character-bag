@@ -39,9 +39,6 @@ export default {
   components: {
     draggable,
   },
-  mounted() {
-    this.setAllElementBackgroundColors(".character-card");
-  },
   computed: {
     ...mapGetters("characters", ["characters", "dragging"]),
     charactersList: {
@@ -52,6 +49,9 @@ export default {
         this.setCharacters(payload);
       },
     },
+  },
+  mounted() {
+    this.setAllElementBackgroundColors(".character-card");
   },
   methods: {
     ...mapMutations("characters", ["setCharacters"]),
@@ -99,6 +99,8 @@ export default {
       justify-content: center;
       align-items: center;
       color: white;
+      z-index: 0;
+      position: relative;
       transition-duration: 0.3s;
       cursor: pointer;
 
