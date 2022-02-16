@@ -2,11 +2,50 @@ import i18n from "@/i18n";
 
 // TODO:
 // ! Updated attacks that use "stats.abbreviated" (Import from class/stats?)  Have it say something like: "stats.abbreviated" || importedValue
+// ! Check Racial Traits on the SRD
 
 const races = [
-  // TODO: Add custom race as id 0
   {
     id: 0,
+    name: i18n.t("races.custom"),
+    bonuses: {
+      sizes: {
+        choices: ["all"],
+        amount: 1,
+        selected: [],
+      },
+      speeds: {
+        choices: ["all"],
+        amount: 1,
+        selected: [],
+      },
+      stats: {
+        choices: ["all"],
+        amount: 4,
+        selected: {},
+      },
+      skills: {
+        choices: ["all"],
+        amount: 3,
+        selected: {},
+      },
+      // TODO: general Traits
+      proficiencies: {
+        choices: ["all"],
+        amount: 2,
+        selected: [],
+      },
+      resistances: {
+        choices: ["all"],
+        amount: 1,
+        selected: [],
+      },
+      languages: {
+        choices: ["all"],
+        amount: 3,
+        selected: [],
+      },
+    },
   },
 
   {

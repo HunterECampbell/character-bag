@@ -100,7 +100,10 @@
             "stat_plus": "Stat Plus Button",
             "stat_minus": "Stat Minus Button",
             "proficiency_bonus": "Proficiency Bonus Button",
-            "languages_bonus": "Language Bonus Button"
+            "languages_bonus": "Language Bonus Button",
+            "size_bonus": "Size Bonus Button",
+            "speed_bonus": "Speed Bonus Button",
+            "resistance_bonus": "Resistance Bonus Button"
           }
         }
       }
@@ -182,19 +185,22 @@
     "na": "N/A",
     "proficiency": "Proficiency",
     "proficiencies": "Proficiencies",
+    "resistance": "Resistance",
+    "resistances": "Resistances",
     "select_bonus": "Select Your Bonuses",
     "size": "Size",
+    "sizes": "Sizes",
     "skill": "Skill",
     "skills": "Skills",
     "speed": "Speed",
+    "speed_level": "Speed Level",
+    "speed_levels": "Speed Levels",
     "spells": "Spells",
     "square": "Square",
     "squares": "Squares",
     "stat": "Stat",
     "stats": "Stats",
-    "swimming_speed": "Swimming Speed",
-    "resistance": "Resistance",
-    "resistances": "Resistances"
+    "swimming_speed": "Swimming Speed"
   },
 
   "languages": {
@@ -260,80 +266,8 @@
     "whip": "Whip"
   },
 
-  "sizes": {
-    "tiny": "Tiny",
-    "small": "Small",
-    "medium": "Medium"
-  },
-
-  "skills": {
-    "acrobatics": "Acrobatics",
-    "animal_handling": "Animal Handling",
-    "arcana": "Arcana",
-    "athletics": "Athletics",
-    "deception": "Deception",
-    "history": "History",
-    "insight": "Insight",
-    "intimidation": "Intimidation",
-    "investigation": "Investigation",
-    "medicine": "Medicine",
-    "nature": "Nature",
-    "perception": "Perception",
-    "performance": "Performance",
-    "persuasion": "Persuasion",
-    "religion": "Religion",
-    "sleight_of_hand": "Sleight of Hand",
-    "stealth": "Stealth",
-    "survival": "Survival"
-  },
-
-  "spells": {
-    "daylight": {
-      "name": "Daylight"
-    },
-    "detect_magic": {
-      "name": "Detect Magic"
-    },
-    "fog_cloud": {
-      "name": "Fog Cloud"
-    },
-    "levitate": {
-      "name": "Levitate"
-    },
-    "pass_without_trace": {
-      "name": "Pass Without Trace"
-    },
-    "produce_flame": {
-      "name": "Produce Flame"
-    },
-    "shape_water": {
-      "name": "Shape Water"
-    },
-    "thaumaturgy": {
-      "name": "Thaumaturgy"
-    }
-  },
-
-  "stats": {
-    "armor_class": "Armor Class",
-    "charisma": "Charisma",
-    "constitution": "Constitution",
-    "dexterity": "Dexterity",
-    "intelligence": "Intelligence",
-    "strength": "Strength",
-    "wisdom": "Wisdom",
-    "abbreviated": {
-      "armor_class": "AC",
-      "charisma": "CHA",
-      "constitution": "CON",
-      "dexterity": "DEX",
-      "intelligence": "INT",
-      "strength": "STR",
-      "wisdom": "WIS"
-    }
-  },
-
   "races": {
+    "custom": "Custom",
     "aarakocra": "Aarakocra",
     "aasimar": "Aasimar",
     "bugbear": "Bugbear",
@@ -539,6 +473,82 @@
     "trance": {
       "title": "Trance",
       "description": "Mediate instead of sleep. Get 2x the amount of rest."
+    }
+  },
+
+  "sizes": {
+    "tiny": "Tiny",
+    "small": "Small",
+    "medium": "Medium",
+    "large": "Large",
+    "huge": "Huge",
+    "gargantuan": "Gargantuan"
+  },
+
+  "skills": {
+    "acrobatics": "Acrobatics",
+    "animal_handling": "Animal Handling",
+    "arcana": "Arcana",
+    "athletics": "Athletics",
+    "deception": "Deception",
+    "history": "History",
+    "insight": "Insight",
+    "intimidation": "Intimidation",
+    "investigation": "Investigation",
+    "medicine": "Medicine",
+    "nature": "Nature",
+    "perception": "Perception",
+    "performance": "Performance",
+    "persuasion": "Persuasion",
+    "religion": "Religion",
+    "sleight_of_hand": "Sleight of Hand",
+    "stealth": "Stealth",
+    "survival": "Survival"
+  },
+
+  "spells": {
+    "daylight": {
+      "name": "Daylight"
+    },
+    "detect_magic": {
+      "name": "Detect Magic"
+    },
+    "fog_cloud": {
+      "name": "Fog Cloud"
+    },
+    "levitate": {
+      "name": "Levitate"
+    },
+    "pass_without_trace": {
+      "name": "Pass Without Trace"
+    },
+    "produce_flame": {
+      "name": "Produce Flame"
+    },
+    "shape_water": {
+      "name": "Shape Water"
+    },
+    "thaumaturgy": {
+      "name": "Thaumaturgy"
+    }
+  },
+
+  "stats": {
+    "armor_class": "Armor Class",
+    "charisma": "Charisma",
+    "constitution": "Constitution",
+    "dexterity": "Dexterity",
+    "intelligence": "Intelligence",
+    "strength": "Strength",
+    "wisdom": "Wisdom",
+    "abbreviated": {
+      "armor_class": "AC",
+      "charisma": "CHA",
+      "constitution": "CON",
+      "dexterity": "DEX",
+      "intelligence": "INT",
+      "strength": "STR",
+      "wisdom": "WIS"
     }
   },
 

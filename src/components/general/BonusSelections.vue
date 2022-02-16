@@ -4,6 +4,65 @@
       {{ $t("general_labels.select_bonus") }}
     </h1>
 
+    <div class="bonus-section" v-if="sizes && sizes.choices">
+      <h1 class="card-subheader">
+        {{ $t("general_labels.choose") }}
+        {{ sizes.amount }}
+        {{
+          sizes.amount === 1
+            ? $t("general_labels.size")
+            : $t("general_labels.sizes")
+        }}
+      </h1>
+      <div class="bonus-item-area">
+        <button
+          class="bonus-item card"
+          :class="{ selected: bonuses.sizes.selected.includes(size) }"
+          v-for="(size, index) in sizes.choices"
+          :key="`size-bonus-${index}`"
+          :title="`${size} ${$t(
+            'character_creation.races.modal.buttons.titles.size_bonus'
+          )}`"
+          :disabled="
+            !bonuses.sizes.selected.includes(size) && bonuses.sizes.amount === 0
+          "
+          @click="updateSizeSelections(size)"
+        >
+          <p class="bonus-item-label">{{ size }}</p>
+        </button>
+      </div>
+    </div>
+
+    <div class="bonus-section" v-if="speeds && speeds.choices">
+      <h1 class="card-subheader">
+        {{ $t("general_labels.choose") }}
+        {{ speeds.amount }}
+        {{
+          speeds.amount === 1
+            ? $t("general_labels.speed_level")
+            : $t("general_labels.speed_levels")
+        }}
+      </h1>
+      <div class="bonus-item-area">
+        <button
+          class="bonus-item card"
+          :class="{ selected: bonuses.speeds.selected.includes(speed) }"
+          v-for="(speed, index) in speeds.choices"
+          :key="`speeds-bonus-${index}`"
+          :title="`${speed} ${$t(
+            'character_creation.races.modal.buttons.titles.speed_bonus'
+          )}`"
+          :disabled="
+            !bonuses.speeds.selected.includes(speed) &&
+            bonuses.speeds.amount === 0
+          "
+          @click="updateSpeedSelections(speed)"
+        >
+          <p class="bonus-item-label">{{ speed }}</p>
+        </button>
+      </div>
+    </div>
+
     <div class="bonus-section" v-if="stats && stats.choices">
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
@@ -143,6 +202,38 @@
       </div>
     </div>
 
+    <div class="bonus-section" v-if="resistances && resistances.choices">
+      <h1 class="card-subheader">
+        {{ $t("general_labels.choose") }}
+        {{ resistances.amount }}
+        {{
+          resistances.amount === 1
+            ? $t("general_labels.resistance")
+            : $t("general_labels.resistances")
+        }}
+      </h1>
+      <div class="bonus-item-area">
+        <button
+          class="bonus-item card"
+          :class="{
+            selected: bonuses.resistances.selected.includes(resistance),
+          }"
+          v-for="(resistance, index) in resistances.choices"
+          :key="`resistances-bonus-${index}`"
+          :title="`${resistance} ${$t(
+            'character_creation.races.modal.buttons.titles.resistance_bonus'
+          )}`"
+          :disabled="
+            !bonuses.resistances.selected.includes(resistance) &&
+            bonuses.resistances.amount === 0
+          "
+          @click="updateResistanceSelections(resistance)"
+        >
+          <p class="bonus-item-label">{{ resistance }}</p>
+        </button>
+      </div>
+    </div>
+
     <div class="bonus-section" v-if="languages && languages.choices">
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
@@ -222,6 +313,12 @@ export default {
   },
   data() {
     return {
+      availableArmorProficiencies: [
+        this.$t("proficiencies.light_armor"),
+        this.$t("proficiencies.medium_armor"),
+        this.$t("proficiencies.heavy_armor"),
+        this.$t("proficiencies.shields"),
+      ],
       availableLanguages: [
         this.$t("languages.abyssal"),
         this.$t("languages.celestial"),
@@ -239,6 +336,30 @@ export default {
         this.$t("languages.primordial"),
         this.$t("languages.sylvan"),
         this.$t("languages.undercommon"),
+      ],
+      availableResistances: [
+        this.$t("damage_types.bludgeoning"),
+        this.$t("damage_types.piercing"),
+        this.$t("damage_types.slashing"),
+        this.$t("damage_types.acid"),
+        this.$t("damage_types.cold"),
+        this.$t("damage_types.fire"),
+        this.$t("damage_types.force"),
+        this.$t("damage_types.lightning"),
+        this.$t("damage_types.magic"),
+        this.$t("damage_types.necrotic"),
+        this.$t("damage_types.poison"),
+        this.$t("damage_types.psychic"),
+        this.$t("damage_types.radiant"),
+        this.$t("damage_types.thunder"),
+      ],
+      availableSizes: [
+        this.$t("sizes.tiny"),
+        this.$t("sizes.small"),
+        this.$t("sizes.medium"),
+        this.$t("sizes.large"),
+        this.$t("sizes.huge"),
+        this.$t("sizes.gargantuan"),
       ],
       availableSkills: [
         this.$t("skills.acrobatics"),
@@ -259,6 +380,20 @@ export default {
         this.$t("skills.sleight_of_hand"),
         this.$t("skills.stealth"),
         this.$t("skills.survival"),
+      ],
+      availableSpeeds: [
+        `1 ${this.$t("general_labels.square")}`,
+        `2 ${this.$t("general_labels.squares")}`,
+        `3 ${this.$t("general_labels.squares")}`,
+        `4 ${this.$t("general_labels.squares")}`,
+        `5 ${this.$t("general_labels.squares")}`,
+        `6 ${this.$t("general_labels.squares")}`,
+        `7 ${this.$t("general_labels.squares")}`,
+        `8 ${this.$t("general_labels.squares")}`,
+        `9 ${this.$t("general_labels.squares")}`,
+        `10 ${this.$t("general_labels.squares")}`,
+        `11 ${this.$t("general_labels.squares")}`,
+        `12 ${this.$t("general_labels.squares")}`,
       ],
       availableStats: [
         this.$t("stats.charisma"),
@@ -331,12 +466,42 @@ export default {
     proficiencies() {
       let choices = [];
       if (this.bonuses.proficiencies) {
+        if (this.bonuses.proficiencies.choices[0] === "all") {
+          // eslint-disable-next-line vue/no-side-effects-in-computed-properties
+          this.bonuses.proficiencies.choices =
+            this.availableArmorProficiencies.concat(
+              this.availableWeaponProficiencies
+            );
+        }
+        choices = this.bonuses.proficiencies;
         if (this.bonuses.proficiencies.choices[0] === "all weapons") {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
           this.bonuses.proficiencies.choices =
             this.availableWeaponProficiencies;
         }
         choices = this.bonuses.proficiencies;
+      }
+      return choices;
+    },
+    resistances() {
+      let choices = [];
+      if (this.bonuses.resistances) {
+        if (this.bonuses.resistances.choices[0] === "all") {
+          // eslint-disable-next-line vue/no-side-effects-in-computed-properties
+          this.bonuses.resistances.choices = this.availableResistances;
+        }
+        choices = this.bonuses.resistances;
+      }
+      return choices;
+    },
+    sizes() {
+      let choices = [];
+      if (this.bonuses.sizes) {
+        if (this.bonuses.sizes.choices[0] === "all") {
+          // eslint-disable-next-line vue/no-side-effects-in-computed-properties
+          this.bonuses.sizes.choices = this.availableSizes;
+        }
+        choices = this.bonuses.sizes;
       }
       return choices;
     },
@@ -348,6 +513,17 @@ export default {
           this.bonuses.skills.choices = this.availableSkills;
         }
         choices = this.bonuses.skills;
+      }
+      return choices;
+    },
+    speeds() {
+      let choices = [];
+      if (this.bonuses.speeds) {
+        if (this.bonuses.speeds.choices[0] === "all") {
+          // eslint-disable-next-line vue/no-side-effects-in-computed-properties
+          this.bonuses.speeds.choices = this.availableSpeeds;
+        }
+        choices = this.bonuses.speeds;
       }
       return choices;
     },
@@ -390,11 +566,22 @@ export default {
   },
   methods: {
     checkIsValid() {
+      let sizesAreValid = false;
+      let speedsAreValid = false;
       let skillsAreValid = false;
       let statsAreValid = false;
       let proficienciesAreValid = false;
+      let resistancesAreValid = false;
       let languagesAreValid = false;
       let generalSelectionsAreValid = false;
+
+      if (this.sizes && Object.entries(this.sizes).length > 0) {
+        if (this.sizes.amount === 0) sizesAreValid = true;
+      } else sizesAreValid = true;
+
+      if (this.speeds && Object.entries(this.speeds).length > 0) {
+        if (this.speeds.amount === 0) speedsAreValid = true;
+      } else speedsAreValid = true;
 
       if (this.skills && Object.entries(this.skills).length > 0) {
         if (this.skills.amount === this.skillUpdateCount) skillsAreValid = true;
@@ -408,6 +595,10 @@ export default {
         if (this.proficiencies.amount === 0) proficienciesAreValid = true;
       } else proficienciesAreValid = true;
 
+      if (this.resistances && Object.entries(this.resistances).length > 0) {
+        if (this.resistances.amount === 0) resistancesAreValid = true;
+      } else resistancesAreValid = true;
+
       if (this.languages && Object.entries(this.languages).length > 0) {
         if (this.languages.amount === 0) languagesAreValid = true;
       } else languagesAreValid = true;
@@ -418,9 +609,12 @@ export default {
 
       this.$emit(
         "allBonusesSelected",
-        skillsAreValid &&
+        sizesAreValid &&
+          speedsAreValid &&
+          skillsAreValid &&
           statsAreValid &&
           proficienciesAreValid &&
+          resistancesAreValid &&
           languagesAreValid &&
           generalSelectionsAreValid
       );
@@ -489,6 +683,45 @@ export default {
       } else {
         this.bonuses.proficiencies.selected.push(proficiency);
         this.bonuses.proficiencies.amount--;
+      }
+      this.checkIsValid();
+    },
+    updateResistanceSelections(resistance) {
+      if (this.bonuses.resistances.selected.includes(resistance)) {
+        this.bonuses.resistances.selected.splice(
+          this.bonuses.resistances.selected.indexOf(resistance),
+          1
+        );
+        this.bonuses.resistances.amount++;
+      } else {
+        this.bonuses.resistances.selected.push(resistance);
+        this.bonuses.resistances.amount--;
+      }
+      this.checkIsValid();
+    },
+    updateSizeSelections(size) {
+      if (this.bonuses.sizes.selected.includes(size)) {
+        this.bonuses.sizes.selected.splice(
+          this.bonuses.sizes.selected.indexOf(size),
+          1
+        );
+        this.bonuses.sizes.amount++;
+      } else {
+        this.bonuses.sizes.selected.push(size);
+        this.bonuses.sizes.amount--;
+      }
+      this.checkIsValid();
+    },
+    updateSpeedSelections(speed) {
+      if (this.bonuses.speeds.selected.includes(speed)) {
+        this.bonuses.speeds.selected.splice(
+          this.bonuses.speeds.selected.indexOf(speed),
+          1
+        );
+        this.bonuses.speeds.amount++;
+      } else {
+        this.bonuses.speeds.selected.push(speed);
+        this.bonuses.speeds.amount--;
       }
       this.checkIsValid();
     },

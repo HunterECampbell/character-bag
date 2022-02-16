@@ -1,5 +1,5 @@
 <template>
-  <section class="racial-traits-area">
+  <section class="racial-traits-area" v-if="racialData.racialTraits">
     <div class="racial-trait card">
       <p class="racial-trait-title">{{ $t("general_labels.size") }}</p>
       <p class="racial-trait-value-number-string">

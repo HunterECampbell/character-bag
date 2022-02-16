@@ -6,7 +6,7 @@
       </h1>
 
       <button
-        v-if="selectedRace.id"
+        v-if="selectedRace.id || selectedRace.id === 0"
         id="deselect-character-button-top"
         class="red-button"
         :title="
@@ -20,17 +20,30 @@
       <section id="race-cards-area">
         <button
           class="race-card card"
-          :class="{ 'selected-race': selectedRace.id === race.id }"
+          :class="{
+            'selected-race':
+              selectedRace.id === race.id || selectedRace.id === 0,
+          }"
           :title="`${race.name} ${$t(
             'character_creation.races.buttons.titles.default'
           )}`"
           v-for="race in races"
           :key="race.id"
-          :disabled="selectedRace.id && selectedRace.id !== race.id"
+          :disabled="
+            (selectedRace.id || selectedRace.id === 0) &&
+            selectedRace.id !== race.id
+          "
           @click="openModalWithRaceData(race)"
         >
           <p class="race-name">{{ race.name }}</p>
-          <component class="race-icon" :is="race.icon" />
+          <component v-if="race.icon" class="race-icon" :is="race.icon" />
+          <mdicon
+            v-else
+            class="custom-icon"
+            name="help"
+            width="187px"
+            height="187px"
+          />
         </button>
       </section>
     </section>
@@ -188,6 +201,10 @@ export default {
 
         .race-icon {
           fill: var(--secondary-text-color);
+        }
+
+        .custom-icon {
+          color: var(--secondary-text-color);
         }
       }
 
