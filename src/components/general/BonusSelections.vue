@@ -1,7 +1,11 @@
 <template>
   <div class="bonus-selections">
     <h1 class="bonus-header card-header">
-      {{ $t("general_labels.select_bonus") }}
+      {{
+        racialData.id === 0
+          ? $t("general_labels.select_traits")
+          : $t("general_labels.select_bonus")
+      }}
     </h1>
 
     <div class="bonus-section" v-if="sizes && sizes.choices">
