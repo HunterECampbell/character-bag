@@ -85,6 +85,9 @@
         }
       },
       "modal": {
+        "inputs": {
+          "race_name": "Race Name"
+        },
         "buttons": {
           "select_race": "Select Race",
           "deselect_race": "Deselect Race",

@@ -1,5 +1,16 @@
 <template>
   <div class="bonus-selections">
+    <div v-if="racialData.id === 0" class="input-area">
+      <label for="custom-race-input">{{
+        $t("character_creation.races.modal.inputs.race_name")
+      }}</label>
+      <input
+        id="custom-race-input"
+        v-model="customRaceLabel"
+        @input="checkIsValid"
+      />
+    </div>
+
     <h1 class="bonus-header card-header">
       {{
         racialData.id === 0
@@ -447,6 +458,7 @@ export default {
         this.$t("proficiencies.whip"),
       ],
       bonuses: {},
+      customRaceLabel: "",
       skillUpdateCount: 0,
       statUpdateCount: 0,
       updateSkills: false,
@@ -578,6 +590,10 @@ export default {
       let resistancesAreValid = false;
       let languagesAreValid = false;
       let generalSelectionsAreValid = false;
+      let customRaceNameIsValid =
+        this.racialData.id === 0
+          ? this.racialData.id === 0 && this.customRaceLabel
+          : true;
 
       if (this.sizes && Object.entries(this.sizes).length > 0) {
         if (this.sizes.amount === 0) sizesAreValid = true;
@@ -620,7 +636,8 @@ export default {
           proficienciesAreValid &&
           resistancesAreValid &&
           languagesAreValid &&
-          generalSelectionsAreValid
+          generalSelectionsAreValid &&
+          customRaceNameIsValid
       );
     },
     decreaseSkillValue(skill) {
@@ -734,6 +751,11 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.input-area {
+  width: 90%;
+  padding: 0 32px;
+}
+
 .bonus-item-area {
   display: flex;
   flex-wrap: wrap;
@@ -841,6 +863,13 @@ export default {
       font-size: 18px;
       font-weight: normal;
     }
+  }
+}
+
+@media (max-width: $phone) {
+  .input-area {
+    width: 70%;
+    padding: 0 16px;
   }
 }
 </style>
