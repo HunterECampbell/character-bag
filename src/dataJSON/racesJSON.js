@@ -29,7 +29,11 @@ const races = [
         amount: 3,
         selected: {},
       },
-      // TODO: general Traits
+      generalTraits: {
+        choices: ["all"],
+        amount: 2,
+        selected: [],
+      },
       proficiencies: {
         choices: ["all"],
         amount: 2,
