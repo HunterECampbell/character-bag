@@ -35,7 +35,9 @@
           "
           @click="openModalWithRaceData(race)"
         >
-          <p class="race-name">{{ race.name }}</p>
+          <p class="race-name">
+            {{ race.name ? race.name : $t("races.custom") }}
+          </p>
           <component v-if="race.icon" class="race-icon" :is="race.icon" />
           <mdicon
             v-else
