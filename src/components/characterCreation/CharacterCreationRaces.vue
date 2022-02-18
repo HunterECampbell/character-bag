@@ -52,7 +52,11 @@
       <div id="race-data-card" class="card" v-on-clickaway="closeModal">
         <div id="race-data-header-area">
           <h1 id="race-data-header" class="card-header">
-            {{ displayedRaceData.name }}
+            {{
+              displayedRaceData.name
+                ? displayedRaceData.name
+                : $t("races.custom")
+            }}
           </h1>
 
           <button

@@ -2,11 +2,11 @@
   <div class="bonus-selections">
     <div v-if="racialData.id === 0" class="input-area">
       <label for="custom-race-input">{{
-        $t("character_creation.races.modal.inputs.race_name")
+        $t("character_creation.races.modal.inputs.race")
       }}</label>
       <input
         id="custom-race-input"
-        v-model="customRaceLabel"
+        v-model="racialData.name"
         @input="checkIsValid"
       />
     </div>
@@ -18,6 +18,50 @@
           : $t("general_labels.select_bonus")
       }}
     </h1>
+
+    <div class="bonus-section" v-if="generalTraits && generalTraits.choices">
+      <h1 class="card-subheader">
+        {{ $t("general_labels.choose") }}
+        {{ generalTraits.amount }}
+        {{
+          generalTraits.amount === 1
+            ? $t("general_labels.racial_trait")
+            : $t("general_labels.racial_traits")
+        }}
+      </h1>
+      <div class="bonus-item-area">
+        <button
+          class="bonus-item bonus-item-large card"
+          :class="{
+            selected: bonuses.generalTraits.selected.includes(generalTrait),
+          }"
+          v-for="(generalTrait, index) in generalTraits.choices"
+          :key="`general-trait-bonus-${index}`"
+          :title="`${generalTrait} ${$t(
+            'character_creation.races.modal.buttons.titles.general_traits_bonus'
+          )}`"
+          :disabled="
+            !bonuses.generalTraits.selected.includes(generalTrait) &&
+            bonuses.generalTraits.amount === 0
+          "
+          @click="updateGeneralTraitsSelections(generalTrait)"
+        >
+          <p class="general-trait-title">
+            {{
+              generalTrait.value
+                ? $t(`racial_traits.${generalTrait.trait}`)
+                : $t(`racial_traits.${generalTrait.trait}.title`)
+            }}
+          </p>
+          <p v-if="generalTrait.value" class="general-trait-value">
+            {{ generalTrait.value }}
+          </p>
+          <p v-else class="general-trait-description">
+            {{ $t(`racial_traits.${generalTrait.trait}.description`) }}
+          </p>
+        </button>
+      </div>
+    </div>
 
     <div class="bonus-section" v-if="sizes && sizes.choices">
       <h1 class="card-subheader">
@@ -356,8 +400,6 @@ export default {
         { trait: "equine_build" },
         { trait: "fey_ancestry" },
         { trait: "flight", value: `6 ${this.$t("general_labels.squares")}` },
-        { trait: "goring_rush" },
-        { trait: "halfling_nimbleness" },
         { trait: "hold_breath" },
         {
           trait: "hooves",
@@ -367,7 +409,6 @@ export default {
           trait: "horns",
           value: `1d6 + ${this.$t("stats.abbreviated.strength")}`,
         },
-        { trait: "hungry_jaws" },
         { trait: "lucky" },
         { trait: "lucky_footwork" },
         { trait: "magic_sight" },
@@ -380,12 +421,10 @@ export default {
           )}`,
         },
         { trait: "pack_tactics" },
-        { trait: "rabbit_hop" },
         { trait: "relentless_endurance" },
         { trait: "roar" },
         { trait: "savage_attacks" },
         { trait: "shape_changer" },
-        { trait: "shrink" },
         { trait: "sunlight_sensitivity" },
         { trait: "surprise_attack", value: "+2d6" },
         { trait: "swim", value: `6 ${this.$t("general_labels.squares")}` },
@@ -520,7 +559,6 @@ export default {
         this.$t("proficiencies.whip"),
       ],
       bonuses: {},
-      customRaceLabel: "",
       skillUpdateCount: 0,
       statUpdateCount: 0,
       updateSkills: false,
@@ -530,6 +568,16 @@ export default {
   computed: {
     general() {
       return this.bonuses.general;
+    },
+    generalTraits() {
+      let choices = [];
+      if (this.bonuses.generalTraits) {
+        if (this.bonuses.generalTraits.choices[0] === "all")
+          // eslint-disable-next-line vue/no-side-effects-in-computed-properties
+          this.bonuses.generalTraits.choices = this.availableGeneralTraits;
+        choices = this.bonuses.generalTraits;
+      }
+      return choices;
     },
     languages() {
       let choices = [];
@@ -651,10 +699,12 @@ export default {
       let proficienciesAreValid = false;
       let resistancesAreValid = false;
       let languagesAreValid = false;
+      let generalTraitsSelectionsAreValid = false;
       let generalSelectionsAreValid = false;
       let customRaceNameIsValid =
         this.racialData.id === 0
-          ? this.racialData.id === 0 && this.customRaceLabel
+          ? this.racialData.id === 0 &&
+            this.racialData.name !== this.$t("races.custom")
           : true;
 
       if (this.sizes && Object.entries(this.sizes).length > 0) {
@@ -685,6 +735,11 @@ export default {
         if (this.languages.amount === 0) languagesAreValid = true;
       } else languagesAreValid = true;
 
+      if (this.generalTraits && Object.entries(this.generalTraits).length > 0) {
+        if (this.generalTraits.amount === 0)
+          generalTraitsSelectionsAreValid = true;
+      } else generalTraitsSelectionsAreValid = true;
+
       if (this.general && Object.entries(this.general).length > 0) {
         if (this.general.amount === 0) generalSelectionsAreValid = true;
       } else generalSelectionsAreValid = true;
@@ -698,6 +753,7 @@ export default {
           proficienciesAreValid &&
           resistancesAreValid &&
           languagesAreValid &&
+          generalTraitsSelectionsAreValid &&
           generalSelectionsAreValid &&
           customRaceNameIsValid
       );
@@ -740,6 +796,19 @@ export default {
       } else {
         this.bonuses.general.selected.push(item);
         this.bonuses.general.amount--;
+      }
+      this.checkIsValid();
+    },
+    updateGeneralTraitsSelections(trait) {
+      if (this.bonuses.generalTraits.selected.includes(trait)) {
+        this.bonuses.generalTraits.selected.splice(
+          this.bonuses.generalTraits.selected.indexOf(trait),
+          1
+        );
+        this.bonuses.generalTraits.amount++;
+      } else {
+        this.bonuses.generalTraits.selected.push(trait);
+        this.bonuses.generalTraits.amount--;
       }
       this.checkIsValid();
     },
@@ -856,6 +925,11 @@ export default {
     border: solid 4px var(--secondary-color);
   }
 
+  .bonus-item-large {
+    height: 190px !important;
+    width: 190px !important;
+  }
+
   .bonus-item-counter {
     height: 150px;
     width: 150px;
@@ -925,6 +999,24 @@ export default {
       font-size: 18px;
       font-weight: normal;
     }
+  }
+
+  .general-trait-title {
+    font-size: 28px;
+    font-weight: normal;
+    margin-top: 0;
+    margin-bottom: 4px;
+  }
+  .general-trait-value {
+    font-size: 36px;
+    font-weight: normal;
+    margin: auto;
+  }
+  .general-trait-description {
+    font-size: 19px;
+    font-weight: normal;
+    margin: auto;
+    padding: 8px 0;
   }
 }
 

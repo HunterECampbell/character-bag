@@ -139,8 +139,6 @@
 </template>
 
 <script>
-import resizeTextForClassOfElements from "@/helperFunctions/resizeTextForClassOfElements";
-
 export default {
   name: "RacialTraits",
   props: {
@@ -186,11 +184,6 @@ export default {
         : [];
     },
   },
-  mounted() {
-    resizeTextForClassOfElements(
-      document.querySelectorAll(".racial-trait-value-text")
-    );
-  },
 };
 </script>
 
@@ -233,8 +226,8 @@ export default {
       text-align: left;
     }
     .racial-trait-value-text {
+      font-size: 19px;
       margin: auto;
-      max-height: 80%;
       padding: 8px 0;
     }
   }

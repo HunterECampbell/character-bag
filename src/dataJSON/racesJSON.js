@@ -7,7 +7,7 @@ import i18n from "@/i18n";
 const races = [
   {
     id: 0,
-    name: i18n.t("races.custom"),
+    name: "",
     bonuses: {
       sizes: {
         choices: ["all"],

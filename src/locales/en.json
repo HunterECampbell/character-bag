@@ -86,7 +86,7 @@
       },
       "modal": {
         "inputs": {
-          "race_name": "Race Name"
+          "race": "Race"
         },
         "buttons": {
           "select_race": "Select Race",
@@ -106,7 +106,8 @@
             "languages_bonus": "Language Bonus Button",
             "size_bonus": "Size Bonus Button",
             "speed_bonus": "Speed Bonus Button",
-            "resistance_bonus": "Resistance Bonus Button"
+            "resistance_bonus": "Resistance Bonus Button",
+            "general_traits_bonus": "Racial Trait Bonus Button"
           }
         }
       }
@@ -188,6 +189,8 @@
     "na": "N/A",
     "proficiency": "Proficiency",
     "proficiencies": "Proficiencies",
+    "racial_trait": "Racial Trait",
+    "racial_traits": "Racial Traits",
     "resistance": "Resistance",
     "resistances": "Resistances",
     "select_bonus": "Select Your Bonuses",
