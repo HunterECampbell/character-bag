@@ -24,7 +24,7 @@
         <p class="character-subheader">
           {{ character.race }} | {{ character.class }}
         </p>
-        <component :is="character.race" />
+        <component :is="character.icon" />
       </button>
     </draggable>
   </div>

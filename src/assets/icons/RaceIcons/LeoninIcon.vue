@@ -81,6 +81,6 @@
 
 <script>
 export default {
-  name: "Leonine",
+  name: "Leonin",
 };
 </script>

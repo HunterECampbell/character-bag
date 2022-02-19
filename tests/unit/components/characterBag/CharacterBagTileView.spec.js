@@ -17,25 +17,28 @@ describe("Character Bag Tile View Component", () => {
     state = {
       characters: [
         {
-          uuid: "1",
+          id: "aarakocra",
           name: "Ragnar the Wise",
           color: "jasper",
           class: "Barbarian",
           race: "Aarakocra",
+          icon: "AarakocraIcon",
         },
         {
-          uuid: "2",
+          id: "dragonborn",
           name: "Pickle Dragoo",
           color: "ruby",
           class: "Sorcerer",
           race: "Dragonborn",
+          icon: "DragonbornIcon",
         },
         {
-          uuid: "3",
+          id: "dwarf",
           name: "Pickle Dragoo",
           color: "amber",
           class: "Sorcerer",
           race: "Dwarf",
+          icon: "DwarfIcon",
         },
       ],
       dragging: false,
@@ -75,7 +78,7 @@ describe("Character Bag Tile View Component", () => {
       },
       localVue,
       store,
-      stubs: ["Aarakocra", "Dragonborn", "Dwarf"],
+      stubs: ["AarakocraIcon", "DragonbornIcon", "DwarfIcon"],
     });
   });
 

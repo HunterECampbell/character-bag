@@ -1,5 +1,7 @@
 import i18n from "@/i18n";
 
+i18n.silentTranslationWarn = true;
+
 // TODO:
 // ! Updated attacks that use "stats.abbreviated" (Import from class/stats?)  Have it say something like: "stats.abbreviated" || importedValue
 // ! Check Racial Traits on the SRD
@@ -55,7 +57,7 @@ const races = [
   {
     id: "aarakocra",
     name: i18n.t("races.aarakocra"),
-    icon: "Aarakocra",
+    icon: "AarakocraIcon",
     racialTraits: {
       stats: {
         dexterity: 2,
@@ -80,7 +82,7 @@ const races = [
   {
     id: "aasimar",
     name: i18n.t("races.aasimar"),
-    icon: "Aasimar",
+    icon: "AasimarIcon",
     racialTraits: {
       stats: {
         charisma: 2,
@@ -125,7 +127,7 @@ const races = [
   {
     id: "bugbear",
     name: i18n.t("races.bugbear"),
-    icon: "Bugbear",
+    icon: "BugbearIcon",
     racialTraits: {
       stats: {
         dexterity: 1,
@@ -156,7 +158,7 @@ const races = [
   {
     id: "centaur",
     name: i18n.t("races.centaur"),
-    icon: "Centaur",
+    icon: "CentaurIcon",
     racialTraits: {
       stats: {
         strength: 2,
@@ -205,7 +207,7 @@ const races = [
   {
     id: "changeling",
     name: i18n.t("races.changeling"),
-    icon: "Changeling",
+    icon: "ChangelingIcon",
     racialTraits: {
       stats: {
         charisma: 2,
@@ -238,7 +240,7 @@ const races = [
   {
     id: "dragonborn",
     name: i18n.t("races.dragonborn"),
-    icon: "Dragonborn",
+    icon: "DragonbornIcon",
     racialTraits: {
       stats: {
         charisma: 1,
@@ -314,7 +316,7 @@ const races = [
   {
     id: "dwarf",
     name: i18n.t("races.dwarf"),
-    icon: "Dwarf",
+    icon: "DwarfIcon",
     racialTraits: {
       stats: {
         constitution: 2,
@@ -352,7 +354,7 @@ const races = [
   {
     id: "elf",
     name: i18n.t("races.elf"),
-    icon: "Elf",
+    icon: "ElfIcon",
     racialTraits: {
       stats: {
         dexterity: 2,
@@ -380,7 +382,7 @@ const races = [
   {
     id: "fairy",
     name: i18n.t("races.fairy"),
-    icon: "Fairy",
+    icon: "FairyIcon",
     racialTraits: {
       stats: {
         dexterity: 2,
@@ -422,7 +424,7 @@ const races = [
   {
     id: "genasi_air",
     name: i18n.t("races.genasi_air"),
-    icon: "Genasi",
+    icon: "GenasiIcon",
     racialTraits: {
       stats: {
         constitution: 2,
@@ -445,7 +447,7 @@ const races = [
   {
     id: "genasi_earth",
     name: i18n.t("races.genasi_earth"),
-    icon: "Genasi",
+    icon: "GenasiIcon",
     racialTraits: {
       stats: {
         constitution: 2,
@@ -468,7 +470,7 @@ const races = [
   {
     id: "genasi_fire",
     name: i18n.t("races.genasi_fire"),
-    icon: "Genasi",
+    icon: "GenasiIcon",
     racialTraits: {
       stats: {
         constitution: 2,
@@ -492,7 +494,7 @@ const races = [
   {
     id: "genasi_water",
     name: i18n.t("races.genasi_water"),
-    icon: "Genasi",
+    icon: "GenasiIcon",
     racialTraits: {
       stats: {
         constitution: 2,
@@ -521,7 +523,7 @@ const races = [
   {
     id: "gnome",
     name: i18n.t("races.gnome"),
-    icon: "Gnome",
+    icon: "GnomeIcon",
     racialTraits: {
       stats: {
         intelligence: 2,
@@ -546,7 +548,7 @@ const races = [
   {
     id: "goblin",
     name: i18n.t("races.goblin"),
-    icon: "Goblin",
+    icon: "GoblinIcon",
     racialTraits: {
       // TODO: Update AC (11 plus DEX)
       stats: {
@@ -571,7 +573,7 @@ const races = [
   {
     id: "half_elf",
     name: i18n.t("races.half_elf"),
-    icon: "Half-Elf",
+    icon: "HalfElfIcon",
     racialTraits: {
       stats: {
         charisma: 2,
@@ -614,7 +616,7 @@ const races = [
   {
     id: "half_orc",
     name: i18n.t("races.half_orc"),
-    icon: "Half-Orc",
+    icon: "HalfOrcIcon",
     racialTraits: {
       stats: {
         constitution: 1,
@@ -646,7 +648,7 @@ const races = [
   {
     id: "halfling",
     name: i18n.t("races.halfling"),
-    icon: "Halfling",
+    icon: "HalflingIcon",
     racialTraits: {
       stats: {
         dexterity: 2,
@@ -673,7 +675,7 @@ const races = [
   {
     id: "hobgoblin",
     name: i18n.t("races.hobgoblin"),
-    icon: "Hobgoblin",
+    icon: "HobgoblinIcon",
     racialTraits: {
       stats: {
         constitution: 1,
@@ -714,7 +716,7 @@ const races = [
   {
     id: "human",
     name: i18n.t("races.human"),
-    icon: "Human",
+    icon: "HumanIcon",
     racialTraits: {
       stats: {
         charisma: 1,
@@ -740,7 +742,7 @@ const races = [
   {
     id: "kobold",
     name: i18n.t("races.kobold"),
-    icon: "Kobold",
+    icon: "KoboldIcon",
     racialTraits: {
       stats: {
         dexterity: 2,
@@ -775,7 +777,7 @@ const races = [
   {
     id: "leonin",
     name: i18n.t("races.leonin"),
-    icon: "Leonin",
+    icon: "LeoninIcon",
     racialTraits: {
       stats: {
         constitution: 2,
@@ -817,7 +819,7 @@ const races = [
   {
     id: "lizardfolk",
     name: i18n.t("races.lizardfolk"),
-    icon: "Lizardfolk",
+    icon: "LizardfolkIcon",
     racialTraits: {
       stats: {
         constitution: 2,
@@ -871,7 +873,7 @@ const races = [
   {
     id: "minotaur",
     name: i18n.t("races.minotaur"),
-    icon: "Minotaur",
+    icon: "MinotaurIcon",
     racialTraits: {
       stats: {
         constitution: 1,
@@ -909,7 +911,7 @@ const races = [
   {
     id: "orc",
     name: i18n.t("races.orc"),
-    icon: "Orc",
+    icon: "OrcIcon",
     racialTraits: {
       stats: {
         constitution: 1,
@@ -941,7 +943,7 @@ const races = [
   {
     id: "owlfolk",
     name: i18n.t("races.owlfolk"),
-    icon: "Owlfolk",
+    icon: "OwlfolkIcon",
     racialTraits: {
       stats: {
         intelligence: 1,
@@ -980,7 +982,7 @@ const races = [
   {
     id: "rabbitfolk",
     name: i18n.t("races.rabbitfolk"),
-    icon: "Rabbitfolk",
+    icon: "RabbitfolkIcon",
     racialTraits: {
       stats: {
         charisma: 1,
@@ -1015,7 +1017,7 @@ const races = [
   {
     id: "satyr",
     name: i18n.t("races.satyr"),
-    icon: "Satyr",
+    icon: "SatyrIcon",
     racialTraits: {
       stats: {
         charisma: 1,
@@ -1031,7 +1033,7 @@ const races = [
   {
     id: "tiefling",
     name: i18n.t("races.tiefling"),
-    icon: "Tiefling",
+    icon: "TieflingIcon",
     racialTraits: {
       stats: {
         charisma: 2,
@@ -1056,7 +1058,7 @@ const races = [
   {
     id: "triton",
     name: i18n.t("races.triton"),
-    icon: "Triton",
+    icon: "TritonIcon",
     racialTraits: {
       stats: {
         charisma: 1,

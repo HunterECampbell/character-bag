@@ -45,7 +45,7 @@ exports[`Header Component Snapshot - Character Creation Page 1`] = `
   <header id="header">
     <div id="header-left">
       <!----> <button id="back-button" title="header.buttons.titles.back" class="icon-button">
-        <mdicon-stub name="keyboard-backspace"></mdicon-stub>
+        <mdicon-stub name="close"></mdicon-stub>
       </button>
       <p id="page-header">page_titles.character_creation</p>
     </div>

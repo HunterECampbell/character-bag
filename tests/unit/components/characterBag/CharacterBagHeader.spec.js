@@ -47,18 +47,20 @@ describe("Character Bag Header Component", () => {
   it("Snapshot - Dragging", async () => {
     state.dragging = true;
     state.characters.push({
-      uuid: "1",
+      id: "leonin",
       name: "Ragnar the Wise",
       color: "jasper",
       class: "Barbarian",
-      race: "Leonine",
+      race: "Leonin",
+      icon: "LeoninIcon",
     });
     state.characters.push({
-      uuid: "2",
+      id: "leonin",
       name: "Ragnar the Wise",
       color: "jasper",
       class: "Barbarian",
-      race: "Leonine",
+      race: "Leonin",
+      icon: "LeoninIcon",
     });
     await wrapper.vm.$nextTick();
     expect(wrapper).toMatchSnapshot();
@@ -68,18 +70,20 @@ describe("Character Bag Header Component", () => {
 
   it("Dragging - Toggles Dragging", async () => {
     state.characters.push({
-      uuid: "1",
-      name: "Ragnar the Wise",
-      color: "jasper",
-      class: "Barbarian",
-      race: "Leonine",
-    });
-    state.characters.push({
-      uuid: "2",
+      id: "leonin",
       name: "Ragnar the Wise",
       color: "jasper",
       class: "Barbarian",
       race: "Leonin",
+      icon: "LeoninIcon",
+    });
+    state.characters.push({
+      id: "leonin",
+      name: "Ragnar the Wise",
+      color: "jasper",
+      class: "Barbarian",
+      race: "Leonin",
+      icon: "LeoninIcon",
     });
     await wrapper.vm.$nextTick();
 
