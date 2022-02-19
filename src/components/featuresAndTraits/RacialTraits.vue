@@ -13,7 +13,9 @@
       :key="`stats-${index}`"
     >
       <p class="racial-trait-title">{{ $t(`stats.${stat[0]}`) }}</p>
-      <p class="racial-trait-value-number">+{{ stat[1] }}</p>
+      <p class="racial-trait-value-number">
+        {{ stat[1] > 0 ? "+" : "" }}{{ stat[1] }}
+      </p>
     </div>
 
     <div
@@ -198,8 +200,8 @@ export default {
     flex-direction: column;
     text-align: center;
     background: var(--primary-color-transparent);
-    height: 150px;
-    width: 150px;
+    height: 175px;
+    width: 175px;
     margin: 16px;
 
     .racial-trait-title {

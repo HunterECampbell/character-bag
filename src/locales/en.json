@@ -382,13 +382,29 @@
       "title": "Earth Walk",
       "description": "Unaffected by difficult terrain over earth or stone."
     },
+    "elusive": {
+      "title": "Elusive",
+      "description": "Use a bonus action to Dodge or Disengage."
+    },
     "emissary_of_the_sea": {
       "title": "Emissary of the Sea",
       "description": "You can speak to beasts that breath water."
     },
+    "enchantment_resistant": {
+      "title": "Enchantment Resistance",
+      "description": "Add your proficiency bonus when resisting behavior altering magic."
+    },
     "equine_build": {
       "title": "Equine Build",
       "description": "2x Carry Weight.  4x Slower when Climbing."
+    },
+    "fairy_gear": {
+      "title": "Fairy Gear",
+      "description": "You can only use appropriately sized gear.  Thrown items have half the range."
+    },
+    "fairy_weapons": {
+      "title": "Fairy Weapons",
+      "description": "You can only use Light Weapons with both hands.  You can also use shortbows at 1d4 damage."
     },
     "fey": {
       "title": "Fey",
@@ -399,6 +415,10 @@
       "description": "Magic can't put you to sleep."
     },
     "flight": "Flight",
+    "fragile": {
+      "title": "Fragile",
+      "description": "Your HP maximum reduces by 1 every level you gain."
+    },
     "goring_rush": {
       "title": "Goring Rush",
       "description": "If you dash and move 4 squares, bonus attack with your horns."
@@ -493,6 +513,14 @@
       "description": "Hold your breath indefinitely while not incapacitated."
     },
     "talons": "Talons",
+    "tinkle_of_bells": {
+      "title": "Tinkle of Bells",
+      "description": "Alter your voice so only Fey and those you choose can understand you.  Otherwise, sound like tinkling bells."
+    },
+    "tiny_trickster": {
+      "title": "Tiny Trickster",
+      "description": "Attempt to hide when obscured.  You can also move through a larger creature's space."
+    },
     "trance": {
       "title": "Trance",
       "description": "Mediate instead of sleep. Get 2x the amount of rest."

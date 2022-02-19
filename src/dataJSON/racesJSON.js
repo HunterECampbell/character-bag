@@ -239,13 +239,18 @@ const races = [
     icon: "DragonbornIcon",
     racialTraits: {
       stats: {
-        charisma: 1,
         strength: 2,
       },
       size: i18n.t("sizes.medium"),
       speed: `6 ${i18n.t("general_labels.squares")}`,
       languages: [i18n.t("languages.common"), i18n.t("languages.draconic")],
       resistances: [i18n.t("racial_traits.draconic_ancestry.resistance")], // TODO: Figure out a way to display this after their draconic ancestry selection
+      general: [
+        {
+          title: i18n.t("racial_traits.dark_vision"),
+          value: `12 ${i18n.t("general_labels.squares")}`,
+        },
+      ],
     },
     bonuses: {
       general: {
@@ -381,36 +386,53 @@ const races = [
     icon: "FairyIcon",
     racialTraits: {
       stats: {
-        dexterity: 2,
+        charisma: 2,
+        dexterity: 4,
+        strength: -6,
       },
       size: i18n.t("sizes.tiny"),
-      speed: `2 ${i18n.t("general_labels.squares")}`,
-      languages: [
-        i18n.t("languages.common"),
-        i18n.t("languages.elvish"),
-        i18n.t("languages.sylvan"),
-      ],
-      advantages: [i18n.t("effects.charmed")],
-      disadvantages: [i18n.t("skills.athletics")],
-      proficiencies: [i18n.t("skills.sleight_of_hand")],
-      // TODO: Add invisibility spell at 3rd level
+      speed: `4 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common"), i18n.t("languages.sylvan")],
+      disadvantages: [i18n.t("stats.strength")],
+      proficiencies: [i18n.t("skills.perception"), i18n.t("skills.stealth")],
       general: [
         {
-          title: i18n.t("racial_traits.dark_vision"),
-          value: `12 ${i18n.t("general_labels.squares")}`,
+          title: i18n.t("racial_traits.elusive.title"),
+          value: i18n.t("racial_traits.elusive.description"),
+          description: true,
         },
         {
-          title: i18n.t("racial_traits.fey_ancestry.title"),
-          value: i18n.t("racial_traits.fey_ancestry.description"),
+          title: i18n.t("racial_traits.enchantment_resistant.title"),
+          value: i18n.t("racial_traits.enchantment_resistant.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.fairy_gear.title"),
+          value: i18n.t("racial_traits.fairy_gear.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.fairy_weapons.title"),
+          value: i18n.t("racial_traits.fairy_weapons.description"),
           description: true,
         },
         {
           title: i18n.t("racial_traits.flight"),
-          value: `6 ${i18n.t("general_labels.squares")}`,
+          value: `8 ${i18n.t("general_labels.squares")}`,
         },
         {
-          title: i18n.t("racial_traits.shrink.title"),
-          value: i18n.t("racial_traits.shrink.description"),
+          title: i18n.t("racial_traits.fragile.title"),
+          value: i18n.t("racial_traits.fragile.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.tinkle_of_bells.title"),
+          value: i18n.t("racial_traits.tinkle_of_bells.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.tiny_trickster.title"),
+          value: i18n.t("racial_traits.tiny_trickster.description"),
           description: true,
         },
       ],
