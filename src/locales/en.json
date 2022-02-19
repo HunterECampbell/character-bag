@@ -390,6 +390,10 @@
       "title": "Equine Build",
       "description": "2x Carry Weight.  4x Slower when Climbing."
     },
+    "fey": {
+      "title": "Fey",
+      "description": "You are Fey, rather than Humanoid."
+    },
     "fey_ancestry": {
       "title": "Fey Ancestry",
       "description": "Magic can't put you to sleep."
@@ -417,6 +421,10 @@
       "title": "Hungry Jaws",
       "description": "Once per rest, your bite heals you as much as your CON bonus."
     },
+    "long_limbed": {
+      "title": "Long Limbed",
+      "description": "Your reach is +1 square."
+    },
     "lucky": {
       "title": "Lucky",
       "description": "If you roll a 1 on any check, reroll your d20 and use the new roll."
@@ -442,9 +450,17 @@
       "title": "Pack Tactics",
       "description": "Gain advantage on your attacks while allies are 1 square from you."
     },
+    "powerful_build": {
+      "title": "Powerful Build",
+      "description": "You count as one size larger when determining your carrying capacity."
+    },
     "rabbit_hop": {
       "title": "Rabbit Hop",
       "description": "While moving, roll 1d12 and move that many additional feet."
+    },
+    "radiant_flux": {
+      "title": "Radiant Flux",
+      "description": "Add your proficiency bonus to your healing."
     },
     "relentless_endurance": {
       "title": "Relentless Endurance",

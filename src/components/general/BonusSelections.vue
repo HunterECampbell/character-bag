@@ -582,9 +582,16 @@ export default {
     languages() {
       let choices = [];
       if (this.bonuses.languages) {
-        if (this.bonuses.languages.choices[0] === "all")
+        if (this.bonuses.languages.choices[0] === "all") {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-          this.bonuses.languages.choices = this.availableLanguages;
+          this.bonuses.languages.choices = this.racialData.racialTraits
+            ?.languages
+            ? this.availableLanguages.filter(
+                (language) =>
+                  !this.racialData.racialTraits.languages.includes(language)
+              )
+            : this.availableLanguages;
+        }
         choices = this.bonuses.languages;
       }
       return choices;
@@ -594,16 +601,32 @@ export default {
       if (this.bonuses.proficiencies) {
         if (this.bonuses.proficiencies.choices[0] === "all") {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-          this.bonuses.proficiencies.choices =
-            this.availableArmorProficiencies.concat(
-              this.availableWeaponProficiencies
-            );
+          this.bonuses.proficiencies.choices = this.racialData.racialTraits
+            ?.proficiencies
+            ? this.availableArmorProficiencies
+                .concat(this.availableWeaponProficiencies)
+                .filter(
+                  (proficiency) =>
+                    !this.racialData.racialTraits.proficiencies.includes(
+                      proficiency
+                    )
+                )
+            : this.availableArmorProficiencies.concat(
+                this.availableWeaponProficiencies
+              );
         }
         choices = this.bonuses.proficiencies;
         if (this.bonuses.proficiencies.choices[0] === "all weapons") {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-          this.bonuses.proficiencies.choices =
-            this.availableWeaponProficiencies;
+          this.bonuses.proficiencies.choices = this.racialData.racialTraits
+            ?.proficiencies
+            ? this.availableWeaponProficiencies.filter(
+                (proficiency) =>
+                  !this.racialData.racialTraits.proficiencies.includes(
+                    proficiency
+                  )
+              )
+            : this.availableWeaponProficiencies;
         }
         choices = this.bonuses.proficiencies;
       }
@@ -614,7 +637,13 @@ export default {
       if (this.bonuses.resistances) {
         if (this.bonuses.resistances.choices[0] === "all") {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-          this.bonuses.resistances.choices = this.availableResistances;
+          this.bonuses.resistances.choices = this.racialData.racialTraits
+            ?.resistances
+            ? this.availableResistances.filter(
+                (resistance) =>
+                  !this.racialData.racialTraits.resistances.includes(resistance)
+              )
+            : this.availableResistances;
         }
         choices = this.bonuses.resistances;
       }

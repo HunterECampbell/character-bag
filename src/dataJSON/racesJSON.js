@@ -85,20 +85,11 @@ const races = [
     icon: "AasimarIcon",
     racialTraits: {
       stats: {
-        charisma: 2,
-        wisdom: 2,
+        charisma: 1,
+        wisdom: 1,
       },
-      skills: {
-        perception: 2,
-      },
-      languages: [i18n.t("languages.common"), i18n.t("languages.celestial")],
-      resistances: [
-        i18n.t("damage_types.acid"),
-        i18n.t("damage_types.cold"),
-        i18n.t("damage_types.lightning"),
-        i18n.t("damage_types.thunder"),
-      ],
-      spells: [{ id: null, name: i18n.t("spells.daylight.name") }], // TODO: Get ID (Spell: Daylight)
+      languages: [i18n.t("languages.common")],
+      resistances: [i18n.t("damage_types.radiant")],
       size: i18n.t("sizes.medium"),
       speed: `6 ${i18n.t("general_labels.squares")}`,
       general: [
@@ -106,18 +97,16 @@ const races = [
           title: i18n.t("racial_traits.dark_vision"),
           value: `12 ${i18n.t("general_labels.squares")}`,
         },
+        {
+          title: i18n.t("racial_traits.radiant_flux.title"),
+          value: i18n.t("racial_traits.radiant_flux.description"),
+          description: true,
+        },
       ],
     },
     bonuses: {
       languages: {
-        choices: [
-          i18n.t("languages.draconic"),
-          i18n.t("languages.dwarvish"),
-          i18n.t("languages.elvish"),
-          i18n.t("languages.gnomish"),
-          i18n.t("languages.halfling"),
-          i18n.t("languages.sylvan"),
-        ],
+        choices: ["all"],
         amount: 1,
         selected: [],
       },
@@ -136,19 +125,21 @@ const races = [
       size: i18n.t("sizes.medium"),
       speed: `6 ${i18n.t("general_labels.squares")}`,
       languages: [i18n.t("languages.common"), i18n.t("languages.goblin")],
-      proficiencies: [
-        i18n.t("proficiencies.medium_armor"),
-        i18n.t("proficiencies.shields"),
-      ],
+      proficiencies: [i18n.t("skills.stealth")],
       general: [
-        {
-          title: i18n.t("racial_traits.brute_force.title"),
-          value: i18n.t("racial_traits.brute_force.description"),
-          description: true,
-        },
         {
           title: i18n.t("racial_traits.dark_vision"),
           value: `12 ${i18n.t("general_labels.squares")}`,
+        },
+        {
+          title: i18n.t("racial_traits.long_limbed.title"),
+          value: i18n.t("racial_traits.long_limbed.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.powerful_build.title"),
+          value: i18n.t("racial_traits.powerful_build.description"),
+          description: true,
         },
         { title: i18n.t("racial_traits.surprise_attack"), value: "+2d6" },
       ],
@@ -167,7 +158,6 @@ const races = [
       size: i18n.t("sizes.medium"),
       speed: `8 ${i18n.t("general_labels.squares")}`,
       languages: [i18n.t("languages.common"), i18n.t("languages.sylvan")],
-      advantages: [i18n.t("effects.charmed")],
       general: [
         {
           title: i18n.t("racial_traits.charge.title"),
@@ -180,8 +170,8 @@ const races = [
           description: true,
         },
         {
-          title: i18n.t("racial_traits.fey_ancestry.title"),
-          value: i18n.t("racial_traits.fey_ancestry.description"),
+          title: i18n.t("racial_traits.fey.title"),
+          value: i18n.t("racial_traits.fey.description"),
           description: true,
         },
         {
@@ -211,11 +201,22 @@ const races = [
     racialTraits: {
       stats: {
         charisma: 2,
+        dexterity: 1,
       },
       size: i18n.t("sizes.medium"),
       speed: `6 ${i18n.t("general_labels.squares")}`,
       languages: [i18n.t("languages.common")],
+      advantages: [i18n.t("effects.charmed")],
       general: [
+        {
+          title: i18n.t("racial_traits.dark_vision"),
+          value: `12 ${i18n.t("general_labels.squares")}`,
+        },
+        {
+          title: i18n.t("racial_traits.fey_ancestry.title"),
+          value: i18n.t("racial_traits.fey_ancestry.description"),
+          description: true,
+        },
         {
           title: i18n.t("racial_traits.shape_changer.title"),
           value: i18n.t("racial_traits.shape_changer.description"),
@@ -224,14 +225,9 @@ const races = [
       ],
     },
     bonuses: {
-      stats: {
-        choices: ["all"],
-        amount: 1,
-        selected: {},
-      },
       languages: {
         choices: ["all"],
-        amount: 2,
+        amount: 1,
         selected: [],
       },
     },
