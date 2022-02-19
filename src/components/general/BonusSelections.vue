@@ -1,6 +1,6 @@
 <template>
   <div class="bonus-selections">
-    <div v-if="racialData.id === 0" class="input-area">
+    <div v-if="racialData.id === 'custom'" class="input-area">
       <label for="custom-race-input">{{
         $t("character_creation.races.modal.inputs.race")
       }}</label>
@@ -13,7 +13,7 @@
 
     <h1 class="bonus-header card-header">
       {{
-        racialData.id === 0
+        racialData.id === "custom"
           ? $t("general_labels.select_traits")
           : $t("general_labels.select_bonus")
       }}
@@ -702,8 +702,8 @@ export default {
       let generalTraitsSelectionsAreValid = false;
       let generalSelectionsAreValid = false;
       let customRaceNameIsValid =
-        this.racialData.id === 0
-          ? this.racialData.id === 0 &&
+        this.racialData.id === "custom"
+          ? this.racialData.id === "custom" &&
             this.racialData.name !== this.$t("races.custom")
           : true;
 

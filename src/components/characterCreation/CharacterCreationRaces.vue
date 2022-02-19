@@ -27,13 +27,13 @@
           :title="`${race.name} ${$t(
             'character_creation.races.buttons.titles.default'
           )}`"
-          v-for="race in races"
+          v-for="(race, index) in races"
           :key="race.id"
           :disabled="
             (selectedRace.id || selectedRace.id === 0) &&
             selectedRace.id !== race.id
           "
-          @click="openModalWithRaceData(race)"
+          @click="openModalWithRaceData(index)"
         >
           <p class="race-name">
             {{ race.name ? race.name : $t("races.custom") }}
@@ -146,8 +146,8 @@ export default {
       this.selectedRace = {};
       this.closeModal();
     },
-    openModalWithRaceData(race) {
-      this.displayedRaceData = racesJSON[race.id];
+    openModalWithRaceData(index) {
+      this.displayedRaceData = racesJSON[index];
       this.showRaceData = true;
     },
     selectRace() {

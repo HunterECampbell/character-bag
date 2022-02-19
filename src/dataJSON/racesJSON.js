@@ -6,7 +6,7 @@ import i18n from "@/i18n";
 
 const races = [
   {
-    id: 0,
+    id: "custom",
     name: "",
     bonuses: {
       sizes: {
@@ -53,7 +53,7 @@ const races = [
   },
 
   {
-    id: 1,
+    id: "aarakocra",
     name: i18n.t("races.aarakocra"),
     icon: "Aarakocra",
     racialTraits: {
@@ -78,7 +78,7 @@ const races = [
   },
 
   {
-    id: 2,
+    id: "aasimar",
     name: i18n.t("races.aasimar"),
     icon: "Aasimar",
     racialTraits: {
@@ -123,7 +123,7 @@ const races = [
   },
 
   {
-    id: 3,
+    id: "bugbear",
     name: i18n.t("races.bugbear"),
     icon: "Bugbear",
     racialTraits: {
@@ -154,7 +154,7 @@ const races = [
   },
 
   {
-    id: 4,
+    id: "centaur",
     name: i18n.t("races.centaur"),
     icon: "Centaur",
     racialTraits: {
@@ -203,7 +203,7 @@ const races = [
   },
 
   {
-    id: 5,
+    id: "changeling",
     name: i18n.t("races.changeling"),
     icon: "Changeling",
     racialTraits: {
@@ -236,7 +236,7 @@ const races = [
   },
 
   {
-    id: 6,
+    id: "dragonborn",
     name: i18n.t("races.dragonborn"),
     icon: "Dragonborn",
     racialTraits: {
@@ -312,7 +312,7 @@ const races = [
   },
 
   {
-    id: 7,
+    id: "dwarf",
     name: i18n.t("races.dwarf"),
     icon: "Dwarf",
     racialTraits: {
@@ -350,7 +350,7 @@ const races = [
   },
 
   {
-    id: 8,
+    id: "elf",
     name: i18n.t("races.elf"),
     icon: "Elf",
     racialTraits: {
@@ -378,7 +378,7 @@ const races = [
   },
 
   {
-    id: 9,
+    id: "fairy",
     name: i18n.t("races.fairy"),
     icon: "Fairy",
     racialTraits: {
@@ -420,7 +420,7 @@ const races = [
   },
 
   {
-    id: 10,
+    id: "genasi_air",
     name: i18n.t("races.genasi_air"),
     icon: "Genasi",
     racialTraits: {
@@ -443,7 +443,7 @@ const races = [
   },
 
   {
-    id: 11,
+    id: "genasi_earth",
     name: i18n.t("races.genasi_earth"),
     icon: "Genasi",
     racialTraits: {
@@ -466,7 +466,7 @@ const races = [
   },
 
   {
-    id: 12,
+    id: "genasi_fire",
     name: i18n.t("races.genasi_fire"),
     icon: "Genasi",
     racialTraits: {
@@ -490,7 +490,7 @@ const races = [
   },
 
   {
-    id: 13,
+    id: "genasi_water",
     name: i18n.t("races.genasi_water"),
     icon: "Genasi",
     racialTraits: {
@@ -519,7 +519,7 @@ const races = [
   },
 
   {
-    id: 14,
+    id: "gnome",
     name: i18n.t("races.gnome"),
     icon: "Gnome",
     racialTraits: {
@@ -544,7 +544,7 @@ const races = [
   },
 
   {
-    id: 15,
+    id: "goblin",
     name: i18n.t("races.goblin"),
     icon: "Goblin",
     racialTraits: {
@@ -569,7 +569,7 @@ const races = [
   },
 
   {
-    id: 16,
+    id: "half_elf",
     name: i18n.t("races.half_elf"),
     icon: "Half-Elf",
     racialTraits: {
@@ -612,7 +612,7 @@ const races = [
   },
 
   {
-    id: 17,
+    id: "half_orc",
     name: i18n.t("races.half_orc"),
     icon: "Half-Orc",
     racialTraits: {
@@ -644,7 +644,7 @@ const races = [
   },
 
   {
-    id: 18,
+    id: "halfling",
     name: i18n.t("races.halfling"),
     icon: "Halfling",
     racialTraits: {
@@ -671,7 +671,7 @@ const races = [
   },
 
   {
-    id: 19,
+    id: "hobgoblin",
     name: i18n.t("races.hobgoblin"),
     icon: "Hobgoblin",
     racialTraits: {
@@ -712,7 +712,7 @@ const races = [
   },
 
   {
-    id: 20,
+    id: "human",
     name: i18n.t("races.human"),
     icon: "Human",
     racialTraits: {
@@ -738,7 +738,7 @@ const races = [
   },
 
   {
-    id: 21,
+    id: "kobold",
     name: i18n.t("races.kobold"),
     icon: "Kobold",
     racialTraits: {
@@ -773,7 +773,7 @@ const races = [
   },
 
   {
-    id: 22,
+    id: "leonin",
     name: i18n.t("races.leonin"),
     icon: "Leonin",
     racialTraits: {
@@ -815,7 +815,7 @@ const races = [
   },
 
   {
-    id: 23,
+    id: "lizardfolk",
     name: i18n.t("races.lizardfolk"),
     icon: "Lizardfolk",
     racialTraits: {
@@ -869,7 +869,7 @@ const races = [
   },
 
   {
-    id: 24,
+    id: "minotaur",
     name: i18n.t("races.minotaur"),
     icon: "Minotaur",
     racialTraits: {
@@ -907,7 +907,7 @@ const races = [
   },
 
   {
-    id: 25,
+    id: "orc",
     name: i18n.t("races.orc"),
     icon: "Orc",
     racialTraits: {
@@ -939,7 +939,7 @@ const races = [
   },
 
   {
-    id: 26,
+    id: "owlfolk",
     name: i18n.t("races.owlfolk"),
     icon: "Owlfolk",
     racialTraits: {
@@ -978,7 +978,7 @@ const races = [
   },
 
   {
-    id: 27,
+    id: "rabbitfolk",
     name: i18n.t("races.rabbitfolk"),
     icon: "Rabbitfolk",
     racialTraits: {
@@ -1013,7 +1013,7 @@ const races = [
   },
 
   {
-    id: 28,
+    id: "satyr",
     name: i18n.t("races.satyr"),
     icon: "Satyr",
     racialTraits: {
@@ -1029,7 +1029,7 @@ const races = [
   },
 
   {
-    id: 29,
+    id: "tiefling",
     name: i18n.t("races.tiefling"),
     icon: "Tiefling",
     racialTraits: {
@@ -1054,7 +1054,7 @@ const races = [
   },
 
   {
-    id: 30,
+    id: "triton",
     name: i18n.t("races.triton"),
     icon: "Triton",
     racialTraits: {
