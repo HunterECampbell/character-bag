@@ -230,15 +230,19 @@
     "sizes": "Sizes",
     "skill": "Skill",
     "skills": "Skills",
+    "skill_bonus": "Skill Bonus",
+    "skill_bonuses": "Skill Bonuses",
     "speed": "Speed",
-    "speed_level": "Speed Level",
-    "speed_levels": "Speed Levels",
+    "speeds": "Speeds",
     "spells": "Spells",
     "square": "Square",
     "squares": "Squares",
     "stat": "Stat",
     "stats": "Stats",
-    "swimming_speed": "Swimming Speed"
+    "stat_bonus": "Stat Bonus",
+    "stat_bonuses": "Stat Bonuses",
+    "swimming_speed": "Swimming Speed",
+    "your": "Your"
   },
 
   "languages": {
@@ -363,25 +367,13 @@
       "title": "Blindsider",
       "description": "Once per turn, if an ally is 1 square away and not incapacitated, you have advantage on 1 attack roll."
     },
-    "brute_force": {
-      "title": "Brute Force",
-      "description": "+1 Weapon Attack per Short Rest."
-    },
     "charge": {
       "title": "Charge",
       "description": "Move 30ft. while attacking to gain a Bonus Action."
     },
     "claws": "Claws",
-    "cunning_artisan": {
-      "title": "Cunning Artisan",
-      "description": "During a short rest you can craft a shield, club, javelin, or darts."
-    },
     "dark_vision": "Dark Vision",
     "dark_vision_superior": "Superior Dark Vision",
-    "distract": {
-      "title": "Distract",
-      "description": "Once per rest, this action distracts enemies and gives allies advantage."
-    },
     "draconic_ancestry": {
       "label": "Draconic Ancestry",
       "resistance": "Equal to your Draconic Ancestry's Breath Weapon",
@@ -479,28 +471,12 @@
       "title": "Goblin Inspiration",
       "description": "Whenever you use an inspiration die and fail advantage, roll 1d20 and take the new value."
     },
-    "goring_rush": {
-      "title": "Goring Rush",
-      "description": "If you dash and move 4 squares, bonus attack with your horns."
-    },
     "halfling_nimbleness": {
       "title": "Halfling Nimbleness",
       "description": "Move through the space of a larger creature."
     },
-    "hold_breath": {
-      "title": "Hold Breath",
-      "description": "You can hold your breath for 15 minutes."
-    },
     "hooves": "Hooves",
-    "horn_push": {
-      "title": "Horn Push",
-      "description": "As a bonus action, use your horns to push a target 1-2 squares away."
-    },
     "horns": "Horns",
-    "hungry_jaws": {
-      "title": "Hungry Jaws",
-      "description": "Once per rest, your bite heals you as much as your CON bonus."
-    },
     "jumper": {
       "title": "Jumper",
       "description": "Double the distance you can jump."
@@ -525,10 +501,6 @@
       "title": "Magic Sight",
       "description": "You can cast Detect Magic with any spell slot."
     },
-    "martial_adept": {
-      "title": "Martial Adept Feat",
-      "description": "This feat allows special combat maneuvers."
-    },
     "martial_cooperation": {
       "title": "Martial Cooperation",
       "description": "If an ally is 1 square away and not incapacitated, roll an additional 1d6 melee attack."
@@ -537,18 +509,9 @@
       "title": "Mighty Roar",
       "description": "Once per rest, creatures 2 squares away are frightened for 1 turn."
     },
-    "military_genius": {
-      "title": "Military Genius",
-      "description": "Once per rest, on a missed attack, add your INT."
-    },
-    "natural_armor": "Natural Armor",
     "nimble_escape": {
       "title": "Nimble Escape",
       "description": "You can use a bonus action to Disengage or Hide."
-    },
-    "pack_tactics": {
-      "title": "Pack Tactics",
-      "description": "Gain advantage on your attacks while allies are 1 square from you."
     },
     "powerful_attacks": {
       "title": "Powerful Attacks",
@@ -570,13 +533,13 @@
       "title": "Relentless Endurance",
       "description": "Per Long Rest, drop to 1HP instead of 0HP."
     },
+    "savage_attacks": {
+      "title": "Savage Attacks",
+      "description": "Roll one additional dice on a critical hit."
+    },
     "shape_changer": {
       "title": "Shape Changer",
       "description": "Change your shape and voice but not your size."
-    },
-    "shrink": {
-      "title": "Shrink",
-      "description": "Touch a medium or smaller object to shrink it to an appropriate size."
     },
     "sunlight_sensitivity": {
       "title": "Sunlight Sensitivity",
@@ -584,10 +547,6 @@
     },
     "surprise_attack": "Surprise Attack",
     "swim": "Swim",
-    "unending_breath": {
-      "title": "Unending Breath",
-      "description": "Hold your breath indefinitely while not incapacitated."
-    },
     "tail_whip": "Tail Whip",
     "talons": "Talons",
     "tinkle_of_bells": {
@@ -601,6 +560,10 @@
     "trance": {
       "title": "Trance",
       "description": "Mediate instead of sleep. Get 2x the amount of rest."
+    },
+    "unending_breath": {
+      "title": "Unending Breath",
+      "description": "Hold your breath indefinitely while not incapacitated."
     }
   },
 

@@ -12,17 +12,17 @@
     </div>
 
     <h1 class="bonus-header card-header">
-      {{
-        racialData.id === "custom"
-          ? $t("general_labels.select_traits")
-          : $t("general_labels.select_bonus")
-      }}
+      {{ $t("general_labels.select_bonus") }}
     </h1>
 
     <div class="bonus-section" v-if="generalTraits && generalTraits.choices">
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
-        {{ generalTraits.amount }}
+        {{
+          generalTraits.amount > 0
+            ? generalTraits.amount
+            : $t("general_labels.your")
+        }}
         {{
           generalTraits.amount === 1
             ? $t("general_labels.racial_trait")
@@ -42,7 +42,8 @@
           )}`"
           :disabled="
             !bonuses.generalTraits.selected.includes(generalTrait) &&
-            bonuses.generalTraits.amount === 0
+            bonuses.generalTraits.amount === 0 &&
+            racialData.id !== 'custom'
           "
           @click="updateGeneralTraitsSelections(generalTrait)"
         >
@@ -98,8 +99,8 @@
         {{ speeds.amount }}
         {{
           speeds.amount === 1
-            ? $t("general_labels.speed_level")
-            : $t("general_labels.speed_levels")
+            ? $t("general_labels.speed")
+            : $t("general_labels.speeds")
         }}
       </h1>
       <div class="bonus-item-area">
@@ -125,11 +126,15 @@
     <div class="bonus-section" v-if="stats && stats.choices">
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
-        {{ stats.amount - statUpdateCount }}
+        {{
+          racialData.id !== "custom"
+            ? stats.amount - statUpdateCount
+            : $t("general_labels.your")
+        }}
         {{
           stats.amount === 1
-            ? $t("general_labels.stat")
-            : $t("general_labels.stats")
+            ? $t("general_labels.stat_bonus")
+            : $t("general_labels.stat_bonuses")
         }}
       </h1>
       <div class="bonus-item-area" :key="updateStats">
@@ -139,7 +144,8 @@
             selected: stats.selected[stat.toLowerCase()] > 0,
             disabled:
               !stats.selected[stat.toLowerCase()] &&
-              statUpdateCount === stats.amount,
+              statUpdateCount === stats.amount &&
+              racialData.id !== 'custom',
           }"
           v-for="(stat, index) in stats.choices"
           :key="`stat-bonus-${index}`"
@@ -154,7 +160,12 @@
               :title="`${stat} ${$t(
                 'character_creation.races.modal.buttons.titles.stat_minus'
               )}`"
-              :disabled="!stats.selected[stat.toLowerCase()]"
+              :disabled="
+                (racialData.id === 'custom' &&
+                  stats.selected[stat.toLowerCase()] === -10) ||
+                (racialData.id !== 'custom' &&
+                  !stats.selected[stat.toLowerCase()])
+              "
               @click="decreaseStatValue(stat.toLowerCase())"
             >
               <mdicon name="minus" />
@@ -164,7 +175,11 @@
               :title="`${stat} ${$t(
                 'character_creation.races.modal.buttons.titles.stat_plus'
               )}`"
-              :disabled="statUpdateCount === stats.amount"
+              :disabled="
+                (racialData.id === 'custom' &&
+                  stats.selected[stat.toLowerCase()] === 10) ||
+                (racialData.id !== 'custom' && statUpdateCount === stats.amount)
+              "
               @click="increaseStatValue(stat.toLowerCase())"
             >
               <mdicon name="plus" />
@@ -177,11 +192,15 @@
     <div class="bonus-section" v-if="skills && skills.choices">
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
-        {{ skills.amount - skillUpdateCount }}
+        {{
+          racialData.id !== "custom"
+            ? skills.amount - skillUpdateCount
+            : $t("general_labels.your")
+        }}
         {{
           skills.amount === 1
-            ? $t("general_labels.skill")
-            : $t("general_labels.skills")
+            ? $t("general_labels.skill_bonus")
+            : $t("general_labels.skill_bonuses")
         }}
       </h1>
       <div class="bonus-item-area" :key="updateSkills">
@@ -191,7 +210,8 @@
             selected: skills.selected[skill.toLowerCase()] > 0,
             disabled:
               !skills.selected[skill.toLowerCase()] &&
-              skillUpdateCount === skills.amount,
+              skillUpdateCount === skills.amount &&
+              racialData.id !== 'custom',
           }"
           v-for="(skill, index) in skills.choices"
           :key="`skill-bonus-${index}`"
@@ -209,7 +229,12 @@
               :title="`${skill} ${$t(
                 'character_creation.races.modal.buttons.titles.skill_minus'
               )}`"
-              :disabled="!skills.selected[skill.toLowerCase()]"
+              :disabled="
+                (racialData.id === 'custom' &&
+                  skills.selected[skill.toLowerCase()] === -10) ||
+                (racialData.id !== 'custom' &&
+                  !skills.selected[skill.toLowerCase()])
+              "
               @click="decreaseSkillValue(skill.toLowerCase())"
             >
               <mdicon name="minus" />
@@ -219,7 +244,12 @@
               :title="`${skills} ${$t(
                 'character_creation.races.modal.buttons.titles.skill_plus'
               )}`"
-              :disabled="skillUpdateCount === skills.amount"
+              :disabled="
+                (racialData.id === 'custom' &&
+                  skills.selected[skill.toLowerCase()] === 10) ||
+                (racialData.id !== 'custom' &&
+                  skillUpdateCount === skills.amount)
+              "
               @click="increaseSkillValue(skill.toLowerCase())"
             >
               <mdicon name="plus" />
@@ -232,7 +262,11 @@
     <div class="bonus-section" v-if="proficiencies && proficiencies.choices">
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
-        {{ proficiencies.amount }}
+        {{
+          racialData.id !== "custom"
+            ? proficiencies.amount
+            : $t("general_labels.your")
+        }}
         {{
           proficiencies.amount === 1
             ? $t("general_labels.proficiency")
@@ -251,6 +285,7 @@
             'character_creation.races.modal.buttons.titles.proficiency_bonus'
           )}`"
           :disabled="
+            racialData.id !== 'custom' &&
             !bonuses.proficiencies.selected.includes(proficiency) &&
             bonuses.proficiencies.amount === 0
           "
@@ -328,7 +363,11 @@
     <div class="bonus-section" v-if="resistances && resistances.choices">
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
-        {{ resistances.amount }}
+        {{
+          racialData.id !== "custom"
+            ? resistances.amount
+            : $t("general_labels.your")
+        }}
         {{
           resistances.amount === 1
             ? $t("general_labels.resistance")
@@ -347,6 +386,7 @@
             'character_creation.races.modal.buttons.titles.resistance_bonus'
           )}`"
           :disabled="
+            racialData.id !== 'custom' &&
             !bonuses.resistances.selected.includes(resistance) &&
             bonuses.resistances.amount === 0
           "
@@ -360,7 +400,11 @@
     <div class="bonus-section" v-if="languages && languages.choices">
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
-        {{ languages.amount }}
+        {{
+          racialData.id !== "custom"
+            ? languages.amount
+            : $t("general_labels.your")
+        }}
         {{
           languages.amount === 1
             ? $t("general_labels.language")
@@ -377,6 +421,7 @@
             'character_creation.races.modal.buttons.titles.languages_bonus'
           )}`"
           :disabled="
+            racialData.id !== 'custom' &&
             !bonuses.languages.selected.includes(language) &&
             bonuses.languages.amount === 0
           "
@@ -471,23 +516,25 @@ export default {
           trait: "bite",
           value: `1d6 + ${this.$t("stats.abbreviated.strength")}`,
         },
-        { trait: "brute_force" },
+        { trait: "blindsider" },
         { trait: "charge" },
         {
           trait: "claws",
           value: `1d4 + ${this.$t("stats.abbreviated.strength")}`,
         },
-        { trait: "cunning_artisan" },
         {
           trait: "dark_vision",
           value: `12 ${this.$t("general_labels.squares")}`,
         },
         { trait: "earth_walk" },
         { trait: "emissary_of_the_sea" },
+        { trait: "enchantment_resistant" },
         { trait: "equine_build" },
         { trait: "fey_ancestry" },
+        { trait: "fey" },
         { trait: "flight", value: `6 ${this.$t("general_labels.squares")}` },
-        { trait: "hold_breath" },
+        { trait: "foresight" },
+        { trait: "fragile" },
         {
           trait: "hooves",
           value: `1d4 + ${this.$t("stats.abbreviated.strength")}`,
@@ -496,31 +543,34 @@ export default {
           trait: "horns",
           value: `1d6 + ${this.$t("stats.abbreviated.strength")}`,
         },
+        { trait: "jumper" },
+        { trait: "labyrinth_sense" },
+        { trait: "long_limbed" },
         { trait: "lucky" },
         { trait: "lucky_footwork" },
         { trait: "magic_sight" },
-        { trait: "martial_adept" },
-        { trait: "military_genius" },
-        {
-          trait: "natural_armor",
-          value: `${this.$t("stats.abbreviated.armor_class")} 13 + ${this.$t(
-            "stats.abbreviated.dexterity"
-          )}`,
-        },
-        { trait: "pack_tactics" },
+        { trait: "martial_cooperation" },
+        { trait: "mighty_roar" },
+        { trait: "nimble_escape" },
+        { trait: "powerful_attacks" },
+        { trait: "powerful_build" },
+        { trait: "radiant_flux" },
         { trait: "relentless_endurance" },
-        { trait: "roar" },
         { trait: "savage_attacks" },
         { trait: "shape_changer" },
         { trait: "sunlight_sensitivity" },
         { trait: "surprise_attack", value: "+2d6" },
         { trait: "swim", value: `6 ${this.$t("general_labels.squares")}` },
-        { trait: "unending_breath" },
+        {
+          trait: "tail_whip",
+          value: `1d4 + ${this.$t("stats.abbreviated.strength")}`,
+        },
         {
           trait: "talons",
           value: `1d4 + ${this.$t("stats.abbreviated.strength")}`,
         },
         { trait: "trance" },
+        { trait: "unending_breath" },
       ],
       availableLanguages: [
         this.$t("languages.abyssal"),
@@ -820,7 +870,6 @@ export default {
     },
   },
   created() {
-    this.checkIsValid();
     this.bonuses = this.racialData.bonuses;
 
     if (
@@ -858,10 +907,7 @@ export default {
       let generalTraitsSelectionsAreValid = false;
       let generalSelectionsAreValid = false;
       let customRaceNameIsValid =
-        this.racialData.id === "custom"
-          ? this.racialData.id === "custom" &&
-            this.racialData.name !== this.$t("races.custom")
-          : true;
+        this.racialData.id === "custom" && this.racialData.name.length > 0;
 
       if (this.sizes && Object.entries(this.sizes).length > 0) {
         if (this.sizes.amount === 0) sizesAreValid = true;
@@ -910,18 +956,22 @@ export default {
 
       this.$emit(
         "allBonusesSelected",
-        sizesAreValid &&
-          speedsAreValid &&
-          skillsAreValid &&
-          statsAreValid &&
-          proficienciesAreValid &&
-          artisanToolsAreValid &&
-          gamingSetsAreValid &&
-          resistancesAreValid &&
-          languagesAreValid &&
-          generalTraitsSelectionsAreValid &&
-          generalSelectionsAreValid &&
-          customRaceNameIsValid
+        (this.racialData.id === "custom" &&
+          customRaceNameIsValid &&
+          sizesAreValid &&
+          speedsAreValid) ||
+          (this.racialData.id !== "custom" &&
+            sizesAreValid &&
+            speedsAreValid &&
+            skillsAreValid &&
+            statsAreValid &&
+            proficienciesAreValid &&
+            artisanToolsAreValid &&
+            gamingSetsAreValid &&
+            resistancesAreValid &&
+            languagesAreValid &&
+            generalTraitsSelectionsAreValid &&
+            generalSelectionsAreValid)
       );
     },
     decreaseSkillValue(skill) {
@@ -1118,14 +1168,15 @@ export default {
   }
 
   .bonus-item-large {
-    height: 190px !important;
-    width: 190px !important;
+    height: 207px !important;
+    width: 207px !important;
+    margin: 12px;
   }
 
   .bonus-item-counter {
     height: 150px;
     width: 150px;
-    margin: 8px;
+    margin: 12px;
     border: solid 4px transparent;
     background: var(--primary-color-transparent);
 

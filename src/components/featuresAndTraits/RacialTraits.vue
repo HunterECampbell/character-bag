@@ -202,7 +202,7 @@ export default {
     background: var(--primary-color-transparent);
     height: 175px;
     width: 175px;
-    margin: 16px;
+    margin: 12px;
 
     .racial-trait-title {
       font-size: 28px;
