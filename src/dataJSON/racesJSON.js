@@ -4,7 +4,6 @@ i18n.silentTranslationWarn = true;
 
 // TODO:
 // ! Updated attacks that use "stats.abbreviated" (Import from class/stats?)  Have it say something like: "stats.abbreviated" || importedValue
-// ! Update custom race requirements (Not a total of "amount", but up to "amount", example: amount equals 2 but allow only choosing 0-2)
 
 const races = [
   {
@@ -244,7 +243,7 @@ const races = [
       size: i18n.t("sizes.medium"),
       speed: `6 ${i18n.t("general_labels.squares")}`,
       languages: [i18n.t("languages.common"), i18n.t("languages.draconic")],
-      resistances: [i18n.t("racial_traits.draconic_ancestry.resistance")], // TODO: Figure out a way to display this after their draconic ancestry selection
+      resistances: [i18n.t("racial_traits.draconic_ancestry.resistance")],
       general: [
         {
           title: i18n.t("racial_traits.dark_vision"),
@@ -499,7 +498,11 @@ const races = [
       speed: `6 ${i18n.t("general_labels.squares")}`,
       languages: [i18n.t("languages.common"), i18n.t("languages.primordial")],
       resistances: [i18n.t("damage_types.fire")],
-      // TODO: Check for spell unlocked at 3rd level (Spell: Burning Hands)
+      levels: {
+        "3rd": {
+          spells: [{ id: null, name: i18n.t("spells.burning_hands.name") }], // TODO: Get ID (Spell: Burning Hands)
+        },
+      },
       spells: [{ id: null, name: i18n.t("spells.produce_flame.name") }], // TODO: Get ID (Spell: Produce Flame)
       general: [
         {
@@ -523,7 +526,13 @@ const races = [
       speed: `6 ${i18n.t("general_labels.squares")}`,
       languages: [i18n.t("languages.common"), i18n.t("languages.primordial")],
       resistances: [i18n.t("damage_types.acid")],
-      // TODO: Check for spell unlocked at 2rd level (Spell: Create or Destroy Water)
+      levels: {
+        "3rd": {
+          spells: [
+            { id: null, name: i18n.t("spells.create_or_destroy_water.name") },
+          ], // TODO: Get ID (Spell: Create or Destroy Water)
+        },
+      },
       spells: [{ id: null, name: i18n.t("spells.shape_water.name") }], // TODO: Get ID (Spell: Shape Water)
       general: [
         {
@@ -1082,8 +1091,14 @@ const races = [
       speed: `6 ${i18n.t("general_labels.squares")}`,
       resistances: [i18n.t("damage_types.fire")],
       languages: [i18n.t("languages.common"), i18n.t("languages.infernal")],
-      // TODO: At 2nd level unlock (Spell: Hellish Rebuke)
-      // TODO: At 5th level unlock (Spell: Darkness)
+      levels: {
+        "2nd": {
+          spells: [{ id: null, name: i18n.t("spells.hellish_rebuke.name") }], // TODO: Get ID (Spell: Hellish Rebuke)
+        },
+        "5th": {
+          spells: [{ id: null, name: i18n.t("spells.darkness.name") }], // TODO: Get ID (Spell: Darkness)
+        },
+      },
       spells: [{ id: null, name: i18n.t("spells.thaumaturgy.name") }], // TODO: Get ID (Spell: Thaumaturgy)
       general: [
         {
@@ -1108,8 +1123,14 @@ const races = [
       speed: `6 ${i18n.t("general_labels.squares")}`,
       resistances: [i18n.t("damage_types.cold")],
       languages: [i18n.t("languages.common")],
-      // TODO: At 3rd level unlock (Spell: Gust of Wind)
-      // TODO: At 5th level unlock (Spell: Wall of Water)
+      levels: {
+        "3rd": {
+          spells: [{ id: null, name: i18n.t("spells.gust_of_wind.name") }], // TODO: Get ID (Spell: Gust of Wind)
+        },
+        "5th": {
+          spells: [{ id: null, name: i18n.t("spells.wall_of_water.name") }], // TODO: Get ID (Spell: Wall of Water)
+        },
+      },
       spells: [{ id: null, name: i18n.t("spells.fog_cloud.name") }], // TODO: Get ID (Spell: Fog Cloud)
       general: [
         {

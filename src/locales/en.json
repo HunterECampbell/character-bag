@@ -598,14 +598,29 @@
   },
 
   "spells": {
+    "create_or_destroy_water": {
+      "name": "Create or Destroy Water"
+    },
+    "darkness": {
+      "name": "Darkness"
+    },
     "daylight": {
       "name": "Daylight"
     },
     "detect_magic": {
       "name": "Detect Magic"
     },
+    "burning_hands": {
+      "name": "Burning Hands"
+    },
     "fog_cloud": {
       "name": "Fog Cloud"
+    },
+    "gust_of_wind": {
+      "name": "Gust of Wind"
+    },
+    "hellish_rebuke": {
+      "name": "Hellish Rebuke"
     },
     "levitate": {
       "name": "Levitate"
@@ -621,6 +636,9 @@
     },
     "thaumaturgy": {
       "name": "Thaumaturgy"
+    },
+    "wall_of_water": {
+      "name": "Wall of Water"
     }
   },
 
