@@ -17,7 +17,7 @@ describe("Bonus Selections Component", () => {
       propsData: {
         racialData: {},
       },
-      stubs: [],
+      stubs: ["mdicon"],
     });
   });
 

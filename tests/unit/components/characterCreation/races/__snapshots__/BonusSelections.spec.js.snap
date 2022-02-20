@@ -1,0 +1,2520 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Bonus Selections Component Snapshot - Aarakocra 1`] = `
+<div class="bonus-selections">
+  <!---->
+  <h1 class="bonus-header card-header">
+    general_labels.select_bonus
+  </h1>
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+</div>
+`;
+
+exports[`Bonus Selections Component Snapshot - Aasimar 1`] = `
+<div class="bonus-selections">
+  <!---->
+  <h1 class="bonus-header card-header">
+    general_labels.select_bonus
+  </h1>
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <div class="bonus-section">
+    <h1 class="card-subheader">
+      general_labels.choose
+      1
+      general_labels.language
+    </h1>
+    <div class="bonus-item-area"><button title="languages.abyssal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.abyssal</p>
+      </button><button title="languages.celestial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.celestial</p>
+      </button><button title="languages.deep_speech character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.deep_speech</p>
+      </button><button title="languages.draconic character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.draconic</p>
+      </button><button title="languages.dwarvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.dwarvish</p>
+      </button><button title="languages.elvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.elvish</p>
+      </button><button title="languages.giant character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.giant</p>
+      </button><button title="languages.gnomish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.gnomish</p>
+      </button><button title="languages.goblin character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.goblin</p>
+      </button><button title="languages.halfling character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.halfling</p>
+      </button><button title="languages.infernal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.infernal</p>
+      </button><button title="languages.orc character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.orc</p>
+      </button><button title="languages.primordial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.primordial</p>
+      </button><button title="languages.sylvan character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.sylvan</p>
+      </button><button title="languages.undercommon character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.undercommon</p>
+      </button></div>
+  </div>
+  <!---->
+</div>
+`;
+
+exports[`Bonus Selections Component Snapshot - Bugbear 1`] = `
+<div class="bonus-selections">
+  <!---->
+  <h1 class="bonus-header card-header">
+    general_labels.select_bonus
+  </h1>
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+</div>
+`;
+
+exports[`Bonus Selections Component Snapshot - Centaur 1`] = `
+<div class="bonus-selections">
+  <!---->
+  <h1 class="bonus-header card-header">
+    general_labels.select_bonus
+  </h1>
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <div class="bonus-section">
+    <h1 class="card-subheader">
+      general_labels.choose
+      1
+      general_labels.skill_bonus
+    </h1>
+    <div class="bonus-item-area">
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.animal_handling</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.animal_handling character_creation.races.modal.buttons.titles.skill_minus" disabled="disabled" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.medicine</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.medicine character_creation.races.modal.buttons.titles.skill_minus" disabled="disabled" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.nature</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.nature character_creation.races.modal.buttons.titles.skill_minus" disabled="disabled" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.survival</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.survival character_creation.races.modal.buttons.titles.skill_minus" disabled="disabled" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+    </div>
+  </div>
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+</div>
+`;
+
+exports[`Bonus Selections Component Snapshot - Changeling 1`] = `
+<div class="bonus-selections">
+  <!---->
+  <h1 class="bonus-header card-header">
+    general_labels.select_bonus
+  </h1>
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <div class="bonus-section">
+    <h1 class="card-subheader">
+      general_labels.choose
+      1
+      general_labels.language
+    </h1>
+    <div class="bonus-item-area"><button title="languages.abyssal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.abyssal</p>
+      </button><button title="languages.celestial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.celestial</p>
+      </button><button title="languages.deep_speech character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.deep_speech</p>
+      </button><button title="languages.draconic character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.draconic</p>
+      </button><button title="languages.dwarvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.dwarvish</p>
+      </button><button title="languages.elvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.elvish</p>
+      </button><button title="languages.giant character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.giant</p>
+      </button><button title="languages.gnomish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.gnomish</p>
+      </button><button title="languages.goblin character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.goblin</p>
+      </button><button title="languages.halfling character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.halfling</p>
+      </button><button title="languages.infernal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.infernal</p>
+      </button><button title="languages.orc character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.orc</p>
+      </button><button title="languages.primordial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.primordial</p>
+      </button><button title="languages.sylvan character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.sylvan</p>
+      </button><button title="languages.undercommon character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.undercommon</p>
+      </button></div>
+  </div>
+  <!---->
+</div>
+`;
+
+exports[`Bonus Selections Component Snapshot - Custom Race 1`] = `
+<div class="bonus-selections">
+  <div class="input-area"><label for="custom-race-input">character_creation.races.modal.inputs.race</label> <input id="custom-race-input"></div>
+  <h1 class="bonus-header card-header">
+    general_labels.select_bonus
+  </h1>
+  <div class="bonus-section">
+    <h1 class="card-subheader">
+      general_labels.choose
+      general_labels.your
+      general_labels.racial_traits
+    </h1>
+    <div class="bonus-item-area"><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.amphibious.title
+        </p>
+        <p class="general-trait-description">
+          racial_traits.amphibious.description
+        </p>
+      </button><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.bite
+        </p>
+        <p class="general-trait-value">
+          1d6 + stats.abbreviated.strength
+        </p>
+      </button><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.blindsider.title
+        </p>
+        <p class="general-trait-description">
+          racial_traits.blindsider.description
+        </p>
+      </button><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.charge.title
+        </p>
+        <p class="general-trait-description">
+          racial_traits.charge.description
+        </p>
+      </button><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.claws
+        </p>
+        <p class="general-trait-value">
+          1d4 + stats.abbreviated.strength
+        </p>
+      </button><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.dark_vision
+        </p>
+        <p class="general-trait-value">
+          12 general_labels.squares
+        </p>
+      </button><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.earth_walk.title
+        </p>
+        <p class="general-trait-description">
+          racial_traits.earth_walk.description
+        </p>
+      </button><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.emissary_of_the_sea.title
+        </p>
+        <p class="general-trait-description">
+          racial_traits.emissary_of_the_sea.description
+        </p>
+      </button><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.enchantment_resistant.title
+        </p>
+        <p class="general-trait-description">
+          racial_traits.enchantment_resistant.description
+        </p>
+      </button><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.equine_build.title
+        </p>
+        <p class="general-trait-description">
+          racial_traits.equine_build.description
+        </p>
+      </button><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.fey_ancestry.title
+        </p>
+        <p class="general-trait-description">
+          racial_traits.fey_ancestry.description
+        </p>
+      </button><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.fey.title
+        </p>
+        <p class="general-trait-description">
+          racial_traits.fey.description
+        </p>
+      </button><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.flight
+        </p>
+        <p class="general-trait-value">
+          6 general_labels.squares
+        </p>
+      </button><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.foresight.title
+        </p>
+        <p class="general-trait-description">
+          racial_traits.foresight.description
+        </p>
+      </button><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.fragile.title
+        </p>
+        <p class="general-trait-description">
+          racial_traits.fragile.description
+        </p>
+      </button><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.hooves
+        </p>
+        <p class="general-trait-value">
+          1d4 + stats.abbreviated.strength
+        </p>
+      </button><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.horns
+        </p>
+        <p class="general-trait-value">
+          1d6 + stats.abbreviated.strength
+        </p>
+      </button><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.jumper.title
+        </p>
+        <p class="general-trait-description">
+          racial_traits.jumper.description
+        </p>
+      </button><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.labyrinth_sense.title
+        </p>
+        <p class="general-trait-description">
+          racial_traits.labyrinth_sense.description
+        </p>
+      </button><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.long_limbed.title
+        </p>
+        <p class="general-trait-description">
+          racial_traits.long_limbed.description
+        </p>
+      </button><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.lucky.title
+        </p>
+        <p class="general-trait-description">
+          racial_traits.lucky.description
+        </p>
+      </button><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.lucky_footwork.title
+        </p>
+        <p class="general-trait-description">
+          racial_traits.lucky_footwork.description
+        </p>
+      </button><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.magic_sight.title
+        </p>
+        <p class="general-trait-description">
+          racial_traits.magic_sight.description
+        </p>
+      </button><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.martial_cooperation.title
+        </p>
+        <p class="general-trait-description">
+          racial_traits.martial_cooperation.description
+        </p>
+      </button><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.mighty_roar.title
+        </p>
+        <p class="general-trait-description">
+          racial_traits.mighty_roar.description
+        </p>
+      </button><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.nimble_escape.title
+        </p>
+        <p class="general-trait-description">
+          racial_traits.nimble_escape.description
+        </p>
+      </button><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.powerful_attacks.title
+        </p>
+        <p class="general-trait-description">
+          racial_traits.powerful_attacks.description
+        </p>
+      </button><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.powerful_build.title
+        </p>
+        <p class="general-trait-description">
+          racial_traits.powerful_build.description
+        </p>
+      </button><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.radiant_flux.title
+        </p>
+        <p class="general-trait-description">
+          racial_traits.radiant_flux.description
+        </p>
+      </button><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.relentless_endurance.title
+        </p>
+        <p class="general-trait-description">
+          racial_traits.relentless_endurance.description
+        </p>
+      </button><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.savage_attacks.title
+        </p>
+        <p class="general-trait-description">
+          racial_traits.savage_attacks.description
+        </p>
+      </button><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.shape_changer.title
+        </p>
+        <p class="general-trait-description">
+          racial_traits.shape_changer.description
+        </p>
+      </button><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.sunlight_sensitivity.title
+        </p>
+        <p class="general-trait-description">
+          racial_traits.sunlight_sensitivity.description
+        </p>
+      </button><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.surprise_attack
+        </p>
+        <p class="general-trait-value">
+          +2d6
+        </p>
+      </button><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.swim
+        </p>
+        <p class="general-trait-value">
+          6 general_labels.squares
+        </p>
+      </button><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.tail_whip
+        </p>
+        <p class="general-trait-value">
+          1d4 + stats.abbreviated.strength
+        </p>
+      </button><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.talons
+        </p>
+        <p class="general-trait-value">
+          1d4 + stats.abbreviated.strength
+        </p>
+      </button><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.trance.title
+        </p>
+        <p class="general-trait-description">
+          racial_traits.trance.description
+        </p>
+      </button><button title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+        <p class="general-trait-title">
+          racial_traits.unending_breath.title
+        </p>
+        <p class="general-trait-description">
+          racial_traits.unending_breath.description
+        </p>
+      </button></div>
+  </div>
+  <div class="bonus-section">
+    <h1 class="card-subheader">
+      general_labels.choose
+      1
+      general_labels.size
+    </h1>
+    <div class="bonus-item-area"><button title="sizes.tiny character_creation.races.modal.buttons.titles.size_bonus" class="bonus-item card">
+        <p class="bonus-item-label">sizes.tiny</p>
+      </button><button title="sizes.small character_creation.races.modal.buttons.titles.size_bonus" class="bonus-item card">
+        <p class="bonus-item-label">sizes.small</p>
+      </button><button title="sizes.medium character_creation.races.modal.buttons.titles.size_bonus" class="bonus-item card">
+        <p class="bonus-item-label">sizes.medium</p>
+      </button><button title="sizes.large character_creation.races.modal.buttons.titles.size_bonus" class="bonus-item card">
+        <p class="bonus-item-label">sizes.large</p>
+      </button><button title="sizes.huge character_creation.races.modal.buttons.titles.size_bonus" class="bonus-item card">
+        <p class="bonus-item-label">sizes.huge</p>
+      </button><button title="sizes.gargantuan character_creation.races.modal.buttons.titles.size_bonus" class="bonus-item card">
+        <p class="bonus-item-label">sizes.gargantuan</p>
+      </button></div>
+  </div>
+  <div class="bonus-section">
+    <h1 class="card-subheader">
+      general_labels.choose
+      1
+      general_labels.speed
+    </h1>
+    <div class="bonus-item-area"><button title="1 general_labels.square character_creation.races.modal.buttons.titles.speed_bonus" class="bonus-item card">
+        <p class="bonus-item-label">1 general_labels.square</p>
+      </button><button title="2 general_labels.squares character_creation.races.modal.buttons.titles.speed_bonus" class="bonus-item card">
+        <p class="bonus-item-label">2 general_labels.squares</p>
+      </button><button title="3 general_labels.squares character_creation.races.modal.buttons.titles.speed_bonus" class="bonus-item card">
+        <p class="bonus-item-label">3 general_labels.squares</p>
+      </button><button title="4 general_labels.squares character_creation.races.modal.buttons.titles.speed_bonus" class="bonus-item card">
+        <p class="bonus-item-label">4 general_labels.squares</p>
+      </button><button title="5 general_labels.squares character_creation.races.modal.buttons.titles.speed_bonus" class="bonus-item card">
+        <p class="bonus-item-label">5 general_labels.squares</p>
+      </button><button title="6 general_labels.squares character_creation.races.modal.buttons.titles.speed_bonus" class="bonus-item card">
+        <p class="bonus-item-label">6 general_labels.squares</p>
+      </button><button title="7 general_labels.squares character_creation.races.modal.buttons.titles.speed_bonus" class="bonus-item card">
+        <p class="bonus-item-label">7 general_labels.squares</p>
+      </button><button title="8 general_labels.squares character_creation.races.modal.buttons.titles.speed_bonus" class="bonus-item card">
+        <p class="bonus-item-label">8 general_labels.squares</p>
+      </button><button title="9 general_labels.squares character_creation.races.modal.buttons.titles.speed_bonus" class="bonus-item card">
+        <p class="bonus-item-label">9 general_labels.squares</p>
+      </button><button title="10 general_labels.squares character_creation.races.modal.buttons.titles.speed_bonus" class="bonus-item card">
+        <p class="bonus-item-label">10 general_labels.squares</p>
+      </button><button title="11 general_labels.squares character_creation.races.modal.buttons.titles.speed_bonus" class="bonus-item card">
+        <p class="bonus-item-label">11 general_labels.squares</p>
+      </button><button title="12 general_labels.squares character_creation.races.modal.buttons.titles.speed_bonus" class="bonus-item card">
+        <p class="bonus-item-label">12 general_labels.squares</p>
+      </button></div>
+  </div>
+  <div class="bonus-section">
+    <h1 class="card-subheader">
+      general_labels.choose
+      general_labels.your
+      general_labels.stat_bonuses
+    </h1>
+    <div class="bonus-item-area">
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">stats.charisma</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="stats.charisma character_creation.races.modal.buttons.titles.stat_minus" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="stats.charisma character_creation.races.modal.buttons.titles.stat_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">stats.constitution</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="stats.constitution character_creation.races.modal.buttons.titles.stat_minus" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="stats.constitution character_creation.races.modal.buttons.titles.stat_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">stats.dexterity</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="stats.dexterity character_creation.races.modal.buttons.titles.stat_minus" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="stats.dexterity character_creation.races.modal.buttons.titles.stat_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">stats.intelligence</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="stats.intelligence character_creation.races.modal.buttons.titles.stat_minus" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="stats.intelligence character_creation.races.modal.buttons.titles.stat_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">stats.strength</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="stats.strength character_creation.races.modal.buttons.titles.stat_minus" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="stats.strength character_creation.races.modal.buttons.titles.stat_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">stats.wisdom</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="stats.wisdom character_creation.races.modal.buttons.titles.stat_minus" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="stats.wisdom character_creation.races.modal.buttons.titles.stat_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+    </div>
+  </div>
+  <div class="bonus-section">
+    <h1 class="card-subheader">
+      general_labels.choose
+      general_labels.your
+      general_labels.skill_bonuses
+    </h1>
+    <div class="bonus-item-area">
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.acrobatics</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.acrobatics character_creation.races.modal.buttons.titles.skill_minus" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.animal_handling</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.animal_handling character_creation.races.modal.buttons.titles.skill_minus" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.arcana</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.arcana character_creation.races.modal.buttons.titles.skill_minus" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.athletics</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.athletics character_creation.races.modal.buttons.titles.skill_minus" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.deception</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.deception character_creation.races.modal.buttons.titles.skill_minus" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.history</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.history character_creation.races.modal.buttons.titles.skill_minus" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.insight</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.insight character_creation.races.modal.buttons.titles.skill_minus" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.intimidation</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.intimidation character_creation.races.modal.buttons.titles.skill_minus" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.investigation</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.investigation character_creation.races.modal.buttons.titles.skill_minus" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.medicine</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.medicine character_creation.races.modal.buttons.titles.skill_minus" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.nature</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.nature character_creation.races.modal.buttons.titles.skill_minus" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.perception</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.perception character_creation.races.modal.buttons.titles.skill_minus" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.performance</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.performance character_creation.races.modal.buttons.titles.skill_minus" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.persuasion</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.persuasion character_creation.races.modal.buttons.titles.skill_minus" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.religion</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.religion character_creation.races.modal.buttons.titles.skill_minus" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.sleight_of_hand</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.sleight_of_hand character_creation.races.modal.buttons.titles.skill_minus" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.stealth</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.stealth character_creation.races.modal.buttons.titles.skill_minus" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.survival</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.survival character_creation.races.modal.buttons.titles.skill_minus" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+    </div>
+  </div>
+  <div class="bonus-section">
+    <h1 class="card-subheader">
+      general_labels.choose
+      general_labels.your
+      general_labels.proficiencies
+    </h1>
+    <div class="bonus-item-area"><button title="skills.acrobatics character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">skills.acrobatics</p>
+      </button><button title="skills.animal_handling character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">skills.animal_handling</p>
+      </button><button title="skills.arcana character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">skills.arcana</p>
+      </button><button title="skills.athletics character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">skills.athletics</p>
+      </button><button title="skills.deception character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">skills.deception</p>
+      </button><button title="skills.history character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">skills.history</p>
+      </button><button title="skills.insight character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">skills.insight</p>
+      </button><button title="skills.intimidation character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">skills.intimidation</p>
+      </button><button title="skills.investigation character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">skills.investigation</p>
+      </button><button title="skills.medicine character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">skills.medicine</p>
+      </button><button title="skills.nature character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">skills.nature</p>
+      </button><button title="skills.perception character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">skills.perception</p>
+      </button><button title="skills.performance character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">skills.performance</p>
+      </button><button title="skills.persuasion character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">skills.persuasion</p>
+      </button><button title="skills.religion character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">skills.religion</p>
+      </button><button title="skills.sleight_of_hand character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">skills.sleight_of_hand</p>
+      </button><button title="skills.stealth character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">skills.stealth</p>
+      </button><button title="skills.survival character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">skills.survival</p>
+      </button><button title="proficiencies.battleaxe character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.battleaxe</p>
+      </button><button title="proficiencies.blowgun character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.blowgun</p>
+      </button><button title="proficiencies.club character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.club</p>
+      </button><button title="proficiencies.dagger character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.dagger</p>
+      </button><button title="proficiencies.dart character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.dart</p>
+      </button><button title="proficiencies.flail character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.flail</p>
+      </button><button title="proficiencies.glaive character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.glaive</p>
+      </button><button title="proficiencies.greataxe character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.greataxe</p>
+      </button><button title="proficiencies.greatclub character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.greatclub</p>
+      </button><button title="proficiencies.greatsword character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.greatsword</p>
+      </button><button title="proficiencies.halberd character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.halberd</p>
+      </button><button title="proficiencies.handaxe character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.handaxe</p>
+      </button><button title="proficiencies.hand_crossbow character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.hand_crossbow</p>
+      </button><button title="proficiencies.heavy_crossbow character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.heavy_crossbow</p>
+      </button><button title="proficiencies.javelin character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.javelin</p>
+      </button><button title="proficiencies.lance character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.lance</p>
+      </button><button title="proficiencies.light_crossbow character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.light_crossbow</p>
+      </button><button title="proficiencies.light_hammer character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.light_hammer</p>
+      </button><button title="proficiencies.longbow character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.longbow</p>
+      </button><button title="proficiencies.longsword character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.longsword</p>
+      </button><button title="proficiencies.mace character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.mace</p>
+      </button><button title="proficiencies.maul character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.maul</p>
+      </button><button title="proficiencies.morningstar character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.morningstar</p>
+      </button><button title="proficiencies.net character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.net</p>
+      </button><button title="proficiencies.pike character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.pike</p>
+      </button><button title="proficiencies.quarterstaff character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.quarterstaff</p>
+      </button><button title="proficiencies.rapier character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.rapier</p>
+      </button><button title="proficiencies.scimitar character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.scimitar</p>
+      </button><button title="proficiencies.shortbow character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.shortbow</p>
+      </button><button title="proficiencies.shortsword character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.shortsword</p>
+      </button><button title="proficiencies.sickle character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.sickle</p>
+      </button><button title="proficiencies.sling character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.sling</p>
+      </button><button title="proficiencies.spear character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.spear</p>
+      </button><button title="proficiencies.trident character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.trident</p>
+      </button><button title="proficiencies.warhammer character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.warhammer</p>
+      </button><button title="proficiencies.war_pick character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.war_pick</p>
+      </button><button title="proficiencies.whip character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.whip</p>
+      </button><button title="proficiencies.light_armor character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.light_armor</p>
+      </button><button title="proficiencies.medium_armor character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.medium_armor</p>
+      </button><button title="proficiencies.heavy_armor character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.heavy_armor</p>
+      </button><button title="proficiencies.shields character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.shields</p>
+      </button><button title="artisan_tools.alchemists_supplies character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.alchemists_supplies</p>
+      </button><button title="artisan_tools.brewers_supplies character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.brewers_supplies</p>
+      </button><button title="artisan_tools.calligraphers_supplies character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.calligraphers_supplies</p>
+      </button><button title="artisan_tools.carpenters_tools character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.carpenters_tools</p>
+      </button><button title="artisan_tools.cartographers_tools character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.cartographers_tools</p>
+      </button><button title="artisan_tools.cobblers_tools character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.cobblers_tools</p>
+      </button><button title="artisan_tools.cooks_utensils character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.cooks_utensils</p>
+      </button><button title="artisan_tools.glassblowers_tools character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.glassblowers_tools</p>
+      </button><button title="artisan_tools.jewelers_tools character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.jewelers_tools</p>
+      </button><button title="artisan_tools.leatherworkers_tools character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.leatherworkers_tools</p>
+      </button><button title="artisan_tools.masons_tools character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.masons_tools</p>
+      </button><button title="artisan_tools.painters_supplies character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.painters_supplies</p>
+      </button><button title="artisan_tools.potters_tools character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.potters_tools</p>
+      </button><button title="artisan_tools.smiths_tools character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.smiths_tools</p>
+      </button><button title="artisan_tools.tinkers_tools character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.tinkers_tools</p>
+      </button><button title="artisan_tools.weavers_tools character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.weavers_tools</p>
+      </button><button title="artisan_tools.woodcarvers_tools character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.woodcarvers_tools</p>
+      </button><button title="gaming_sets.dice_set character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">gaming_sets.dice_set</p>
+      </button><button title="gaming_sets.playing_card_set character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">gaming_sets.playing_card_set</p>
+      </button></div>
+  </div>
+  <!---->
+  <!---->
+  <div class="bonus-section">
+    <h1 class="card-subheader">
+      general_labels.choose
+      general_labels.your
+      general_labels.resistances
+    </h1>
+    <div class="bonus-item-area"><button title="damage_types.bludgeoning character_creation.races.modal.buttons.titles.resistance_bonus" class="bonus-item card">
+        <p class="bonus-item-label">damage_types.bludgeoning</p>
+      </button><button title="damage_types.piercing character_creation.races.modal.buttons.titles.resistance_bonus" class="bonus-item card">
+        <p class="bonus-item-label">damage_types.piercing</p>
+      </button><button title="damage_types.slashing character_creation.races.modal.buttons.titles.resistance_bonus" class="bonus-item card">
+        <p class="bonus-item-label">damage_types.slashing</p>
+      </button><button title="damage_types.acid character_creation.races.modal.buttons.titles.resistance_bonus" class="bonus-item card">
+        <p class="bonus-item-label">damage_types.acid</p>
+      </button><button title="damage_types.cold character_creation.races.modal.buttons.titles.resistance_bonus" class="bonus-item card">
+        <p class="bonus-item-label">damage_types.cold</p>
+      </button><button title="damage_types.fire character_creation.races.modal.buttons.titles.resistance_bonus" class="bonus-item card">
+        <p class="bonus-item-label">damage_types.fire</p>
+      </button><button title="damage_types.force character_creation.races.modal.buttons.titles.resistance_bonus" class="bonus-item card">
+        <p class="bonus-item-label">damage_types.force</p>
+      </button><button title="damage_types.lightning character_creation.races.modal.buttons.titles.resistance_bonus" class="bonus-item card">
+        <p class="bonus-item-label">damage_types.lightning</p>
+      </button><button title="damage_types.magic character_creation.races.modal.buttons.titles.resistance_bonus" class="bonus-item card">
+        <p class="bonus-item-label">damage_types.magic</p>
+      </button><button title="damage_types.necrotic character_creation.races.modal.buttons.titles.resistance_bonus" class="bonus-item card">
+        <p class="bonus-item-label">damage_types.necrotic</p>
+      </button><button title="damage_types.poison character_creation.races.modal.buttons.titles.resistance_bonus" class="bonus-item card">
+        <p class="bonus-item-label">damage_types.poison</p>
+      </button><button title="damage_types.psychic character_creation.races.modal.buttons.titles.resistance_bonus" class="bonus-item card">
+        <p class="bonus-item-label">damage_types.psychic</p>
+      </button><button title="damage_types.radiant character_creation.races.modal.buttons.titles.resistance_bonus" class="bonus-item card">
+        <p class="bonus-item-label">damage_types.radiant</p>
+      </button><button title="damage_types.thunder character_creation.races.modal.buttons.titles.resistance_bonus" class="bonus-item card">
+        <p class="bonus-item-label">damage_types.thunder</p>
+      </button></div>
+  </div>
+  <div class="bonus-section">
+    <h1 class="card-subheader">
+      general_labels.choose
+      general_labels.your
+      general_labels.languages
+    </h1>
+    <div class="bonus-item-area"><button title="languages.abyssal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.abyssal</p>
+      </button><button title="languages.celestial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.celestial</p>
+      </button><button title="languages.common character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.common</p>
+      </button><button title="languages.deep_speech character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.deep_speech</p>
+      </button><button title="languages.draconic character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.draconic</p>
+      </button><button title="languages.dwarvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.dwarvish</p>
+      </button><button title="languages.elvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.elvish</p>
+      </button><button title="languages.giant character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.giant</p>
+      </button><button title="languages.gnomish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.gnomish</p>
+      </button><button title="languages.goblin character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.goblin</p>
+      </button><button title="languages.halfling character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.halfling</p>
+      </button><button title="languages.infernal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.infernal</p>
+      </button><button title="languages.orc character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.orc</p>
+      </button><button title="languages.primordial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.primordial</p>
+      </button><button title="languages.sylvan character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.sylvan</p>
+      </button><button title="languages.undercommon character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.undercommon</p>
+      </button></div>
+  </div>
+  <!---->
+</div>
+`;
+
+exports[`Bonus Selections Component Snapshot - Default 1`] = `
+<div class="bonus-selections">
+  <!---->
+  <h1 class="bonus-header card-header">
+    general_labels.select_bonus
+  </h1>
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+</div>
+`;
+
+exports[`Bonus Selections Component Snapshot - Dragonborn 1`] = `
+<div class="bonus-selections">
+  <!---->
+  <h1 class="bonus-header card-header">
+    general_labels.select_bonus
+  </h1>
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <div class="bonus-section">
+    <h1 class="card-subheader">
+      general_labels.choose
+      1
+      racial_traits.draconic_ancestry.label
+    </h1>
+    <div class="bonus-item-area"><button title="undefined character_creation.races.modal.buttons.titles.general" class="general-bonus-item bonus-item card">
+        <ul class="bonus-list">
+          <li class="bonus-item-list">
+            racial_traits.draconic_ancestry.black.title
+          </li>
+          <li class="bonus-item-list">
+            racial_traits.draconic_ancestry.black.value
+          </li>
+          <li class="bonus-item-list">
+            1x6 damage_types.line
+          </li>
+        </ul>
+      </button><button title="undefined character_creation.races.modal.buttons.titles.general" class="general-bonus-item bonus-item card">
+        <ul class="bonus-list">
+          <li class="bonus-item-list">
+            racial_traits.draconic_ancestry.blue.title
+          </li>
+          <li class="bonus-item-list">
+            racial_traits.draconic_ancestry.blue.value
+          </li>
+          <li class="bonus-item-list">
+            1x6 damage_types.line
+          </li>
+        </ul>
+      </button><button title="undefined character_creation.races.modal.buttons.titles.general" class="general-bonus-item bonus-item card">
+        <ul class="bonus-list">
+          <li class="bonus-item-list">
+            racial_traits.draconic_ancestry.brass.title
+          </li>
+          <li class="bonus-item-list">
+            racial_traits.draconic_ancestry.brass.value
+          </li>
+          <li class="bonus-item-list">
+            1x6 damage_types.line
+          </li>
+        </ul>
+      </button><button title="undefined character_creation.races.modal.buttons.titles.general" class="general-bonus-item bonus-item card">
+        <ul class="bonus-list">
+          <li class="bonus-item-list">
+            racial_traits.draconic_ancestry.bronze.title
+          </li>
+          <li class="bonus-item-list">
+            racial_traits.draconic_ancestry.bronze.value
+          </li>
+          <li class="bonus-item-list">
+            1x6 damage_types.line
+          </li>
+        </ul>
+      </button><button title="undefined character_creation.races.modal.buttons.titles.general" class="general-bonus-item bonus-item card">
+        <ul class="bonus-list">
+          <li class="bonus-item-list">
+            racial_traits.draconic_ancestry.copper.title
+          </li>
+          <li class="bonus-item-list">
+            racial_traits.draconic_ancestry.copper.value
+          </li>
+          <li class="bonus-item-list">
+            1x6 damage_types.line
+          </li>
+        </ul>
+      </button><button title="undefined character_creation.races.modal.buttons.titles.general" class="general-bonus-item bonus-item card">
+        <ul class="bonus-list">
+          <li class="bonus-item-list">
+            racial_traits.draconic_ancestry.gold.title
+          </li>
+          <li class="bonus-item-list">
+            racial_traits.draconic_ancestry.gold.value
+          </li>
+          <li class="bonus-item-list">
+            3 damage_types.cone
+          </li>
+        </ul>
+      </button><button title="undefined character_creation.races.modal.buttons.titles.general" class="general-bonus-item bonus-item card">
+        <ul class="bonus-list">
+          <li class="bonus-item-list">
+            racial_traits.draconic_ancestry.green.title
+          </li>
+          <li class="bonus-item-list">
+            racial_traits.draconic_ancestry.green.value
+          </li>
+          <li class="bonus-item-list">
+            3 damage_types.cone
+          </li>
+        </ul>
+      </button><button title="undefined character_creation.races.modal.buttons.titles.general" class="general-bonus-item bonus-item card">
+        <ul class="bonus-list">
+          <li class="bonus-item-list">
+            racial_traits.draconic_ancestry.red.title
+          </li>
+          <li class="bonus-item-list">
+            racial_traits.draconic_ancestry.red.value
+          </li>
+          <li class="bonus-item-list">
+            3 damage_types.cone
+          </li>
+        </ul>
+      </button><button title="undefined character_creation.races.modal.buttons.titles.general" class="general-bonus-item bonus-item card">
+        <ul class="bonus-list">
+          <li class="bonus-item-list">
+            racial_traits.draconic_ancestry.silver.title
+          </li>
+          <li class="bonus-item-list">
+            racial_traits.draconic_ancestry.silver.value
+          </li>
+          <li class="bonus-item-list">
+            3 damage_types.cone
+          </li>
+        </ul>
+      </button><button title="undefined character_creation.races.modal.buttons.titles.general" class="general-bonus-item bonus-item card">
+        <ul class="bonus-list">
+          <li class="bonus-item-list">
+            racial_traits.draconic_ancestry.white.title
+          </li>
+          <li class="bonus-item-list">
+            racial_traits.draconic_ancestry.white.value
+          </li>
+          <li class="bonus-item-list">
+            3 damage_types.cone
+          </li>
+        </ul>
+      </button></div>
+  </div>
+</div>
+`;
+
+exports[`Bonus Selections Component Snapshot - Dwarf 1`] = `
+<div class="bonus-selections">
+  <!---->
+  <h1 class="bonus-header card-header">
+    general_labels.select_bonus
+  </h1>
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <div class="bonus-section">
+    <h1 class="card-subheader">
+      general_labels.choose
+      1
+      general_labels.artisan_tool_proficiency
+    </h1>
+    <div class="bonus-item-area"><button title="artisan_tools.brewers_supplies character_creation.races.modal.buttons.titles.artisan_tools_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.brewers_supplies</p>
+      </button><button title="artisan_tools.masons_tools character_creation.races.modal.buttons.titles.artisan_tools_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.masons_tools</p>
+      </button><button title="artisan_tools.smiths_tools character_creation.races.modal.buttons.titles.artisan_tools_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.smiths_tools</p>
+      </button></div>
+  </div>
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+</div>
+`;
+
+exports[`Bonus Selections Component Snapshot - Elf 1`] = `
+<div class="bonus-selections">
+  <!---->
+  <h1 class="bonus-header card-header">
+    general_labels.select_bonus
+  </h1>
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+</div>
+`;
+
+exports[`Bonus Selections Component Snapshot - Fairy 1`] = `
+<div class="bonus-selections">
+  <!---->
+  <h1 class="bonus-header card-header">
+    general_labels.select_bonus
+  </h1>
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+</div>
+`;
+
+exports[`Bonus Selections Component Snapshot - Genasi Air 1`] = `
+<div class="bonus-selections">
+  <!---->
+  <h1 class="bonus-header card-header">
+    general_labels.select_bonus
+  </h1>
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+</div>
+`;
+
+exports[`Bonus Selections Component Snapshot - Genasi Earth 1`] = `
+<div class="bonus-selections">
+  <!---->
+  <h1 class="bonus-header card-header">
+    general_labels.select_bonus
+  </h1>
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+</div>
+`;
+
+exports[`Bonus Selections Component Snapshot - Genasi Fire 1`] = `
+<div class="bonus-selections">
+  <!---->
+  <h1 class="bonus-header card-header">
+    general_labels.select_bonus
+  </h1>
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+</div>
+`;
+
+exports[`Bonus Selections Component Snapshot - Genasi Water 1`] = `
+<div class="bonus-selections">
+  <!---->
+  <h1 class="bonus-header card-header">
+    general_labels.select_bonus
+  </h1>
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+</div>
+`;
+
+exports[`Bonus Selections Component Snapshot - Gnome 1`] = `
+<div class="bonus-selections">
+  <!---->
+  <h1 class="bonus-header card-header">
+    general_labels.select_bonus
+  </h1>
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+</div>
+`;
+
+exports[`Bonus Selections Component Snapshot - Goblin 1`] = `
+<div class="bonus-selections">
+  <!---->
+  <h1 class="bonus-header card-header">
+    general_labels.select_bonus
+  </h1>
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <div class="bonus-section">
+    <h1 class="card-subheader">
+      general_labels.choose
+      2
+      general_labels.proficiencies
+    </h1>
+    <div class="bonus-item-area"><button title="skills.deception character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">skills.deception</p>
+      </button><button title="skills.insight character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">skills.insight</p>
+      </button><button title="skills.persuasion character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">skills.persuasion</p>
+      </button></div>
+  </div>
+  <div class="bonus-section">
+    <h1 class="card-subheader">
+      general_labels.choose
+      1
+      general_labels.artisan_tool_proficiency
+    </h1>
+    <div class="bonus-item-area"><button title="artisan_tools.alchemists_supplies character_creation.races.modal.buttons.titles.artisan_tools_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.alchemists_supplies</p>
+      </button><button title="artisan_tools.brewers_supplies character_creation.races.modal.buttons.titles.artisan_tools_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.brewers_supplies</p>
+      </button><button title="artisan_tools.calligraphers_supplies character_creation.races.modal.buttons.titles.artisan_tools_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.calligraphers_supplies</p>
+      </button><button title="artisan_tools.carpenters_tools character_creation.races.modal.buttons.titles.artisan_tools_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.carpenters_tools</p>
+      </button><button title="artisan_tools.cartographers_tools character_creation.races.modal.buttons.titles.artisan_tools_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.cartographers_tools</p>
+      </button><button title="artisan_tools.cobblers_tools character_creation.races.modal.buttons.titles.artisan_tools_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.cobblers_tools</p>
+      </button><button title="artisan_tools.cooks_utensils character_creation.races.modal.buttons.titles.artisan_tools_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.cooks_utensils</p>
+      </button><button title="artisan_tools.glassblowers_tools character_creation.races.modal.buttons.titles.artisan_tools_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.glassblowers_tools</p>
+      </button><button title="artisan_tools.jewelers_tools character_creation.races.modal.buttons.titles.artisan_tools_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.jewelers_tools</p>
+      </button><button title="artisan_tools.leatherworkers_tools character_creation.races.modal.buttons.titles.artisan_tools_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.leatherworkers_tools</p>
+      </button><button title="artisan_tools.masons_tools character_creation.races.modal.buttons.titles.artisan_tools_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.masons_tools</p>
+      </button><button title="artisan_tools.painters_supplies character_creation.races.modal.buttons.titles.artisan_tools_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.painters_supplies</p>
+      </button><button title="artisan_tools.potters_tools character_creation.races.modal.buttons.titles.artisan_tools_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.potters_tools</p>
+      </button><button title="artisan_tools.smiths_tools character_creation.races.modal.buttons.titles.artisan_tools_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.smiths_tools</p>
+      </button><button title="artisan_tools.tinkers_tools character_creation.races.modal.buttons.titles.artisan_tools_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.tinkers_tools</p>
+      </button><button title="artisan_tools.weavers_tools character_creation.races.modal.buttons.titles.artisan_tools_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.weavers_tools</p>
+      </button><button title="artisan_tools.woodcarvers_tools character_creation.races.modal.buttons.titles.artisan_tools_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.woodcarvers_tools</p>
+      </button></div>
+  </div>
+  <div class="bonus-section">
+    <h1 class="card-subheader">
+      general_labels.choose
+      1
+      general_labels.gaming_set_proficiency
+    </h1>
+    <div class="bonus-item-area"><button title="gaming_sets.dice_set character_creation.races.modal.buttons.titles.gaming_sets_bonus" class="bonus-item card">
+        <p class="bonus-item-label">gaming_sets.dice_set</p>
+      </button><button title="gaming_sets.playing_card_set character_creation.races.modal.buttons.titles.gaming_sets_bonus" class="bonus-item card">
+        <p class="bonus-item-label">gaming_sets.playing_card_set</p>
+      </button></div>
+  </div>
+  <!---->
+  <!---->
+  <!---->
+</div>
+`;
+
+exports[`Bonus Selections Component Snapshot - Half-Elf 1`] = `
+<div class="bonus-selections">
+  <!---->
+  <h1 class="bonus-header card-header">
+    general_labels.select_bonus
+  </h1>
+  <!---->
+  <!---->
+  <!---->
+  <div class="bonus-section">
+    <h1 class="card-subheader">
+      general_labels.choose
+      2
+      general_labels.stat_bonuses
+    </h1>
+    <div class="bonus-item-area">
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">stats.charisma</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="stats.charisma character_creation.races.modal.buttons.titles.stat_minus" disabled="disabled" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="stats.charisma character_creation.races.modal.buttons.titles.stat_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">stats.constitution</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="stats.constitution character_creation.races.modal.buttons.titles.stat_minus" disabled="disabled" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="stats.constitution character_creation.races.modal.buttons.titles.stat_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">stats.dexterity</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="stats.dexterity character_creation.races.modal.buttons.titles.stat_minus" disabled="disabled" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="stats.dexterity character_creation.races.modal.buttons.titles.stat_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">stats.intelligence</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="stats.intelligence character_creation.races.modal.buttons.titles.stat_minus" disabled="disabled" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="stats.intelligence character_creation.races.modal.buttons.titles.stat_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">stats.strength</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="stats.strength character_creation.races.modal.buttons.titles.stat_minus" disabled="disabled" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="stats.strength character_creation.races.modal.buttons.titles.stat_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">stats.wisdom</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="stats.wisdom character_creation.races.modal.buttons.titles.stat_minus" disabled="disabled" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="stats.wisdom character_creation.races.modal.buttons.titles.stat_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+    </div>
+  </div>
+  <div class="bonus-section">
+    <h1 class="card-subheader">
+      general_labels.choose
+      2
+      general_labels.skill_bonuses
+    </h1>
+    <div class="bonus-item-area">
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.acrobatics</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.acrobatics character_creation.races.modal.buttons.titles.skill_minus" disabled="disabled" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.animal_handling</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.animal_handling character_creation.races.modal.buttons.titles.skill_minus" disabled="disabled" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.arcana</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.arcana character_creation.races.modal.buttons.titles.skill_minus" disabled="disabled" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.athletics</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.athletics character_creation.races.modal.buttons.titles.skill_minus" disabled="disabled" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.deception</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.deception character_creation.races.modal.buttons.titles.skill_minus" disabled="disabled" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.history</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.history character_creation.races.modal.buttons.titles.skill_minus" disabled="disabled" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.insight</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.insight character_creation.races.modal.buttons.titles.skill_minus" disabled="disabled" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.intimidation</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.intimidation character_creation.races.modal.buttons.titles.skill_minus" disabled="disabled" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.investigation</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.investigation character_creation.races.modal.buttons.titles.skill_minus" disabled="disabled" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.medicine</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.medicine character_creation.races.modal.buttons.titles.skill_minus" disabled="disabled" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.nature</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.nature character_creation.races.modal.buttons.titles.skill_minus" disabled="disabled" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.perception</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.perception character_creation.races.modal.buttons.titles.skill_minus" disabled="disabled" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.performance</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.performance character_creation.races.modal.buttons.titles.skill_minus" disabled="disabled" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.persuasion</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.persuasion character_creation.races.modal.buttons.titles.skill_minus" disabled="disabled" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.religion</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.religion character_creation.races.modal.buttons.titles.skill_minus" disabled="disabled" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.sleight_of_hand</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.sleight_of_hand character_creation.races.modal.buttons.titles.skill_minus" disabled="disabled" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.stealth</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.stealth character_creation.races.modal.buttons.titles.skill_minus" disabled="disabled" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">skills.survival</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="skills.survival character_creation.races.modal.buttons.titles.skill_minus" disabled="disabled" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="[object Object] character_creation.races.modal.buttons.titles.skill_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+    </div>
+  </div>
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <div class="bonus-section">
+    <h1 class="card-subheader">
+      general_labels.choose
+      1
+      general_labels.language
+    </h1>
+    <div class="bonus-item-area"><button title="languages.abyssal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.abyssal</p>
+      </button><button title="languages.celestial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.celestial</p>
+      </button><button title="languages.deep_speech character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.deep_speech</p>
+      </button><button title="languages.draconic character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.draconic</p>
+      </button><button title="languages.dwarvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.dwarvish</p>
+      </button><button title="languages.giant character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.giant</p>
+      </button><button title="languages.gnomish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.gnomish</p>
+      </button><button title="languages.goblin character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.goblin</p>
+      </button><button title="languages.halfling character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.halfling</p>
+      </button><button title="languages.infernal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.infernal</p>
+      </button><button title="languages.orc character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.orc</p>
+      </button><button title="languages.primordial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.primordial</p>
+      </button><button title="languages.sylvan character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.sylvan</p>
+      </button><button title="languages.undercommon character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.undercommon</p>
+      </button></div>
+  </div>
+  <!---->
+</div>
+`;
+
+exports[`Bonus Selections Component Snapshot - Half-Orc 1`] = `
+<div class="bonus-selections">
+  <!---->
+  <h1 class="bonus-header card-header">
+    general_labels.select_bonus
+  </h1>
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+</div>
+`;
+
+exports[`Bonus Selections Component Snapshot - Halfling 1`] = `
+<div class="bonus-selections">
+  <!---->
+  <h1 class="bonus-header card-header">
+    general_labels.select_bonus
+  </h1>
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+</div>
+`;
+
+exports[`Bonus Selections Component Snapshot - Hobgoblin 1`] = `
+<div class="bonus-selections">
+  <!---->
+  <h1 class="bonus-header card-header">
+    general_labels.select_bonus
+  </h1>
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+</div>
+`;
+
+exports[`Bonus Selections Component Snapshot - Human 1`] = `
+<div class="bonus-selections">
+  <!---->
+  <h1 class="bonus-header card-header">
+    general_labels.select_bonus
+  </h1>
+  <!---->
+  <!---->
+  <!---->
+  <div class="bonus-section">
+    <h1 class="card-subheader">
+      general_labels.choose
+      2
+      general_labels.stat_bonuses
+    </h1>
+    <div class="bonus-item-area">
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">stats.charisma</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="stats.charisma character_creation.races.modal.buttons.titles.stat_minus" disabled="disabled" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="stats.charisma character_creation.races.modal.buttons.titles.stat_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">stats.constitution</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="stats.constitution character_creation.races.modal.buttons.titles.stat_minus" disabled="disabled" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="stats.constitution character_creation.races.modal.buttons.titles.stat_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">stats.dexterity</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="stats.dexterity character_creation.races.modal.buttons.titles.stat_minus" disabled="disabled" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="stats.dexterity character_creation.races.modal.buttons.titles.stat_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">stats.intelligence</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="stats.intelligence character_creation.races.modal.buttons.titles.stat_minus" disabled="disabled" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="stats.intelligence character_creation.races.modal.buttons.titles.stat_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">stats.strength</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="stats.strength character_creation.races.modal.buttons.titles.stat_minus" disabled="disabled" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="stats.strength character_creation.races.modal.buttons.titles.stat_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+      <div class="bonus-item-counter card">
+        <p class="bonus-item-label">stats.wisdom</p>
+        <p class="bonus-item-value">
+          0
+        </p>
+        <div class="counter-area"><button title="stats.wisdom character_creation.races.modal.buttons.titles.stat_minus" disabled="disabled" class="icon-button minus-button">
+            <mdicon-stub name="minus"></mdicon-stub>
+          </button> <button title="stats.wisdom character_creation.races.modal.buttons.titles.stat_plus" class="icon-button plus-button">
+            <mdicon-stub name="plus"></mdicon-stub>
+          </button></div>
+      </div>
+    </div>
+  </div>
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <div class="bonus-section">
+    <h1 class="card-subheader">
+      general_labels.choose
+      2
+      general_labels.languages
+    </h1>
+    <div class="bonus-item-area"><button title="languages.abyssal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.abyssal</p>
+      </button><button title="languages.celestial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.celestial</p>
+      </button><button title="languages.deep_speech character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.deep_speech</p>
+      </button><button title="languages.draconic character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.draconic</p>
+      </button><button title="languages.dwarvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.dwarvish</p>
+      </button><button title="languages.elvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.elvish</p>
+      </button><button title="languages.giant character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.giant</p>
+      </button><button title="languages.gnomish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.gnomish</p>
+      </button><button title="languages.goblin character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.goblin</p>
+      </button><button title="languages.halfling character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.halfling</p>
+      </button><button title="languages.infernal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.infernal</p>
+      </button><button title="languages.orc character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.orc</p>
+      </button><button title="languages.primordial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.primordial</p>
+      </button><button title="languages.sylvan character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.sylvan</p>
+      </button><button title="languages.undercommon character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.undercommon</p>
+      </button></div>
+  </div>
+  <!---->
+</div>
+`;
+
+exports[`Bonus Selections Component Snapshot - Kobold 1`] = `
+<div class="bonus-selections">
+  <!---->
+  <h1 class="bonus-header card-header">
+    general_labels.select_bonus
+  </h1>
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <div class="bonus-section">
+    <h1 class="card-subheader">
+      general_labels.choose
+      1
+      general_labels.artisan_tool_proficiency
+    </h1>
+    <div class="bonus-item-area"><button title="artisan_tools.alchemists_supplies character_creation.races.modal.buttons.titles.artisan_tools_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.alchemists_supplies</p>
+      </button><button title="artisan_tools.masons_tools character_creation.races.modal.buttons.titles.artisan_tools_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.masons_tools</p>
+      </button><button title="artisan_tools.smiths_tools character_creation.races.modal.buttons.titles.artisan_tools_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.smiths_tools</p>
+      </button><button title="artisan_tools.tinkers_tools character_creation.races.modal.buttons.titles.artisan_tools_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.tinkers_tools</p>
+      </button></div>
+  </div>
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+</div>
+`;
+
+exports[`Bonus Selections Component Snapshot - Leonin 1`] = `
+<div class="bonus-selections">
+  <!---->
+  <h1 class="bonus-header card-header">
+    general_labels.select_bonus
+  </h1>
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+</div>
+`;
+
+exports[`Bonus Selections Component Snapshot - Lizardfolk 1`] = `
+<div class="bonus-selections">
+  <!---->
+  <h1 class="bonus-header card-header">
+    general_labels.select_bonus
+  </h1>
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <div class="bonus-section">
+    <h1 class="card-subheader">
+      general_labels.choose
+      1
+      general_labels.proficiency
+    </h1>
+    <div class="bonus-item-area"><button title="skills.acrobatics character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">skills.acrobatics</p>
+      </button><button title="skills.animal_handling character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">skills.animal_handling</p>
+      </button><button title="skills.arcana character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">skills.arcana</p>
+      </button><button title="skills.athletics character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">skills.athletics</p>
+      </button><button title="skills.deception character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">skills.deception</p>
+      </button><button title="skills.history character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">skills.history</p>
+      </button><button title="skills.insight character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">skills.insight</p>
+      </button><button title="skills.intimidation character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">skills.intimidation</p>
+      </button><button title="skills.investigation character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">skills.investigation</p>
+      </button><button title="skills.medicine character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">skills.medicine</p>
+      </button><button title="skills.nature character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">skills.nature</p>
+      </button><button title="skills.perception character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">skills.perception</p>
+      </button><button title="skills.performance character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">skills.performance</p>
+      </button><button title="skills.persuasion character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">skills.persuasion</p>
+      </button><button title="skills.sleight_of_hand character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">skills.sleight_of_hand</p>
+      </button><button title="skills.stealth character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">skills.stealth</p>
+      </button><button title="skills.survival character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">skills.survival</p>
+      </button><button title="proficiencies.battleaxe character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.battleaxe</p>
+      </button><button title="proficiencies.blowgun character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.blowgun</p>
+      </button><button title="proficiencies.club character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.club</p>
+      </button><button title="proficiencies.dagger character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.dagger</p>
+      </button><button title="proficiencies.dart character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.dart</p>
+      </button><button title="proficiencies.flail character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.flail</p>
+      </button><button title="proficiencies.glaive character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.glaive</p>
+      </button><button title="proficiencies.greataxe character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.greataxe</p>
+      </button><button title="proficiencies.greatclub character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.greatclub</p>
+      </button><button title="proficiencies.greatsword character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.greatsword</p>
+      </button><button title="proficiencies.halberd character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.halberd</p>
+      </button><button title="proficiencies.handaxe character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.handaxe</p>
+      </button><button title="proficiencies.hand_crossbow character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.hand_crossbow</p>
+      </button><button title="proficiencies.heavy_crossbow character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.heavy_crossbow</p>
+      </button><button title="proficiencies.javelin character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.javelin</p>
+      </button><button title="proficiencies.lance character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.lance</p>
+      </button><button title="proficiencies.light_crossbow character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.light_crossbow</p>
+      </button><button title="proficiencies.light_hammer character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.light_hammer</p>
+      </button><button title="proficiencies.longbow character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.longbow</p>
+      </button><button title="proficiencies.longsword character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.longsword</p>
+      </button><button title="proficiencies.mace character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.mace</p>
+      </button><button title="proficiencies.maul character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.maul</p>
+      </button><button title="proficiencies.morningstar character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.morningstar</p>
+      </button><button title="proficiencies.net character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.net</p>
+      </button><button title="proficiencies.pike character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.pike</p>
+      </button><button title="proficiencies.quarterstaff character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.quarterstaff</p>
+      </button><button title="proficiencies.rapier character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.rapier</p>
+      </button><button title="proficiencies.scimitar character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.scimitar</p>
+      </button><button title="proficiencies.shortbow character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.shortbow</p>
+      </button><button title="proficiencies.shortsword character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.shortsword</p>
+      </button><button title="proficiencies.sickle character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.sickle</p>
+      </button><button title="proficiencies.sling character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.sling</p>
+      </button><button title="proficiencies.spear character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.spear</p>
+      </button><button title="proficiencies.trident character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.trident</p>
+      </button><button title="proficiencies.warhammer character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.warhammer</p>
+      </button><button title="proficiencies.war_pick character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.war_pick</p>
+      </button><button title="proficiencies.whip character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">proficiencies.whip</p>
+      </button><button title="artisan_tools.alchemists_supplies character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.alchemists_supplies</p>
+      </button><button title="artisan_tools.brewers_supplies character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.brewers_supplies</p>
+      </button><button title="artisan_tools.calligraphers_supplies character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.calligraphers_supplies</p>
+      </button><button title="artisan_tools.carpenters_tools character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.carpenters_tools</p>
+      </button><button title="artisan_tools.cartographers_tools character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.cartographers_tools</p>
+      </button><button title="artisan_tools.cobblers_tools character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.cobblers_tools</p>
+      </button><button title="artisan_tools.cooks_utensils character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.cooks_utensils</p>
+      </button><button title="artisan_tools.glassblowers_tools character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.glassblowers_tools</p>
+      </button><button title="artisan_tools.jewelers_tools character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.jewelers_tools</p>
+      </button><button title="artisan_tools.leatherworkers_tools character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.leatherworkers_tools</p>
+      </button><button title="artisan_tools.masons_tools character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.masons_tools</p>
+      </button><button title="artisan_tools.painters_supplies character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.painters_supplies</p>
+      </button><button title="artisan_tools.potters_tools character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.potters_tools</p>
+      </button><button title="artisan_tools.smiths_tools character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.smiths_tools</p>
+      </button><button title="artisan_tools.tinkers_tools character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.tinkers_tools</p>
+      </button><button title="artisan_tools.weavers_tools character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.weavers_tools</p>
+      </button><button title="artisan_tools.woodcarvers_tools character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+        <p class="bonus-item-label">artisan_tools.woodcarvers_tools</p>
+      </button></div>
+  </div>
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+</div>
+`;
+
+exports[`Bonus Selections Component Snapshot - Minotaur 1`] = `
+<div class="bonus-selections">
+  <!---->
+  <h1 class="bonus-header card-header">
+    general_labels.select_bonus
+  </h1>
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <div class="bonus-section">
+    <h1 class="card-subheader">
+      general_labels.choose
+      1
+      general_labels.language
+    </h1>
+    <div class="bonus-item-area"><button title="languages.abyssal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.abyssal</p>
+      </button><button title="languages.celestial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.celestial</p>
+      </button><button title="languages.deep_speech character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.deep_speech</p>
+      </button><button title="languages.draconic character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.draconic</p>
+      </button><button title="languages.dwarvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.dwarvish</p>
+      </button><button title="languages.elvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.elvish</p>
+      </button><button title="languages.giant character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.giant</p>
+      </button><button title="languages.gnomish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.gnomish</p>
+      </button><button title="languages.goblin character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.goblin</p>
+      </button><button title="languages.halfling character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.halfling</p>
+      </button><button title="languages.infernal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.infernal</p>
+      </button><button title="languages.orc character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.orc</p>
+      </button><button title="languages.primordial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.primordial</p>
+      </button><button title="languages.sylvan character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.sylvan</p>
+      </button><button title="languages.undercommon character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.undercommon</p>
+      </button></div>
+  </div>
+  <!---->
+</div>
+`;
+
+exports[`Bonus Selections Component Snapshot - Orc 1`] = `
+<div class="bonus-selections">
+  <!---->
+  <h1 class="bonus-header card-header">
+    general_labels.select_bonus
+  </h1>
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+</div>
+`;
+
+exports[`Bonus Selections Component Snapshot - Owlfolk 1`] = `
+<div class="bonus-selections">
+  <!---->
+  <h1 class="bonus-header card-header">
+    general_labels.select_bonus
+  </h1>
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <div class="bonus-section">
+    <h1 class="card-subheader">
+      general_labels.choose
+      1
+      general_labels.language
+    </h1>
+    <div class="bonus-item-area"><button title="languages.abyssal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.abyssal</p>
+      </button><button title="languages.celestial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.celestial</p>
+      </button><button title="languages.deep_speech character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.deep_speech</p>
+      </button><button title="languages.draconic character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.draconic</p>
+      </button><button title="languages.dwarvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.dwarvish</p>
+      </button><button title="languages.elvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.elvish</p>
+      </button><button title="languages.giant character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.giant</p>
+      </button><button title="languages.gnomish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.gnomish</p>
+      </button><button title="languages.goblin character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.goblin</p>
+      </button><button title="languages.halfling character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.halfling</p>
+      </button><button title="languages.infernal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.infernal</p>
+      </button><button title="languages.orc character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.orc</p>
+      </button><button title="languages.primordial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.primordial</p>
+      </button><button title="languages.sylvan character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.sylvan</p>
+      </button><button title="languages.undercommon character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.undercommon</p>
+      </button></div>
+  </div>
+  <!---->
+</div>
+`;
+
+exports[`Bonus Selections Component Snapshot - Rabbitfolk 1`] = `
+<div class="bonus-selections">
+  <!---->
+  <h1 class="bonus-header card-header">
+    general_labels.select_bonus
+  </h1>
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <div class="bonus-section">
+    <h1 class="card-subheader">
+      general_labels.choose
+      1
+      general_labels.language
+    </h1>
+    <div class="bonus-item-area"><button title="languages.abyssal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.abyssal</p>
+      </button><button title="languages.celestial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.celestial</p>
+      </button><button title="languages.deep_speech character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.deep_speech</p>
+      </button><button title="languages.draconic character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.draconic</p>
+      </button><button title="languages.dwarvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.dwarvish</p>
+      </button><button title="languages.elvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.elvish</p>
+      </button><button title="languages.giant character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.giant</p>
+      </button><button title="languages.gnomish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.gnomish</p>
+      </button><button title="languages.goblin character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.goblin</p>
+      </button><button title="languages.halfling character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.halfling</p>
+      </button><button title="languages.infernal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.infernal</p>
+      </button><button title="languages.orc character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.orc</p>
+      </button><button title="languages.primordial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.primordial</p>
+      </button><button title="languages.sylvan character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.sylvan</p>
+      </button><button title="languages.undercommon character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.undercommon</p>
+      </button></div>
+  </div>
+  <!---->
+</div>
+`;
+
+exports[`Bonus Selections Component Snapshot - Satyr 1`] = `
+<div class="bonus-selections">
+  <!---->
+  <h1 class="bonus-header card-header">
+    general_labels.select_bonus
+  </h1>
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+</div>
+`;
+
+exports[`Bonus Selections Component Snapshot - Tiefling 1`] = `
+<div class="bonus-selections">
+  <!---->
+  <h1 class="bonus-header card-header">
+    general_labels.select_bonus
+  </h1>
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+</div>
+`;
+
+exports[`Bonus Selections Component Snapshot - Triton 1`] = `
+<div class="bonus-selections">
+  <!---->
+  <h1 class="bonus-header card-header">
+    general_labels.select_bonus
+  </h1>
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+</div>
+`;

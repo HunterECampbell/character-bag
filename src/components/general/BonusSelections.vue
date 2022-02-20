@@ -695,7 +695,6 @@ export default {
         this.$t("proficiencies.war_pick"),
         this.$t("proficiencies.whip"),
       ],
-      bonuses: {},
       skillUpdateCount: 0,
       statUpdateCount: 0,
       updateSkills: false,
@@ -713,6 +712,9 @@ export default {
         choices = this.bonuses.artisanTools;
       }
       return choices;
+    },
+    bonuses() {
+      return this.racialData.bonuses;
     },
     gamingSets() {
       let choices = [];
@@ -870,8 +872,6 @@ export default {
     },
   },
   created() {
-    this.bonuses = this.racialData.bonuses;
-
     if (
       this.skills.selected &&
       Object.values(this.skills.selected).length > 0
