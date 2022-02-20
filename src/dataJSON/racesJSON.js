@@ -4,6 +4,7 @@ i18n.silentTranslationWarn = true;
 
 // TODO:
 // ! Updated attacks that use "stats.abbreviated" (Import from class/stats?)  Have it say something like: "stats.abbreviated" || importedValue
+// ^^^ THIS WILL BE DONE ON THE FEATURES & TRAITS PAGE
 
 const races = [
   {
