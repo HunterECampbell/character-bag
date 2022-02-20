@@ -81,7 +81,8 @@
       "title": "Choose a Race",
       "buttons": {
         "titles": {
-          "default": "Button"
+          "default": "Button",
+          "custom": "Custom Race"
         }
       },
       "modal": {

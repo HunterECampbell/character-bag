@@ -19,14 +19,17 @@
 
       <section id="race-cards-area">
         <button
+          :id="`${race.id}-button`"
           class="race-card card"
           :class="{
             'selected-race':
               selectedRace.id === race.id || selectedRace.id === 0,
           }"
-          :title="`${race.name} ${$t(
-            'character_creation.races.buttons.titles.default'
-          )}`"
+          :title="`${
+            race.name
+              ? race.name
+              : $t('character_creation.races.buttons.titles.custom')
+          } ${$t('character_creation.races.buttons.titles.default')}`"
           v-for="(race, index) in races"
           :key="race.id"
           :disabled="

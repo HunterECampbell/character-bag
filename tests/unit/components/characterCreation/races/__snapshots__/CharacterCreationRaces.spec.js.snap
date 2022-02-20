@@ -1,5 +1,190 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
+exports[`Character Creation Races Component Custom - Open Modal 1`] = `
+<div>
+  <section id="character-creation-races" class="card">
+    <h1 id="creation-races-header" class="card-header">
+      character_creation.races.title
+    </h1>
+    <!---->
+    <section id="race-cards-area"><button id="custom-button" title="character_creation.races.buttons.titles.custom character_creation.races.buttons.titles.default" class="race-card card">
+        <p class="race-name">
+          races.custom
+        </p>
+        <mdicon-stub name="help" width="187px" height="187px" class="custom-icon"></mdicon-stub>
+      </button><button id="aarakocra-button" title="races.aarakocra character_creation.races.buttons.titles.default" class="race-card card">
+        <p class="race-name">
+          races.aarakocra
+        </p>
+        <aarakocraicon-stub class="race-icon"></aarakocraicon-stub>
+      </button><button id="aasimar-button" title="races.aasimar character_creation.races.buttons.titles.default" class="race-card card">
+        <p class="race-name">
+          races.aasimar
+        </p>
+        <aasimaricon-stub class="race-icon"></aasimaricon-stub>
+      </button><button id="bugbear-button" title="races.bugbear character_creation.races.buttons.titles.default" class="race-card card">
+        <p class="race-name">
+          races.bugbear
+        </p>
+        <bugbearicon-stub class="race-icon"></bugbearicon-stub>
+      </button><button id="centaur-button" title="races.centaur character_creation.races.buttons.titles.default" class="race-card card">
+        <p class="race-name">
+          races.centaur
+        </p>
+        <centauricon-stub class="race-icon"></centauricon-stub>
+      </button><button id="changeling-button" title="races.changeling character_creation.races.buttons.titles.default" class="race-card card">
+        <p class="race-name">
+          races.changeling
+        </p>
+        <changelingicon-stub class="race-icon"></changelingicon-stub>
+      </button><button id="dragonborn-button" title="races.dragonborn character_creation.races.buttons.titles.default" class="race-card card">
+        <p class="race-name">
+          races.dragonborn
+        </p>
+        <dragonbornicon-stub class="race-icon"></dragonbornicon-stub>
+      </button><button id="dwarf-button" title="races.dwarf character_creation.races.buttons.titles.default" class="race-card card">
+        <p class="race-name">
+          races.dwarf
+        </p>
+        <dwarficon-stub class="race-icon"></dwarficon-stub>
+      </button><button id="elf-button" title="races.elf character_creation.races.buttons.titles.default" class="race-card card">
+        <p class="race-name">
+          races.elf
+        </p>
+        <elficon-stub class="race-icon"></elficon-stub>
+      </button><button id="fairy-button" title="races.fairy character_creation.races.buttons.titles.default" class="race-card card">
+        <p class="race-name">
+          races.fairy
+        </p>
+        <fairyicon-stub class="race-icon"></fairyicon-stub>
+      </button><button id="genasi_air-button" title="races.genasi_air character_creation.races.buttons.titles.default" class="race-card card">
+        <p class="race-name">
+          races.genasi_air
+        </p>
+        <genasiicon-stub class="race-icon"></genasiicon-stub>
+      </button><button id="genasi_earth-button" title="races.genasi_earth character_creation.races.buttons.titles.default" class="race-card card">
+        <p class="race-name">
+          races.genasi_earth
+        </p>
+        <genasiicon-stub class="race-icon"></genasiicon-stub>
+      </button><button id="genasi_fire-button" title="races.genasi_fire character_creation.races.buttons.titles.default" class="race-card card">
+        <p class="race-name">
+          races.genasi_fire
+        </p>
+        <genasiicon-stub class="race-icon"></genasiicon-stub>
+      </button><button id="genasi_water-button" title="races.genasi_water character_creation.races.buttons.titles.default" class="race-card card">
+        <p class="race-name">
+          races.genasi_water
+        </p>
+        <genasiicon-stub class="race-icon"></genasiicon-stub>
+      </button><button id="gnome-button" title="races.gnome character_creation.races.buttons.titles.default" class="race-card card">
+        <p class="race-name">
+          races.gnome
+        </p>
+        <gnomeicon-stub class="race-icon"></gnomeicon-stub>
+      </button><button id="goblin-button" title="races.goblin character_creation.races.buttons.titles.default" class="race-card card">
+        <p class="race-name">
+          races.goblin
+        </p>
+        <goblinicon-stub class="race-icon"></goblinicon-stub>
+      </button><button id="half_elf-button" title="races.half_elf character_creation.races.buttons.titles.default" class="race-card card">
+        <p class="race-name">
+          races.half_elf
+        </p>
+        <halfelficon-stub class="race-icon"></halfelficon-stub>
+      </button><button id="half_orc-button" title="races.half_orc character_creation.races.buttons.titles.default" class="race-card card">
+        <p class="race-name">
+          races.half_orc
+        </p>
+        <halforcicon-stub class="race-icon"></halforcicon-stub>
+      </button><button id="halfling-button" title="races.halfling character_creation.races.buttons.titles.default" class="race-card card">
+        <p class="race-name">
+          races.halfling
+        </p>
+        <halflingicon-stub class="race-icon"></halflingicon-stub>
+      </button><button id="hobgoblin-button" title="races.hobgoblin character_creation.races.buttons.titles.default" class="race-card card">
+        <p class="race-name">
+          races.hobgoblin
+        </p>
+        <hobgoblinicon-stub class="race-icon"></hobgoblinicon-stub>
+      </button><button id="human-button" title="races.human character_creation.races.buttons.titles.default" class="race-card card">
+        <p class="race-name">
+          races.human
+        </p>
+        <humanicon-stub class="race-icon"></humanicon-stub>
+      </button><button id="kobold-button" title="races.kobold character_creation.races.buttons.titles.default" class="race-card card">
+        <p class="race-name">
+          races.kobold
+        </p>
+        <koboldicon-stub class="race-icon"></koboldicon-stub>
+      </button><button id="leonin-button" title="races.leonin character_creation.races.buttons.titles.default" class="race-card card">
+        <p class="race-name">
+          races.leonin
+        </p>
+        <leoninicon-stub class="race-icon"></leoninicon-stub>
+      </button><button id="lizardfolk-button" title="races.lizardfolk character_creation.races.buttons.titles.default" class="race-card card">
+        <p class="race-name">
+          races.lizardfolk
+        </p>
+        <lizardfolkicon-stub class="race-icon"></lizardfolkicon-stub>
+      </button><button id="minotaur-button" title="races.minotaur character_creation.races.buttons.titles.default" class="race-card card">
+        <p class="race-name">
+          races.minotaur
+        </p>
+        <minotauricon-stub class="race-icon"></minotauricon-stub>
+      </button><button id="orc-button" title="races.orc character_creation.races.buttons.titles.default" class="race-card card">
+        <p class="race-name">
+          races.orc
+        </p>
+        <orcicon-stub class="race-icon"></orcicon-stub>
+      </button><button id="owlfolk-button" title="races.owlfolk character_creation.races.buttons.titles.default" class="race-card card">
+        <p class="race-name">
+          races.owlfolk
+        </p>
+        <owlfolkicon-stub class="race-icon"></owlfolkicon-stub>
+      </button><button id="rabbitfolk-button" title="races.rabbitfolk character_creation.races.buttons.titles.default" class="race-card card">
+        <p class="race-name">
+          races.rabbitfolk
+        </p>
+        <rabbitfolkicon-stub class="race-icon"></rabbitfolkicon-stub>
+      </button><button id="satyr-button" title="races.satyr character_creation.races.buttons.titles.default" class="race-card card">
+        <p class="race-name">
+          races.satyr
+        </p>
+        <satyricon-stub class="race-icon"></satyricon-stub>
+      </button><button id="tiefling-button" title="races.tiefling character_creation.races.buttons.titles.default" class="race-card card">
+        <p class="race-name">
+          races.tiefling
+        </p>
+        <tieflingicon-stub class="race-icon"></tieflingicon-stub>
+      </button><button id="triton-button" title="races.triton character_creation.races.buttons.titles.default" class="race-card card">
+        <p class="race-name">
+          races.triton
+        </p>
+        <tritonicon-stub class="race-icon"></tritonicon-stub>
+      </button></section>
+  </section>
+  <div id="race-data-modal" class="modal">
+    <div id="race-data-card" class="card">
+      <div id="race-data-header-area">
+        <h1 id="race-data-header" class="card-header">
+          races.custom
+        </h1> <button title="character_creation.races.modal.buttons.titles.close" class="close-modal-button icon-button">
+          <mdicon-stub name="close"></mdicon-stub>
+        </button>
+      </div>
+      <div id="race-data-body-area">
+        <racialtraits-stub racialdata="[object Object]"></racialtraits-stub>
+        <bonusselections-stub racialdata="[object Object]"></bonusselections-stub>
+      </div>
+      <div id="race-data-footer-area" class="card-footer"><button id="select-character-button" title="character_creation.races.modal.buttons.titles.select_race" disabled="disabled" class="primary-button">
+          character_creation.races.modal.buttons.select_race
+        </button></div>
+    </div>
+  </div>
+</div>
+`;
+
 exports[`Character Creation Races Component Snapshot - Default 1`] = `
 <div>
   <section id="character-creation-races" class="card">
@@ -7,157 +192,157 @@ exports[`Character Creation Races Component Snapshot - Default 1`] = `
       character_creation.races.title
     </h1>
     <!---->
-    <section id="race-cards-area"><button title=" character_creation.races.buttons.titles.default" class="race-card card">
+    <section id="race-cards-area"><button id="custom-button" title="character_creation.races.buttons.titles.custom character_creation.races.buttons.titles.default" class="race-card card">
         <p class="race-name">
           races.custom
         </p>
         <mdicon-stub name="help" width="187px" height="187px" class="custom-icon"></mdicon-stub>
-      </button><button title="races.aarakocra character_creation.races.buttons.titles.default" class="race-card card">
+      </button><button id="aarakocra-button" title="races.aarakocra character_creation.races.buttons.titles.default" class="race-card card">
         <p class="race-name">
           races.aarakocra
         </p>
         <aarakocraicon-stub class="race-icon"></aarakocraicon-stub>
-      </button><button title="races.aasimar character_creation.races.buttons.titles.default" class="race-card card">
+      </button><button id="aasimar-button" title="races.aasimar character_creation.races.buttons.titles.default" class="race-card card">
         <p class="race-name">
           races.aasimar
         </p>
         <aasimaricon-stub class="race-icon"></aasimaricon-stub>
-      </button><button title="races.bugbear character_creation.races.buttons.titles.default" class="race-card card">
+      </button><button id="bugbear-button" title="races.bugbear character_creation.races.buttons.titles.default" class="race-card card">
         <p class="race-name">
           races.bugbear
         </p>
         <bugbearicon-stub class="race-icon"></bugbearicon-stub>
-      </button><button title="races.centaur character_creation.races.buttons.titles.default" class="race-card card">
+      </button><button id="centaur-button" title="races.centaur character_creation.races.buttons.titles.default" class="race-card card">
         <p class="race-name">
           races.centaur
         </p>
         <centauricon-stub class="race-icon"></centauricon-stub>
-      </button><button title="races.changeling character_creation.races.buttons.titles.default" class="race-card card">
+      </button><button id="changeling-button" title="races.changeling character_creation.races.buttons.titles.default" class="race-card card">
         <p class="race-name">
           races.changeling
         </p>
         <changelingicon-stub class="race-icon"></changelingicon-stub>
-      </button><button title="races.dragonborn character_creation.races.buttons.titles.default" class="race-card card">
+      </button><button id="dragonborn-button" title="races.dragonborn character_creation.races.buttons.titles.default" class="race-card card">
         <p class="race-name">
           races.dragonborn
         </p>
         <dragonbornicon-stub class="race-icon"></dragonbornicon-stub>
-      </button><button title="races.dwarf character_creation.races.buttons.titles.default" class="race-card card">
+      </button><button id="dwarf-button" title="races.dwarf character_creation.races.buttons.titles.default" class="race-card card">
         <p class="race-name">
           races.dwarf
         </p>
         <dwarficon-stub class="race-icon"></dwarficon-stub>
-      </button><button title="races.elf character_creation.races.buttons.titles.default" class="race-card card">
+      </button><button id="elf-button" title="races.elf character_creation.races.buttons.titles.default" class="race-card card">
         <p class="race-name">
           races.elf
         </p>
         <elficon-stub class="race-icon"></elficon-stub>
-      </button><button title="races.fairy character_creation.races.buttons.titles.default" class="race-card card">
+      </button><button id="fairy-button" title="races.fairy character_creation.races.buttons.titles.default" class="race-card card">
         <p class="race-name">
           races.fairy
         </p>
         <fairyicon-stub class="race-icon"></fairyicon-stub>
-      </button><button title="races.genasi_air character_creation.races.buttons.titles.default" class="race-card card">
+      </button><button id="genasi_air-button" title="races.genasi_air character_creation.races.buttons.titles.default" class="race-card card">
         <p class="race-name">
           races.genasi_air
         </p>
         <genasiicon-stub class="race-icon"></genasiicon-stub>
-      </button><button title="races.genasi_earth character_creation.races.buttons.titles.default" class="race-card card">
+      </button><button id="genasi_earth-button" title="races.genasi_earth character_creation.races.buttons.titles.default" class="race-card card">
         <p class="race-name">
           races.genasi_earth
         </p>
         <genasiicon-stub class="race-icon"></genasiicon-stub>
-      </button><button title="races.genasi_fire character_creation.races.buttons.titles.default" class="race-card card">
+      </button><button id="genasi_fire-button" title="races.genasi_fire character_creation.races.buttons.titles.default" class="race-card card">
         <p class="race-name">
           races.genasi_fire
         </p>
         <genasiicon-stub class="race-icon"></genasiicon-stub>
-      </button><button title="races.genasi_water character_creation.races.buttons.titles.default" class="race-card card">
+      </button><button id="genasi_water-button" title="races.genasi_water character_creation.races.buttons.titles.default" class="race-card card">
         <p class="race-name">
           races.genasi_water
         </p>
         <genasiicon-stub class="race-icon"></genasiicon-stub>
-      </button><button title="races.gnome character_creation.races.buttons.titles.default" class="race-card card">
+      </button><button id="gnome-button" title="races.gnome character_creation.races.buttons.titles.default" class="race-card card">
         <p class="race-name">
           races.gnome
         </p>
         <gnomeicon-stub class="race-icon"></gnomeicon-stub>
-      </button><button title="races.goblin character_creation.races.buttons.titles.default" class="race-card card">
+      </button><button id="goblin-button" title="races.goblin character_creation.races.buttons.titles.default" class="race-card card">
         <p class="race-name">
           races.goblin
         </p>
         <goblinicon-stub class="race-icon"></goblinicon-stub>
-      </button><button title="races.half_elf character_creation.races.buttons.titles.default" class="race-card card">
+      </button><button id="half_elf-button" title="races.half_elf character_creation.races.buttons.titles.default" class="race-card card">
         <p class="race-name">
           races.half_elf
         </p>
         <halfelficon-stub class="race-icon"></halfelficon-stub>
-      </button><button title="races.half_orc character_creation.races.buttons.titles.default" class="race-card card">
+      </button><button id="half_orc-button" title="races.half_orc character_creation.races.buttons.titles.default" class="race-card card">
         <p class="race-name">
           races.half_orc
         </p>
         <halforcicon-stub class="race-icon"></halforcicon-stub>
-      </button><button title="races.halfling character_creation.races.buttons.titles.default" class="race-card card">
+      </button><button id="halfling-button" title="races.halfling character_creation.races.buttons.titles.default" class="race-card card">
         <p class="race-name">
           races.halfling
         </p>
         <halflingicon-stub class="race-icon"></halflingicon-stub>
-      </button><button title="races.hobgoblin character_creation.races.buttons.titles.default" class="race-card card">
+      </button><button id="hobgoblin-button" title="races.hobgoblin character_creation.races.buttons.titles.default" class="race-card card">
         <p class="race-name">
           races.hobgoblin
         </p>
         <hobgoblinicon-stub class="race-icon"></hobgoblinicon-stub>
-      </button><button title="races.human character_creation.races.buttons.titles.default" class="race-card card">
+      </button><button id="human-button" title="races.human character_creation.races.buttons.titles.default" class="race-card card">
         <p class="race-name">
           races.human
         </p>
         <humanicon-stub class="race-icon"></humanicon-stub>
-      </button><button title="races.kobold character_creation.races.buttons.titles.default" class="race-card card">
+      </button><button id="kobold-button" title="races.kobold character_creation.races.buttons.titles.default" class="race-card card">
         <p class="race-name">
           races.kobold
         </p>
         <koboldicon-stub class="race-icon"></koboldicon-stub>
-      </button><button title="races.leonin character_creation.races.buttons.titles.default" class="race-card card">
+      </button><button id="leonin-button" title="races.leonin character_creation.races.buttons.titles.default" class="race-card card">
         <p class="race-name">
           races.leonin
         </p>
         <leoninicon-stub class="race-icon"></leoninicon-stub>
-      </button><button title="races.lizardfolk character_creation.races.buttons.titles.default" class="race-card card">
+      </button><button id="lizardfolk-button" title="races.lizardfolk character_creation.races.buttons.titles.default" class="race-card card">
         <p class="race-name">
           races.lizardfolk
         </p>
         <lizardfolkicon-stub class="race-icon"></lizardfolkicon-stub>
-      </button><button title="races.minotaur character_creation.races.buttons.titles.default" class="race-card card">
+      </button><button id="minotaur-button" title="races.minotaur character_creation.races.buttons.titles.default" class="race-card card">
         <p class="race-name">
           races.minotaur
         </p>
         <minotauricon-stub class="race-icon"></minotauricon-stub>
-      </button><button title="races.orc character_creation.races.buttons.titles.default" class="race-card card">
+      </button><button id="orc-button" title="races.orc character_creation.races.buttons.titles.default" class="race-card card">
         <p class="race-name">
           races.orc
         </p>
         <orcicon-stub class="race-icon"></orcicon-stub>
-      </button><button title="races.owlfolk character_creation.races.buttons.titles.default" class="race-card card">
+      </button><button id="owlfolk-button" title="races.owlfolk character_creation.races.buttons.titles.default" class="race-card card">
         <p class="race-name">
           races.owlfolk
         </p>
         <owlfolkicon-stub class="race-icon"></owlfolkicon-stub>
-      </button><button title="races.rabbitfolk character_creation.races.buttons.titles.default" class="race-card card">
+      </button><button id="rabbitfolk-button" title="races.rabbitfolk character_creation.races.buttons.titles.default" class="race-card card">
         <p class="race-name">
           races.rabbitfolk
         </p>
         <rabbitfolkicon-stub class="race-icon"></rabbitfolkicon-stub>
-      </button><button title="races.satyr character_creation.races.buttons.titles.default" class="race-card card">
+      </button><button id="satyr-button" title="races.satyr character_creation.races.buttons.titles.default" class="race-card card">
         <p class="race-name">
           races.satyr
         </p>
         <satyricon-stub class="race-icon"></satyricon-stub>
-      </button><button title="races.tiefling character_creation.races.buttons.titles.default" class="race-card card">
+      </button><button id="tiefling-button" title="races.tiefling character_creation.races.buttons.titles.default" class="race-card card">
         <p class="race-name">
           races.tiefling
         </p>
         <tieflingicon-stub class="race-icon"></tieflingicon-stub>
-      </button><button title="races.triton character_creation.races.buttons.titles.default" class="race-card card">
+      </button><button id="triton-button" title="races.triton character_creation.races.buttons.titles.default" class="race-card card">
         <p class="race-name">
           races.triton
         </p>
