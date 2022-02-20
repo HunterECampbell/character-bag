@@ -359,6 +359,10 @@
       "description": "Breathe air or water"
     },
     "bite": "Bite",
+    "blindsider": {
+      "title": "Blindsider",
+      "description": "Once per turn, if an ally is 1 square away and not incapacitated, you have advantage on 1 attack roll."
+    },
     "brute_force": {
       "title": "Brute Force",
       "description": "+1 Weapon Attack per Short Rest."
@@ -459,13 +463,17 @@
       "description": "Magic can't put you to sleep."
     },
     "flight": "Flight",
+    "foresight": {
+      "title": "Foresight",
+      "description": "Once per rest, instead of rolling 1d20 your roll can immediately be an 11."
+    },
     "fragile": {
       "title": "Fragile",
       "description": "Your HP maximum reduces by 1 every level you gain."
     },
     "gnomish_cunning": {
       "title": "Gnomish Cunning",
-      "description": "You have advantage against magic that uses Intelligence, Wisdom, and Charisma."
+      "description": "You have advantage against magic that uses INT, WIS, and CHA."
     },
     "goblin_inspiration": {
       "title": "Goblin Inspiration",
@@ -493,6 +501,14 @@
       "title": "Hungry Jaws",
       "description": "Once per rest, your bite heals you as much as your CON bonus."
     },
+    "jumper": {
+      "title": "Jumper",
+      "description": "Double the distance you can jump."
+    },
+    "labyrinth_sense": {
+      "title": "Labyrinth Sense",
+      "description": "You can retrace any path you have taken without error and without an ability check."
+    },
     "long_limbed": {
       "title": "Long Limbed",
       "description": "Your reach is +1 square."
@@ -516,6 +532,10 @@
     "martial_cooperation": {
       "title": "Martial Cooperation",
       "description": "If an ally is 1 square away and not incapacitated, roll an additional 1d6 melee attack."
+    },
+    "mighty_roar": {
+      "title": "Mighty Roar",
+      "description": "Once per rest, creatures 2 squares away are frightened for 1 turn."
     },
     "military_genius": {
       "title": "Military Genius",
@@ -546,10 +566,6 @@
       "title": "Relentless Endurance",
       "description": "Per Long Rest, drop to 1HP instead of 0HP."
     },
-    "roar": {
-      "title": "Roar",
-      "description": "Once per rest, creatures 2 squares away are frightened for 1 turn."
-    },
     "savage_attacks": {
       "title": "Savage Attacks",
       "description": "Roll one additional dice on a critical hit."
@@ -572,6 +588,7 @@
       "title": "Unending Breath",
       "description": "Hold your breath indefinitely while not incapacitated."
     },
+    "tail_whip": "Tail Whip",
     "talons": "Talons",
     "tinkle_of_bells": {
       "title": "Tinkle of Bells",

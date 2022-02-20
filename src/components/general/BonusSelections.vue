@@ -723,19 +723,27 @@ export default {
             : this.availableArmorProficiencies.concat(
                 this.availableWeaponProficiencies
               );
-        }
-        choices = this.bonuses.proficiencies;
-        if (this.bonuses.proficiencies.choices[0] === "all weapons") {
+        } else if (
+          this.bonuses.proficiencies.choices[0] ===
+          "all weapons, skills, and artisan tools"
+        ) {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
           this.bonuses.proficiencies.choices = this.racialData.racialTraits
             ?.proficiencies
-            ? this.availableWeaponProficiencies.filter(
-                (proficiency) =>
-                  !this.racialData.racialTraits.proficiencies.includes(
-                    proficiency
-                  )
-              )
-            : this.availableWeaponProficiencies;
+            ? this.availableSkills
+                .concat(
+                  this.availableWeaponProficiencies,
+                  this.availableArtisanTools
+                )
+                .filter(
+                  (proficiency) =>
+                    !this.racialData.racialTraits.proficiencies.includes(
+                      proficiency
+                    )
+                )
+            : this.availableArmorProficiencies.concat(
+                this.availableWeaponProficiencies
+              );
         }
         choices = this.bonuses.proficiencies;
       }
