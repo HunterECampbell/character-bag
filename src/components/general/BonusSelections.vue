@@ -261,6 +261,70 @@
       </div>
     </div>
 
+    <div class="bonus-section" v-if="artisanTools && artisanTools.choices">
+      <h1 class="card-subheader">
+        {{ $t("general_labels.choose") }}
+        {{ artisanTools.amount }}
+        {{
+          artisanTools.amount === 1
+            ? $t("general_labels.artisan_tool_proficiency")
+            : $t("general_labels.artisan_tool_proficiencies")
+        }}
+      </h1>
+      <div class="bonus-item-area">
+        <button
+          class="bonus-item card"
+          :class="{
+            selected: bonuses.artisanTools.selected.includes(artisanTool),
+          }"
+          v-for="(artisanTool, index) in artisanTools.choices"
+          :key="`artisan-tools-bonus-${index}`"
+          :title="`${artisanTool} ${$t(
+            'character_creation.races.modal.buttons.titles.artisan_tools_bonus'
+          )}`"
+          :disabled="
+            !bonuses.artisanTools.selected.includes(artisanTool) &&
+            bonuses.artisanTools.amount === 0
+          "
+          @click="updateArtisanToolsSelections(artisanTool)"
+        >
+          <p class="bonus-item-label">{{ artisanTool }}</p>
+        </button>
+      </div>
+    </div>
+
+    <div class="bonus-section" v-if="gamingSets && gamingSets.choices">
+      <h1 class="card-subheader">
+        {{ $t("general_labels.choose") }}
+        {{ gamingSets.amount }}
+        {{
+          gamingSets.amount === 1
+            ? $t("general_labels.gaming_set_proficiency")
+            : $t("general_labels.gaming_set_proficiencies")
+        }}
+      </h1>
+      <div class="bonus-item-area">
+        <button
+          class="bonus-item card"
+          :class="{
+            selected: bonuses.gamingSets.selected.includes(gamingSet),
+          }"
+          v-for="(gamingSet, index) in gamingSets.choices"
+          :key="`artisan-tools-bonus-${index}`"
+          :title="`${gamingSet} ${$t(
+            'character_creation.races.modal.buttons.titles.gaming_sets_bonus'
+          )}`"
+          :disabled="
+            !bonuses.gamingSets.selected.includes(gamingSet) &&
+            bonuses.gamingSets.amount === 0
+          "
+          @click="updateGamingSetsSelections(gamingSet)"
+        >
+          <p class="bonus-item-label">{{ gamingSet }}</p>
+        </button>
+      </div>
+    </div>
+
     <div class="bonus-section" v-if="resistances && resistances.choices">
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
@@ -377,6 +441,29 @@ export default {
         this.$t("proficiencies.medium_armor"),
         this.$t("proficiencies.heavy_armor"),
         this.$t("proficiencies.shields"),
+      ],
+      availableArtisanTools: [
+        this.$t("artisan_tools.alchemists_supplies"),
+        this.$t("artisan_tools.brewers_supplies"),
+        this.$t("artisan_tools.calligraphers_supplies"),
+        this.$t("artisan_tools.carpenters_tools"),
+        this.$t("artisan_tools.cartographers_tools"),
+        this.$t("artisan_tools.cobblers_tools"),
+        this.$t("artisan_tools.cooks_utensils"),
+        this.$t("artisan_tools.glassblowers_tools"),
+        this.$t("artisan_tools.jewelers_tools"),
+        this.$t("artisan_tools.leatherworkers_tools"),
+        this.$t("artisan_tools.masons_tools"),
+        this.$t("artisan_tools.painters_supplies"),
+        this.$t("artisan_tools.potters_tools"),
+        this.$t("artisan_tools.smiths_tools"),
+        this.$t("artisan_tools.tinkers_tools"),
+        this.$t("artisan_tools.weavers_tools"),
+        this.$t("artisan_tools.woodcarvers_tools"),
+      ],
+      availableGamingSets: [
+        this.$t("gaming_sets.dice_set"),
+        this.$t("gaming_sets.playing_card_set"),
       ],
       availableGeneralTraits: [
         { trait: "amphibious" },
@@ -566,6 +653,28 @@ export default {
     };
   },
   computed: {
+    artisanTools() {
+      let choices = [];
+      if (this.bonuses.artisanTools) {
+        if (this.bonuses.artisanTools.choices[0] === "all") {
+          // eslint-disable-next-line vue/no-side-effects-in-computed-properties
+          this.bonuses.artisanTools.choices = this.availableArtisanTools;
+        }
+        choices = this.bonuses.artisanTools;
+      }
+      return choices;
+    },
+    gamingSets() {
+      let choices = [];
+      if (this.bonuses.gamingSets) {
+        if (this.bonuses.gamingSets.choices[0] === "all") {
+          // eslint-disable-next-line vue/no-side-effects-in-computed-properties
+          this.bonuses.gamingSets.choices = this.availableGamingSets;
+        }
+        choices = this.bonuses.gamingSets;
+      }
+      return choices;
+    },
     general() {
       return this.bonuses.general;
     },
@@ -726,6 +835,8 @@ export default {
       let skillsAreValid = false;
       let statsAreValid = false;
       let proficienciesAreValid = false;
+      let artisanToolsAreValid = false;
+      let gamingSetsAreValid = false;
       let resistancesAreValid = false;
       let languagesAreValid = false;
       let generalTraitsSelectionsAreValid = false;
@@ -756,6 +867,14 @@ export default {
         if (this.proficiencies.amount === 0) proficienciesAreValid = true;
       } else proficienciesAreValid = true;
 
+      if (this.artisanTools && Object.entries(this.artisanTools).length > 0) {
+        if (this.artisanTools.amount === 0) artisanToolsAreValid = true;
+      } else artisanToolsAreValid = true;
+
+      if (this.gamingSets && Object.entries(this.gamingSets).length > 0) {
+        if (this.gamingSets.amount === 0) gamingSetsAreValid = true;
+      } else gamingSetsAreValid = true;
+
       if (this.resistances && Object.entries(this.resistances).length > 0) {
         if (this.resistances.amount === 0) resistancesAreValid = true;
       } else resistancesAreValid = true;
@@ -780,6 +899,8 @@ export default {
           skillsAreValid &&
           statsAreValid &&
           proficienciesAreValid &&
+          artisanToolsAreValid &&
+          gamingSetsAreValid &&
           resistancesAreValid &&
           languagesAreValid &&
           generalTraitsSelectionsAreValid &&
@@ -813,6 +934,32 @@ export default {
       this.stats.selected[stat]++;
       this.statUpdateCount++;
       this.updateStats = !this.updateStats;
+      this.checkIsValid();
+    },
+    updateArtisanToolsSelections(artisanTool) {
+      if (this.bonuses.artisanTools.selected.includes(artisanTool)) {
+        this.bonuses.artisanTools.selected.splice(
+          this.bonuses.artisanTools.selected.indexOf(artisanTool),
+          1
+        );
+        this.bonuses.artisanTools.amount++;
+      } else {
+        this.bonuses.artisanTools.selected.push(artisanTool);
+        this.bonuses.artisanTools.amount--;
+      }
+      this.checkIsValid();
+    },
+    updateGamingSetsSelections(gamingSet) {
+      if (this.bonuses.gamingSets.selected.includes(gamingSet)) {
+        this.bonuses.gamingSets.selected.splice(
+          this.bonuses.gamingSets.selected.indexOf(gamingSet),
+          1
+        );
+        this.bonuses.gamingSets.amount++;
+      } else {
+        this.bonuses.gamingSets.selected.push(gamingSet);
+        this.bonuses.gamingSets.amount--;
+      }
       this.checkIsValid();
     },
     updateGeneralSelections(item) {

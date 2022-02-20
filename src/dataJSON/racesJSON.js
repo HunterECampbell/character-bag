@@ -341,10 +341,11 @@ const races = [
       ],
     },
     bonuses: {
-      proficiencies: {
+      artisanTools: {
         choices: [
-          i18n.t("tool_kits.artisan_tools"),
-          i18n.t("tool_kits.herbalism_set"),
+          i18n.t("artisan_tools.brewers_supplies"),
+          i18n.t("artisan_tools.masons_tools"),
+          i18n.t("artisan_tools.smiths_tools"),
         ],
         amount: 1,
         selected: [],
@@ -568,23 +569,56 @@ const races = [
     name: i18n.t("races.goblin"),
     icon: "GoblinIcon",
     racialTraits: {
-      // TODO: Update AC (11 plus DEX)
       stats: {
-        constitution: 2,
+        dexterity: 1,
+        intelligence: 2,
       },
       size: i18n.t("sizes.small"),
       speed: `5 ${i18n.t("general_labels.squares")}`,
       languages: [i18n.t("languages.common"), i18n.t("languages.goblin")],
-      resistances: [
-        i18n.t("damage_types.fire"),
-        i18n.t("damage_types.psychic"),
+      proficiencies: [
+        i18n.t("skills.history"),
+        i18n.t("skills.investigation"),
+        i18n.t("skills.perception"),
+        i18n.t("skills.stealth"),
       ],
       general: [
         {
           title: i18n.t("racial_traits.dark_vision"),
           value: `12 ${i18n.t("general_labels.squares")}`,
         },
+        {
+          title: i18n.t("racial_traits.goblin_inspiration.title"),
+          value: i18n.t("racial_traits.goblin_inspiration.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.nimble_escape.title"),
+          value: i18n.t("racial_traits.nimble_escape.description"),
+          description: true,
+        },
       ],
+    },
+    bonuses: {
+      proficiencies: {
+        choices: [
+          i18n.t("skills.deception"),
+          i18n.t("skills.insight"),
+          i18n.t("skills.persuasion"),
+        ],
+        amount: 2,
+        selected: [],
+      },
+      artisanTools: {
+        choices: ["all"],
+        amount: 1,
+        selected: [],
+      },
+      gamingSets: {
+        choices: ["all"],
+        amount: 1,
+        selected: [],
+      },
     },
   },
 
@@ -696,28 +730,25 @@ const races = [
     icon: "HobgoblinIcon",
     racialTraits: {
       stats: {
-        constitution: 1,
         intelligence: 1,
-        strength: 1,
+        strength: 2,
       },
       size: i18n.t("sizes.medium"),
       speed: `6 ${i18n.t("general_labels.squares")}`,
       languages: [i18n.t("languages.common"), i18n.t("languages.goblin")],
-      proficiencies: [i18n.t("proficiencies.light_armor")],
+      proficiencies: [
+        i18n.t("proficiencies.longbow"),
+        i18n.t("proficiencies.longsword"),
+        i18n.t("proficiencies.shields"),
+      ],
       general: [
         {
           title: i18n.t("racial_traits.dark_vision"),
           value: `12 ${i18n.t("general_labels.squares")}`,
         },
-        // TODO: Add Martial Adept Feat Descriptions
         {
-          title: i18n.t("racial_traits.martial_adept.title"),
-          value: i18n.t("racial_traits.martial_adept.description"),
-          description: true,
-        },
-        {
-          title: i18n.t("racial_traits.military_genius.title"),
-          value: i18n.t("racial_traits.military_genius.description"),
+          title: i18n.t("racial_traits.martial_cooperation.title"),
+          value: i18n.t("racial_traits.martial_cooperation.description"),
           description: true,
         },
       ],

@@ -103,6 +103,8 @@
             "stat_plus": "Stat Plus Button",
             "stat_minus": "Stat Minus Button",
             "proficiency_bonus": "Proficiency Bonus Button",
+            "artisan_tools_bonus": "Artisan Tool Proficiency Bonus Button",
+            "gaming_sets_bonus": "Gaming Set Proficiency Bonus Button",
             "languages_bonus": "Language Bonus Button",
             "size_bonus": "Size Bonus Button",
             "speed_bonus": "Speed Bonus Button",
@@ -144,6 +146,26 @@
     }
   },
 
+  "artisan_tools": {
+    "alchemists_supplies": "Alchemist's Supplies",
+    "brewers_supplies": "Brewer's Supplies",
+    "calligraphers_supplies": "Calligrapher's Supplies",
+    "carpenters_tools": "Carpenter's Tools",
+    "cartographers_tools": "Cartographer's Tools",
+    "cobblers_tools": "Cobbler's Tools",
+    "cooks_utensils": "Cook's Utensils",
+    "glassblowers_tools": "Glassblower's Tools",
+    "jewelers_tools": "Jeweler's Tools",
+    "leatherworkers_tools": "Leatherworker's Tools",
+    "masons_tools": "Mason's Tools",
+    "painters_supplies": "Painter's Supplies",
+    "potters_tools": "Potter's Tools",
+    "smiths_tools": "Smith's Tools",
+    "tinkers_tools": "Tinker's Tools",
+    "weavers_tools": "Weaver's Tools",
+    "woodcarvers_tools": "Woodcarver's Tools"
+  },
+
   "damage_types": {
     "acid": "Acid",
     "bludgeoning": "Bludgeoning",
@@ -180,10 +202,19 @@
     "unconscious": "Unconscious"
   },
 
+  "gaming_sets": {
+    "dice_set": "Dice Set",
+    "playing_card_set": "Playing Card Set"
+  },
+
   "general_labels": {
     "advantages": "Advantages",
+    "artisan_tool_proficiency": "Artisan Tool Proficiency",
+    "artisan_tool_proficiencies": "Artisan Tool Proficiencies",
     "choose": "Choose",
     "disadvantages": "Disadvantages",
+    "gaming_set_proficiency": "Gaming Set Proficiency",
+    "gaming_set_proficiencies": "Gaming Set Proficiencies",
     "language": "Language",
     "languages": "Languages",
     "na": "N/A",
@@ -227,6 +258,19 @@
     "primordial": "Primordial",
     "sylvan": "Sylvan",
     "undercommon": "Undercommon"
+  },
+
+  "musical_instruments": {
+    "bagpipes": "Bagpipes",
+    "drum": "Drum",
+    "dulcimer": "Dulcimer",
+    "flute": "Flute",
+    "lute": "Lute",
+    "lyre": "Lyre",
+    "horn": "Horn",
+    "pan_flute": "Pan Flute",
+    "shawm": "Shawm",
+    "viol": "Viol"
   },
 
   "proficiencies": {
@@ -423,6 +467,10 @@
       "title": "Gnomish Cunning",
       "description": "You have advantage against magic that uses Intelligence, Wisdom, and Charisma."
     },
+    "goblin_inspiration": {
+      "title": "Goblin Inspiration",
+      "description": "Whenever you use an inspiration die and fail advantage, roll 1d20 and take the new value."
+    },
     "goring_rush": {
       "title": "Goring Rush",
       "description": "If you dash and move 4 squares, bonus attack with your horns."
@@ -465,11 +513,19 @@
       "title": "Martial Adept Feat",
       "description": "This feat allows special combat maneuvers."
     },
+    "martial_cooperation": {
+      "title": "Martial Cooperation",
+      "description": "If an ally is 1 square away and not incapacitated, roll an additional 1d6 melee attack."
+    },
     "military_genius": {
       "title": "Military Genius",
       "description": "Once per rest, on a missed attack, add your INT."
     },
     "natural_armor": "Natural Armor",
+    "nimble_escape": {
+      "title": "Nimble Escape",
+      "description": "You can use a bonus action to Disengage or Hide."
+    },
     "pack_tactics": {
       "title": "Pack Tactics",
       "description": "Gain advantage on your attacks while allies are 1 square from you."
