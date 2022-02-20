@@ -967,13 +967,13 @@ const races = [
           value: `12 ${i18n.t("general_labels.squares")}`,
         },
         {
-          title: i18n.t("racial_traits.relentless_endurance.title"),
-          value: i18n.t("racial_traits.relentless_endurance.description"),
+          title: i18n.t("racial_traits.powerful_attacks.title"),
+          value: i18n.t("racial_traits.powerful_attacks.description"),
           description: true,
         },
         {
-          title: i18n.t("racial_traits.savage_attacks.title"),
-          value: i18n.t("racial_traits.savage_attacks.description"),
+          title: i18n.t("racial_traits.relentless_endurance.title"),
+          value: i18n.t("racial_traits.relentless_endurance.description"),
           description: true,
         },
       ],

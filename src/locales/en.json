@@ -465,7 +465,7 @@
     "flight": "Flight",
     "foresight": {
       "title": "Foresight",
-      "description": "Once per rest, instead of rolling 1d20 your roll can immediately be an 11."
+      "description": "Once per rest, instead of rolling 1d20, your roll can immediately be an 11."
     },
     "fragile": {
       "title": "Fragile",
@@ -550,6 +550,10 @@
       "title": "Pack Tactics",
       "description": "Gain advantage on your attacks while allies are 1 square from you."
     },
+    "powerful_attacks": {
+      "title": "Powerful Attacks",
+      "description": "Roll one additional dice on a critical hit."
+    },
     "powerful_build": {
       "title": "Powerful Build",
       "description": "You count as one size larger when determining your carrying capacity."
@@ -565,10 +569,6 @@
     "relentless_endurance": {
       "title": "Relentless Endurance",
       "description": "Per Long Rest, drop to 1HP instead of 0HP."
-    },
-    "savage_attacks": {
-      "title": "Savage Attacks",
-      "description": "Roll one additional dice on a critical hit."
     },
     "shape_changer": {
       "title": "Shape Changer",
