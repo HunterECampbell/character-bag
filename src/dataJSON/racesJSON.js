@@ -5,6 +5,7 @@ i18n.silentTranslationWarn = true;
 // TODO:
 // ! Updated attacks that use "stats.abbreviated" (Import from class/stats?)  Have it say something like: "stats.abbreviated" || importedValue
 // ! Check Racial Traits on the SRD
+// ! Update custom race requirements (Not a total of "amount", but up to "amount", example: amount equals 2 but allow only choosing 0-2)
 
 const races = [
   {
@@ -38,7 +39,7 @@ const races = [
       },
       proficiencies: {
         choices: ["all"],
-        amount: 2,
+        amount: 3,
         selected: [],
       },
       resistances: {

@@ -712,16 +712,24 @@ export default {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
           this.bonuses.proficiencies.choices = this.racialData.racialTraits
             ?.proficiencies
-            ? this.availableArmorProficiencies
-                .concat(this.availableWeaponProficiencies)
+            ? this.availableSkills
+                .concat(
+                  this.availableWeaponProficiencies,
+                  this.availableArmorProficiencies,
+                  this.availableArtisanTools,
+                  this.availableGamingSets
+                )
                 .filter(
                   (proficiency) =>
                     !this.racialData.racialTraits.proficiencies.includes(
                       proficiency
                     )
                 )
-            : this.availableArmorProficiencies.concat(
-                this.availableWeaponProficiencies
+            : this.availableSkills.concat(
+                this.availableWeaponProficiencies,
+                this.availableArmorProficiencies,
+                this.availableArtisanTools,
+                this.availableGamingSets
               );
         } else if (
           this.bonuses.proficiencies.choices[0] ===
