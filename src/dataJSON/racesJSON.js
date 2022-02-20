@@ -549,15 +549,15 @@ const races = [
       size: i18n.t("sizes.small"),
       speed: `5 ${i18n.t("general_labels.squares")}`,
       languages: [i18n.t("languages.common"), i18n.t("languages.gnomish")],
-      advantages: [
-        i18n.t("stats.charisma"),
-        i18n.t("stats.intelligence"),
-        i18n.t("stats.wisdom"),
-      ],
       general: [
         {
           title: i18n.t("racial_traits.dark_vision"),
           value: `12 ${i18n.t("general_labels.squares")}`,
+        },
+        {
+          title: i18n.t("racial_traits.gnomish_cunning.title"),
+          value: i18n.t("racial_traits.gnomish_cunning.description"),
+          description: true,
         },
       ],
     },

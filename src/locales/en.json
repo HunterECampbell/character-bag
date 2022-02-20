@@ -419,6 +419,10 @@
       "title": "Fragile",
       "description": "Your HP maximum reduces by 1 every level you gain."
     },
+    "gnomish_cunning": {
+      "title": "Gnomish Cunning",
+      "description": "You have advantage against magic that uses Intelligence, Wisdom, and Charisma."
+    },
     "goring_rush": {
       "title": "Goring Rush",
       "description": "If you dash and move 4 squares, bonus attack with your horns."
