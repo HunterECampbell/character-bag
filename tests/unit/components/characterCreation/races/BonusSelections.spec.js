@@ -303,4 +303,36 @@ describe("Bonus Selections Component", () => {
 
     expect(wrapper).toMatchSnapshot();
   });
+
+  it("Custom - Bonus Validation", async () => {
+    wrapper.setProps({
+      racialData: racesJSON.find((race) => race.id === "custom"),
+    });
+    await wrapper.vm.$nextTick();
+    wrapper.vm.checkIsValid()
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper.emitted('allBonusesSelected')[wrapper.emitted('allBonusesSelected').length - 1]).toEqual([false])
+
+    wrapper.vm.racialData.name = "Test"
+    wrapper.vm.checkIsValid()
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper.emitted('allBonusesSelected')[wrapper.emitted('allBonusesSelected').length - 1]).toEqual([false])
+
+    wrapper.vm.racialData.name = "Test"
+    wrapper.vm.sizes.amount = 0
+    wrapper.vm.checkIsValid()
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper.emitted('allBonusesSelected')[wrapper.emitted('allBonusesSelected').length - 1]).toEqual([false])
+
+    wrapper.vm.racialData.name = "Test"
+    wrapper.vm.sizes.amount = 0
+    wrapper.vm.speeds.amount = 0
+    wrapper.vm.checkIsValid()
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper.emitted('allBonusesSelected')[wrapper.emitted('allBonusesSelected').length - 1]).toEqual([true])
+  })
 });
