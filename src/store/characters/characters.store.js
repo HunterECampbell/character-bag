@@ -2,18 +2,20 @@ function initialState() {
   return {
     characters: [
       {
-        uuid: "1",
+        id: "leonin",
         name: "Ragnar the Wise",
         color: "jasper",
         class: "Barbarian",
-        race: "Leonine",
+        race: "Leonin",
+        icon: "LeoninIcon",
       },
       {
-        uuid: "2",
+        id: "lizardfolk",
         name: "Ragnar the Wise II",
         color: "onyx",
         class: "Barbarian",
         race: "Lizardfolk",
+        icon: "LizardfolkIcon",
       },
     ],
     dragging: false,

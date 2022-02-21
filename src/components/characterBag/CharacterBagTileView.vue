@@ -24,7 +24,7 @@
         <p class="character-subheader">
           {{ character.race }} | {{ character.class }}
         </p>
-        <component :is="character.race" />
+        <component :is="character.icon" />
       </button>
     </draggable>
   </div>
@@ -39,9 +39,6 @@ export default {
   components: {
     draggable,
   },
-  mounted() {
-    this.setAllElementBackgroundColors(".character-card");
-  },
   computed: {
     ...mapGetters("characters", ["characters", "dragging"]),
     charactersList: {
@@ -52,6 +49,9 @@ export default {
         this.setCharacters(payload);
       },
     },
+  },
+  mounted() {
+    this.setAllElementBackgroundColors(".character-card");
   },
   methods: {
     ...mapMutations("characters", ["setCharacters"]),
@@ -75,8 +75,6 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import "@/styles/index.scss";
-
 #character-bag-tile-view {
   max-height: 65%;
   padding: 0 32px;
@@ -89,11 +87,10 @@ export default {
     overflow: auto;
     justify-content: center;
     align-items: center;
-    padding: 32px 24px;
 
     .character-card {
-      height: 290px;
-      width: 290px;
+      height: 250px;
+      width: 250px;
       margin: 24px;
       border: solid 4px transparent;
       background: transparent;
@@ -102,6 +99,8 @@ export default {
       justify-content: center;
       align-items: center;
       color: white;
+      z-index: 0;
+      position: relative;
       transition-duration: 0.3s;
       cursor: pointer;
 
@@ -117,14 +116,8 @@ export default {
       }
 
       svg {
-        height: 200px;
-        width: 200px;
-        margin: 12px 0;
+        margin: 8px 0;
         fill: white;
-
-        path {
-          transform: scale(0.45);
-        }
       }
     }
     .dragging {

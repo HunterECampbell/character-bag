@@ -4,6 +4,7 @@
 
 $disabled: #cccccc;
 $error: #ff3333;
+$error-lighter: hsl(0, 100%, 70%);
 
 $box-shadow: 2px 3px 5px 0 rgba(0, 0, 0, 0.3);
 
@@ -66,6 +67,14 @@ button {
     }
   }
 }
+.red-button {
+  background: $error;
+  box-shadow: $box-shadow;
+
+  &:hover {
+    background: $error-lighter;
+  }
+}
 .icon-button {
   height: 48px;
   width: 48px;
@@ -125,7 +134,6 @@ canvas {
 
 .card {
   background-color: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(5px);
   border-radius: 16px;
   padding: 16px;
   display: flex;
@@ -136,8 +144,12 @@ canvas {
 .card-header {
   text-align: center;
   font-size: 48px;
-  margin: 0;
-  padding-bottom: 32px;
+  margin: 24px 0;
+}
+.card-subheader {
+  text-align: center;
+  font-size: 32px;
+  margin: 24px 0;
 }
 .card-footer {
   display: flex;
@@ -146,20 +158,17 @@ canvas {
   padding-top: 32px;
 }
 
-h1 {
-  font-size: 48px;
-  color: var(--primary-text-color);
-}
-
 input {
   outline: none;
   border: solid 3px var(--secondary-color);
-  background: transparent;
+  background: var(--primary-color-transparent);
   border-radius: 8px;
   height: 32px;
+  width: 100%;
   margin-bottom: 24px;
   padding: 0 16px;
   font-size: 18px;
+  font-weight: bold;
   color: var(--primary-text-color);
   white-space: nowrap;
   overflow: hidden;
@@ -167,7 +176,7 @@ input {
   transition-duration: 0.5s;
 
   &:focus {
-    border-color: var(--primary-color);
+    border-color: var(--secondary-text-color);
   }
 }
 .input-with-icon {
@@ -179,9 +188,30 @@ input {
   }
 }
 
+.input-area {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
 label {
   font-size: 28px;
   padding-bottom: 4px;
+}
+
+.modal {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
 }
 
 .tooltip {

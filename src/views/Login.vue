@@ -56,17 +56,19 @@ export default {
     },
     async onSignIn(googleUser) {
       this.setIsLoading(true);
+      // TODO: Fix is loading if something fails
       googleUser.getBasicProfile();
-      if (googleUser.su && googleUser.vc) {
+      // TODO: Fix retrieving user profile because these values change
+      if (googleUser.Du && googleUser.wc) {
         let payload = {
-          username: googleUser.su.qf,
-          email: googleUser.su.ev,
+          username: googleUser.Du.qf,
+          email: googleUser.Du.ev,
         };
 
         const userUUID = await this.submitUser(payload);
 
         payload.uuid = userUUID;
-        payload.token = googleUser.vc.id_token;
+        payload.token = googleUser.wc.id_token;
         localStorage.setItem("isSignedIn", true);
 
         this.setUserData(payload);
@@ -78,8 +80,6 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import "@/styles/index.scss";
-
 #login-page {
   height: 100vh;
   display: flex;

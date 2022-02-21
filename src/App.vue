@@ -45,8 +45,6 @@ export default {
 </script>
 
 <style lang="scss">
-@import "@/styles/index.scss";
-
 #app {
   font-family: Avenir, Helvetica, Arial, sans-serif;
   height: 100vh;

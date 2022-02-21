@@ -3,6 +3,7 @@
     <header id="header">
       <div v-if="$route.name !== 'Login'" id="header-left">
         <button
+          v-if="$route.name !== 'CharacterCreation'"
           id="nav-menu-button"
           class="icon-button"
           :title="$t('header.buttons.titles.apps')"
@@ -10,6 +11,17 @@
         >
           <mdicon name="menu" />
         </button>
+
+        <button
+          v-if="$route.name === 'CharacterCreation'"
+          id="back-button"
+          class="icon-button"
+          :title="$t('header.buttons.titles.back')"
+          @click="routeTo('CharacterBag')"
+        >
+          <mdicon name="close" />
+        </button>
+
         <p id="page-header">{{ currentPageTitle }}</p>
       </div>
 
@@ -72,6 +84,8 @@ export default {
         pageTitle = this.$t("page_titles.armor");
       if (this.$route.name === "CharacterBag")
         pageTitle = this.$t("page_titles.character_bag");
+      if (this.$route.name === "CharacterCreation")
+        pageTitle = this.$t("page_titles.character_creation");
       if (this.$route.name === "DefeatedCreatures")
         pageTitle = this.$t("page_titles.defeated_creatures");
       if (this.$route.name === "FeaturesAndTraits")
@@ -126,8 +140,6 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import "@/styles/index.scss";
-
 #header {
   display: flex;
   justify-content: space-between;

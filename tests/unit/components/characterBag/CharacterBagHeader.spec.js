@@ -1,12 +1,26 @@
 import { shallowMount, createLocalVue } from "@vue/test-utils";
+import VueRouter from "vue-router";
 import Vuex from "vuex";
 import { cloneDeep } from "lodash";
 
 import CharacterBagHeader from "@/components/characterBag/CharacterBagHeader.vue";
 import characters from "@/store/characters/characters.store";
 
+import CharacterCreation from "@/views/CharacterCreation.vue";
+
 const localVue = createLocalVue();
+localVue.use(VueRouter);
 localVue.use(Vuex);
+
+const router = new VueRouter({
+  routes: [
+    {
+      path: "/CharacterCreation",
+      name: "CharacterCreation",
+      component: CharacterCreation,
+    },
+  ],
+});
 
 describe("Character Bag Header Component", () => {
   let wrapper;
@@ -34,6 +48,7 @@ describe("Character Bag Header Component", () => {
         $t: (msg) => msg,
       },
       localVue,
+      router,
       store,
       propsData: {},
       stubs: ["BagAddCharacterIcon", "DragAndDropIcon"],
@@ -47,39 +62,48 @@ describe("Character Bag Header Component", () => {
   it("Snapshot - Dragging", async () => {
     state.dragging = true;
     state.characters.push({
-      uuid: "1",
+      id: "leonin",
       name: "Ragnar the Wise",
       color: "jasper",
       class: "Barbarian",
-      race: "Leonine",
+      race: "Leonin",
+      icon: "LeoninIcon",
     });
     state.characters.push({
-      uuid: "2",
+      id: "leonin",
       name: "Ragnar the Wise",
       color: "jasper",
       class: "Barbarian",
-      race: "Leonine",
+      race: "Leonin",
+      icon: "LeoninIcon",
     });
     await wrapper.vm.$nextTick();
     expect(wrapper).toMatchSnapshot();
   });
 
-  // TODO: Add Button Tests
+  it("Add Button - Navigates to Character Creation", async () => {
+    wrapper.find("#add-character-button").trigger("click");
+    await wrapper.vm.$nextTick();
+
+    expect(router.history.current.name).toBe("CharacterCreation");
+  });
 
   it("Dragging - Toggles Dragging", async () => {
     state.characters.push({
-      uuid: "1",
+      id: "leonin",
       name: "Ragnar the Wise",
       color: "jasper",
       class: "Barbarian",
-      race: "Leonine",
+      race: "Leonin",
+      icon: "LeoninIcon",
     });
     state.characters.push({
-      uuid: "2",
+      id: "leonin",
       name: "Ragnar the Wise",
       color: "jasper",
       class: "Barbarian",
-      race: "Leonine",
+      race: "Leonin",
+      icon: "LeoninIcon",
     });
     await wrapper.vm.$nextTick();
 

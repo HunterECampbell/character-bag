@@ -1,0 +1,1160 @@
+import i18n from "@/i18n";
+
+i18n.silentTranslationWarn = true;
+
+// TODO:
+// ! Updated attacks that use "stats.abbreviated" (Import from class/stats?)  Have it say something like: "stats.abbreviated" || importedValue
+// ^^^ THIS WILL BE DONE ON THE FEATURES & TRAITS PAGE
+
+const races = [
+  {
+    id: "custom",
+    name: "",
+    bonuses: {
+      sizes: {
+        choices: ["all"],
+        amount: 1,
+        selected: [],
+      },
+      speeds: {
+        choices: ["all"],
+        amount: 1,
+        selected: [],
+      },
+      stats: {
+        choices: ["all"],
+        amount: 0,
+        selected: {},
+      },
+      skills: {
+        choices: ["all"],
+        amount: 0,
+        selected: {},
+      },
+      generalTraits: {
+        choices: ["all"],
+        amount: 0,
+        selected: [],
+      },
+      proficiencies: {
+        choices: ["all"],
+        amount: 0,
+        selected: [],
+      },
+      resistances: {
+        choices: ["all"],
+        amount: 0,
+        selected: [],
+      },
+      languages: {
+        choices: ["all"],
+        amount: 0,
+        selected: [],
+      },
+    },
+  },
+
+  {
+    id: "aarakocra",
+    name: i18n.t("races.aarakocra"),
+    icon: "AarakocraIcon",
+    racialTraits: {
+      stats: {
+        dexterity: 2,
+        wisdom: 1,
+      },
+      size: i18n.t("sizes.medium"),
+      speed: `5 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common")],
+      general: [
+        {
+          title: i18n.t("racial_traits.flight"),
+          value: `10 ${i18n.t("general_labels.squares")}`,
+        },
+        {
+          title: i18n.t("racial_traits.talons"),
+          value: `1d4 + ${i18n.t("stats.abbreviated.strength")}`,
+        },
+      ],
+    },
+  },
+
+  {
+    id: "aasimar",
+    name: i18n.t("races.aasimar"),
+    icon: "AasimarIcon",
+    racialTraits: {
+      stats: {
+        charisma: 1,
+        wisdom: 1,
+      },
+      languages: [i18n.t("languages.common")],
+      resistances: [i18n.t("damage_types.radiant")],
+      size: i18n.t("sizes.medium"),
+      speed: `6 ${i18n.t("general_labels.squares")}`,
+      general: [
+        {
+          title: i18n.t("racial_traits.dark_vision"),
+          value: `12 ${i18n.t("general_labels.squares")}`,
+        },
+        {
+          title: i18n.t("racial_traits.radiant_flux.title"),
+          value: i18n.t("racial_traits.radiant_flux.description"),
+          description: true,
+        },
+      ],
+    },
+    bonuses: {
+      languages: {
+        choices: ["all"],
+        amount: 1,
+        selected: [],
+      },
+    },
+  },
+
+  {
+    id: "bugbear",
+    name: i18n.t("races.bugbear"),
+    icon: "BugbearIcon",
+    racialTraits: {
+      stats: {
+        dexterity: 1,
+        strength: 2,
+      },
+      size: i18n.t("sizes.medium"),
+      speed: `6 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common"), i18n.t("languages.goblin")],
+      proficiencies: [i18n.t("skills.stealth")],
+      general: [
+        {
+          title: i18n.t("racial_traits.dark_vision"),
+          value: `12 ${i18n.t("general_labels.squares")}`,
+        },
+        {
+          title: i18n.t("racial_traits.long_limbed.title"),
+          value: i18n.t("racial_traits.long_limbed.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.powerful_build.title"),
+          value: i18n.t("racial_traits.powerful_build.description"),
+          description: true,
+        },
+        { title: i18n.t("racial_traits.surprise_attack"), value: "+2d6" },
+      ],
+    },
+  },
+
+  {
+    id: "centaur",
+    name: i18n.t("races.centaur"),
+    icon: "CentaurIcon",
+    racialTraits: {
+      stats: {
+        strength: 2,
+        wisdom: 1,
+      },
+      size: i18n.t("sizes.medium"),
+      speed: `8 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common"), i18n.t("languages.sylvan")],
+      general: [
+        {
+          title: i18n.t("racial_traits.charge.title"),
+          value: i18n.t("racial_traits.charge.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.equine_build.title"),
+          value: i18n.t("racial_traits.equine_build.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.fey.title"),
+          value: i18n.t("racial_traits.fey.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.hooves"),
+          value: `1d4 + ${i18n.t("stats.abbreviated.strength")}`,
+        },
+      ],
+    },
+    bonuses: {
+      skills: {
+        choices: [
+          i18n.t("skills.animal_handling"),
+          i18n.t("skills.medicine"),
+          i18n.t("skills.nature"),
+          i18n.t("skills.survival"),
+        ],
+        amount: 1,
+        selected: {},
+      },
+    },
+  },
+
+  {
+    id: "changeling",
+    name: i18n.t("races.changeling"),
+    icon: "ChangelingIcon",
+    racialTraits: {
+      stats: {
+        charisma: 2,
+        dexterity: 1,
+      },
+      size: i18n.t("sizes.medium"),
+      speed: `6 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common")],
+      advantages: [i18n.t("effects.charmed")],
+      general: [
+        {
+          title: i18n.t("racial_traits.dark_vision"),
+          value: `12 ${i18n.t("general_labels.squares")}`,
+        },
+        {
+          title: i18n.t("racial_traits.fey_ancestry.title"),
+          value: i18n.t("racial_traits.fey_ancestry.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.shape_changer.title"),
+          value: i18n.t("racial_traits.shape_changer.description"),
+          description: true,
+        },
+      ],
+    },
+    bonuses: {
+      languages: {
+        choices: ["all"],
+        amount: 1,
+        selected: [],
+      },
+    },
+  },
+
+  {
+    id: "dragonborn",
+    name: i18n.t("races.dragonborn"),
+    icon: "DragonbornIcon",
+    racialTraits: {
+      stats: {
+        strength: 2,
+      },
+      size: i18n.t("sizes.medium"),
+      speed: `6 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common"), i18n.t("languages.draconic")],
+      resistances: [i18n.t("racial_traits.draconic_ancestry.resistance")],
+      general: [
+        {
+          title: i18n.t("racial_traits.dark_vision"),
+          value: `12 ${i18n.t("general_labels.squares")}`,
+        },
+      ],
+    },
+    bonuses: {
+      general: {
+        label: i18n.t("racial_traits.draconic_ancestry.label"),
+        displayType: "list",
+        choices: [
+          [
+            i18n.t("racial_traits.draconic_ancestry.black.title"),
+            i18n.t("racial_traits.draconic_ancestry.black.value"),
+            `1x6 ${i18n.t("damage_types.line")}`,
+          ],
+          [
+            i18n.t("racial_traits.draconic_ancestry.blue.title"),
+            i18n.t("racial_traits.draconic_ancestry.blue.value"),
+            `1x6 ${i18n.t("damage_types.line")}`,
+          ],
+          [
+            i18n.t("racial_traits.draconic_ancestry.brass.title"),
+            i18n.t("racial_traits.draconic_ancestry.brass.value"),
+            `1x6 ${i18n.t("damage_types.line")}`,
+          ],
+          [
+            i18n.t("racial_traits.draconic_ancestry.bronze.title"),
+            i18n.t("racial_traits.draconic_ancestry.bronze.value"),
+            `1x6 ${i18n.t("damage_types.line")}`,
+          ],
+          [
+            i18n.t("racial_traits.draconic_ancestry.copper.title"),
+            i18n.t("racial_traits.draconic_ancestry.copper.value"),
+            `1x6 ${i18n.t("damage_types.line")}`,
+          ],
+          [
+            i18n.t("racial_traits.draconic_ancestry.gold.title"),
+            i18n.t("racial_traits.draconic_ancestry.gold.value"),
+            `3 ${i18n.t("damage_types.cone")}`,
+          ],
+          [
+            i18n.t("racial_traits.draconic_ancestry.green.title"),
+            i18n.t("racial_traits.draconic_ancestry.green.value"),
+            `3 ${i18n.t("damage_types.cone")}`,
+          ],
+          [
+            i18n.t("racial_traits.draconic_ancestry.red.title"),
+            i18n.t("racial_traits.draconic_ancestry.red.value"),
+            `3 ${i18n.t("damage_types.cone")}`,
+          ],
+          [
+            i18n.t("racial_traits.draconic_ancestry.silver.title"),
+            i18n.t("racial_traits.draconic_ancestry.silver.value"),
+            `3 ${i18n.t("damage_types.cone")}`,
+          ],
+          [
+            i18n.t("racial_traits.draconic_ancestry.white.title"),
+            i18n.t("racial_traits.draconic_ancestry.white.value"),
+            `3 ${i18n.t("damage_types.cone")}`,
+          ],
+        ],
+        amount: 1,
+        selected: [],
+      },
+    },
+  },
+
+  {
+    id: "dwarf",
+    name: i18n.t("races.dwarf"),
+    icon: "DwarfIcon",
+    racialTraits: {
+      stats: {
+        constitution: 2,
+      },
+      size: i18n.t("sizes.medium"),
+      speed: `5 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common"), i18n.t("languages.dwarvish")],
+      advantages: [i18n.t("damage_types.poison")],
+      resistances: [i18n.t("damage_types.poison")],
+      proficiencies: [
+        i18n.t("proficiencies.battleaxe"),
+        i18n.t("proficiencies.handaxe"),
+        i18n.t("proficiencies.light_hammer"),
+        i18n.t("proficiencies.warhammer"),
+      ],
+      general: [
+        {
+          title: i18n.t("racial_traits.dark_vision"),
+          value: `12 ${i18n.t("general_labels.squares")}`,
+        },
+      ],
+    },
+    bonuses: {
+      artisanTools: {
+        choices: [
+          i18n.t("artisan_tools.brewers_supplies"),
+          i18n.t("artisan_tools.masons_tools"),
+          i18n.t("artisan_tools.smiths_tools"),
+        ],
+        amount: 1,
+        selected: [],
+      },
+    },
+  },
+
+  {
+    id: "elf",
+    name: i18n.t("races.elf"),
+    icon: "ElfIcon",
+    racialTraits: {
+      stats: {
+        dexterity: 2,
+      },
+      size: i18n.t("sizes.medium"),
+      speed: `6 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common"), i18n.t("languages.elvish")],
+      advantages: [i18n.t("effects.charmed")],
+      proficiencies: [i18n.t("skills.perception")],
+      general: [
+        {
+          title: i18n.t("racial_traits.fey_ancestry.title"),
+          value: i18n.t("racial_traits.fey_ancestry.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.trance.title"),
+          value: i18n.t("racial_traits.trance.description"),
+          description: true,
+        },
+      ],
+    },
+  },
+
+  {
+    id: "fairy",
+    name: i18n.t("races.fairy"),
+    icon: "FairyIcon",
+    racialTraits: {
+      stats: {
+        charisma: 2,
+        dexterity: 4,
+        strength: -6,
+      },
+      size: i18n.t("sizes.tiny"),
+      speed: `4 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common"), i18n.t("languages.sylvan")],
+      disadvantages: [i18n.t("stats.strength")],
+      proficiencies: [i18n.t("skills.perception"), i18n.t("skills.stealth")],
+      general: [
+        {
+          title: i18n.t("racial_traits.elusive.title"),
+          value: i18n.t("racial_traits.elusive.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.enchantment_resistant.title"),
+          value: i18n.t("racial_traits.enchantment_resistant.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.fairy_gear.title"),
+          value: i18n.t("racial_traits.fairy_gear.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.fairy_weapons.title"),
+          value: i18n.t("racial_traits.fairy_weapons.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.flight"),
+          value: `8 ${i18n.t("general_labels.squares")}`,
+        },
+        {
+          title: i18n.t("racial_traits.fragile.title"),
+          value: i18n.t("racial_traits.fragile.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.tinkle_of_bells.title"),
+          value: i18n.t("racial_traits.tinkle_of_bells.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.tiny_trickster.title"),
+          value: i18n.t("racial_traits.tiny_trickster.description"),
+          description: true,
+        },
+      ],
+    },
+  },
+
+  {
+    id: "genasi_air",
+    name: i18n.t("races.genasi_air"),
+    icon: "GenasiIcon",
+    racialTraits: {
+      stats: {
+        constitution: 2,
+        dexterity: 1,
+      },
+      size: i18n.t("sizes.medium"),
+      speed: `6 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common"), i18n.t("languages.primordial")],
+      spells: [{ id: null, name: i18n.t("spells.levitate.name") }], // TODO: Get ID (Spell: Levitate)
+      general: [
+        {
+          title: i18n.t("racial_traits.unending_breath.title"),
+          value: i18n.t("racial_traits.unending_breath.description"),
+          description: true,
+        },
+      ],
+    },
+  },
+
+  {
+    id: "genasi_earth",
+    name: i18n.t("races.genasi_earth"),
+    icon: "GenasiIcon",
+    racialTraits: {
+      stats: {
+        constitution: 2,
+        strength: 1,
+      },
+      size: i18n.t("sizes.medium"),
+      speed: `6 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common"), i18n.t("languages.primordial")],
+      spells: [{ id: null, name: i18n.t("spells.pass_without_trace.name") }], // TODO: Get ID (Spell: Pass Without Trace)
+      general: [
+        {
+          title: i18n.t("racial_traits.earth_walk.title"),
+          value: i18n.t("racial_traits.earth_walk.description"),
+          description: true,
+        },
+      ],
+    },
+  },
+
+  {
+    id: "genasi_fire",
+    name: i18n.t("races.genasi_fire"),
+    icon: "GenasiIcon",
+    racialTraits: {
+      stats: {
+        constitution: 2,
+        intelligence: 1,
+      },
+      size: i18n.t("sizes.medium"),
+      speed: `6 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common"), i18n.t("languages.primordial")],
+      resistances: [i18n.t("damage_types.fire")],
+      levels: {
+        "3rd": {
+          spells: [{ id: null, name: i18n.t("spells.burning_hands.name") }], // TODO: Get ID (Spell: Burning Hands)
+        },
+      },
+      spells: [{ id: null, name: i18n.t("spells.produce_flame.name") }], // TODO: Get ID (Spell: Produce Flame)
+      general: [
+        {
+          title: i18n.t("racial_traits.dark_vision"),
+          value: `12 ${i18n.t("general_labels.squares")}`,
+        },
+      ],
+    },
+  },
+
+  {
+    id: "genasi_water",
+    name: i18n.t("races.genasi_water"),
+    icon: "GenasiIcon",
+    racialTraits: {
+      stats: {
+        constitution: 2,
+        wisdom: 1,
+      },
+      size: i18n.t("sizes.medium"),
+      speed: `6 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common"), i18n.t("languages.primordial")],
+      resistances: [i18n.t("damage_types.acid")],
+      levels: {
+        "3rd": {
+          spells: [
+            { id: null, name: i18n.t("spells.create_or_destroy_water.name") },
+          ], // TODO: Get ID (Spell: Create or Destroy Water)
+        },
+      },
+      spells: [{ id: null, name: i18n.t("spells.shape_water.name") }], // TODO: Get ID (Spell: Shape Water)
+      general: [
+        {
+          title: i18n.t("racial_traits.amphibious.title"),
+          value: i18n.t("racial_traits.amphibious.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.swim"),
+          value: `6 ${i18n.t("general_labels.squares")}`,
+        },
+      ],
+    },
+  },
+
+  {
+    id: "gnome",
+    name: i18n.t("races.gnome"),
+    icon: "GnomeIcon",
+    racialTraits: {
+      stats: {
+        intelligence: 2,
+      },
+      size: i18n.t("sizes.small"),
+      speed: `5 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common"), i18n.t("languages.gnomish")],
+      general: [
+        {
+          title: i18n.t("racial_traits.dark_vision"),
+          value: `12 ${i18n.t("general_labels.squares")}`,
+        },
+        {
+          title: i18n.t("racial_traits.gnomish_cunning.title"),
+          value: i18n.t("racial_traits.gnomish_cunning.description"),
+          description: true,
+        },
+      ],
+    },
+  },
+
+  {
+    id: "goblin",
+    name: i18n.t("races.goblin"),
+    icon: "GoblinIcon",
+    racialTraits: {
+      stats: {
+        dexterity: 1,
+        intelligence: 2,
+      },
+      size: i18n.t("sizes.small"),
+      speed: `5 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common"), i18n.t("languages.goblin")],
+      proficiencies: [
+        i18n.t("skills.history"),
+        i18n.t("skills.investigation"),
+        i18n.t("skills.perception"),
+        i18n.t("skills.stealth"),
+      ],
+      general: [
+        {
+          title: i18n.t("racial_traits.dark_vision"),
+          value: `12 ${i18n.t("general_labels.squares")}`,
+        },
+        {
+          title: i18n.t("racial_traits.goblin_inspiration.title"),
+          value: i18n.t("racial_traits.goblin_inspiration.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.nimble_escape.title"),
+          value: i18n.t("racial_traits.nimble_escape.description"),
+          description: true,
+        },
+      ],
+    },
+    bonuses: {
+      proficiencies: {
+        choices: [
+          i18n.t("skills.deception"),
+          i18n.t("skills.insight"),
+          i18n.t("skills.persuasion"),
+        ],
+        amount: 2,
+        selected: [],
+      },
+      artisanTools: {
+        choices: ["all"],
+        amount: 1,
+        selected: [],
+      },
+      gamingSets: {
+        choices: ["all"],
+        amount: 1,
+        selected: [],
+      },
+    },
+  },
+
+  {
+    id: "half_elf",
+    name: i18n.t("races.half_elf"),
+    icon: "HalfElfIcon",
+    racialTraits: {
+      stats: {
+        charisma: 2,
+      },
+      size: i18n.t("sizes.medium"),
+      speed: `6 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common"), i18n.t("languages.elvish")],
+      advantages: [i18n.t("effects.charmed")],
+      general: [
+        {
+          title: i18n.t("racial_traits.dark_vision"),
+          value: `12 ${i18n.t("general_labels.squares")}`,
+        },
+        {
+          title: i18n.t("racial_traits.fey_ancestry.title"),
+          value: i18n.t("racial_traits.fey_ancestry.description"),
+          description: true,
+        },
+      ],
+    },
+    bonuses: {
+      stats: {
+        choices: ["all"],
+        amount: 2,
+        selected: {},
+      },
+      skills: {
+        choices: ["all"],
+        amount: 2,
+        selected: {},
+      },
+      languages: {
+        choices: ["all"],
+        amount: 1,
+        selected: [],
+      },
+    },
+  },
+
+  {
+    id: "half_orc",
+    name: i18n.t("races.half_orc"),
+    icon: "HalfOrcIcon",
+    racialTraits: {
+      stats: {
+        constitution: 1,
+        strength: 2,
+      },
+      size: i18n.t("sizes.medium"),
+      speed: `6 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common"), i18n.t("languages.orc")],
+      advantages: [i18n.t("skills.intimidation")],
+      general: [
+        {
+          title: i18n.t("racial_traits.dark_vision"),
+          value: `12 ${i18n.t("general_labels.squares")}`,
+        },
+        {
+          title: i18n.t("racial_traits.relentless_endurance.title"),
+          value: i18n.t("racial_traits.relentless_endurance.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.savage_attacks.title"),
+          value: i18n.t("racial_traits.savage_attacks.description"),
+          description: true,
+        },
+      ],
+    },
+  },
+
+  {
+    id: "halfling",
+    name: i18n.t("races.halfling"),
+    icon: "HalflingIcon",
+    racialTraits: {
+      stats: {
+        dexterity: 2,
+      },
+      size: i18n.t("sizes.small"),
+      speed: `5 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common"), i18n.t("languages.halfling")],
+      advantages: [i18n.t("effects.frightened")],
+      general: [
+        {
+          title: i18n.t("racial_traits.halfling_nimbleness.title"),
+          value: i18n.t("racial_traits.halfling_nimbleness.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.lucky.title"),
+          value: i18n.t("racial_traits.lucky.description"),
+          description: true,
+        },
+      ],
+    },
+  },
+
+  {
+    id: "hobgoblin",
+    name: i18n.t("races.hobgoblin"),
+    icon: "HobgoblinIcon",
+    racialTraits: {
+      stats: {
+        intelligence: 1,
+        strength: 2,
+      },
+      size: i18n.t("sizes.medium"),
+      speed: `6 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common"), i18n.t("languages.goblin")],
+      proficiencies: [
+        i18n.t("proficiencies.longbow"),
+        i18n.t("proficiencies.longsword"),
+        i18n.t("proficiencies.shields"),
+      ],
+      general: [
+        {
+          title: i18n.t("racial_traits.dark_vision"),
+          value: `12 ${i18n.t("general_labels.squares")}`,
+        },
+        {
+          title: i18n.t("racial_traits.martial_cooperation.title"),
+          value: i18n.t("racial_traits.martial_cooperation.description"),
+          description: true,
+        },
+      ],
+    },
+  },
+
+  {
+    id: "human",
+    name: i18n.t("races.human"),
+    icon: "HumanIcon",
+    racialTraits: {
+      size: i18n.t("sizes.medium"),
+      speed: `6 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common")],
+      general: [
+        {
+          title: i18n.t("racial_traits.foresight.title"),
+          value: i18n.t("racial_traits.foresight.description"),
+          description: true,
+        },
+      ],
+    },
+    bonuses: {
+      stats: {
+        choices: ["all"],
+        amount: 2,
+        selected: [],
+      },
+      languages: {
+        choices: ["all"],
+        amount: 2,
+        selected: [],
+      },
+    },
+  },
+
+  {
+    id: "kobold",
+    name: i18n.t("races.kobold"),
+    icon: "KoboldIcon",
+    racialTraits: {
+      stats: {
+        dexterity: 2,
+        intelligence: 1,
+      },
+      size: i18n.t("sizes.small"),
+      speed: `6 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common"), i18n.t("languages.draconic")],
+      general: [
+        {
+          title: i18n.t("racial_traits.blindsider.title"),
+          value: i18n.t("racial_traits.blindsider.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.dark_vision"),
+          value: `12 ${i18n.t("general_labels.squares")}`,
+        },
+        {
+          title: i18n.t("racial_traits.sunlight_sensitivity.title"),
+          value: i18n.t("racial_traits.sunlight_sensitivity.description"),
+          description: true,
+        },
+      ],
+    },
+    bonuses: {
+      artisanTools: {
+        choices: [
+          i18n.t("artisan_tools.alchemists_supplies"),
+          i18n.t("artisan_tools.masons_tools"),
+          i18n.t("artisan_tools.smiths_tools"),
+          i18n.t("artisan_tools.tinkers_tools"),
+        ],
+        amount: 1,
+        selected: [],
+      },
+    },
+  },
+
+  {
+    id: "leonin",
+    name: i18n.t("races.leonin"),
+    icon: "LeoninIcon",
+    racialTraits: {
+      stats: {
+        constitution: 2,
+        strength: 1,
+      },
+      size: i18n.t("sizes.medium"),
+      speed: `6 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common")],
+      proficiencies: [i18n.t("skills.survival")],
+      general: [
+        {
+          title: i18n.t("racial_traits.bite"),
+          value: `1d6 + ${i18n.t("stats.abbreviated.strength")}`,
+        },
+        {
+          title: i18n.t("racial_traits.claws"),
+          value: `1d6 + ${i18n.t("stats.abbreviated.strength")}`,
+        },
+        {
+          title: i18n.t("racial_traits.dark_vision"),
+          value: `12 ${i18n.t("general_labels.squares")}`,
+        },
+        {
+          title: i18n.t("racial_traits.mighty_roar.title"),
+          value: i18n.t("racial_traits.mighty_roar.description"),
+          description: true,
+        },
+      ],
+    },
+  },
+
+  {
+    id: "lizardfolk",
+    name: i18n.t("races.lizardfolk"),
+    icon: "LizardfolkIcon",
+    racialTraits: {
+      stats: {
+        constitution: 2,
+        dexterity: 1,
+      },
+      size: i18n.t("sizes.medium"),
+      speed: `6 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common")],
+      proficiencies: [i18n.t("skills.religion")],
+      general: [
+        {
+          title: i18n.t("racial_traits.bite"),
+          value: "1d4",
+        },
+        {
+          title: i18n.t("racial_traits.claws"),
+          value: "1d4",
+        },
+        {
+          title: i18n.t("racial_traits.jumper.title"),
+          value: i18n.t("racial_traits.jumper.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.tail_whip"),
+          value: "1d4",
+        },
+      ],
+    },
+    bonuses: {
+      proficiencies: {
+        choices: ["all weapons, skills, and artisan tools"],
+        amount: 1,
+        selected: [],
+      },
+    },
+  },
+
+  {
+    id: "minotaur",
+    name: i18n.t("races.minotaur"),
+    icon: "MinotaurIcon",
+    racialTraits: {
+      stats: {
+        constitution: 1,
+        strength: 2,
+      },
+      size: i18n.t("sizes.medium"),
+      speed: `6 ${i18n.t("general_labels.squares")}`,
+      languages: [i18n.t("languages.common")],
+      general: [
+        {
+          title: i18n.t("racial_traits.charge.title"),
+          value: i18n.t("racial_traits.charge.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.dark_vision"),
+          value: `12 ${i18n.t("general_labels.squares")}`,
+        },
+        {
+          title: i18n.t("racial_traits.horns"),
+          value: `1d6 + ${i18n.t("stats.abbreviated.strength")}`,
+        },
+        {
+          title: i18n.t("racial_traits.labyrinth_sense.title"),
+          value: i18n.t("racial_traits.labyrinth_sense.description"),
+          description: true,
+        },
+      ],
+    },
+    bonuses: {
+      languages: {
+        choices: ["all"],
+        amount: 1,
+        selected: [],
+      },
+    },
+  },
+
+  {
+    id: "orc",
+    name: i18n.t("races.orc"),
+    icon: "OrcIcon",
+    racialTraits: {
+      stats: {
+        constitution: 1,
+        strength: 2,
+      },
+      size: i18n.t("sizes.medium"),
+      speed: `6 ${i18n.t("general_labels.squares")}`,
+      proficiencies: [i18n.t("skills.intimidation")],
+      languages: [i18n.t("languages.common"), i18n.t("languages.orc")],
+      general: [
+        {
+          title: i18n.t("racial_traits.dark_vision"),
+          value: `12 ${i18n.t("general_labels.squares")}`,
+        },
+        {
+          title: i18n.t("racial_traits.powerful_attacks.title"),
+          value: i18n.t("racial_traits.powerful_attacks.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.relentless_endurance.title"),
+          value: i18n.t("racial_traits.relentless_endurance.description"),
+          description: true,
+        },
+      ],
+    },
+  },
+
+  {
+    id: "owlfolk",
+    name: i18n.t("races.owlfolk"),
+    icon: "OwlfolkIcon",
+    racialTraits: {
+      stats: {
+        intelligence: 1,
+        wisdom: 2,
+      },
+      size: i18n.t("sizes.small"),
+      speed: `6 ${i18n.t("general_labels.squares")}`,
+      proficiencies: [i18n.t("skills.stealth")],
+      languages: [i18n.t("languages.common")],
+      spells: [{ id: null, name: i18n.t("spells.detect_magic.name") }], // TODO: Get ID (Spell: Detect Magic)
+      general: [
+        {
+          title: i18n.t("racial_traits.dark_vision"),
+          value: `12 ${i18n.t("general_labels.squares")}`,
+        },
+        {
+          title: i18n.t("racial_traits.flight"),
+          value: `6 ${i18n.t("general_labels.squares")}`,
+        },
+        {
+          title: i18n.t("racial_traits.magic_sight.title"),
+          value: i18n.t("racial_traits.magic_sight.description"),
+          description: true,
+        },
+      ],
+    },
+    bonuses: {
+      languages: {
+        choices: ["all"],
+        amount: 1,
+        selected: [],
+      },
+    },
+  },
+
+  {
+    id: "rabbitfolk",
+    name: i18n.t("races.rabbitfolk"),
+    icon: "RabbitfolkIcon",
+    racialTraits: {
+      stats: {
+        charisma: 1,
+        dexterity: 2,
+      },
+      size: i18n.t("sizes.small"),
+      speed: `6 ${i18n.t("general_labels.squares")}`,
+      proficiencies: [i18n.t("skills.perception")],
+      languages: [i18n.t("languages.common")],
+      general: [
+        {
+          title: i18n.t("racial_traits.lucky_footwork.title"),
+          value: i18n.t("racial_traits.lucky_footwork.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.rabbit_hop.title"),
+          value: i18n.t("racial_traits.rabbit_hop.description"),
+          description: true,
+        },
+      ],
+    },
+    bonuses: {
+      languages: {
+        choices: ["all"],
+        amount: 1,
+        selected: [],
+      },
+    },
+  },
+
+  {
+    id: "satyr",
+    name: i18n.t("races.satyr"),
+    icon: "SatyrIcon",
+    racialTraits: {
+      stats: {
+        charisma: 1,
+        dexterity: 2,
+      },
+      size: i18n.t("sizes.medium"),
+      speed: `8 ${i18n.t("general_labels.squares")}`,
+      resistances: [i18n.t("damage_types.magic")],
+      languages: [i18n.t("languages.common"), i18n.t("languages.sylvan")],
+    },
+  },
+
+  {
+    id: "tiefling",
+    name: i18n.t("races.tiefling"),
+    icon: "TieflingIcon",
+    racialTraits: {
+      stats: {
+        charisma: 2,
+        intelligence: 1,
+      },
+      size: i18n.t("sizes.medium"),
+      speed: `6 ${i18n.t("general_labels.squares")}`,
+      resistances: [i18n.t("damage_types.fire")],
+      languages: [i18n.t("languages.common"), i18n.t("languages.infernal")],
+      levels: {
+        "2nd": {
+          spells: [{ id: null, name: i18n.t("spells.hellish_rebuke.name") }], // TODO: Get ID (Spell: Hellish Rebuke)
+        },
+        "5th": {
+          spells: [{ id: null, name: i18n.t("spells.darkness.name") }], // TODO: Get ID (Spell: Darkness)
+        },
+      },
+      spells: [{ id: null, name: i18n.t("spells.thaumaturgy.name") }], // TODO: Get ID (Spell: Thaumaturgy)
+      general: [
+        {
+          title: i18n.t("racial_traits.dark_vision"),
+          value: `12 ${i18n.t("general_labels.squares")}`,
+        },
+      ],
+    },
+  },
+
+  {
+    id: "triton",
+    name: i18n.t("races.triton"),
+    icon: "TritonIcon",
+    racialTraits: {
+      stats: {
+        charisma: 1,
+        constitution: 1,
+        strength: 1,
+      },
+      size: i18n.t("sizes.medium"),
+      speed: `6 ${i18n.t("general_labels.squares")}`,
+      resistances: [i18n.t("damage_types.cold")],
+      languages: [i18n.t("languages.common")],
+      levels: {
+        "3rd": {
+          spells: [{ id: null, name: i18n.t("spells.gust_of_wind.name") }], // TODO: Get ID (Spell: Gust of Wind)
+        },
+        "5th": {
+          spells: [{ id: null, name: i18n.t("spells.wall_of_water.name") }], // TODO: Get ID (Spell: Wall of Water)
+        },
+      },
+      spells: [{ id: null, name: i18n.t("spells.fog_cloud.name") }], // TODO: Get ID (Spell: Fog Cloud)
+      general: [
+        {
+          title: i18n.t("racial_traits.amphibious.title"),
+          value: i18n.t("racial_traits.amphibious.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.dark_vision"),
+          value: `12 ${i18n.t("general_labels.squares")}`,
+        },
+        {
+          title: i18n.t("racial_traits.emissary_of_the_sea.title"),
+          value: i18n.t("racial_traits.emissary_of_the_sea.description"),
+          description: true,
+        },
+        {
+          title: i18n.t("racial_traits.swim"),
+          value: `6 ${i18n.t("general_labels.squares")}`,
+        },
+      ],
+    },
+  },
+];
+
+export default races;

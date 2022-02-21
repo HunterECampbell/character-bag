@@ -7,7 +7,7 @@
         v-if="!dragging"
         id="add-character-button"
         :title="$t('character_bag.buttons.titles.create_new_character')"
-        @click="createCharacter"
+        @click="routeTo('CharacterCreation')"
       >
         <BagAddCharacterIcon id="add-character-icon-button" />
       </button>
@@ -42,16 +42,16 @@ export default {
   },
   methods: {
     ...mapMutations("characters", ["setDragging"]),
-    createCharacter() {
-      console.log("Create Character");
+    routeTo(routeName) {
+      if (this.$route.name !== routeName)
+        this.$router.push({ name: routeName });
+      else window.location.reload();
     },
   },
 };
 </script>
 
 <style lang="scss" scoped>
-@import "@/styles/index.scss";
-
 #character-bag-header {
   display: flex;
   justify-content: center;

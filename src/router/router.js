@@ -5,6 +5,7 @@ import Login from "@/views/Login.vue";
 
 import Armor from "@/views/Armor.vue";
 import CharacterBag from "@/views/CharacterBag.vue";
+import CharacterCreation from "@/views/CharacterCreation.vue";
 import DefeatedCreatures from "@/views/DefeatedCreatures.vue";
 import FeaturesAndTraits from "@/views/FeaturesAndTraits.vue";
 import Inventory from "@/views/Inventory.vue";
@@ -34,6 +35,11 @@ const routes = [
     path: "/CharacterBag",
     name: "CharacterBag",
     component: CharacterBag,
+  },
+  {
+    path: "/CharacterCreation",
+    name: "CharacterCreation",
+    component: CharacterCreation,
   },
   {
     path: "/DefeatedCreatures",

@@ -4,6 +4,7 @@
       "logout": "Logout",
       "titles": {
         "logo": "Home Button",
+        "back": "Back Button",
         "apps": "App Picker Button",
         "logout": "Logout Button"
       }
@@ -25,8 +26,10 @@
     },
     "logout_error": "There was an error logging out.  Please try again later."
   },
+
   "page_titles": {
     "character_bag": "Character Bag",
+    "character_creation": "Character Creation",
     "stats": "Stats",
     "features_and_traits": "Features & Traits",
     "treasure": "Treasure",
@@ -40,9 +43,11 @@
     "journal": "Journal",
     "settings": "Settings"
   },
+
   "loading": {
     "default": "Loading..."
   },
+
   "login": {
     "header": "Welcome to Character Bag!",
     "subheader": "Keep track of all your D&D Characters in one place.",
@@ -53,6 +58,7 @@
       }
     }
   },
+
   "character_bag": {
     "reordering": "Reordering Characters",
     "empty": {
@@ -69,6 +75,48 @@
       }
     }
   },
+
+  "character_creation": {
+    "races": {
+      "title": "Choose a Race",
+      "buttons": {
+        "titles": {
+          "default": "Button",
+          "custom": "Custom Race"
+        }
+      },
+      "modal": {
+        "inputs": {
+          "race": "Race"
+        },
+        "buttons": {
+          "select_race": "Select Race",
+          "deselect_race": "Deselect Race",
+          "save_bonuses": "Save Bonuses",
+          "titles": {
+            "general": "Button",
+            "close": "Close Modal Button",
+            "select_race": "Select Race Button",
+            "deselect_race": "Deselect Race Button",
+            "save_bonuses": "Save Bonuses Button",
+            "skill_plus": "Skill Plus Button",
+            "skill_minus": "Skill Minus Button",
+            "stat_plus": "Stat Plus Button",
+            "stat_minus": "Stat Minus Button",
+            "proficiency_bonus": "Proficiency Bonus Button",
+            "artisan_tools_bonus": "Artisan Tool Proficiency Bonus Button",
+            "gaming_sets_bonus": "Gaming Set Proficiency Bonus Button",
+            "languages_bonus": "Language Bonus Button",
+            "size_bonus": "Size Bonus Button",
+            "speed_bonus": "Speed Bonus Button",
+            "resistance_bonus": "Resistance Bonus Button",
+            "general_traits_bonus": "Racial Trait Bonus Button"
+          }
+        }
+      }
+    }
+  },
+
   "settings": {
     "headers": {
       "color_picker": "Color Theme"
@@ -97,5 +145,532 @@
       "bronzite": "Bronzite",
       "brick": "Brick"
     }
+  },
+
+  "artisan_tools": {
+    "alchemists_supplies": "Alchemist's Supplies",
+    "brewers_supplies": "Brewer's Supplies",
+    "calligraphers_supplies": "Calligrapher's Supplies",
+    "carpenters_tools": "Carpenter's Tools",
+    "cartographers_tools": "Cartographer's Tools",
+    "cobblers_tools": "Cobbler's Tools",
+    "cooks_utensils": "Cook's Utensils",
+    "glassblowers_tools": "Glassblower's Tools",
+    "jewelers_tools": "Jeweler's Tools",
+    "leatherworkers_tools": "Leatherworker's Tools",
+    "masons_tools": "Mason's Tools",
+    "painters_supplies": "Painter's Supplies",
+    "potters_tools": "Potter's Tools",
+    "smiths_tools": "Smith's Tools",
+    "tinkers_tools": "Tinker's Tools",
+    "weavers_tools": "Weaver's Tools",
+    "woodcarvers_tools": "Woodcarver's Tools"
+  },
+
+  "damage_types": {
+    "acid": "Acid",
+    "bludgeoning": "Bludgeoning",
+    "cold": "Cold",
+    "fire": "Fire",
+    "force": "Force",
+    "lightning": "Lightning",
+    "magic": "Magic",
+    "necrotic": "Necrotic",
+    "piercing": "Piercing",
+    "poison": "Poison",
+    "psychic": "Psychic",
+    "radiant": "Radiant",
+    "slashing": "Slashing",
+    "thunder": "Thunder",
+    "line": "Line of Squares",
+    "cone": "Square Cone"
+  },
+
+  "effects": {
+    "blinded": "Blinded",
+    "charmed": "Charmed",
+    "deafened": "Deafened",
+    "frightened": "Frightened",
+    "grappled": "Grappled",
+    "incapacitated": "Incapacitated",
+    "invisible": "Invisible",
+    "paralyzed": "Paralyzed",
+    "petrified": "Petrified",
+    "poisoned": "Poisoned",
+    "prone": "Prone",
+    "restrained": "Restrained",
+    "stunned": "Stunned",
+    "unconscious": "Unconscious"
+  },
+
+  "gaming_sets": {
+    "dice_set": "Dice Set",
+    "playing_card_set": "Playing Card Set"
+  },
+
+  "general_labels": {
+    "advantages": "Advantages",
+    "artisan_tool_proficiency": "Artisan Tool Proficiency",
+    "artisan_tool_proficiencies": "Artisan Tool Proficiencies",
+    "choose": "Choose",
+    "disadvantages": "Disadvantages",
+    "gaming_set_proficiency": "Gaming Set Proficiency",
+    "gaming_set_proficiencies": "Gaming Set Proficiencies",
+    "language": "Language",
+    "languages": "Languages",
+    "na": "N/A",
+    "proficiency": "Proficiency",
+    "proficiencies": "Proficiencies",
+    "racial_trait": "Racial Trait",
+    "racial_traits": "Racial Traits",
+    "resistance": "Resistance",
+    "resistances": "Resistances",
+    "select_bonus": "Select Your Bonuses",
+    "select_traits": "Select Your Traits",
+    "size": "Size",
+    "sizes": "Sizes",
+    "skill": "Skill",
+    "skills": "Skills",
+    "skill_bonus": "Skill Bonus",
+    "skill_bonuses": "Skill Bonuses",
+    "speed": "Speed",
+    "speeds": "Speeds",
+    "spells": "Spells",
+    "square": "Square",
+    "squares": "Squares",
+    "stat": "Stat",
+    "stats": "Stats",
+    "stat_bonus": "Stat Bonus",
+    "stat_bonuses": "Stat Bonuses",
+    "swimming_speed": "Swimming Speed",
+    "your": "Your"
+  },
+
+  "languages": {
+    "common": "Common",
+    "dwarvish": "Dwarvish",
+    "elvish": "Elvish",
+    "giant": "Giant",
+    "gnomish": "Gnomish",
+    "goblin": "Goblin",
+    "halfling": "Halfling",
+    "orc": "Orc",
+    "abyssal": "Abyssal",
+    "celestial": "Celestial",
+    "draconic": "Draconic",
+    "deep_speech": "Deep Speech",
+    "infernal": "Infernal",
+    "primordial": "Primordial",
+    "sylvan": "Sylvan",
+    "undercommon": "Undercommon"
+  },
+
+  "musical_instruments": {
+    "bagpipes": "Bagpipes",
+    "drum": "Drum",
+    "dulcimer": "Dulcimer",
+    "flute": "Flute",
+    "lute": "Lute",
+    "lyre": "Lyre",
+    "horn": "Horn",
+    "pan_flute": "Pan Flute",
+    "shawm": "Shawm",
+    "viol": "Viol"
+  },
+
+  "proficiencies": {
+    "battleaxe": "Battleaxe",
+    "blowgun": "Blowgun",
+    "club": "Club",
+    "dagger": "Dagger",
+    "dart": "Dart",
+    "flail": "Flail",
+    "glaive": "Glaive",
+    "greataxe": "Greataxe",
+    "greatclub": "Greatclub",
+    "greatsword": "Greatsword",
+    "halberd": "Halberd",
+    "handaxe": "Handaxe",
+    "hand_crossbow": "Hand Crossbow",
+    "heavy_armor": "Heavy Armor",
+    "heavy_crossbow": "Heavy Crossbow",
+    "javelin": "Javelin",
+    "lance": "Lance",
+    "light_armor": "Light Armor",
+    "light_crossbow": "Light Crossbow",
+    "light_hammer": "Light Hammer",
+    "longbow": "Longbow",
+    "longsword": "Longsword",
+    "mace": "Mace",
+    "maul": "Maul",
+    "medium_armor": "Medium Armor",
+    "morningstar": "Morningstar",
+    "net": "Net",
+    "pike": "Pike",
+    "quarterstaff": "Quarterstaff",
+    "rapier": "Rapier",
+    "scimitar": "Scimitar",
+    "shields": "Shields",
+    "shortbow": "Shortbow",
+    "shortsword": "Shortsword",
+    "sickle": "Sickle",
+    "sling": "Sling",
+    "spear": "Spear",
+    "trident": "Trident",
+    "warhammer": "Warhammer",
+    "war_pick": "War Pick",
+    "whip": "Whip"
+  },
+
+  "races": {
+    "custom": "Custom",
+    "aarakocra": "Aarakocra",
+    "aasimar": "Aasimar",
+    "bugbear": "Bugbear",
+    "centaur": "Centaur",
+    "changeling": "Changeling",
+    "dragonborn": "Dragonborn",
+    "dwarf": "Dwarf",
+    "elf": "Elf",
+    "fairy": "Fairy",
+    "genasi_air": "Genasi - Air",
+    "genasi_earth": "Genasi - Earth",
+    "genasi_fire": "Genasi - Fire",
+    "genasi_water": "Genasi - Water",
+    "gnome": "Gnome",
+    "gnome_deep": "Gnome - Deep",
+    "gnome_rock": "Gnome - Rock",
+    "goblin": "Goblin",
+    "half_elf": "Half-Elf",
+    "half_orc": "Half-Orc",
+    "halfling": "Halfling",
+    "hobgoblin": "Hobgoblin",
+    "human": "Human",
+    "kobold": "Kobold",
+    "leonin": "Leonin",
+    "lizardfolk": "Lizardfolk",
+    "minotaur": "Minotaur",
+    "orc": "Orc",
+    "owlfolk": "Owlfolk",
+    "rabbitfolk": "Rabbitfolk",
+    "satyr": "Satyr",
+    "tiefling": "Tiefling",
+    "triton": "Triton"
+  },
+
+  "racial_traits": {
+    "amphibious": {
+      "title": "Amphibious",
+      "description": "Breathe air or water"
+    },
+    "bite": "Bite",
+    "blindsider": {
+      "title": "Blindsider",
+      "description": "Once per turn, if an ally is 1 square away and not incapacitated, you have advantage on 1 attack roll."
+    },
+    "charge": {
+      "title": "Charge",
+      "description": "Move 30ft. while attacking to gain a Bonus Action."
+    },
+    "claws": "Claws",
+    "dark_vision": "Dark Vision",
+    "dark_vision_superior": "Superior Dark Vision",
+    "draconic_ancestry": {
+      "label": "Draconic Ancestry",
+      "resistance": "Equal to your Draconic Ancestry's Breath Weapon",
+      "black": {
+        "title": "Black Dragon",
+        "value": "Acid Breath"
+      },
+      "blue": {
+        "title": "Blue Dragon",
+        "value": "Lightning Breath"
+      },
+      "brass": {
+        "title": "Brass Dragon",
+        "value": "Fire Breath"
+      },
+      "bronze": {
+        "title": "Bronze Dragon",
+        "value": "Lightning Breath"
+      },
+      "copper": {
+        "title": "Copper Dragon",
+        "value": "Acid Breath"
+      },
+      "gold": {
+        "title": "Gold Dragon",
+        "value": "Fire Breath"
+      },
+      "green": {
+        "title": "Green Dragon",
+        "value": "Poison Breath"
+      },
+      "red": {
+        "title": "Red Dragon",
+        "value": "Fire Breath"
+      },
+      "silver": {
+        "title": "Silver Dragon",
+        "value": "Cold Breath"
+      },
+      "white": {
+        "title": "White Dragon",
+        "value": "Cold Breath"
+      }
+    },
+    "earth_walk": {
+      "title": "Earth Walk",
+      "description": "Unaffected by difficult terrain over earth or stone."
+    },
+    "elusive": {
+      "title": "Elusive",
+      "description": "Use a bonus action to Dodge or Disengage."
+    },
+    "emissary_of_the_sea": {
+      "title": "Emissary of the Sea",
+      "description": "You can speak to beasts that breath water."
+    },
+    "enchantment_resistant": {
+      "title": "Enchantment Resistance",
+      "description": "Add your proficiency bonus when resisting behavior altering magic."
+    },
+    "equine_build": {
+      "title": "Equine Build",
+      "description": "2x Carry Weight.  4x Slower when Climbing."
+    },
+    "fairy_gear": {
+      "title": "Fairy Gear",
+      "description": "You can only use appropriately sized gear.  Thrown items have half the range."
+    },
+    "fairy_weapons": {
+      "title": "Fairy Weapons",
+      "description": "You can only use Light Weapons with both hands.  You can also use shortbows at 1d4 damage."
+    },
+    "fey": {
+      "title": "Fey",
+      "description": "You are Fey, rather than Humanoid."
+    },
+    "fey_ancestry": {
+      "title": "Fey Ancestry",
+      "description": "Magic can't put you to sleep."
+    },
+    "flight": "Flight",
+    "foresight": {
+      "title": "Foresight",
+      "description": "Once per rest, instead of rolling 1d20, your roll can immediately be an 11."
+    },
+    "fragile": {
+      "title": "Fragile",
+      "description": "Your HP maximum reduces by 1 every level you gain."
+    },
+    "gnomish_cunning": {
+      "title": "Gnomish Cunning",
+      "description": "You have advantage against magic that uses INT, WIS, and CHA."
+    },
+    "goblin_inspiration": {
+      "title": "Goblin Inspiration",
+      "description": "Whenever you use an inspiration die and fail advantage, roll 1d20 and take the new value."
+    },
+    "halfling_nimbleness": {
+      "title": "Halfling Nimbleness",
+      "description": "Move through the space of a larger creature."
+    },
+    "hooves": "Hooves",
+    "horns": "Horns",
+    "jumper": {
+      "title": "Jumper",
+      "description": "Double the distance you can jump."
+    },
+    "labyrinth_sense": {
+      "title": "Labyrinth Sense",
+      "description": "You can retrace any path you have taken without error and without an ability check."
+    },
+    "long_limbed": {
+      "title": "Long Limbed",
+      "description": "Your reach is +1 square."
+    },
+    "lucky": {
+      "title": "Lucky",
+      "description": "If you roll a 1 on any check, reroll your d20 and use the new roll."
+    },
+    "lucky_footwork": {
+      "title": "Lucky Footwork",
+      "description": "If you fail a DEX check, roll 1d4 and add it to your total."
+    },
+    "magic_sight": {
+      "title": "Magic Sight",
+      "description": "You can cast Detect Magic with any spell slot."
+    },
+    "martial_cooperation": {
+      "title": "Martial Cooperation",
+      "description": "If an ally is 1 square away and not incapacitated, roll an additional 1d6 melee attack."
+    },
+    "mighty_roar": {
+      "title": "Mighty Roar",
+      "description": "Once per rest, creatures 2 squares away are frightened for 1 turn."
+    },
+    "nimble_escape": {
+      "title": "Nimble Escape",
+      "description": "You can use a bonus action to Disengage or Hide."
+    },
+    "powerful_attacks": {
+      "title": "Powerful Attacks",
+      "description": "Roll one additional dice on a critical hit."
+    },
+    "powerful_build": {
+      "title": "Powerful Build",
+      "description": "You count as one size larger when determining your carrying capacity."
+    },
+    "rabbit_hop": {
+      "title": "Rabbit Hop",
+      "description": "While moving, roll 1d12 and move that many additional feet."
+    },
+    "radiant_flux": {
+      "title": "Radiant Flux",
+      "description": "Add your proficiency bonus to your healing."
+    },
+    "relentless_endurance": {
+      "title": "Relentless Endurance",
+      "description": "Per Long Rest, drop to 1HP instead of 0HP."
+    },
+    "savage_attacks": {
+      "title": "Savage Attacks",
+      "description": "Roll one additional dice on a critical hit."
+    },
+    "shape_changer": {
+      "title": "Shape Changer",
+      "description": "Change your shape and voice but not your size."
+    },
+    "sunlight_sensitivity": {
+      "title": "Sunlight Sensitivity",
+      "description": "While in sunlight you have disadvantage on WIS checks."
+    },
+    "surprise_attack": "Surprise Attack",
+    "swim": "Swim",
+    "tail_whip": "Tail Whip",
+    "talons": "Talons",
+    "tinkle_of_bells": {
+      "title": "Tinkle of Bells",
+      "description": "Alter your voice so only Fey and those you choose can understand you.  Otherwise, sound like tinkling bells."
+    },
+    "tiny_trickster": {
+      "title": "Tiny Trickster",
+      "description": "Attempt to hide when obscured.  You can also move through a larger creature's space."
+    },
+    "trance": {
+      "title": "Trance",
+      "description": "Mediate instead of sleep. Get 2x the amount of rest."
+    },
+    "unending_breath": {
+      "title": "Unending Breath",
+      "description": "Hold your breath indefinitely while not incapacitated."
+    }
+  },
+
+  "sizes": {
+    "tiny": "Tiny",
+    "small": "Small",
+    "medium": "Medium",
+    "large": "Large",
+    "huge": "Huge",
+    "gargantuan": "Gargantuan"
+  },
+
+  "skills": {
+    "acrobatics": "Acrobatics",
+    "animal_handling": "Animal Handling",
+    "arcana": "Arcana",
+    "athletics": "Athletics",
+    "deception": "Deception",
+    "history": "History",
+    "insight": "Insight",
+    "intimidation": "Intimidation",
+    "investigation": "Investigation",
+    "medicine": "Medicine",
+    "nature": "Nature",
+    "perception": "Perception",
+    "performance": "Performance",
+    "persuasion": "Persuasion",
+    "religion": "Religion",
+    "sleight_of_hand": "Sleight of Hand",
+    "stealth": "Stealth",
+    "survival": "Survival"
+  },
+
+  "spells": {
+    "create_or_destroy_water": {
+      "name": "Create or Destroy Water"
+    },
+    "darkness": {
+      "name": "Darkness"
+    },
+    "daylight": {
+      "name": "Daylight"
+    },
+    "detect_magic": {
+      "name": "Detect Magic"
+    },
+    "burning_hands": {
+      "name": "Burning Hands"
+    },
+    "fog_cloud": {
+      "name": "Fog Cloud"
+    },
+    "gust_of_wind": {
+      "name": "Gust of Wind"
+    },
+    "hellish_rebuke": {
+      "name": "Hellish Rebuke"
+    },
+    "levitate": {
+      "name": "Levitate"
+    },
+    "pass_without_trace": {
+      "name": "Pass Without Trace"
+    },
+    "produce_flame": {
+      "name": "Produce Flame"
+    },
+    "shape_water": {
+      "name": "Shape Water"
+    },
+    "thaumaturgy": {
+      "name": "Thaumaturgy"
+    },
+    "wall_of_water": {
+      "name": "Wall of Water"
+    }
+  },
+
+  "stats": {
+    "armor_class": "Armor Class",
+    "charisma": "Charisma",
+    "constitution": "Constitution",
+    "dexterity": "Dexterity",
+    "intelligence": "Intelligence",
+    "strength": "Strength",
+    "wisdom": "Wisdom",
+    "abbreviated": {
+      "armor_class": "AC",
+      "charisma": "CHA",
+      "constitution": "CON",
+      "dexterity": "DEX",
+      "intelligence": "INT",
+      "strength": "STR",
+      "wisdom": "WIS"
+    }
+  },
+
+  "tool_kits": {
+    "artisan_tools": "Artisan Tools",
+    "disguise_kit": "Disguise Kit",
+    "forgery_kit": "Forgery Kit",
+    "gaming_set": "Gaming Set",
+    "herbalism_set": "Herbalism Set",
+    "musical_instrument": "Musical Instrument",
+    "navigator_tools": "Navigator Tools",
+    "poisoners_kit": "Poisoners Kit",
+    "thieving_tools": "Thieving Tools"
   }
 }

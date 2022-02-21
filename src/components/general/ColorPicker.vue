@@ -516,8 +516,6 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import "@/styles/index.scss";
-
 .color-picker-component {
   display: flex;
   flex-wrap: wrap;
