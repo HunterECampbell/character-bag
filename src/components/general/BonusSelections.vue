@@ -31,6 +31,7 @@
       </h1>
       <div class="bonus-item-area">
         <button
+          :id="`general-trait-bonus-${index}`"
           class="bonus-item bonus-item-large card"
           :class="{
             selected: bonuses.generalTraits.selected.includes(generalTrait),
@@ -40,11 +41,6 @@
           :title="`${generalTrait} ${$t(
             'character_creation.races.modal.buttons.titles.general_traits_bonus'
           )}`"
-          :disabled="
-            !bonuses.generalTraits.selected.includes(generalTrait) &&
-            bonuses.generalTraits.amount === 0 &&
-            racialData.id !== 'custom'
-          "
           @click="updateGeneralTraitsSelections(generalTrait)"
         >
           <p class="general-trait-title">
@@ -76,6 +72,7 @@
       </h1>
       <div class="bonus-item-area">
         <button
+          :id="`size-bonus-${index}`"
           class="bonus-item card"
           :class="{ selected: bonuses.sizes.selected.includes(size) }"
           v-for="(size, index) in sizes.choices"
@@ -105,6 +102,7 @@
       </h1>
       <div class="bonus-item-area">
         <button
+          :id="`speed-bonus-${index}`"
           class="bonus-item card"
           :class="{ selected: bonuses.speeds.selected.includes(speed) }"
           v-for="(speed, index) in speeds.choices"
@@ -139,6 +137,7 @@
       </h1>
       <div class="bonus-item-area" :key="updateStats">
         <div
+          :id="`stat-bonus-${index}`"
           class="bonus-item-counter card"
           :class="{
             selected: stats.selected[stat.toLowerCase()] > 0,
@@ -205,6 +204,7 @@
       </h1>
       <div class="bonus-item-area" :key="updateSkills">
         <div
+          :id="`skill-bonus-${index}`"
           class="bonus-item-counter card"
           :class="{
             selected: skills.selected[skill.toLowerCase()] > 0,
@@ -275,6 +275,7 @@
       </h1>
       <div class="bonus-item-area">
         <button
+          :id="`proficiency-bonus-${index}`"
           class="bonus-item card"
           :class="{
             selected: bonuses.proficiencies.selected.includes(proficiency),
@@ -308,6 +309,7 @@
       </h1>
       <div class="bonus-item-area">
         <button
+          :id="`artisan-tool-bonus-${index}`"
           class="bonus-item card"
           :class="{
             selected: bonuses.artisanTools.selected.includes(artisanTool),
@@ -340,6 +342,7 @@
       </h1>
       <div class="bonus-item-area">
         <button
+          :id="`gaming-set-bonus-${index}`"
           class="bonus-item card"
           :class="{
             selected: bonuses.gamingSets.selected.includes(gamingSet),
@@ -376,6 +379,7 @@
       </h1>
       <div class="bonus-item-area">
         <button
+          :id="`resistance-bonus-${index}`"
           class="bonus-item card"
           :class="{
             selected: bonuses.resistances.selected.includes(resistance),
@@ -413,6 +417,7 @@
       </h1>
       <div class="bonus-item-area">
         <button
+          :id="`language-bonus-${index}`"
           class="bonus-item card"
           :class="{ selected: bonuses.languages.selected.includes(language) }"
           v-for="(language, index) in languages.choices"
@@ -440,6 +445,7 @@
       </h1>
       <div class="bonus-item-area">
         <button
+          :id="`general-bonus-${index}`"
           class="general-bonus-item bonus-item card"
           :class="{ selected: bonuses.general.selected.includes(choice) }"
           v-for="(choice, index) in general.choices"
@@ -705,7 +711,7 @@ export default {
     artisanTools() {
       let choices = [];
       if (this.bonuses?.artisanTools) {
-        if (this.bonuses.artisanTools.choices[0] === "all") {
+        if (this.bonuses.artisanTools?.choices?.[0] === "all") {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
           this.bonuses.artisanTools.choices = this.availableArtisanTools;
         }
@@ -719,7 +725,7 @@ export default {
     gamingSets() {
       let choices = [];
       if (this.bonuses?.gamingSets) {
-        if (this.bonuses.gamingSets.choices[0] === "all") {
+        if (this.bonuses.gamingSets?.choices?.[0] === "all") {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
           this.bonuses.gamingSets.choices = this.availableGamingSets;
         }
@@ -733,7 +739,7 @@ export default {
     generalTraits() {
       let choices = [];
       if (this.bonuses?.generalTraits) {
-        if (this.bonuses.generalTraits.choices[0] === "all")
+        if (this.bonuses.generalTraits?.choices?.[0] === "all")
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
           this.bonuses.generalTraits.choices = this.availableGeneralTraits;
         choices = this.bonuses.generalTraits;
@@ -743,7 +749,7 @@ export default {
     languages() {
       let choices = [];
       if (this.bonuses?.languages) {
-        if (this.bonuses.languages.choices[0] === "all") {
+        if (this.bonuses.languages?.choices?.[0] === "all") {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
           this.bonuses.languages.choices = this.racialData.racialTraits
             ?.languages
@@ -760,7 +766,7 @@ export default {
     proficiencies() {
       let choices = [];
       if (this.bonuses?.proficiencies) {
-        if (this.bonuses.proficiencies.choices[0] === "all") {
+        if (this.bonuses.proficiencies?.choices?.[0] === "all") {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
           this.bonuses.proficiencies.choices = this.racialData.racialTraits
             ?.proficiencies
@@ -784,7 +790,7 @@ export default {
                 this.availableGamingSets
               );
         } else if (
-          this.bonuses.proficiencies.choices[0] ===
+          this.bonuses.proficiencies?.choices?.[0] ===
           "all weapons, skills, and artisan tools"
         ) {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
@@ -812,7 +818,7 @@ export default {
     resistances() {
       let choices = [];
       if (this.bonuses?.resistances) {
-        if (this.bonuses.resistances.choices[0] === "all") {
+        if (this.bonuses.resistances?.choices?.[0] === "all") {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
           this.bonuses.resistances.choices = this.racialData.racialTraits
             ?.resistances
@@ -829,7 +835,7 @@ export default {
     sizes() {
       let choices = [];
       if (this.bonuses?.sizes) {
-        if (this.bonuses.sizes.choices[0] === "all") {
+        if (this.bonuses.sizes?.choices?.[0] === "all") {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
           this.bonuses.sizes.choices = this.availableSizes;
         }
@@ -840,7 +846,7 @@ export default {
     skills() {
       let choices = [];
       if (this.bonuses?.skills) {
-        if (this.bonuses.skills.choices[0] === "all") {
+        if (this.bonuses.skills?.choices?.[0] === "all") {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
           this.bonuses.skills.choices = this.availableSkills;
         }
@@ -851,7 +857,7 @@ export default {
     speeds() {
       let choices = [];
       if (this.bonuses?.speeds) {
-        if (this.bonuses.speeds.choices[0] === "all") {
+        if (this.bonuses.speeds?.choices?.[0] === "all") {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
           this.bonuses.speeds.choices = this.availableSpeeds;
         }
@@ -862,7 +868,7 @@ export default {
     stats() {
       let choices = [];
       if (this.bonuses?.stats) {
-        if (this.bonuses.stats.choices[0] === "all") {
+        if (this.bonuses.stats?.choices?.[0] === "all") {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
           this.bonuses.stats.choices = this.availableStats;
         }

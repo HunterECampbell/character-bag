@@ -1,7 +1,6 @@
 import { shallowMount, createLocalVue } from "@vue/test-utils";
 
 import CharacterCreationRaces from "@/components/characterCreation/CharacterCreationRaces.vue";
-import racesJSON from "@/dataJSON/racesJSON";
 
 const localVue = createLocalVue();
 
@@ -364,21 +363,27 @@ describe("Character Creation Races Component", () => {
   it("Modal - Race Selection & Deselection", async () => {
     expect(wrapper.vm.selectedRace).toEqual({});
     expect(wrapper.find("#deselect-character-button-top").exists()).toBe(false);
-    expect(wrapper.find("#custom-button").attributes('disabled')).toBe(undefined);
-    expect(wrapper.find("#aarakocra-button").attributes('disabled')).toBe(undefined);
+    expect(wrapper.find("#custom-button").attributes("disabled")).toBeFalsy();
+    expect(
+      wrapper.find("#aarakocra-button").attributes("disabled")
+    ).toBeFalsy();
 
     wrapper.find("#aarakocra-button").trigger("click");
     await wrapper.vm.$nextTick();
 
-    expect(wrapper.find("#select-character-button").attributes('disabled')).toBe(undefined);
+    expect(
+      wrapper.find("#select-character-button").attributes("disabled")
+    ).toBeFalsy();
     expect(wrapper.find("#deselect-character-button").exists()).toBe(false);
 
     wrapper.find("#select-character-button").trigger("click");
     await wrapper.vm.$nextTick();
 
-    expect(wrapper.vm.selectedRace.id).toBe('aarakocra');
-    expect(wrapper.find("#custom-button").attributes('disabled')).toBe('disabled');
-    expect(wrapper.find("#aarakocra-button").attributes('disabled')).toBe(undefined);
+    expect(wrapper.vm.selectedRace.id).toBe("aarakocra");
+    expect(wrapper.find("#custom-button").attributes("disabled")).toBeTruthy();
+    expect(
+      wrapper.find("#aarakocra-button").attributes("disabled")
+    ).toBeFalsy();
     expect(wrapper.find("#deselect-character-button-top").exists()).toBe(true);
 
     wrapper.find("#deselect-character-button-top").trigger("click");
@@ -394,15 +399,17 @@ describe("Character Creation Races Component", () => {
     wrapper.find("#aarakocra-button").trigger("click");
     await wrapper.vm.$nextTick();
 
-    expect(wrapper.vm.selectedRace.id).toBe('aarakocra');
+    expect(wrapper.vm.selectedRace.id).toBe("aarakocra");
     expect(wrapper.find("#deselect-character-button").exists()).toBe(true);
 
     wrapper.find("#deselect-character-button").trigger("click");
     await wrapper.vm.$nextTick();
 
     expect(wrapper.vm.selectedRace).toEqual({});
-    expect(wrapper.find("#custom-button").attributes('disabled')).toBe(undefined);
-    expect(wrapper.find("#aarakocra-button").attributes('disabled')).toBe(undefined);
+    expect(wrapper.find("#custom-button").attributes("disabled")).toBeFalsy();
+    expect(
+      wrapper.find("#aarakocra-button").attributes("disabled")
+    ).toBeFalsy();
 
     wrapper.find("#aarakocra-button").trigger("click");
     await wrapper.vm.$nextTick();
@@ -414,6 +421,8 @@ describe("Character Creation Races Component", () => {
     wrapper.find("#custom-button").trigger("click");
     await wrapper.vm.$nextTick();
 
-    expect(wrapper.find("#select-character-button").attributes('disabled')).toBe('disabled');
+    expect(
+      wrapper.find("#select-character-button").attributes("disabled")
+    ).toBeTruthy();
   });
 });
