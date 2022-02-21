@@ -32,10 +32,7 @@
           } ${$t('character_creation.races.buttons.titles.default')}`"
           v-for="(race, index) in races"
           :key="race.id"
-          :disabled="
-            (selectedRace.id || selectedRace.id === 0) &&
-            selectedRace.id !== race.id
-          "
+          :disabled="selectedRace.id && selectedRace.id !== race.id"
           @click="openModalWithRaceData(index)"
         >
           <p class="race-name">
