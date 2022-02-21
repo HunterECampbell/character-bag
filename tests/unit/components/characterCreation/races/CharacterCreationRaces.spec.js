@@ -1,6 +1,7 @@
 import { shallowMount, createLocalVue } from "@vue/test-utils";
 
 import CharacterCreationRaces from "@/components/characterCreation/CharacterCreationRaces.vue";
+import racesJSON from "@/dataJSON/racesJSON";
 
 const localVue = createLocalVue();
 
@@ -363,10 +364,11 @@ describe("Character Creation Races Component", () => {
   it("Modal - Race Selection & Deselection", async () => {
     expect(wrapper.vm.selectedRace).toEqual({});
     expect(wrapper.find("#deselect-character-button-top").exists()).toBe(false);
-    expect(wrapper.find("#custom-button").attributes("disabled")).toBeFalsy();
-    expect(
-      wrapper.find("#aarakocra-button").attributes("disabled")
-    ).toBeFalsy();
+    for (let i = 0; i < racesJSON.length; i++) {
+      expect(
+        wrapper.findAll(".race-card").at(i).attributes("disabled")
+      ).toBeFalsy();
+    }
 
     wrapper.find("#aarakocra-button").trigger("click");
     await wrapper.vm.$nextTick();
@@ -384,6 +386,11 @@ describe("Character Creation Races Component", () => {
     expect(
       wrapper.find("#aarakocra-button").attributes("disabled")
     ).toBeFalsy();
+    for (let i = 2; i < racesJSON.length; i++) {
+      expect(
+        wrapper.findAll(".race-card").at(i).attributes("disabled")
+      ).toBeTruthy();
+    }
     expect(wrapper.find("#deselect-character-button-top").exists()).toBe(true);
 
     wrapper.find("#deselect-character-button-top").trigger("click");
@@ -406,10 +413,11 @@ describe("Character Creation Races Component", () => {
     await wrapper.vm.$nextTick();
 
     expect(wrapper.vm.selectedRace).toEqual({});
-    expect(wrapper.find("#custom-button").attributes("disabled")).toBeFalsy();
-    expect(
-      wrapper.find("#aarakocra-button").attributes("disabled")
-    ).toBeFalsy();
+    for (let i = 0; i < racesJSON.length; i++) {
+      expect(
+        wrapper.findAll(".race-card").at(i).attributes("disabled")
+      ).toBeFalsy();
+    }
 
     wrapper.find("#aarakocra-button").trigger("click");
     await wrapper.vm.$nextTick();
