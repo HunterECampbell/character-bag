@@ -178,8 +178,7 @@ export default {
     z-index: 1;
     height: 64px;
 
-    #header-bag-logo-button path {
-      transform: scale(0.98);
+    #header-bag-logo-button {
       stroke: var(--primary-text-color);
     }
   }

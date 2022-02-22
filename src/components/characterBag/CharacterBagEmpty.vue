@@ -39,9 +39,5 @@ export default {
   #empty-header-click {
     margin-bottom: 0 !important;
   }
-
-  .add-character-icon {
-    transform: scale(0.8);
-  }
 }
 </style>

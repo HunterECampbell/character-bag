@@ -218,10 +218,6 @@ export default {
         width: 150px;
         margin: 0 auto;
         fill: var(--primary-text-color);
-
-        path {
-          transform: scale(0.4);
-        }
       }
 
       .icon-title {
@@ -238,11 +234,7 @@ export default {
 
     #character-bag-button .nav-icon {
       fill: none;
-
-      path {
-        transform: scale(4.5);
-        stroke: var(--primary-text-color);
-      }
+      stroke: var(--primary-text-color);
     }
 
     #defeated-creatures-button .icon-title {
@@ -255,10 +247,6 @@ export default {
       svg {
         height: 150px;
         width: 150px;
-      }
-
-      path {
-        transform: scale(1);
       }
     }
   }
