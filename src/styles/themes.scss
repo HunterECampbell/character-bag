@@ -14,6 +14,7 @@
   --primary-text-color: white;
   --secondary-text-color: #323232;
 }
+
 .amber {
   --primary-color: #a62103;
   --primary-color-lighter: hsl(22, 96%, 35%);
@@ -38,6 +39,7 @@
   --primary-text-color: white;
   --secondary-text-color: #323232;
 }
+
 .agate {
   --primary-color: #f29c50;
   --primary-color-lighter: hsl(28, 86%, 70%);
@@ -54,6 +56,7 @@
   --primary-text-color: white;
   --secondary-text-color: #323232;
 }
+
 .emerald {
   --primary-color: #04c835;
   --primary-color-lighter: hsl(135, 96%, 45%);
@@ -70,6 +73,7 @@
   --primary-text-color: #323232;
   --secondary-text-color: white;
 }
+
 .blueTopaz {
   --primary-color: #80e7f2;
   --primary-color-lighter: hsl(186, 81%, 60%);
@@ -94,6 +98,15 @@
   --primary-text-color: white;
   --secondary-text-color: #323232;
 }
+
+.moonstone {
+  --primary-color: #f2ccb6;
+  --primary-color-lighter: hsl(22, 70%, 80%);
+  --primary-color-transparent: rgba(242, 204, 182, 0.95);
+  --secondary-color: #323232;
+  --primary-text-color: #323232;
+  --secondary-text-color: white;
+}
 .amethyst {
   --primary-color: #672a6f;
   --primary-color-lighter: hsl(293, 45%, 40%);
@@ -110,6 +123,7 @@
   --primary-text-color: white;
   --secondary-text-color: #323232;
 }
+
 .roseQuartz {
   --primary-color: #ee5d6a;
   --primary-color-lighter: hsl(355, 81%, 70%);
@@ -126,22 +140,7 @@
   --primary-text-color: white;
   --secondary-text-color: #323232;
 }
-.granite {
-  --primary-color: #403f3e;
-  --primary-color-lighter: hsl(30, 2%, 35%);
-  --primary-color-transparent: rgba(64, 63, 62, 0.95);
-  --secondary-color: white;
-  --primary-text-color: white;
-  --secondary-text-color: #323232;
-}
-.moonstone {
-  --primary-color: #f2ccb6;
-  --primary-color-lighter: hsl(22, 70%, 80%);
-  --primary-color-transparent: rgba(242, 204, 182, 0.95);
-  --secondary-color: #323232;
-  --primary-text-color: #323232;
-  --secondary-text-color: white;
-}
+
 .crystallizedLavaRock {
   --primary-color: #c3bd6f;
   --primary-color-lighter: hsl(56, 41%, 70%);
@@ -151,9 +150,9 @@
   --secondary-text-color: #323232;
 }
 .tigersEye {
-  --primary-color: #bf7e45;
-  --primary-color-lighter: hsl(28, 49%, 55%);
-  --primary-color-transparent: rgba(191, 126, 69, 0.95);
+  --primary-color: #3d1309;
+  --primary-color-lighter: hsl(12, 74%, 19%);
+  --primary-color-transparent: rgba(61, 19, 9, 0.95);
   --secondary-color: white;
   --primary-text-color: white;
   --secondary-text-color: #323232;
@@ -166,10 +165,28 @@
   --primary-text-color: white;
   --secondary-text-color: #323232;
 }
+
+.cacholong {
+  --primary-color: #aca86c;
+  --primary-color-lighter: hsl(56, 28%, 60%);
+  --primary-color-transparent: rgba(172, 168, 108, 0.95);
+  --secondary-color: white;
+  --primary-text-color: white;
+  --secondary-text-color: #323232;
+}
+.cabochon {
+  --primary-color: #484f51;
+  --primary-color-lighter: hsl(193, 6%, 35%);
+  --primary-color-transparent: rgba(72, 79, 81, 0.95);
+  --secondary-color: white;
+  --primary-text-color: white;
+  --secondary-text-color: #323232;
+}
+
 .onyx {
-  --primary-color: #a6a6a6;
-  --primary-color-lighter: hsl(0, 0%, 55%);
-  --primary-color-transparent: rgba(166, 166, 166, 0.95);
+  --primary-color: #445b6f;
+  --primary-color-lighter: hsl(208, 24%, 40%);
+  --primary-color-transparent: rgba(68, 91, 111, 0.95);
   --secondary-color: white;
   --primary-text-color: white;
   --secondary-text-color: #323232;
