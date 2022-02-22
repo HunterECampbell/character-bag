@@ -48,7 +48,7 @@ describe("Color Picker Page", () => {
         // WHITE
         granite: ["#D9D8D7", "#BFBFBD", "#403F3E", "#A6A29F"],
         moonstone: ["#F2F2F2", "#F2CCB6", "#A39FBF", "#6F618C", "#8C6983"],
-        // BLACK
+        // BROWN
         crystallizedLavaRock: [
           "#65498C",
           "#BFB965",
@@ -56,10 +56,11 @@ describe("Color Picker Page", () => {
           "#404040",
           "#0D0D0D",
         ],
-        onyx: ["#8C8C8C", "#595959", "#3B3B40", "#0D0D0D"],
-        // BROWN
+        tigersEye: ["#734B02", "#F2C46D", "#D9A05B", "#A67458", "#8C5C4A"],
         bronzite: ["#BF7E45", "#A66B49", "#8C5E4D", "#592C22"],
-        brick: ["#BF814B", "#8C4C27", "#A64F03", "#401E01", "#260F01"],
+        // BLACK
+        onyx: ["#8C8C8C", "#595959", "#3B3B40", "#0D0D0D"],
+        obsidian: ["#3E1F6C", "#201736", "#100B16", "#020103"],
       },
       currentColor: "",
     };
@@ -326,15 +327,15 @@ describe("Color Picker Page", () => {
     expect(wrapper.findAll(".selected").length).toBe(1);
   });
 
-  it("Snapshot - Color Picker - Onyx Selection", async () => {
+  it("Snapshot - Color Picker - Tiger's Eye Selection", async () => {
     general.mutations.setBackgroundColor(state, {
-      color: "onyx",
+      color: "tigersEye",
       testing: true,
     });
     await wrapper.vm.$nextTick();
     expect(wrapper).toMatchSnapshot();
-    expect(state.currentColor).toBe("onyx");
-    expect(wrapper.find("#onyx-selected").exists()).toBe(true);
+    expect(state.currentColor).toBe("tigersEye");
+    expect(wrapper.find("#tigers-eye-selected").exists()).toBe(true);
     expect(wrapper.findAll(".selected").length).toBe(1);
   });
 
@@ -350,15 +351,27 @@ describe("Color Picker Page", () => {
     expect(wrapper.findAll(".selected").length).toBe(1);
   });
 
-  it("Snapshot - Color Picker - Brick Selection", async () => {
+  it("Snapshot - Color Picker - Onyx Selection", async () => {
     general.mutations.setBackgroundColor(state, {
-      color: "brick",
+      color: "onyx",
       testing: true,
     });
     await wrapper.vm.$nextTick();
     expect(wrapper).toMatchSnapshot();
-    expect(state.currentColor).toBe("brick");
-    expect(wrapper.find("#brick-selected").exists()).toBe(true);
+    expect(state.currentColor).toBe("onyx");
+    expect(wrapper.find("#onyx-selected").exists()).toBe(true);
+    expect(wrapper.findAll(".selected").length).toBe(1);
+  });
+
+  it("Snapshot - Color Picker - Obsidian Selection", async () => {
+    general.mutations.setBackgroundColor(state, {
+      color: "obsidian",
+      testing: true,
+    });
+    await wrapper.vm.$nextTick();
+    expect(wrapper).toMatchSnapshot();
+    expect(state.currentColor).toBe("obsidian");
+    expect(wrapper.find("#obsidian-selected").exists()).toBe(true);
     expect(wrapper.findAll(".selected").length).toBe(1);
   });
 
@@ -615,17 +628,17 @@ describe("Color Picker Page", () => {
     expect(state.currentColor).toBe("crystallizedLavaRock");
   });
 
-  it("Click & Keydown - Color Picker - Onyx Selection", async () => {
+  it("Click & Keydown - Color Picker - Tiger's Eye Selection", async () => {
     expect(state.currentColor).toBe("");
-    wrapper.find("#onyx").trigger("click", { testing: true });
+    wrapper.find("#tigers-eye").trigger("click", { testing: true });
     await wrapper.vm.$nextTick();
-    expect(state.currentColor).toBe("onyx");
+    expect(state.currentColor).toBe("tigersEye");
 
     state.currentColor = "";
     expect(state.currentColor).toBe("");
-    wrapper.find("#onyx").trigger("keydown.enter", { testing: true });
+    wrapper.find("#tigers-eye").trigger("keydown.enter", { testing: true });
     await wrapper.vm.$nextTick();
-    expect(state.currentColor).toBe("onyx");
+    expect(state.currentColor).toBe("tigersEye");
   });
 
   it("Click & Keydown - Color Picker - Bronzite Selection", async () => {
@@ -641,16 +654,29 @@ describe("Color Picker Page", () => {
     expect(state.currentColor).toBe("bronzite");
   });
 
-  it("Click & Keydown - Color Picker - Brick Selection", async () => {
+  it("Click & Keydown - Color Picker - Onyx Selection", async () => {
     expect(state.currentColor).toBe("");
-    wrapper.find("#brick").trigger("click", { testing: true });
+    wrapper.find("#onyx").trigger("click", { testing: true });
     await wrapper.vm.$nextTick();
-    expect(state.currentColor).toBe("brick");
+    expect(state.currentColor).toBe("onyx");
 
     state.currentColor = "";
     expect(state.currentColor).toBe("");
-    wrapper.find("#brick").trigger("keydown.enter", { testing: true });
+    wrapper.find("#onyx").trigger("keydown.enter", { testing: true });
     await wrapper.vm.$nextTick();
-    expect(state.currentColor).toBe("brick");
+    expect(state.currentColor).toBe("onyx");
+  });
+
+  it("Click & Keydown - Color Picker - Obsidian Selection", async () => {
+    expect(state.currentColor).toBe("");
+    wrapper.find("#obsidian").trigger("click", { testing: true });
+    await wrapper.vm.$nextTick();
+    expect(state.currentColor).toBe("obsidian");
+
+    state.currentColor = "";
+    expect(state.currentColor).toBe("");
+    wrapper.find("#obsidian").trigger("keydown.enter", { testing: true });
+    await wrapper.vm.$nextTick();
+    expect(state.currentColor).toBe("obsidian");
   });
 });

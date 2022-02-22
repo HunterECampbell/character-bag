@@ -436,25 +436,26 @@
     </div>
     <div class="color-div-area">
       <p class="color-div-label one-line-label">
-        {{ $t("settings.colors.onyx") }}
+        {{ $t("settings.colors.tigers_eye") }}
       </p>
       <div
-        id="onyx"
+        id="tigers-eye"
         class="color-div"
         tabindex="0"
         @keydown.enter="
-          setBackgroundColor({ testing: $event.testing, color: 'onyx' })
+          setBackgroundColor({ testing: $event.testing, color: 'tigersEye' })
         "
-        @click="setBackgroundColor({ testing: $event.testing, color: 'onyx' })"
+        @click="
+          setBackgroundColor({ testing: $event.testing, color: 'tigersEye' })
+        "
       >
         <div
-          v-if="currentColor === 'onyx'"
-          id="onyx-selected"
+          v-if="currentColor === 'tigersEye'"
+          id="tigers-eye-selected"
           class="selected"
         />
       </div>
     </div>
-
     <div class="color-div-area">
       <p class="color-div-label one-line-label">
         {{ $t("settings.colors.bronzite") }}
@@ -477,22 +478,45 @@
         />
       </div>
     </div>
+
     <div class="color-div-area">
       <p class="color-div-label one-line-label">
-        {{ $t("settings.colors.brick") }}
+        {{ $t("settings.colors.onyx") }}
       </p>
       <div
-        id="brick"
+        id="onyx"
         class="color-div"
         tabindex="0"
         @keydown.enter="
-          setBackgroundColor({ testing: $event.testing, color: 'brick' })
+          setBackgroundColor({ testing: $event.testing, color: 'onyx' })
         "
-        @click="setBackgroundColor({ testing: $event.testing, color: 'brick' })"
+        @click="setBackgroundColor({ testing: $event.testing, color: 'onyx' })"
       >
         <div
-          v-if="currentColor === 'brick'"
-          id="brick-selected"
+          v-if="currentColor === 'onyx'"
+          id="onyx-selected"
+          class="selected"
+        />
+      </div>
+    </div>
+    <div class="color-div-area">
+      <p class="color-div-label one-line-label">
+        {{ $t("settings.colors.obsidian") }}
+      </p>
+      <div
+        id="obsidian"
+        class="color-div"
+        tabindex="0"
+        @keydown.enter="
+          setBackgroundColor({ testing: $event.testing, color: 'obsidian' })
+        "
+        @click="
+          setBackgroundColor({ testing: $event.testing, color: 'obsidian' })
+        "
+      >
+        <div
+          v-if="currentColor === 'obsidian'"
+          id="obsidian-selected"
           class="selected"
         />
       </div>
@@ -756,16 +780,16 @@ export default {
       #0d0d0d
     );
   }
-  #onyx {
+  #tigers-eye {
     background: linear-gradient(
       to bottom right,
-      #8c8c8c,
-      #595959,
-      #3b3b40,
-      #0d0d0d
+      #734b02,
+      #f2c46d,
+      #d9a05b,
+      #a67458,
+      #8c5c4a
     );
   }
-
   #bronzite {
     background: linear-gradient(
       to bottom right,
@@ -775,14 +799,23 @@ export default {
       #592c22
     );
   }
-  #brick {
+
+  #onyx {
     background: linear-gradient(
       to bottom right,
-      #bf814b,
-      #8c4c27,
-      #a64f03,
-      #401e01,
-      #260f01
+      #8c8c8c,
+      #595959,
+      #3b3b40,
+      #0d0d0d
+    );
+  }
+  #obsidian {
+    background: linear-gradient(
+      to bottom right,
+      #3e1f6c,
+      #201736,
+      #100b16,
+      #020103
     );
   }
 }

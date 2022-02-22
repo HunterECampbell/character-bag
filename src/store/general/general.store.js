@@ -30,7 +30,7 @@ function initialState() {
       // WHITE
       granite: ["#D9D8D7", "#BFBFBD", "#403F3E", "#A6A29F"],
       moonstone: ["#F2F2F2", "#F2CCB6", "#A39FBF", "#6F618C", "#8C6983"],
-      // BLACK
+      // BROWN
       crystallizedLavaRock: [
         "#65498C",
         "#BFB965",
@@ -38,10 +38,11 @@ function initialState() {
         "#404040",
         "#0D0D0D",
       ],
-      onyx: ["#8C8C8C", "#595959", "#3B3B40", "#0D0D0D"],
-      // BROWN
+      tigersEye: ["#734B02", "#F2C46D", "#D9A05B", "#A67458", "#8C5C4A"],
       bronzite: ["#BF7E45", "#A66B49", "#8C5E4D", "#592C22"],
-      brick: ["#BF814B", "#8C4C27", "#A64F03", "#401E01", "#260F01"],
+      // BLACK
+      onyx: ["#8C8C8C", "#595959", "#3B3B40", "#0D0D0D"],
+      obsidian: ["#3E1F6C", "#201736", "#100B16", "#020103"],
     },
     currentColor: "",
     isLoading: false,
