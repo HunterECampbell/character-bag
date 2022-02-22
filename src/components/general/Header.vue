@@ -180,6 +180,7 @@ export default {
 
     #header-bag-logo-button {
       stroke: var(--primary-text-color);
+      stroke-width: 2px;
     }
   }
 
