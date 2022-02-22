@@ -38,7 +38,11 @@
           }"
           v-for="(generalTrait, index) in generalTraits.choices"
           :key="`general-trait-bonus-${index}`"
-          :title="`${generalTrait} ${$t(
+          :title="`${
+            generalTrait.value
+              ? $t(`racial_traits.${generalTrait.trait}`)
+              : $t(`racial_traits.${generalTrait.trait}.title`)
+          } ${$t(
             'character_creation.races.modal.buttons.titles.general_traits_bonus'
           )}`"
           @click="updateGeneralTraitsSelections(generalTrait)"

@@ -238,273 +238,273 @@ exports[`Bonus Selections Component Snapshot - Custom Race 1`] = `
       general_labels.your
       general_labels.racial_traits
     </h1>
-    <div class="bonus-item-area"><button id="general-trait-bonus-0" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+    <div class="bonus-item-area"><button id="general-trait-bonus-0" title="racial_traits.amphibious.title character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.amphibious.title
         </p>
         <p class="general-trait-description">
           racial_traits.amphibious.description
         </p>
-      </button><button id="general-trait-bonus-1" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+      </button><button id="general-trait-bonus-1" title="racial_traits.bite character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.bite
         </p>
         <p class="general-trait-value">
           1d6 + stats.abbreviated.strength
         </p>
-      </button><button id="general-trait-bonus-2" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+      </button><button id="general-trait-bonus-2" title="racial_traits.blindsider.title character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.blindsider.title
         </p>
         <p class="general-trait-description">
           racial_traits.blindsider.description
         </p>
-      </button><button id="general-trait-bonus-3" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+      </button><button id="general-trait-bonus-3" title="racial_traits.charge.title character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.charge.title
         </p>
         <p class="general-trait-description">
           racial_traits.charge.description
         </p>
-      </button><button id="general-trait-bonus-4" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+      </button><button id="general-trait-bonus-4" title="racial_traits.claws character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.claws
         </p>
         <p class="general-trait-value">
           1d4 + stats.abbreviated.strength
         </p>
-      </button><button id="general-trait-bonus-5" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+      </button><button id="general-trait-bonus-5" title="racial_traits.dark_vision character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.dark_vision
         </p>
         <p class="general-trait-value">
           12 general_labels.squares
         </p>
-      </button><button id="general-trait-bonus-6" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+      </button><button id="general-trait-bonus-6" title="racial_traits.earth_walk.title character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.earth_walk.title
         </p>
         <p class="general-trait-description">
           racial_traits.earth_walk.description
         </p>
-      </button><button id="general-trait-bonus-7" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+      </button><button id="general-trait-bonus-7" title="racial_traits.emissary_of_the_sea.title character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.emissary_of_the_sea.title
         </p>
         <p class="general-trait-description">
           racial_traits.emissary_of_the_sea.description
         </p>
-      </button><button id="general-trait-bonus-8" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+      </button><button id="general-trait-bonus-8" title="racial_traits.enchantment_resistant.title character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.enchantment_resistant.title
         </p>
         <p class="general-trait-description">
           racial_traits.enchantment_resistant.description
         </p>
-      </button><button id="general-trait-bonus-9" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+      </button><button id="general-trait-bonus-9" title="racial_traits.equine_build.title character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.equine_build.title
         </p>
         <p class="general-trait-description">
           racial_traits.equine_build.description
         </p>
-      </button><button id="general-trait-bonus-10" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+      </button><button id="general-trait-bonus-10" title="racial_traits.fey_ancestry.title character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.fey_ancestry.title
         </p>
         <p class="general-trait-description">
           racial_traits.fey_ancestry.description
         </p>
-      </button><button id="general-trait-bonus-11" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+      </button><button id="general-trait-bonus-11" title="racial_traits.fey.title character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.fey.title
         </p>
         <p class="general-trait-description">
           racial_traits.fey.description
         </p>
-      </button><button id="general-trait-bonus-12" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+      </button><button id="general-trait-bonus-12" title="racial_traits.flight character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.flight
         </p>
         <p class="general-trait-value">
           6 general_labels.squares
         </p>
-      </button><button id="general-trait-bonus-13" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+      </button><button id="general-trait-bonus-13" title="racial_traits.foresight.title character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.foresight.title
         </p>
         <p class="general-trait-description">
           racial_traits.foresight.description
         </p>
-      </button><button id="general-trait-bonus-14" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+      </button><button id="general-trait-bonus-14" title="racial_traits.fragile.title character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.fragile.title
         </p>
         <p class="general-trait-description">
           racial_traits.fragile.description
         </p>
-      </button><button id="general-trait-bonus-15" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+      </button><button id="general-trait-bonus-15" title="racial_traits.hooves character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.hooves
         </p>
         <p class="general-trait-value">
           1d4 + stats.abbreviated.strength
         </p>
-      </button><button id="general-trait-bonus-16" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+      </button><button id="general-trait-bonus-16" title="racial_traits.horns character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.horns
         </p>
         <p class="general-trait-value">
           1d6 + stats.abbreviated.strength
         </p>
-      </button><button id="general-trait-bonus-17" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+      </button><button id="general-trait-bonus-17" title="racial_traits.jumper.title character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.jumper.title
         </p>
         <p class="general-trait-description">
           racial_traits.jumper.description
         </p>
-      </button><button id="general-trait-bonus-18" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+      </button><button id="general-trait-bonus-18" title="racial_traits.labyrinth_sense.title character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.labyrinth_sense.title
         </p>
         <p class="general-trait-description">
           racial_traits.labyrinth_sense.description
         </p>
-      </button><button id="general-trait-bonus-19" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+      </button><button id="general-trait-bonus-19" title="racial_traits.long_limbed.title character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.long_limbed.title
         </p>
         <p class="general-trait-description">
           racial_traits.long_limbed.description
         </p>
-      </button><button id="general-trait-bonus-20" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+      </button><button id="general-trait-bonus-20" title="racial_traits.lucky.title character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.lucky.title
         </p>
         <p class="general-trait-description">
           racial_traits.lucky.description
         </p>
-      </button><button id="general-trait-bonus-21" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+      </button><button id="general-trait-bonus-21" title="racial_traits.lucky_footwork.title character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.lucky_footwork.title
         </p>
         <p class="general-trait-description">
           racial_traits.lucky_footwork.description
         </p>
-      </button><button id="general-trait-bonus-22" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+      </button><button id="general-trait-bonus-22" title="racial_traits.magic_sight.title character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.magic_sight.title
         </p>
         <p class="general-trait-description">
           racial_traits.magic_sight.description
         </p>
-      </button><button id="general-trait-bonus-23" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+      </button><button id="general-trait-bonus-23" title="racial_traits.martial_cooperation.title character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.martial_cooperation.title
         </p>
         <p class="general-trait-description">
           racial_traits.martial_cooperation.description
         </p>
-      </button><button id="general-trait-bonus-24" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+      </button><button id="general-trait-bonus-24" title="racial_traits.mighty_roar.title character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.mighty_roar.title
         </p>
         <p class="general-trait-description">
           racial_traits.mighty_roar.description
         </p>
-      </button><button id="general-trait-bonus-25" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+      </button><button id="general-trait-bonus-25" title="racial_traits.nimble_escape.title character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.nimble_escape.title
         </p>
         <p class="general-trait-description">
           racial_traits.nimble_escape.description
         </p>
-      </button><button id="general-trait-bonus-26" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+      </button><button id="general-trait-bonus-26" title="racial_traits.powerful_attacks.title character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.powerful_attacks.title
         </p>
         <p class="general-trait-description">
           racial_traits.powerful_attacks.description
         </p>
-      </button><button id="general-trait-bonus-27" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+      </button><button id="general-trait-bonus-27" title="racial_traits.powerful_build.title character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.powerful_build.title
         </p>
         <p class="general-trait-description">
           racial_traits.powerful_build.description
         </p>
-      </button><button id="general-trait-bonus-28" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+      </button><button id="general-trait-bonus-28" title="racial_traits.radiant_flux.title character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.radiant_flux.title
         </p>
         <p class="general-trait-description">
           racial_traits.radiant_flux.description
         </p>
-      </button><button id="general-trait-bonus-29" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+      </button><button id="general-trait-bonus-29" title="racial_traits.relentless_endurance.title character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.relentless_endurance.title
         </p>
         <p class="general-trait-description">
           racial_traits.relentless_endurance.description
         </p>
-      </button><button id="general-trait-bonus-30" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+      </button><button id="general-trait-bonus-30" title="racial_traits.savage_attacks.title character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.savage_attacks.title
         </p>
         <p class="general-trait-description">
           racial_traits.savage_attacks.description
         </p>
-      </button><button id="general-trait-bonus-31" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+      </button><button id="general-trait-bonus-31" title="racial_traits.shape_changer.title character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.shape_changer.title
         </p>
         <p class="general-trait-description">
           racial_traits.shape_changer.description
         </p>
-      </button><button id="general-trait-bonus-32" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+      </button><button id="general-trait-bonus-32" title="racial_traits.sunlight_sensitivity.title character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.sunlight_sensitivity.title
         </p>
         <p class="general-trait-description">
           racial_traits.sunlight_sensitivity.description
         </p>
-      </button><button id="general-trait-bonus-33" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+      </button><button id="general-trait-bonus-33" title="racial_traits.surprise_attack character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.surprise_attack
         </p>
         <p class="general-trait-value">
           +2d6
         </p>
-      </button><button id="general-trait-bonus-34" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+      </button><button id="general-trait-bonus-34" title="racial_traits.swim character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.swim
         </p>
         <p class="general-trait-value">
           6 general_labels.squares
         </p>
-      </button><button id="general-trait-bonus-35" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+      </button><button id="general-trait-bonus-35" title="racial_traits.tail_whip character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.tail_whip
         </p>
         <p class="general-trait-value">
           1d4 + stats.abbreviated.strength
         </p>
-      </button><button id="general-trait-bonus-36" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+      </button><button id="general-trait-bonus-36" title="racial_traits.talons character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.talons
         </p>
         <p class="general-trait-value">
           1d4 + stats.abbreviated.strength
         </p>
-      </button><button id="general-trait-bonus-37" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+      </button><button id="general-trait-bonus-37" title="racial_traits.trance.title character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.trance.title
         </p>
         <p class="general-trait-description">
           racial_traits.trance.description
         </p>
-      </button><button id="general-trait-bonus-38" title="[object Object] character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
+      </button><button id="general-trait-bonus-38" title="racial_traits.unending_breath.title character_creation.races.modal.buttons.titles.general_traits_bonus" class="bonus-item bonus-item-large card">
         <p class="general-trait-title">
           racial_traits.unending_breath.title
         </p>
