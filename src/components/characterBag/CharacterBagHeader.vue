@@ -81,6 +81,10 @@ export default {
       &:hover {
         background: var(--primary-color-lighter);
       }
+
+      #add-character-icon-button {
+        stroke: var(--primary-text-color);
+      }
     }
   }
 
@@ -95,6 +99,8 @@ export default {
         height: 28px;
         width: 28px;
         margin-right: 4px;
+        fill: var(--primary-text-color);
+        stroke: var(--primary-text-color);
       }
     }
   }
