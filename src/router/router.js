@@ -105,11 +105,11 @@ const router = new VueRouter({
 });
 
 router.beforeEach((to, from, next) => {
-  let isAuthenticated = localStorage.getItem("isSignedIn");
+  let loggedIn = localStorage.getItem("isSignedIn") === "true";
 
-  if ((!to.name || to.name === "Login") && isAuthenticated)
+  if ((!to.name || to.name === "Login") && loggedIn)
     next({ name: "CharacterBag" });
-  else if ((!to.name || to.name !== "Login") && !isAuthenticated)
+  else if ((!to.name || to.name !== "Login") && !loggedIn)
     next({ name: "Login" });
   else next();
 });

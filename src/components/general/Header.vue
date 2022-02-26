@@ -119,11 +119,11 @@ export default {
       if (this.showNavMenu) this.showNavMenu = false;
     },
     async logout() {
-      const auth2 = window?.gapi?.auth2?.getAuthInstance();
-      if (auth2) {
-        await auth2.signOut();
+      await this.$gapi.logout();
 
-        localStorage.setItem("isSignedIn", "");
+      localStorage.setItem("isSignedIn", await this.$gapi.isSignedIn());
+
+      if (localStorage.getItem("isSignedIn") === "false") {
         this.setUserData({});
         this.setBackgroundColor();
 
