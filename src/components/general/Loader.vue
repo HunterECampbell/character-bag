@@ -40,14 +40,12 @@ export default {
   align-items: center;
 
   .logo-loader {
-    transform: scale(2);
-    margin-bottom: 8px;
-
-    path {
-      transform: scale(0.9);
-      transform-origin: center;
-      animation: loader 5s infinite forwards;
-    }
+    stroke: white;
+    stroke-width: 1.5px;
+    height: 64px;
+    width: 64px;
+    transform-origin: center;
+    animation: loader 5s infinite forwards;
   }
 
   .loading-text {
