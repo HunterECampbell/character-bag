@@ -1135,11 +1135,9 @@ exports[`Bonus Selections Component Snapshot - Dragonborn 1`] = `
       1
       racial_traits.draconic_ancestry.label
     </h1>
-    <div class="bonus-item-area"><button id="general-bonus-0" title="undefined character_creation.races.modal.buttons.titles.general" class="general-bonus-item bonus-item card">
+    <div class="bonus-item-area"><button id="general-bonus-0" title="racial_traits.draconic_ancestry.black.title character_creation.races.modal.buttons.titles.general" class="general-bonus-item bonus-item card">
+        <p class="bonus-item-label-large">racial_traits.draconic_ancestry.black.title</p>
         <ul class="bonus-list">
-          <li class="bonus-item-list">
-            racial_traits.draconic_ancestry.black.title
-          </li>
           <li class="bonus-item-list">
             racial_traits.draconic_ancestry.black.value
           </li>
@@ -1147,11 +1145,9 @@ exports[`Bonus Selections Component Snapshot - Dragonborn 1`] = `
             1x6 damage_types.line
           </li>
         </ul>
-      </button><button id="general-bonus-1" title="undefined character_creation.races.modal.buttons.titles.general" class="general-bonus-item bonus-item card">
+      </button><button id="general-bonus-1" title="racial_traits.draconic_ancestry.blue.title character_creation.races.modal.buttons.titles.general" class="general-bonus-item bonus-item card">
+        <p class="bonus-item-label-large">racial_traits.draconic_ancestry.blue.title</p>
         <ul class="bonus-list">
-          <li class="bonus-item-list">
-            racial_traits.draconic_ancestry.blue.title
-          </li>
           <li class="bonus-item-list">
             racial_traits.draconic_ancestry.blue.value
           </li>
@@ -1159,11 +1155,9 @@ exports[`Bonus Selections Component Snapshot - Dragonborn 1`] = `
             1x6 damage_types.line
           </li>
         </ul>
-      </button><button id="general-bonus-2" title="undefined character_creation.races.modal.buttons.titles.general" class="general-bonus-item bonus-item card">
+      </button><button id="general-bonus-2" title="racial_traits.draconic_ancestry.brass.title character_creation.races.modal.buttons.titles.general" class="general-bonus-item bonus-item card">
+        <p class="bonus-item-label-large">racial_traits.draconic_ancestry.brass.title</p>
         <ul class="bonus-list">
-          <li class="bonus-item-list">
-            racial_traits.draconic_ancestry.brass.title
-          </li>
           <li class="bonus-item-list">
             racial_traits.draconic_ancestry.brass.value
           </li>
@@ -1171,11 +1165,9 @@ exports[`Bonus Selections Component Snapshot - Dragonborn 1`] = `
             1x6 damage_types.line
           </li>
         </ul>
-      </button><button id="general-bonus-3" title="undefined character_creation.races.modal.buttons.titles.general" class="general-bonus-item bonus-item card">
+      </button><button id="general-bonus-3" title="racial_traits.draconic_ancestry.bronze.title character_creation.races.modal.buttons.titles.general" class="general-bonus-item bonus-item card">
+        <p class="bonus-item-label-large">racial_traits.draconic_ancestry.bronze.title</p>
         <ul class="bonus-list">
-          <li class="bonus-item-list">
-            racial_traits.draconic_ancestry.bronze.title
-          </li>
           <li class="bonus-item-list">
             racial_traits.draconic_ancestry.bronze.value
           </li>
@@ -1183,11 +1175,9 @@ exports[`Bonus Selections Component Snapshot - Dragonborn 1`] = `
             1x6 damage_types.line
           </li>
         </ul>
-      </button><button id="general-bonus-4" title="undefined character_creation.races.modal.buttons.titles.general" class="general-bonus-item bonus-item card">
+      </button><button id="general-bonus-4" title="racial_traits.draconic_ancestry.copper.title character_creation.races.modal.buttons.titles.general" class="general-bonus-item bonus-item card">
+        <p class="bonus-item-label-large">racial_traits.draconic_ancestry.copper.title</p>
         <ul class="bonus-list">
-          <li class="bonus-item-list">
-            racial_traits.draconic_ancestry.copper.title
-          </li>
           <li class="bonus-item-list">
             racial_traits.draconic_ancestry.copper.value
           </li>
@@ -1195,11 +1185,9 @@ exports[`Bonus Selections Component Snapshot - Dragonborn 1`] = `
             1x6 damage_types.line
           </li>
         </ul>
-      </button><button id="general-bonus-5" title="undefined character_creation.races.modal.buttons.titles.general" class="general-bonus-item bonus-item card">
+      </button><button id="general-bonus-5" title="racial_traits.draconic_ancestry.gold.title character_creation.races.modal.buttons.titles.general" class="general-bonus-item bonus-item card">
+        <p class="bonus-item-label-large">racial_traits.draconic_ancestry.gold.title</p>
         <ul class="bonus-list">
-          <li class="bonus-item-list">
-            racial_traits.draconic_ancestry.gold.title
-          </li>
           <li class="bonus-item-list">
             racial_traits.draconic_ancestry.gold.value
           </li>
@@ -1207,11 +1195,9 @@ exports[`Bonus Selections Component Snapshot - Dragonborn 1`] = `
             3 damage_types.cone
           </li>
         </ul>
-      </button><button id="general-bonus-6" title="undefined character_creation.races.modal.buttons.titles.general" class="general-bonus-item bonus-item card">
+      </button><button id="general-bonus-6" title="racial_traits.draconic_ancestry.green.title character_creation.races.modal.buttons.titles.general" class="general-bonus-item bonus-item card">
+        <p class="bonus-item-label-large">racial_traits.draconic_ancestry.green.title</p>
         <ul class="bonus-list">
-          <li class="bonus-item-list">
-            racial_traits.draconic_ancestry.green.title
-          </li>
           <li class="bonus-item-list">
             racial_traits.draconic_ancestry.green.value
           </li>
@@ -1219,11 +1205,9 @@ exports[`Bonus Selections Component Snapshot - Dragonborn 1`] = `
             3 damage_types.cone
           </li>
         </ul>
-      </button><button id="general-bonus-7" title="undefined character_creation.races.modal.buttons.titles.general" class="general-bonus-item bonus-item card">
+      </button><button id="general-bonus-7" title="racial_traits.draconic_ancestry.red.title character_creation.races.modal.buttons.titles.general" class="general-bonus-item bonus-item card">
+        <p class="bonus-item-label-large">racial_traits.draconic_ancestry.red.title</p>
         <ul class="bonus-list">
-          <li class="bonus-item-list">
-            racial_traits.draconic_ancestry.red.title
-          </li>
           <li class="bonus-item-list">
             racial_traits.draconic_ancestry.red.value
           </li>
@@ -1231,11 +1215,9 @@ exports[`Bonus Selections Component Snapshot - Dragonborn 1`] = `
             3 damage_types.cone
           </li>
         </ul>
-      </button><button id="general-bonus-8" title="undefined character_creation.races.modal.buttons.titles.general" class="general-bonus-item bonus-item card">
+      </button><button id="general-bonus-8" title="racial_traits.draconic_ancestry.silver.title character_creation.races.modal.buttons.titles.general" class="general-bonus-item bonus-item card">
+        <p class="bonus-item-label-large">racial_traits.draconic_ancestry.silver.title</p>
         <ul class="bonus-list">
-          <li class="bonus-item-list">
-            racial_traits.draconic_ancestry.silver.title
-          </li>
           <li class="bonus-item-list">
             racial_traits.draconic_ancestry.silver.value
           </li>
@@ -1243,11 +1225,9 @@ exports[`Bonus Selections Component Snapshot - Dragonborn 1`] = `
             3 damage_types.cone
           </li>
         </ul>
-      </button><button id="general-bonus-9" title="undefined character_creation.races.modal.buttons.titles.general" class="general-bonus-item bonus-item card">
+      </button><button id="general-bonus-9" title="racial_traits.draconic_ancestry.white.title character_creation.races.modal.buttons.titles.general" class="general-bonus-item bonus-item card">
+        <p class="bonus-item-label-large">racial_traits.draconic_ancestry.white.title</p>
         <ul class="bonus-list">
-          <li class="bonus-item-list">
-            racial_traits.draconic_ancestry.white.title
-          </li>
           <li class="bonus-item-list">
             racial_traits.draconic_ancestry.white.value
           </li>

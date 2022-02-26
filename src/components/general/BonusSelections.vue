@@ -463,17 +463,16 @@
           "
           @click="updateGeneralSelections(choice)"
         >
-          <ul v-if="general.displayType === 'list'" class="bonus-list">
-            <li class="bonus-item-list" v-for="item in choice" :key="item">
-              {{ item }}
+          <p class="bonus-item-label-large">{{ choice.title }}</p>
+          <ul class="bonus-list">
+            <li
+              class="bonus-item-list"
+              v-for="(value, index) in choice.values"
+              :key="index"
+            >
+              {{ value }}
             </li>
           </ul>
-          <span
-            v-else-if="general.displayType === 'string'"
-            class="bonus-item-label"
-          >
-            {{ choice }}
-          </span>
         </button>
       </div>
     </div>
@@ -1172,6 +1171,12 @@ export default {
       text-align: center;
       font-size: 18px;
     }
+
+    .bonus-item-label-large {
+      text-align: center;
+      font-size: 24px;
+      margin: 0;
+    }
   }
   .selected {
     border: solid 4px var(--secondary-color);
@@ -1243,6 +1248,7 @@ export default {
   .general-bonus-item {
     height: 200px;
     width: 200px;
+    justify-content: flex-start;
 
     .bonus-list {
       padding-left: 16px;
