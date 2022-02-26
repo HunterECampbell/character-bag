@@ -35,29 +35,6 @@ axios.interceptors.request.use((config) => {
   return updatedConfig;
 });
 
-// Check if user is already authenticated
-// store.state.general.isLoading = true;
-// Vue.GoogleAuth.then(async (auth2) => {
-//   const userInfo = auth2.currentUser.get();
-
-//   if (userInfo.su && userInfo.vc) {
-//     let payload = {
-//       email: userInfo.su.ev,
-//       username: userInfo.su.qf,
-//     };
-
-//     const userUUID = await store.dispatch("users/submitUser", payload);
-
-//     payload.uuid = userUUID;
-//     payload.token = userInfo.vc.id_token;
-//     localStorage.setItem("isSignedIn", true);
-
-//     store.commit("users/setUserData", payload);
-//   } else store.commit("users/setUserData", {});
-
-//   store.state.general.isLoading = false;
-// });
-
 new Vue({
   router,
   store,

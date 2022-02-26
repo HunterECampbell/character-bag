@@ -15,10 +15,17 @@
             :title="$t('login.buttons.titles.sign_in')"
             @click="signIn"
           >
-            <mdicon name="google" />
-            <span class="button-span-text">{{
-              $t("login.buttons.sign_in")
-            }}</span>
+            <!-- <mdicon name="google" /> -->
+            <img
+              id="google-icon"
+              src="@/assets/icons/GeneralIcons/GoogleIcon.png"
+              height="24px"
+              width="24px"
+              alt="Google Icon"
+            />
+            <div class="button-span-text">
+              {{ $t("login.buttons.sign_in") }}
+            </div>
           </button>
         </div>
       </section>
@@ -117,9 +124,15 @@ export default {
 
       #google-sign-in-button {
         margin: 0 auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
 
-        .button-span-text {
-          margin-left: 16px;
+        #google-icon {
+          border-radius: 50%;
+          background: var(--secondary-color);
+          padding: 8px;
+          margin-right: 24px;
         }
 
         svg {
