@@ -31,12 +31,38 @@ export default {
       "showAlertSuccess",
     ]),
   },
-  created() {
+  async created() {
+    this.setIsLoading(true);
+
     window.addEventListener("resize", this.updateBackground);
     this.setBackgroundColor();
+
+    const user = await this.$gapi.getCurrentUser();
+    const [userInfo, authData] = await Promise.all([
+      user.getBasicProfile(),
+      user.getAuthResponse(),
+    ]);
+
+    if (userInfo && Object.entries(authData).length > 0) {
+      const [username, email, token] = await Promise.all([
+        userInfo.getGivenName(),
+        userInfo.getEmail(),
+        authData.id_token,
+      ]);
+
+      let payload = {
+        username,
+        email,
+        token,
+      };
+      this.setUserData(payload);
+    } else this.setUserData({});
+
+    this.setIsLoading(false);
   },
   methods: {
-    ...mapMutations("general", ["setBackgroundColor"]),
+    ...mapMutations("general", ["setBackgroundColor", "setIsLoading"]),
+    ...mapMutations("users", ["setUserData"]),
     updateBackground() {
       this.setBackgroundColor({ color: this.currentColor });
     },

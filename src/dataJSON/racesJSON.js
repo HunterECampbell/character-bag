@@ -255,58 +255,77 @@ const races = [
     bonuses: {
       general: {
         label: i18n.t("racial_traits.draconic_ancestry.label"),
-        displayType: "list",
         choices: [
-          [
-            i18n.t("racial_traits.draconic_ancestry.black.title"),
-            i18n.t("racial_traits.draconic_ancestry.black.value"),
-            `1x6 ${i18n.t("damage_types.line")}`,
-          ],
-          [
-            i18n.t("racial_traits.draconic_ancestry.blue.title"),
-            i18n.t("racial_traits.draconic_ancestry.blue.value"),
-            `1x6 ${i18n.t("damage_types.line")}`,
-          ],
-          [
-            i18n.t("racial_traits.draconic_ancestry.brass.title"),
-            i18n.t("racial_traits.draconic_ancestry.brass.value"),
-            `1x6 ${i18n.t("damage_types.line")}`,
-          ],
-          [
-            i18n.t("racial_traits.draconic_ancestry.bronze.title"),
-            i18n.t("racial_traits.draconic_ancestry.bronze.value"),
-            `1x6 ${i18n.t("damage_types.line")}`,
-          ],
-          [
-            i18n.t("racial_traits.draconic_ancestry.copper.title"),
-            i18n.t("racial_traits.draconic_ancestry.copper.value"),
-            `1x6 ${i18n.t("damage_types.line")}`,
-          ],
-          [
-            i18n.t("racial_traits.draconic_ancestry.gold.title"),
-            i18n.t("racial_traits.draconic_ancestry.gold.value"),
-            `3 ${i18n.t("damage_types.cone")}`,
-          ],
-          [
-            i18n.t("racial_traits.draconic_ancestry.green.title"),
-            i18n.t("racial_traits.draconic_ancestry.green.value"),
-            `3 ${i18n.t("damage_types.cone")}`,
-          ],
-          [
-            i18n.t("racial_traits.draconic_ancestry.red.title"),
-            i18n.t("racial_traits.draconic_ancestry.red.value"),
-            `3 ${i18n.t("damage_types.cone")}`,
-          ],
-          [
-            i18n.t("racial_traits.draconic_ancestry.silver.title"),
-            i18n.t("racial_traits.draconic_ancestry.silver.value"),
-            `3 ${i18n.t("damage_types.cone")}`,
-          ],
-          [
-            i18n.t("racial_traits.draconic_ancestry.white.title"),
-            i18n.t("racial_traits.draconic_ancestry.white.value"),
-            `3 ${i18n.t("damage_types.cone")}`,
-          ],
+          {
+            title: i18n.t("racial_traits.draconic_ancestry.black.title"),
+            values: [
+              i18n.t("racial_traits.draconic_ancestry.black.value"),
+              `1x6 ${i18n.t("damage_types.line")}`,
+            ],
+          },
+          {
+            title: i18n.t("racial_traits.draconic_ancestry.blue.title"),
+            values: [
+              i18n.t("racial_traits.draconic_ancestry.blue.value"),
+              `1x6 ${i18n.t("damage_types.line")}`,
+            ],
+          },
+          {
+            title: i18n.t("racial_traits.draconic_ancestry.brass.title"),
+            values: [
+              i18n.t("racial_traits.draconic_ancestry.brass.value"),
+              `1x6 ${i18n.t("damage_types.line")}`,
+            ],
+          },
+          {
+            title: i18n.t("racial_traits.draconic_ancestry.bronze.title"),
+            values: [
+              i18n.t("racial_traits.draconic_ancestry.bronze.value"),
+              `1x6 ${i18n.t("damage_types.line")}`,
+            ],
+          },
+          {
+            title: i18n.t("racial_traits.draconic_ancestry.copper.title"),
+            values: [
+              i18n.t("racial_traits.draconic_ancestry.copper.value"),
+              `1x6 ${i18n.t("damage_types.line")}`,
+            ],
+          },
+          {
+            title: i18n.t("racial_traits.draconic_ancestry.gold.title"),
+            values: [
+              i18n.t("racial_traits.draconic_ancestry.gold.value"),
+              `3 ${i18n.t("damage_types.cone")}`,
+            ],
+          },
+          {
+            title: i18n.t("racial_traits.draconic_ancestry.green.title"),
+            values: [
+              i18n.t("racial_traits.draconic_ancestry.green.value"),
+              `3 ${i18n.t("damage_types.cone")}`,
+            ],
+          },
+          {
+            title: i18n.t("racial_traits.draconic_ancestry.red.title"),
+            values: [
+              i18n.t("racial_traits.draconic_ancestry.red.value"),
+              `3 ${i18n.t("damage_types.cone")}`,
+            ],
+          },
+          {
+            title: i18n.t("racial_traits.draconic_ancestry.silver.title"),
+            values: [
+              i18n.t("racial_traits.draconic_ancestry.silver.value"),
+              `3 ${i18n.t("damage_types.cone")}`,
+            ],
+          },
+          {
+            title: i18n.t("racial_traits.draconic_ancestry.white.title"),
+            values: [
+              i18n.t("racial_traits.draconic_ancestry.white.value"),
+              `3 ${i18n.t("damage_types.cone")}`,
+            ],
+          },
         ],
         amount: 1,
         selected: [],

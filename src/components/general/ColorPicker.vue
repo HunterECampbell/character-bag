@@ -275,6 +275,28 @@
 
     <div class="color-div-area">
       <p class="color-div-label one-line-label">
+        {{ $t("settings.colors.moonstone") }}
+      </p>
+      <div
+        id="moonstone"
+        class="color-div"
+        tabindex="0"
+        @keydown.enter="
+          setBackgroundColor({ testing: $event.testing, color: 'moonstone' })
+        "
+        @click="
+          setBackgroundColor({ testing: $event.testing, color: 'moonstone' })
+        "
+      >
+        <div
+          v-if="currentColor === 'moonstone'"
+          id="moonstone-selected"
+          class="selected"
+        />
+      </div>
+    </div>
+    <div class="color-div-area">
+      <p class="color-div-label one-line-label">
         {{ $t("settings.colors.amethyst") }}
       </p>
       <div
@@ -362,51 +384,6 @@
     </div>
 
     <div class="color-div-area">
-      <p class="color-div-label one-line-label">
-        {{ $t("settings.colors.granite") }}
-      </p>
-      <div
-        id="granite"
-        class="color-div"
-        tabindex="0"
-        @keydown.enter="
-          setBackgroundColor({ testing: $event.testing, color: 'granite' })
-        "
-        @click="
-          setBackgroundColor({ testing: $event.testing, color: 'granite' })
-        "
-      >
-        <div
-          v-if="currentColor === 'granite'"
-          id="granite-selected"
-          class="selected"
-        />
-      </div>
-    </div>
-    <div class="color-div-area">
-      <p class="color-div-label one-line-label">
-        {{ $t("settings.colors.moonstone") }}
-      </p>
-      <div
-        id="moonstone"
-        class="color-div"
-        tabindex="0"
-        @keydown.enter="
-          setBackgroundColor({ testing: $event.testing, color: 'moonstone' })
-        "
-        @click="
-          setBackgroundColor({ testing: $event.testing, color: 'moonstone' })
-        "
-      >
-        <div
-          v-if="currentColor === 'moonstone'"
-          id="moonstone-selected"
-          class="selected"
-        />
-      </div>
-    </div>
-
-    <div class="color-div-area">
       <p class="color-div-label">
         {{ $t("settings.colors.crystallized_lava_rock") }}
       </p>
@@ -436,25 +413,26 @@
     </div>
     <div class="color-div-area">
       <p class="color-div-label one-line-label">
-        {{ $t("settings.colors.onyx") }}
+        {{ $t("settings.colors.tigers_eye") }}
       </p>
       <div
-        id="onyx"
+        id="tigers-eye"
         class="color-div"
         tabindex="0"
         @keydown.enter="
-          setBackgroundColor({ testing: $event.testing, color: 'onyx' })
+          setBackgroundColor({ testing: $event.testing, color: 'tigersEye' })
         "
-        @click="setBackgroundColor({ testing: $event.testing, color: 'onyx' })"
+        @click="
+          setBackgroundColor({ testing: $event.testing, color: 'tigersEye' })
+        "
       >
         <div
-          v-if="currentColor === 'onyx'"
-          id="onyx-selected"
+          v-if="currentColor === 'tigersEye'"
+          id="tigers-eye-selected"
           class="selected"
         />
       </div>
     </div>
-
     <div class="color-div-area">
       <p class="color-div-label one-line-label">
         {{ $t("settings.colors.bronzite") }}
@@ -477,22 +455,90 @@
         />
       </div>
     </div>
+
     <div class="color-div-area">
       <p class="color-div-label one-line-label">
-        {{ $t("settings.colors.brick") }}
+        {{ $t("settings.colors.cacholong") }}
       </p>
       <div
-        id="brick"
+        id="cacholong"
         class="color-div"
         tabindex="0"
         @keydown.enter="
-          setBackgroundColor({ testing: $event.testing, color: 'brick' })
+          setBackgroundColor({ testing: $event.testing, color: 'cacholong' })
         "
-        @click="setBackgroundColor({ testing: $event.testing, color: 'brick' })"
+        @click="
+          setBackgroundColor({ testing: $event.testing, color: 'cacholong' })
+        "
       >
         <div
-          v-if="currentColor === 'brick'"
-          id="brick-selected"
+          v-if="currentColor === 'cacholong'"
+          id="cacholong-selected"
+          class="selected"
+        />
+      </div>
+    </div>
+    <div class="color-div-area">
+      <p class="color-div-label one-line-label">
+        {{ $t("settings.colors.cabochon") }}
+      </p>
+      <div
+        id="cabochon"
+        class="color-div"
+        tabindex="0"
+        @keydown.enter="
+          setBackgroundColor({ testing: $event.testing, color: 'cabochon' })
+        "
+        @click="
+          setBackgroundColor({ testing: $event.testing, color: 'cabochon' })
+        "
+      >
+        <div
+          v-if="currentColor === 'cabochon'"
+          id="cabochon-selected"
+          class="selected"
+        />
+      </div>
+    </div>
+
+    <div class="color-div-area">
+      <p class="color-div-label one-line-label">
+        {{ $t("settings.colors.onyx") }}
+      </p>
+      <div
+        id="onyx"
+        class="color-div"
+        tabindex="0"
+        @keydown.enter="
+          setBackgroundColor({ testing: $event.testing, color: 'onyx' })
+        "
+        @click="setBackgroundColor({ testing: $event.testing, color: 'onyx' })"
+      >
+        <div
+          v-if="currentColor === 'onyx'"
+          id="onyx-selected"
+          class="selected"
+        />
+      </div>
+    </div>
+    <div class="color-div-area">
+      <p class="color-div-label one-line-label">
+        {{ $t("settings.colors.obsidian") }}
+      </p>
+      <div
+        id="obsidian"
+        class="color-div"
+        tabindex="0"
+        @keydown.enter="
+          setBackgroundColor({ testing: $event.testing, color: 'obsidian' })
+        "
+        @click="
+          setBackgroundColor({ testing: $event.testing, color: 'obsidian' })
+        "
+      >
+        <div
+          v-if="currentColor === 'obsidian'"
+          id="obsidian-selected"
           class="selected"
         />
       </div>
@@ -685,6 +731,16 @@ export default {
     );
   }
 
+  #moonstone {
+    background: linear-gradient(
+      to bottom right,
+      #f2f2f2,
+      #f2ccb6,
+      #a39fbf,
+      #6f618c,
+      #8c6983
+    );
+  }
   #amethyst {
     background: linear-gradient(
       to bottom right,
@@ -726,26 +782,6 @@ export default {
     );
   }
 
-  #granite {
-    background: linear-gradient(
-      to bottom right,
-      #d9d8d7,
-      #bfbfbd,
-      #403f3e,
-      #a6a29f
-    );
-  }
-  #moonstone {
-    background: linear-gradient(
-      to bottom right,
-      #f2f2f2,
-      #f2ccb6,
-      #a39fbf,
-      #6f618c,
-      #8c6983
-    );
-  }
-
   #crystallized-lava-rock {
     background: linear-gradient(
       to bottom right,
@@ -756,16 +792,19 @@ export default {
       #0d0d0d
     );
   }
-  #onyx {
+  #tigers-eye {
     background: linear-gradient(
       to bottom right,
-      #8c8c8c,
-      #595959,
-      #3b3b40,
-      #0d0d0d
+      #734b02,
+      #040002,
+      #f2c46d,
+      #3d1309,
+      #d9a05b,
+      #a67458,
+      #d9d9d9,
+      #8c5c4a
     );
   }
-
   #bronzite {
     background: linear-gradient(
       to bottom right,
@@ -775,14 +814,38 @@ export default {
       #592c22
     );
   }
-  #brick {
+
+  #cacholong {
     background: linear-gradient(
       to bottom right,
-      #bf814b,
-      #8c4c27,
-      #a64f03,
-      #401e01,
-      #260f01
+      #bfbc8e,
+      #bfbfbf,
+      #a69f94,
+      #f2f2f2,
+      #595959
+    );
+  }
+  #cabochon {
+    background: linear-gradient(
+      to bottom right,
+      #becac0,
+      #5c6568,
+      #e8e6da,
+      #798c89,
+      #384043
+    );
+  }
+
+  #onyx {
+    background: linear-gradient(to bottom right, #364959, #171f26, #070b0d);
+  }
+  #obsidian {
+    background: linear-gradient(
+      to bottom right,
+      #3e1f6c,
+      #201736,
+      #100b16,
+      #020103
     );
   }
 }

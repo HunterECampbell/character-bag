@@ -8,14 +8,25 @@
           <h1 class="card-header">{{ $t("login.header") }}</h1>
           <p class="subheader">{{ $t("login.subheader") }}</p>
           <BagLoginIcon id="bag-login-icon" />
-          <GoogleLogin
-            class="g-signin2"
-            :onSuccess="onSignIn"
-            :onFailure="onFailure"
-            :params="googleAuthParams"
-            :title="$t('login.buttons.titles.login')"
-            :renderParams="googleRenderParams"
-          />
+          <button
+            id="google-sign-in-button"
+            class="primary-button"
+            type="button"
+            :title="$t('login.buttons.titles.sign_in')"
+            @click="signIn"
+          >
+            <!-- <mdicon name="google" /> -->
+            <img
+              id="google-icon"
+              src="@/assets/icons/GeneralIcons/GoogleIcon.png"
+              height="24px"
+              width="24px"
+              alt="Google Icon"
+            />
+            <div class="button-span-text">
+              {{ $t("login.buttons.sign_in") }}
+            </div>
+          </button>
         </div>
       </section>
     </div>
@@ -24,13 +35,11 @@
 
 <script>
 import { mapActions, mapGetters, mapMutations } from "vuex";
-import GoogleLogin from "vue-google-login";
 import Loader from "@/components/general/Loader.vue";
 
 export default {
   name: "Login",
   components: {
-    GoogleLogin,
     Loader,
   },
   data() {
@@ -54,26 +63,33 @@ export default {
     onFailure() {
       this.showAlertError(this.$t("login.login_error"));
     },
-    async onSignIn(googleUser) {
+    async signIn() {
+      const loginData = await this.$gapi.login();
+      const authData = await loginData.currentUser.getAuthResponse();
+
       this.setIsLoading(true);
-      // TODO: Fix is loading if something fails
-      googleUser.getBasicProfile();
-      // TODO: Fix retrieving user profile because these values change
-      if (googleUser.Du && googleUser.wc) {
+
+      localStorage.setItem("isSignedIn", loginData.currentUser.isSignedIn());
+      if (localStorage.getItem("isSignedIn")) {
+        const user = await this.$gapi.getCurrentUser();
+        const userInfo = await user.getBasicProfile();
+
+        const [username, email, token] = await Promise.all([
+          userInfo.getGivenName(),
+          userInfo.getEmail(),
+          authData.id_token,
+        ]);
+
         let payload = {
-          username: googleUser.Du.qf,
-          email: googleUser.Du.ev,
+          username,
+          email,
+          token,
         };
-
-        const userUUID = await this.submitUser(payload);
-
-        payload.uuid = userUUID;
-        payload.token = googleUser.wc.id_token;
-        localStorage.setItem("isSignedIn", true);
-
         this.setUserData(payload);
         this.$router.push({ name: "CharacterBag" });
       }
+
+      this.setIsLoading(false);
     },
   },
 };
@@ -106,29 +122,21 @@ export default {
         margin: 32px auto;
       }
 
-      .g-signin2 {
+      #google-sign-in-button {
+        margin: 0 auto;
         display: flex;
         justify-content: center;
+        align-items: center;
 
-        .abcRioButton {
-          margin: 0 auto;
-          border-radius: 8px !important;
-
-          &:hover {
-            box-shadow: none;
-            background: blue;
-          }
+        #google-icon {
+          border-radius: 50%;
+          background: var(--secondary-color);
+          padding: 8px;
+          margin-right: 24px;
         }
 
-        .abcRioButtonContents {
-          font-size: 18px !important;
-
-          span:first-child {
-            display: inline !important;
-          }
-          span:nth-child(2) {
-            display: none;
-          }
+        svg {
+          margin-top: -2px;
         }
       }
     }

@@ -100,6 +100,14 @@ exports[`Color Picker Page Snapshot - Color Picker - Agate Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
+      settings.colors.moonstone
+    </p>
+    <div id="moonstone" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
       settings.colors.amethyst
     </p>
     <div id="amethyst" tabindex="0" class="color-div">
@@ -129,22 +137,6 @@ exports[`Color Picker Page Snapshot - Color Picker - Agate Selection 1`] = `
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.granite
-    </p>
-    <div id="granite" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.moonstone
-    </p>
-    <div id="moonstone" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
     <p class="color-div-label">
       settings.colors.crystallized_lava_rock
     </p>
@@ -154,9 +146,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Agate Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.onyx
+      settings.colors.tigers_eye
     </p>
-    <div id="onyx" tabindex="0" class="color-div">
+    <div id="tigers-eye" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -170,9 +162,33 @@ exports[`Color Picker Page Snapshot - Color Picker - Agate Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.brick
+      settings.colors.cacholong
     </p>
-    <div id="brick" tabindex="0" class="color-div">
+    <div id="cacholong" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.cabochon
+    </p>
+    <div id="cabochon" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.onyx
+    </p>
+    <div id="onyx" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.obsidian
+    </p>
+    <div id="obsidian" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -279,6 +295,14 @@ exports[`Color Picker Page Snapshot - Color Picker - Alexandrite Selection 1`] =
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
+      settings.colors.moonstone
+    </p>
+    <div id="moonstone" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
       settings.colors.amethyst
     </p>
     <div id="amethyst" tabindex="0" class="color-div">
@@ -308,22 +332,6 @@ exports[`Color Picker Page Snapshot - Color Picker - Alexandrite Selection 1`] =
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.granite
-    </p>
-    <div id="granite" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.moonstone
-    </p>
-    <div id="moonstone" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
     <p class="color-div-label">
       settings.colors.crystallized_lava_rock
     </p>
@@ -333,9 +341,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Alexandrite Selection 1`] =
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.onyx
+      settings.colors.tigers_eye
     </p>
-    <div id="onyx" tabindex="0" class="color-div">
+    <div id="tigers-eye" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -349,9 +357,33 @@ exports[`Color Picker Page Snapshot - Color Picker - Alexandrite Selection 1`] =
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.brick
+      settings.colors.cacholong
     </p>
-    <div id="brick" tabindex="0" class="color-div">
+    <div id="cacholong" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.cabochon
+    </p>
+    <div id="cabochon" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.onyx
+    </p>
+    <div id="onyx" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.obsidian
+    </p>
+    <div id="obsidian" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -458,6 +490,14 @@ exports[`Color Picker Page Snapshot - Color Picker - Amber Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
+      settings.colors.moonstone
+    </p>
+    <div id="moonstone" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
       settings.colors.amethyst
     </p>
     <div id="amethyst" tabindex="0" class="color-div">
@@ -487,22 +527,6 @@ exports[`Color Picker Page Snapshot - Color Picker - Amber Selection 1`] = `
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.granite
-    </p>
-    <div id="granite" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.moonstone
-    </p>
-    <div id="moonstone" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
     <p class="color-div-label">
       settings.colors.crystallized_lava_rock
     </p>
@@ -512,9 +536,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Amber Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.onyx
+      settings.colors.tigers_eye
     </p>
-    <div id="onyx" tabindex="0" class="color-div">
+    <div id="tigers-eye" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -528,9 +552,33 @@ exports[`Color Picker Page Snapshot - Color Picker - Amber Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.brick
+      settings.colors.cacholong
     </p>
-    <div id="brick" tabindex="0" class="color-div">
+    <div id="cacholong" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.cabochon
+    </p>
+    <div id="cabochon" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.onyx
+    </p>
+    <div id="onyx" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.obsidian
+    </p>
+    <div id="obsidian" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -637,6 +685,14 @@ exports[`Color Picker Page Snapshot - Color Picker - Amethyst Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
+      settings.colors.moonstone
+    </p>
+    <div id="moonstone" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
       settings.colors.amethyst
     </p>
     <div id="amethyst" tabindex="0" class="color-div">
@@ -666,22 +722,6 @@ exports[`Color Picker Page Snapshot - Color Picker - Amethyst Selection 1`] = `
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.granite
-    </p>
-    <div id="granite" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.moonstone
-    </p>
-    <div id="moonstone" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
     <p class="color-div-label">
       settings.colors.crystallized_lava_rock
     </p>
@@ -691,9 +731,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Amethyst Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.onyx
+      settings.colors.tigers_eye
     </p>
-    <div id="onyx" tabindex="0" class="color-div">
+    <div id="tigers-eye" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -707,9 +747,33 @@ exports[`Color Picker Page Snapshot - Color Picker - Amethyst Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.brick
+      settings.colors.cacholong
     </p>
-    <div id="brick" tabindex="0" class="color-div">
+    <div id="cacholong" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.cabochon
+    </p>
+    <div id="cabochon" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.onyx
+    </p>
+    <div id="onyx" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.obsidian
+    </p>
+    <div id="obsidian" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -816,180 +880,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Blue Topaz Selection 1`] = 
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.amethyst
-    </p>
-    <div id="amethyst" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.alexandrite
-    </p>
-    <div id="alexandrite" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label">settings.colors.rose_quartz</p>
-    <div id="rose-quartz" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.tourmaline
-    </p>
-    <div id="tourmaline" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.granite
-    </p>
-    <div id="granite" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
       settings.colors.moonstone
     </p>
     <div id="moonstone" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label">
-      settings.colors.crystallized_lava_rock
-    </p>
-    <div id="crystallized-lava-rock" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.onyx
-    </p>
-    <div id="onyx" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.bronzite
-    </p>
-    <div id="bronzite" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.brick
-    </p>
-    <div id="brick" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-</section>
-`;
-
-exports[`Color Picker Page Snapshot - Color Picker - Brick Selection 1`] = `
-<section class="color-picker-component">
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.jasper
-    </p>
-    <div id="jasper" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.ruby
-    </p>
-    <div id="ruby" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.amber
-    </p>
-    <div id="amber" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.carnelian
-    </p>
-    <div id="carnelian" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label">
-      settings.colors.dissonant_diamond
-    </p>
-    <div id="dissonant-diamond" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.agate
-    </p>
-    <div id="agate" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label">
-      settings.colors.citrine_amethyst
-    </p>
-    <div id="citrine-amethyst" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.emerald
-    </p>
-    <div id="emerald" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.opal
-    </p>
-    <div id="opal" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.blue_topaz
-    </p>
-    <div id="blue-topaz" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.lapis_lazuli
-    </p>
-    <div id="lapis-lazuli" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.sapphire
-    </p>
-    <div id="sapphire" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -1024,22 +917,6 @@ exports[`Color Picker Page Snapshot - Color Picker - Brick Selection 1`] = `
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.granite
-    </p>
-    <div id="granite" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.moonstone
-    </p>
-    <div id="moonstone" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
     <p class="color-div-label">
       settings.colors.crystallized_lava_rock
     </p>
@@ -1049,9 +926,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Brick Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.onyx
+      settings.colors.tigers_eye
     </p>
-    <div id="onyx" tabindex="0" class="color-div">
+    <div id="tigers-eye" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -1065,10 +942,34 @@ exports[`Color Picker Page Snapshot - Color Picker - Brick Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.brick
+      settings.colors.cacholong
     </p>
-    <div id="brick" tabindex="0" class="color-div">
-      <div id="brick-selected" class="selected"></div>
+    <div id="cacholong" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.cabochon
+    </p>
+    <div id="cabochon" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.onyx
+    </p>
+    <div id="onyx" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.obsidian
+    </p>
+    <div id="obsidian" tabindex="0" class="color-div">
+      <!---->
     </div>
   </div>
 </section>
@@ -1174,6 +1075,14 @@ exports[`Color Picker Page Snapshot - Color Picker - Bronzite Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
+      settings.colors.moonstone
+    </p>
+    <div id="moonstone" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
       settings.colors.amethyst
     </p>
     <div id="amethyst" tabindex="0" class="color-div">
@@ -1203,22 +1112,6 @@ exports[`Color Picker Page Snapshot - Color Picker - Bronzite Selection 1`] = `
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.granite
-    </p>
-    <div id="granite" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.moonstone
-    </p>
-    <div id="moonstone" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
     <p class="color-div-label">
       settings.colors.crystallized_lava_rock
     </p>
@@ -1228,9 +1121,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Bronzite Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.onyx
+      settings.colors.tigers_eye
     </p>
-    <div id="onyx" tabindex="0" class="color-div">
+    <div id="tigers-eye" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -1244,9 +1137,423 @@ exports[`Color Picker Page Snapshot - Color Picker - Bronzite Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.brick
+      settings.colors.cacholong
     </p>
-    <div id="brick" tabindex="0" class="color-div">
+    <div id="cacholong" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.cabochon
+    </p>
+    <div id="cabochon" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.onyx
+    </p>
+    <div id="onyx" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.obsidian
+    </p>
+    <div id="obsidian" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+</section>
+`;
+
+exports[`Color Picker Page Snapshot - Color Picker - Cabochon Selection 1`] = `
+<section class="color-picker-component">
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.jasper
+    </p>
+    <div id="jasper" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.ruby
+    </p>
+    <div id="ruby" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.amber
+    </p>
+    <div id="amber" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.carnelian
+    </p>
+    <div id="carnelian" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label">
+      settings.colors.dissonant_diamond
+    </p>
+    <div id="dissonant-diamond" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.agate
+    </p>
+    <div id="agate" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label">
+      settings.colors.citrine_amethyst
+    </p>
+    <div id="citrine-amethyst" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.emerald
+    </p>
+    <div id="emerald" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.opal
+    </p>
+    <div id="opal" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.blue_topaz
+    </p>
+    <div id="blue-topaz" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.lapis_lazuli
+    </p>
+    <div id="lapis-lazuli" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.sapphire
+    </p>
+    <div id="sapphire" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.moonstone
+    </p>
+    <div id="moonstone" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.amethyst
+    </p>
+    <div id="amethyst" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.alexandrite
+    </p>
+    <div id="alexandrite" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label">settings.colors.rose_quartz</p>
+    <div id="rose-quartz" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.tourmaline
+    </p>
+    <div id="tourmaline" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label">
+      settings.colors.crystallized_lava_rock
+    </p>
+    <div id="crystallized-lava-rock" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.tigers_eye
+    </p>
+    <div id="tigers-eye" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.bronzite
+    </p>
+    <div id="bronzite" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.cacholong
+    </p>
+    <div id="cacholong" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.cabochon
+    </p>
+    <div id="cabochon" tabindex="0" class="color-div">
+      <div id="cabochon-selected" class="selected"></div>
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.onyx
+    </p>
+    <div id="onyx" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.obsidian
+    </p>
+    <div id="obsidian" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+</section>
+`;
+
+exports[`Color Picker Page Snapshot - Color Picker - Cacholong Selection 1`] = `
+<section class="color-picker-component">
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.jasper
+    </p>
+    <div id="jasper" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.ruby
+    </p>
+    <div id="ruby" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.amber
+    </p>
+    <div id="amber" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.carnelian
+    </p>
+    <div id="carnelian" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label">
+      settings.colors.dissonant_diamond
+    </p>
+    <div id="dissonant-diamond" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.agate
+    </p>
+    <div id="agate" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label">
+      settings.colors.citrine_amethyst
+    </p>
+    <div id="citrine-amethyst" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.emerald
+    </p>
+    <div id="emerald" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.opal
+    </p>
+    <div id="opal" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.blue_topaz
+    </p>
+    <div id="blue-topaz" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.lapis_lazuli
+    </p>
+    <div id="lapis-lazuli" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.sapphire
+    </p>
+    <div id="sapphire" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.moonstone
+    </p>
+    <div id="moonstone" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.amethyst
+    </p>
+    <div id="amethyst" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.alexandrite
+    </p>
+    <div id="alexandrite" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label">settings.colors.rose_quartz</p>
+    <div id="rose-quartz" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.tourmaline
+    </p>
+    <div id="tourmaline" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label">
+      settings.colors.crystallized_lava_rock
+    </p>
+    <div id="crystallized-lava-rock" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.tigers_eye
+    </p>
+    <div id="tigers-eye" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.bronzite
+    </p>
+    <div id="bronzite" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.cacholong
+    </p>
+    <div id="cacholong" tabindex="0" class="color-div">
+      <div id="cacholong-selected" class="selected"></div>
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.cabochon
+    </p>
+    <div id="cabochon" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.onyx
+    </p>
+    <div id="onyx" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.obsidian
+    </p>
+    <div id="obsidian" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -1353,6 +1660,14 @@ exports[`Color Picker Page Snapshot - Color Picker - Carnelian Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
+      settings.colors.moonstone
+    </p>
+    <div id="moonstone" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
       settings.colors.amethyst
     </p>
     <div id="amethyst" tabindex="0" class="color-div">
@@ -1382,22 +1697,6 @@ exports[`Color Picker Page Snapshot - Color Picker - Carnelian Selection 1`] = `
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.granite
-    </p>
-    <div id="granite" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.moonstone
-    </p>
-    <div id="moonstone" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
     <p class="color-div-label">
       settings.colors.crystallized_lava_rock
     </p>
@@ -1407,9 +1706,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Carnelian Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.onyx
+      settings.colors.tigers_eye
     </p>
-    <div id="onyx" tabindex="0" class="color-div">
+    <div id="tigers-eye" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -1423,9 +1722,33 @@ exports[`Color Picker Page Snapshot - Color Picker - Carnelian Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.brick
+      settings.colors.cacholong
     </p>
-    <div id="brick" tabindex="0" class="color-div">
+    <div id="cacholong" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.cabochon
+    </p>
+    <div id="cabochon" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.onyx
+    </p>
+    <div id="onyx" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.obsidian
+    </p>
+    <div id="obsidian" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -1532,6 +1855,14 @@ exports[`Color Picker Page Snapshot - Color Picker - Citrine Amethyst Selection 
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
+      settings.colors.moonstone
+    </p>
+    <div id="moonstone" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
       settings.colors.amethyst
     </p>
     <div id="amethyst" tabindex="0" class="color-div">
@@ -1561,22 +1892,6 @@ exports[`Color Picker Page Snapshot - Color Picker - Citrine Amethyst Selection 
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.granite
-    </p>
-    <div id="granite" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.moonstone
-    </p>
-    <div id="moonstone" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
     <p class="color-div-label">
       settings.colors.crystallized_lava_rock
     </p>
@@ -1586,9 +1901,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Citrine Amethyst Selection 
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.onyx
+      settings.colors.tigers_eye
     </p>
-    <div id="onyx" tabindex="0" class="color-div">
+    <div id="tigers-eye" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -1602,9 +1917,33 @@ exports[`Color Picker Page Snapshot - Color Picker - Citrine Amethyst Selection 
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.brick
+      settings.colors.cacholong
     </p>
-    <div id="brick" tabindex="0" class="color-div">
+    <div id="cacholong" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.cabochon
+    </p>
+    <div id="cabochon" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.onyx
+    </p>
+    <div id="onyx" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.obsidian
+    </p>
+    <div id="obsidian" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -1711,6 +2050,14 @@ exports[`Color Picker Page Snapshot - Color Picker - Crystallized Lava Rock Sele
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
+      settings.colors.moonstone
+    </p>
+    <div id="moonstone" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
       settings.colors.amethyst
     </p>
     <div id="amethyst" tabindex="0" class="color-div">
@@ -1740,22 +2087,6 @@ exports[`Color Picker Page Snapshot - Color Picker - Crystallized Lava Rock Sele
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.granite
-    </p>
-    <div id="granite" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.moonstone
-    </p>
-    <div id="moonstone" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
     <p class="color-div-label">
       settings.colors.crystallized_lava_rock
     </p>
@@ -1765,9 +2096,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Crystallized Lava Rock Sele
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.onyx
+      settings.colors.tigers_eye
     </p>
-    <div id="onyx" tabindex="0" class="color-div">
+    <div id="tigers-eye" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -1781,9 +2112,33 @@ exports[`Color Picker Page Snapshot - Color Picker - Crystallized Lava Rock Sele
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.brick
+      settings.colors.cacholong
     </p>
-    <div id="brick" tabindex="0" class="color-div">
+    <div id="cacholong" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.cabochon
+    </p>
+    <div id="cabochon" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.onyx
+    </p>
+    <div id="onyx" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.obsidian
+    </p>
+    <div id="obsidian" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -1890,6 +2245,14 @@ exports[`Color Picker Page Snapshot - Color Picker - Default Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
+      settings.colors.moonstone
+    </p>
+    <div id="moonstone" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
       settings.colors.amethyst
     </p>
     <div id="amethyst" tabindex="0" class="color-div">
@@ -1919,22 +2282,6 @@ exports[`Color Picker Page Snapshot - Color Picker - Default Selection 1`] = `
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.granite
-    </p>
-    <div id="granite" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.moonstone
-    </p>
-    <div id="moonstone" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
     <p class="color-div-label">
       settings.colors.crystallized_lava_rock
     </p>
@@ -1944,9 +2291,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Default Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.onyx
+      settings.colors.tigers_eye
     </p>
-    <div id="onyx" tabindex="0" class="color-div">
+    <div id="tigers-eye" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -1960,9 +2307,33 @@ exports[`Color Picker Page Snapshot - Color Picker - Default Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.brick
+      settings.colors.cacholong
     </p>
-    <div id="brick" tabindex="0" class="color-div">
+    <div id="cacholong" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.cabochon
+    </p>
+    <div id="cabochon" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.onyx
+    </p>
+    <div id="onyx" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.obsidian
+    </p>
+    <div id="obsidian" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -2069,6 +2440,14 @@ exports[`Color Picker Page Snapshot - Color Picker - Dissonant Diamond Selection
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
+      settings.colors.moonstone
+    </p>
+    <div id="moonstone" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
       settings.colors.amethyst
     </p>
     <div id="amethyst" tabindex="0" class="color-div">
@@ -2098,22 +2477,6 @@ exports[`Color Picker Page Snapshot - Color Picker - Dissonant Diamond Selection
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.granite
-    </p>
-    <div id="granite" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.moonstone
-    </p>
-    <div id="moonstone" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
     <p class="color-div-label">
       settings.colors.crystallized_lava_rock
     </p>
@@ -2123,9 +2486,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Dissonant Diamond Selection
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.onyx
+      settings.colors.tigers_eye
     </p>
-    <div id="onyx" tabindex="0" class="color-div">
+    <div id="tigers-eye" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -2139,9 +2502,33 @@ exports[`Color Picker Page Snapshot - Color Picker - Dissonant Diamond Selection
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.brick
+      settings.colors.cacholong
     </p>
-    <div id="brick" tabindex="0" class="color-div">
+    <div id="cacholong" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.cabochon
+    </p>
+    <div id="cabochon" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.onyx
+    </p>
+    <div id="onyx" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.obsidian
+    </p>
+    <div id="obsidian" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -2248,180 +2635,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Emerald Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.amethyst
-    </p>
-    <div id="amethyst" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.alexandrite
-    </p>
-    <div id="alexandrite" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label">settings.colors.rose_quartz</p>
-    <div id="rose-quartz" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.tourmaline
-    </p>
-    <div id="tourmaline" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.granite
-    </p>
-    <div id="granite" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
       settings.colors.moonstone
     </p>
     <div id="moonstone" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label">
-      settings.colors.crystallized_lava_rock
-    </p>
-    <div id="crystallized-lava-rock" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.onyx
-    </p>
-    <div id="onyx" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.bronzite
-    </p>
-    <div id="bronzite" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.brick
-    </p>
-    <div id="brick" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-</section>
-`;
-
-exports[`Color Picker Page Snapshot - Color Picker - Granite Selection 1`] = `
-<section class="color-picker-component">
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.jasper
-    </p>
-    <div id="jasper" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.ruby
-    </p>
-    <div id="ruby" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.amber
-    </p>
-    <div id="amber" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.carnelian
-    </p>
-    <div id="carnelian" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label">
-      settings.colors.dissonant_diamond
-    </p>
-    <div id="dissonant-diamond" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.agate
-    </p>
-    <div id="agate" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label">
-      settings.colors.citrine_amethyst
-    </p>
-    <div id="citrine-amethyst" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.emerald
-    </p>
-    <div id="emerald" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.opal
-    </p>
-    <div id="opal" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.blue_topaz
-    </p>
-    <div id="blue-topaz" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.lapis_lazuli
-    </p>
-    <div id="lapis-lazuli" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.sapphire
-    </p>
-    <div id="sapphire" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -2456,22 +2672,6 @@ exports[`Color Picker Page Snapshot - Color Picker - Granite Selection 1`] = `
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.granite
-    </p>
-    <div id="granite" tabindex="0" class="color-div">
-      <div id="granite-selected" class="selected"></div>
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.moonstone
-    </p>
-    <div id="moonstone" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
     <p class="color-div-label">
       settings.colors.crystallized_lava_rock
     </p>
@@ -2481,9 +2681,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Granite Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.onyx
+      settings.colors.tigers_eye
     </p>
-    <div id="onyx" tabindex="0" class="color-div">
+    <div id="tigers-eye" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -2497,9 +2697,33 @@ exports[`Color Picker Page Snapshot - Color Picker - Granite Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.brick
+      settings.colors.cacholong
     </p>
-    <div id="brick" tabindex="0" class="color-div">
+    <div id="cacholong" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.cabochon
+    </p>
+    <div id="cabochon" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.onyx
+    </p>
+    <div id="onyx" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.obsidian
+    </p>
+    <div id="obsidian" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -2606,6 +2830,14 @@ exports[`Color Picker Page Snapshot - Color Picker - Jasper Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
+      settings.colors.moonstone
+    </p>
+    <div id="moonstone" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
       settings.colors.amethyst
     </p>
     <div id="amethyst" tabindex="0" class="color-div">
@@ -2635,22 +2867,6 @@ exports[`Color Picker Page Snapshot - Color Picker - Jasper Selection 1`] = `
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.granite
-    </p>
-    <div id="granite" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.moonstone
-    </p>
-    <div id="moonstone" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
     <p class="color-div-label">
       settings.colors.crystallized_lava_rock
     </p>
@@ -2660,9 +2876,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Jasper Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.onyx
+      settings.colors.tigers_eye
     </p>
-    <div id="onyx" tabindex="0" class="color-div">
+    <div id="tigers-eye" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -2676,9 +2892,33 @@ exports[`Color Picker Page Snapshot - Color Picker - Jasper Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.brick
+      settings.colors.cacholong
     </p>
-    <div id="brick" tabindex="0" class="color-div">
+    <div id="cacholong" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.cabochon
+    </p>
+    <div id="cabochon" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.onyx
+    </p>
+    <div id="onyx" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.obsidian
+    </p>
+    <div id="obsidian" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -2785,6 +3025,14 @@ exports[`Color Picker Page Snapshot - Color Picker - Lapis Lazuli Selection 1`] 
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
+      settings.colors.moonstone
+    </p>
+    <div id="moonstone" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
       settings.colors.amethyst
     </p>
     <div id="amethyst" tabindex="0" class="color-div">
@@ -2814,22 +3062,6 @@ exports[`Color Picker Page Snapshot - Color Picker - Lapis Lazuli Selection 1`] 
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.granite
-    </p>
-    <div id="granite" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.moonstone
-    </p>
-    <div id="moonstone" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
     <p class="color-div-label">
       settings.colors.crystallized_lava_rock
     </p>
@@ -2839,9 +3071,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Lapis Lazuli Selection 1`] 
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.onyx
+      settings.colors.tigers_eye
     </p>
-    <div id="onyx" tabindex="0" class="color-div">
+    <div id="tigers-eye" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -2855,9 +3087,33 @@ exports[`Color Picker Page Snapshot - Color Picker - Lapis Lazuli Selection 1`] 
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.brick
+      settings.colors.cacholong
     </p>
-    <div id="brick" tabindex="0" class="color-div">
+    <div id="cacholong" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.cabochon
+    </p>
+    <div id="cabochon" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.onyx
+    </p>
+    <div id="onyx" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.obsidian
+    </p>
+    <div id="obsidian" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -2964,6 +3220,14 @@ exports[`Color Picker Page Snapshot - Color Picker - Moonstone Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
+      settings.colors.moonstone
+    </p>
+    <div id="moonstone" tabindex="0" class="color-div">
+      <div id="moonstone-selected" class="selected"></div>
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
       settings.colors.amethyst
     </p>
     <div id="amethyst" tabindex="0" class="color-div">
@@ -2993,22 +3257,6 @@ exports[`Color Picker Page Snapshot - Color Picker - Moonstone Selection 1`] = `
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.granite
-    </p>
-    <div id="granite" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.moonstone
-    </p>
-    <div id="moonstone" tabindex="0" class="color-div">
-      <div id="moonstone-selected" class="selected"></div>
-    </div>
-  </div>
-  <div class="color-div-area">
     <p class="color-div-label">
       settings.colors.crystallized_lava_rock
     </p>
@@ -3018,9 +3266,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Moonstone Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.onyx
+      settings.colors.tigers_eye
     </p>
-    <div id="onyx" tabindex="0" class="color-div">
+    <div id="tigers-eye" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -3034,10 +3282,229 @@ exports[`Color Picker Page Snapshot - Color Picker - Moonstone Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.brick
+      settings.colors.cacholong
     </p>
-    <div id="brick" tabindex="0" class="color-div">
+    <div id="cacholong" tabindex="0" class="color-div">
       <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.cabochon
+    </p>
+    <div id="cabochon" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.onyx
+    </p>
+    <div id="onyx" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.obsidian
+    </p>
+    <div id="obsidian" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+</section>
+`;
+
+exports[`Color Picker Page Snapshot - Color Picker - Obsidian Selection 1`] = `
+<section class="color-picker-component">
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.jasper
+    </p>
+    <div id="jasper" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.ruby
+    </p>
+    <div id="ruby" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.amber
+    </p>
+    <div id="amber" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.carnelian
+    </p>
+    <div id="carnelian" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label">
+      settings.colors.dissonant_diamond
+    </p>
+    <div id="dissonant-diamond" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.agate
+    </p>
+    <div id="agate" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label">
+      settings.colors.citrine_amethyst
+    </p>
+    <div id="citrine-amethyst" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.emerald
+    </p>
+    <div id="emerald" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.opal
+    </p>
+    <div id="opal" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.blue_topaz
+    </p>
+    <div id="blue-topaz" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.lapis_lazuli
+    </p>
+    <div id="lapis-lazuli" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.sapphire
+    </p>
+    <div id="sapphire" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.moonstone
+    </p>
+    <div id="moonstone" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.amethyst
+    </p>
+    <div id="amethyst" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.alexandrite
+    </p>
+    <div id="alexandrite" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label">settings.colors.rose_quartz</p>
+    <div id="rose-quartz" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.tourmaline
+    </p>
+    <div id="tourmaline" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label">
+      settings.colors.crystallized_lava_rock
+    </p>
+    <div id="crystallized-lava-rock" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.tigers_eye
+    </p>
+    <div id="tigers-eye" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.bronzite
+    </p>
+    <div id="bronzite" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.cacholong
+    </p>
+    <div id="cacholong" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.cabochon
+    </p>
+    <div id="cabochon" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.onyx
+    </p>
+    <div id="onyx" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.obsidian
+    </p>
+    <div id="obsidian" tabindex="0" class="color-div">
+      <div id="obsidian-selected" class="selected"></div>
     </div>
   </div>
 </section>
@@ -3143,6 +3610,14 @@ exports[`Color Picker Page Snapshot - Color Picker - Onyx Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
+      settings.colors.moonstone
+    </p>
+    <div id="moonstone" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
       settings.colors.amethyst
     </p>
     <div id="amethyst" tabindex="0" class="color-div">
@@ -3172,26 +3647,42 @@ exports[`Color Picker Page Snapshot - Color Picker - Onyx Selection 1`] = `
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.granite
-    </p>
-    <div id="granite" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.moonstone
-    </p>
-    <div id="moonstone" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
     <p class="color-div-label">
       settings.colors.crystallized_lava_rock
     </p>
     <div id="crystallized-lava-rock" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.tigers_eye
+    </p>
+    <div id="tigers-eye" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.bronzite
+    </p>
+    <div id="bronzite" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.cacholong
+    </p>
+    <div id="cacholong" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.cabochon
+    </p>
+    <div id="cabochon" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -3205,17 +3696,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Onyx Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.bronzite
+      settings.colors.obsidian
     </p>
-    <div id="bronzite" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.brick
-    </p>
-    <div id="brick" tabindex="0" class="color-div">
+    <div id="obsidian" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -3322,6 +3805,14 @@ exports[`Color Picker Page Snapshot - Color Picker - Opal Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
+      settings.colors.moonstone
+    </p>
+    <div id="moonstone" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
       settings.colors.amethyst
     </p>
     <div id="amethyst" tabindex="0" class="color-div">
@@ -3351,22 +3842,6 @@ exports[`Color Picker Page Snapshot - Color Picker - Opal Selection 1`] = `
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.granite
-    </p>
-    <div id="granite" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.moonstone
-    </p>
-    <div id="moonstone" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
     <p class="color-div-label">
       settings.colors.crystallized_lava_rock
     </p>
@@ -3376,9 +3851,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Opal Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.onyx
+      settings.colors.tigers_eye
     </p>
-    <div id="onyx" tabindex="0" class="color-div">
+    <div id="tigers-eye" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -3392,9 +3867,33 @@ exports[`Color Picker Page Snapshot - Color Picker - Opal Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.brick
+      settings.colors.cacholong
     </p>
-    <div id="brick" tabindex="0" class="color-div">
+    <div id="cacholong" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.cabochon
+    </p>
+    <div id="cabochon" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.onyx
+    </p>
+    <div id="onyx" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.obsidian
+    </p>
+    <div id="obsidian" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -3501,6 +4000,14 @@ exports[`Color Picker Page Snapshot - Color Picker - Rose Quartz Selection 1`] =
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
+      settings.colors.moonstone
+    </p>
+    <div id="moonstone" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
       settings.colors.amethyst
     </p>
     <div id="amethyst" tabindex="0" class="color-div">
@@ -3530,22 +4037,6 @@ exports[`Color Picker Page Snapshot - Color Picker - Rose Quartz Selection 1`] =
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.granite
-    </p>
-    <div id="granite" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.moonstone
-    </p>
-    <div id="moonstone" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
     <p class="color-div-label">
       settings.colors.crystallized_lava_rock
     </p>
@@ -3555,9 +4046,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Rose Quartz Selection 1`] =
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.onyx
+      settings.colors.tigers_eye
     </p>
-    <div id="onyx" tabindex="0" class="color-div">
+    <div id="tigers-eye" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -3571,9 +4062,33 @@ exports[`Color Picker Page Snapshot - Color Picker - Rose Quartz Selection 1`] =
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.brick
+      settings.colors.cacholong
     </p>
-    <div id="brick" tabindex="0" class="color-div">
+    <div id="cacholong" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.cabochon
+    </p>
+    <div id="cabochon" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.onyx
+    </p>
+    <div id="onyx" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.obsidian
+    </p>
+    <div id="obsidian" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -3680,6 +4195,14 @@ exports[`Color Picker Page Snapshot - Color Picker - Ruby Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
+      settings.colors.moonstone
+    </p>
+    <div id="moonstone" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
       settings.colors.amethyst
     </p>
     <div id="amethyst" tabindex="0" class="color-div">
@@ -3709,22 +4232,6 @@ exports[`Color Picker Page Snapshot - Color Picker - Ruby Selection 1`] = `
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.granite
-    </p>
-    <div id="granite" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.moonstone
-    </p>
-    <div id="moonstone" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
     <p class="color-div-label">
       settings.colors.crystallized_lava_rock
     </p>
@@ -3734,9 +4241,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Ruby Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.onyx
+      settings.colors.tigers_eye
     </p>
-    <div id="onyx" tabindex="0" class="color-div">
+    <div id="tigers-eye" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -3750,9 +4257,33 @@ exports[`Color Picker Page Snapshot - Color Picker - Ruby Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.brick
+      settings.colors.cacholong
     </p>
-    <div id="brick" tabindex="0" class="color-div">
+    <div id="cacholong" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.cabochon
+    </p>
+    <div id="cabochon" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.onyx
+    </p>
+    <div id="onyx" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.obsidian
+    </p>
+    <div id="obsidian" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -3859,6 +4390,14 @@ exports[`Color Picker Page Snapshot - Color Picker - Sapphire Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
+      settings.colors.moonstone
+    </p>
+    <div id="moonstone" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
       settings.colors.amethyst
     </p>
     <div id="amethyst" tabindex="0" class="color-div">
@@ -3888,22 +4427,6 @@ exports[`Color Picker Page Snapshot - Color Picker - Sapphire Selection 1`] = `
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.granite
-    </p>
-    <div id="granite" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.moonstone
-    </p>
-    <div id="moonstone" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
     <p class="color-div-label">
       settings.colors.crystallized_lava_rock
     </p>
@@ -3913,9 +4436,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Sapphire Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.onyx
+      settings.colors.tigers_eye
     </p>
-    <div id="onyx" tabindex="0" class="color-div">
+    <div id="tigers-eye" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -3929,9 +4452,228 @@ exports[`Color Picker Page Snapshot - Color Picker - Sapphire Selection 1`] = `
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.brick
+      settings.colors.cacholong
     </p>
-    <div id="brick" tabindex="0" class="color-div">
+    <div id="cacholong" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.cabochon
+    </p>
+    <div id="cabochon" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.onyx
+    </p>
+    <div id="onyx" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.obsidian
+    </p>
+    <div id="obsidian" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+</section>
+`;
+
+exports[`Color Picker Page Snapshot - Color Picker - Tiger's Eye Selection 1`] = `
+<section class="color-picker-component">
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.jasper
+    </p>
+    <div id="jasper" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.ruby
+    </p>
+    <div id="ruby" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.amber
+    </p>
+    <div id="amber" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.carnelian
+    </p>
+    <div id="carnelian" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label">
+      settings.colors.dissonant_diamond
+    </p>
+    <div id="dissonant-diamond" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.agate
+    </p>
+    <div id="agate" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label">
+      settings.colors.citrine_amethyst
+    </p>
+    <div id="citrine-amethyst" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.emerald
+    </p>
+    <div id="emerald" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.opal
+    </p>
+    <div id="opal" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.blue_topaz
+    </p>
+    <div id="blue-topaz" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.lapis_lazuli
+    </p>
+    <div id="lapis-lazuli" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.sapphire
+    </p>
+    <div id="sapphire" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.moonstone
+    </p>
+    <div id="moonstone" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.amethyst
+    </p>
+    <div id="amethyst" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.alexandrite
+    </p>
+    <div id="alexandrite" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label">settings.colors.rose_quartz</p>
+    <div id="rose-quartz" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.tourmaline
+    </p>
+    <div id="tourmaline" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label">
+      settings.colors.crystallized_lava_rock
+    </p>
+    <div id="crystallized-lava-rock" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.tigers_eye
+    </p>
+    <div id="tigers-eye" tabindex="0" class="color-div">
+      <div id="tigers-eye-selected" class="selected"></div>
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.bronzite
+    </p>
+    <div id="bronzite" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.cacholong
+    </p>
+    <div id="cacholong" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.cabochon
+    </p>
+    <div id="cabochon" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.onyx
+    </p>
+    <div id="onyx" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.obsidian
+    </p>
+    <div id="obsidian" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -4038,6 +4780,14 @@ exports[`Color Picker Page Snapshot - Color Picker - Tourmaline Selection 1`] = 
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
+      settings.colors.moonstone
+    </p>
+    <div id="moonstone" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
       settings.colors.amethyst
     </p>
     <div id="amethyst" tabindex="0" class="color-div">
@@ -4067,22 +4817,6 @@ exports[`Color Picker Page Snapshot - Color Picker - Tourmaline Selection 1`] = 
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.granite
-    </p>
-    <div id="granite" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
-    <p class="color-div-label one-line-label">
-      settings.colors.moonstone
-    </p>
-    <div id="moonstone" tabindex="0" class="color-div">
-      <!---->
-    </div>
-  </div>
-  <div class="color-div-area">
     <p class="color-div-label">
       settings.colors.crystallized_lava_rock
     </p>
@@ -4092,9 +4826,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Tourmaline Selection 1`] = 
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.onyx
+      settings.colors.tigers_eye
     </p>
-    <div id="onyx" tabindex="0" class="color-div">
+    <div id="tigers-eye" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>
@@ -4108,9 +4842,33 @@ exports[`Color Picker Page Snapshot - Color Picker - Tourmaline Selection 1`] = 
   </div>
   <div class="color-div-area">
     <p class="color-div-label one-line-label">
-      settings.colors.brick
+      settings.colors.cacholong
     </p>
-    <div id="brick" tabindex="0" class="color-div">
+    <div id="cacholong" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.cabochon
+    </p>
+    <div id="cabochon" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.onyx
+    </p>
+    <div id="onyx" tabindex="0" class="color-div">
+      <!---->
+    </div>
+  </div>
+  <div class="color-div-area">
+    <p class="color-div-label one-line-label">
+      settings.colors.obsidian
+    </p>
+    <div id="obsidian" tabindex="0" class="color-div">
       <!---->
     </div>
   </div>

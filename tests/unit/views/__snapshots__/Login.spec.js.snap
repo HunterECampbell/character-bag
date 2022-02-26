@@ -8,8 +8,11 @@ exports[`Login Page Snapshot - Login Page 1`] = `
       <div id="login-card" class="card">
         <h1 class="card-header">login.header</h1>
         <p class="subheader">login.subheader</p>
-        <bagloginicon-stub id="bag-login-icon"></bagloginicon-stub>
-        <googlelogin-stub params="[object Object]" oncurrentuser="[Function]" onsuccess="[Function]" onfailure="[Function]" renderparams="[object Object]" title="login.buttons.titles.login" class="g-signin2"></googlelogin-stub>
+        <bagloginicon-stub id="bag-login-icon"></bagloginicon-stub> <button id="google-sign-in-button" type="button" title="login.buttons.titles.sign_in" class="primary-button"><img id="google-icon" src="@/assets/icons/GeneralIcons/GoogleIcon.png" height="24px" width="24px" alt="Google Icon">
+          <div class="button-span-text">
+            login.buttons.sign_in
+          </div>
+        </button>
       </div>
     </section>
   </div>
