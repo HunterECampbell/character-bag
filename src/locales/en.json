@@ -53,8 +53,9 @@
     "subheader": "Keep track of all your D&D Characters in one place.",
     "login_error": "There was a problem logging in with your Google credentials.  Please try again later.",
     "buttons": {
+      "sign_in": "Sign In",
       "titles": {
-        "login": "Sign In Button"
+        "sign_in": "Sign In Button"
       }
     }
   },

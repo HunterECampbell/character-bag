@@ -8,7 +8,18 @@
           <h1 class="card-header">{{ $t("login.header") }}</h1>
           <p class="subheader">{{ $t("login.subheader") }}</p>
           <BagLoginIcon id="bag-login-icon" />
-          <button type="button" @click="signIn">TEST</button>
+          <button
+            id="google-sign-in-button"
+            class="primary-button"
+            type="button"
+            :title="$t('login.buttons.titles.sign_in')"
+            @click="signIn"
+          >
+            <mdicon name="google" />
+            <span class="button-span-text">{{
+              $t("login.buttons.sign_in")
+            }}</span>
+          </button>
         </div>
       </section>
     </div>
@@ -50,7 +61,6 @@ export default {
       const authData = await loginData.currentUser.getAuthResponse();
 
       this.setIsLoading(true);
-      localStorage.clear();
 
       localStorage.setItem("isSignedIn", loginData.currentUser.isSignedIn());
       if (localStorage.getItem("isSignedIn")) {
@@ -103,6 +113,18 @@ export default {
 
       #bag-login-icon {
         margin: 32px auto;
+      }
+
+      #google-sign-in-button {
+        margin: 0 auto;
+
+        .button-span-text {
+          margin-left: 16px;
+        }
+
+        svg {
+          margin-top: -2px;
+        }
       }
     }
   }
