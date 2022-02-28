@@ -32,6 +32,7 @@ export default {
     ]),
   },
   async created() {
+    console.log("enter");
     this.setIsLoading(true);
 
     window.addEventListener("resize", this.updateBackground);

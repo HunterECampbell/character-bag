@@ -1,6 +1,6 @@
 <template>
   <div id="character-creation-page" class="view">
-    <div id="character-creation-header">
+    <div id="character-creation-header" v-if="screenSize > 450">
       <section id="tabs-area">
         <button
           id="races-section-button"
@@ -107,7 +107,7 @@
     </div>
 
     <div id="character-creation-body">
-      <div id="back-section-area">
+      <div id="back-section-area" v-if="screenSize > 450">
         <button
           class="icon-button-with-background"
           type="button"
@@ -130,7 +130,7 @@
         <CharacterCreationThemes v-show="currentTabIndex === 7" key="7" />
       </transition>
 
-      <div id="next-section-area">
+      <div id="next-section-area" v-if="screenSize > 450">
         <button
           class="icon-button-with-background"
           type="button"
@@ -267,7 +267,11 @@ export default {
   data() {
     return {
       currentTabIndex: 0,
+      screenSize: 0,
     };
+  },
+  created() {
+    this.screenSize = window.innerWidth;
   },
   methods: {
     createCharacter() {
@@ -385,6 +389,48 @@ export default {
         width: 175px;
         border-radius: 50%;
       }
+    }
+  }
+}
+
+@media (max-width: $phone) {
+  #character-creation-page {
+    padding: 8px;
+
+    #character-creation-body {
+      padding-top: 24px;
+    }
+
+    #finish-area {
+      margin-top: 0 !important;
+
+      #finish-button {
+        height: 125px !important;
+        width: 125px !important;
+        font-size: 20px;
+      }
+    }
+  }
+}
+
+@media (max-width: $tablet) {
+  #character-creation-page {
+    padding: 8px !important;
+
+    #tabs-area {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+
+      .tab-button {
+        font-size: 18px;
+        margin-bottom: 8px !important;
+      }
+    }
+
+    #finish-button {
+      height: 150px !important;
+      width: 150px !important;
     }
   }
 }
