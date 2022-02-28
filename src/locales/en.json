@@ -95,7 +95,9 @@
         "spells": "Spells Tab Button",
         "equipment": "Equipment Tab Button",
         "gold": "Gold Tab Button",
-        "themes": "Themes Tab Button"
+        "themes": "Themes Tab Button",
+        "next": "Next Section Button",
+        "back": "Back Section Button"
       }
     },
     "races": {

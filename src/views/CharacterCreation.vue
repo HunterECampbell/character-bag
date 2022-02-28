@@ -5,10 +5,10 @@
         <button
           id="races-section-button"
           class="tab-button"
-          :class="{ 'active-tab': currentTab === TABS.RACES }"
+          :class="{ 'active-tab': currentTabIndex === 0 }"
           type="button"
           :title="$t('character_creation.buttons.titles.races')"
-          @click="currentTab = TABS.RACES"
+          @click="currentTabIndex = 0"
         >
           {{ $t("character_creation.buttons.races") }}
         </button>
@@ -18,10 +18,10 @@
         <button
           id="classes-section-button"
           class="tab-button"
-          :class="{ 'active-tab': currentTab === TABS.CLASSES }"
+          :class="{ 'active-tab': currentTabIndex === 1 }"
           type="button"
           :title="$t('character_creation.buttons.titles.classes')"
-          @click="currentTab = TABS.CLASSES"
+          @click="currentTabIndex = 1"
         >
           {{ $t("character_creation.buttons.classes") }}
         </button>
@@ -31,10 +31,10 @@
         <button
           id="abilities-section-button"
           class="tab-button"
-          :class="{ 'active-tab': currentTab === TABS.ABILITIES }"
+          :class="{ 'active-tab': currentTabIndex === 2 }"
           type="button"
           :title="$t('character_creation.buttons.titles.abilities')"
-          @click="currentTab = TABS.ABILITIES"
+          @click="currentTabIndex = 2"
         >
           {{ $t("character_creation.buttons.abilities") }}
         </button>
@@ -44,10 +44,10 @@
         <button
           id="description-section-button"
           class="tab-button"
-          :class="{ 'active-tab': currentTab === TABS.DESCRIPTION }"
+          :class="{ 'active-tab': currentTabIndex === 3 }"
           type="button"
           :title="$t('character_creation.buttons.titles.description')"
-          @click="currentTab = TABS.DESCRIPTION"
+          @click="currentTabIndex = 3"
         >
           {{ $t("character_creation.buttons.description") }}
         </button>
@@ -57,10 +57,10 @@
         <button
           id="spells-section-button"
           class="tab-button"
-          :class="{ 'active-tab': currentTab === TABS.SPELLS }"
+          :class="{ 'active-tab': currentTabIndex === 4 }"
           type="button"
           :title="$t('character_creation.buttons.titles.spells')"
-          @click="currentTab = TABS.SPELLS"
+          @click="currentTabIndex = 4"
         >
           {{ $t("character_creation.buttons.spells") }}
         </button>
@@ -70,10 +70,10 @@
         <button
           id="equipment-section-button"
           class="tab-button"
-          :class="{ 'active-tab': currentTab === TABS.EQUIPMENT }"
+          :class="{ 'active-tab': currentTabIndex === 5 }"
           type="button"
           :title="$t('character_creation.buttons.titles.equipment')"
-          @click="currentTab = TABS.EQUIPMENT"
+          @click="currentTabIndex = 5"
         >
           {{ $t("character_creation.buttons.equipment") }}
         </button>
@@ -83,10 +83,10 @@
         <button
           id="gold-section-button"
           class="tab-button"
-          :class="{ 'active-tab': currentTab === TABS.GOLD }"
+          :class="{ 'active-tab': currentTabIndex === 6 }"
           type="button"
           :title="$t('character_creation.buttons.titles.gold')"
-          @click="currentTab = TABS.GOLD"
+          @click="currentTabIndex = 6"
         >
           {{ $t("character_creation.buttons.gold") }}
         </button>
@@ -96,10 +96,10 @@
         <button
           id="themes-section-button"
           class="tab-button"
-          :class="{ 'active-tab': currentTab === TABS.THEMES }"
+          :class="{ 'active-tab': currentTabIndex === 7 }"
           type="button"
           :title="$t('character_creation.buttons.titles.themes')"
-          @click="currentTab = TABS.THEMES"
+          @click="currentTabIndex = 7"
         >
           {{ $t("character_creation.buttons.themes") }}
         </button>
@@ -107,14 +107,40 @@
     </div>
 
     <div id="character-creation-body">
-      <CharacterCreationRaces v-show="currentTab === TABS.RACES" />
-      <CharacterCreationClasses v-show="currentTab === TABS.CLASSES" />
-      <CharacterCreationAbilities v-show="currentTab === TABS.ABILITIES" />
-      <CharacterCreationDescription v-show="currentTab === TABS.DESCRIPTION" />
-      <CharacterCreationSpells v-show="currentTab === TABS.SPELLS" />
-      <CharacterCreationEquipment v-show="currentTab === TABS.EQUIPMENT" />
-      <CharacterCreationGold v-show="currentTab === TABS.GOLD" />
-      <CharacterCreationThemes v-show="currentTab === TABS.THEMES" />
+      <div id="back-section-area">
+        <button
+          class="icon-button-with-background"
+          type="button"
+          :title="$t('character_creation.buttons.titles.back')"
+          :disabled="currentTabIndex === 0"
+          @click="currentTabIndex--"
+        >
+          <mdicon name="chevron-left" />
+        </button>
+      </div>
+
+      <transition name="slide" mode="out-in">
+        <CharacterCreationRaces v-show="currentTabIndex === 0" />
+        <CharacterCreationClasses v-show="currentTabIndex === 1" />
+        <CharacterCreationAbilities v-show="currentTabIndex === 2" />
+        <CharacterCreationDescription v-show="currentTabIndex === 3" />
+        <CharacterCreationSpells v-show="currentTabIndex === 4" />
+        <CharacterCreationEquipment v-show="currentTabIndex === 5" />
+        <CharacterCreationGold v-show="currentTabIndex === 6" />
+        <CharacterCreationThemes v-show="currentTabIndex === 7" />
+      </transition>
+
+      <div id="next-section-area">
+        <button
+          class="icon-button-with-background"
+          type="button"
+          :title="$t('character_creation.buttons.titles.next')"
+          :disabled="currentTabIndex === 7"
+          @click="currentTabIndex++"
+        >
+          <mdicon name="chevron-right" />
+        </button>
+      </div>
     </div>
 
     <div id="character-creation-footer"></div>
@@ -145,21 +171,8 @@ export default {
   },
   data() {
     return {
-      currentTab: "",
-      TABS: {
-        RACES: "races",
-        CLASSES: "classes",
-        ABILITIES: "abilities",
-        DESCRIPTION: "description",
-        SPELLS: "spells",
-        EQUIPMENT: "equipment",
-        GOLD: "gold",
-        THEMES: "themes",
-      },
+      currentTabIndex: 0,
     };
-  },
-  created() {
-    this.currentTab = this.TABS.RACES;
   },
 };
 </script>
@@ -196,6 +209,7 @@ export default {
       .active-tab {
         background: var(--secondary-color);
         color: var(--primary-color);
+        box-shadow: $box-shadow;
       }
 
       .next-icon svg {
@@ -209,6 +223,28 @@ export default {
   #character-creation-body {
     height: 70%;
     max-height: 70%;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+
+    .slide-leave-active,
+    .slide-enter-active {
+      transition: 0.3s;
+    }
+    .slide-enter {
+      transform: translate(-100%, 0);
+    }
+    .slide-leave-to {
+      transform: translate(-100%, 0);
+    }
+
+    #back-section-area {
+      padding-right: 8px;
+    }
+
+    #next-section-area {
+      padding-left: 8px;
+    }
   }
 
   #character-creation-footer {

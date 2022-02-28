@@ -163,7 +163,8 @@ export default {
 
 <style lang="scss" scoped>
 #character-creation-races-area {
-  height: 100%;
+  height: 94%;
+  margin-top: -42px;
 
   #character-creation-races {
     overflow: auto;

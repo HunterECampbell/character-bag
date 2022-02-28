@@ -84,6 +84,12 @@ button {
     background: var(--primary-color-lighter);
   }
 
+  &:disabled {
+    background: $disabled;
+    box-shadow: none;
+    cursor: default;
+  }
+
   svg {
     height: 32px;
     width: 32px;
