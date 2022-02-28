@@ -108,6 +108,13 @@
 
     <div id="character-creation-body">
       <CharacterCreationRaces v-show="currentTab === TABS.RACES" />
+      <CharacterCreationClasses v-show="currentTab === TABS.CLASSES" />
+      <CharacterCreationAbilities v-show="currentTab === TABS.ABILITIES" />
+      <CharacterCreationDescription v-show="currentTab === TABS.DESCRIPTION" />
+      <CharacterCreationSpells v-show="currentTab === TABS.SPELLS" />
+      <CharacterCreationEquipment v-show="currentTab === TABS.EQUIPMENT" />
+      <CharacterCreationGold v-show="currentTab === TABS.GOLD" />
+      <CharacterCreationThemes v-show="currentTab === TABS.THEMES" />
     </div>
 
     <div id="character-creation-footer"></div>
@@ -116,11 +123,25 @@
 
 <script>
 import CharacterCreationRaces from "@/components/characterCreation/CharacterCreationRaces.vue";
+import CharacterCreationClasses from "@/components/characterCreation/CharacterCreationClasses.vue";
+import CharacterCreationAbilities from "@/components/characterCreation/CharacterCreationAbilities.vue";
+import CharacterCreationDescription from "@/components/characterCreation/CharacterCreationDescription.vue";
+import CharacterCreationSpells from "@/components/characterCreation/CharacterCreationSpells.vue";
+import CharacterCreationEquipment from "@/components/characterCreation/CharacterCreationEquipment.vue";
+import CharacterCreationGold from "@/components/characterCreation/CharacterCreationGold.vue";
+import CharacterCreationThemes from "@/components/characterCreation/CharacterCreationThemes.vue";
 
 export default {
   name: "CharacterCreation",
   components: {
     CharacterCreationRaces,
+    CharacterCreationClasses,
+    CharacterCreationAbilities,
+    CharacterCreationDescription,
+    CharacterCreationSpells,
+    CharacterCreationEquipment,
+    CharacterCreationGold,
+    CharacterCreationThemes,
   },
   data() {
     return {
