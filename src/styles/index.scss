@@ -49,32 +49,6 @@ button {
     animation-fill-mode: forwards;
   }
 }
-.primary-button {
-  background: var(--primary-color);
-  box-shadow: $box-shadow;
-
-  &:hover {
-    background: var(--primary-color-lighter);
-  }
-
-  &[disabled] {
-    box-shadow: none;
-    color: rgba(0, 0, 0, 0.5);
-    background: $disabled;
-
-    &:hover {
-      cursor: not-allowed;
-    }
-  }
-}
-.red-button {
-  background: $error;
-  box-shadow: $box-shadow;
-
-  &:hover {
-    background: $error-lighter;
-  }
-}
 .icon-button {
   height: 48px;
   width: 48px;
@@ -115,11 +89,38 @@ button {
     width: 32px;
   }
 }
+.primary-button {
+  background: var(--primary-color);
+  box-shadow: $box-shadow;
+
+  &:hover {
+    background: var(--primary-color-lighter);
+  }
+
+  &[disabled] {
+    box-shadow: none;
+    color: rgba(0, 0, 0, 0.5);
+    background: $disabled;
+
+    &:hover {
+      cursor: not-allowed;
+    }
+  }
+}
+.red-button {
+  background: $error;
+  box-shadow: $box-shadow;
+
+  &:hover {
+    background: $error-lighter;
+  }
+}
 
 canvas {
   position: absolute;
   z-index: -1;
 }
+
 .character-card {
   canvas {
     border-radius: 16px;

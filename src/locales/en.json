@@ -78,12 +78,32 @@
   },
 
   "character_creation": {
+    "buttons": {
+      "races": "Races",
+      "classes": "Classes",
+      "abilities": "Abilities",
+      "description": "Description",
+      "spells": "Spells",
+      "equipment": "Equipment",
+      "gold": "Gold",
+      "themes": "Themes",
+      "titles": {
+        "races": "Races Tab Button",
+        "classes": "Classes Tab Button",
+        "abilities": "Abilities Tab Button",
+        "description": "Description Tab Button",
+        "spells": "Spells Tab Button",
+        "equipment": "Equipment Tab Button",
+        "gold": "Gold Tab Button",
+        "themes": "Themes Tab Button"
+      }
+    },
     "races": {
       "title": "Choose a Race",
       "buttons": {
         "titles": {
           "default": "Button",
-          "custom": "Custom Race"
+          "custom": "Custom Race Button"
         }
       },
       "modal": {

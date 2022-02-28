@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div id="character-creation-races-area">
     <section id="character-creation-races" class="card">
       <h1 id="creation-races-header" class="card-header">
         {{ $t("character_creation.races.title") }}
@@ -162,96 +162,102 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-#character-creation-races {
-  overflow: auto;
+#character-creation-races-area {
+  height: 100%;
 
-  #deselect-character-button-top {
-    margin: 0 auto;
-  }
+  #character-creation-races {
+    overflow: auto;
+    height: 100%;
 
-  #race-cards-area {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    text-align: center;
-    flex-wrap: wrap;
-    padding: 0 16px;
+    #deselect-character-button-top {
+      margin: 0 auto;
+    }
 
-    .race-card {
-      height: 250px;
-      width: 250px;
+    #race-cards-area {
       display: flex;
+      flex-direction: row;
       justify-content: center;
-      align-items: center;
-      align-self: center;
-      border: solid 4px transparent;
-      background: var(--primary-color-transparent);
-      margin: 24px;
-      padding: 0;
-      transition-duration: 0.3s;
-      cursor: pointer;
+      text-align: center;
+      flex-wrap: wrap;
+      padding: 0 16px;
+      overflow: auto;
 
-      &:hover {
-        border: solid 4px var(--primary-text-color);
-      }
+      .race-card {
+        height: 250px;
+        width: 250px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        align-self: center;
+        border: solid 4px transparent;
+        background: var(--primary-color-transparent);
+        margin: 24px;
+        padding: 0;
+        transition-duration: 0.3s;
+        cursor: pointer;
 
-      &:disabled {
-        background: $disabled;
-        cursor: default !important;
-        border: solid 4px transparent !important;
-        box-shadow: none !important;
+        &:hover {
+          border: solid 4px var(--primary-text-color);
+        }
+
+        &:disabled {
+          background: $disabled;
+          cursor: default !important;
+          border: solid 4px transparent !important;
+          box-shadow: none !important;
+
+          .race-name {
+            color: var(--secondary-text-color);
+          }
+
+          .race-icon {
+            fill: var(--secondary-text-color);
+          }
+
+          .custom-icon {
+            color: var(--secondary-text-color);
+          }
+        }
 
         .race-name {
-          color: var(--secondary-text-color);
+          font-size: 32px;
+          color: var(--primary-text-color);
+          margin: 8px 0;
         }
 
         .race-icon {
-          fill: var(--secondary-text-color);
-        }
-
-        .custom-icon {
-          color: var(--secondary-text-color);
+          padding: 8px 0;
+          fill: var(--primary-text-color);
         }
       }
-
-      .race-name {
-        font-size: 32px;
-        color: var(--primary-text-color);
-        margin: 8px 0;
+      .selected-race {
+        border: solid 4px var(--primary-text-color);
       }
-
-      .race-icon {
-        padding: 8px 0;
-        fill: var(--primary-text-color);
-      }
-    }
-    .selected-race {
-      border: solid 4px var(--primary-text-color);
-    }
-  }
-}
-
-#race-data-card {
-  width: 60%;
-  max-height: 80%;
-
-  #race-data-header-area {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-
-    .card-header {
-      width: 100%;
-      margin-right: -48px;
-    }
-
-    .close-modal-button {
-      align-self: flex-start;
     }
   }
 
-  #race-data-body-area {
-    overflow: auto;
+  #race-data-card {
+    width: 60%;
+    max-height: 80%;
+
+    #race-data-header-area {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+
+      .card-header {
+        width: 100%;
+        margin-right: -48px;
+      }
+
+      .close-modal-button {
+        align-self: flex-start;
+      }
+    }
+
+    #race-data-body-area {
+      overflow: auto;
+    }
   }
 }
 </style>

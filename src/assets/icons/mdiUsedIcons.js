@@ -1,6 +1,7 @@
 import {
   mdiAlertCircleOutline,
   mdiCheckCircleOutline,
+  mdiChevronRight,
   mdiClose,
   mdiCogOutline,
   mdiGoogle,
@@ -13,6 +14,7 @@ import {
 const mdiUsedIcons = {
   mdiAlertCircleOutline,
   mdiCheckCircleOutline,
+  mdiChevronRight,
   mdiClose,
   mdiCogOutline,
   mdiGoogle,
