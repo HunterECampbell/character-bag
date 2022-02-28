@@ -172,6 +172,7 @@ export default {
 
     #deselect-character-button-top {
       margin: 0 auto;
+      margin-bottom: 16px;
     }
 
     #race-cards-area {
@@ -192,7 +193,7 @@ export default {
         align-self: center;
         border: solid 4px transparent;
         background: var(--primary-color-transparent);
-        margin: 24px;
+        margin: 16px;
         padding: 0;
         transition-duration: 0.3s;
         cursor: pointer;

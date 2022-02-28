@@ -97,7 +97,8 @@
         "gold": "Gold Tab Button",
         "themes": "Themes Tab Button",
         "next": "Next Section Button",
-        "back": "Back Section Button"
+        "back": "Back Section Button",
+        "dot": "Dot Button"
       }
     },
     "races": {

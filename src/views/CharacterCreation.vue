@@ -143,7 +143,82 @@
       </div>
     </div>
 
-    <div id="character-creation-footer"></div>
+    <div id="character-creation-footer">
+      <section id="dot-buttons-area">
+        <div
+          class="dot-button"
+          :class="{ 'active-dot-button': currentTabIndex === 0 }"
+          :title="`${$t('character_creation.buttons.races')} ${$t(
+            'character_creation.buttons.titles.dot'
+          )}`"
+          tabindex="0"
+          @click="currentTabIndex = 0"
+        />
+        <div
+          class="dot-button"
+          :class="{ 'active-dot-button': currentTabIndex === 1 }"
+          :title="`${$t('character_creation.buttons.classes')} ${$t(
+            'character_creation.buttons.titles.dot'
+          )}`"
+          tabindex="0"
+          @click="currentTabIndex = 1"
+        />
+        <div
+          class="dot-button"
+          :class="{ 'active-dot-button': currentTabIndex === 2 }"
+          :title="`${$t('character_creation.buttons.abilities')} ${$t(
+            'character_creation.buttons.titles.dot'
+          )}`"
+          tabindex="0"
+          @click="currentTabIndex = 2"
+        />
+        <div
+          class="dot-button"
+          :class="{ 'active-dot-button': currentTabIndex === 3 }"
+          :title="`${$t('character_creation.buttons.description')} ${$t(
+            'character_creation.buttons.titles.dot'
+          )}`"
+          tabindex="0"
+          @click="currentTabIndex = 3"
+        />
+        <div
+          class="dot-button"
+          :class="{ 'active-dot-button': currentTabIndex === 4 }"
+          :title="`${$t('character_creation.buttons.spells')} ${$t(
+            'character_creation.buttons.titles.dot'
+          )}`"
+          tabindex="0"
+          @click="currentTabIndex = 4"
+        />
+        <div
+          class="dot-button"
+          :class="{ 'active-dot-button': currentTabIndex === 5 }"
+          :title="`${$t('character_creation.buttons.equipment')} ${$t(
+            'character_creation.buttons.titles.dot'
+          )}`"
+          tabindex="0"
+          @click="currentTabIndex = 5"
+        />
+        <div
+          class="dot-button"
+          :class="{ 'active-dot-button': currentTabIndex === 6 }"
+          :title="`${$t('character_creation.buttons.gold')} ${$t(
+            'character_creation.buttons.titles.dot'
+          )}`"
+          tabindex="0"
+          @click="currentTabIndex = 6"
+        />
+        <div
+          class="dot-button"
+          :class="{ 'active-dot-button': currentTabIndex === 7 }"
+          :title="`${$t('character_creation.buttons.themes')} ${$t(
+            'character_creation.buttons.titles.dot'
+          )}`"
+          tabindex="0"
+          @click="currentTabIndex = 7"
+        />
+      </section>
+    </div>
   </div>
 </template>
 
@@ -239,17 +314,41 @@ export default {
     }
 
     #back-section-area {
-      padding-right: 8px;
+      padding-right: 16px;
     }
 
     #next-section-area {
-      padding-left: 8px;
+      padding-left: 16px;
     }
   }
 
   #character-creation-footer {
     height: 20%;
     max-height: 20%;
+
+    #dot-buttons-area {
+      display: flex;
+      justify-content: center;
+      padding: 16px 0;
+
+      .dot-button {
+        height: 16px;
+        width: 16px;
+        border-radius: 50%;
+        background: $disabled;
+        box-shadow: $box-shadow;
+        margin: 0 8px;
+        cursor: pointer;
+        transition-duration: 0.3s;
+
+        &:hover {
+          background: var(--primary-color);
+        }
+      }
+      .active-dot-button {
+        background: var(--primary-color);
+      }
+    }
   }
 }
 </style>
