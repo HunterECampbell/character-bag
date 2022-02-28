@@ -87,6 +87,7 @@
       "equipment": "Equipment",
       "gold": "Gold",
       "themes": "Themes",
+      "finish": "Finish",
       "titles": {
         "races": "Races Tab Button",
         "classes": "Classes Tab Button",
@@ -98,7 +99,8 @@
         "themes": "Themes Tab Button",
         "next": "Next Section Button",
         "back": "Back Section Button",
-        "dot": "Dot Button"
+        "dot": "Dot Button",
+        "finish": "Finish Button"
       }
     },
     "races": {

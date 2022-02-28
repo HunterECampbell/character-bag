@@ -120,14 +120,14 @@
       </div>
 
       <transition name="slide" mode="out-in">
-        <CharacterCreationRaces v-show="currentTabIndex === 0" />
-        <CharacterCreationClasses v-show="currentTabIndex === 1" />
-        <CharacterCreationAbilities v-show="currentTabIndex === 2" />
-        <CharacterCreationDescription v-show="currentTabIndex === 3" />
-        <CharacterCreationSpells v-show="currentTabIndex === 4" />
-        <CharacterCreationEquipment v-show="currentTabIndex === 5" />
-        <CharacterCreationGold v-show="currentTabIndex === 6" />
-        <CharacterCreationThemes v-show="currentTabIndex === 7" />
+        <CharacterCreationRaces v-show="currentTabIndex === 0" key="0" />
+        <CharacterCreationClasses v-show="currentTabIndex === 1" key="1" />
+        <CharacterCreationAbilities v-show="currentTabIndex === 2" key="2" />
+        <CharacterCreationDescription v-show="currentTabIndex === 3" key="3" />
+        <CharacterCreationSpells v-show="currentTabIndex === 4" key="4" />
+        <CharacterCreationEquipment v-show="currentTabIndex === 5" key="5" />
+        <CharacterCreationGold v-show="currentTabIndex === 6" key="6" />
+        <CharacterCreationThemes v-show="currentTabIndex === 7" key="7" />
       </transition>
 
       <div id="next-section-area">
@@ -153,6 +153,7 @@
           )}`"
           tabindex="0"
           @click="currentTabIndex = 0"
+          @keydown.enter="currentTabIndex = 0"
         />
         <div
           class="dot-button"
@@ -162,6 +163,7 @@
           )}`"
           tabindex="0"
           @click="currentTabIndex = 1"
+          @keydown.enter="currentTabIndex = 1"
         />
         <div
           class="dot-button"
@@ -171,6 +173,7 @@
           )}`"
           tabindex="0"
           @click="currentTabIndex = 2"
+          @keydown.enter="currentTabIndex = 2"
         />
         <div
           class="dot-button"
@@ -180,6 +183,7 @@
           )}`"
           tabindex="0"
           @click="currentTabIndex = 3"
+          @keydown.enter="currentTabIndex = 3"
         />
         <div
           class="dot-button"
@@ -189,6 +193,7 @@
           )}`"
           tabindex="0"
           @click="currentTabIndex = 4"
+          @keydown.enter="currentTabIndex = 4"
         />
         <div
           class="dot-button"
@@ -198,6 +203,7 @@
           )}`"
           tabindex="0"
           @click="currentTabIndex = 5"
+          @keydown.enter="currentTabIndex = 5"
         />
         <div
           class="dot-button"
@@ -207,6 +213,7 @@
           )}`"
           tabindex="0"
           @click="currentTabIndex = 6"
+          @keydown.enter="currentTabIndex = 6"
         />
         <div
           class="dot-button"
@@ -216,8 +223,21 @@
           )}`"
           tabindex="0"
           @click="currentTabIndex = 7"
+          @keydown.enter="currentTabIndex = 7"
         />
       </section>
+
+      <div id="finish-area">
+        <button
+          id="finish-button"
+          class="primary-button"
+          type="button"
+          :title="$t('character_creation.buttons.titles.finish')"
+          @click="createCharacter"
+        >
+          {{ $t("character_creation.buttons.finish") }}
+        </button>
+      </div>
     </div>
   </div>
 </template>
@@ -248,6 +268,11 @@ export default {
     return {
       currentTabIndex: 0,
     };
+  },
+  methods: {
+    createCharacter() {
+      console.log("Create Character Click");
+    },
   },
 };
 </script>
@@ -296,8 +321,8 @@ export default {
   }
 
   #character-creation-body {
-    height: 70%;
-    max-height: 70%;
+    height: 65%;
+    max-height: 65%;
     display: flex;
     align-items: center;
     overflow: hidden;
@@ -347,6 +372,18 @@ export default {
       }
       .active-dot-button {
         background: var(--primary-color);
+      }
+    }
+
+    #finish-area {
+      display: flex;
+      justify-content: center;
+      margin-top: 16px;
+
+      #finish-button {
+        height: 175px;
+        width: 175px;
+        border-radius: 50%;
       }
     }
   }
