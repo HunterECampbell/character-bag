@@ -16,7 +16,7 @@
           v-if="$route.name === 'CharacterCreation'"
           id="back-button"
           class="icon-button"
-          :title="$t('header.buttons.titles.back')"
+          :title="$t('header.buttons.titles.close')"
           @click="routeTo('CharacterBag')"
         >
           <mdicon name="close" />

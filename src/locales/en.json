@@ -4,7 +4,7 @@
       "logout": "Logout",
       "titles": {
         "logo": "Home Button",
-        "back": "Back Button",
+        "close": "Close Button",
         "apps": "App Picker Button",
         "logout": "Logout Button"
       }

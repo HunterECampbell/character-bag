@@ -107,18 +107,6 @@
     </div>
 
     <div id="character-creation-body">
-      <div id="back-section-area" v-if="screenSize > 450">
-        <button
-          class="icon-button-with-background"
-          type="button"
-          :title="$t('character_creation.buttons.titles.back')"
-          :disabled="currentTabIndex === 0"
-          @click="currentTabIndex--"
-        >
-          <mdicon name="chevron-left" />
-        </button>
-      </div>
-
       <transition-group
         id="creation-transition-area"
         name="slide"
@@ -137,22 +125,22 @@
         <CharacterCreationGold v-show="currentTabIndex === 6" key="6" />
         <CharacterCreationThemes v-show="currentTabIndex === 7" key="7" />
       </transition-group>
-
-      <div id="next-section-area" v-if="screenSize > 450">
-        <button
-          class="icon-button-with-background"
-          type="button"
-          :title="$t('character_creation.buttons.titles.next')"
-          :disabled="currentTabIndex === 7"
-          @click="currentTabIndex++"
-        >
-          <mdicon name="chevron-right" />
-        </button>
-      </div>
     </div>
 
     <div id="character-creation-footer">
       <section id="dot-buttons-area">
+        <div id="back-section-area">
+          <button
+            class="icon-button-with-background"
+            type="button"
+            :title="$t('character_creation.buttons.titles.back')"
+            :disabled="currentTabIndex === 0"
+            @click="currentTabIndex--"
+          >
+            <mdicon name="chevron-left" />
+          </button>
+        </div>
+
         <div
           v-if="!racesAreValid"
           class="dot-button"
@@ -376,6 +364,18 @@
             name="check-bold"
           />
         </div>
+
+        <div id="next-section-area">
+          <button
+            class="icon-button-with-background"
+            type="button"
+            :title="$t('character_creation.buttons.titles.next')"
+            :disabled="currentTabIndex === 7"
+            @click="currentTabIndex++"
+          >
+            <mdicon name="chevron-right" />
+          </button>
+        </div>
       </section>
 
       <div id="finish-area">
@@ -499,6 +499,7 @@ export default {
     display: flex;
     align-items: center;
     overflow: hidden;
+    margin-top: -16px;
 
     #creation-transition-area {
       height: 95%;
@@ -515,14 +516,6 @@ export default {
     .slide-leave-to {
       transform: translate(-100%, 0);
     }
-
-    #back-section-area {
-      padding-right: 16px;
-    }
-
-    #next-section-area {
-      padding-left: 16px;
-    }
   }
 
   #character-creation-footer {
@@ -532,6 +525,7 @@ export default {
     #dot-buttons-area {
       display: flex;
       justify-content: center;
+      align-items: center;
       padding: 16px 0;
 
       .dot-button {
@@ -569,12 +563,19 @@ export default {
           color: var(--primary-color);
         }
       }
+
+      #back-section-area {
+        padding-right: 16px;
+      }
+
+      #next-section-area {
+        padding-left: 16px;
+      }
     }
 
     #finish-area {
       display: flex;
       justify-content: center;
-      margin-top: 16px;
 
       #finish-button {
         height: 175px;
