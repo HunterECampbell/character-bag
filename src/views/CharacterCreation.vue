@@ -380,6 +380,16 @@
           class="primary-button"
           type="button"
           :title="$t('character_creation.buttons.titles.finish')"
+          :disabled="
+            !racesAreValid &&
+            !classesAreValid &&
+            !abilitiesAreValid &&
+            !descriptionIsValid &&
+            !spellsAreValid &&
+            !equipmentIsValid &&
+            !goldIsValid &&
+            !themesAreValid
+          "
           @click="createCharacter"
         >
           {{ $t("character_creation.buttons.finish") }}
