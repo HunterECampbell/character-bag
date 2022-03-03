@@ -562,6 +562,10 @@ export default {
       }
       .active-dot-button {
         background: var(--primary-color);
+
+        &:hover {
+          background: var(--primary-color-lighter);
+        }
       }
 
       .check-icon-area {
@@ -579,6 +583,10 @@ export default {
         }
         .active-dot-complete {
           color: var(--primary-color);
+
+          &:hover {
+            color: var(--primary-color-lighter);
+          }
         }
       }
 
