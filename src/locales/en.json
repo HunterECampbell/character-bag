@@ -98,7 +98,7 @@
         "gold": "Gold Tab Button",
         "themes": "Themes Tab Button",
         "next": "Next Section Button",
-        "back": "Back Section Button",
+        "previous": "Previous Section Button",
         "dot": "Dot Button",
         "finish": "Finish Button",
         "complete": "Complete Button"

@@ -129,11 +129,12 @@
 
     <div id="character-creation-footer">
       <section id="dot-buttons-area">
-        <div id="back-section-area">
+        <div id="previous-section-area">
           <button
+            id="previous-section-button"
             class="icon-button-with-background"
             type="button"
-            :title="$t('character_creation.buttons.titles.back')"
+            :title="$t('character_creation.buttons.titles.previous')"
             :disabled="currentTabIndex === 0"
             @click="currentTabIndex--"
           >
@@ -143,6 +144,7 @@
 
         <div
           v-if="!racesAreValid"
+          id="races-dot-button"
           class="dot-button"
           :class="{ 'active-dot-button': currentTabIndex === 0 }"
           :title="`${$t('character_creation.buttons.races')} ${$t(
@@ -154,6 +156,7 @@
         />
         <div
           v-else
+          id="races-check-button"
           class="check-icon-area"
           :title="`${$t('character_creation.buttons.races')} ${$t(
             'character_creation.buttons.titles.complete'
@@ -171,6 +174,7 @@
 
         <div
           v-if="!classesAreValid"
+          id="classes-dot-button"
           class="dot-button"
           :class="{ 'active-dot-button': currentTabIndex === 1 }"
           :title="`${$t('character_creation.buttons.classes')} ${$t(
@@ -182,6 +186,7 @@
         />
         <div
           v-else
+          id="classes-check-button"
           class="check-icon-area"
           :title="`${$t('character_creation.buttons.classes')} ${$t(
             'character_creation.buttons.titles.complete'
@@ -199,6 +204,7 @@
 
         <div
           v-if="!abilitiesAreValid"
+          id="abilities-dot-button"
           class="dot-button"
           :class="{ 'active-dot-button': currentTabIndex === 2 }"
           :title="`${$t('character_creation.buttons.abilities')} ${$t(
@@ -210,6 +216,7 @@
         />
         <div
           v-else
+          id="abilities-check-button"
           class="check-icon-area"
           :title="`${$t('character_creation.buttons.abilities')} ${$t(
             'character_creation.buttons.titles.complete'
@@ -227,6 +234,7 @@
 
         <div
           v-if="!descriptionIsValid"
+          id="description-dot-button"
           class="dot-button"
           :class="{ 'active-dot-button': currentTabIndex === 3 }"
           :title="`${$t('character_creation.buttons.description')} ${$t(
@@ -238,6 +246,7 @@
         />
         <div
           v-else
+          id="description-check-button"
           class="check-icon-area"
           :title="`${$t('character_creation.buttons.description')} ${$t(
             'character_creation.buttons.titles.complete'
@@ -255,6 +264,7 @@
 
         <div
           v-if="!spellsAreValid"
+          id="spells-dot-button"
           class="dot-button"
           :class="{ 'active-dot-button': currentTabIndex === 4 }"
           :title="`${$t('character_creation.buttons.spells')} ${$t(
@@ -266,6 +276,7 @@
         />
         <div
           v-else
+          id="spells-check-button"
           class="check-icon-area"
           :title="`${$t('character_creation.buttons.spells')} ${$t(
             'character_creation.buttons.titles.complete'
@@ -283,6 +294,7 @@
 
         <div
           v-if="!equipmentIsValid"
+          id="equipment-dot-button"
           class="dot-button"
           :class="{ 'active-dot-button': currentTabIndex === 5 }"
           :title="`${$t('character_creation.buttons.equipment')} ${$t(
@@ -294,6 +306,7 @@
         />
         <div
           v-else
+          id="equipment-check-button"
           class="check-icon-area"
           :title="`${$t('character_creation.buttons.equipment')} ${$t(
             'character_creation.buttons.titles.complete'
@@ -311,6 +324,7 @@
 
         <div
           v-if="!goldIsValid"
+          id="gold-dot-button"
           class="dot-button"
           :class="{ 'active-dot-button': currentTabIndex === 6 }"
           :title="`${$t('character_creation.buttons.gold')} ${$t(
@@ -322,6 +336,7 @@
         />
         <div
           v-else
+          id="gold-check-button"
           class="check-icon-area"
           :title="`${$t('character_creation.buttons.gold')} ${$t(
             'character_creation.buttons.titles.complete'
@@ -339,6 +354,7 @@
 
         <div
           v-if="!themesAreValid"
+          id="themes-dot-button"
           class="dot-button"
           :class="{ 'active-dot-button': currentTabIndex === 7 }"
           :title="`${$t('character_creation.buttons.themes')} ${$t(
@@ -350,6 +366,7 @@
         />
         <div
           v-else
+          id="themes-check-button"
           class="check-icon-area"
           :title="`${$t('character_creation.buttons.themes')} ${$t(
             'character_creation.buttons.titles.complete'
@@ -367,6 +384,7 @@
 
         <div id="next-section-area">
           <button
+            id="next-section-button"
             class="icon-button-with-background"
             type="button"
             :title="$t('character_creation.buttons.titles.next')"
