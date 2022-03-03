@@ -120,7 +120,11 @@
       </div>
 
       <transition name="slide" mode="out-in">
-        <CharacterCreationRaces v-show="currentTabIndex === 0" key="0" />
+        <CharacterCreationRaces
+          v-show="currentTabIndex === 0"
+          key="0"
+          @updateRace="racesAreValid = $event"
+        />
         <CharacterCreationClasses v-show="currentTabIndex === 1" key="1" />
         <CharacterCreationAbilities v-show="currentTabIndex === 2" key="2" />
         <CharacterCreationDescription v-show="currentTabIndex === 3" key="3" />
@@ -146,6 +150,7 @@
     <div id="character-creation-footer">
       <section id="dot-buttons-area">
         <div
+          v-if="!racesAreValid"
           class="dot-button"
           :class="{ 'active-dot-button': currentTabIndex === 0 }"
           :title="`${$t('character_creation.buttons.races')} ${$t(
@@ -156,6 +161,24 @@
           @keydown.enter="currentTabIndex = 0"
         />
         <div
+          v-else
+          class="check-icon-area"
+          :title="`${$t('character_creation.buttons.races')} ${$t(
+            'character_creation.buttons.titles.complete'
+          )}`"
+          tabindex="0"
+          @click="currentTabIndex = 0"
+          @keydown.enter="currentTabIndex = 0"
+        >
+          <mdicon
+            class="dot-complete"
+            :class="{ 'active-dot-complete': currentTabIndex === 0 }"
+            name="check-bold"
+          />
+        </div>
+
+        <div
+          v-if="!classesAreValid"
           class="dot-button"
           :class="{ 'active-dot-button': currentTabIndex === 1 }"
           :title="`${$t('character_creation.buttons.classes')} ${$t(
@@ -166,6 +189,24 @@
           @keydown.enter="currentTabIndex = 1"
         />
         <div
+          v-else
+          class="check-icon-area"
+          :title="`${$t('character_creation.buttons.classes')} ${$t(
+            'character_creation.buttons.titles.complete'
+          )}`"
+          tabindex="0"
+          @click="currentTabIndex = 1"
+          @keydown.enter="currentTabIndex = 1"
+        >
+          <mdicon
+            class="dot-complete"
+            :class="{ 'active-dot-complete': currentTabIndex === 1 }"
+            name="check-bold"
+          />
+        </div>
+
+        <div
+          v-if="!abilitiesAreValid"
           class="dot-button"
           :class="{ 'active-dot-button': currentTabIndex === 2 }"
           :title="`${$t('character_creation.buttons.abilities')} ${$t(
@@ -176,6 +217,24 @@
           @keydown.enter="currentTabIndex = 2"
         />
         <div
+          v-else
+          class="check-icon-area"
+          :title="`${$t('character_creation.buttons.abilities')} ${$t(
+            'character_creation.buttons.titles.complete'
+          )}`"
+          tabindex="0"
+          @click="currentTabIndex = 2"
+          @keydown.enter="currentTabIndex = 2"
+        >
+          <mdicon
+            class="dot-complete"
+            :class="{ 'active-dot-complete': currentTabIndex === 2 }"
+            name="check-bold"
+          />
+        </div>
+
+        <div
+          v-if="!descriptionIsValid"
           class="dot-button"
           :class="{ 'active-dot-button': currentTabIndex === 3 }"
           :title="`${$t('character_creation.buttons.description')} ${$t(
@@ -186,6 +245,24 @@
           @keydown.enter="currentTabIndex = 3"
         />
         <div
+          v-else
+          class="check-icon-area"
+          :title="`${$t('character_creation.buttons.description')} ${$t(
+            'character_creation.buttons.titles.complete'
+          )}`"
+          tabindex="0"
+          @click="currentTabIndex = 3"
+          @keydown.enter="currentTabIndex = 3"
+        >
+          <mdicon
+            class="dot-complete"
+            :class="{ 'active-dot-complete': currentTabIndex === 3 }"
+            name="check-bold"
+          />
+        </div>
+
+        <div
+          v-if="!spellsAreValid"
           class="dot-button"
           :class="{ 'active-dot-button': currentTabIndex === 4 }"
           :title="`${$t('character_creation.buttons.spells')} ${$t(
@@ -196,6 +273,24 @@
           @keydown.enter="currentTabIndex = 4"
         />
         <div
+          v-else
+          class="check-icon-area"
+          :title="`${$t('character_creation.buttons.spells')} ${$t(
+            'character_creation.buttons.titles.complete'
+          )}`"
+          tabindex="0"
+          @click="currentTabIndex = 4"
+          @keydown.enter="currentTabIndex = 4"
+        >
+          <mdicon
+            class="dot-complete"
+            :class="{ 'active-dot-complete': currentTabIndex === 4 }"
+            name="check-bold"
+          />
+        </div>
+
+        <div
+          v-if="!equipmentIsValid"
           class="dot-button"
           :class="{ 'active-dot-button': currentTabIndex === 5 }"
           :title="`${$t('character_creation.buttons.equipment')} ${$t(
@@ -206,6 +301,24 @@
           @keydown.enter="currentTabIndex = 5"
         />
         <div
+          v-else
+          class="check-icon-area"
+          :title="`${$t('character_creation.buttons.equipment')} ${$t(
+            'character_creation.buttons.titles.complete'
+          )}`"
+          tabindex="0"
+          @click="currentTabIndex = 5"
+          @keydown.enter="currentTabIndex = 5"
+        >
+          <mdicon
+            class="dot-complete"
+            :class="{ 'active-dot-complete': currentTabIndex === 5 }"
+            name="check-bold"
+          />
+        </div>
+
+        <div
+          v-if="!goldIsValid"
           class="dot-button"
           :class="{ 'active-dot-button': currentTabIndex === 6 }"
           :title="`${$t('character_creation.buttons.gold')} ${$t(
@@ -216,6 +329,24 @@
           @keydown.enter="currentTabIndex = 6"
         />
         <div
+          v-else
+          class="check-icon-area"
+          :title="`${$t('character_creation.buttons.gold')} ${$t(
+            'character_creation.buttons.titles.complete'
+          )}`"
+          tabindex="0"
+          @click="currentTabIndex = 6"
+          @keydown.enter="currentTabIndex = 6"
+        >
+          <mdicon
+            class="dot-complete"
+            :class="{ 'active-dot-complete': currentTabIndex === 6 }"
+            name="check-bold"
+          />
+        </div>
+
+        <div
+          v-if="!themesAreValid"
           class="dot-button"
           :class="{ 'active-dot-button': currentTabIndex === 7 }"
           :title="`${$t('character_creation.buttons.themes')} ${$t(
@@ -225,6 +356,22 @@
           @click="currentTabIndex = 7"
           @keydown.enter="currentTabIndex = 7"
         />
+        <div
+          v-else
+          class="check-icon-area"
+          :title="`${$t('character_creation.buttons.themes')} ${$t(
+            'character_creation.buttons.titles.complete'
+          )}`"
+          tabindex="0"
+          @click="currentTabIndex = 7"
+          @keydown.enter="currentTabIndex = 7"
+        >
+          <mdicon
+            class="dot-complete"
+            :class="{ 'active-dot-complete': currentTabIndex === 7 }"
+            name="check-bold"
+          />
+        </div>
       </section>
 
       <div id="finish-area">
@@ -266,8 +413,16 @@ export default {
   },
   data() {
     return {
+      abilitiesAreValid: false,
+      classesAreValid: false,
       currentTabIndex: 0,
+      descriptionIsValid: false,
+      equipmentIsValid: false,
+      goldIsValid: false,
       screenSize: 0,
+      spellsAreValid: false,
+      racesAreValid: false,
+      themesAreValid: false,
     };
   },
   created() {
@@ -376,6 +531,24 @@ export default {
       }
       .active-dot-button {
         background: var(--primary-color);
+      }
+
+      .check-icon-area {
+        margin-top: -4px;
+        cursor: pointer;
+
+        &:hover .dot-complete {
+          color: var(--primary-color);
+        }
+
+        .dot-complete {
+          filter: drop-shadow(1px 3.5px 3px rgba(0, 0, 0, 0.4));
+          color: $disabled;
+          transition-duration: 0.3s;
+        }
+        .active-dot-complete {
+          color: var(--primary-color);
+        }
       }
     }
 

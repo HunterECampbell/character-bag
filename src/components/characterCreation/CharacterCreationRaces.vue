@@ -145,6 +145,7 @@ export default {
     deselectRace() {
       this.selectedRace = {};
       this.closeModal();
+      this.$emit("updateRace", false);
     },
     openModalWithRaceData(index) {
       this.displayedRaceData = racesJSON[index];
@@ -153,6 +154,7 @@ export default {
     selectRace() {
       this.selectedRace = this.displayedRaceData;
       this.closeModal();
+      this.$emit("updateRace", true);
     },
     setBonusesAreValid(e) {
       this.bonusesAreValid = e;

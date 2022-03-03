@@ -100,7 +100,8 @@
         "next": "Next Section Button",
         "back": "Back Section Button",
         "dot": "Dot Button",
-        "finish": "Finish Button"
+        "finish": "Finish Button",
+        "complete": "Complete Button"
       }
     },
     "races": {
