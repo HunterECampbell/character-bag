@@ -1,7 +1,7 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Character Creation Races Component Custom - Open Modal 1`] = `
-<div>
+<div id="character-creation-races-area">
   <section id="character-creation-races" class="card">
     <h1 id="creation-races-header" class="card-header">
       character_creation.races.title
@@ -186,7 +186,7 @@ exports[`Character Creation Races Component Custom - Open Modal 1`] = `
 `;
 
 exports[`Character Creation Races Component Snapshot - Default 1`] = `
-<div>
+<div id="character-creation-races-area">
   <section id="character-creation-races" class="card">
     <h1 id="creation-races-header" class="card-header">
       character_creation.races.title

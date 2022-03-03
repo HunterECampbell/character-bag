@@ -4,7 +4,7 @@
       "logout": "Logout",
       "titles": {
         "logo": "Home Button",
-        "back": "Back Button",
+        "close": "Close Button",
         "apps": "App Picker Button",
         "logout": "Logout Button"
       }
@@ -78,12 +78,38 @@
   },
 
   "character_creation": {
+    "buttons": {
+      "races": "Races",
+      "classes": "Classes",
+      "abilities": "Abilities",
+      "description": "Description",
+      "spells": "Spells",
+      "equipment": "Equipment",
+      "gold": "Gold",
+      "themes": "Themes",
+      "finish": "Finish",
+      "titles": {
+        "races": "Races Tab Button",
+        "classes": "Classes Tab Button",
+        "abilities": "Abilities Tab Button",
+        "description": "Description Tab Button",
+        "spells": "Spells Tab Button",
+        "equipment": "Equipment Tab Button",
+        "gold": "Gold Tab Button",
+        "themes": "Themes Tab Button",
+        "next": "Next Section Button",
+        "previous": "Previous Section Button",
+        "dot": "Dot Button",
+        "finish": "Finish Button",
+        "complete": "Complete Button"
+      }
+    },
     "races": {
       "title": "Choose a Race",
       "buttons": {
         "titles": {
           "default": "Button",
-          "custom": "Custom Race"
+          "custom": "Custom Race Button"
         }
       },
       "modal": {

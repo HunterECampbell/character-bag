@@ -1,6 +1,7 @@
 @import "./indexPhone.scss";
-@import "./animations/indexAnimations.scss";
+@import "./indexTablet.scss";
 @import "./themes.scss";
+@import "./animations/indexAnimations.scss";
 
 $disabled: #cccccc;
 $error: #ff3333;
@@ -49,32 +50,6 @@ button {
     animation-fill-mode: forwards;
   }
 }
-.primary-button {
-  background: var(--primary-color);
-  box-shadow: $box-shadow;
-
-  &:hover {
-    background: var(--primary-color-lighter);
-  }
-
-  &[disabled] {
-    box-shadow: none;
-    color: rgba(0, 0, 0, 0.5);
-    background: $disabled;
-
-    &:hover {
-      cursor: not-allowed;
-    }
-  }
-}
-.red-button {
-  background: $error;
-  box-shadow: $box-shadow;
-
-  &:hover {
-    background: $error-lighter;
-  }
-}
 .icon-button {
   height: 48px;
   width: 48px;
@@ -110,9 +85,41 @@ button {
     background: var(--primary-color-lighter);
   }
 
+  &:disabled {
+    background: $disabled;
+    box-shadow: none;
+    cursor: default;
+  }
+
   svg {
     height: 32px;
     width: 32px;
+  }
+}
+.primary-button {
+  background: var(--primary-color);
+  box-shadow: $box-shadow;
+
+  &:hover {
+    background: var(--primary-color-lighter);
+  }
+
+  &[disabled] {
+    box-shadow: none;
+    color: rgba(0, 0, 0, 0.5);
+    background: $disabled;
+
+    &:hover {
+      cursor: not-allowed;
+    }
+  }
+}
+.red-button {
+  background: $error;
+  box-shadow: $box-shadow;
+
+  &:hover {
+    background: $error-lighter;
   }
 }
 
@@ -120,6 +127,7 @@ canvas {
   position: absolute;
   z-index: -1;
 }
+
 .character-card {
   canvas {
     border-radius: 16px;
