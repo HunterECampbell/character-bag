@@ -119,7 +119,11 @@
         </button>
       </div>
 
-      <transition name="slide" mode="out-in">
+      <transition-group
+        id="creation-transition-area"
+        name="slide"
+        mode="out-in"
+      >
         <CharacterCreationRaces
           v-show="currentTabIndex === 0"
           key="0"
@@ -132,7 +136,7 @@
         <CharacterCreationEquipment v-show="currentTabIndex === 5" key="5" />
         <CharacterCreationGold v-show="currentTabIndex === 6" key="6" />
         <CharacterCreationThemes v-show="currentTabIndex === 7" key="7" />
-      </transition>
+      </transition-group>
 
       <div id="next-section-area" v-if="screenSize > 450">
         <button
@@ -381,13 +385,13 @@
           type="button"
           :title="$t('character_creation.buttons.titles.finish')"
           :disabled="
-            !racesAreValid &&
-            !classesAreValid &&
-            !abilitiesAreValid &&
-            !descriptionIsValid &&
-            !spellsAreValid &&
-            !equipmentIsValid &&
-            !goldIsValid &&
+            !racesAreValid ||
+            !classesAreValid ||
+            !abilitiesAreValid ||
+            !descriptionIsValid ||
+            !spellsAreValid ||
+            !equipmentIsValid ||
+            !goldIsValid ||
             !themesAreValid
           "
           @click="createCharacter"
@@ -495,6 +499,11 @@ export default {
     display: flex;
     align-items: center;
     overflow: hidden;
+
+    #creation-transition-area {
+      height: 95%;
+      margin-top: 85px;
+    }
 
     .slide-leave-active,
     .slide-enter-active {
