@@ -582,7 +582,7 @@ export default {
         }
       }
 
-      #back-section-area {
+      #previous-section-area {
         padding-right: 16px;
       }
 

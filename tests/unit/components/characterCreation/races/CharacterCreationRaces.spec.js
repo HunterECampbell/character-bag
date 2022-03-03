@@ -392,12 +392,18 @@ describe("Character Creation Races Component", () => {
       ).toBeTruthy();
     }
     expect(wrapper.find("#deselect-character-button-top").exists()).toBe(true);
+    expect(
+      wrapper.emitted("updateRace")[wrapper.emitted("updateRace").length - 1]
+    ).toEqual([true]);
 
     wrapper.find("#deselect-character-button-top").trigger("click");
     await wrapper.vm.$nextTick();
 
     expect(wrapper.vm.selectedRace).toEqual({});
     expect(wrapper.find("#deselect-character-button-top").exists()).toBe(false);
+    expect(
+      wrapper.emitted("updateRace")[wrapper.emitted("updateRace").length - 1]
+    ).toEqual([false]);
 
     wrapper.find("#aarakocra-button").trigger("click");
     await wrapper.vm.$nextTick();
@@ -408,6 +414,9 @@ describe("Character Creation Races Component", () => {
 
     expect(wrapper.vm.selectedRace.id).toBe("aarakocra");
     expect(wrapper.find("#deselect-character-button").exists()).toBe(true);
+    expect(
+      wrapper.emitted("updateRace")[wrapper.emitted("updateRace").length - 1]
+    ).toEqual([true]);
 
     wrapper.find("#deselect-character-button").trigger("click");
     await wrapper.vm.$nextTick();
@@ -418,6 +427,9 @@ describe("Character Creation Races Component", () => {
         wrapper.findAll(".race-card").at(i).attributes("disabled")
       ).toBeFalsy();
     }
+    expect(
+      wrapper.emitted("updateRace")[wrapper.emitted("updateRace").length - 1]
+    ).toEqual([false]);
 
     wrapper.find("#aarakocra-button").trigger("click");
     await wrapper.vm.$nextTick();
