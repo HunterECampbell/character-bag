@@ -354,8 +354,8 @@ export default {
   }
 
   #spell-library-body {
-    height: 65%;
-    max-height: 65%;
+    height: 100%;
+    max-height: 100%;
     display: flex;
     align-items: center;
     overflow: hidden;
@@ -364,6 +364,8 @@ export default {
     #library-transition-area {
       height: 95%;
       margin-top: 85px;
+      width: 100%;
+      padding: 4px;
     }
 
     .slide-leave-active,
@@ -443,12 +445,22 @@ export default {
   }
 }
 
+@media (max-width: 1500px) {
+  .tab-button {
+    font-size: 16px;
+  }
+}
+
 @media (max-width: $phone) {
   #spell-library-page {
     padding: 8px;
 
     #spell-library-body {
       padding-top: 24px;
+    }
+
+    .dot-button {
+      margin: 0 4px !important;
     }
   }
 }
