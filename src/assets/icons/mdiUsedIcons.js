@@ -1,5 +1,6 @@
 import {
   mdiAlertCircleOutline,
+  mdiBottleTonicPlus,
   mdiCheckBold,
   mdiCheckCircleOutline,
   mdiChevronLeft,
@@ -11,10 +12,12 @@ import {
   mdiMenu,
   mdiMinus,
   mdiPlus,
+  mdiSwordCross,
 } from "@mdi/js";
 
 const mdiUsedIcons = {
   mdiAlertCircleOutline,
+  mdiBottleTonicPlus,
   mdiCheckBold,
   mdiCheckCircleOutline,
   mdiChevronLeft,
@@ -26,6 +29,7 @@ const mdiUsedIcons = {
   mdiMenu,
   mdiMinus,
   mdiPlus,
+  mdiSwordCross,
 };
 
 export default mdiUsedIcons;

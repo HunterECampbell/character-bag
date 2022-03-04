@@ -9,11 +9,31 @@
         <button
           :id="`${spell.id}-button`"
           class="spells-card card"
+          :class="{
+            learned: learnedSpellIDs && learnedSpellIDs.includes(spell.id),
+          }"
           :title="`${spell.name} ${$t('spell_library.buttons.titles.default')}`"
           v-for="(spell, index) in spells"
           :key="spell.id"
           @click="openModalWithSpellData(index)"
         >
+          <div class="spell-icons-area">
+            <mdicon
+              v-if="learnedSpellIDs && learnedSpellIDs.includes(spell.id)"
+              class="learned-icon spell-icon"
+              name="check-bold"
+            />
+            <mdicon
+              v-if="spell.damage"
+              class="attack-icon spell-icon"
+              name="sword-cross"
+            />
+            <mdicon
+              v-if="spell.healing"
+              class="heal-icon spell-icon"
+              name="bottle-tonic-plus"
+            />
+          </div>
           <p class="spell-name">
             {{ spell.name }}
           </p>
@@ -43,11 +63,14 @@
 
         <div id="spell-data-footer-area" class="card-footer">
           <button
-            v-if="!displayedSpellData.learned"
+            v-if="learnedSpells && !learnedSpells.includes(displayedSpellData)"
             id="learn-cantrip-button"
             class="primary-button"
             :title="$t('spell_library.buttons.titles.learn_spell')"
-            @click="learnSpell"
+            @click="
+              learnSpell(displayedSpellData);
+              showSpellData = false;
+            "
           >
             {{ $t("spell_library.buttons.learn_spell") }}
           </button>
@@ -56,7 +79,10 @@
             id="unlearn-cantrip-button"
             class="red-button"
             :title="$t('spell_library.buttons.titles.forget_spell')"
-            @click="forgetSpell"
+            @click="
+              forgetSpell(displayedSpellData);
+              showSpellData = false;
+            "
           >
             {{ $t("spell_library.buttons.forget_spell") }}
           </button>
@@ -70,6 +96,7 @@
 import { mixin as clickaway } from "vue-clickaway";
 import cantripsJSON from "@/dataJSON/spellsJSON/cantripsJSON";
 import SpellData from "@/components/spellLibrary/SpellData.vue";
+import { mapGetters, mapMutations } from "vuex";
 
 export default {
   name: "Cantrips",
@@ -84,21 +111,28 @@ export default {
       showSpellData: false,
     };
   },
+  computed: {
+    ...mapGetters("spells", ["learnedSpells"]),
+    learnedSpellIDs() {
+      const spellIDs = this.learnedSpells.map((spell) => spell.id);
+      return spellIDs;
+    },
+  },
   created() {
     this.spells = cantripsJSON.map((spell) => {
-      return { id: spell.id, name: spell.name };
+      return {
+        id: spell.id,
+        name: spell.name,
+        damage: spell.damage,
+        healing: spell.healing,
+      };
     });
   },
   methods: {
+    ...mapMutations("spells", ["forgetSpell", "learnSpell"]),
     closeModal() {
       this.showSpellData = false;
       this.displayedSpellData = {};
-    },
-    forgetSpell() {
-      console.log("Forget Spell Click");
-    },
-    learnSpell() {
-      console.log("Learn Spell Click");
     },
     openModalWithSpellData(index) {
       this.displayedSpellData = cantripsJSON[index];
@@ -137,6 +171,7 @@ export default {
         background: var(--primary-color-transparent);
         margin: 16px;
         padding: 0;
+        position: relative;
         transition-duration: 0.3s;
         cursor: pointer;
 
@@ -155,11 +190,31 @@ export default {
           }
         }
 
+        .spell-icons-area {
+          width: 90%;
+          position: absolute;
+          top: 4px;
+          display: flex;
+          justify-content: flex-end;
+
+          .spell-icon svg {
+            fill: var(--primary-text-color);
+          }
+
+          .learned-icon {
+            width: 100%;
+            text-align: left;
+          }
+        }
+
         .spell-name {
           font-size: 20px;
           color: var(--primary-text-color);
           margin: 8px 0;
         }
+      }
+      .learned {
+        border: solid 4px var(--primary-text-color);
       }
     }
   }
