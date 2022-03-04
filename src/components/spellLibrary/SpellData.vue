@@ -50,19 +50,22 @@
     </div>
 
     <div class="spell-description-area">
-      <p class="spell-description">{{ spellData.description }}</p>
+      <p
+        class="spell-description"
+        v-for="(value, index) in spellData.description"
+        :key="`description-value-${index}`"
+      >
+        {{ value }}
+      </p>
       <ul class="spell-description-list" v-if="spellData.descriptionList">
         <li
           class="spell-description-list-value"
           v-for="(value, index) in spellData.descriptionList"
-          :key="index"
+          :key="`description-list-value-${index}`"
         >
           {{ value }}
         </li>
       </ul>
-      <p class="spell-description" v-if="spellData.levelUpDescription">
-        {{ spellData.levelUpDescription }}
-      </p>
     </div>
   </section>
 </template>
@@ -130,10 +133,7 @@ export default {
     .spell-description-list {
       font-size: 20px;
       color: var(--primary-text-color);
-
-      .spell-description-list-value {
-        margin: 8px 0;
-      }
+      margin-top: -12px;
     }
   }
 }

@@ -12,9 +12,6 @@ const cantrips = [
     range: `12 ${i18n.t("general_labels.squares")}`,
     duration: { description: i18n.t("spells.durations.instantaneous") },
     description: i18n.t("spells.cantrips.acid_splash.description"),
-    levelUpDescription: i18n.t(
-      "spells.cantrips.acid_splash.level_up_description"
-    ),
   },
 
   {
@@ -26,9 +23,6 @@ const cantrips = [
     range: `24 ${i18n.t("general_labels.squares")}`,
     duration: `1 ${i18n.t("spells.durations.turn")}`,
     description: i18n.t("spells.cantrips.chill_touch.description"),
-    levelUpDescription: i18n.t(
-      "spells.cantrips.chill_touch.level_up_description"
-    ),
   },
 
   {
@@ -70,9 +64,6 @@ const cantrips = [
     range: `24 ${i18n.t("general_labels.squares")}`,
     duration: { description: i18n.t("spells.durations.instantaneous") },
     description: i18n.t("spells.cantrips.eldritch_blast.description"),
-    levelUpDescription: i18n.t(
-      "spells.cantrips.eldritch_blast.level_up_description"
-    ),
   },
 
   {
@@ -84,9 +75,6 @@ const cantrips = [
     range: `24 ${i18n.t("general_labels.squares")}`,
     duration: { description: i18n.t("spells.durations.instantaneous") },
     description: i18n.t("spells.cantrips.fire_bolt.description"),
-    levelUpDescription: i18n.t(
-      "spells.cantrips.fire_bolt.level_up_description"
-    ),
   },
 
   {
@@ -121,6 +109,146 @@ const cantrips = [
     range: `6 ${i18n.t("general_labels.squares")}`,
     duration: `1 ${i18n.t("spells.durations.minute")}`,
     description: i18n.t("spells.cantrips.mage_hand.description"),
+  },
+
+  {
+    id: "mending",
+    name: i18n.t("spells.cantrips.mending.name"),
+    type: i18n.t("spells.types.transmutation"),
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: i18n.t("general_labels.touch"),
+    duration: { description: i18n.t("spells.durations.instantaneous") },
+    description: i18n.t("spells.cantrips.mending.description"),
+  },
+
+  {
+    id: "message",
+    name: i18n.t("spells.cantrips.message.name"),
+    type: i18n.t("spells.types.transmutation"),
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `24 ${i18n.t("general_labels.squares")}`,
+    duration: `1 ${i18n.t("spells.durations.round")}`,
+    description: i18n.t("spells.cantrips.message.description"),
+  },
+
+  {
+    id: "minor-illusion",
+    name: i18n.t("spells.cantrips.minor_illusion.name"),
+    type: i18n.t("spells.types.illusion"),
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `6 ${i18n.t("general_labels.squares")}`,
+    duration: `1 ${i18n.t("spells.durations.minute")}`,
+    description: i18n.t("spells.cantrips.minor_illusion.description"),
+  },
+
+  {
+    id: "poison-spray",
+    name: i18n.t("spells.cantrips.poison_spray.name"),
+    type: i18n.t("spells.types.conjuration"),
+    damage: `1d12 ${i18n.t("damage_types.poison")}`,
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `2 ${i18n.t("general_labels.squares")}`,
+    duration: { description: i18n.t("spells.durations.instantaneous") },
+    description: i18n.t("spells.cantrips.poison_spray.description"),
+  },
+
+  {
+    id: "prestidigitation",
+    name: i18n.t("spells.cantrips.prestidigitation.name"),
+    type: i18n.t("spells.types.transmutation"),
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `2 ${i18n.t("general_labels.squares")}`,
+    duration: `${i18n.t("spells.durations.up_to")} 1 ${i18n.t(
+      "spells.durations.hour"
+    )}`,
+    description: i18n.t("spells.cantrips.prestidigitation.description"),
+    descriptionList: i18n.t(
+      "spells.cantrips.prestidigitation.description_list"
+    ),
+  },
+
+  {
+    id: "produce-flame",
+    name: i18n.t("spells.cantrips.produce_flame.name"),
+    type: i18n.t("spells.types.conjuration"),
+    damage: `1d8 ${i18n.t("damage_types.fire")}`,
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `${i18n.t("general_labels.self")} ${i18n.t(
+      "general_labels.or"
+    )} 6 ${i18n.t("general_labels.squares")}`,
+    duration: `10 ${i18n.t("spells.durations.minutes")}`,
+    description: i18n.t("spells.cantrips.produce_flame.description"),
+  },
+
+  {
+    id: "ray-of-frost",
+    name: i18n.t("spells.cantrips.ray_of_frost.name"),
+    type: i18n.t("spells.types.evocation"),
+    damage: `1d8 ${i18n.t("damage_types.cold")}`,
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `12 ${i18n.t("general_labels.squares")}`,
+    duration: { description: i18n.t("spells.durations.instantaneous") },
+    description: i18n.t("spells.cantrips.ray_of_frost.description"),
+  },
+
+  {
+    id: "resistance",
+    name: i18n.t("spells.cantrips.resistance.name"),
+    type: i18n.t("spells.types.abjuration"),
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: i18n.t("general_labels.touch"),
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
+        "spells.durations.minute"
+      )}`,
+    },
+    description: i18n.t("spells.cantrips.resistance.description"),
+  },
+
+  {
+    id: "sacred-flame",
+    name: i18n.t("spells.cantrips.sacred_flame.name"),
+    type: i18n.t("spells.types.evocation"),
+    damage: `1d8 ${i18n.t("damage_types.radiant")}`,
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `12 ${i18n.t("general_labels.squares")}`,
+    duration: { description: i18n.t("spells.durations.instantaneous") },
+    description: i18n.t("spells.cantrips.sacred_flame.description"),
+  },
+
+  {
+    id: "shillelagh",
+    name: i18n.t("spells.cantrips.shillelagh.name"),
+    type: i18n.t("spells.types.transmutation"),
+    damage: "1d8",
+    castingTime: `1 ${i18n.t("general_labels.bonus_action")}`,
+    range: i18n.t("general_labels.touch"),
+    duration: `1 ${i18n.t("spells.durations.minute")}`,
+    description: i18n.t("spells.cantrips.shillelagh.description"),
+  },
+
+  {
+    id: "shocking-grasp",
+    name: i18n.t("spells.cantrips.shocking_grasp.name"),
+    type: i18n.t("spells.types.evocation"),
+    damage: `1d8 ${i18n.t("damage_types.lightning")}`,
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: i18n.t("general_labels.touch"),
+    duration: { description: i18n.t("spells.durations.instantaneous") },
+    description: i18n.t("spells.cantrips.shocking_grasp.description"),
+  },
+
+  {
+    id: "thaumaturgy",
+    name: i18n.t("spells.cantrips.thaumaturgy.name"),
+    type: i18n.t("spells.types.transmutation"),
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `6 ${i18n.t("general_labels.squares")}`,
+    duration: `${i18n.t("spells.durations.up_to")} 1 ${i18n.t(
+      "spells.durations.minute"
+    )}`,
+    description: i18n.t("spells.cantrips.thaumaturgy.description"),
+    descriptionList: i18n.t("spells.cantrips.thaumaturgy.description_list"),
   },
 ];
 

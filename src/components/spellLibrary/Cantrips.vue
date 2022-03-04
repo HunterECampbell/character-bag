@@ -156,7 +156,7 @@ export default {
         }
 
         .spell-name {
-          font-size: 24px;
+          font-size: 20px;
           color: var(--primary-text-color);
           margin: 8px 0;
         }
