@@ -250,6 +250,29 @@ const cantrips = [
     description: i18n.t("spells.cantrips.thaumaturgy.description"),
     descriptionList: i18n.t("spells.cantrips.thaumaturgy.description_list"),
   },
+
+  {
+    id: "true-strike",
+    name: i18n.t("spells.cantrips.true_strike.name"),
+    type: i18n.t("spells.types.divination"),
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `6 ${i18n.t("general_labels.squares")}`,
+    duration: `${i18n.t("spells.durations.up_to")} 1 ${i18n.t(
+      "spells.durations.round"
+    )}`,
+    description: i18n.t("spells.cantrips.true_strike.description"),
+  },
+
+  {
+    id: "vicious-mockery",
+    name: i18n.t("spells.cantrips.vicious_mockery.name"),
+    type: i18n.t("spells.types.enchantment"),
+    damage: `1d4 ${i18n.t("damage_types.psychic")}`,
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `12 ${i18n.t("general_labels.squares")}`,
+    duration: { description: i18n.t("spells.durations.instantaneous") },
+    description: i18n.t("spells.cantrips.vicious_mockery.description"),
+  },
 ];
 
 export default cantrips;
