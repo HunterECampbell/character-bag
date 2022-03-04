@@ -321,6 +321,7 @@
     "stat_bonus": "Stat Bonus",
     "stat_bonuses": "Stat Bonuses",
     "swimming_speed": "Swimming Speed",
+    "touch": "Touch",
     "your": "Your"
   },
 
@@ -684,16 +685,68 @@
     "range": "Range",
     "duration": "Duration",
     "types": {
-      "conjuration": "Conjuration"
+      "conjuration": "Conjuration",
+      "divination": "Divination",
+      "evocation": "Evocation",
+      "necromancy": "Necromancy",
+      "transmutation": "Transmutation"
     },
     "durations": {
-      "instant": "Instant"
+      "concentration": "Concentration, up to",
+      "instantaneous": "Instantaneous",
+      "hour": "Hour",
+      "hours": "Hours",
+      "minute": "minute",
+      "minutes": "minutes",
+      "turn": "Turn",
+      "turns": "Turns"
     },
     "cantrips": {
       "acid_splash": {
         "name": "Acid Splash",
         "description": "You hurl a bubble of acid. Choose 1 creature within range, or choose 2 creatures within range that are within 1 square of each other.",
         "level_up_description": "This spell’s damage increases by 1d6 when you reach 5th level (2d6), 11th level (3d6), and 17th level (4d6)."
+      },
+      "chill_touch": {
+        "name": "Chill Touch",
+        "description": "You create a ghostly, skeletal hand in the space of a creature within range. Make a ranged spell attack against the creature to assail it with the chill of the grave. On a hit, the target takes 1d8 necrotic damage, and it can’t regain hit points until the start of your next turn. Until then, the hand clings to the target. If you hit an undead target, it also has disadvantage on attack rolls against you until the end of your next turn.",
+        "level_up_description": "This spell’s damage increases by 1d8 when you reach 5th level (2d8), 11th level (3d8), and 17th level (4d8)."
+      },
+      "dancing_lights": {
+        "name": "Dancing Lights",
+        "description": "You create up to 4 torch-sized lights within range, making them appear as torches, lanterns, or glowing orbs that hover in the air for the duration. You can also combine the 4 lights into 1 glowing vaguely humanoid form of Medium size. Whichever form you choose, each light sheds dim light in a 2 square radius. As a bonus action on your turn, you can move the lights up to 12 squares to a new spot within range. A light must be within 4 squares of another light created by this spell, and a light winks out if it exceeds the spell’s range."
+      },
+      "druidcraft": {
+        "name": "Druidcraft",
+        "description": "Whispering to the spirits of nature, you create 1 of the following effects within range:",
+        "description_list": {
+          "value_1": "You create a tiny, harmless sensory effect that predicts what the weather will be at your location for the next 24 hours. The effect might manifest as a golden orb for clear skies, a cloud for rain, falling snowflakes for snow, and so on. This effect persists for 1 round.",
+          "value_2": "You instantly make a flower blossom, a seed pod open, or a leaf bud bloom.",
+          "value_3": "You create an instantaneous, harmless sensory effect, such as falling leaves, a puff of wind, the sound of a small animal, or the faint odor of skunk. The effect must fit in a 1 square cube.",
+          "value_4": "You instantly light or snuff out a candle, a torch, or a small campfire."
+        }
+      },
+      "eldritch_blast": {
+        "name": "Eldritch Blast",
+        "description": "A beam of crackling energy streaks toward a creature within range. Make a ranged spell attack against the target. On a hit, the target takes 1d10 force damage.",
+        "level_up_description": "The spell creates more than 1 beam when you reach higher levels: 2 beams at 5th level, 3 beams at 11th level, and 4 beams at 17th level. You can direct the beams at the same target or at different ones. Make a separate attack roll for each beam."
+      },
+      "fire_bolt": {
+        "name": "Fire Bolt",
+        "description": "You hurl a mote of fire at a creature or object within range. Make a ranged spell attack against the target. On a hit, the target takes 1d10 fire damage. A flammable object hit by this spell ignites if it isn’t being worn or carried.",
+        "level_up_description": "This spell’s damage increases by 1d10 when you reach 5th level (2d10), 11th level (3d10), and 17th level (4d10)."
+      },
+      "guidance": {
+        "name": "Guidance",
+        "description": "You touch 1 willing creature. Once before the spell ends, the target can roll 1d4 and add the number rolled to 1 ability check of its choice. It can roll the die before or after making the ability check. The spell then ends."
+      },
+      "light": {
+        "name": "Light",
+        "description": "You touch 1 object that is no larger than 2 squares in any dimension. Until the spell ends, the object sheds bright light in a 4 square radius and dim light for an additional 4 squares. The light can be colored as you like. Completely covering the object with something opaque blocks the light. The spell ends if you cast it again or dismiss it as an action. If you target an object held or worn by a hostile creature, that creature must succeed on a Dexterity saving throw to avoid the spell."
+      },
+      "mage_hand": {
+        "name": "Mage Hand",
+        "description": "A spectral, floating hand appears at a point you choose within range. The hand lasts for the duration or until you dismiss it as an action. The hand vanishes if it is ever more than 6 squares away from you or if you cast this spell again. You can use your action to control the hand. You can use the hand to manipulate an object, open an unlocked door or container, stow or retrieve an item from an open container, or pour the contents out of a vial. You can move the hand up to 6 squares each time you use it. The hand can’t attack, activate magic items, or carry more than 10 pounds."
       }
     },
     "create_or_destroy_water": {

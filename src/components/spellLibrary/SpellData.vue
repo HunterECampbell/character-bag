@@ -37,13 +37,29 @@
 
     <div class="spell-data card">
       <p class="spell-data-title">{{ $t("spells.duration") }}</p>
-      <p class="spell-data-value-number-string">
-        {{ spellData.duration }}
+      <p
+        class="spell-data-value-number-string"
+        :class="{ 'spell-data-description': spellData.duration.description }"
+      >
+        {{
+          spellData.duration.description
+            ? spellData.duration.description
+            : spellData.duration
+        }}
       </p>
     </div>
 
     <div class="spell-description-area">
       <p class="spell-description">{{ spellData.description }}</p>
+      <ul class="spell-description-list" v-if="spellData.descriptionList">
+        <li
+          class="spell-description-list-value"
+          v-for="(value, index) in spellData.descriptionList"
+          :key="index"
+        >
+          {{ value }}
+        </li>
+      </ul>
       <p class="spell-description" v-if="spellData.levelUpDescription">
         {{ spellData.levelUpDescription }}
       </p>
@@ -84,12 +100,15 @@ export default {
       margin-bottom: 4px;
     }
 
-    .spell-data-value-number-string {
-      font-size: 36px;
-      margin: auto;
+    .spell-data-description {
+      font-size: 24px !important;
     }
     .spell-data-text {
-      font-size: 32px;
+      font-size: 28px;
+      margin: auto;
+    }
+    .spell-data-value-number-string {
+      font-size: 36px;
       margin: auto;
     }
   }
@@ -107,6 +126,14 @@ export default {
       font-size: 20px;
       color: var(--primary-text-color);
       white-space: pre-line;
+    }
+    .spell-description-list {
+      font-size: 20px;
+      color: var(--primary-text-color);
+
+      .spell-description-list-value {
+        margin: 8px 0;
+      }
     }
   }
 }
