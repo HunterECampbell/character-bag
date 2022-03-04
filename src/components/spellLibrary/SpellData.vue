@@ -1,0 +1,113 @@
+<template>
+  <section class="spell-data-area">
+    <div class="spell-data card">
+      <p class="spell-data-title">{{ $t("spells.spell_type") }}</p>
+      <p class="spell-data-text">
+        {{ spellData.type }}
+      </p>
+    </div>
+
+    <div class="spell-data card">
+      <p class="spell-data-title">{{ $t("spells.casting_time") }}</p>
+      <p class="spell-data-value-number-string">
+        {{ spellData.castingTime }}
+      </p>
+    </div>
+
+    <div class="spell-data card" v-if="spellData.damage">
+      <p class="spell-data-title">{{ $t("spells.damage") }}</p>
+      <p class="spell-data-value-number-string">
+        {{ spellData.damage }}
+      </p>
+    </div>
+
+    <div class="spell-data card" v-if="spellData.healing">
+      <p class="spell-data-title">{{ $t("spells.healing") }}</p>
+      <p class="spell-data-value-number-string">
+        {{ spellData.healing }}
+      </p>
+    </div>
+
+    <div class="spell-data card">
+      <p class="spell-data-title">{{ $t("spells.range") }}</p>
+      <p class="spell-data-value-number-string">
+        {{ spellData.range }}
+      </p>
+    </div>
+
+    <div class="spell-data card">
+      <p class="spell-data-title">{{ $t("spells.duration") }}</p>
+      <p class="spell-data-value-number-string">
+        {{ spellData.duration }}
+      </p>
+    </div>
+
+    <div class="spell-description-area">
+      <p class="spell-description">{{ spellData.description }}</p>
+      <p class="spell-description" v-if="spellData.levelUpDescription">
+        {{ spellData.levelUpDescription }}
+      </p>
+    </div>
+  </section>
+</template>
+
+<script>
+export default {
+  name: "RacialTraits",
+  props: {
+    spellData: {
+      type: Object,
+      required: true,
+    },
+  },
+};
+</script>
+
+<style lang="scss" scoped>
+.spell-data-area {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  .spell-data {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    background: var(--primary-color-transparent);
+    height: 175px;
+    width: 175px;
+    margin: 12px;
+
+    .spell-data-title {
+      font-size: 28px;
+      margin-top: 0;
+      margin-bottom: 4px;
+    }
+
+    .spell-data-value-number-string {
+      font-size: 36px;
+      margin: auto;
+    }
+    .spell-data-text {
+      font-size: 32px;
+      margin: auto;
+    }
+  }
+
+  .spell-description-area {
+    height: 250px;
+    width: 100%;
+    border: solid 3px var(--primary-text-color);
+    border-radius: 8px;
+    margin: 16px 32px;
+    padding: 0 16px;
+    overflow: auto;
+
+    .spell-description {
+      font-size: 20px;
+      color: var(--primary-text-color);
+      white-space: pre-line;
+    }
+  }
+}
+</style>

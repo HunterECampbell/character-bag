@@ -145,6 +145,18 @@
   },
 
   "spell_library": {
+    "titles": {
+      "cantrips": "Cantrips",
+      "level_1": "Level 1",
+      "level_2": "Level 2",
+      "level_3": "Level 3",
+      "level_4": "Level 4",
+      "level_5": "Level 5",
+      "level_6": "Level 6",
+      "level_7": "Level 7",
+      "level_8": "Level 8",
+      "level_9": "Level 9"
+    },
     "buttons": {
       "cantrips": "Cantrips",
       "level_1": "Level 1",
@@ -156,6 +168,8 @@
       "level_7": "Level 7",
       "level_8": "Level 8",
       "level_9": "Level 9",
+      "learn_spell": "Learn Spell",
+      "forget_spell": "Forget Spell",
       "titles": {
         "cantrips": "Cantrips Button",
         "level_1": "Level 1 Button",
@@ -169,7 +183,11 @@
         "level_9": "Level 9 Button",
         "next": "Next Button",
         "previous": "Previous Button",
-        "dot": "Dot Button"
+        "dot": "Dot Button",
+        "default": "Button",
+        "close": "Close Button",
+        "learn_spell": "Learn Spell Button",
+        "forget_spell": "Forget Spell Button"
       }
     }
   },
@@ -268,6 +286,7 @@
   },
 
   "general_labels": {
+    "action": "Action",
     "advantages": "Advantages",
     "artisan_tool_proficiency": "Artisan Tool Proficiency",
     "artisan_tool_proficiencies": "Artisan Tool Proficiencies",
@@ -658,6 +677,25 @@
   },
 
   "spells": {
+    "spell_type": "Spell Type",
+    "damage": "Damage",
+    "healing": "Healing",
+    "casting_time": "Casting Time",
+    "range": "Range",
+    "duration": "Duration",
+    "types": {
+      "conjuration": "Conjuration"
+    },
+    "durations": {
+      "instant": "Instant"
+    },
+    "cantrips": {
+      "acid_splash": {
+        "name": "Acid Splash",
+        "description": "You hurl a bubble of acid. Choose 1 creature within range, or choose 2 creatures within range that are within 1 square of each other.",
+        "level_up_description": "This spell’s damage increases by 1d6 when you reach 5th level (2d6), 11th level (3d6), and 17th level (4d6)."
+      }
+    },
     "create_or_destroy_water": {
       "name": "Create or Destroy Water"
     },

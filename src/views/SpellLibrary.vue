@@ -134,11 +134,7 @@
 
     <div id="spell-library-body">
       <transition-group id="library-transition-area" name="slide" mode="out-in">
-        <CharacterCreationRaces
-          v-show="currentTabIndex === 0"
-          key="0"
-          @updateRace="racesAreValid = $event"
-        />
+        <Cantrips v-show="currentTabIndex === 0" key="0" />
       </transition-group>
     </div>
 
@@ -295,12 +291,12 @@
 </template>
 
 <script>
-import CharacterCreationRaces from "@/components/characterCreation/CharacterCreationRaces.vue";
+import Cantrips from "@/components/spellLibrary/Cantrips.vue";
 
 export default {
   name: "SpellLibrary",
   components: {
-    CharacterCreationRaces,
+    Cantrips,
   },
   data() {
     return {
