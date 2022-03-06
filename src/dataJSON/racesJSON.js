@@ -520,7 +520,12 @@ const races = [
       resistances: [i18n.t("damage_types.fire")],
       levels: {
         "3rd": {
-          spells: [{ id: null, name: i18n.t("spells.burning_hands.name") }], // TODO: Get ID (Spell: Burning Hands)
+          spells: [
+            {
+              id: "burning-hands",
+              name: i18n.t("spells.level_1.burning_hands.name"),
+            },
+          ],
         },
       },
       spells: [{ id: null, name: i18n.t("spells.produce_flame.name") }], // TODO: Get ID (Spell: Produce Flame)

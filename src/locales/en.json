@@ -904,6 +904,113 @@
         }
       }
     },
+    "level_1": {
+      "alarm": {
+        "name": "Alarm",
+        "description": {
+          "value_1": "You set an alarm against unwanted intrusion. Choose a door, a window, or an area within range that is no larger than a 4 square cube. Until the spell ends, an alarm alerts you whenever a Tiny or larger creature touches or enters the warded area. When you cast the spell, you can designate creatures that won’t set off the alarm. You also choose whether the alarm is mental or audible.",
+          "value_2": "A mental alarm alerts you with a ping in your mind if you are within 1 mile or 1.5 kilometers of the warded area. This ping awakens you if you are sleeping.",
+          "value_3": "An audible alarm produces the sound of a hand bell for 10 seconds within 12 squares."
+        }
+      },
+      "animal_friendship": {
+        "name": "Animal Friendship",
+        "description": {
+          "value_1": "This spell lets you convince a beast that you mean it no harm. Choose a beast that you can see within range. It must see and hear you. If the beast’s Intelligence is 4 or higher, the spell fails. Otherwise, the beast must succeed on a Wisdom saving throw or be charmed by you for the spell’s duration.",
+          "value_2": "If you or one of your companions harms the target, the spells ends.",
+          "value_3": "When you cast this spell using a spell slot of 2nd level or higher, you can affect 1 additional beast for each slot level above 1st."
+        }
+      },
+      "bane": {
+        "name": "Bane",
+        "description": {
+          "value_1": "Up to 3 creatures of your choice that you can see within range must make Charisma saving throws. Whenever a target that fails this saving throw makes an attack roll or a saving throw before the spell ends, the target must roll 1d4 and subtract the number rolled from the attack roll or saving throw.",
+          "value_2": "When you cast this spell using a spell slot of 2nd level or higher, you can target 1 additional creature for each slot level above 1st."
+        }
+      },
+      "bless": {
+        "name": "Bless",
+        "description": {
+          "value_1": "You bless up to 3 creatures of your choice within range. Whenever a target makes an attack roll or a saving throw before the spell ends, the target can roll 1d4 and add the number rolled to the attack roll or saving throw.",
+          "value_2": "When you cast this spell using a spell slot of 2nd level or higher, you can target 1 additional creature for each slot level above 1st."
+        }
+      },
+      "burning_hands": {
+        "name": "Burning Hands",
+        "description": {
+          "value_1": "As you hold your hands with thumbs touching and fingers spread, a thin sheet of flames shoots forth from your outstretched fingertips. Each creature in a 3 square cone must make a Dexterity saving throw. A creature takes 3d6 fire damage on a failed save, or half as much damage on a successful one.",
+          "value_2": "The fire ignites any flammable objects in the area that aren’t being worn or carried.",
+          "value_3": "When you cast this spell using a spell slot of 2nd level or higher, the damage increases by 1d6 for each slot level above 1st."
+        }
+      },
+      "charm_person": {
+        "name": "Charm Person",
+        "description": {
+          "value_1": "You attempt to charm a humanoid you can see within range. It must make a Wisdom saving throw, and does so with advantage if you or your companions are fighting it. If it fails the saving throw, it is charmed by you until the spell ends or until you or your companions do anything harmful to it. The charmed creature regards you as a friendly acquaintance.",
+          "value_2": "When the spell ends, the creature knows it was charmed by you.",
+          "value_3": "When you cast this spell using a spell slot of 2nd level or higher, you can target 1 additional creature for each slot level above 1st. The creatures must be within 6 squares of each other when you target them."
+        }
+      },
+      "chromatic_orb": {
+        "name": "Chromatic Orb",
+        "description": {
+          "value_1": "You throw a colorful orb of energy at a creature that you can see within range.",
+          "value_2": "Choose acid, cold, fire, lightning, poison, or thunder, and then make a ranged spell attack against the target. If the attack hits, the creature takes 3d8 damage of the type you chose.",
+          "value_3": "When you cast this spell using a spell slot of 2nd level or higher, the damage increases by 1d8 for each slot level above 1st."
+        }
+      },
+      "color_spray": {
+        "name": "Color Spray",
+        "description": {
+          "value_1": "A dazzling array of flashing, colored light springs from your hand.",
+          "value_2": "Roll 6d10; the total is how many hit points of creatures this spell can effect. Creatures in a 3 square cone originating from you are affected in ascending order of their current hit points (ignoring unconscious creatures and creatures that can’t see).",
+          "value_3": "Starting with the creature that has the lowest current hit points, each creature affected by this spell is blinded until the spell ends. Subtract each creature’s hit points from the total before moving on to the creature with the next lowest hit points. A creature’s hit points must be equal to or less than the remaining total for that creature to be affected.",
+          "value_4": "When you cast this spell using a spell slot of 2nd level or higher, roll an additional 2d10 for each slot level above 1st."
+        }
+      },
+      "command": {
+        "name": "Command",
+        "description": {
+          "value_1": "You speak a 1 word command to a creature you can see within range. The target must succeed on a Wisdom saving throw or follow the command on its next turn. The spell has no effect if the target is undead, if it doesn’t understand your language, or if your command is directly harmful to it.",
+          "value_2": "Some typical commands and their effects follow. You might issue a command other than one described here. If you do so, the DM determines how the target behaves. If the target can’t follow your command, the spell ends."
+        },
+        "description_list": {
+          "value_1": {
+            "bold": "Approach",
+            "values": {
+              "value_1": ": The target moves toward you by the shortest and most direct route, ending its turn if it moves within 1 square of you."
+            }
+          },
+          "value_2": {
+            "bold": "Drop",
+            "values": {
+              "value_1": ": The target drops whatever it is holding and then ends its turn."
+            }
+          },
+          "value_3": {
+            "bold": "Flee",
+            "values": {
+              "value_1": ": The target spends its turn moving away from you by the fastest available means."
+            }
+          },
+          "value_4": {
+            "bold": "Grovel",
+            "values": {
+              "value_1": ": The target falls prone and then ends its turn."
+            }
+          },
+          "value_5": {
+            "bold": "Halt",
+            "values": {
+              "value_1": ": The target doesn’t move and takes no actions. A flying creature stays aloft, provided that it is able to do so. If it must move to stay aloft, it flies the minimum distance needed to remain in the air."
+            }
+          }
+        },
+        "description_after": {
+          "value_1": "When you cast this spell using a spell slot of 2nd level or higher, you can affect 1 additional creature for each slot level above 1st. The creatures must be within 6 squares of each other when you target them."
+        }
+      }
+    },
     "create_or_destroy_water": {
       "name": "Create or Destroy Water"
     },
@@ -915,9 +1022,6 @@
     },
     "detect_magic": {
       "name": "Detect Magic"
-    },
-    "burning_hands": {
-      "name": "Burning Hands"
     },
     "fog_cloud": {
       "name": "Fog Cloud"

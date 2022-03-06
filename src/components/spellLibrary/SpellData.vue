@@ -16,8 +16,15 @@
 
     <div class="spell-data card" v-if="spellData.damage">
       <p class="spell-data-title">{{ $t("spells.damage") }}</p>
-      <p class="spell-data-value-number-string">
-        {{ spellData.damage }}
+      <p
+        class="spell-data-value-number-string"
+        :class="{ 'spell-data-description': spellData.duration.description }"
+      >
+        {{
+          spellData.damage.description
+            ? spellData.damage.description
+            : spellData.damage
+        }}
       </p>
     </div>
 
@@ -63,9 +70,24 @@
           v-for="(value, index) in spellData.descriptionList"
           :key="`description-list-value-${index}`"
         >
-          {{ value }}
+          <b v-if="value.bold">{{ value.bold }}</b>
+          <span v-if="value.values">
+            <span
+              v-for="(item, index) in value.values"
+              :key="`sub-value-${index}`"
+              >{{ item }}</span
+            >
+          </span>
+          <p v-else>{{ value }}</p>
         </li>
       </ul>
+      <p
+        class="spell-description"
+        v-for="(value, index) in spellData.descriptionAfter"
+        :key="`description-value-${index}`"
+      >
+        {{ value }}
+      </p>
     </div>
   </section>
 </template>
