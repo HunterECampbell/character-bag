@@ -70,7 +70,8 @@
           v-for="(value, index) in spellData.descriptionList"
           :key="`description-list-value-${index}`"
         >
-          <b v-if="value.bold">{{ value.bold }}</b>
+          {{ !value.values ? value : "" }}
+          <b v-if="value.values && value.bold">{{ value.bold }}</b>
           <span v-if="value.values">
             <span
               v-for="(item, index) in value.values"
@@ -78,7 +79,6 @@
               >{{ item }}</span
             >
           </span>
-          <p v-else>{{ value }}</p>
         </li>
       </ul>
       <p
