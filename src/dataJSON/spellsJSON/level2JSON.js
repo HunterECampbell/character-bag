@@ -468,6 +468,203 @@ const level2 = [
     },
     description: i18n.t("spells.level_2.hold_person.description"),
   },
+
+  {
+    id: "invisibility",
+    name: i18n.t("spells.level_2.invisibility.name"),
+    school: i18n.t("spells.schools.illusion"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.invisibility"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: i18n.t("general_labels.touch"),
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
+        "spells.durations.hour"
+      )}`,
+    },
+    description: i18n.t("spells.level_2.invisibility.description"),
+  },
+
+  {
+    id: "knock",
+    name: i18n.t("spells.level_2.knock.name"),
+    school: i18n.t("spells.schools.transmutation"),
+    components: [i18n.t("spells.components.verbal")],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `12 ${i18n.t("general_labels.squares")}`,
+    duration: { description: i18n.t("spells.durations.instantaneous") },
+    description: i18n.t("spells.level_2.knock.description"),
+  },
+
+  {
+    id: "lesser-restoration",
+    name: i18n.t("spells.level_2.lesser_restoration.name"),
+    school: i18n.t("spells.schools.abjuration"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: i18n.t("general_labels.touch"),
+    duration: { description: i18n.t("spells.durations.instantaneous") },
+    description: i18n.t("spells.level_2.lesser_restoration.description"),
+  },
+
+  {
+    id: "levitate",
+    name: i18n.t("spells.level_2.levitate.name"),
+    school: i18n.t("spells.schools.transmutation"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.levitate"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `12 ${i18n.t("general_labels.squares")}`,
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 10 ${i18n.t(
+        "spells.durations.minutes"
+      )}`,
+    },
+    description: i18n.t("spells.level_2.levitate.description"),
+  },
+
+  {
+    id: "locate-animals-or-plants",
+    name: i18n.t("spells.level_2.locate_animals_or_plants.name"),
+    school: i18n.t("spells.schools.divination"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.locate_animals_or_plants"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: i18n.t("general_labels.self"),
+    duration: { description: i18n.t("spells.durations.instantaneous") },
+    description: i18n.t("spells.level_2.locate_animals_or_plants.description"),
+  },
+
+  {
+    id: "locate-object",
+    name: i18n.t("spells.level_2.locate_object.name"),
+    school: i18n.t("spells.schools.divination"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.locate_object"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: i18n.t("general_labels.self"),
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 10 ${i18n.t(
+        "spells.durations.minutes"
+      )}`,
+    },
+    description: i18n.t("spells.level_2.locate_object.description"),
+  },
+
+  {
+    id: "magic-mouth",
+    name: i18n.t("spells.level_2.magic_mouth.name"),
+    school: i18n.t("spells.schools.illusion"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.magic_mouth"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `6 ${i18n.t("general_labels.squares")}`,
+    duration: i18n.t("spells.durations.until_dispelled"),
+    description: i18n.t("spells.level_2.magic_mouth.description"),
+  },
+
+  {
+    id: "magic-weapon",
+    name: i18n.t("spells.level_2.magic_weapon.name"),
+    school: i18n.t("spells.schools.transmutation"),
+    damage: "+1",
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.bonus_action")}`,
+    range: i18n.t("general_labels.touch"),
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
+        "spells.durations.hour"
+      )}`,
+    },
+    description: i18n.t("spells.level_2.magic_weapon.description"),
+  },
+
+  {
+    id: "mirror-image",
+    name: i18n.t("spells.level_2.mirror_image.name"),
+    school: i18n.t("spells.schools.illusion"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: i18n.t("general_labels.self"),
+    duration: `1 ${i18n.t("spells.durations.minute")}`,
+    description: i18n.t("spells.level_2.mirror_image.description"),
+  },
+
+  {
+    id: "misty-step",
+    name: i18n.t("spells.level_2.misty_step.name"),
+    school: i18n.t("spells.schools.conjuration"),
+    components: [i18n.t("spells.components.verbal")],
+    castingTime: `1 ${i18n.t("general_labels.bonus_action")}`,
+    range: i18n.t("general_labels.self"),
+    duration: { description: i18n.t("spells.durations.instantaneous") },
+    description: i18n.t("spells.level_2.misty_step.description"),
+  },
+
+  {
+    id: "moonbeam",
+    name: i18n.t("spells.level_2.moonbeam.name"),
+    school: i18n.t("spells.schools.evocation"),
+    damage: `2d10 ${i18n.t("damage_types.radiant")}`,
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.moonbeam_1"),
+      i18n.t("spells.components.moonbeam_2"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `24 ${i18n.t("general_labels.squares")}`,
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
+        "spells.durations.minute"
+      )}`,
+    },
+    description: i18n.t("spells.level_2.moonbeam.description"),
+  },
+
+  {
+    id: "pass-without-trace",
+    name: i18n.t("spells.level_2.pass_without_trace.name"),
+    school: i18n.t("spells.schools.abjuration"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.pass_without_trace_1"),
+      i18n.t("spells.components.pass_without_trace_2"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: i18n.t("general_labels.self"),
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
+        "spells.durations.hour"
+      )}`,
+    },
+    description: i18n.t("spells.level_2.pass_without_trace.description"),
+  },
 ];
 
 export default level2;

@@ -212,4 +212,10 @@ export default {
     background: rgba(white, 0.7);
   }
 }
+
+@media (max-width: $phone) {
+  .spell-description-area {
+    margin: 8px 16px !important;
+  }
+}
 </style>

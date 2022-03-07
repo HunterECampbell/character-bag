@@ -471,7 +471,9 @@ const races = [
       size: i18n.t("sizes.medium"),
       speed: `6 ${i18n.t("general_labels.squares")}`,
       languages: [i18n.t("languages.common"), i18n.t("languages.primordial")],
-      spells: [{ id: null, name: i18n.t("spells.levitate.name") }], // TODO: Get ID (Spell: Levitate)
+      spells: [
+        { id: "levitate", name: i18n.t("spells.level_2.levitate.name") },
+      ],
       general: [
         {
           title: i18n.t("racial_traits.unending_breath.title"),
@@ -494,7 +496,12 @@ const races = [
       size: i18n.t("sizes.medium"),
       speed: `6 ${i18n.t("general_labels.squares")}`,
       languages: [i18n.t("languages.common"), i18n.t("languages.primordial")],
-      spells: [{ id: null, name: i18n.t("spells.pass_without_trace.name") }], // TODO: Get ID (Spell: Pass Without Trace)
+      spells: [
+        {
+          id: "pass-without-trace",
+          name: i18n.t("spells.level_2.pass_without_trace.name"),
+        },
+      ],
       general: [
         {
           title: i18n.t("racial_traits.earth_walk.title"),
