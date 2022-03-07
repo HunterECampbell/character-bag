@@ -378,7 +378,7 @@ const level1 = [
     ],
     castingTime: {
       description: `1 ${i18n.t("general_labels.reaction")} - ${i18n.t(
-        "spells.reactions.falls"
+        "spells.reactions.feather_fall"
       )}`,
     },
     range: `12 ${i18n.t("general_labels.squares")}`,
@@ -510,7 +510,7 @@ const level1 = [
     ],
     castingTime: {
       description: `1 ${i18n.t("general_labels.reaction")} - ${i18n.t(
-        "spells.reactions.damaged"
+        "spells.reactions.hellish_rebuke"
       )}`,
     },
     range: `12 ${i18n.t("general_labels.squares")}`,
@@ -679,6 +679,177 @@ const level1 = [
     range: `24 ${i18n.t("general_labels.squares")}`,
     duration: { description: i18n.t("spells.durations.instantaneous") },
     description: i18n.t("spells.level_1.magic_missile.description"),
+  },
+
+  {
+    id: "protection-from-evil-and-good",
+    name: i18n.t("spells.level_1.protection_from_evil_and_good.name"),
+    school: i18n.t("spells.schools.abjuration"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.protection_from_evil_and_good"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: i18n.t("general_labels.touch"),
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 10 ${i18n.t(
+        "spells.durations.minutes"
+      )}`,
+    },
+    description: i18n.t(
+      "spells.level_1.protection_from_evil_and_good.description"
+    ),
+  },
+
+  {
+    id: "purify-food-and-drink",
+    name: i18n.t("spells.level_1.purify_food_and_drink.name"),
+    school: i18n.t("spells.schools.transmutation"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `2 ${i18n.t("general_labels.squares")}`,
+    duration: { description: i18n.t("spells.durations.instantaneous") },
+    description: i18n.t("spells.level_1.purify_food_and_drink.description"),
+  },
+
+  {
+    id: "sanctuary",
+    name: i18n.t("spells.level_1.sanctuary.name"),
+    school: i18n.t("spells.schools.abjuration"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.sanctuary"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.bonus_action")}`,
+    range: `6 ${i18n.t("general_labels.squares")}`,
+    duration: `1 ${i18n.t("spells.durations.minute")}`,
+    description: i18n.t("spells.level_1.sanctuary.description"),
+  },
+
+  {
+    id: "shield",
+    name: i18n.t("spells.level_1.shield.name"),
+    school: i18n.t("spells.schools.abjuration"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+    ],
+    castingTime: {
+      description: `1 ${i18n.t("general_labels.reaction")} - ${i18n.t(
+        "spells.reactions.shield"
+      )}`,
+    },
+    range: i18n.t("general_labels.self"),
+    duration: `1 ${i18n.t("spells.durations.round")}`,
+    description: i18n.t("spells.level_1.shield.description"),
+  },
+
+  {
+    id: "shield-of-faith",
+    name: i18n.t("spells.level_1.shield_of_faith.name"),
+    school: i18n.t("spells.schools.abjuration"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.shield_of_faith"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.bonus_action")}`,
+    range: `12 ${i18n.t("general_labels.squares")}`,
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 10 ${i18n.t(
+        "spells.durations.minutes"
+      )}`,
+    },
+    description: i18n.t("spells.level_1.shield_of_faith.description"),
+  },
+
+  {
+    id: "silent-image",
+    name: i18n.t("spells.level_1.silent_image.name"),
+    school: i18n.t("spells.schools.illusion"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.silent_image"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `12 ${i18n.t("general_labels.squares")}`,
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 10 ${i18n.t(
+        "spells.durations.minutes"
+      )}`,
+    },
+    description: i18n.t("spells.level_1.silent_image.description"),
+  },
+
+  {
+    id: "sleep",
+    name: i18n.t("spells.level_1.sleep.name"),
+    school: i18n.t("spells.schools.enchantment"),
+    damage: `${i18n.t("spells.durations.up_to")} 5d8`,
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.sleep"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `18 ${i18n.t("general_labels.squares")}`,
+    duration: `1 ${i18n.t("spells.durations.minute")}`,
+    description: i18n.t("spells.level_1.sleep.description"),
+  },
+
+  {
+    id: "speak-with-animals",
+    name: i18n.t("spells.level_1.speak_with_animals.name"),
+    school: i18n.t("spells.schools.divination"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: i18n.t("general_labels.self"),
+    duration: `10 ${i18n.t("spells.durations.minutes")}`,
+    description: i18n.t("spells.level_1.speak_with_animals.description"),
+  },
+
+  {
+    id: "thunderwave",
+    name: i18n.t("spells.level_1.thunderwave.name"),
+    school: i18n.t("spells.schools.evocation"),
+    damage: `2d8 ${i18n.t("damage_types.thunder")}`,
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: {
+      description: `${i18n.t("general_labels.self")} (3 ${i18n.t(
+        "damage_types.cube"
+      )})`,
+    },
+    duration: { description: i18n.t("spells.durations.instantaneous") },
+    description: i18n.t("spells.level_1.thunderwave.description"),
+  },
+
+  {
+    id: "unseen-servant",
+    name: i18n.t("spells.level_1.unseen_servant.name"),
+    school: i18n.t("spells.schools.conjuration"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.unseen_servant_1"),
+      i18n.t("spells.components.unseen_servant_2"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `12 ${i18n.t("general_labels.squares")}`,
+    duration: `1 ${i18n.t("spells.durations.hour")}`,
+    description: i18n.t("spells.level_1.unseen_servant.description"),
   },
 ];
 

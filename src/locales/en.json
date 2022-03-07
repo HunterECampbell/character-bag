@@ -260,7 +260,8 @@
     "slashing": "Slashing",
     "thunder": "Thunder",
     "line": "Line of Squares",
-    "cone": "Square Cone"
+    "cone": "Square Cone",
+    "cube": "Square Cube"
   },
 
   "effects": {
@@ -724,10 +725,17 @@
       "mending": "2 lodestones",
       "message": "A short piece of copper wire",
       "minor_illusion": "A bit of fleece",
+      "protection_from_evil_and_good": "Holy water or powdered silver and iron, which the spell consumes",
       "resistance": "Miniature cloak",
+      "sanctuary": "A small silver mirror",
+      "shield_of_faith": "A small parchment with a bit of holy text written on it",
       "shillelagh_1": "Mistletoe",
       "shillelagh_2": "A shamrock leaf",
-      "shillelagh_3": "A club or quarterstaff"
+      "shillelagh_3": "A club or quarterstaff",
+      "silent_image": "A bit of fleece",
+      "sleep": "A pinch of fine sand, rose petals, or a cricket",
+      "unseen_servant_1": "A piece of string",
+      "unseen_servant_2": "A bit of wood"
     },
     "durations": {
       "concentration": "Concentration, up to",
@@ -749,8 +757,9 @@
       "per_dart": "per Dart"
     },
     "reactions": {
-      "damaged": "After being hurt by a creature within 12 squares of you",
-      "falls": "When you or a creature within 12 squares of you falls"
+      "feather_fall": "When you or a creature within 12 squares of you falls",
+      "hellish_rebuke": "After being hurt by a creature within 12 squares of you",
+      "shield": "Hit by an attack or targeted by Magic Missile"
     },
     "schools": {
       "abjuration": "Abjuration",
@@ -1346,6 +1355,81 @@
         "description": {
           "value_1": "You create 3 glowing darts of magical force. Each dart hits a creature of your choice that you can see within range. A dart deals 1d4 + 1 force damage to its target. The darts all strike simultaneously, and you can direct them to hit 1 creature or several.",
           "value_2": "When you cast this spell using a spell slot of 2nd level or higher, the spell creates 1 additional dart for each slot level above 1st."
+        }
+      },
+      "protection_from_evil_and_good": {
+        "name": "Protection from Evil and Good",
+        "description": {
+          "value_1": "Until the spell ends, 1 willing creature you touch is protected against certain types of creatures: aberrations, celestials, elementals, fey, fiends, and undead.",
+          "value_2": "The protection grants several benefits. Creatures of those types have disadvantage on attack rolls against the target. The target also can’t be charmed, frightened, or possessed by them. If the target is already charmed, frightened, or possessed by such a creature, the target has advantage on any new saving throw against the relevant effect."
+        }
+      },
+      "purify_food_and_drink": {
+        "name": "Purify Food and Drink",
+        "description": {
+          "value_1": "All nonmagical food and drink within a 1 square radius sphere centered on a point of your choice within range is purified and rendered free of poison and disease."
+        }
+      },
+      "sanctuary": {
+        "name": "Sanctuary",
+        "description": {
+          "value_1": "You ward a creature within range against attack. Until the spell ends, any creature who targets the warded creature with an attack or a harmful spell must first make a Wisdom saving throw. On a failed save, the creature must choose a new target or lose the attack or spell. This spell doesn’t protect the warded creature from area effects, such as the explosion of a fireball.",
+          "value_2": "If the warded creature makes an attack or casts a spell that affects an enemy creature, this spell ends."
+        }
+      },
+      "shield": {
+        "name": "Shield",
+        "description": {
+          "value_1": "An invisible barrier of magical force appears and protects you. Until the start of your next turn, you have a +5 bonus to AC, including against the triggering attack, and you take no damage from magic missile."
+        }
+      },
+      "shield_of_faith": {
+        "name": "Shield of Faith",
+        "description": {
+          "value_1": "A shimmering field appears and surrounds a creature of your choice within range, granting it a +2 bonus to AC for the duration."
+        }
+      },
+      "silent_image": {
+        "name": "Silent Image",
+        "description": {
+          "value_1": "You create the image of an object, a creature, or some other visible phenomenon that is no larger than a 3 square cube. The image appears at a spot within range and lasts for the duration. The image is purely visual; it isn’t accompanied by sound, smell, or other sensory effects.",
+          "value_2": "You can use your action to cause the image to move to any spot within range. As the image changes location, you can alter its appearance so that its movements appear natural for the image. For example, if you create an image of a creature and move it, you can alter the image so that it appears to be walking.",
+          "value_3": "Physical interaction with the image reveals it to be an illusion, because things can pass through it. A creature that uses its action to examine the image can determine that it is an illusion with a successful Intelligence (Investigation) check against your spell save DC. If a creature discerns the illusion for what it is, the creature can see through the image."
+        }
+      },
+      "sleep": {
+        "name": "Sleep",
+        "description": {
+          "value_1": "This spell sends creatures into a magical slumber.",
+          "value_2": "Roll 5d8; the total is how many hit points of creatures this spell can affect. Creatures within 4 squares of a point you choose within range are affected in ascending order of their current hit points (ignoring unconscious creatures).",
+          "value_3": "Starting with the creature that has the lowest current hit points, each creature affected by this spell falls unconscious until the spell ends, the sleeper takes damage, or someone uses an action to shake or slap the sleeper awake. Subtract each creature’s hit points from the total before moving on to the creature with the next lowest hit points. A creature’s hit points must be equal to or less than the remaining total for that creature to be affected.",
+          "value_4": "Undead and creatures immune to being charmed aren’t affected by this spell.",
+          "value_5": "When you cast this spell using a spell slot of 2nd level or higher, roll an additional 2d8 for each slot level above 1st."
+        }
+      },
+      "speak_with_animals": {
+        "name": "Speak with Animals",
+        "description": {
+          "value_1": "You gain the ability to comprehend and verbally communicate with beasts for the duration.",
+          "value_2": "The knowledge and awareness of many beasts is limited by their intelligence, but at minimum, beasts can give you information about nearby locations and monsters, including whatever they can perceive or have perceived within the past day.",
+          "value_3": "You might be able to persuade a beast to perform a small favor for you, at the DM’s discretion."
+        }
+      },
+      "thunderwave": {
+        "name": "Thunderwave",
+        "description": {
+          "value_1": "A wave of thunderous force sweeps out from you. Each creature in a 3 square cube originating from you must make a Constitution saving throw. On a failed save, a creature takes 2d8 thunder damage and is pushed 2 squares away from you. On a successful save, the creature takes half as much damage and isn’t pushed.",
+          "value_2": "In addition, unsecured objects that are completely within the area of effect are automatically pushed 2 squares away from you by the spell’s effect, and the spell emits a thunderous boom audible out to 60 squares.",
+          "value_3": "When you cast this spell using a spell slot of 2nd level or higher, the damage increases by 1d8 for each slot level above 1st."
+        }
+      },
+      "unseen_servant": {
+        "name": "Unseen Servant",
+        "description": {
+          "value_1": "This spell creates an invisible, mindless, shapeless force that performs simple tasks at your command until the spell ends.",
+          "value_2": "The servant springs into existence in an unoccupied space on the ground within range. It has AC 10, 1 hit point, and a Strength of 2, and it can’t attack. If it drops to 0 hit points, the spell ends.",
+          "value_3": "Once on each of your turns as a bonus action, you can mentally command the servant to move up to 3 squares and interact with an object. The servant can perform simple tasks that a human servant could do, such as fetching things, cleaning, mending, folding clothes, lighting fires, serving food, and pouring wine. Once you give the command, the servant performs the task to the best of its ability until it completes the task, then waits for your next command.",
+          "value_4": "If you command the servant to perform a task that would move it more than 12 squares away from you, the spell ends."
         }
       }
     },

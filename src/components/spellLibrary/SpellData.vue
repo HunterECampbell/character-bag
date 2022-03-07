@@ -67,8 +67,15 @@
 
     <div class="spell-data card">
       <p class="spell-data-title">{{ $t("spells.range") }}</p>
-      <p class="spell-data-value-number-string">
-        {{ spellData.range }}
+      <p
+        class="spell-data-value-number-string"
+        :class="{ 'spell-data-description': spellData.range.description }"
+      >
+        {{
+          spellData.range.description
+            ? spellData.range.description
+            : spellData.range
+        }}
       </p>
     </div>
 
@@ -175,6 +182,7 @@ export default {
   .spell-description-area {
     height: 250px;
     width: 100%;
+    background: var(--primary-color);
     border: solid 3px var(--primary-text-color);
     border-radius: 8px;
     margin: 16px 32px;
@@ -191,6 +199,9 @@ export default {
       color: var(--primary-text-color);
       margin-top: -12px;
     }
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(white, 0.7);
   }
 }
 </style>
