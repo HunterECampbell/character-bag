@@ -137,6 +137,7 @@
         <Cantrips v-show="currentTabIndex === 0" key="0" />
         <Level1Spells v-show="currentTabIndex === 1" key="1" />
         <Level2Spells v-show="currentTabIndex === 2" key="2" />
+        <Level3Spells v-show="currentTabIndex === 3" key="3" />
       </transition-group>
     </div>
 
@@ -296,6 +297,7 @@
 import Cantrips from "@/components/spellLibrary/Cantrips.vue";
 import Level1Spells from "@/components/spellLibrary/Level1Spells.vue";
 import Level2Spells from "@/components/spellLibrary/Level2Spells.vue";
+import Level3Spells from "@/components/spellLibrary/Level3Spells.vue";
 
 export default {
   name: "SpellLibrary",
@@ -303,6 +305,7 @@ export default {
     Cantrips,
     Level1Spells,
     Level2Spells,
+    Level3Spells,
   },
   data() {
     return {
