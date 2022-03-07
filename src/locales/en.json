@@ -691,9 +691,43 @@
     "casting_time": "Casting Time",
     "range": "Range",
     "duration": "Duration",
-    "general_descriptions": {
-      "per_berry": "per Berry",
-      "per_dart": "per Dart"
+    "components": {
+      "title": "Components",
+      "hand_movement": "Hand Movement",
+      "verbal": "Verbal",
+      "alarm_1": "Tiny Bell",
+      "alarm_2": "A piece of fine silver wire",
+      "animal_friendship": "A morsel of food",
+      "bane": "A drop of blood",
+      "bless": "A sprinkling of holy water",
+      "color_spray": "A pinch of red, yellow, or blue sand or powder",
+      "comprehend_languages": "A pinch of soot and salt",
+      "create_water": "A drop of water if creating",
+      "dancing_lights": "A bit of phosphorus or wychwood, or a glowworm",
+      "destroy_water": "Few grains of sand for destroying",
+      "detect_poison_and_disease": "A yew leaf",
+      "false_life": "A small amount of alcohol or distilled spirits",
+      "feather_fall": "A small feather or piece of down",
+      "find_familiar": "10gp worth of charcoal, incense, and herbs burned in a brass brazier",
+      "floating_disk": "A drop of mercury",
+      "goodberry": "A sprig of mistletoe",
+      "grease": "A bit of pork rind or butter",
+      "hideous_laughter_1": "Tiny tarts",
+      "hideous_laughter_2": "A feather waved in the air",
+      "identify_1": "A pearl worth at least 100gp",
+      "identify_2": "An owl feather",
+      "illusory_script": "A lead-based ink worth at least 10gp, which the spell consumes",
+      "jump": "A grasshopper's hind leg",
+      "light": "A firefly or phosphorescent moss",
+      "longstrider": "A pinch of dirt",
+      "mage_armor": "A piece of cured leather",
+      "mending": "2 lodestones",
+      "message": "A short piece of copper wire",
+      "minor_illusion": "A bit of fleece",
+      "resistance": "Miniature cloak",
+      "shillelagh_1": "Mistletoe",
+      "shillelagh_2": "A shamrock leaf",
+      "shillelagh_3": "A club or quarterstaff"
     },
     "durations": {
       "concentration": "Concentration, up to",
@@ -709,6 +743,10 @@
       "turn": "Turn",
       "turns": "Turns",
       "up_to": "Up to"
+    },
+    "general_descriptions": {
+      "per_berry": "per Berry",
+      "per_dart": "per Dart"
     },
     "reactions": {
       "damaged": "After being hurt by a creature within 12 squares of you",

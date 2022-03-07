@@ -8,6 +8,10 @@ const cantrips = [
     name: i18n.t("spells.cantrips.acid_splash.name"),
     school: i18n.t("spells.schools.conjuration"),
     damage: `1d6 ${i18n.t("damage_types.acid")}`,
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+    ],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `12 ${i18n.t("general_labels.squares")}`,
     duration: { description: i18n.t("spells.durations.instantaneous") },
@@ -19,6 +23,10 @@ const cantrips = [
     name: i18n.t("spells.cantrips.chill_touch.name"),
     school: i18n.t("spells.schools.necromancy"),
     damage: `1d8 ${i18n.t("damage_types.necrotic")}`,
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+    ],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `24 ${i18n.t("general_labels.squares")}`,
     duration: `1 ${i18n.t("spells.durations.turn")}`,
@@ -29,6 +37,11 @@ const cantrips = [
     id: "dancing-lights",
     name: i18n.t("spells.cantrips.dancing_lights.name"),
     school: i18n.t("spells.schools.evocation"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.dancing_lights"),
+    ],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `24 ${i18n.t("general_labels.squares")}`,
     duration: {
@@ -43,6 +56,10 @@ const cantrips = [
     id: "druidcraft",
     name: i18n.t("spells.cantrips.druidcraft.name"),
     school: i18n.t("spells.schools.transmutation"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+    ],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `6 ${i18n.t("general_labels.squares")}`,
     duration: { description: i18n.t("spells.durations.instantaneous") },
@@ -60,6 +77,10 @@ const cantrips = [
     name: i18n.t("spells.cantrips.eldritch_blast.name"),
     school: i18n.t("spells.schools.evocation"),
     damage: `1d10 ${i18n.t("damage_types.force")}`,
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+    ],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `24 ${i18n.t("general_labels.squares")}`,
     duration: { description: i18n.t("spells.durations.instantaneous") },
@@ -71,6 +92,10 @@ const cantrips = [
     name: i18n.t("spells.cantrips.fire_bolt.name"),
     school: i18n.t("spells.schools.evocation"),
     damage: `1d10 ${i18n.t("damage_types.fire")}`,
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+    ],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `24 ${i18n.t("general_labels.squares")}`,
     duration: { description: i18n.t("spells.durations.instantaneous") },
@@ -81,6 +106,10 @@ const cantrips = [
     id: "guidance",
     name: i18n.t("spells.cantrips.guidance.name"),
     school: i18n.t("spells.schools.divination"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+    ],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: i18n.t("general_labels.touch"),
     duration: {
@@ -95,6 +124,10 @@ const cantrips = [
     id: "light",
     name: i18n.t("spells.cantrips.light.name"),
     school: i18n.t("spells.schools.evocation"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.light"),
+    ],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: i18n.t("general_labels.touch"),
     duration: `1 ${i18n.t("spells.durations.hour")}`,
@@ -105,6 +138,10 @@ const cantrips = [
     id: "mage-hand",
     name: i18n.t("spells.cantrips.mage_hand.name"),
     school: i18n.t("spells.schools.conjuration"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+    ],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `6 ${i18n.t("general_labels.squares")}`,
     duration: `1 ${i18n.t("spells.durations.minute")}`,
@@ -115,6 +152,11 @@ const cantrips = [
     id: "mending",
     name: i18n.t("spells.cantrips.mending.name"),
     school: i18n.t("spells.schools.transmutation"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.mending"),
+    ],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: i18n.t("general_labels.touch"),
     duration: { description: i18n.t("spells.durations.instantaneous") },
@@ -125,6 +167,11 @@ const cantrips = [
     id: "message",
     name: i18n.t("spells.cantrips.message.name"),
     school: i18n.t("spells.schools.transmutation"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.message"),
+    ],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `24 ${i18n.t("general_labels.squares")}`,
     duration: `1 ${i18n.t("spells.durations.round")}`,
@@ -135,6 +182,10 @@ const cantrips = [
     id: "minor-illusion",
     name: i18n.t("spells.cantrips.minor_illusion.name"),
     school: i18n.t("spells.schools.illusion"),
+    components: [
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.minor_illusion"),
+    ],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `6 ${i18n.t("general_labels.squares")}`,
     duration: `1 ${i18n.t("spells.durations.minute")}`,
@@ -146,6 +197,10 @@ const cantrips = [
     name: i18n.t("spells.cantrips.poison_spray.name"),
     school: i18n.t("spells.schools.conjuration"),
     damage: `1d12 ${i18n.t("damage_types.poison")}`,
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+    ],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `2 ${i18n.t("general_labels.squares")}`,
     duration: { description: i18n.t("spells.durations.instantaneous") },
@@ -156,6 +211,10 @@ const cantrips = [
     id: "prestidigitation",
     name: i18n.t("spells.cantrips.prestidigitation.name"),
     school: i18n.t("spells.schools.transmutation"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+    ],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `2 ${i18n.t("general_labels.squares")}`,
     duration: `${i18n.t("spells.durations.up_to")} 1 ${i18n.t(
@@ -172,6 +231,10 @@ const cantrips = [
     name: i18n.t("spells.cantrips.produce_flame.name"),
     school: i18n.t("spells.schools.conjuration"),
     damage: `1d8 ${i18n.t("damage_types.fire")}`,
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+    ],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `${i18n.t("general_labels.self")} ${i18n.t(
       "general_labels.or"
@@ -185,6 +248,10 @@ const cantrips = [
     name: i18n.t("spells.cantrips.ray_of_frost.name"),
     school: i18n.t("spells.schools.evocation"),
     damage: `1d8 ${i18n.t("damage_types.cold")}`,
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+    ],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `12 ${i18n.t("general_labels.squares")}`,
     duration: { description: i18n.t("spells.durations.instantaneous") },
@@ -195,6 +262,11 @@ const cantrips = [
     id: "resistance",
     name: i18n.t("spells.cantrips.resistance.name"),
     school: i18n.t("spells.schools.abjuration"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.resistance"),
+    ],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: i18n.t("general_labels.touch"),
     duration: {
@@ -210,6 +282,10 @@ const cantrips = [
     name: i18n.t("spells.cantrips.sacred_flame.name"),
     school: i18n.t("spells.schools.evocation"),
     damage: `1d8 ${i18n.t("damage_types.radiant")}`,
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+    ],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `12 ${i18n.t("general_labels.squares")}`,
     duration: { description: i18n.t("spells.durations.instantaneous") },
@@ -221,6 +297,13 @@ const cantrips = [
     name: i18n.t("spells.cantrips.shillelagh.name"),
     school: i18n.t("spells.schools.transmutation"),
     damage: "1d8",
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.shillelagh_1"),
+      i18n.t("spells.components.shillelagh_2"),
+      i18n.t("spells.components.shillelagh_3"),
+    ],
     castingTime: `1 ${i18n.t("general_labels.bonus_action")}`,
     range: i18n.t("general_labels.touch"),
     duration: `1 ${i18n.t("spells.durations.minute")}`,
@@ -232,6 +315,10 @@ const cantrips = [
     name: i18n.t("spells.cantrips.shocking_grasp.name"),
     school: i18n.t("spells.schools.evocation"),
     damage: `1d8 ${i18n.t("damage_types.lightning")}`,
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+    ],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: i18n.t("general_labels.touch"),
     duration: { description: i18n.t("spells.durations.instantaneous") },
@@ -242,6 +329,7 @@ const cantrips = [
     id: "thaumaturgy",
     name: i18n.t("spells.cantrips.thaumaturgy.name"),
     school: i18n.t("spells.schools.transmutation"),
+    components: [i18n.t("spells.components.verbal")],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `6 ${i18n.t("general_labels.squares")}`,
     duration: `${i18n.t("spells.durations.up_to")} 1 ${i18n.t(
@@ -255,6 +343,7 @@ const cantrips = [
     id: "true-strike",
     name: i18n.t("spells.cantrips.true_strike.name"),
     school: i18n.t("spells.schools.divination"),
+    components: [i18n.t("spells.components.hand_movement")],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `6 ${i18n.t("general_labels.squares")}`,
     duration: `${i18n.t("spells.durations.up_to")} 1 ${i18n.t(
@@ -268,6 +357,7 @@ const cantrips = [
     name: i18n.t("spells.cantrips.vicious_mockery.name"),
     school: i18n.t("spells.schools.enchantment"),
     damage: `1d4 ${i18n.t("damage_types.psychic")}`,
+    components: [i18n.t("spells.components.verbal")],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `12 ${i18n.t("general_labels.squares")}`,
     duration: { description: i18n.t("spells.durations.instantaneous") },

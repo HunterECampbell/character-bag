@@ -49,6 +49,22 @@
       </p>
     </div>
 
+    <div
+      class="spell-data card"
+      v-if="spellData.components && spellData.components.length > 0"
+    >
+      <p class="spell-data-title">{{ $t("spells.components.title") }}</p>
+      <div>
+        <li
+          class="spell-data-value-list"
+          v-for="(component, index) in spellData.components"
+          :key="index"
+        >
+          {{ component }}
+        </li>
+      </div>
+    </div>
+
     <div class="spell-data card">
       <p class="spell-data-title">{{ $t("spells.range") }}</p>
       <p class="spell-data-value-number-string">
@@ -149,6 +165,10 @@ export default {
     .spell-data-value-number-string {
       font-size: 36px;
       margin: auto;
+    }
+    .spell-data-value-list {
+      font-size: 20px;
+      text-align: left;
     }
   }
 
