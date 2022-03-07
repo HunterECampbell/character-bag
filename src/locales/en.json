@@ -1009,6 +1009,36 @@
         "description_after": {
           "value_1": "When you cast this spell using a spell slot of 2nd level or higher, you can affect 1 additional creature for each slot level above 1st. The creatures must be within 6 squares of each other when you target them."
         }
+      },
+      "comprehend_languages": {
+        "name": "Comprehend Languages",
+        "description": {
+          "value_1": "For the duration, you understand the literal meaning of any spoken language that you hear. You also understand any written language that you see, but you must be touching the surface on which the words are written. It takes about 1 minute to read one page of text.",
+          "value_2": "This spell doesn’t decode secret messages in a text or a glyph, such as an arcane sigil, that isn’t part of a written language."
+        }
+      },
+      "create_or_destroy_water": {
+        "name": "Create or Destroy Water",
+        "description": {
+          "value_1": "You either create or destroy water."
+        },
+        "description_list": {
+          "value_1": {
+            "bold": "Create Water",
+            "values": {
+              "value_1": ": You create up to 10 gallons of clean water within range in an open container. Alternatively, the water falls as rain in a 6 square cube within range, extinguishing exposed flames in the area."
+            }
+          },
+          "value_2": {
+            "bold": "Destroy Water",
+            "values": {
+              "value_1": ": You destroy up to 10 gallons of water in an open container within range. Alternatively, you destroy fog in a 6 square cube within range."
+            }
+          }
+        },
+        "description_after": {
+          "value_1": "When you cast this spell using a spell slot of 2nd level or higher, you create or destroy 10 additional gallons of water, or the size of the cube increases by 1 square, for each slot level above 1st."
+        }
       }
     },
     "create_or_destroy_water": {

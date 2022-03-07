@@ -113,6 +113,32 @@ const level1 = [
     descriptionList: i18n.t("spells.level_1.command.description_list"),
     descriptionAfter: i18n.t("spells.level_1.command.description_after"),
   },
+
+  {
+    id: "comprehend-languages",
+    name: i18n.t("spells.level_1.comprehend_languages.name"),
+    type: i18n.t("spells.types.divination"),
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: i18n.t("general_labels.self"),
+    duration: `1 ${i18n.t("spells.durations.hour")}`,
+    description: i18n.t("spells.level_1.comprehend_languages.description"),
+  },
+
+  {
+    id: "create-or-destroy-water",
+    name: i18n.t("spells.level_1.create_or_destroy_water.name"),
+    type: i18n.t("spells.types.transmutation"),
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `6 ${i18n.t("general_labels.squares")}`,
+    duration: { description: i18n.t("spells.durations.instantaneous") },
+    description: i18n.t("spells.level_1.create_or_destroy_water.description"),
+    descriptionList: i18n.t(
+      "spells.level_1.create_or_destroy_water.description_list"
+    ),
+    descriptionAfter: i18n.t(
+      "spells.level_1.create_or_destroy_water.description_after"
+    ),
+  },
 ];
 
 export default level1;

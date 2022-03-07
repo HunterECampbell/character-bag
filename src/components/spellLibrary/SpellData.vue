@@ -71,8 +71,8 @@
           :key="`description-list-value-${index}`"
         >
           {{ !value.values ? value : "" }}
-          <b v-if="value.values && value.bold">{{ value.bold }}</b>
           <span v-if="value.values">
+            <b v-if="value.bold">{{ value.bold }}</b>
             <span
               v-for="(item, index) in value.values"
               :key="`sub-value-${index}`"
