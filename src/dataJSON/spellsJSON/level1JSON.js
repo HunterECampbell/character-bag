@@ -355,7 +355,9 @@ const level1 = [
     name: i18n.t("spells.level_1.false_life.name"),
     school: i18n.t("spells.schools.necromancy"),
     healing: {
-      description: `${i18n.t("general_labels.gain")} 1d4 + 4 Temporary HP`,
+      description: `${i18n.t("general_labels.gain")} 1d4 + 4 ${i18n.t(
+        "general_labels.temporary_hp"
+      )}`,
     },
     components: [
       i18n.t("spells.components.verbal"),

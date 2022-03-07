@@ -198,6 +198,10 @@ export default {
       font-size: 20px;
       color: var(--primary-text-color);
       margin-top: -12px;
+
+      .spell-description-list-value {
+        margin-bottom: 8px;
+      }
     }
   }
   ::-webkit-scrollbar-thumb {

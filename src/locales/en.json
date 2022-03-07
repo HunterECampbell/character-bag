@@ -289,17 +289,24 @@
   "general_labels": {
     "action": "Action",
     "advantages": "Advantages",
+    "and": "and",
     "artisan_tool_proficiency": "Artisan Tool Proficiency",
     "artisan_tool_proficiencies": "Artisan Tool Proficiencies",
     "bonus_action": "Bonus Action",
     "choose": "Choose",
+    "current_hp": "Current HP",
     "disadvantages": "Disadvantages",
+    "each_target": "Each target",
+    "end_its_next_turn": "at the end of its next turn",
     "gain": "Gain",
+    "gains": "gains",
     "gaming_set_proficiency": "Gaming Set Proficiency",
     "gaming_set_proficiencies": "Gaming Set Proficiencies",
     "hp": "HP",
+    "immediately": "immediately",
     "language": "Language",
     "languages": "Languages",
+    "max_hp": "Max HP",
     "na": "N/A",
     "or": "or",
     "proficiency": "Proficiency",
@@ -328,6 +335,7 @@
     "stat_bonus": "Stat Bonus",
     "stat_bonuses": "Stat Bonuses",
     "swimming_speed": "Swimming Speed",
+    "temporary_hp": "Temporary HP",
     "touch": "Touch",
     "your": "Your",
     "spellcasting_ability_modifier": "your spellcasting ability modifier"
@@ -696,15 +704,26 @@
       "title": "Components",
       "hand_movement": "Hand Movement",
       "verbal": "Verbal",
+      "acid_arrow_1": "Powdered rhubarb leaf",
+      "acid_arrow_2": "An adder's stomach",
+      "aid": "A tiny strip of white cloth",
       "alarm_1": "Tiny Bell",
       "alarm_2": "A piece of fine silver wire",
       "animal_friendship": "A morsel of food",
+      "animal_messenger": "A morsel of food",
+      "arcane_lock": "Gold dust worth at least 25gp, which the spell consumes",
+      "arcanists_magic_aura": "A small square of silk",
+      "augury": "Specially marked sticks, bones, or tokens worth at least 25gp",
       "bane": "A drop of blood",
+      "barkskin": "A handful of oak bark",
       "bless": "A sprinkling of holy water",
       "color_spray": "A pinch of red, yellow, or blue sand or powder",
       "comprehend_languages": "A pinch of soot and salt",
+      "continual_flame": "ruby dust worth 50gp, which the spell consumes",
       "create_water": "A drop of water if creating",
       "dancing_lights": "A bit of phosphorus or wychwood, or a glowworm",
+      "darkness_1": "Bat fur",
+      "darkness_2": "A drop of pitch or a piece of coal",
       "destroy_water": "Few grains of sand for destroying",
       "detect_poison_and_disease": "A yew leaf",
       "false_life": "A small amount of alcohol or distilled spirits",
@@ -750,6 +769,7 @@
       "rounds": "Rounds",
       "turn": "Turn",
       "turns": "Turns",
+      "until_dispelled": "Until Dispelled",
       "up_to": "Up to"
     },
     "general_descriptions": {
@@ -1433,7 +1453,157 @@
         }
       }
     },
-    "level_2": {},
+    "level_2": {
+      "acid_arrow": {
+        "name": "Acid Arrow",
+        "description": {
+          "value_1": "A shimmering green arrow streaks toward a target within range and bursts in a spray of acid. Make a ranged spell attack against the target. On a hit, the target takes 4d4 acid damage immediately and 2d4 acid damage at the end of its next turn. On a miss, the arrow splashes the target with acid for half as much of the initial damage and no damage at the end of its next turn.",
+          "value_2": "When you cast this spell using a spell slot of 3rd level or higher, the damage (both initial and later) increases by 1d4 for each slot level above 2nd."
+        }
+      },
+      "aid": {
+        "name": "Aid",
+        "description": {
+          "value_1": "Your spell bolsters your allies with toughness and resolve. Choose up to 3 creatures within range. Each target’s hit point maximum and current hit points increase by 5 for the duration.",
+          "value_2": "When you cast this spell using a spell slot of 3rd level or higher, a target’s hit points increase by an additional 5 for each slot level above 2nd."
+        }
+      },
+      "alter_self": {
+        "name": "Alter Self",
+        "description": {
+          "value_1": "You assume a different form. When you cast the spell, choose 1 of the following options, the effects of which last for the duration of the spell. While the spell lasts, you can end 1 option as an action to gain the benefits of a different one."
+        },
+        "description_list": {
+          "value_1": {
+            "bold": "Aquatic Adaptation",
+            "values": {
+              "value_1": ": You adapt your body to an aquatic environment, sprouting gills and growing webbing between your fingers. You can breathe underwater and gain a swimming speed equal to your walking speed."
+            }
+          },
+          "value_2": {
+            "bold": "Change Appearance",
+            "values": {
+              "value_1": ": You transform your appearance. You decide what you look like, including your height, weight, facial features, sound of your voice, hair length, coloration, and distinguishing characteristics, if any. You can make yourself appear as a member of another race, though none of your stats change. You also can’t appear as a creature of a different size than you, and your basic shape stays the same; if you’re bipedal, you can’t use this spell to become quadrupedal, for instance. At any time for the duration of the spell, you can use your action to change your appearance in this way again."
+            }
+          },
+          "value_3": {
+            "bold": "Natural Weapons",
+            "values": {
+              "value_1": ": You grow claws, fangs, spines, horns, or a different natural weapon of your choice. Your unarmed strikes deal 1d6 bludgeoning, piercing, or slashing damage, as appropriate to the natural weapon you chose, and you are proficient with your unarmed strikes. Finally, the natural weapon is magical and you have a +1 bonus to the attack and damage rolls you make using it."
+            }
+          }
+        }
+      },
+      "animal_messenger": {
+        "name": "Animal Messenger",
+        "description": {
+          "value_1": "By means of this spell, you use an animal to deliver a message. Choose a Tiny beast you can see within range, such as a squirrel, a blue jay, or a bat. You specify a location, which you must have visited, and a recipient who matches a general description, such as “a man or woman dressed in the uniform of the town guard” or “a red-haired dwarf wearing a pointed hat.” You also speak a message of up to 25 words. The target beast travels for the duration of the spell toward the specified location, covering about 50 miles or 80.5 kilometers per 24 hours for a flying messenger, or 25 miles or 40 kilometers for other animals.",
+          "value_2": "When the messenger arrives, it delivers your message to the creature that you described, replicating the sound of your voice. The messenger speaks only to a creature matching the description you gave. If the messenger doesn’t reach its destination before the spell ends, the message is lost, and the beast makes its way back to where you cast this spell.",
+          "value_3": "If you cast this spell using a spell slot of 3rd level or higher, the duration of the spell increases by 48 hours for each slot level above 2nd."
+        }
+      },
+      "arcane_lock": {
+        "name": "Arcane Lock",
+        "description": {
+          "value_1": "You touch a closed door, window, gate, chest, or other entryway, and it becomes locked for the duration. You and the creatures you designate when you cast this spell can open the object normally. You can also set a password that, when spoken within 1 square of the object, suppresses this spell for 1 minute. Otherwise, it is impassable until it is broken or the spell is dispelled or suppressed.",
+          "value_2": "Casting Knock on the object suppresses Arcane Lock for 10 minutes.",
+          "value_3": "While affected by this spell, the object is more difficult to break or force open; the DC to break it or pick any locks on it increases by 10."
+        }
+      },
+      "arcanists_magic_aura": {
+        "name": "Arcanist's Magic Aura",
+        "description": {
+          "value_1": "You place an illusion on a creature or an object you touch so that divination spells reveal false information about it. The target can be a willing creature or an object that isn’t being carried or worn by another creature.",
+          "value_2": "When you cast the spell, choose one or both of the following effects. The effect lasts for the duration.",
+          "value_3": "If you cast this spell on the same creature or object every day for 30 days, placing the same effect on it each time, the illusion lasts until it is dispelled."
+        },
+        "description_list": {
+          "value_1": {
+            "bold": "False Aura",
+            "values": {
+              "value_1": ": You change the way the target appears to spells and magical effects, such as Detect Magic, that detect magical auras. You can make a nonmagical object appear magical, a magical object appear nonmagical, or change the object’s magical aura so that it appears to belong to a specific school of magic that you choose. When you use this effect on an object, you can make the false magic apparent to any creature that handles the item."
+            }
+          },
+          "value_2": {
+            "bold": "Mask",
+            "values": {
+              "value_1": ": You change the way the target appears to spells and magical effects that detect creature types, such as a paladin’s Divine Sense or the trigger of a symbol spell. You choose a creature type and other spells and magical effects treat the target as if it were a creature of that type or of that alignment."
+            }
+          }
+        }
+      },
+      "augury": {
+        "name": "Augury",
+        "description": {
+          "value_1": "By casting gem-inlaid sticks, rolling dragon bones, laying out ornate cards, or employing some other divining tool, you receive an omen from an otherworldly entity about the results of a specific course of action that you plan to take within the next 30 minutes.",
+          "value_2": "The spell doesn’t take into account any possible circumstances that might change the outcome, such as the casting of additional spells or the loss or gain of a companion.",
+          "value_3": "If you cast the spell 2 or more times before completing your next long rest, there is a cumulative 25% chance for each casting after the first that you get a random reading. The DM makes this roll in secret.",
+          "value_4": "The DM chooses from the following possible omens:"
+        },
+        "description_list": {
+          "value_1": {
+            "bold": "Weal",
+            "values": ": For good results."
+          },
+          "value_2": {
+            "bold": "Woe",
+            "values": ": For bad results."
+          },
+          "value_3": {
+            "bold": "Weal and Woe",
+            "values": ": For both good and bad results."
+          },
+          "value_4": {
+            "bold": "Nothing",
+            "values": ": For results that aren’t especially good or bad."
+          }
+        }
+      },
+      "barkskin": {
+        "name": "Barkskin",
+        "description": {
+          "value_1": "You touch a willing creature. Until the spell ends, the target’s skin has a rough, bark-like appearance, and the target’s AC can’t be less than 16, regardless of what kind of armor it is wearing."
+        }
+      },
+      "blindness_or_deafness": {
+        "name": "Blindness or Deafness",
+        "description": {
+          "value_1": "You can blind or deafen a foe. Choose 1 creature that you can see within range to make a Constitution saving throw. If it fails, the target is either blinded or deafened (your choice) for the duration. At the end of each of its turns, the target can make a Constitution saving throw. On a success, the spell ends.",
+          "value_2": "When you cast this spell using a spell slot of 3rd level or higher, you can target 1 additional creature for each slot level above 2nd."
+        }
+      },
+      "blur": {
+        "name": "Blur",
+        "description": {
+          "value_1": "Your body becomes blurred, shifting and wavering to all who can see you. For the duration, any creature has disadvantage on attack rolls against you. An attacker is immune to this effect if it doesn’t rely on sight, as with blindsight, or can see through illusions, as with truesight."
+        }
+      },
+      "calm_emotions": {
+        "name": "Calm Emotions",
+        "description": {
+          "value_1": "You attempt to suppress strong emotions in a group of people. Each humanoid in a 4 square radius sphere centered on a point you choose within range must make a Charisma saving throw; a creature can choose to fail this saving throw if it wishes.",
+          "value_2": "If a creature fails its saving throw, choose 1 of the following effects:"
+        },
+        "description_list": {
+          "value_1": "You can suppress any effect causing a target to be charmed or frightened. When this spell ends, any suppressed effect resumes, provided that its duration has not expired in the meantime.",
+          "value_2": "You can make a target indifferent about creatures of your choice that it is hostile toward. This indifference ends if the target is attacked or harmed by a spell or if it witnesses any of its friends being harmed. When the spell ends, the creature becomes hostile again, unless the DM rules otherwise."
+        }
+      },
+      "continual_flame": {
+        "name": "Continual Flame",
+        "description": {
+          "value_1": "A flame, equivalent in brightness to a torch, springs forth from an object that you touch. The effect looks like a regular flame, but it creates no heat and doesn’t use oxygen. A continual flame can be covered or hidden but not smothered or quenched."
+        }
+      },
+      "darkness": {
+        "name": "Darkness",
+        "description": {
+          "value_1": "Magical darkness spreads from a point you choose within range to fill a 3 square radius sphere for the duration. The darkness spreads around corners. A creature with darkvision can’t see through this darkness, and nonmagical light can’t illuminate it.",
+          "value_2": "If the point you choose is on an object you are holding or one that isn’t being worn or carried, the darkness emanates from the object and moves with it. Completely covering the source of the darkness with an opaque object, such as a bowl or a helm, blocks the darkness.",
+          "value_3": "If any of this spell’s area overlaps with an area of light created by a spell of 2nd level or lower, the spell that created the light is dispelled."
+        }
+      }
+    },
     "level_3": {},
     "level_4": {},
     "level_5": {},
@@ -1441,9 +1611,6 @@
     "level_7": {},
     "level_8": {},
     "level_9": {},
-    "darkness": {
-      "name": "Darkness"
-    },
     "daylight": {
       "name": "Daylight"
     },
@@ -1461,9 +1628,6 @@
     },
     "shape_water": {
       "name": "Shape Water"
-    },
-    "thaumaturgy": {
-      "name": "Thaumaturgy"
     },
     "wall_of_water": {
       "name": "Wall of Water"

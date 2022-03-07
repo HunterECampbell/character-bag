@@ -136,6 +136,7 @@
       <transition-group id="library-transition-area" name="slide" mode="out-in">
         <Cantrips v-show="currentTabIndex === 0" key="0" />
         <Level1Spells v-show="currentTabIndex === 1" key="1" />
+        <Level2Spells v-show="currentTabIndex === 2" key="2" />
       </transition-group>
     </div>
 
@@ -294,12 +295,14 @@
 <script>
 import Cantrips from "@/components/spellLibrary/Cantrips.vue";
 import Level1Spells from "@/components/spellLibrary/Level1Spells.vue";
+import Level2Spells from "@/components/spellLibrary/Level2Spells.vue";
 
 export default {
   name: "SpellLibrary",
   components: {
     Cantrips,
     Level1Spells,
+    Level2Spells,
   },
   data() {
     return {

@@ -1134,10 +1134,14 @@ const races = [
           ],
         },
         "5th": {
-          spells: [{ id: null, name: i18n.t("spells.darkness.name") }], // TODO: Get ID (Spell: Darkness)
+          spells: [
+            { id: "darkness", name: i18n.t("spells.level_2.darkness.name") },
+          ],
         },
       },
-      spells: [{ id: null, name: i18n.t("spells.thaumaturgy.name") }], // TODO: Get ID (Spell: Thaumaturgy)
+      spells: [
+        { id: "thaumaturgy", name: i18n.t("spells.cantrips.thaumaturgy.name") },
+      ],
       general: [
         {
           title: i18n.t("racial_traits.dark_vision"),
