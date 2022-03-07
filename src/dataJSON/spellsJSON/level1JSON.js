@@ -6,7 +6,7 @@ const level1 = [
   {
     id: "alarm",
     name: i18n.t("spells.level_1.alarm.name"),
-    school: i18n.t("spells.types.abjuration"),
+    school: i18n.t("spells.schools.abjuration"),
     castingTime: `1 ${i18n.t("spells.durations.minute")}`,
     range: `6 ${i18n.t("general_labels.squares")}`,
     duration: `8 ${i18n.t("spells.durations.hours")}`,
@@ -16,7 +16,7 @@ const level1 = [
   {
     id: "animal-friendship",
     name: i18n.t("spells.level_1.animal_friendship.name"),
-    school: i18n.t("spells.types.enchantment"),
+    school: i18n.t("spells.schools.enchantment"),
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `6 ${i18n.t("general_labels.squares")}`,
     duration: `24 ${i18n.t("spells.durations.hours")}`,
@@ -26,7 +26,7 @@ const level1 = [
   {
     id: "bane",
     name: i18n.t("spells.level_1.bane.name"),
-    school: i18n.t("spells.types.enchantment"),
+    school: i18n.t("spells.schools.enchantment"),
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `6 ${i18n.t("general_labels.squares")}`,
     duration: {
@@ -40,7 +40,7 @@ const level1 = [
   {
     id: "bless",
     name: i18n.t("spells.level_1.bless.name"),
-    school: i18n.t("spells.types.enchantment"),
+    school: i18n.t("spells.schools.enchantment"),
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `6 ${i18n.t("general_labels.squares")}`,
     duration: {
@@ -54,7 +54,7 @@ const level1 = [
   {
     id: "burning-hands",
     name: i18n.t("spells.level_1.burning_hands.name"),
-    school: i18n.t("spells.types.evocation"),
+    school: i18n.t("spells.schools.evocation"),
     damage: `3d6 ${i18n.t("damage_types.fire")}`,
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `3 ${i18n.t("damage_types.cone")}`,
@@ -65,7 +65,7 @@ const level1 = [
   {
     id: "charm-person",
     name: i18n.t("spells.level_1.charm_person.name"),
-    school: i18n.t("spells.types.enchantment"),
+    school: i18n.t("spells.schools.enchantment"),
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `6 ${i18n.t("general_labels.squares")}`,
     duration: `1 ${i18n.t("spells.durations.hour")}`,
@@ -75,7 +75,7 @@ const level1 = [
   {
     id: "chromatic-orb",
     name: i18n.t("spells.level_1.chromatic_orb.name"),
-    school: i18n.t("spells.types.evocation"),
+    school: i18n.t("spells.schools.evocation"),
     damage: {
       description: `3d8 ${i18n.t("damage_types.acid")}, ${i18n.t(
         "damage_types.cold"
@@ -94,7 +94,7 @@ const level1 = [
   {
     id: "color-spray",
     name: i18n.t("spells.level_1.color_spray.name"),
-    school: i18n.t("spells.types.illusion"),
+    school: i18n.t("spells.schools.illusion"),
     damage: `${i18n.t("spells.durations.up_to")} 6d10`,
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `3 ${i18n.t("damage_types.cone")}`,
@@ -105,7 +105,7 @@ const level1 = [
   {
     id: "command",
     name: i18n.t("spells.level_1.command.name"),
-    school: i18n.t("spells.types.enchantment"),
+    school: i18n.t("spells.schools.enchantment"),
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `12 ${i18n.t("general_labels.squares")}`,
     duration: `1 ${i18n.t("spells.durations.round")}`,
@@ -117,7 +117,7 @@ const level1 = [
   {
     id: "comprehend-languages",
     name: i18n.t("spells.level_1.comprehend_languages.name"),
-    school: i18n.t("spells.types.divination"),
+    school: i18n.t("spells.schools.divination"),
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: i18n.t("general_labels.self"),
     duration: `1 ${i18n.t("spells.durations.hour")}`,
@@ -127,7 +127,7 @@ const level1 = [
   {
     id: "create-or-destroy-water",
     name: i18n.t("spells.level_1.create_or_destroy_water.name"),
-    school: i18n.t("spells.types.transmutation"),
+    school: i18n.t("spells.schools.transmutation"),
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `6 ${i18n.t("general_labels.squares")}`,
     duration: { description: i18n.t("spells.durations.instantaneous") },
@@ -143,7 +143,7 @@ const level1 = [
   {
     id: "cure-wounds",
     name: i18n.t("spells.level_1.cure_wounds.name"),
-    school: i18n.t("spells.types.evocation"),
+    school: i18n.t("spells.schools.evocation"),
     healing: {
       description: `1d8 + ${i18n.t(
         "general_labels.spellcasting_ability_modifier"
@@ -158,7 +158,7 @@ const level1 = [
   {
     id: "detect-evil-and-good",
     name: i18n.t("spells.level_1.detect_evil_and_good.name"),
-    school: i18n.t("spells.types.divination"),
+    school: i18n.t("spells.schools.divination"),
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: i18n.t("general_labels.self"),
     duration: {
@@ -172,7 +172,7 @@ const level1 = [
   {
     id: "detect-magic",
     name: i18n.t("spells.level_1.detect_magic.name"),
-    school: i18n.t("spells.types.divination"),
+    school: i18n.t("spells.schools.divination"),
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: i18n.t("general_labels.self"),
     duration: {
@@ -186,7 +186,7 @@ const level1 = [
   {
     id: "detect-poison-and-disease",
     name: i18n.t("spells.level_1.detect_poison_and_disease.name"),
-    school: i18n.t("spells.types.divination"),
+    school: i18n.t("spells.schools.divination"),
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: i18n.t("general_labels.self"),
     duration: {
@@ -200,7 +200,7 @@ const level1 = [
   {
     id: "disguise-self",
     name: i18n.t("spells.level_1.disguise_self.name"),
-    school: i18n.t("spells.types.illusion"),
+    school: i18n.t("spells.schools.illusion"),
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: i18n.t("general_labels.self"),
     duration: {
@@ -212,7 +212,7 @@ const level1 = [
   {
     id: "divine-favor",
     name: i18n.t("spells.level_1.divine_favor.name"),
-    school: i18n.t("spells.types.evocation"),
+    school: i18n.t("spells.schools.evocation"),
     damage: `1d4 ${i18n.t("damage_types.radiant")}`,
     castingTime: `1 ${i18n.t("general_labels.bonus_action")}`,
     range: i18n.t("general_labels.self"),
@@ -227,7 +227,7 @@ const level1 = [
   {
     id: "entangle",
     name: i18n.t("spells.level_1.entangle.name"),
-    school: i18n.t("spells.types.conjuration"),
+    school: i18n.t("spells.schools.conjuration"),
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `18 ${i18n.t("general_labels.squares")}`,
     duration: {
@@ -241,7 +241,7 @@ const level1 = [
   {
     id: "expeditious-retreat",
     name: i18n.t("spells.level_1.expeditious_retreat.name"),
-    school: i18n.t("spells.types.transmutation"),
+    school: i18n.t("spells.schools.transmutation"),
     castingTime: `1 ${i18n.t("general_labels.bonus_action")}`,
     range: i18n.t("general_labels.self"),
     duration: {
@@ -255,7 +255,7 @@ const level1 = [
   {
     id: "faerie-fire",
     name: i18n.t("spells.level_1.faerie_fire.name"),
-    school: i18n.t("spells.types.evocation"),
+    school: i18n.t("spells.schools.evocation"),
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `12 ${i18n.t("general_labels.squares")}`,
     duration: {
@@ -269,7 +269,7 @@ const level1 = [
   {
     id: "false-life",
     name: i18n.t("spells.level_1.false_life.name"),
-    school: i18n.t("spells.types.necromancy"),
+    school: i18n.t("spells.schools.necromancy"),
     healing: {
       description: `${i18n.t("general_labels.gain")} 1d4 + 4 Temporary HP`,
     },
@@ -282,7 +282,7 @@ const level1 = [
   {
     id: "feather-fall",
     name: i18n.t("spells.level_1.feather_fall.name"),
-    school: i18n.t("spells.types.transmutation"),
+    school: i18n.t("spells.schools.transmutation"),
     castingTime: {
       description: `1 ${i18n.t("general_labels.reaction")} - ${i18n.t(
         "spells.reactions.falls"
@@ -296,7 +296,7 @@ const level1 = [
   {
     id: "find-familiar",
     name: i18n.t("spells.level_1.find_familiar.name"),
-    school: i18n.t("spells.types.conjuration"),
+    school: i18n.t("spells.schools.conjuration"),
     castingTime: `1 ${i18n.t("spells.durations.hour")}`,
     range: `2 ${i18n.t("general_labels.squares")}`,
     duration: { description: i18n.t("spells.durations.instantaneous") },
@@ -307,7 +307,7 @@ const level1 = [
   {
     id: "floating-disk",
     name: i18n.t("spells.level_1.floating_disk.name"),
-    school: i18n.t("spells.types.conjuration"),
+    school: i18n.t("spells.schools.conjuration"),
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `6 ${i18n.t("general_labels.squares")}`,
     duration: `1 ${i18n.t("spells.durations.hour")}`,
@@ -317,7 +317,7 @@ const level1 = [
   {
     id: "fog-cloud",
     name: i18n.t("spells.level_1.fog_cloud.name"),
-    school: i18n.t("spells.types.conjuration"),
+    school: i18n.t("spells.schools.conjuration"),
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `24 ${i18n.t("general_labels.squares")}`,
     duration: {
@@ -326,6 +326,189 @@ const level1 = [
       )}`,
     },
     description: i18n.t("spells.level_1.fog_cloud.description"),
+  },
+
+  {
+    id: "goodberry",
+    name: i18n.t("spells.level_1.goodberry.name"),
+    school: i18n.t("spells.schools.transmutation"),
+    healing: `1 ${i18n.t("general_labels.hp")} ${i18n.t(
+      "spells.general_descriptions.per_berry"
+    )}`,
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: i18n.t("general_labels.touch"),
+    duration: { description: i18n.t("spells.durations.instantaneous") },
+    description: i18n.t("spells.level_1.goodberry.description"),
+  },
+
+  {
+    id: "grease",
+    name: i18n.t("spells.level_1.grease.name"),
+    school: i18n.t("spells.schools.conjuration"),
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `12 ${i18n.t("general_labels.squares")}`,
+    duration: `1 ${i18n.t("spells.durations.minute")}`,
+    description: i18n.t("spells.level_1.grease.description"),
+  },
+
+  {
+    id: "guiding-bolt",
+    name: i18n.t("spells.level_1.guiding_bolt.name"),
+    school: i18n.t("spells.schools.evocation"),
+    damage: `4d6 ${i18n.t("damage_types.radiant")}`,
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `24 ${i18n.t("general_labels.squares")}`,
+    duration: `1 ${i18n.t("spells.durations.round")}`,
+    description: i18n.t("spells.level_1.guiding_bolt.description"),
+  },
+
+  {
+    id: "healing-word",
+    name: i18n.t("spells.level_1.healing_word.name"),
+    school: i18n.t("spells.schools.evocation"),
+    healing: {
+      description: `1d4 + ${i18n.t(
+        "general_labels.spellcasting_ability_modifier"
+      )}`,
+    },
+    castingTime: `1 ${i18n.t("general_labels.bonus_action")}`,
+    range: `12 ${i18n.t("general_labels.squares")}`,
+    duration: { description: i18n.t("spells.durations.instantaneous") },
+    description: i18n.t("spells.level_1.healing_word.description"),
+  },
+
+  {
+    id: "hellish-rebuke",
+    name: i18n.t("spells.level_1.hellish_rebuke.name"),
+    school: i18n.t("spells.schools.evocation"),
+    damage: `2d10 ${i18n.t("damage_types.fire")}`,
+    castingTime: {
+      description: `1 ${i18n.t("general_labels.reaction")} - ${i18n.t(
+        "spells.reactions.damaged"
+      )}`,
+    },
+    range: `12 ${i18n.t("general_labels.squares")}`,
+    duration: { description: i18n.t("spells.durations.instantaneous") },
+    description: i18n.t("spells.level_1.hellish_rebuke.description"),
+  },
+
+  {
+    id: "heroism",
+    name: i18n.t("spells.level_1.heroism.name"),
+    school: i18n.t("spells.schools.enchantment"),
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: i18n.t("general_labels.touch"),
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
+        "spells.durations.minute"
+      )}`,
+    },
+    description: i18n.t("spells.level_1.heroism.description"),
+  },
+
+  {
+    id: "hideous-laughter",
+    name: i18n.t("spells.level_1.hideous_laughter.name"),
+    school: i18n.t("spells.schools.enchantment"),
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `6 ${i18n.t("general_labels.squares")}`,
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
+        "spells.durations.minute"
+      )}`,
+    },
+    description: i18n.t("spells.level_1.hideous_laughter.description"),
+  },
+
+  {
+    id: "hunters-mark",
+    name: i18n.t("spells.level_1.hunters_mark.name"),
+    school: i18n.t("spells.schools.divination"),
+    damage: "+1d6",
+    castingTime: `1 ${i18n.t("general_labels.bonus_action")}`,
+    range: `18 ${i18n.t("general_labels.squares")}`,
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
+        "spells.durations.hour"
+      )}`,
+    },
+    description: i18n.t("spells.level_1.hunters_mark.description"),
+  },
+
+  {
+    id: "identify",
+    name: i18n.t("spells.level_1.identify.name"),
+    school: i18n.t("spells.schools.divination"),
+    castingTime: `1 ${i18n.t("spells.durations.minute")}`,
+    range: i18n.t("general_labels.touch"),
+    duration: { description: i18n.t("spells.durations.instantaneous") },
+    description: i18n.t("spells.level_1.identify.description"),
+  },
+
+  {
+    id: "illusory-script",
+    name: i18n.t("spells.level_1.illusory_script.name"),
+    school: i18n.t("spells.schools.illusion"),
+    castingTime: `1 ${i18n.t("spells.durations.minute")}`,
+    range: i18n.t("general_labels.touch"),
+    duration: `10 ${i18n.t("spells.durations.days")}`,
+    description: i18n.t("spells.level_1.illusory_script.description"),
+  },
+
+  {
+    id: "inflict-wounds",
+    name: i18n.t("spells.level_1.inflict_wounds.name"),
+    school: i18n.t("spells.schools.necromancy"),
+    damage: `3d10 ${i18n.t("damage_types.necrotic")}`,
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: i18n.t("general_labels.touch"),
+    duration: { description: i18n.t("spells.durations.instantaneous") },
+    description: i18n.t("spells.level_1.inflict_wounds.description"),
+  },
+
+  {
+    id: "jump",
+    name: i18n.t("spells.level_1.jump.name"),
+    school: i18n.t("spells.schools.transmutation"),
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: i18n.t("general_labels.touch"),
+    duration: `1 ${i18n.t("spells.durations.minute")}`,
+    description: i18n.t("spells.level_1.jump.description"),
+  },
+
+  {
+    id: "longstrider",
+    name: i18n.t("spells.level_1.longstrider.name"),
+    school: i18n.t("spells.schools.transmutation"),
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: i18n.t("general_labels.touch"),
+    duration: `1 ${i18n.t("spells.durations.hour")}`,
+    description: i18n.t("spells.level_1.longstrider.description"),
+  },
+
+  {
+    id: "mage-armor",
+    name: i18n.t("spells.level_1.mage_armor.name"),
+    school: i18n.t("spells.schools.abjuration"),
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: i18n.t("general_labels.touch"),
+    duration: `8 ${i18n.t("spells.durations.hours")}`,
+    description: i18n.t("spells.level_1.mage_armor.description"),
+  },
+
+  {
+    id: "magic-missile",
+    name: i18n.t("spells.level_1.magic_missile.name"),
+    school: i18n.t("spells.schools.evocation"),
+    damage: {
+      description: `1d4 + 1 ${i18n.t("damage_types.force")} ${i18n.t(
+        "spells.damage"
+      )} ${i18n.t("spells.general_descriptions.per_dart")}`,
+    },
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `24 ${i18n.t("general_labels.squares")}`,
+    duration: { description: i18n.t("spells.durations.instantaneous") },
+    description: i18n.t("spells.level_1.magic_missile.description"),
   },
 ];
 

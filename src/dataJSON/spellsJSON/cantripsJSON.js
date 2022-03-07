@@ -6,7 +6,7 @@ const cantrips = [
   {
     id: "acid-splash",
     name: i18n.t("spells.cantrips.acid_splash.name"),
-    school: i18n.t("spells.types.conjuration"),
+    school: i18n.t("spells.schools.conjuration"),
     damage: `1d6 ${i18n.t("damage_types.acid")}`,
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `12 ${i18n.t("general_labels.squares")}`,
@@ -17,7 +17,7 @@ const cantrips = [
   {
     id: "chill-touch",
     name: i18n.t("spells.cantrips.chill_touch.name"),
-    school: i18n.t("spells.types.necromancy"),
+    school: i18n.t("spells.schools.necromancy"),
     damage: `1d8 ${i18n.t("damage_types.necrotic")}`,
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `24 ${i18n.t("general_labels.squares")}`,
@@ -28,7 +28,7 @@ const cantrips = [
   {
     id: "dancing-lights",
     name: i18n.t("spells.cantrips.dancing_lights.name"),
-    school: i18n.t("spells.types.evocation"),
+    school: i18n.t("spells.schools.evocation"),
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `24 ${i18n.t("general_labels.squares")}`,
     duration: {
@@ -42,7 +42,7 @@ const cantrips = [
   {
     id: "druidcraft",
     name: i18n.t("spells.cantrips.druidcraft.name"),
-    school: i18n.t("spells.types.transmutation"),
+    school: i18n.t("spells.schools.transmutation"),
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `6 ${i18n.t("general_labels.squares")}`,
     duration: { description: i18n.t("spells.durations.instantaneous") },
@@ -58,7 +58,7 @@ const cantrips = [
   {
     id: "eldritch-blast",
     name: i18n.t("spells.cantrips.eldritch_blast.name"),
-    school: i18n.t("spells.types.evocation"),
+    school: i18n.t("spells.schools.evocation"),
     damage: `1d10 ${i18n.t("damage_types.force")}`,
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `24 ${i18n.t("general_labels.squares")}`,
@@ -69,7 +69,7 @@ const cantrips = [
   {
     id: "fire-bolt",
     name: i18n.t("spells.cantrips.fire_bolt.name"),
-    school: i18n.t("spells.types.evocation"),
+    school: i18n.t("spells.schools.evocation"),
     damage: `1d10 ${i18n.t("damage_types.fire")}`,
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `24 ${i18n.t("general_labels.squares")}`,
@@ -80,7 +80,7 @@ const cantrips = [
   {
     id: "guidance",
     name: i18n.t("spells.cantrips.guidance.name"),
-    school: i18n.t("spells.types.divination"),
+    school: i18n.t("spells.schools.divination"),
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: i18n.t("general_labels.touch"),
     duration: {
@@ -94,7 +94,7 @@ const cantrips = [
   {
     id: "light",
     name: i18n.t("spells.cantrips.light.name"),
-    school: i18n.t("spells.types.evocation"),
+    school: i18n.t("spells.schools.evocation"),
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: i18n.t("general_labels.touch"),
     duration: `1 ${i18n.t("spells.durations.hour")}`,
@@ -104,7 +104,7 @@ const cantrips = [
   {
     id: "mage-hand",
     name: i18n.t("spells.cantrips.mage_hand.name"),
-    school: i18n.t("spells.types.conjuration"),
+    school: i18n.t("spells.schools.conjuration"),
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `6 ${i18n.t("general_labels.squares")}`,
     duration: `1 ${i18n.t("spells.durations.minute")}`,
@@ -114,7 +114,7 @@ const cantrips = [
   {
     id: "mending",
     name: i18n.t("spells.cantrips.mending.name"),
-    school: i18n.t("spells.types.transmutation"),
+    school: i18n.t("spells.schools.transmutation"),
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: i18n.t("general_labels.touch"),
     duration: { description: i18n.t("spells.durations.instantaneous") },
@@ -124,7 +124,7 @@ const cantrips = [
   {
     id: "message",
     name: i18n.t("spells.cantrips.message.name"),
-    school: i18n.t("spells.types.transmutation"),
+    school: i18n.t("spells.schools.transmutation"),
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `24 ${i18n.t("general_labels.squares")}`,
     duration: `1 ${i18n.t("spells.durations.round")}`,
@@ -134,7 +134,7 @@ const cantrips = [
   {
     id: "minor-illusion",
     name: i18n.t("spells.cantrips.minor_illusion.name"),
-    school: i18n.t("spells.types.illusion"),
+    school: i18n.t("spells.schools.illusion"),
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `6 ${i18n.t("general_labels.squares")}`,
     duration: `1 ${i18n.t("spells.durations.minute")}`,
@@ -144,7 +144,7 @@ const cantrips = [
   {
     id: "poison-spray",
     name: i18n.t("spells.cantrips.poison_spray.name"),
-    school: i18n.t("spells.types.conjuration"),
+    school: i18n.t("spells.schools.conjuration"),
     damage: `1d12 ${i18n.t("damage_types.poison")}`,
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `2 ${i18n.t("general_labels.squares")}`,
@@ -155,7 +155,7 @@ const cantrips = [
   {
     id: "prestidigitation",
     name: i18n.t("spells.cantrips.prestidigitation.name"),
-    school: i18n.t("spells.types.transmutation"),
+    school: i18n.t("spells.schools.transmutation"),
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `2 ${i18n.t("general_labels.squares")}`,
     duration: `${i18n.t("spells.durations.up_to")} 1 ${i18n.t(
@@ -170,7 +170,7 @@ const cantrips = [
   {
     id: "produce-flame",
     name: i18n.t("spells.cantrips.produce_flame.name"),
-    school: i18n.t("spells.types.conjuration"),
+    school: i18n.t("spells.schools.conjuration"),
     damage: `1d8 ${i18n.t("damage_types.fire")}`,
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `${i18n.t("general_labels.self")} ${i18n.t(
@@ -183,7 +183,7 @@ const cantrips = [
   {
     id: "ray-of-frost",
     name: i18n.t("spells.cantrips.ray_of_frost.name"),
-    school: i18n.t("spells.types.evocation"),
+    school: i18n.t("spells.schools.evocation"),
     damage: `1d8 ${i18n.t("damage_types.cold")}`,
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `12 ${i18n.t("general_labels.squares")}`,
@@ -194,7 +194,7 @@ const cantrips = [
   {
     id: "resistance",
     name: i18n.t("spells.cantrips.resistance.name"),
-    school: i18n.t("spells.types.abjuration"),
+    school: i18n.t("spells.schools.abjuration"),
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: i18n.t("general_labels.touch"),
     duration: {
@@ -208,7 +208,7 @@ const cantrips = [
   {
     id: "sacred-flame",
     name: i18n.t("spells.cantrips.sacred_flame.name"),
-    school: i18n.t("spells.types.evocation"),
+    school: i18n.t("spells.schools.evocation"),
     damage: `1d8 ${i18n.t("damage_types.radiant")}`,
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `12 ${i18n.t("general_labels.squares")}`,
@@ -219,7 +219,7 @@ const cantrips = [
   {
     id: "shillelagh",
     name: i18n.t("spells.cantrips.shillelagh.name"),
-    school: i18n.t("spells.types.transmutation"),
+    school: i18n.t("spells.schools.transmutation"),
     damage: "1d8",
     castingTime: `1 ${i18n.t("general_labels.bonus_action")}`,
     range: i18n.t("general_labels.touch"),
@@ -230,7 +230,7 @@ const cantrips = [
   {
     id: "shocking-grasp",
     name: i18n.t("spells.cantrips.shocking_grasp.name"),
-    school: i18n.t("spells.types.evocation"),
+    school: i18n.t("spells.schools.evocation"),
     damage: `1d8 ${i18n.t("damage_types.lightning")}`,
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: i18n.t("general_labels.touch"),
@@ -241,7 +241,7 @@ const cantrips = [
   {
     id: "thaumaturgy",
     name: i18n.t("spells.cantrips.thaumaturgy.name"),
-    school: i18n.t("spells.types.transmutation"),
+    school: i18n.t("spells.schools.transmutation"),
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `6 ${i18n.t("general_labels.squares")}`,
     duration: `${i18n.t("spells.durations.up_to")} 1 ${i18n.t(
@@ -254,7 +254,7 @@ const cantrips = [
   {
     id: "true-strike",
     name: i18n.t("spells.cantrips.true_strike.name"),
-    school: i18n.t("spells.types.divination"),
+    school: i18n.t("spells.schools.divination"),
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `6 ${i18n.t("general_labels.squares")}`,
     duration: `${i18n.t("spells.durations.up_to")} 1 ${i18n.t(
@@ -266,7 +266,7 @@ const cantrips = [
   {
     id: "vicious-mockery",
     name: i18n.t("spells.cantrips.vicious_mockery.name"),
-    school: i18n.t("spells.types.enchantment"),
+    school: i18n.t("spells.schools.enchantment"),
     damage: `1d4 ${i18n.t("damage_types.psychic")}`,
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `12 ${i18n.t("general_labels.squares")}`,

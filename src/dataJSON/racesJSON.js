@@ -1126,7 +1126,12 @@ const races = [
       languages: [i18n.t("languages.common"), i18n.t("languages.infernal")],
       levels: {
         "2nd": {
-          spells: [{ id: null, name: i18n.t("spells.hellish_rebuke.name") }], // TODO: Get ID (Spell: Hellish Rebuke)
+          spells: [
+            {
+              id: "hellish-rebuke",
+              name: i18n.t("spells.level_1.hellish_rebuke.name"),
+            },
+          ],
         },
         "5th": {
           spells: [{ id: null, name: i18n.t("spells.darkness.name") }], // TODO: Get ID (Spell: Darkness)
@@ -1164,7 +1169,9 @@ const races = [
           spells: [{ id: null, name: i18n.t("spells.wall_of_water.name") }], // TODO: Get ID (Spell: Wall of Water)
         },
       },
-      spells: [{ id: null, name: i18n.t("spells.fog_cloud.name") }], // TODO: Get ID (Spell: Fog Cloud)
+      spells: [
+        { id: "fog-cloud", name: i18n.t("spells.level_1.fog_cloud.name") },
+      ],
       general: [
         {
           title: i18n.t("racial_traits.amphibious.title"),

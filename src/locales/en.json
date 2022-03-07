@@ -296,6 +296,7 @@
     "gain": "Gain",
     "gaming_set_proficiency": "Gaming Set Proficiency",
     "gaming_set_proficiencies": "Gaming Set Proficiencies",
+    "hp": "HP",
     "language": "Language",
     "languages": "Languages",
     "na": "N/A",
@@ -690,8 +691,14 @@
     "casting_time": "Casting Time",
     "range": "Range",
     "duration": "Duration",
+    "general_descriptions": {
+      "per_berry": "per Berry",
+      "per_dart": "per Dart"
+    },
     "durations": {
       "concentration": "Concentration, up to",
+      "day": "Day",
+      "days": "Days",
       "instantaneous": "Instantaneous",
       "hour": "Hour",
       "hours": "Hours",
@@ -704,9 +711,10 @@
       "up_to": "Up to"
     },
     "reactions": {
+      "damaged": "After being hurt by a creature within 12 squares of you",
       "falls": "When you or a creature within 12 squares of you falls"
     },
-    "types": {
+    "schools": {
       "abjuration": "Abjuration",
       "conjuration": "Conjuration",
       "divination": "Divination",
@@ -1194,22 +1202,131 @@
           "value_1": "You create a 4 square radius sphere of fog centered on a point within range. The sphere spreads around corners, and its area is heavily obscured. It lasts for the duration or until a wind of moderate or greater speed (at least 10 miles per hour or 16 kilometers per hour) disperses it.",
           "value_2": "When you cast this spell using a spell slot of 2nd level or higher, the radius of the fog increases by 4 squares for each slot level above 1st."
         }
+      },
+      "goodberry": {
+        "name": "Goodberry",
+        "description": {
+          "value_1": "Up to 10 berries appear in your hand and are infused with magic for the duration. A creature can use its action to eat 1 berry. Eating a berry restores 1 hit point, and the berry provides enough nourishment to sustain a creature for 1 day.",
+          "value_2": "The berries lose their potency if they have not been consumed within 24 hours of the casting of this spell."
+        }
+      },
+      "grease": {
+        "name": "Grease",
+        "description": {
+          "value_1": "Slick grease covers the ground in a 2 square diameter square centered on a point within range and turns it into difficult terrain for the duration.",
+          "value_2": "When the grease appears, each creature standing in its area must succeed on a Dexterity saving throw or fall prone. A creature that enters the area or ends its turn there must also succeed on a Dexterity saving throw or fall prone."
+        }
+      },
+      "guiding_bolt": {
+        "name": "Guiding Bolt",
+        "description": {
+          "value_1": "A flash of light streaks toward a creature of your choice within range. Make a ranged spell attack against the target. On a hit, the target takes 4d6 radiant damage, and the next attack roll made against this target before the end of your next turn has advantage, thanks to the mystical dim light glittering on the target until then.",
+          "value_2": "When you cast this spell using a spell slot of 2nd level or higher, the damage increases by 1d6 for each slot level above 1st."
+        }
+      },
+      "healing_word": {
+        "name": "Healing Word",
+        "description": {
+          "value_1": "A creature of your choice that you can see within range regains hit points equal to 1d4 + your spellcasting ability modifier.",
+          "value_2": "This spell has no effect on undead or constructs.",
+          "value_3": "When you cast this spell using a spell slot of 2nd level or higher, the healing increases by 1d4 for each slot level above 1st."
+        }
+      },
+      "hellish_rebuke": {
+        "name": "Hellish Rebuke",
+        "description": {
+          "value_1": "You point your finger at the creature that damaged you, and they are momentarily surrounded by hellish flames. The creature must make a Dexterity saving throw. It takes 2d10 fire damage on a failed save, or half as much damage on a successful one.",
+          "value_2": "When you cast this spell using a spell slot of 2nd level or higher, the damage increases by 1d10 for each slot level above 1st."
+        }
+      },
+      "heroism": {
+        "name": "Heroism",
+        "description": {
+          "value_1": "A willing creature you touch is imbued with bravery. Until the spell ends, the creature is immune to being frightened and gains temporary hit points equal to your spellcasting ability modifier at the start of each of its turns. When the spell ends, the target loses any remaining temporary hit points from this spell.",
+          "value_2": "When you cast this spell using a spell slot of 2nd level or higher, you can target one additional creature for each slot level above 1st."
+        }
+      },
+      "hideous_laughter": {
+        "name": "Hideous Laughter",
+        "description": {
+          "value_1": "A creature of your choice that you can see within range perceives everything as hilariously funny and falls into fits of laughter if this spell affects it. The target must succeed on a Wisdom saving throw or fall prone, becoming incapacitated and unable to stand up for the duration.",
+          "value_2": "At the end of each of its turns, and each time it takes damage, the target can make another Wisdom saving throw. The target has advantage on the saving throw if it’s triggered by damage. On a success, the spell ends.",
+          "value_3": "A creature with an Intelligence score of 4 or less isn’t affected."
+        }
+      },
+      "hunters_mark": {
+        "name": "Hunter's Mark",
+        "description": {
+          "value_1": "You choose a creature you can see within range and mystically mark it as your quarry. Until the spell ends, you deal an extra 1d6 damage to the target whenever you hit it with a weapon attack, and you have advantage on any Wisdom (Perception) or Wisdom (Survival) check you make to find it. If the target drops to 0 hit points before this spell ends, you can use a bonus action on a subsequent turn of yours to mark a new creature.",
+          "value_2": "When you cast this spell using a spell slot of 3rd or 4th level, you can maintain your concentration on the spell for up to 8 hours. When you use a spell slot of 5th level or higher, you can maintain your concentration on the spell for up to 24 hours."
+        }
+      },
+      "identify": {
+        "name": "Identify",
+        "description": {
+          "value_1": "You choose 1 object that you must touch throughout the casting of the spell. If it is a magic item or some other magic-imbued object, you learn its properties and how to use them, whether it requires attunement to use, and how many charges it has, if any. You learn whether any spells are affecting the item and what they are. If the item was created by a spell, you learn which spell created it.",
+          "value_2": "If you instead touch a creature throughout the casting, you learn what spells, if any, are currently affecting it."
+        }
+      },
+      "illusory_script": {
+        "name": "Illusory Script",
+        "description": {
+          "value_1": "You write on parchment, paper, or some other suitable writing material and imbue it with a potent illusion that lasts for the duration.",
+          "value_2": "To you and any creatures you designate when you cast the spell, the writing appears normal, written in your hand, and conveys whatever meaning you intended when you wrote the text. To all others, the writing appears as if it were written in an unknown or magical script that is unintelligible. Alternatively, you can cause the writing to appear to be an entirely different message, written in a different hand and language, though the language must be one you know.",
+          "value_3": "Should the spell be dispelled, the original script and the illusion both disappear.",
+          "value_4": "A creature with truesight can read the hidden message."
+        }
+      },
+      "inflict_wounds": {
+        "name": "Inflict Wounds",
+        "description": {
+          "value_1": "Make a melee spell attack against a creature you can reach. On a hit, the target takes 3d10 necrotic damage.",
+          "value_2": "When you cast this spell using a spell slot of 2nd level or higher, the damage increases by 1d10 for each slot level above 1st."
+        }
+      },
+      "jump": {
+        "name": "Jump",
+        "description": {
+          "value_1": "You touch a creature. The creature’s jump distance is tripled until the spell ends."
+        }
+      },
+      "longstrider": {
+        "name": "Longstrider",
+        "description": {
+          "value_1": "You touch a creature. The target’s speed increases by 2 squares until the spell ends.",
+          "value_2": "When you cast this spell using a spell slot of 2nd level or higher, you can target 1 additional creature for each slot level above 1st."
+        }
+      },
+      "mage_armor": {
+        "name": "Mage Armor",
+        "description": {
+          "value_1": "You touch a willing creature who isn’t wearing armor, and a protective magical force surrounds it until the spell ends. The target’s base AC becomes 13 + its Dexterity modifier. The spell ends if the target dons armor or if you dismiss the spell as an action."
+        }
+      },
+      "magic_missile": {
+        "name": "Magic Missile",
+        "description": {
+          "value_1": "You create 3 glowing darts of magical force. Each dart hits a creature of your choice that you can see within range. A dart deals 1d4 + 1 force damage to its target. The darts all strike simultaneously, and you can direct them to hit 1 creature or several.",
+          "value_2": "When you cast this spell using a spell slot of 2nd level or higher, the spell creates 1 additional dart for each slot level above 1st."
+        }
       }
     },
+    "level_2": {},
+    "level_3": {},
+    "level_4": {},
+    "level_5": {},
+    "level_6": {},
+    "level_7": {},
+    "level_8": {},
+    "level_9": {},
     "darkness": {
       "name": "Darkness"
     },
     "daylight": {
       "name": "Daylight"
     },
-    "fog_cloud": {
-      "name": "Fog Cloud"
-    },
     "gust_of_wind": {
       "name": "Gust of Wind"
-    },
-    "hellish_rebuke": {
-      "name": "Hellish Rebuke"
     },
     "levitate": {
       "name": "Levitate"
