@@ -259,9 +259,9 @@
     "radiant": "Radiant",
     "slashing": "Slashing",
     "thunder": "Thunder",
-    "line": "Line of Squares",
     "cone": "Square Cone",
-    "cube": "Square Cube"
+    "cube": "Square Cube",
+    "line": "Square Line"
   },
 
   "effects": {
@@ -724,16 +724,29 @@
       "dancing_lights": "A bit of phosphorus or wychwood, or a glowworm",
       "darkness_1": "Bat fur",
       "darkness_2": "A drop of pitch or a piece of coal",
+      "darkvision": "A pinch of dried carrot or an agate",
       "destroy_water": "Few grains of sand for destroying",
       "detect_poison_and_disease": "A yew leaf",
+      "detect_thoughts": "A copper piece",
+      "enhance_ability": "Fur or a feather from a beast",
+      "enlarge_or_reduce": "A pinch of powdered iron",
       "false_life": "A small amount of alcohol or distilled spirits",
       "feather_fall": "A small feather or piece of down",
       "find_familiar": "10gp worth of charcoal, incense, and herbs burned in a brass brazier",
+      "flame_blade": "A sumac leaf",
+      "flaming_sphere_1": "A bit of tallow",
+      "flaming_sphere_2": "Brimstone piece",
+      "flaming_sphere_3": "Dusting of powdered iron",
       "floating_disk": "A drop of mercury",
+      "gentle_repose": "Pinch of salt and 1 copper piece placed on each of the corpse’s eyes, which must remain there for the duration",
       "goodberry": "A sprig of mistletoe",
       "grease": "A bit of pork rind or butter",
+      "gust_of_wind": "A legume seed",
+      "heat_metal_1": "A piece of iron",
+      "heat_metal_2": "A flame",
       "hideous_laughter_1": "Tiny tarts",
       "hideous_laughter_2": "A feather waved in the air",
+      "hold_person": "A small, straight piece of iron",
       "identify_1": "A pearl worth at least 100gp",
       "identify_2": "An owl feather",
       "illusory_script": "A lead-based ink worth at least 10gp, which the spell consumes",
@@ -1602,6 +1615,169 @@
           "value_2": "If the point you choose is on an object you are holding or one that isn’t being worn or carried, the darkness emanates from the object and moves with it. Completely covering the source of the darkness with an opaque object, such as a bowl or a helm, blocks the darkness.",
           "value_3": "If any of this spell’s area overlaps with an area of light created by a spell of 2nd level or lower, the spell that created the light is dispelled."
         }
+      },
+      "darkvision": {
+        "name": "Darkvision",
+        "description": {
+          "value_1": "You touch a willing creature to grant it the ability to see in the dark. For the duration, that creature has darkvision out to a range of 12 squares."
+        }
+      },
+      "detect_thoughts": {
+        "name": "Detect Thoughts",
+        "description": {
+          "value_1": "For the duration, you can read the thoughts of certain creatures. When you cast the spell and as your action on each turn until the spell ends, you can focus your mind on any 1 creature that you can see within 6 squares of you. If the creature you choose has an Intelligence of 3 or lower or doesn’t speak any language, the creature is unaffected.",
+          "value_2": "You initially learn the surface thoughts of the creature, what is most on its mind in that moment. As an action, you can either shift your attention to another creature’s thoughts or attempt to probe deeper into the same creature’s mind. If you probe deeper, the target must make a Wisdom saving throw. If it fails, you gain insight into its reasoning (if any), its emotional state, and something that looms large in its mind (such as something it worries over, loves, or hates). If it succeeds, the spell ends. Either way, the target knows that you are probing into its mind, and unless you shift your attention to another creature’s thoughts, the creature can use its action on its turn to make an Intelligence check contested by your Intelligence check; if it succeeds, the spell ends.",
+          "value_3": "Questions verbally directed at the target creature naturally shape the course of its thoughts, so this spell is particularly effective as part of an interrogation.",
+          "value_4": "You can also use this spell to detect the presence of thinking creatures you can’t see. When you cast the spell or as your action during the duration, you can search for thoughts within 6 squares of you. The spell can penetrate barriers, but 2 feet or 61 centimeters of rock, 2 inches or 5 centimeters of any metal other than lead, or a thin sheet of lead blocks you. You can’t detect a creature with an Intelligence of 3 or lower or one that doesn’t speak any language. Once you detect the presence of a creature in this way, you can read its thoughts for the rest of the duration as described above, even if you can’t see it, but it must still be within range."
+        }
+      },
+      "enhance_ability": {
+        "name": "Enhance Ability",
+        "description": {
+          "value_1": "You touch a creature and bestow upon it a magical enhancement. Choose 1 of the following effects; the target gains that effect until the spell ends.",
+          "value_2": "When you cast this spell using a spell slot of 3rd level or higher, you can target 1 additional creature for each slot level above 2nd."
+        },
+        "description_list": {
+          "value_1": {
+            "bold": "Bear’s Endurance",
+            "values": {
+              "value_1": ": The target has advantage on Constitution checks. It also gains 2d6 temporary hit points, which are lost when the spell ends."
+            }
+          },
+          "value_2": {
+            "bold": "Bull’s Strength",
+            "values": {
+              "value_1": ": The target has advantage on Strength checks, and his or her carrying capacity doubles."
+            }
+          },
+          "value_3": {
+            "bold": "Cat’s Grace",
+            "values": {
+              "value_1": ": The target has advantage on Dexterity checks. It also doesn’t take damage from falling 4 squares or less if it isn’t incapacitated."
+            }
+          },
+          "value_4": {
+            "bold": "Eagle’s Splendor",
+            "values": {
+              "value_1": ": The target has advantage on Charisma checks."
+            }
+          },
+          "value_5": {
+            "bold": "Fox’s Cunning",
+            "values": {
+              "value_1": ": The target has advantage on Intelligence checks."
+            }
+          },
+          "value_6": {
+            "bold": "Owl’s Wisdom",
+            "values": {
+              "value_1": ": The target has advantage on Wisdom checks."
+            }
+          }
+        }
+      },
+      "enlarge_or_reduce": {
+        "name": "Enlarge or Reduce",
+        "description": {
+          "value_1": "You cause a creature or an object you can see within range to grow larger or smaller for the duration.",
+          "value_2": "Choose either a creature or an object that is neither worn nor carried. If the target is unwilling, it can make a Constitution saving throw. On a success, the spell has no effect.",
+          "value_3": "If the target is a creature, everything it is wearing and carrying changes size with it. Any item dropped by an affected creature returns to normal size at once."
+        },
+        "description_list": {
+          "value_1": {
+            "bold": "Enlarge",
+            "values": {
+              "value_1": ": The target’s size doubles in all dimensions, and its weight is multiplied by 8. This growth increases its size by 1 category, from Medium to Large, for example. If there isn’t enough room for the target to double its size, the creature or object attains the maximum possible size in the space available. Until the spell ends, the target also has advantage on Strength checks and Strength saving throws. The target’s weapons also grow to match its new size. While these weapons are enlarged, the target’s attacks with them deal 1d4 extra damage."
+            }
+          },
+          "value_2": {
+            "bold": "Reduce",
+            "values": {
+              "value_1": ": The target’s size is halved in all dimensions, and its weight is reduced to 1/8 of normal. This reduction decreases its size by 1 category, from Medium to Small, for example. Until the spell ends, the target also has disadvantage on Strength checks and Strength saving throws. The target’s weapons also shrink to match its new size. While these weapons are reduced, the target’s attacks with them deal 1d4 less damage (this can’t reduce the damage below 1)."
+            }
+          }
+        }
+      },
+      "enthrall": {
+        "name": "Enthrall",
+        "description": {
+          "value_1": "You weave a distracting string of words, causing creatures of your choice that you can see within range and that can hear you to make a Wisdom saving throw. Any creature that can’t be charmed succeeds on this saving throw automatically, and if you or your companions are fighting a creature, it has advantage on the save. On a failed save, the target has disadvantage on Wisdom (Perception) checks made to perceive any creature other than you until the spell ends or until the target can no longer hear you. The spell ends if you are incapacitated or can no longer speak."
+        }
+      },
+      "find_steed": {
+        "name": "Find Steed",
+        "description": {
+          "value_1": "You summon a spirit that assumes the form of an unusually intelligent, strong, and loyal steed, creating a long-lasting bond with it.",
+          "value_2": "Your steed serves you as a mount, both in combat and out, and you have an instinctive bond with it that allows you to fight as a seamless unit. While mounted on your steed, you can make any spell you cast that targets only you also target your steed.",
+          "value_3": "When the steed drops to 0 hit points, it disappears, leaving behind no physical form. You can also dismiss your steed at any time as an action, causing it to disappear. In either case, casting this spell again summons the same steed, restored to its hit point maximum.",
+          "value_4": "While your steed is within 1 mile or 1.5 kilometers of you, you can communicate with it telepathically.",
+          "value_5": "You can’t have more than 1 steed bonded by this spell at a time. As an action, you can release the steed from its bond at any time, causing it to disappear.",
+          "value_6": "Additionally, if your steed has an Intelligence of 5 or less, its Intelligence becomes 6, and it gains the ability to understand one language of your choice that you speak.",
+          "value_7": "Appearing in an unoccupied space within range, the steed takes on a form that you choose. (Your DM might allow other animals to be summoned as steeds.) The steed has the statistics of the chosen form, though it is a celestial, fey, or fiend (your choice) instead of its normal type."
+        },
+        "description_list": {
+          "value_1": "A Camel",
+          "value_2": "An Elk",
+          "value_3": "A Mastiff",
+          "value_4": "A Pony",
+          "value_5": "A Warhorse"
+        }
+      },
+      "find_traps": {
+        "name": "Find Traps",
+        "description": {
+          "value_1": "You sense the presence of any trap within range that is within line of sight. A trap, for the purpose of this spell, includes anything that would inflict a sudden or unexpected effect you consider harmful or undesirable, which was specifically intended as such by its creator. Thus, the spell would sense an area affected by the Alarm spell, a glyph of warding, or a mechanical pit trap, but it would not reveal a natural weakness in the floor, an unstable ceiling, or a hidden sinkhole.",
+          "value_2": "This spell merely reveals that a trap is present. You don’t learn the location of each trap, but you do learn the general nature of the danger posed by a trap you sense."
+        }
+      },
+      "flame_blade": {
+        "name": "Flame Blade",
+        "description": {
+          "value_1": "You evoke a fiery blade in your free hand. The blade is similar in size and shape to a scimitar, and it lasts for the duration. If you let go of the blade, it disappears, but you can evoke the blade again as a bonus action.",
+          "value_2": "You can use your action to make a melee spell attack with the fiery blade. On a hit, the target takes 3d6 fire damage.",
+          "value_3": "The flaming blade sheds bright light in a 2 square radius and dim light for an additional 2 squares.",
+          "value_4": "When you cast this spell using a spell slot of 4th level or higher, the damage increases by 1d6 for every 2 slot levels above 2nd."
+        }
+      },
+      "flaming_sphere": {
+        "name": "Flaming Sphere",
+        "description": {
+          "value_1": "A 1 square diameter sphere of fire appears in an unoccupied space of your choice within range and lasts for the duration. Any creature that ends its turn within 1 square of the sphere must make a Dexterity saving throw. The creature takes 2d6 fire damage on a failed save, or half as much damage on a successful one.",
+          "value_2": "As a bonus action, you can move the sphere up to 6 squares. If you ram the sphere into a creature, that creature must make the saving throw against the sphere’s damage, and the sphere stops moving this turn.",
+          "value_3": "When you move the sphere, you can direct it over barriers up to 1 square tall and jump it across pits up to 2 squares wide. The sphere ignites flammable objects not being worn or carried, and it sheds bright light in a 4 square radius and dim light for an additional 4 squares.",
+          "value_4": "When you cast this spell using a spell slot of 3rd level or higher, the damage increases by 1d6 for each slot level above 2nd."
+        }
+      },
+      "gentle_repose": {
+        "name": "Gentle Repose",
+        "description": {
+          "value_1": "You touch a corpse or other remains. For the duration, the target is protected from decay and can’t become undead.",
+          "value_2": "The spell also effectively extends the time limit on raising the target from the dead, since days spent under the influence of this spell don’t count against the time limit of spells such as Raise Dead."
+        }
+      },
+      "gust_of_wind": {
+        "name": "Gust of Wind",
+        "description": {
+          "value_1": "A line of strong wind 12 squares long and 2 squares wide blasts from you in a direction you choose for the spell’s duration. Each creature that starts its turn in the line must succeed on a Strength saving throw or be pushed 3 squares away from you in a direction following the line.",
+          "value_2": "Any creature in the line must spend 2 feet or 61 centimeters of movement for every 1 foot or 30.5 centimeters it moves when moving closer to you.",
+          "value_3": "The gust disperses gas or vapor, and it extinguishes candles, torches, and similar unprotected flames in the area. It causes protected flames, such as those of lanterns, to dance wildly and has a 50% chance to extinguish them.",
+          "value_4": "As a bonus action on each of your turns before the spell ends, you can change the direction in which the line blasts from you."
+        }
+      },
+      "heat_metal": {
+        "name": "Heat Metal",
+        "description": {
+          "value_1": "Choose a manufactured metal object, such as a metal weapon or a suit of heavy or medium metal armor, that you can see within range. You cause the object to glow red-hot. Any creature in physical contact with the object takes 2d8 fire damage when you cast the spell. Until the spell ends, you can use a bonus action on each of your subsequent turns to cause this damage again.",
+          "value_2": "If a creature is holding or wearing the object and takes the damage from it, the creature must succeed on a Constitution saving throw or drop the object if it can. If it doesn’t drop the object, it has disadvantage on attack rolls and ability checks until the start of your next turn.",
+          "value_3": "When you cast this spell using a spell slot of 3rd level or higher, the damage increases by 1d8 for each slot level above 2nd."
+        }
+      },
+      "hold_person": {
+        "name": "Hold Person",
+        "description": {
+          "value_1": "Choose a humanoid that you can see within range. The target must succeed on a Wisdom saving throw or be paralyzed for the duration. At the end of each of its turns, the target can make another Wisdom saving throw. On a success, the spell ends on the target.",
+          "value_2": "When you cast this spell using a spell slot of 3rd level or higher, you can target 1 additional humanoid for each slot level above 2nd. The humanoids must be within 6 squares of each other when you target them."
+        }
       }
     },
     "level_3": {},
@@ -1613,9 +1789,6 @@
     "level_9": {},
     "daylight": {
       "name": "Daylight"
-    },
-    "gust_of_wind": {
-      "name": "Gust of Wind"
     },
     "levitate": {
       "name": "Levitate"

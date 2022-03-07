@@ -54,7 +54,7 @@
       v-if="spellData.components && spellData.components.length > 0"
     >
       <p class="spell-data-title">{{ $t("spells.components.title") }}</p>
-      <div>
+      <div class="components-area">
         <li
           class="spell-data-value-list"
           v-for="(component, index) in spellData.components"
@@ -160,6 +160,10 @@ export default {
       font-size: 28px;
       margin-top: 0;
       margin-bottom: 4px;
+    }
+
+    .components-area {
+      overflow: auto;
     }
 
     .spell-data-description {

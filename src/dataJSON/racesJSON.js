@@ -1167,7 +1167,12 @@ const races = [
       languages: [i18n.t("languages.common")],
       levels: {
         "3rd": {
-          spells: [{ id: null, name: i18n.t("spells.gust_of_wind.name") }], // TODO: Get ID (Spell: Gust of Wind)
+          spells: [
+            {
+              id: "gust-of-wind",
+              name: i18n.t("spells.level_2.gust_of_wind.name"),
+            },
+          ],
         },
         "5th": {
           spells: [{ id: null, name: i18n.t("spells.wall_of_water.name") }], // TODO: Get ID (Spell: Wall of Water)
