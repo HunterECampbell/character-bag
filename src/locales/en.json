@@ -752,7 +752,7 @@
       "illusory_script": "A lead-based ink worth at least 10gp, which the spell consumes",
       "invisibility": "An eyelash encased in gum arabic",
       "jump": "A grasshopper's hind leg",
-      "levitate": "Either a small leather loop or a piece of golden wire bent into a cup shape with a long shank on one end",
+      "levitate": "A small leather loop or a piece of golden wire bent into a cup shape with a long shank on one end",
       "light": "A firefly or phosphorescent moss",
       "locate_animals_or_plants": "A bit of fur from a bloodhound",
       "locate_object": "A forked twig",
@@ -768,15 +768,27 @@
       "pass_without_trace_2": "A spruce sprig",
       "protection_from_evil_and_good": "Holy water or powdered silver and iron, which the spell consumes",
       "resistance": "Miniature cloak",
+      "rope_trick_1": "Powdered corn extract",
+      "rope_trick_2": "A twisted loop of parchment",
       "sanctuary": "A small silver mirror",
+      "see_invisibility_1": "A pinch of talc",
+      "see_invisibility_2": "A small sprinkling of powdered silver",
+      "shatter": "A chip of mica",
       "shield_of_faith": "A small parchment with a bit of holy text written on it",
       "shillelagh_1": "Mistletoe",
       "shillelagh_2": "A shamrock leaf",
       "shillelagh_3": "A club or quarterstaff",
       "silent_image": "A bit of fleece",
       "sleep": "A pinch of fine sand, rose petals, or a cricket",
+      "spider_climb_1": "A drop of bitumen",
+      "spider_climb_2": "A spider",
+      "spike_growth": "7 sharp thorns or 7 small twigs, each sharpened to a point",
+      "suggestion_1": "A snake's tongue",
+      "suggestion_2": "A bit of honeycomb or a drop of sweet oil",
       "unseen_servant_1": "A piece of string",
-      "unseen_servant_2": "A bit of wood"
+      "unseen_servant_2": "A bit of wood",
+      "warding_bond": "A pair of platinum rings worth at least 50gp each, which you and the target must wear for the duration",
+      "web": "A bit of spiderweb"
     },
     "durations": {
       "concentration": "Concentration, up to",
@@ -796,7 +808,8 @@
     },
     "general_descriptions": {
       "per_berry": "per Berry",
-      "per_dart": "per Dart"
+      "per_dart": "per Dart",
+      "per_ray": "per Ray"
     },
     "reactions": {
       "feather_fall": "When you or a creature within 12 squares of you falls",
@@ -1878,6 +1891,123 @@
         "name": "Pass Without Trace",
         "description": {
           "value_1": "A veil of shadows and silence radiates from you, masking you and your companions from detection. For the duration, each creature you choose within 6 squares of you (including you) has a +10 bonus to Dexterity (Stealth) checks and can’t be tracked except by magical means. A creature that receives this bonus leaves behind no tracks or other traces of its passage."
+        }
+      },
+      "prayer_of_healing": {
+        "name": "Prayer of Healing",
+        "description": {
+          "value_1": "Up to 6 creatures of your choice that you can see within range each regain hit points equal to 2d8 + your spellcasting ability modifier. This spell has no effect on undead or constructs.",
+          "value_2": "When you cast this spell using a spell slot of 3rd level or higher, the healing increases by 1d8 for each slot level above 2nd."
+        }
+      },
+      "protection_from_poison": {
+        "name": "Protection from Poison",
+        "description": {
+          "value_1": "You touch a creature. If it is poisoned, you neutralize the poison. If more than 1 poison afflicts the target, you neutralize 1 poison that you know is present, or you neutralize 1 at random.",
+          "value_2": "For the duration, the target has advantage on saving throws against being poisoned, and it has resistance to poison damage."
+        }
+      },
+      "ray_of_enfeeblement": {
+        "name": "Ray of Enfeeblement",
+        "description": {
+          "value_1": "A black beam of enervating energy springs from your finger toward a creature within range. Make a ranged spell attack against the target. On a hit, the target deals only half damage with weapon attacks that use Strength until the spell ends.",
+          "value_2": "At the end of each of the target’s turns, it can make a Constitution saving throw against the spell. On a success, the spell ends."
+        }
+      },
+      "rope_trick": {
+        "name": "Rope Trick",
+        "description": {
+          "value_1": "You touch a length of rope that is up to 12 squares long. One end of the rope then rises into the air until the whole rope hangs perpendicular to the ground. At the upper end of the rope, an invisible entrance opens to an extradimensional space that lasts until the spell ends.",
+          "value_2": "The extradimensional space can be reached by climbing to the top of the rope. The space can hold as many as 8 Medium or smaller creatures. The rope can be pulled into the space, making the rope disappear from view outside the space.",
+          "value_3": "Attacks and spells can’t cross through the entrance into or out of the extradimensional space, but those inside can see out of it as if through a 3x5 foot or 1x1.5 meter window centered on the rope.",
+          "value_4": "Anything inside the extradimensional space drops out when the spell ends."
+        }
+      },
+      "scorching_ray": {
+        "name": "Scorching Ray",
+        "description": {
+          "value_1": "You create 3 rays of fire and hurl them at targets within range. You can hurl them at 1 target or several.",
+          "value_2": "Make a ranged spell attack for each ray. On a hit, the target takes 2d6 fire damage.",
+          "value_3": "When you cast this spell using a spell slot of 3rd level or higher, you create 1 additional ray for each slot level above 2nd"
+        }
+      },
+      "see_invisibility": {
+        "name": "See Invisibility",
+        "description": {
+          "value_1": "For the duration, you see invisible creatures and objects as if they were visible, and you can see into the Ethereal Plane. Ethereal creatures and objects appear ghostly and translucent."
+        }
+      },
+      "shatter": {
+        "name": "Shatter",
+        "description": {
+          "value_1": "A sudden loud ringing noise, painfully intense, erupts from a point of your choice within range. Each creature in a 2 square radius sphere centered on that point must make a Constitution saving throw. A creature takes 3d8 thunder damage on a failed save, or half as much damage on a successful one. A creature made of inorganic material such as stone, crystal, or metal has disadvantage on this saving throw.",
+          "value_2": "A nonmagical object that isn’t being worn or carried also takes the damage if it’s in the spell’s area.",
+          "value_3": "When you cast this spell using a spell slot of 3rd level or higher, the damage increases by 1d8 for each slot level above 2nd."
+        }
+      },
+      "silence": {
+        "name": "Silence",
+        "description": {
+          "value_1": "For the duration, no sound can be created within or pass through a 4 square radius sphere centered on a point you choose within range. Any creature or object entirely inside the sphere is immune to thunder damage, and creatures are deafened while entirely inside it. Casting a spell that includes a verbal component is impossible there."
+        }
+      },
+      "spider_climb": {
+        "name": "Spider Climb",
+        "description": {
+          "value_1": "Until the spell ends, 1 willing creature you touch gains the ability to move up, down, and across vertical surfaces and upside down along ceilings, while leaving its hands free. The target also gains a climbing speed equal to its walking speed."
+        }
+      },
+      "spike_growth": {
+        "name": "Spike Growth",
+        "description": {
+          "value_1": "The ground in a 4 square radius centered on a point within range twists and sprouts hard spikes and thorns. The area becomes difficult terrain for the duration.",
+          "value_2": "When a creature moves into or within the area, it takes 2d4 piercing damage for every 1 square it travels.",
+          "value_3": "The transformation of the ground is camouflaged to look natural. Any creature that can’t see the area at the time the spell is cast must make a Wisdom (Perception) check against your spell save DC to recognize the terrain as hazardous before entering it."
+        }
+      },
+      "spiritual_weapon": {
+        "name": "Spiritual Weapon",
+        "description": {
+          "value_1": "You create a floating, spectral weapon within range that lasts for the duration or until you cast this spell again.",
+          "value_2": "When you cast the spell, you can make a melee spell attack against a creature within 1 square of the weapon. On a hit, the target takes force damage equal to 1d8 + your spellcasting ability modifier.",
+          "value_3": "As a bonus action on your turn, you can move the weapon up to 4 squares and repeat the attack against a creature within 1 square of it.",
+          "value_4": "The weapon can take whatever form you choose. Clerics of deities who are associated with a particular weapon (as St. Cuthbert is known for his mace and Thor for his hammer) make this spell’s effect resemble that weapon.",
+          "value_5": "When you cast this spell using a spell slot of 3rd level or higher, the damage increases by 1d8 for every 2 slot levels above 2nd."
+        }
+      },
+      "suggestion": {
+        "name": "Suggestion",
+        "description": {
+          "value_1": "You suggest a course of activity (limited to a sentence or two) and magically influence a creature you can see within range that can hear and understand you. Creatures that can’t be charmed are immune to this effect. The suggestion must be worded in such a manner as to make the course of action sound reasonable. Asking the creature to stab itself, throw itself onto a spear, immolate itself, or do some other obviously harmful act ends the spell.",
+          "value_2": "The target must make a Wisdom saving throw. On a failed save, it pursues the course of action you described to the best of its ability. The suggested course of action can continue for the entire duration. If the suggested activity can be completed in a shorter time, the spell ends when the subject finishes what it was asked to do.",
+          "value_3": "You can also specify conditions that will trigger a special activity during the duration. For example, you might suggest that a knight give her warhorse to the first beggar she meets. If the condition isn’t met before the spell expires, the activity isn’t performed.",
+          "value_4": "If you or any of your companions damage the target, the spell ends."
+        }
+      },
+      "warding_bond": {
+        "name": "Warding Bond",
+        "description": {
+          "value_1": "This spell wards a willing creature you touch and creates a mystic connection between you and the target until the spell ends.",
+          "value_2": "While the target is within 12 squares of you, it gains a +1 bonus to AC and saving throws, and it has resistance to all damage. Also, each time it takes damage, you take the same amount of damage.",
+          "value_3": "The spell ends if you drop to 0 hit points or if you and the target become separated by more than 12 squares. It also ends if the spell is cast again on either of the connected creatures. You can also dismiss the spell as an action."
+        }
+      },
+      "web": {
+        "name": "Web",
+        "description": {
+          "value_1": "You conjure a mass of thick, sticky webbing at a point of your choice within range. The webs fill a 4 square cube from that point for the duration.",
+          "value_2": "The webs are difficult terrain and lightly obscure their area.",
+          "value_3": "If the webs aren’t anchored between 2 solid masses (such as walls or trees) or layered across a floor, wall, or ceiling, the conjured web collapses on itself, and the spell ends at the start of your next turn. Webs layered over a flat surface have a depth of 1 square.",
+          "value_4": "Each creature that starts its turn in the webs or that enters them during its turn must make a Dexterity saving throw. On a failed save, the creature is restrained as long as it remains in the webs or until it breaks free.",
+          "value_5": "A creature restrained by the webs can use its action to make a Strength check against your spell save DC. If it succeeds, it is no longer restrained.",
+          "value_6": "The webs are flammable. Any 1 square cube of webs exposed to fire burns away in 1 round, dealing 2d4 fire damage to any creature that starts its turn in the fire."
+        }
+      },
+      "zone_of_truth": {
+        "name": "Zone of Truth",
+        "description": {
+          "value_1": "You create a magical zone that guards against deception in a 3 square radius sphere centered on a point of your choice within range. Until the spell ends, a creature that enters the spell’s area for the first time on a turn or starts its turn there must make a Charisma saving throw. On a failed save, a creature can’t speak a deliberate lie while in the radius. You know whether each creature succeeds or fails on its saving throw.",
+          "value_2": "An affected creature is aware of the spell and can thus avoid answering questions to which it would normally respond with a lie. Such a creature can be evasive in its answers as long as it remains within the boundaries of the truth."
         }
       }
     },
