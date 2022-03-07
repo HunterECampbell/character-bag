@@ -554,8 +554,11 @@ const races = [
       levels: {
         "3rd": {
           spells: [
-            { id: null, name: i18n.t("spells.create_or_destroy_water.name") },
-          ], // TODO: Get ID (Spell: Create or Destroy Water)
+            {
+              id: "create-or-destroy-water",
+              name: i18n.t("spells.level_1.create_or_destroy_water.name"),
+            },
+          ],
         },
       },
       spells: [{ id: null, name: i18n.t("spells.shape_water.name") }], // TODO: Get ID (Spell: Shape Water)
@@ -1026,7 +1029,12 @@ const races = [
       speed: `6 ${i18n.t("general_labels.squares")}`,
       proficiencies: [i18n.t("skills.stealth")],
       languages: [i18n.t("languages.common")],
-      spells: [{ id: null, name: i18n.t("spells.detect_magic.name") }], // TODO: Get ID (Spell: Detect Magic)
+      spells: [
+        {
+          id: "detect-magic",
+          name: i18n.t("spells.level_1.detect_magic.name"),
+        },
+      ],
       general: [
         {
           title: i18n.t("racial_traits.dark_vision"),

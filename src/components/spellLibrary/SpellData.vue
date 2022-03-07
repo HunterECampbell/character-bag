@@ -1,16 +1,23 @@
 <template>
   <section class="spell-data-area">
     <div class="spell-data card">
-      <p class="spell-data-title">{{ $t("spells.spell_type") }}</p>
+      <p class="spell-data-title">{{ $t("spells.magic_school") }}</p>
       <p class="spell-data-text">
-        {{ spellData.type }}
+        {{ spellData.school }}
       </p>
     </div>
 
     <div class="spell-data card">
       <p class="spell-data-title">{{ $t("spells.casting_time") }}</p>
-      <p class="spell-data-value-number-string">
-        {{ spellData.castingTime }}
+      <p
+        class="spell-data-value-number-string"
+        :class="{ 'spell-data-description': spellData.castingTime.description }"
+      >
+        {{
+          spellData.castingTime.description
+            ? spellData.castingTime.description
+            : spellData.castingTime
+        }}
       </p>
     </div>
 
@@ -18,7 +25,7 @@
       <p class="spell-data-title">{{ $t("spells.damage") }}</p>
       <p
         class="spell-data-value-number-string"
-        :class="{ 'spell-data-description': spellData.duration.description }"
+        :class="{ 'spell-data-description': spellData.damage.description }"
       >
         {{
           spellData.damage.description
@@ -30,8 +37,15 @@
 
     <div class="spell-data card" v-if="spellData.healing">
       <p class="spell-data-title">{{ $t("spells.healing") }}</p>
-      <p class="spell-data-value-number-string">
-        {{ spellData.healing }}
+      <p
+        class="spell-data-value-number-string"
+        :class="{ 'spell-data-description': spellData.healing.description }"
+      >
+        {{
+          spellData.healing.description
+            ? spellData.healing.description
+            : spellData.healing
+        }}
       </p>
     </div>
 

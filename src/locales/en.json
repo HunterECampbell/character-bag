@@ -293,6 +293,7 @@
     "bonus_action": "Bonus Action",
     "choose": "Choose",
     "disadvantages": "Disadvantages",
+    "gain": "Gain",
     "gaming_set_proficiency": "Gaming Set Proficiency",
     "gaming_set_proficiencies": "Gaming Set Proficiencies",
     "language": "Language",
@@ -303,6 +304,7 @@
     "proficiencies": "Proficiencies",
     "racial_trait": "Racial Trait",
     "racial_traits": "Racial Traits",
+    "reaction": "Reaction",
     "resistance": "Resistance",
     "resistances": "Resistances",
     "select_bonus": "Select Your Bonuses",
@@ -325,7 +327,8 @@
     "stat_bonuses": "Stat Bonuses",
     "swimming_speed": "Swimming Speed",
     "touch": "Touch",
-    "your": "Your"
+    "your": "Your",
+    "spellcasting_ability_modifier": "your spellcasting ability modifier"
   },
 
   "languages": {
@@ -681,22 +684,12 @@
   },
 
   "spells": {
-    "spell_type": "Spell Type",
+    "magic_school": "Magic School",
     "damage": "Damage",
     "healing": "Healing",
     "casting_time": "Casting Time",
     "range": "Range",
     "duration": "Duration",
-    "types": {
-      "abjuration": "Abjuration",
-      "conjuration": "Conjuration",
-      "divination": "Divination",
-      "enchantment": "Enchantment",
-      "evocation": "Evocation",
-      "illusion": "Illusion",
-      "necromancy": "Necromancy",
-      "transmutation": "Transmutation"
-    },
     "durations": {
       "concentration": "Concentration, up to",
       "instantaneous": "Instantaneous",
@@ -709,6 +702,19 @@
       "turn": "Turn",
       "turns": "Turns",
       "up_to": "Up to"
+    },
+    "reactions": {
+      "falls": "When you or a creature within 12 squares of you falls"
+    },
+    "types": {
+      "abjuration": "Abjuration",
+      "conjuration": "Conjuration",
+      "divination": "Divination",
+      "enchantment": "Enchantment",
+      "evocation": "Evocation",
+      "illusion": "Illusion",
+      "necromancy": "Necromancy",
+      "transmutation": "Transmutation"
     },
     "cantrips": {
       "acid_splash": {
@@ -782,7 +788,7 @@
         "description": {
           "value_1": "A spectral, floating hand appears at a point you choose within range. The hand lasts for the duration or until you dismiss it as an action. The hand vanishes if it is ever more than 6 squares away from you or if you cast this spell again.",
           "value_2": "You can use your action to control the hand. You can use the hand to manipulate an object, open an unlocked door or container, stow or retrieve an item from an open container, or pour the contents out of a vial. You can move the hand up to 6 squares each time you use it.",
-          "value_3": "The hand can’t attack, activate magic items, or carry more than 10 pounds."
+          "value_3": "The hand can’t attack, activate magic items, or carry more than 10 pounds or 1.5 kilos."
         }
       },
       "mending": {
@@ -1039,19 +1045,162 @@
         "description_after": {
           "value_1": "When you cast this spell using a spell slot of 2nd level or higher, you create or destroy 10 additional gallons of water, or the size of the cube increases by 1 square, for each slot level above 1st."
         }
+      },
+      "cure_wounds": {
+        "name": "Cure Wounds",
+        "description": {
+          "value_1": "A creature you touch regains a number of hit points equal to 1d8 + your spellcasting ability modifier.",
+          "value_2": "This spell has no effect on undead or constructs.",
+          "value_3": "When you cast this spell using a spell slot of 2nd level or higher, the healing increases by 1d8 for each slot level above 1st."
+        }
+      },
+      "detect_evil_and_good": {
+        "name": "Detect Evil and Good",
+        "description": {
+          "value_1": "For the duration, you know if there is an aberration, celestial, elemental, fey, fiend, or undead within 6 sqaures of you, as well as where the creature is located. Similarly, you know if there is a place or object within 6 squares of you that has been magically consecrated or desecrated.",
+          "value_2": "The spell can penetrate most barriers, but it is blocked by 1 foot or 30.5 centimeters of stone, 1 inch or 2.5 centimeters of common metal, a thin sheet of lead, or 3 feet or 1 meter of wood or dirt."
+        }
+      },
+      "detect_magic": {
+        "name": "Detect Magic",
+        "description": {
+          "value_1": "For the duration, you sense the presence of magic within 6 squares of you. If you sense magic in this way, you can use your action to see a faint aura around any visible creature or object in the area that bears magic, and you learn its school of magic, if any.",
+          "value_2": "The spell can penetrate most barriers, but it is blocked by 1 foot or 30.5 centimeters of stone, 1 inch or 2.5 centimeters of common metal, a thin sheet of lead, or 3 feet or 1 meter of wood or dirt."
+        }
+      },
+      "detect_poison_and_disease": {
+        "name": "Detect Poison and Disease",
+        "description": {
+          "value_1": "For the duration, you can sense the presence and location of poisons, poisonous creatures, and diseases within 6 squares of you. You also identify the kind of poison, poisonous creature, or disease in each case.",
+          "value_2": "The spell can penetrate most barriers, but it is blocked by 1 foot or 30.5 centimeters of stone, 1 inch or 2.5 centimeters of common metal, a thin sheet of lead, or 3 feet or 1 meter of wood or dirt."
+        }
+      },
+      "disguise_self": {
+        "name": "Disguise Self",
+        "description": {
+          "value_1": "You make yourself, including your clothing, armor, weapons, and other belongings on your person, look different until the spell ends or until you use your action to dismiss it. You can seem 1 foot or 30.5 centimeters shorter or taller and can appear thin, fat, or in between. You can’t change your body type, so you must adopt a form that has the same basic arrangement of limbs. Otherwise, the extent of the illusion is up to you.",
+          "value_2": "The changes wrought by this spell fail to hold up to physical inspection. For example, if you use this spell to add a hat to your outfit, objects pass through the hat, and anyone who touches it would feel nothing or would feel your head and hair. If you use this spell to appear thinner than you are, the hand of someone who reaches out to touch you would bump into you while it was seemingly still in midair.",
+          "value_3": "To discern that you are disguised, a creature can use its action to inspect your appearance and must succeed on an Intelligence (Investigation) check against your spell save DC."
+        }
+      },
+      "divine_favor": {
+        "name": "Divine Favor",
+        "description": {
+          "value_1": "Your prayer empowers you with divine radiance. Until the spell ends, your weapon attacks deal an extra 1d4 radiant damage on a hit."
+        }
+      },
+      "entangle": {
+        "name": "Entangle",
+        "description": {
+          "value_1": "Grasping weeds and vines sprout from the ground in a 4 square diameter square starting from a point within range. For the duration, these plants turn the ground in the area into difficult terrain.",
+          "value_2": "A creature in the area when you cast the spell must succeed on a Strength saving throw or be restrained by the entangling plants until the spell ends. A creature restrained by the plants can use its action to make a Strength check against your spell save DC. On a success, it frees itself.",
+          "value_3": "When the spell ends, the conjured plants wilt away."
+        }
+      },
+      "expeditious_retreat": {
+        "name": "Expeditious Retreat",
+        "description": {
+          "value_1": "This spell allows you to move at an incredible pace. When you cast this spell, and then as a bonus action on each of your turns until the spell ends, you can take the Dash action."
+        }
+      },
+      "faerie_fire": {
+        "name": "Faerie Fire",
+        "description": {
+          "value_1": "Each object in a 4 square cube within range is outlined in blue, green, or violet light (your choice). Any creature in the area when the spell is cast is also outlined in light if it fails a Dexterity saving throw.",
+          "value_2": "For the duration, objects and affected creatures shed dim light in a 2 square radius.",
+          "value_3": "Any attack roll against an affected creature or object has advantage if the attacker can see it, and the affected creature or object can’t benefit from being invisible."
+        }
+      },
+      "false_life": {
+        "name": "False Life",
+        "description": {
+          "value_1": "Bolstering yourself with a necromantic facsimile of life, you gain 1d4 + 4 temporary hit points for the duration.",
+          "value_2": "When you cast this spell using a spell slot of 2nd level or higher, you gain 5 additional temporary hit points for each slot level above 1st."
+        }
+      },
+      "feather_fall": {
+        "name": "Feather Fall",
+        "description": {
+          "value_1": "Choose up to 5 falling creatures within range. A falling creature’s rate of descent slows to 12 squares per round until the spell ends. If the creature lands before the spell ends, it takes no falling damage and can land on its feet, and the spell ends for that creature."
+        }
+      },
+      "find_familiar": {
+        "name": "Find Familiar",
+        "description": {
+          "value_1": "You gain the service of a familiar, a spirit that takes an animal form you choose.",
+          "value_2": "Appearing in an unoccupied space within range, the familiar has the statistics of the chosen form, though it is a celestial, fey, or fiend (your choice) instead of a beast.",
+          "value_3": "Your familiar acts independently of you, but it always obeys your commands. In combat, it rolls its own initiative and acts on its own turn. A familiar can’t attack, but it can take other actions as normal.",
+          "value_4": "When the familiar drops to 0 hit points, it disappears, leaving behind no physical form. It reappears after you cast this spell again.",
+          "value_5": "While your familiar is within 20 squares of you, you can communicate with it telepathically.",
+          "value_6": "Additionally, as an action, you can see through your familiar’s eyes and hear what it hears until the start of your next turn, gaining the benefits of any special senses that the familiar has. During this time, you are deaf and blind with regard to your own senses.",
+          "value_7": "As an action, you can temporarily dismiss your familiar. It disappears into a pocket dimension where it awaits your summons. Alternatively, you can dismiss it forever. As an action while it is temporarily dismissed, you can cause it to reappear in any unoccupied space within 6 squares of you.",
+          "value_8": "You can’t have more than 1 familiar at a time. If you cast this spell while you already have a familiar, you instead cause it to adopt a new form. Choose 1 of the forms from the below list. Your familiar transforms into the chosen creature.",
+          "value_9": "Finally, when you cast a spell with a range of touch, your familiar can deliver the spell as if it had cast the spell. Your familiar must be within 20 squares of you, and it must use its reaction to deliver the spell when you cast it. If the spell requires an attack roll, you use your attack modifier for the roll.",
+          "value_10": "Available familiars to choose from:"
+        },
+        "description_list": {
+          "value_1": "Alkonost",
+          "value_2": "Archaeopteryx",
+          "value_3": "Bat",
+          "value_4": "Carrion Crow",
+          "value_5": "Cat",
+          "value_6": "Catfish Shark",
+          "value_7": "Crab",
+          "value_8": "Divine Eagle",
+          "value_9": "Fish",
+          "value_10": "Frog",
+          "value_11": "Goldbug",
+          "value_12": "Hawk",
+          "value_13": "Hedgehog",
+          "value_14": "Kratt",
+          "value_15": "Kuunganisha",
+          "value_16": "Leonino",
+          "value_17": "Library Automaton",
+          "value_18": "Living Shade",
+          "value_19": "Lizard",
+          "value_20": "Mongoose",
+          "value_21": "Octopus",
+          "value_22": "Owl",
+          "value_23": "Parrot",
+          "value_24": "Platypus",
+          "value_25": "Poisonous Snake",
+          "value_26": "Quipper",
+          "value_27": "Rat",
+          "value_28": "Ratatosk",
+          "value_29": "Raven",
+          "value_30": "Sea Horse",
+          "value_31": "Shocker Lizard",
+          "value_32": "Spider",
+          "value_33": "Stryx",
+          "value_34": "Tortoise",
+          "value_35": "Tsuchinoko",
+          "value_36": "Weasel",
+          "value_37": "Wharfling",
+          "value_38": "Witchlight",
+          "value_39": "Wolpertiger"
+        }
+      },
+      "floating_disk": {
+        "name": "Floating Disk",
+        "description": {
+          "value_1": "This spell creates a circular, horizontal plane of force, 3 feet or 1 meter in diameter and 1 inch or 2.5 centimeters thick, that floats 3 feet or 1 meter above the ground in an unoccupied space of your choice that you can see within range. The disk remains for the duration, and can hold up to 500 pounds or 227 kilos. If more weight is placed on it, the spell ends, and everything on the disk falls to the ground.",
+          "value_2": "The disk is immobile while you are within 4 squares of it. If you move more than 4 squares away from it, the disk follows you so that it remains within 4 squares of you. It can move across uneven terrain, up or down stairs, slopes and the like, but it can’t cross an elevation change of 2 squares or more. For example, the disk can’t move across a 2 square deep pit, nor could it leave such a pit if it was created at the bottom.",
+          "value_3": "If you move more than 20 squares from the disk (typically because it can’t move around an obstacle to follow you), the spell ends."
+        }
+      },
+      "fog_cloud": {
+        "name": "Fog Cloud",
+        "description": {
+          "value_1": "You create a 4 square radius sphere of fog centered on a point within range. The sphere spreads around corners, and its area is heavily obscured. It lasts for the duration or until a wind of moderate or greater speed (at least 10 miles per hour or 16 kilometers per hour) disperses it.",
+          "value_2": "When you cast this spell using a spell slot of 2nd level or higher, the radius of the fog increases by 4 squares for each slot level above 1st."
+        }
       }
-    },
-    "create_or_destroy_water": {
-      "name": "Create or Destroy Water"
     },
     "darkness": {
       "name": "Darkness"
     },
     "daylight": {
       "name": "Daylight"
-    },
-    "detect_magic": {
-      "name": "Detect Magic"
     },
     "fog_cloud": {
       "name": "Fog Cloud"
