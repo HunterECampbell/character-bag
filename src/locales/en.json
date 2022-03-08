@@ -306,7 +306,11 @@
     "immediately": "immediately",
     "language": "Language",
     "languages": "Languages",
+    "kilometer": "Kilometer",
+    "kilometers": "Kilometers",
     "max_hp": "Max HP",
+    "mile": "Mile",
+    "miles": "Miles",
     "na": "N/A",
     "or": "or",
     "proficiency": "Proficiency",
@@ -720,6 +724,8 @@
       "bane": "A drop of blood",
       "barkskin": "A handful of oak bark",
       "bless": "A sprinkling of holy water",
+      "clairvoyance_1": "A focus worth at least 100gp",
+      "clairvoyance_2": "A jeweled horn for hearing or a glass eye for seeing",
       "color_spray": "A pinch of red, yellow, or blue sand or powder",
       "comprehend_languages": "A pinch of soot and salt",
       "continual_flame": "ruby dust worth 50gp, which the spell consumes",
@@ -810,11 +816,13 @@
       "up_to": "Up to"
     },
     "general_descriptions": {
+      "if_naturally_stormy": "if area is naturally stormy",
       "per_berry": "per Berry",
       "per_dart": "per Dart",
       "per_ray": "per Ray"
     },
     "reactions": {
+      "counterspell": "When you see a creature 12 squares away casting a spell",
       "feather_fall": "When you or a creature within 12 squares of you falls",
       "hellish_rebuke": "After being hurt by a creature within 12 squares of you",
       "shield": "Hit by an attack or targeted by Magic Missile"
@@ -2023,6 +2031,104 @@
           "value_3": "The creature is under your control for 24 hours, after which it stops obeying any command you’ve given it. To maintain control of the creature for another 24 hours, you must cast this spell on the creature again before the current 24-hour period ends. This use of the spell reasserts your control over up to 4 creatures you have animated with this spell, rather than animating a new one.",
           "value_4": "When you cast this spell using a spell slot of 4th level or higher, you animate or reassert control over 2 additional undead creatures for each slot level above 3rd. Each of the creatures must come from a different corpse or pile of bones."
         }
+      },
+      "beacon_of_hope": {
+        "name": "Beacon of Hope",
+        "description": {
+          "value_1": "This spell bestows hope and vitality. Choose any number of creatures within range. For the duration, each target has advantage on Wisdom saving throws and death saving throws, and regains the maximum number of hit points possible from any healing."
+        }
+      },
+      "bestow_curse": {
+        "name": "Bestow Curse",
+        "description": {
+          "value_1": "You touch a creature, and that creature must succeed on a Wisdom saving throw or become cursed for the duration of the spell. A Remove Curse spell ends the curse effect.",
+          "value_2": "When you cast this spell, choose the nature of the curse from the following options:"
+        },
+        "description_list": {
+          "value_1": "While cursed, the target has disadvantage on ability checks and saving throws made with a chosen ability score.",
+          "value_2": "While cursed, the target has disadvantage on attack rolls against you.",
+          "value_3": "While cursed, the target must make a Wisdom saving throw at the start of each of its turns. If it fails, it wastes its action that turn doing nothing.",
+          "value_4": "While the target is cursed, your attacks and spells deal an extra 1d8 necrotic damage to the target."
+        },
+        "description_after": {
+          "value_1": "At the DM’s option, you may choose an alternative curse effect, but it should be no more powerful than those described below. The DM has final say on such a curse’s effect.",
+          "value_2": "If you cast this spell using a spell slot of 4th level or higher, the duration is concentration, up to 10 minutes. If you use a spell slot of 5th level or higher, the duration is 8 hours. If you use a spell slot of 7th level or higher, the duration is 24 hours. If you use a 9th level spell slot, the spell lasts until it is dispelled. Using a spell slot of 5th level or higher grants a duration that doesn’t require concentration."
+        }
+      },
+      "blink": {
+        "name": "Blink",
+        "description": {
+          "value_1": "Roll 1d20 at the end of each of your turns for the duration of the spell. On a roll of 11 or higher, you vanish from your current plane of existence and appear in the Ethereal Plane (the spell fails and the casting is wasted if you were already on that plane).",
+          "value_2": "At the start of your next turn and when the spell ends, if you are on the Ethereal Plane, you return to an unoccupied space of your choice that you can see within 2 squares of the space you vanished from. If no unoccupied space is available within that range, you appear in the nearest unoccupied space (chosen at random if more than 1 space is equally near). You can dismiss this spell as an action.",
+          "value_3": "While on the Ethereal Plane, you can see and hear the plane you originated from, which is cast in shades of gray, and you can’t see anything there more than 12 squares away. You can only affect and be affected by other creatures on the Ethereal Plane.",
+          "value_4": "Creatures that aren’t there can’t perceive you or interact with you, unless they have the ability to do so."
+        }
+      },
+      "call_lightning": {
+        "name": "Call Lightning",
+        "description": {
+          "value_1": "A storm cloud appears in the shape of a cylinder that is 2 squares tall with a 12 square radius, centered on a point you can see 100 feet or 30.5 meters directly above you. The spell fails if you can’t see a point in the air where the storm cloud could appear (for example, if you are in a room that can’t accommodate the cloud).",
+          "value_2": "When you cast the spell, choose a point you can see within range. A bolt of lightning flashes down from the cloud to that point. Each creature within 1 square of that point must make a Dexterity saving throw. A creature takes 3d10 lightning damage on a failed save, or half as much damage on a successful one. On each of your turns until the spell ends, you can use your action to call down lightning in this way again, targeting the same point or a different one.",
+          "value_3": "If you are outdoors in stormy conditions when you cast this spell, the spell gives you control over the existing storm instead of creating a new one. Under such conditions, the spell’s damage increases by 1d10.",
+          "value_4": "When you cast this spell using a spell slot of 4th or higher level, the damage increases by 1d10 for each slot level above 3rd."
+        }
+      },
+      "clairvoyance": {
+        "name": "Clairvoyance",
+        "description": {
+          "value_1": "You create an invisible sensor within range in a location familiar to you (a place you have visited or seen before) or in an obvious location that is unfamiliar to you (such as behind a door, around a corner, or in a grove of trees). The sensor remains in place for the duration, and it can’t be attacked or otherwise interacted with.",
+          "value_2": "When you cast the spell, you choose seeing or hearing. You can use the chosen sense through the sensor as if you were in its space. As your action, you can switch between seeing and hearing.",
+          "value_3": "A creature that can see the sensor (such as a creature benefiting from the See Invisibility spell or truesight) sees a luminous, intangible orb about the size of your fist."
+        }
+      },
+      "conjure_animals": {
+        "name": "Conjure Animals",
+        "description": {
+          "value_1": "You summon fey spirits that take the form of beasts and appear in unoccupied spaces that you can see within range.",
+          "value_2": "Each beast disappears when it drops to 0 hit points or when the spell ends.",
+          "value_3": "The summoned creatures are friendly to you and your companions. Roll initiative for the summoned creatures as a group, which has its own turns. They obey any verbal commands that you issue to them (no action required by you). If you don’t issue any commands to them, they defend themselves from hostile creatures, but otherwise take no actions.",
+          "value_4": "When you cast this spell using certain higher-level spell slots, you choose 1 of the summoning options above, and more creatures appear: 2x as many with a 5th-level slot, 3x as many with a 7th-level slot, and 4x as many with a 9th-level slot.",
+          "value_5": "Choose one of the following options for what appears:"
+        },
+        "description_list": {
+          "value_1": "1 beast of challenge rating 2 or lower",
+          "value_2": "2 beasts of challenge rating 1 or lower",
+          "value_3": "4 beasts of challenge rating 1/2 or lower",
+          "value_4": "8 beasts of challenge rating 1/4 or lower"
+        },
+        "description_after": {
+          "value_1": "The DM has the creatures’ statistics."
+        }
+      },
+      "counterspell": {
+        "name": "Counterspell",
+        "description": {
+          "value_1": "You attempt to interrupt a creature in the process of casting a spell. If the creature is casting a spell of 3rd level or lower, its spell fails and has no effect. If it is casting a spell of 4th level or higher, make an ability check using your spellcasting ability. The DC equals 10 + the spell’s level. On a success, the creature’s spell fails and has no effect.",
+          "value_2": "When you cast this spell using a spell slot of 4th level or higher, the interrupted spell has no effect if its level is less than or equal to the level of the spell slot you used."
+        }
+      },
+      "create_food_and_water": {
+        "name": "Create Food and Water",
+        "description": {
+          "value_1": "You create 45 pounds or 20.5 kilos of food and 30 gallons or 113.5 liters of water on the ground or in containers within range, enough to sustain up to 15 humanoids or 5 steeds for 24 hours.",
+          "value_2": "The food is bland but nourishing, and spoils if uneaten after 24 hours.",
+          "value_3": "The water is clean and doesn’t go bad."
+        }
+      },
+      "daylight": {
+        "name": "Daylight",
+        "description": {
+          "value_1": "A 12 square radius sphere of light spreads out from a point you choose within range. The sphere is bright light and sheds dim light for an additional 12 squares.",
+          "value_2": "If you chose a point on an object you are holding or one that isn’t being worn or carried, the light shines from the object and moves with it. Completely covering the affected object with an opaque object, such as a bowl or a helm, blocks the light.",
+          "value_3": "If any of this spell’s area overlaps with an area of darkness created by a spell of 3rd level or lower, the spell that created the darkness is dispelled."
+        }
+      },
+      "dispel_magic": {
+        "name": "Dispel Magic",
+        "description": {
+          "value_1": "Choose 1 creature, object, or magical effect within range. Any spell of 3rd level or lower on the target ends. For each spell of 4th level or higher on the target, make an ability check using your spellcasting ability. The DC equals 10 + the spell’s level. On a successful check, the spell ends.",
+          "value_2": "When you cast this spell using a spell slot of 4th level or higher, you automatically end the effects of a spell on the target if the spell’s level is equal to or less than the level of the spell slot you used."
+        }
       }
     },
     "level_4": {},
@@ -2031,12 +2137,6 @@
     "level_7": {},
     "level_8": {},
     "level_9": {},
-    "daylight": {
-      "name": "Daylight"
-    },
-    "produce_flame": {
-      "name": "Produce Flame"
-    },
     "shape_water": {
       "name": "Shape Water"
     },

@@ -535,7 +535,12 @@ const races = [
           ],
         },
       },
-      spells: [{ id: null, name: i18n.t("spells.produce_flame.name") }], // TODO: Get ID (Spell: Produce Flame)
+      spells: [
+        {
+          id: "produce-flame",
+          name: i18n.t("spells.cantrips.produce_flame.name"),
+        },
+      ],
       general: [
         {
           title: i18n.t("racial_traits.dark_vision"),
