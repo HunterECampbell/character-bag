@@ -740,22 +740,31 @@
       "enhance_ability": "Fur or a feather from a beast",
       "enlarge_or_reduce": "A pinch of powdered iron",
       "false_life": "A small amount of alcohol or distilled spirits",
+      "fear": "A white feather or the heart of a hen",
       "feather_fall": "A small feather or piece of down",
       "find_familiar": "10gp worth of charcoal, incense, and herbs burned in a brass brazier",
+      "fireball_1": "A tiny ball of bat guano",
+      "fireball_2": "Sulfur",
       "flame_blade": "A sumac leaf",
       "flaming_sphere_1": "A bit of tallow",
       "flaming_sphere_2": "Brimstone piece",
       "flaming_sphere_3": "Dusting of powdered iron",
       "floating_disk": "A drop of mercury",
+      "fly": "A wing feather from any bird",
+      "gaseous_form_1": "A bit of gauze",
+      "gaseous_form_2": "A wisp of smoke",
       "gentle_repose": "Pinch of salt and 1 copper piece placed on each of the corpse’s eyes, which must remain there for the duration",
+      "glyph_of_warding": "Incense and powdered diamond worth at least 200gp, which the spell consumes",
       "goodberry": "A sprig of mistletoe",
       "grease": "A bit of pork rind or butter",
       "gust_of_wind": "A legume seed",
+      "haste": "A shaving of licorice root",
       "heat_metal_1": "A piece of iron",
       "heat_metal_2": "A flame",
       "hideous_laughter_1": "Tiny tarts",
       "hideous_laughter_2": "A feather waved in the air",
       "hold_person": "A small, straight piece of iron",
+      "hypnotic_pattern": "A glowing stick of incense or a crystal vial filled with phosphorescent material",
       "identify_1": "A pearl worth at least 100gp",
       "identify_2": "An owl feather",
       "illusory_script": "A lead-based ink worth at least 10gp, which the spell consumes",
@@ -763,10 +772,13 @@
       "jump": "A grasshopper's hind leg",
       "levitate": "A small leather loop or a piece of golden wire bent into a cup shape with a long shank on one end",
       "light": "A firefly or phosphorescent moss",
+      "lightning_bolt_1": "A bit of fur",
+      "lightning_bolt_2": "A rod of amber, crystal, or glass",
       "locate_animals_or_plants": "A bit of fur from a bloodhound",
       "locate_object": "A forked twig",
       "longstrider": "A pinch of dirt",
       "mage_armor": "A piece of cured leather",
+      "magic_circle": "Holy water or powdered silver and iron worth at least 100gp, which the spell consumes",
       "magic_mouth": "A small bit of honeycomb and jade dust worth at least 10gp, which the spell consumes",
       "mending": "2 lodestones",
       "message": "A short piece of copper wire",
@@ -810,12 +822,14 @@
       "minutes": "minutes",
       "round": "Round",
       "rounds": "Rounds",
+      "triggered": "Triggered",
       "turn": "Turn",
       "turns": "Turns",
       "until_dispelled": "Until Dispelled",
       "up_to": "Up to"
     },
     "general_descriptions": {
+      "glyph_of_warding": "Equal to your chosen glyph's damage",
       "if_naturally_stormy": "if area is naturally stormy",
       "per_berry": "per Berry",
       "per_dart": "per Dart",
@@ -2128,6 +2142,106 @@
         "description": {
           "value_1": "Choose 1 creature, object, or magical effect within range. Any spell of 3rd level or lower on the target ends. For each spell of 4th level or higher on the target, make an ability check using your spellcasting ability. The DC equals 10 + the spell’s level. On a successful check, the spell ends.",
           "value_2": "When you cast this spell using a spell slot of 4th level or higher, you automatically end the effects of a spell on the target if the spell’s level is equal to or less than the level of the spell slot you used."
+        }
+      },
+      "fear": {
+        "name": "Fear",
+        "description": {
+          "value_1": "You project a phantasmal image of a creature’s worst fears. Each creature in a 6 square cone must succeed on a Wisdom saving throw or drop whatever it is holding and become frightened for the duration.",
+          "value_2": "While frightened by this spell, a creature must take the Dash action and move away from you by the safest available route on each of its turns, unless there is nowhere to move. If the creature ends its turn in a location where it doesn’t have line of sight to you, the creature can make a Wisdom saving throw. On a successful save, the spell ends for that creature."
+        }
+      },
+      "fireball": {
+        "name": "Fireball",
+        "description": {
+          "value_1": "A bright streak flashes from your pointing finger to a point you choose within range and then blossoms with a low roar into an explosion of flame. Each creature in a 4 square radius sphere centered on that point must make a Dexterity saving throw. A target takes 8d6 fire damage on a failed save, or half as much damage on a successful one.",
+          "value_2": "The fire spreads around corners. It ignites flammable objects in the area that aren’t being worn or carried.",
+          "value_3": "When you cast this spell using a spell slot of 4th level or higher, the damage increases by 1d6 for each slot level above 3rd."
+        }
+      },
+      "fly": {
+        "name": "Fly",
+        "description": {
+          "value_1": "You touch a willing creature. The target gains a flying speed of 12 squares for the duration. When the spell ends, the target falls if it is still aloft, unless it can stop the fall.",
+          "value_2": "When you cast this spell using a spell slot of 4th level or higher, you can target 1 additional creature for each slot level above 3rd."
+        }
+      },
+      "gaseous_form": {
+        "name": "Gaseous Form",
+        "description": {
+          "value_1": "You transform a willing creature you touch, along with everything it’s wearing and carrying, into a misty cloud for the duration. The spell ends if the creature drops to 0 hit points. An incorporeal creature isn’t affected.",
+          "value_2": "While in this form, the target’s only method of movement is a flying speed of 2 squares. The target can enter and occupy the space of another creature. The target has resistance to nonmagical damage, and it has advantage on Strength, Dexterity, and Constitution saving throws. The target can pass through small holes, narrow openings, and even mere cracks, though it treats liquids as though they were solid surfaces. The target can’t fall and remains hovering in the air even when stunned or otherwise incapacitated.",
+          "value_3": "While in the form of a misty cloud, the target can’t talk or manipulate objects, and any objects it was carrying or holding can’t be dropped, used, or otherwise interacted with. The target can’t attack or cast spells."
+        }
+      },
+      "glyph_of_warding": {
+        "name": "Glyph of Warding",
+        "description": {
+          "value_1": "When you cast this spell, you inscribe a glyph that harms other creatures, either upon a surface (such as a table or a section of floor or wall) or within an object that can be closed (such as a book, a scroll, or a treasure chest) to conceal the glyph.",
+          "value_2": "If you choose a surface, the glyph can cover an area of the surface no larger than 2 squares in diameter.",
+          "value_3": "If you choose an object, that object must remain in its place; if the object is moved more than 2 squares from where you cast this spell, the glyph is broken, and the spell ends without being triggered.",
+          "value_4": "The glyph is nearly invisible and requires a successful Intelligence (Investigation) check against your spell save DC to be found.",
+          "value_5": "You decide what triggers the glyph when you cast the spell. Once a glyph is triggered, this spell ends.",
+          "value_6": "For glyphs inscribed on a surface, the most typical triggers include touching or standing on the glyph, removing another object covering the glyph, approaching within a certain distance of the glyph, or manipulating the object on which the glyph is inscribed.",
+          "value_7": "For glyphs inscribed within an object, the most common triggers include opening that object, approaching within a certain distance of the object, or seeing or reading the glyph.",
+          "value_8": "You can further refine the trigger so the spell activates only under certain circumstances or according to physical characteristics (such as height or weight), creature kind (for example, the ward could be set to affect aberrations or drow), or alignment. You can also set conditions for creatures that don’t trigger the glyph, such as those who say a certain password.",
+          "value_9": "When you inscribe the glyph, choose Explosive Runes or a Spell Glyph:"
+        },
+        "description_list": {
+          "value_1": {
+            "bold": "Explosive Runes",
+            "values": {
+              "value_1": ": When triggered, the glyph erupts with magical energy in a 4 square radius sphere centered on the glyph. The sphere spreads around corners. Each creature in the area must make a Dexterity saving throw. A creature takes 5d8 acid, cold, fire, lightning, or thunder damage on a failed saving throw (your choice when you create the glyph), or half as much damage on a successful one."
+            }
+          },
+          "value_2": {
+            "bold": "Spell Glyph",
+            "values": {
+              "value_1": ": You can store a prepared spell of 3rd level or lower in the glyph by casting it as part of creating the glyph. The spell must target a single creature or an area. The spell being stored has no immediate effect when cast in this way. When the glyph is triggered, the stored spell is cast. If the spell has a target, it targets the creature that triggered the glyph. If the spell affects an area, the area is centered on that creature. If the spell summons hostile creatures or creates harmful objects or traps, they appear as close as possible to the intruder and attack it. If the spell requires concentration, it lasts until the end of its full duration."
+            }
+          }
+        },
+        "description_after": {
+          "value_1": "When you cast this spell using a spell slot of 4th level or higher, the damage of an explosive runes glyph increases by 1d8 for each slot level above 3rd. If you create a spell glyph, you can store any spell of up to the same level as the slot you use for the glyph of warding."
+        }
+      },
+      "haste": {
+        "name": "Haste",
+        "description": {
+          "value_1": "Choose a willing creature that you can see within range. Until the spell ends, the target’s speed is doubled, it gains a +2 bonus to AC, it has advantage on Dexterity saving throws, and it gains an additional action on each of its turns. That action can be used only to take the Attack (1 weapon attack only), Dash, Disengage, Hide, or Use an Object action.",
+          "value_2": "When the spell ends, the target can’t move or take actions until after its next turn, as a wave of lethargy sweeps over it."
+        }
+      },
+      "hypnotic_pattern": {
+        "name": "Hypnotic Pattern",
+        "description": {
+          "value_1": "You create a twisting pattern of colors that weaves through the air inside a 6 square cube within range. The pattern appears for a moment and vanishes. Each creature in the area who sees the pattern must make a Wisdom saving throw. On a failed save, the creature becomes charmed for the duration. While charmed by this spell, the creature is incapacitated and has a speed of 0.",
+          "value_2": "The spell ends for an affected creature if it takes any damage or if someone else uses an action to shake the creature out of its stupor."
+        }
+      },
+      "lightning_bolt": {
+        "name": "Lightning Bolt",
+        "description": {
+          "value_1": "A stroke of lightning forming a line 20 squares long and 1 square wide blasts out from you in a direction you choose. Each creature in the line must make a Dexterity saving throw. A creature takes 8d6 lightning damage on a failed save, or half as much damage on a successful one.",
+          "value_2": "The lightning ignites flammable objects in the area that aren’t being worn or carried.",
+          "value_3": "When you cast this spell using a spell slot of 4th level or higher, the damage increases by 1d6 for each slot level above 3rd."
+        }
+      },
+      "magic_circle": {
+        "name": "Magic Circle",
+        "description": {
+          "value_1": "You create a 2 square radius, 4 square tall cylinder of magical energy centered on a point on the ground that you can see within range.",
+          "value_2": "Glowing runes appear wherever the cylinder intersects with the floor or other surface.",
+          "value_3": "Choose 1 or more of the following types of creatures: celestials, elementals, fey, fiends, or undead. The circle affects a creature of the chosen type in the following ways:"
+        },
+        "description_list": {
+          "value_1": "The creature can’t willingly enter the cylinder by nonmagical means. If the creature tries to use teleportation or interplanar travel to do so, it must first succeed on a Charisma saving throw.",
+          "value_2": "The creature has disadvantage on attack rolls against targets within the cylinder.",
+          "value_3": "Targets within the cylinder can’t be charmed, frightened, or possessed by the creature."
+        },
+        "description_after": {
+          "value_1": "When you cast this spell, you can elect to cause its magic to operate in the reverse direction, preventing a creature of the specified type from leaving the cylinder and protecting targets outside it.",
+          "value_2": "When you cast this spell using a spell slot of 4th level or higher, the duration increases by 1 hour for each slot level above 3rd."
         }
       }
     },
