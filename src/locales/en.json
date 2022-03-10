@@ -302,6 +302,7 @@
     "gains": "gains",
     "gaming_set_proficiency": "Gaming Set Proficiency",
     "gaming_set_proficiencies": "Gaming Set Proficiencies",
+    "hemisphere": "Hemisphere",
     "hp": "HP",
     "immediately": "immediately",
     "language": "Language",
@@ -722,6 +723,7 @@
       "animate_dead_1": "Drop of blood",
       "animate_dead_2": "Piece of flesh",
       "animate_dead_3": "Pinch of bone dust",
+      "arcane_eye": "A bit of bat fur",
       "arcane_lock": "Gold dust worth at least 25gp, which the spell consumes",
       "arcanists_magic_aura": "A small square of silk",
       "augury": "Specially marked sticks, bones, or tokens worth at least 25gp",
@@ -820,10 +822,16 @@
       "stinking_cloud": "A rotten egg or several skunk cabbage leaves",
       "suggestion_1": "A snake's tongue",
       "suggestion_2": "A bit of honeycomb or a drop of sweet oil",
+      "tiny_hut": "A small crystal bead",
+      "tongues": "A small clay model of a ziggurat",
       "unseen_servant_1": "A piece of string",
       "unseen_servant_2": "A bit of wood",
       "warding_bond": "A pair of platinum rings worth at least 50gp each, which you and the target must wear for the duration",
-      "web": "A bit of spiderweb"
+      "water_breathing": "A short reed or piece of straw",
+      "water_walk": "A piece of cork",
+      "web": "A bit of spiderweb",
+      "wind_wall_1": "A tiny fan",
+      "wind_wall_2": "A feather of exotic origin"
     },
     "durations": {
       "concentration": "Concentration, up to",
@@ -844,6 +852,7 @@
     },
     "general_descriptions": {
       "glyph_of_warding": "Equal to your chosen glyph's damage",
+      "heal_half_damage": "Recover HP equal to 1/2 the damage you dealt",
       "if_evil": "if you are evil",
       "if_good_or_neutral": "if you are good or neutral",
       "if_naturally_stormy": "if area is naturally stormy",
@@ -2393,9 +2402,62 @@
           "value_2": "Each creature that is completely within the cloud at the start of its turn must make a Constitution saving throw against poison. On a failed save, the creature spends its action that turn retching and reeling. Creatures that don’t need to breathe or are immune to poison automatically succeed on this saving throw.",
           "value_3": "A moderate wind (at least 10 miles per hour or 16 kilometers per hour) disperses the cloud after 4 rounds. A strong wind (at least 20 miles per hour or 32 kilometers per hour) disperses it after 1 round."
         }
+      },
+      "tiny_hut": {
+        "name": "Tiny Hut",
+        "description": {
+          "value_1": "A 2 square radius immobile dome of force springs into existence around and above you and remains stationary for the duration. The spell ends if you leave its area.",
+          "value_2": "Nine creatures of Medium size or smaller can fit inside the dome with you. The spell fails if its area includes a larger creature or more than 9 creatures. Creatures and objects within the dome when you cast this spell can move through it freely. All other creatures and objects are barred from passing through it. Spells and other magical effects can’t extend through the dome or be cast through it. The atmosphere inside the space is comfortable and dry, regardless of the weather outside.",
+          "value_3": "Until the spell ends, you can command the interior to become dimly lit or dark. The dome is opaque from the outside, of any color you choose, but it is transparent from the inside."
+        }
+      },
+      "tongues": {
+        "name": "Tongues",
+        "description": {
+          "value_1": "This spell grants the creature you touch the ability to understand any spoken language it hears. Moreover, when the target speaks, any creature that knows at least 1 language and can hear the target understands what it says."
+        }
+      },
+      "vampiric_touch": {
+        "name": "Vampiric Touch",
+        "description": {
+          "value_1": "The touch of your shadow-wreathed hand can siphon life force from others to heal your wounds. Make a melee spell attack against a creature within your reach. On a hit, the target takes 3d6 necrotic damage, and you regain hit points equal to 1/2 the amount of necrotic damage dealt.",
+          "value_2": "Until the spell ends, you can make the attack again on each of your turns as an action.",
+          "value_3": "When you cast this spell using a spell slot of 4th level or higher, the damage increases by 1d6 for each slot level above 3rd."
+        }
+      },
+      "water_breathing": {
+        "name": "Water Breathing",
+        "description": {
+          "value_1": "This spell grants up to 10 willing creatures you can see within range the ability to breathe underwater until the spell ends. Affected creatures also retain their normal mode of respiration."
+        }
+      },
+      "water_walk": {
+        "name": "Water Walk",
+        "description": {
+          "value_1": "This spell grants up to 10 willing creatures you can see within range the ability to move across any liquid surface, such as water, acid, mud, snow, quicksand, or lava, as if it were harmless solid ground, for the duration.",
+          "value_2": "Creatures crossing molten lava can still take damage from the heat.",
+          "value_3": "If you target a creature submerged in a liquid, the spell carries the target to the surface of the liquid at a rate of 12 squares per round."
+        }
+      },
+      "wind_wall": {
+        "name": "Wind Wall",
+        "description": {
+          "value_1": "A wall of strong wind rises from the ground at a point you choose within range. You can make the wall up to 10 squares long, 3 squares high, and 1 foot or 30.5 centimeters thick. You can shape the wall in any way you choose so long as it makes one continuous path along the ground. The wall lasts for the duration.",
+          "value_2": "When the wall appears, each creature within its area must make a Strength saving throw. A creature takes 3d8 bludgeoning damage on a failed save, or half as much damage on a successful one.",
+          "value_3": "The strong wind keeps fog, smoke, and other gases at bay. Small or smaller flying creatures or objects can’t pass through the wall. Loose, lightweight materials brought into the wall fly upward. Arrows, bolts, and other ordinary projectiles launched at targets behind the wall are deflected upward and automatically miss. Boulders hurled by giants or siege engines, and similar projectiles, are unaffected. Creatures in gaseous form can’t pass through it."
+        }
       }
     },
-    "level_4": {},
+    "level_4": {
+      "arcane_eye": {
+        "name": "Arcane Eye",
+        "description": {
+          "value_1": "You create an invisible, magical eye within range that hovers in the air for the duration.",
+          "value_2": "You mentally receive visual information from the eye, which has normal vision and darkvision out to 6 squares. The eye can look in every direction.",
+          "value_3": "As an action, you can move the eye up to 6 squares in any direction. There is no limit to how far away from you the eye can move, but it can’t enter another plane of existence. A solid barrier blocks the eye’s movement, but the eye can pass through an opening as small as 1 inch or 2.5 centimeters in diameter."
+        }
+      }
+    },
     "level_5": {},
     "level_6": {},
     "level_7": {},

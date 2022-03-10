@@ -661,6 +661,115 @@ const level3 = [
     },
     description: i18n.t("spells.level_3.stinking_cloud.description"),
   },
+
+  {
+    id: "tiny-hut",
+    name: i18n.t("spells.level_3.tiny_hut.name"),
+    school: i18n.t("spells.schools.evocation"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.tiny_hut"),
+    ],
+    castingTime: `1 ${i18n.t("spells.durations.minute")}`,
+    range: {
+      description: `${i18n.t("general_labels.self")} (2 ${i18n.t(
+        "general_labels.square"
+      )} ${i18n.t("general_labels.radius")} ${i18n.t(
+        "general_labels.hemisphere"
+      )})`,
+    },
+    duration: `8 ${i18n.t("spells.durations.hours")}`,
+    description: i18n.t("spells.level_3.tiny_hut.description"),
+  },
+
+  {
+    id: "tongues",
+    name: i18n.t("spells.level_3.tongues.name"),
+    school: i18n.t("spells.schools.divination"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.tongues"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: i18n.t("general_labels.touch"),
+    duration: `1 ${i18n.t("spells.durations.hour")}`,
+    description: i18n.t("spells.level_3.tongues.description"),
+  },
+
+  {
+    id: "vampiric-touch",
+    name: i18n.t("spells.level_3.vampiric_touch.name"),
+    school: i18n.t("spells.schools.necromancy"),
+    damage: `3d8 ${i18n.t("damage_types.necrotic")}`,
+    healing: {
+      description: i18n.t("spells.general_descriptions.heal_half_damage"),
+    },
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: i18n.t("general_labels.self"),
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
+        "spells.durations.minute"
+      )}`,
+    },
+    description: i18n.t("spells.level_3.vampiric_touch.description"),
+  },
+
+  {
+    id: "water-breathing",
+    name: i18n.t("spells.level_3.water_breathing.name"),
+    school: i18n.t("spells.schools.transmutation"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.water_breathing"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `6 ${i18n.t("general_labels.squares")}`,
+    duration: `24 ${i18n.t("spells.durations.hours")}`,
+    description: i18n.t("spells.level_3.water_breathing.description"),
+  },
+
+  {
+    id: "water-walk",
+    name: i18n.t("spells.level_3.water_walk.name"),
+    school: i18n.t("spells.schools.transmutation"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.water_walk"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `6 ${i18n.t("general_labels.squares")}`,
+    duration: `1 ${i18n.t("spells.durations.hour")}`,
+    description: i18n.t("spells.level_3.water_walk.description"),
+  },
+
+  {
+    id: "wind-wall",
+    name: i18n.t("spells.level_3.wind_wall.name"),
+    school: i18n.t("spells.schools.evocation"),
+    damage: { description: `3d8 ${i18n.t("damage_types.bludgeoning")}` },
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.wind_wall_1"),
+      i18n.t("spells.components.wind_wall_2"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `24 ${i18n.t("general_labels.squares")}`,
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
+        "spells.durations.minute"
+      )}`,
+    },
+    description: i18n.t("spells.level_3.wind_wall.description"),
+  },
 ];
 
 export default level3;
