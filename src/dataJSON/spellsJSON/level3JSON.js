@@ -378,6 +378,289 @@ const level3 = [
     descriptionList: i18n.t("spells.level_3.magic_circle.description_list"),
     descriptionAfter: i18n.t("spells.level_3.magic_circle.description_after"),
   },
+
+  {
+    id: "major-image",
+    name: i18n.t("spells.level_3.major_image.name"),
+    school: i18n.t("spells.schools.illusion"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.major_image"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `24 ${i18n.t("general_labels.squares")}`,
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 10 ${i18n.t(
+        "spells.durations.minutes"
+      )}`,
+    },
+    description: i18n.t("spells.level_3.major_image.description"),
+  },
+
+  {
+    id: "mass-healing-word",
+    name: i18n.t("spells.level_3.mass_healing_word.name"),
+    school: i18n.t("spells.schools.evocation"),
+    healing: {
+      description: `1d4 + ${i18n.t(
+        "general_labels.spellcasting_ability_modifier"
+      )}`,
+    },
+    components: [i18n.t("spells.components.verbal")],
+    castingTime: `1 ${i18n.t("general_labels.bonus_action")}`,
+    range: `12 ${i18n.t("general_labels.squares")}`,
+    duration: { description: i18n.t("spells.durations.instantaneous") },
+    description: i18n.t("spells.level_3.mass_healing_word.description"),
+  },
+
+  {
+    id: "meld-into-stone",
+    name: i18n.t("spells.level_3.meld_into_stone.name"),
+    school: i18n.t("spells.schools.transmutation"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: i18n.t("general_labels.touch"),
+    duration: `8 ${i18n.t("spells.durations.hours")}`,
+    description: i18n.t("spells.level_3.meld_into_stone.description"),
+  },
+
+  {
+    id: "nondetection",
+    name: i18n.t("spells.level_3.nondetection.name"),
+    school: i18n.t("spells.schools.abjuration"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.nondetection"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: i18n.t("general_labels.touch"),
+    duration: `8 ${i18n.t("spells.durations.hours")}`,
+    description: i18n.t("spells.level_3.nondetection.description"),
+  },
+
+  {
+    id: "phantom-steed",
+    name: i18n.t("spells.level_3.phantom_steed.name"),
+    school: i18n.t("spells.schools.illusion"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+    ],
+    castingTime: `1 ${i18n.t("spells.durations.minute")}`,
+    range: `6 ${i18n.t("general_labels.squares")}`,
+    duration: `1 ${i18n.t("spells.durations.hour")}`,
+    description: i18n.t("spells.level_3.phantom_steed.description"),
+  },
+
+  {
+    id: "plant-growth",
+    name: i18n.t("spells.level_3.plant_growth.name"),
+    school: i18n.t("spells.schools.transmutation"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+    ],
+    castingTime: {
+      description: `1 ${i18n.t("spells.durations.minute")} ${i18n.t(
+        "general_labels.or"
+      )} 8 ${i18n.t("spells.durations.hours")}`,
+    },
+    range: `30 ${i18n.t("general_labels.squares")}`,
+    duration: `1 ${i18n.t("spells.durations.hour")}`,
+    description: i18n.t("spells.level_3.plant_growth.description"),
+    descriptionList: i18n.t("spells.level_3.plant_growth.description_list"),
+  },
+
+  {
+    id: "protection-from-energy",
+    name: i18n.t("spells.level_3.protection_from_energy.name"),
+    school: i18n.t("spells.schools.abjuration"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: i18n.t("general_labels.touch"),
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
+        "spells.durations.hour"
+      )}`,
+    },
+    description: i18n.t("spells.level_3.protection_from_energy.description"),
+    descriptionList: i18n.t(
+      "spells.level_3.protection_from_energy.description_list"
+    ),
+  },
+
+  {
+    id: "remove-curse",
+    name: i18n.t("spells.level_3.remove_curse.name"),
+    school: i18n.t("spells.schools.abjuration"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: i18n.t("general_labels.touch"),
+    duration: { description: i18n.t("spells.durations.instantaneous") },
+    description: i18n.t("spells.level_3.remove_curse.description"),
+  },
+
+  {
+    id: "revivify",
+    name: i18n.t("spells.level_3.revivify.name"),
+    school: i18n.t("spells.schools.necromancy"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.revivify"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: i18n.t("general_labels.touch"),
+    duration: { description: i18n.t("spells.durations.instantaneous") },
+    description: i18n.t("spells.level_3.revivify.description"),
+  },
+
+  {
+    id: "sending",
+    name: i18n.t("spells.level_3.sending.name"),
+    school: i18n.t("spells.schools.evocation"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.sending"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: i18n.t("general_labels.unlimited"),
+    duration: `1 ${i18n.t("general_labels.round")}`,
+    description: i18n.t("spells.level_3.sending.description"),
+  },
+
+  {
+    id: "sleet-storm",
+    name: i18n.t("spells.level_3.sleet_storm.name"),
+    school: i18n.t("spells.schools.conjuration"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.sleet_storm_1"),
+      i18n.t("spells.components.sleet_storm_2"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `30 ${i18n.t("general_labels.squares")}`,
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
+        "spells.durations.minute"
+      )}`,
+    },
+    description: i18n.t("spells.level_3.sleet_storm.description"),
+  },
+
+  {
+    id: "slow",
+    name: i18n.t("spells.level_3.slow.name"),
+    school: i18n.t("spells.schools.transmutation"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.slow"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `24 ${i18n.t("general_labels.squares")}`,
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
+        "spells.durations.minute"
+      )}`,
+    },
+    description: i18n.t("spells.level_3.slow.description"),
+  },
+
+  {
+    id: "speak-with-dead",
+    name: i18n.t("spells.level_3.speak_with_dead.name"),
+    school: i18n.t("spells.schools.necromancy"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.speak_with_dead"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `2 ${i18n.t("general_labels.squares")}`,
+    duration: `10 ${i18n.t("spells.durations.minutes")}`,
+    description: i18n.t("spells.level_3.speak_with_dead.description"),
+  },
+
+  {
+    id: "speak-with-plants",
+    name: i18n.t("spells.level_3.speak_with_plants.name"),
+    school: i18n.t("spells.schools.transmutation"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: {
+      description: `${i18n.t("general_labels.self")} (6 ${i18n.t(
+        "general_labels.square"
+      )} ${i18n.t("general_labels.radius")})`,
+    },
+    duration: `10 ${i18n.t("spells.durations.minutes")}`,
+    description: i18n.t("spells.level_3.speak_with_plants.description"),
+  },
+
+  {
+    id: "spirit-guardians",
+    name: i18n.t("spells.level_3.spirit_guardians.name"),
+    school: i18n.t("spells.schools.conjuration"),
+    damage: {
+      description: `3d8 ${i18n.t("damage_types.radiant")} (${i18n.t(
+        "spells.general_descriptions.if_good_or_neutral"
+      )}) ${i18n.t("general_labels.or")} 3d8 ${i18n.t(
+        "damage_types.necrotic"
+      )} (${i18n.t("spells.general_descriptions.if_evil")})`,
+    },
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.spirit_guardians"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: {
+      description: `${i18n.t("general_labels.self")} (3 ${i18n.t(
+        "general_labels.square"
+      )} ${i18n.t("general_labels.radius")})`,
+    },
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 10 ${i18n.t(
+        "spells.durations.minutes"
+      )}`,
+    },
+    description: i18n.t("spells.level_3.spirit_guardians.description"),
+  },
+
+  {
+    id: "stinking-cloud",
+    name: i18n.t("spells.level_3.stinking_cloud.name"),
+    school: i18n.t("spells.schools.conjuration"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.stinking_cloud"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `18 ${i18n.t("general_labels.squares")}`,
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
+        "spells.durations.minute"
+      )}`,
+    },
+    description: i18n.t("spells.level_3.stinking_cloud.description"),
+  },
 ];
 
 export default level3;
