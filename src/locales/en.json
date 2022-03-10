@@ -728,13 +728,19 @@
       "arcanists_magic_aura": "A small square of silk",
       "augury": "Specially marked sticks, bones, or tokens worth at least 25gp",
       "bane": "A drop of blood",
+      "banishment": "An item distasteful to the target",
       "barkskin": "A handful of oak bark",
+      "black_tentacles": "A piece of tentacle from a giant octopus or a giant squid",
       "bless": "A sprinkling of holy water",
       "clairvoyance_1": "A focus worth at least 100gp",
       "clairvoyance_2": "A jeweled horn for hearing or a glass eye for seeing",
       "color_spray": "A pinch of red, yellow, or blue sand or powder",
       "comprehend_languages": "A pinch of soot and salt",
+      "confusion": "3 nut shells",
+      "conjure_woodland_beings": "1 holly berry per creature summoned",
       "continual_flame": "ruby dust worth 50gp, which the spell consumes",
+      "control_water_1": "A drop of water",
+      "control_water_2": "A pinch of dust",
       "create_water": "A drop of water if creating",
       "dancing_lights": "A bit of phosphorus or wychwood, or a glowworm",
       "darkness_1": "Bat fur",
@@ -743,8 +749,12 @@
       "destroy_water": "Few grains of sand for destroying",
       "detect_poison_and_disease": "A yew leaf",
       "detect_thoughts": "A copper piece",
+      "divination": "Incense and a sacrificial offering appropriate to your religion, together worth at least 25gp, which the spell consumes",
       "enhance_ability": "Fur or a feather from a beast",
       "enlarge_or_reduce": "A pinch of powdered iron",
+      "faithful_hound_1": "A tiny silver whistle",
+      "faithful_hound_2": "A piece of bone",
+      "faithful_hound_3": "A thread",
       "false_life": "A small amount of alcohol or distilled spirits",
       "fear": "A white feather or the heart of a hen",
       "feather_fall": "A small feather or piece of down",
@@ -851,6 +861,8 @@
       "up_to": "Up to"
     },
     "general_descriptions": {
+      "black_tentacles": "and Restrained. Roll 3d6 per turn restrained.",
+      "control_water": "for Whirlpool. Roll 2d8 per turn in the vortex.",
       "glyph_of_warding": "Equal to your chosen glyph's damage",
       "heal_half_damage": "Recover HP equal to 1/2 the damage you dealt",
       "if_evil": "if you are evil",
@@ -1138,7 +1150,7 @@
         "name": "Command",
         "description": {
           "value_1": "You speak a 1 word command to a creature you can see within range. The target must succeed on a Wisdom saving throw or follow the command on its next turn. The spell has no effect if the target is undead, if it doesn’t understand your language, or if your command is directly harmful to it.",
-          "value_2": "Some typical commands and their effects follow. You might issue a command other than one described here. If you do so, the DM determines how the target behaves. If the target can’t follow your command, the spell ends."
+          "value_2": "Some typical commands and their effects follow. You might issue a command other than one described here. If you do so, the GM determines how the target behaves. If the target can’t follow your command, the spell ends."
         },
         "description_list": {
           "value_1": {
@@ -1517,7 +1529,7 @@
         "description": {
           "value_1": "You gain the ability to comprehend and verbally communicate with beasts for the duration.",
           "value_2": "The knowledge and awareness of many beasts is limited by their intelligence, but at minimum, beasts can give you information about nearby locations and monsters, including whatever they can perceive or have perceived within the past day.",
-          "value_3": "You might be able to persuade a beast to perform a small favor for you, at the DM’s discretion."
+          "value_3": "You might be able to persuade a beast to perform a small favor for you, at the GM’s discretion."
         }
       },
       "thunderwave": {
@@ -1622,8 +1634,8 @@
         "description": {
           "value_1": "By casting gem-inlaid sticks, rolling dragon bones, laying out ornate cards, or employing some other divining tool, you receive an omen from an otherworldly entity about the results of a specific course of action that you plan to take within the next 30 minutes.",
           "value_2": "The spell doesn’t take into account any possible circumstances that might change the outcome, such as the casting of additional spells or the loss or gain of a companion.",
-          "value_3": "If you cast the spell 2 or more times before completing your next long rest, there is a cumulative 25% chance for each casting after the first that you get a random reading. The DM makes this roll in secret.",
-          "value_4": "The DM chooses from the following possible omens:"
+          "value_3": "If you cast the spell 2 or more times before completing your next long rest, there is a cumulative 25% chance for each casting after the first that you get a random reading. The GM makes this roll in secret.",
+          "value_4": "The GM chooses from the following possible omens:"
         },
         "description_list": {
           "value_1": {
@@ -1671,7 +1683,7 @@
         },
         "description_list": {
           "value_1": "You can suppress any effect causing a target to be charmed or frightened. When this spell ends, any suppressed effect resumes, provided that its duration has not expired in the meantime.",
-          "value_2": "You can make a target indifferent about creatures of your choice that it is hostile toward. This indifference ends if the target is attacked or harmed by a spell or if it witnesses any of its friends being harmed. When the spell ends, the creature becomes hostile again, unless the DM rules otherwise."
+          "value_2": "You can make a target indifferent about creatures of your choice that it is hostile toward. This indifference ends if the target is attacked or harmed by a spell or if it witnesses any of its friends being harmed. When the spell ends, the creature becomes hostile again, unless the GM rules otherwise."
         }
       },
       "continual_flame": {
@@ -1785,7 +1797,7 @@
           "value_4": "While your steed is within 1 mile or 1.5 kilometers of you, you can communicate with it telepathically.",
           "value_5": "You can’t have more than 1 steed bonded by this spell at a time. As an action, you can release the steed from its bond at any time, causing it to disappear.",
           "value_6": "Additionally, if your steed has an Intelligence of 5 or less, its Intelligence becomes 6, and it gains the ability to understand one language of your choice that you speak.",
-          "value_7": "Appearing in an unoccupied space within range, the steed takes on a form that you choose. (Your DM might allow other animals to be summoned as steeds.) The steed has the statistics of the chosen form, though it is a celestial, fey, or fiend (your choice) instead of its normal type."
+          "value_7": "Appearing in an unoccupied space within range, the steed takes on a form that you choose. (Your GM might allow other animals to be summoned as steeds.) The steed has the statistics of the chosen form, though it is a celestial, fey, or fiend (your choice) instead of its normal type."
         },
         "description_list": {
           "value_1": "A Camel",
@@ -2090,7 +2102,7 @@
           "value_4": "While the target is cursed, your attacks and spells deal an extra 1d8 necrotic damage to the target."
         },
         "description_after": {
-          "value_1": "At the DM’s option, you may choose an alternative curse effect, but it should be no more powerful than those described below. The DM has final say on such a curse’s effect.",
+          "value_1": "At the GM’s option, you may choose an alternative curse effect, but it should be no more powerful than those described below. The GM has final say on such a curse’s effect.",
           "value_2": "If you cast this spell using a spell slot of 4th level or higher, the duration is concentration, up to 10 minutes. If you use a spell slot of 5th level or higher, the duration is 8 hours. If you use a spell slot of 7th level or higher, the duration is 24 hours. If you use a 9th level spell slot, the spell lasts until it is dispelled. Using a spell slot of 5th level or higher grants a duration that doesn’t require concentration."
         }
       },
@@ -2136,7 +2148,7 @@
           "value_4": "8 beasts of challenge rating 1/4 or lower"
         },
         "description_after": {
-          "value_1": "The DM has the creatures’ statistics."
+          "value_1": "The GM has the creatures’ statistics."
         }
       },
       "counterspell": {
@@ -2382,7 +2394,7 @@
         "description": {
           "value_1": "You imbue plants within 6 squares of you with limited sentience and animation, giving them the ability to communicate with you and follow your simple commands. You can question plants about events in the spell’s area within the past day, gaining information about creatures that have passed, weather, and other circumstances.",
           "value_2": "You can also turn difficult terrain caused by plant growth (such as thickets and undergrowth) into ordinary terrain that lasts for the duration. Or you can turn ordinary terrain where plants are present into difficult terrain that lasts for the duration, causing vines and branches to hinder pursuers, for example.",
-          "value_3": "Plants might be able to perform other tasks on your behalf, at the DM’s discretion. The spell doesn’t enable plants to uproot themselves and move about, but they can freely move branches, tendrils, and stalks.",
+          "value_3": "Plants might be able to perform other tasks on your behalf, at the GM’s discretion. The spell doesn’t enable plants to uproot themselves and move about, but they can freely move branches, tendrils, and stalks.",
           "value_4": "If a plant creature is in the area, you can communicate with it as if you shared a common language, but you gain no magical ability to influence it.",
           "value_5": "This spell can cause the plants created by the Entangle spell to release a restrained creature."
         }
@@ -2455,6 +2467,195 @@
           "value_1": "You create an invisible, magical eye within range that hovers in the air for the duration.",
           "value_2": "You mentally receive visual information from the eye, which has normal vision and darkvision out to 6 squares. The eye can look in every direction.",
           "value_3": "As an action, you can move the eye up to 6 squares in any direction. There is no limit to how far away from you the eye can move, but it can’t enter another plane of existence. A solid barrier blocks the eye’s movement, but the eye can pass through an opening as small as 1 inch or 2.5 centimeters in diameter."
+        }
+      },
+      "banishment": {
+        "name": "Banishment",
+        "description": {
+          "value_1": "You attempt to send 1 creature that you can see within range to another plane of existence. The target must succeed on a Charisma saving throw or be banished.",
+          "value_2": "If the target is native to the plane of existence you’re on, you banish the target to a harmless demiplane. While there, the target is incapacitated. The target remains there until the spell ends, at which point the target reappears in the space it left or in the nearest unoccupied space if that space is occupied.",
+          "value_3": "If the target is native to a different plane of existence than the one you’re on, the target is banished with a faint popping noise, returning to its home plane. If the spell ends before 1 minute has passed, the target reappears in the space it left or in the nearest unoccupied space if that space is occupied. Otherwise, the target doesn’t return.",
+          "value_4": "When you cast this spell using a spell slot of 5th level or higher, you can target 1 additional creature for each slot level above 4th."
+        }
+      },
+      "black_tentacles": {
+        "name": "Black Tentacles",
+        "description": {
+          "value_1": "Squirming, ebony tentacles fill a 4 square diameter square on ground that you can see within range. For the duration, these tentacles turn the ground in the area into difficult terrain.",
+          "value_2": "When a creature enters the affected area for the first time on a turn or starts its turn there, the creature must succeed on a Dexterity saving throw or take 3d6 bludgeoning damage and be restrained by the tentacles until the spell ends. A creature that starts its turn in the area and is already restrained by the tentacles takes 3d6 bludgeoning damage.",
+          "value_3": "A creature restrained by the tentacles can use its action to make a Strength or Dexterity check (its choice) against your spell save DC. On a success, it frees itself."
+        }
+      },
+      "blight": {
+        "name": "Blight",
+        "description": {
+          "value_1": "Necromantic energy washes over a creature of your choice that you can see within range, draining moisture and vitality from it. The target must make a Constitution saving throw. The target takes 8d8 necrotic damage on a failed save, or half as much damage on a successful one. This spell has no effect on undead or constructs.",
+          "value_2": "If you target a plant creature or a magical plant, it makes the saving throw with disadvantage, and the spell deals maximum damage to it.",
+          "value_3": "If you target a nonmagical plant that isn’t a creature, such as a tree or shrub, it doesn’t make a saving throw; it simply withers and dies.",
+          "value_4": "When you cast this spell using a spell slot of 5th level or higher, the damage increases by 1d8 for each slot level above 4th."
+        }
+      },
+      "compulsion": {
+        "name": "Compulsion",
+        "description": {
+          "value_1": "Creatures of your choice that you can see within range and that can hear you must make a Wisdom saving throw. A target automatically succeeds on this saving throw if it can’t be charmed. On a failed save, a target is affected by this spell. Until the spell ends, you can use a bonus action on each of your turns to designate a direction that is horizontal to you. Each affected target must use as much of its movement as possible to move in that direction on its next turn. It can take its action before it moves. After moving in this way, it can make another Wisdom saving throw to try to end the effect.",
+          "value_2": "A target isn’t compelled to move into an obviously deadly hazard, such as a fire or pit, but it will provoke opportunity attacks to move in the designated direction."
+        }
+      },
+      "confusion": {
+        "name": "Confusion",
+        "description": {
+          "value_1": "This spell assaults and twists creatures’ minds, spawning delusions and provoking uncontrolled action. Each creature in a 2 square radius sphere centered on a point you choose within range must succeed on a Wisdom saving throw when you cast this spell or be affected by it.",
+          "value_2": "An affected target can’t take reactions and must roll 1d10 at the start of each of its turns to determine its behavior for that turn.",
+          "value_3": "d10 Behavior:"
+        },
+        "description_list": {
+          "value_1": {
+            "bold": "1",
+            "values": {
+              "value_1": ": The creature uses all its movement to move in a random direction. To determine the direction, roll 1d8 and assign a direction to each die face. The creature doesn’t take an action this turn."
+            }
+          },
+          "value_2": {
+            "bold": "2-6",
+            "values": {
+              "value_1": ": The creature doesn’t move or take actions this turn."
+            }
+          },
+          "value_3": {
+            "bold": "7-8",
+            "values": {
+              "value_1": ": The creature uses its action to make a melee attack against a randomly determined creature within its reach. If there is no creature within its reach, the creature does nothing this turn."
+            }
+          },
+          "value_4": {
+            "bold": "9-10",
+            "values": {
+              "value_1": ": The creature can act and move normally."
+            }
+          }
+        },
+        "description_after": {
+          "value_1": "At the end of each of its turns, an affected target can make a Wisdom saving throw. If it succeeds, this effect ends for that target.",
+          "value_2": "When you cast this spell using a spell slot of 5th level or higher, the radius of the sphere increases by 1 square for each slot level above 4th."
+        }
+      },
+      "conjure_minor_elementals": {
+        "name": "Conjure Minor Elementals",
+        "description": {
+          "value_1": "You summon elementals that appear in unoccupied spaces that you can see within range. You choose 1 the following options for what appears:"
+        },
+        "description_list": {
+          "value_1": "1 elemental of challenge rating 2 or lower",
+          "value_2": "2 elementals of challenge rating 1 or lower",
+          "value_3": "4 elementals of challenge rating 1/2 or lower",
+          "value_4": "8 elementals of challenge rating 1/4 or lower."
+        },
+        "description_after": {
+          "value_1": "The GM has the creatures’ statistics.",
+          "value_2": "An elemental summoned by this spell disappears when it drops to 0 hit points or when the spell ends.",
+          "value_3": "The summoned creatures are friendly to you and your companions. Roll initiative for the summoned creatures as a group, which has its own turns. They obey any verbal commands that you issue to them (no action required by you). If you don’t issue any commands to them, they defend themselves from hostile creatures, but otherwise take no actions.",
+          "value_4": "When you cast this spell using certain higher-level spell slots, you choose 1 of the summoning options above, and more creatures appear: 2x as many with a 6th-level slot and 3x times as many with an 8th-level slot."
+        }
+      },
+      "conjure_woodland_beings": {
+        "name": "Conjure Woodland Beings",
+        "description": {
+          "value_1": "You summon fey creatures that appear in unoccupied spaces that you can see within range. Choose 1 of the following options for what appears:"
+        },
+        "description_list": {
+          "value_1": "1 fey creature of challenge rating 2 or lower",
+          "value_2": "2 fey creatures of challenge rating 1 or lower",
+          "value_3": "4 fey creatures of challenge rating 1/2 or lower",
+          "value_4": "8 fey creatures of challenge rating 1/4 or lower"
+        },
+        "description_after": {
+          "value_1": "The GM has the creatures’ statistics.",
+          "value_2": "A summoned creature disappears when it drops to 0 hit points or when the spell ends.",
+          "value_3": "The summoned creatures are friendly to you and your companions. Roll initiative for the summoned creatures as a group, which have their own turns. They obey any verbal commands that you issue to them (no action required by you). If you don’t issue any commands to them, they defend themselves from hostile creatures, but otherwise take no actions.",
+          "value_4": "When you cast this spell using certain higher-level spell slots, you choose 1 of the summoning options above, and more creatures appear: 2x as many with a 6th-level slot and 3x times as many with an 8th-level slot."
+        }
+      },
+      "control_water": {
+        "name": "Control Water",
+        "description": {
+          "value_1": "Until the spell ends, you control any freestanding water inside an area you choose that is a cube up to 20 squares on a side. You can choose from any of the following effects when you cast this spell. As an action on your turn, you can repeat the same effect or choose a different one."
+        },
+        "description_list": {
+          "value_1": {
+            "bold": "Flood",
+            "values": {
+              "value_1": ": You cause the water level of all standing water in the area to rise by as much as 4 squares. If the area includes a shore, the flooding water spills over onto dry land. If you choose an area in a large body of water, you instead create a 4 square tall wave that travels from one side of the area to the other and then crashes down. Any Huge or smaller vehicles in the wave’s path are carried with it to the other side. Any Huge or smaller vehicles struck by the wave have a 25% chance of capsizing. The water level remains elevated until the spell ends or you choose a different effect. If this effect produced a wave, the wave repeats on the start of your next turn while the flood effect lasts."
+            }
+          },
+          "value_2": {
+            "bold": "Part Water",
+            "values": {
+              "value_1": ": You cause water in the area to move apart and create a trench. The trench extends across the spell’s area, and the separated water forms a wall to either side. The trench remains until the spell ends or you choose a different effect. The water then slowly fills in the trench over the course of the next round until the normal water level is restored."
+            }
+          },
+          "value_3": {
+            "bold": "Redirect Flow",
+            "values": {
+              "value_1": ": You cause flowing water in the area to move in a direction you choose, even if the water has to flow over obstacles, up walls, or in other unlikely directions. The water in the area moves as you direct it, but once it moves beyond the spell’s area, it resumes its flow based on the terrain conditions. The water continues to move in the direction you chose until the spell ends or you choose a different effect."
+            }
+          },
+          "value_4": {
+            "bold": "Whirlpool",
+            "values": {
+              "value_1": ": This effect requires a body of water at least 10 squares in width and height and 5 squares deep. You cause a whirlpool to form in the center of the area. The whirlpool forms a vortex that is 1 square wide at the base, up to 10 squares wide at the top, and 5 squares tall. Any creature or object in the water and within 5 squares of the vortex is pulled 2 squares toward it. A creature can swim away from the vortex by making a Strength (Athletics) check against your spell save DC. When a creature enters the vortex for the first time on a turn or starts its turn there, it must make a Strength saving throw. On a failed save, the creature takes 2d8 bludgeoning damage and is caught in the vortex until the spell ends. On a successful save, the creature takes half damage, and isn’t caught in the vortex. A creature caught in the vortex can use its action to try to swim away from the vortex as described above, but has disadvantage on the Strength (Athletics) check to do so. The first time each turn that an object enters the vortex, the object takes 2d8 bludgeoning damage; this damage occurs each round it remains in the vortex."
+            }
+          }
+        }
+      },
+      "death_ward": {
+        "name": "Death Ward",
+        "description": {
+          "value_1": "You touch a creature and grant it a measure of protection from death.",
+          "value_2": "The first time the target would drop to 0 hit points as a result of taking damage, the target instead drops to 1 hit point, and the spell ends.",
+          "value_3": "If the spell is still in effect when the target is subjected to an effect that would kill it instantaneously without dealing damage, that effect is instead negated against the target, and the spell ends."
+        }
+      },
+      "dimension_door": {
+        "name": "Dimension Door",
+        "description": {
+          "value_1": "You teleport yourself from your current location to any other spot within range. You arrive at exactly the spot desired. It can be a place you can see, one you can visualize, or one you can describe by stating distance and direction, such as \"200 feet or 61 meters straight downward\" or \"upward to the northwest at a 45-degree angle, 300 feet or 91.5 meters.\"",
+          "value_2": "You can bring along objects as long as their weight doesn’t exceed what you can carry. You can also bring 1 willing creature of your size or smaller who is carrying gear up to its carrying capacity. The creature must be within 1 square of you when you cast this spell.",
+          "value_3": "If you would arrive in a place already occupied by an object or a creature, you and any creature traveling with you each take 4d6 force damage, and the spell fails to teleport you."
+        }
+      },
+      "divination": {
+        "name": "Divination",
+        "description": {
+          "value_1": "Your magic and an offering put you in contact with a god or a god’s servants. You ask a single question concerning a specific goal, event, or activity to occur within 7 days. The GM offers a truthful reply. The reply might be a short phrase, a cryptic rhyme, or an omen.",
+          "value_2": "The spell doesn’t take into account any possible circumstances that might change the outcome, such as the casting of additional spells or the loss or gain of a companion.",
+          "value_3": "If you cast the spell 2 or more times before finishing your next long rest, there is a cumulative 25% chance for each casting after the first that you get a random reading. The GM makes this roll in secret."
+        }
+      },
+      "dominate_beast": {
+        "name": "Dominate Beast",
+        "description": {
+          "value_1": "You attempt to beguile a beast that you can see within range. It must succeed on a Wisdom saving throw or be charmed by you for the duration. If you or creatures that are friendly to you are fighting it, it has advantage on the saving throw.",
+          "value_2": "While the beast is charmed, you have a telepathic link with it as long as the two of you are on the same plane of existence. You can use this telepathic link to issue commands to the creature while you are conscious (no action required), which it does its best to obey. You can specify a simple and general course of action, such as \"Attack that creature\", \"Run over there\", or \"Fetch that object\". If the creature completes the order and doesn’t receive further direction from you, it defends and preserves itself to the best of its ability.",
+          "value_3": "You can use your action to take total and precise control of the target. Until the end of your next turn, the creature takes only the actions you choose, and doesn’t do anything that you don’t allow it to do. During this time, you can also cause the creature to use a reaction, but this requires you to use your own reaction as well.",
+          "value_4": "Each time the target takes damage, it makes a new Wisdom saving throw against the spell. If the saving throw succeeds, the spell ends.",
+          "value_5": "When you cast this spell with a 5th-level spell slot, the duration is concentration, up to 10 minutes. When you use a 6th-level spell slot, the duration is concentration, up to 1 hour. When you use a spell slot of 7th level or higher, the duration is concentration, up to 8 hours."
+        }
+      },
+      "fabricate": {
+        "name": "Fabricate",
+        "description": {
+          "value_1": "You convert raw materials into products of the same material. For example, you can fabricate a wooden bridge from a clump of trees, a rope from a patch of hemp, and clothes from flax or wool.",
+          "value_2": "Choose raw materials that you can see within range. You can fabricate a Large or smaller object (contained within a 2 square cube, or 8 connected 1 square cubes), given a sufficient quantity of raw material. If you are working with metal, stone, or another mineral substance, however, the fabricated object can be no larger than Medium (contained within a single 1 square cube). The quality of objects made by the spell is commensurate with the quality of the raw materials.",
+          "value_3": "Creatures or magic items can’t be created or transmuted by this spell. You also can’t use it to create items that ordinarily require a high degree of craftsmanship, such as jewelry, weapons, glass, or armor, unless you have proficiency with the type of artisan’s tools used to craft such objects."
+        }
+      },
+      "faithful_hound": {
+        "name": "Faithful Hound",
+        "description": {
+          "value_1": "You conjure a phantom watchdog in an unoccupied space that you can see within range, where it remains for the duration, until you dismiss it as an action, or until you move more than 20 squares away from it.",
+          "value_2": "The hound is invisible to all creatures except you and can’t be harmed. When a Small or larger creature comes within 6 squares of it without first speaking the password that you specify when you cast this spell, the hound starts barking loudly. The hound sees invisible creatures and can see into the Ethereal Plane. It ignores illusions.",
+          "value_3": "At the start of each of your turns, the hound attempts to bite 1 creature within 1 square of it that is hostile to you. The hound’s attack bonus is equal to your spellcasting ability modifier + your proficiency bonus. On a hit, it deals 4d8 piercing damage."
         }
       }
     },
