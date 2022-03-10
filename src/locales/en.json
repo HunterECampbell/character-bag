@@ -819,11 +819,13 @@
       "private_sanctum_3": "A wad of cotton or cloth",
       "private_sanctum_4": "Powdered chrysolite",
       "protection_from_evil_and_good": "Holy water or powdered silver and iron, which the spell consumes",
+      "resilient_sphere": "A hemispherical piece of clear crystal and a matching hemispherical piece of gum arabic",
       "resistance": "Miniature cloak",
       "revivify": "Diamonds worth 300gp, which the spell consumes",
       "rope_trick_1": "Powdered corn extract",
       "rope_trick_2": "A twisted loop of parchment",
       "sanctuary": "A small silver mirror",
+      "secret_chest": "An exquisite chest, 3 feet by 2 feet by 2 feet or 1 meter by 0.5 meters by 0.5 meters, constructed from rare materials worth at least 5,000gp, and a Tiny replica made from the same materials worth at least 50gp",
       "see_invisibility_1": "A pinch of talc",
       "see_invisibility_2": "A small sprinkling of powdered silver",
       "sending": "A short piece of fine copper wire",
@@ -843,12 +845,15 @@
       "spike_growth": "7 sharp thorns or 7 small twigs, each sharpened to a point",
       "spirit_guardians": "A holy symbol",
       "stinking_cloud": "A rotten egg or several skunk cabbage leaves",
+      "stone_shape": "Soft clay, which must be worked into roughly the desired shape of the stone object",
+      "stoneskin": "Diamond dust worth 100gp, which the spell consumes",
       "suggestion_1": "A snake's tongue",
       "suggestion_2": "A bit of honeycomb or a drop of sweet oil",
       "tiny_hut": "A small crystal bead",
       "tongues": "A small clay model of a ziggurat",
       "unseen_servant_1": "A piece of string",
       "unseen_servant_2": "A bit of wood",
+      "wall_of_fire": "A small piece of phosphorus",
       "warding_bond": "A pair of platinum rings worth at least 50gp each, which you and the target must wear for the duration",
       "water_breathing": "A short reed or piece of straw",
       "water_walk": "A piece of cork",
@@ -887,6 +892,7 @@
       "per_berry": "per Berry",
       "per_dart": "per Dart",
       "per_ray": "per Ray",
+      "per_turn": "per Turn",
       "phantasmal_killer": "4d10 Psychic per turn for the duration (up to 10 turns)"
     },
     "reactions": {
@@ -2769,6 +2775,45 @@
         },
         "description_after": {
           "value_1": "When you cast this spell using a spell slot of 5th level or higher, you can increase the size of the cube by 20 squares for each slot level beyond 4th. Thus you could protect a cube that can be up to 40 squares on one side by using a spell slot of 5th level."
+        }
+      },
+      "resilient_sphere": {
+        "name": "Resilient Sphere",
+        "description": {
+          "value_1": "A sphere of shimmering force encloses a creature or object of Large size or smaller within range. An unwilling creature must make a Dexterity saving throw. On a failed save, the creature is enclosed for the duration.",
+          "value_2": "Nothing, no physical objects, energy, or other spell effects, can pass through the barrier, in or out, though a creature in the sphere can breathe there.",
+          "value_3": "The sphere is immune to all damage, and a creature or object inside can’t be damaged by attacks or effects originating from outside, nor can a creature inside the sphere damage anything outside it.",
+          "value_4": "The sphere is weightless and just large enough to contain the creature or object inside. An enclosed creature can use its action to push against the sphere’s walls and thus roll the sphere at up to 1/2 the creature’s speed. Similarly, the globe can be picked up and moved by other creatures.",
+          "value_5": "A Disintegrate spell targeting the globe destroys it without harming anything inside it."
+        }
+      },
+      "secret_chest": {
+        "name": "Secret Chest",
+        "description": {
+          "value_1": "You hide a chest, and all its contents, on the Ethereal Plane. You must touch the chest and the miniature replica that serves as a material component for the spell. The chest can contain up to 12 cubic feet or 3.5 cubic meters of nonliving material (3 feet by 2 feet by 2 feet or 1 meter by 0.5 meters by 0.5 meters).",
+          "value_2": "While the chest remains on the Ethereal Plane, you can use an action and touch the replica to recall the chest. It appears in an unoccupied space on the ground within 1 square of you. You can send the chest back to the Ethereal Plane by using an action and touching both the chest and the replica.",
+          "value_3": "After 60 days, there is a cumulative 5% chance per day that the spell’s effect ends. This effect ends if you cast this spell again, if the smaller replica chest is destroyed, or if you choose to end the spell as an action. If the spell ends and the larger chest is on the Ethereal Plane, it is irretrievably lost."
+        }
+      },
+      "stone_shape": {
+        "name": "Stone Shape",
+        "description": {
+          "value_1": "You touch a stone object of Medium size or smaller or a section of stone no more than 1 square in any dimension and form it into any shape that suits your purpose. So, for example, you could shape a large rock into a weapon, idol, or coffer, or make a small passage through a wall, as long as the wall is less than 1 square thick. You could also shape a stone door or its frame to seal the door shut. The object you create can have up to 2 hinges and a latch, but finer mechanical detail isn’t possible."
+        }
+      },
+      "stoneskin": {
+        "name": "Stoneskin",
+        "description": {
+          "value_1": "This spell turns the flesh of a willing creature you touch as hard as stone. Until the spell ends, the target has resistance to nonmagical bludgeoning, piercing, and slashing damage."
+        }
+      },
+      "wall_of_fire": {
+        "name": "Wall of Fire",
+        "description": {
+          "value_1": "You create a wall of fire on a solid surface within range. You can make the wall up to 12 squares long, 4 squares high, and 1 foot or 30.5 centimeters thick, or a ringed wall up to 4 squares in diameter, 4 squares high, and 1 foot or 30.5 centimeters thick. The wall is opaque and lasts for the duration.",
+          "value_2": "When the wall appears, each creature within its area must make a Dexterity saving throw. On a failed save, a creature takes 5d8 fire damage, or half as much damage on a successful save.",
+          "value_3": "One side of the wall, selected by you when you cast this spell, deals 5d8 fire damage to each creature that ends its turn within 2 squares of that side or inside the wall. A creature takes the same damage when it enters the wall for the first time on a turn or ends its turn there. The other side of the wall deals no damage.",
+          "value_4": "When you cast this spell using a spell slot of 5th level or higher, the damage increases by 1d8 for each slot level above 4th."
         }
       }
     },

@@ -483,6 +483,98 @@ const level4 = [
       "spells.level_4.private_sanctum.description_after"
     ),
   },
+
+  {
+    id: "resilient-sphere",
+    name: i18n.t("spells.level_4.resilient_sphere.name"),
+    school: i18n.t("spells.schools.evocation"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.resilient_sphere"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `6 ${i18n.t("general_labels.squares")}`,
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
+        "spells.durations.minute"
+      )}`,
+    },
+    description: i18n.t("spells.level_4.resilient_sphere.description"),
+  },
+
+  {
+    id: "secret-chest",
+    name: i18n.t("spells.level_4.secret_chest.name"),
+    school: i18n.t("spells.schools.conjuration"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.secret_chest"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: i18n.t("general_labels.touch"),
+    duration: { description: i18n.t("spells.durations.instantaneous") },
+    description: i18n.t("spells.level_4.secret_chest.description"),
+  },
+
+  {
+    id: "stone-shape",
+    name: i18n.t("spells.level_4.stone_shape.name"),
+    school: i18n.t("spells.schools.transmutation"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.stone_shape"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: i18n.t("general_labels.touch"),
+    duration: { description: i18n.t("spells.durations.instantaneous") },
+    description: i18n.t("spells.level_4.stone_shape.description"),
+  },
+
+  {
+    id: "stoneskin",
+    name: i18n.t("spells.level_4.stoneskin.name"),
+    school: i18n.t("spells.schools.abjuration"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.stoneskin"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: i18n.t("general_labels.touch"),
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
+        "spells.durations.hour"
+      )}`,
+    },
+    description: i18n.t("spells.level_4.stoneskin.description"),
+  },
+
+  {
+    id: "wall-of-fire",
+    name: i18n.t("spells.level_4.wall_of_fire.name"),
+    school: i18n.t("spells.schools.evocation"),
+    damage: {
+      description: `5d8 ${i18n.t("damage_types.fire")} ${i18n.t(
+        "spells.general_descriptions.per_turn"
+      )}`,
+    },
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.wall_of_fire"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `24 ${i18n.t("general_labels.squares")}`,
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
+        "spells.durations.minute"
+      )}`,
+    },
+    description: i18n.t("spells.level_4.wall_of_fire.description"),
+  },
 ];
 
 export default level4;
