@@ -198,6 +198,241 @@ const level5 = [
     description: i18n.t("spells.level_5.creation.description"),
     descriptionList: i18n.t("spells.level_5.creation.description_list"),
   },
+
+  {
+    id: "dispel-evil-and-good",
+    name: i18n.t("spells.level_5.dispel_evil_and_good.name"),
+    school: i18n.t("spells.schools.abjuration"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.dispel_evil_and_good"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: i18n.t("general_labels.self"),
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
+        "spells.durations.minute"
+      )}`,
+    },
+    description: i18n.t("spells.level_5.dispel_evil_and_good.description"),
+    descriptionList: i18n.t(
+      "spells.level_5.dispel_evil_and_good.description_list"
+    ),
+  },
+
+  {
+    id: "dominate-person",
+    name: i18n.t("spells.level_5.dominate_person.name"),
+    school: i18n.t("spells.schools.enchantment"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `12 ${i18n.t("general_labels.squares")}`,
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
+        "spells.durations.minute"
+      )}`,
+    },
+    description: i18n.t("spells.level_5.dominate_person.description"),
+  },
+
+  {
+    id: "dream",
+    name: i18n.t("spells.level_5.dream.name"),
+    school: i18n.t("spells.schools.illusion"),
+    damage: { description: i18n.t("spells.general_descriptions.dream_damage") },
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.dream_1"),
+      i18n.t("spells.components.dream_2"),
+      i18n.t("spells.components.dream_3"),
+    ],
+    castingTime: `1 ${i18n.t("spells.durations.minute")}`,
+    range: { description: i18n.t("spells.general_descriptions.dream_range") },
+    duration: `8 ${i18n.t("spells.durations.hours")}`,
+    description: i18n.t("spells.level_5.dream.description"),
+  },
+
+  {
+    id: "flame-strike",
+    name: i18n.t("spells.level_5.flame_strike.name"),
+    school: i18n.t("spells.schools.evocation"),
+    damage: {
+      description: `4d6 ${i18n.t("damage_types.fire")} ${i18n.t(
+        "general_labels.and"
+      )} 4d6 ${i18n.t("damage_types.radiant")}`,
+    },
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.flame_strike"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `12 ${i18n.t("general_labels.squares")}`,
+    duration: { description: i18n.t("spells.durations.instantaneous") },
+    description: i18n.t("spells.level_5.flame_strike.description"),
+  },
+
+  {
+    id: "geas",
+    name: i18n.t("spells.level_5.geas.name"),
+    school: i18n.t("spells.schools.enchantment"),
+    damage: {
+      description: i18n.t("spells.general_descriptions.geas"),
+    },
+    components: [i18n.t("spells.components.verbal")],
+    castingTime: `1 ${i18n.t("spells.durations.minute")}`,
+    range: `12 ${i18n.t("general_labels.squares")}`,
+    duration: `30 ${i18n.t("spells.durations.days")}`,
+    description: i18n.t("spells.level_5.geas.description"),
+  },
+
+  {
+    id: "greater-restoration",
+    name: i18n.t("spells.level_5.greater_restoration.name"),
+    school: i18n.t("spells.schools.abjuration"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.greater_restoration"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: i18n.t("general_labels.touch"),
+    duration: { description: i18n.t("spells.durations.instantaneous") },
+    description: i18n.t("spells.level_5.greater_restoration.description"),
+    descriptionList: i18n.t(
+      "spells.level_5.greater_restoration.description_list"
+    ),
+  },
+
+  {
+    id: "hallow",
+    name: i18n.t("spells.level_5.hallow.name"),
+    school: i18n.t("spells.schools.evocation"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.hallow"),
+    ],
+    castingTime: `24 ${i18n.t("spells.durations.hours")}`,
+    range: i18n.t("general_labels.touch"),
+    duration: i18n.t("spells.durations.until_dispelled"),
+    description: i18n.t("spells.level_5.hallow.description"),
+    descriptionList: i18n.t("spells.level_5.hallow.description_list"),
+  },
+
+  {
+    id: "hold-monster",
+    name: i18n.t("spells.level_5.hold_monster.name"),
+    school: i18n.t("spells.schools.enchantment"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.hold_monster"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `18 ${i18n.t("general_labels.squares")}`,
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
+        "spells.durations.minute"
+      )}`,
+    },
+    description: i18n.t("spells.level_5.hold_monster.description"),
+  },
+
+  {
+    id: "insect-plague",
+    name: i18n.t("spells.level_5.insect_plague.name"),
+    school: i18n.t("spells.schools.conjuration"),
+    damage: `4d10 ${i18n.t("damage_types.piercing")}`,
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.insect_plague_1"),
+      i18n.t("spells.components.insect_plague_2"),
+      i18n.t("spells.components.insect_plague_3"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `60 ${i18n.t("general_labels.squares")}`,
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 10 ${i18n.t(
+        "spells.durations.minutes"
+      )}`,
+    },
+    description: i18n.t("spells.level_5.insect_plague.description"),
+  },
+
+  {
+    id: "legend-lore",
+    name: i18n.t("spells.level_5.legend_lore.name"),
+    school: i18n.t("spells.schools.divination"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.legend_lore_1"),
+      i18n.t("spells.components.legend_lore_2"),
+    ],
+    castingTime: `10 ${i18n.t("spells.durations.minutes")}`,
+    range: i18n.t("general_labels.self"),
+    duration: { description: i18n.t("spells.durations.instantaneous") },
+    description: i18n.t("spells.level_5.legend_lore.description"),
+  },
+
+  {
+    id: "mass-cure-wounds",
+    name: i18n.t("spells.level_5.mass_cure_wounds.name"),
+    school: i18n.t("spells.schools.evocation"),
+    healing: {
+      description: `3d8 + ${i18n.t(
+        "general_labels.spellcasting_ability_modifier"
+      )}`,
+    },
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `12 ${i18n.t("general_labels.squares")}`,
+    duration: { description: i18n.t("spells.durations.instantaneous") },
+    description: i18n.t("spells.level_5.mass_cure_wounds.description"),
+  },
+
+  {
+    id: "mislead",
+    name: i18n.t("spells.level_5.mislead.name"),
+    school: i18n.t("spells.schools.illusion"),
+    components: [i18n.t("spells.components.verbal")],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: i18n.t("general_labels.self"),
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
+        "spells.durations.hour"
+      )}`,
+    },
+    description: i18n.t("spells.level_5.mislead.description"),
+  },
+
+  {
+    id: "modify-memory",
+    name: i18n.t("spells.level_5.modify_memory.name"),
+    school: i18n.t("spells.schools.enchantment"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `6 ${i18n.t("general_labels.squares")}`,
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
+        "spells.durations.minute"
+      )}`,
+    },
+    description: i18n.t("spells.level_5.modify_memory.description"),
+  },
 ];
 
 export default level5;
