@@ -433,6 +433,231 @@ const level5 = [
     },
     description: i18n.t("spells.level_5.modify_memory.description"),
   },
+
+  {
+    id: "passwall",
+    name: i18n.t("spells.level_5.passwall.name"),
+    school: i18n.t("spells.schools.transmutation"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.passwall"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `6 ${i18n.t("general_labels.squares")}`,
+    duration: `1 ${i18n.t("spells.durations.hour")}`,
+    description: i18n.t("spells.level_5.passwall.description"),
+  },
+
+  {
+    id: "planar-binding",
+    name: i18n.t("spells.level_5.planar_binding.name"),
+    school: i18n.t("spells.schools.abjuration"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.planar_binding"),
+    ],
+    castingTime: `1 ${i18n.t("spells.durations.hour")}`,
+    range: `12 ${i18n.t("general_labels.squares")}`,
+    duration: `24 ${i18n.t("spells.durations.hours")}`,
+    description: i18n.t("spells.level_5.planar_binding.description"),
+  },
+
+  {
+    id: "raise-dead",
+    name: i18n.t("spells.level_5.raise_dead.name"),
+    school: i18n.t("spells.schools.necromancy"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.raise_dead"),
+    ],
+    castingTime: `1 ${i18n.t("spells.durations.hour")}`,
+    range: i18n.t("general_labels.touch"),
+    duration: { description: i18n.t("spells.durations.instantaneous") },
+    description: i18n.t("spells.level_5.raise_dead.description"),
+  },
+
+  {
+    id: "reincarnate",
+    name: i18n.t("spells.level_5.reincarnate.name"),
+    school: i18n.t("spells.schools.transmutation"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.reincarnate"),
+    ],
+    castingTime: `1 ${i18n.t("spells.durations.hour")}`,
+    range: i18n.t("general_labels.touch"),
+    duration: { description: i18n.t("spells.durations.instantaneous") },
+    description: i18n.t("spells.level_5.reincarnate.description"),
+    descriptionList: i18n.t("spells.level_5.reincarnate.description_list"),
+    descriptionAfter: i18n.t("spells.level_5.reincarnate.description_after"),
+  },
+
+  {
+    id: "scrying",
+    name: i18n.t("spells.level_5.scrying.name"),
+    school: i18n.t("spells.schools.divination"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.scrying"),
+    ],
+    castingTime: `10 ${i18n.t("spells.durations.minutes")}`,
+    range: i18n.t("general_labels.self"),
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 10 ${i18n.t(
+        "spells.durations.minutes"
+      )}`,
+    },
+    description: i18n.t("spells.level_5.scrying.description"),
+    descriptionList: i18n.t("spells.level_5.scrying.description_list"),
+    descriptionAfter: i18n.t("spells.level_5.scrying.description_after"),
+  },
+
+  {
+    id: "seeming",
+    name: i18n.t("spells.level_5.seeming.name"),
+    school: i18n.t("spells.schools.illusion"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `6 ${i18n.t("general_labels.squares")}`,
+    duration: `8 ${i18n.t("spells.durations.hours")}`,
+    description: i18n.t("spells.level_5.seeming.description"),
+  },
+
+  {
+    id: "telekinesis",
+    name: i18n.t("spells.level_5.telekinesis.name"),
+    school: i18n.t("spells.schools.transmutation"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `12 ${i18n.t("general_labels.squares")}`,
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 10 ${i18n.t(
+        "spells.durations.minutes"
+      )}`,
+    },
+    description: i18n.t("spells.level_5.telekinesis.description"),
+    descriptionList: i18n.t("spells.level_5.telekinesis.description_list"),
+  },
+
+  {
+    id: "telepathic-bond",
+    name: i18n.t("spells.level_5.telepathic_bond.name"),
+    school: i18n.t("spells.schools.divination"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.telepathic_bond"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `6 ${i18n.t("general_labels.squares")}`,
+    duration: `1 ${i18n.t("spells.durations.hour")}`,
+    description: i18n.t("spells.level_5.telepathic_bond.description"),
+  },
+
+  {
+    id: "teleportation-circle",
+    name: i18n.t("spells.level_5.teleportation_circle.name"),
+    school: i18n.t("spells.schools.conjuration"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.teleportation_circle"),
+    ],
+    castingTime: `1 ${i18n.t("spells.durations.minute")}`,
+    range: `2 ${i18n.t("general_labels.squares")}`,
+    duration: `1 ${i18n.t("general_labels.round")}`,
+    description: i18n.t("spells.level_5.teleportation_circle.description"),
+  },
+
+  {
+    id: "tree-stride",
+    name: i18n.t("spells.level_5.tree_stride.name"),
+    school: i18n.t("spells.schools.conjuration"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: i18n.t("general_labels.self"),
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
+        "spells.durations.minute"
+      )}`,
+    },
+    description: i18n.t("spells.level_5.tree_stride.description"),
+  },
+
+  {
+    id: "wall-of-force",
+    name: i18n.t("spells.level_5.wall_of_force.name"),
+    school: i18n.t("spells.schools.evocation"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.wall_of_force"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `24 ${i18n.t("general_labels.squares")}`,
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 10 ${i18n.t(
+        "spells.durations.minutes"
+      )}`,
+    },
+    description: i18n.t("spells.level_5.wall_of_force.description"),
+  },
+
+  {
+    id: "wall-of-stone",
+    name: i18n.t("spells.level_5.wall_of_stone.name"),
+    school: i18n.t("spells.schools.evocation"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.wall_of_stone"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `24 ${i18n.t("general_labels.squares")}`,
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 10 ${i18n.t(
+        "spells.durations.minutes"
+      )}`,
+    },
+    description: i18n.t("spells.level_5.wall_of_stone.description"),
+  },
+
+  {
+    id: "wall-of-water",
+    name: i18n.t("spells.level_5.wall_of_water.name"),
+    school: i18n.t("spells.schools.transmutation"),
+    damage: {
+      description: i18n.t("spells.general_descriptions.wall_of_water"),
+    },
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.wall_of_water_1"),
+      i18n.t("spells.components.wall_of_water_2"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `24 ${i18n.t("general_labels.squares")}`,
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 10 ${i18n.t(
+        "spells.durations.minutes"
+      )}`,
+    },
+    description: i18n.t("spells.level_5.wall_of_water.description"),
+  },
 ];
 
 export default level5;

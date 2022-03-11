@@ -176,6 +176,7 @@ export default {
     .spell-data-value-number-string {
       font-size: 36px;
       margin: auto;
+      overflow: auto;
     }
     .spell-data-value-list {
       font-size: 20px;

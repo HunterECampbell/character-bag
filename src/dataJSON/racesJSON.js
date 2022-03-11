@@ -573,7 +573,6 @@ const races = [
           ],
         },
       },
-      spells: [{ id: null, name: i18n.t("spells.shape_water.name") }], // TODO: Get ID (Spell: Shape Water)
       general: [
         {
           title: i18n.t("racial_traits.amphibious.title"),
@@ -1187,7 +1186,12 @@ const races = [
           ],
         },
         "5th": {
-          spells: [{ id: null, name: i18n.t("spells.wall_of_water.name") }], // TODO: Get ID (Spell: Wall of Water)
+          spells: [
+            {
+              id: "wall-of-water",
+              name: i18n.t("spells.level_5.wall_of_water.name"),
+            },
+          ],
         },
       },
       spells: [

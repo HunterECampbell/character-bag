@@ -832,20 +832,25 @@
       "moonbeam_1": "Several seeds of any moonseed plant",
       "moonbeam_2": "A piece of opalescent feldspar",
       "nondetection": "A pinch of diamond dust worth 25gp sprinkled over the target, which the spell consumes",
+      "passwall": "A pinch of sesame seeds",
       "pass_without_trace_1": "Mistletoe leaf ashes",
       "pass_without_trace_2": "A spruce sprig",
+      "planar_binding": "A jewel worth at least 1,000gp, which the spell consumes",
       "polymorph": "A caterpillar cocoon",
       "private_sanctum_1": "A thin sheet of lead",
       "private_sanctum_2": "A piece of opaque glass",
       "private_sanctum_3": "A wad of cotton or cloth",
       "private_sanctum_4": "Powdered chrysolite",
       "protection_from_evil_and_good": "Holy water or powdered silver and iron, which the spell consumes",
+      "raise_dead": "A diamond worth at least 500gp, which the spell consumes",
+      "reincarnate": "Rare oils and unguents worth at least 1,000gp, which the spell consumes",
       "resilient_sphere": "A hemispherical piece of clear crystal and a matching hemispherical piece of gum arabic",
       "resistance": "Miniature cloak",
       "revivify": "Diamonds worth 300gp, which the spell consumes",
       "rope_trick_1": "Powdered corn extract",
       "rope_trick_2": "A twisted loop of parchment",
       "sanctuary": "A small silver mirror",
+      "scrying": "A focus worth at least 1,000gp, such as a crystal ball, a silver mirror, or a font filled with holy water",
       "secret_chest": "An exquisite chest, 3 feet by 2 feet by 2 feet or 1 meter by 0.5 meters by 0.5 meters, constructed from rare materials worth at least 5,000gp, and a Tiny replica made from the same materials worth at least 50gp",
       "see_invisibility_1": "A pinch of talc",
       "see_invisibility_2": "A small sprinkling of powdered silver",
@@ -870,11 +875,17 @@
       "stoneskin": "Diamond dust worth 100gp, which the spell consumes",
       "suggestion_1": "A snake's tongue",
       "suggestion_2": "A bit of honeycomb or a drop of sweet oil",
+      "telepathic_bond": "Pieces of eggshell from 2 different kinds of creatures",
+      "teleportation_circle": "Rare chalks and inks infused with precious gems with 50gp, which the spell consumes",
       "tiny_hut": "A small crystal bead",
       "tongues": "A small clay model of a ziggurat",
       "unseen_servant_1": "A piece of string",
       "unseen_servant_2": "A bit of wood",
       "wall_of_fire": "A small piece of phosphorus",
+      "wall_of_force": "A pinch of powder made by crushing a clear gemstone",
+      "wall_of_stone": "A small block of granite",
+      "wall_of_water_1": "A pinch of sea salt",
+      "wall_of_water_2": "A conch shell",
       "warding_bond": "A pair of platinum rings worth at least 50gp each, which you and the target must wear for the duration",
       "water_breathing": "A short reed or piece of straw",
       "water_walk": "A piece of cork",
@@ -900,7 +911,7 @@
       "up_to": "Up to"
     },
     "general_descriptions": {
-      "arcane_hand": "4d8 Force or 2d6 Bludgeoning + spellcasting ability modifier",
+      "arcane_hand": "Clenched Fist deals 4d8 Force. Grasping Hand deals 2d6 Bludgeoning + spellcasting ability modifier",
       "black_tentacles": "and Restrained. Roll 3d6 per turn restrained.",
       "control_water": "for Whirlpool. Roll 2d8 per turn in the vortex.",
       "creation": "Depends on the material you create",
@@ -919,7 +930,8 @@
       "per_dart": "per Dart",
       "per_ray": "per Ray",
       "per_turn": "per Turn",
-      "phantasmal_killer": "4d10 Psychic per turn for the duration (up to 10 turns)"
+      "phantasmal_killer": "4d10 Psychic per turn for the duration (up to 10 turns)",
+      "wall_of_water": "10d6 Bludgeoning if formed on a creature. 2d6 Cold if destroyed."
     },
     "reactions": {
       "counterspell": "When you see a creature 12 squares away casting a spell",
@@ -3235,18 +3247,234 @@
           "value_6": "A Remove Curse or Greater Restoration spell cast on the target restores the creature’s true memory.",
           "value_7": "If you cast this spell using a spell slot of 6th level or higher, you can alter the target’s memories of an event that took place up to 7 days ago (6th level), 30 days ago (7th level), 1 year ago (8th level), or any time in the creature’s past (9th level)."
         }
+      },
+      "passwall": {
+        "name": "Passwall",
+        "description": {
+          "value_1": "A passage appears at a point of your choice that you can see on a wooden, plaster, or stone surface (such as a wall, a ceiling, or a floor) within range, and lasts for the duration. You choose the opening’s dimensions: up to 5 feet or 1.5 meters wide, 8 feet or 2.5 meters tall, and 20 feet or 6 meters deep. The passage creates no instability in a structure surrounding it.",
+          "value_2": "When the opening disappears, any creatures or objects still in the passage created by the spell are safely ejected to an unoccupied space nearest to the surface on which you cast the spell."
+        }
+      },
+      "planar_binding": {
+        "name": "Planar Binding",
+        "description": {
+          "value_1": "With this spell, you attempt to bind a celestial, an elemental, a fey, or a fiend to your service. The creature must be within range for the entire casting of the spell. (Typically, the creature is first summoned into the center of an inverted Magic Circle in order to keep it trapped while this spell is cast.) At the completion of the casting, the target must make a Charisma saving throw. On a failed save, it is bound to serve you for the duration. If the creature was summoned or created by another spell, that spell’s duration is extended to match the duration of this spell.",
+          "value_2": "A bound creature must follow your instructions to the best of its ability. You might command the creature to accompany you on an adventure, to guard a location, or to deliver a message. The creature obeys the letter of your instructions, but if the creature is hostile to you, it strives to twist your words to achieve its own objectives. If the creature carries out your instructions completely before the spell ends, it travels to you to report this fact if you are on the same plane of existence. If you are on a different plane of existence, it returns to the place where you bound it and remains there until the spell ends.",
+          "value_3": "When you cast this spell using a spell slot of a higher level, the duration increases to 10 days with a 6th-level slot, to 30 days with a 7th-level slot, to 180 days with an 8th-level slot, and to a year and a day with a 9th-level spell slot."
+        }
+      },
+      "raise_dead": {
+        "name": "Raise Dead",
+        "description": {
+          "value_1": "You return a dead creature you touch to life, provided that it has been dead no longer than 10 days. If the creature’s soul is both willing and at liberty to rejoin the body, the creature returns to life with 1 hit point.",
+          "value_2": "The spell can’t return an undead creature to life.",
+          "value_3": "This spell neutralizes any poisons and cures nonmagical diseases that affected the creature at the time it died. This spell doesn’t, however, remove magical diseases, curses, or similar effects; if these aren’t first removed prior to casting the spell, they take effect when the creature returns to life.",
+          "value_4": "This spell closes all mortal wounds, but it doesn’t restore missing body parts. If the creature is lacking body parts or organs integral for its survival, its head, for instance, the spell automatically fails.",
+          "value_5": "Coming back from the dead is an ordeal. The target takes a -4 penalty to all attack rolls, saving throws, and ability checks. Every time the target finishes a long rest, the penalty is reduced by 1 until it disappears."
+        }
+      },
+      "reincarnate": {
+        "name": "Reincarnate",
+        "description": {
+          "value_1": "You touch a dead humanoid or a piece of a dead humanoid. Provided that the creature has been dead no longer than 10 days, the spell forms a new adult body for it and then calls the soul to enter that body.",
+          "value_2": "If the target’s soul isn’t free or willing to do so, the spell fails.",
+          "value_3": "The magic fashions a new body for the creature to inhabit, which likely causes the creature’s race to change. The GM rolls 1d100 and consults the following list to determine what form the creature takes when restored to life, or the GM chooses a form."
+        },
+        "description_list": {
+          "value_1": {
+            "bold": "01-04",
+            "values": {
+              "value_1": ": Dragonborn"
+            }
+          },
+          "value_2": {
+            "bold": "05-21",
+            "values": {
+              "value_1": ": Dwarf"
+            }
+          },
+          "value_3": {
+            "bold": "22-42",
+            "values": {
+              "value_1": ": Elf"
+            }
+          },
+          "value_4": {
+            "bold": "43-52",
+            "values": {
+              "value_1": ": Gnome"
+            }
+          },
+          "value_5": {
+            "bold": "53-56",
+            "values": {
+              "value_1": ": Half-Elf"
+            }
+          },
+          "value_6": {
+            "bold": "57-60",
+            "values": {
+              "value_1": ": Half-Orc"
+            }
+          },
+          "value_7": {
+            "bold": "61-76",
+            "values": {
+              "value_1": ": Halfling"
+            }
+          },
+          "value_8": {
+            "bold": "77-96",
+            "values": {
+              "value_1": ": Human"
+            }
+          },
+          "value_9": {
+            "bold": "97-100",
+            "values": {
+              "value_1": ": Tiefling"
+            }
+          }
+        },
+        "description_after": {
+          "value_1": "The reincarnated creature recalls its former life and experiences. It retains the capabilities it had in its original form, except it exchanges its original race for the new one and changes its racial traits accordingly."
+        }
+      },
+      "scrying": {
+        "name": "Scrying",
+        "description": {
+          "value_1": "You can see and hear a particular creature you choose that is on the same plane of existence as you. The target must make a Wisdom saving throw, which is modified by how well you know the target and the sort of physical connection you have to it. If a target knows you’re casting this spell, it can fail the saving throw voluntarily if it wants to be observed.",
+          "value_2": "Use the list below to determine the target's Wisdom saving throw bonus:"
+        },
+        "description_list": {
+          "value_1": {
+            "bold": "+5",
+            "values": {
+              "value_1": ": Secondhand Knowledge (you have heard the target)"
+            }
+          },
+          "value_2": {
+            "bold": "+0",
+            "values": {
+              "value_1": ": Firsthand Knowledge (you have met the target)"
+            }
+          },
+          "value_3": {
+            "bold": "-5",
+            "values": {
+              "value_1": ": Familiar Knowledge (you know the target well)"
+            }
+          },
+          "value_4": {
+            "bold": "-2",
+            "values": {
+              "value_1": ": Connection through a likeness or picture"
+            }
+          },
+          "value_5": {
+            "bold": "-4",
+            "values": {
+              "value_1": ": Connection through a possession or garment"
+            }
+          },
+          "value_6": {
+            "bold": "-10",
+            "values": {
+              "value_1": ": Connection through a body part, lock of hair, bit of nail, or the like"
+            }
+          }
+        },
+        "description_after": {
+          "value_1": "On a successful save, the target isn’t affected, and you can’t use this spell against it again for 24 hours.",
+          "value_2": "On a failed save, the spell creates an invisible sensor within 2 squares of the target. You can see and hear through the sensor as if you were there. The sensor moves with the target, remaining within 2 squares of it for the duration. A creature that can see invisible objects sees the sensor as a luminous orb about the size of your fist.",
+          "value_3": "Instead of targeting a creature, you can choose a location you have seen before as the target of this spell. When you do, the sensor appears at that location and doesn’t move."
+        }
+      },
+      "seeming": {
+        "name": "Seeming",
+        "description": {
+          "value_1": "This spell allows you to change the appearance of any number of creatures that you can see within range. You give each target you choose a new, illusory appearance. An unwilling target can make a Charisma saving throw, and if it succeeds, it is unaffected by this spell.",
+          "value_2": "The spell disguises physical appearance as well as clothing, armor, weapons, and equipment. You can make each creature seem 1 foot or 30.5 centimeters shorter or taller and appear thin, fat, or in between. You can’t change a target’s body type, so you must choose a form that has the same basic arrangement of limbs. Otherwise, the extent of the illusion is up to you. The spell lasts for the duration, unless you use your action to dismiss it sooner.",
+          "value_3": "The changes wrought by this spell fail to hold up to physical inspection. For example, if you use this spell to add a hat to a creature’s outfit, objects pass through the hat, and anyone who touches it would feel nothing or would feel the creature’s head and hair. If you use this spell to appear thinner than you are, the hand of someone who reaches out to touch you would bump into you while it was seemingly still in midair.",
+          "value_4": "A creature can use its action to inspect a target and make an Intelligence (Investigation) check against your spell save DC. If it succeeds, it becomes aware that the target is disguised."
+        }
+      },
+      "telekinesis": {
+        "name": "Telekinesis",
+        "description": {
+          "value_1": "You gain the ability to move or manipulate creatures or objects by thought. When you cast the spell, and as your action each round for the duration, you can exert your will on 1 creature or object that you can see within range, causing the appropriate effect below. You can affect the same target round after round, or choose a new one at any time. If you switch targets, the prior target is no longer affected by the spell."
+        },
+        "description_list": {
+          "value_1": {
+            "bold": "Creature",
+            "values": {
+              "value_1": ": You can try to move a Huge or smaller creature. Make an ability check with your spellcasting ability contested by the creature’s Strength check. If you win the contest, you move the creature up to 6 squares in any direction, including upward but not beyond the range of this spell. Until the end of your next turn, the creature is restrained in your telekinetic grip. A creature lifted upward is suspended in mid-air. On subsequent rounds, you can use your action to attempt to maintain your telekinetic grip on the creature by repeating the contest."
+            }
+          },
+          "value_2": {
+            "bold": "Object",
+            "values": {
+              "value_1": ": You can try to move an object that weighs up to 1,000 pounds or 453.5 kilos. If the object isn’t being worn or carried, you automatically move it up to 6 squares in any direction, but not beyond the range of this spell. If the object is worn or carried by a creature, you must make an ability check with your spellcasting ability contested by that creature’s Strength check. If you succeed, you pull the object away from that creature and can move it up to 6 squares in any direction but not beyond the range of this spell. You can exert fine control on objects with your telekinetic grip, such as manipulating a simple tool, opening a door or a container, stowing or retrieving an item from an open container, or pouring the contents from a vial."
+            }
+          }
+        }
+      },
+      "telepathic_bond": {
+        "name": "Telepathic Bond",
+        "description": {
+          "value_1": "You forge a telepathic link among up to 8 willing creatures of your choice within range, psychically linking each creature to all the others for the duration. Creatures with Intelligence scores of 2 or less aren’t affected by this spell.",
+          "value_2": "Until the spell ends, the targets can communicate telepathically through the bond whether or not they have a common language. The communication is possible over any distance, though it can’t extend to other planes of existence."
+        }
+      },
+      "teleportation_circle": {
+        "name": "Teleportation Circle",
+        "description": {
+          "value_1": "As you cast the spell, you draw a 2 square diameter circle on the ground inscribed with sigils that link your location to a permanent teleportation circle of your choice whose sigil sequence you know and that is on the same plane of existence as you. A shimmering portal opens within the circle you drew and remains open until the end of your next turn.",
+          "value_2": "Any creature that enters the portal instantly appears within 1 square of the destination circle or in the nearest unoccupied space if that space is occupied.",
+          "value_3": "Many major temples, guilds, and other important places have permanent teleportation circles inscribed somewhere within their confines. Each such circle includes a unique sigil sequence, a string of magical runes arranged in a particular pattern. When you first gain the ability to cast this spell, you learn the sigil sequences for 2 destinations on the Material Plane, determined by the GM. You can learn additional sigil sequences during your adventures. You can commit a new sigil sequence to memory after studying it for 1 minute.",
+          "value_4": "You can create a permanent teleportation circle by casting this spell in the same location every day for 1 year. You need not use the circle to teleport when you cast the spell in this way."
+        }
+      },
+      "tree_stride": {
+        "name": "Tree Stride",
+        "description": {
+          "value_1": "You gain the ability to enter a tree and move from inside it to inside another tree of the same kind within 500 feet or 152.5 meters. Both trees must be living and at least the same size as you. You must use 1 square of movement to enter a tree. You instantly know the location of all other trees of the same kind within 500 feet or 152.5 meters and, as part of the move used to enter the tree, can either pass into 1 of those trees or step out of the tree you’re in. You appear in a spot of your choice within 1 square of the destination tree, using another 1 square of movement.",
+          "value_2": "If you have no movement left, you appear within 1 square of the tree you entered.",
+          "value_3": "You can use this transportation ability once per round for the duration. You must end each turn outside a tree."
+        }
+      },
+      "wall_of_force": {
+        "name": "Wall of Force",
+        "description": {
+          "value_1": "An invisible wall of force springs into existence at a point you choose within range. The wall appears in any orientation you choose, as a horizontal or vertical barrier or at an angle. It can be free floating or resting on a solid surface. You can form it into a hemispherical dome or a sphere with a radius of up to 2 squares, or you can shape a flat surface made up of 10 2x2 square panels. Each panel must be contiguous with another panel. In any form, the wall is 1/4 inch or 1/2 centimeter thick. It lasts for the duration. If the wall cuts through a creature’s space when it appears, the creature is pushed to one side of the wall (your choice which side).",
+          "value_2": "Nothing can physically pass through the wall. It is immune to all damage and can’t be dispelled by the Dispel Magic spell. A Disintegrate spell destroys the wall instantly, however. The wall also extends into the Ethereal Plane, blocking ethereal travel through the wall."
+        }
+      },
+      "wall_of_stone": {
+        "name": "Wall of Stone",
+        "description": {
+          "value_1": "A nonmagical wall of solid stone springs into existence at a point you choose within range. The wall is 6 inches or 15 centimeters thick and is composed of 10 2x2 square panels. Each panel must be contiguous with at least 1 other panel. Alternatively, you can create 2x4 square panels that are only 3 inches or 7.5 centimeters thick.",
+          "value_2": "If the wall cuts through a creature’s space when it appears, the creature is pushed to 1 side of the wall (your choice). If a creature would be surrounded on all sides by the wall (or the wall and another solid surface), that creature can make a Dexterity saving throw. On a success, it can use its reaction to move up to its speed so that it is no longer enclosed by the wall.",
+          "value_3": "The wall can have any shape you desire, though it can’t occupy the same space as a creature or object. The wall doesn’t need to be vertical or rest on any firm foundation. It must, however, merge with and be solidly supported by existing stone. Thus, you can use this spell to bridge a chasm or create a ramp.",
+          "value_4": "If you create a span greater than 4 squares in length, you must 1/2 the size of each panel to create supports. You can crudely shape the wall to create crenelations, battlements, and so on.",
+          "value_5": "The wall is an object made of stone that can be damaged and thus breached. Each panel has AC 15 and 30 hit points per 1 inch or 2.5 centimeters of thickness. Reducing a panel to 0 hit points destroys it and might cause connected panels to collapse at the GM’s discretion.",
+          "value_6": "If you maintain your concentration on this spell for its whole duration, the wall becomes permanent and can’t be dispelled. Otherwise, the wall disappears when the spell ends."
+        }
+      },
+      "wall_of_water": {
+        "name": "Wall of Water",
+        "description": {
+          "value_1": "You create a wall of water. The wall forms in any orientation you desire, as a horizontal or vertical barrier, or at an angle. It can be free floating or resting on a solid surface. You can form it into a hemispherical dome or a sphere with a radius of up 2 squares, or you can shape a flat surface made of 10 2x2 square panels. Each panel must be contiguous with another panel. The wall is 6 inches or 15 centimeters thick and lasts for the duration of the spell, crashing to the ground in a sodden mess when the duration ends.",
+          "value_2": "If the wall cuts through a creature’s space when it is formed, the creature is pushed to 1 side of the wall (your choice) and must succeed at a Dexterity save or suffer 10d6 bludgeoning damage, half damage with a successful save. The wall is clear, but blocks effects and attacks that attempt to pass through it, as well as creatures.",
+          "value_3": "The wall is a physical object with AC 10 and 30 hit points per 2x2 square section. Reducing a section of a wall to 0 hit points destroyed it and leaves behind a blue-white field of elemental energy. A creature passing through this sheet for the first time on a turn must succeed at a Constitution save or suffer 2d6 cold damage (half damage with a successful save).",
+          "value_4": "When this spell is cast using a spell slot of 6th level or higher, the damage the wall inflicts through any effect increases by 2d6."
+        }
       }
     },
     "level_6": {},
     "level_7": {},
     "level_8": {},
-    "level_9": {},
-    "shape_water": {
-      "name": "Shape Water"
-    },
-    "wall_of_water": {
-      "name": "Wall of Water"
-    }
+    "level_9": {}
   },
 
   "stats": {
