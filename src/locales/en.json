@@ -724,9 +724,12 @@
       "animate_dead_2": "Piece of flesh",
       "animate_dead_3": "Pinch of bone dust",
       "arcane_eye": "A bit of bat fur",
+      "arcane_hand_1": "An eggshell",
+      "arcane_hand_2": "A snakeskin glove",
       "arcane_lock": "Gold dust worth at least 25gp, which the spell consumes",
       "arcanists_magic_aura": "A small square of silk",
       "augury": "Specially marked sticks, bones, or tokens worth at least 25gp",
+      "awaken": "An agate worth at least 1,000gp, which the spell consumes",
       "bane": "A drop of blood",
       "banishment": "An item distasteful to the target",
       "barkskin": "A handful of oak bark",
@@ -736,12 +739,17 @@
       "clairvoyance_2": "A jeweled horn for hearing or a glass eye for seeing",
       "color_spray": "A pinch of red, yellow, or blue sand or powder",
       "comprehend_languages": "A pinch of soot and salt",
+      "commune_1": "Incense",
+      "commune_2": "A vial of holy or unholy water",
+      "cone_of_cold": "A small crystal or glass cone",
       "confusion": "3 nut shells",
+      "conjure_elemental": "Burning incense for air, soft clay for earth, sulfur and phosphorus for fire, or water and sand for water",
       "conjure_woodland_beings": "1 holly berry per creature summoned",
       "continual_flame": "ruby dust worth 50gp, which the spell consumes",
       "control_water_1": "A drop of water",
       "control_water_2": "A pinch of dust",
       "create_water": "A drop of water if creating",
+      "creation": "A tiny piece of matter of the same type of the item you plan to create",
       "dancing_lights": "A bit of phosphorus or wychwood, or a glowworm",
       "darkness_1": "Bat fur",
       "darkness_2": "A drop of pitch or a piece of coal",
@@ -879,8 +887,10 @@
       "up_to": "Up to"
     },
     "general_descriptions": {
+      "arcane_hand": "4d8 Force or 2d6 Bludgeoning + spellcasting ability modifier",
       "black_tentacles": "and Restrained. Roll 3d6 per turn restrained.",
       "control_water": "for Whirlpool. Roll 2d8 per turn in the vortex.",
+      "creation": "Depends on the material you create",
       "fire_shield": "Fire with Warm Shield or 2d8 Cold with Cold Shield",
       "glyph_of_warding": "Equal to your chosen glyph's damage",
       "guardian_of_faith": "20 Radiant per creature up to 60 damage",
@@ -1617,7 +1627,7 @@
       "animal_messenger": {
         "name": "Animal Messenger",
         "description": {
-          "value_1": "By means of this spell, you use an animal to deliver a message. Choose a Tiny beast you can see within range, such as a squirrel, a blue jay, or a bat. You specify a location, which you must have visited, and a recipient who matches a general description, such as “a man or woman dressed in the uniform of the town guard” or “a red-haired dwarf wearing a pointed hat.” You also speak a message of up to 25 words. The target beast travels for the duration of the spell toward the specified location, covering about 50 miles or 80.5 kilometers per 24 hours for a flying messenger, or 25 miles or 40 kilometers for other animals.",
+          "value_1": "By means of this spell, you use an animal to deliver a message. Choose a Tiny beast you can see within range, such as a squirrel, a blue jay, or a bat. You specify a location, which you must have visited, and a recipient who matches a general description, such as \"a man or woman dressed in the uniform of the town guard\" or \"a red-haired dwarf wearing a pointed hat.\" You also speak a message of up to 25 words. The target beast travels for the duration of the spell toward the specified location, covering about 50 miles or 80.5 kilometers per 24 hours for a flying messenger, or 25 miles or 40 kilometers for other animals.",
           "value_2": "When the messenger arrives, it delivers your message to the creature that you described, replicating the sound of your voice. The messenger speaks only to a creature matching the description you gave. If the messenger doesn’t reach its destination before the spell ends, the message is lost, and the beast makes its way back to where you cast this spell.",
           "value_3": "If you cast this spell using a spell slot of 3rd level or higher, the duration of the spell increases by 48 hours for each slot level above 2nd."
         }
@@ -2824,6 +2834,199 @@
           "value_1": "A shimmering barrier extends out from you in a 2 square radius and moves with you, remaining centered on you and hedging out creatures other than undead and constructs. The barrier lasts for the duration.",
           "value_2": "The barrier prevents an affected creature from passing or reaching through. An affected creature can cast spells or make attacks with ranged or reach weapons through the barrier.",
           "value_3": "If you move so that an affected creature is forced to pass through the barrier, the spell ends."
+        }
+      },
+      "arcane_hand": {
+        "name": "Arcane Hand",
+        "description": {
+          "value_1": "You create a Large hand of shimmering, translucent force in an unoccupied space that you can see within range. The hand lasts for the spell’s duration, and it moves at your command, mimicking the movements of your own hand.",
+          "value_2": "The hand is an object that has AC 20 and hit points equal to your hit point maximum. If it drops to 0 hit points, the spell ends. It has a Strength of 26 (+8) and a Dexterity of 10 (+0). The hand doesn’t fill its space.",
+          "value_3": "When you cast the spell and as a bonus action on your subsequent turns, you can move the hand up to 12 squares and then cause 1 of the following effects with it:"
+        },
+        "description_list": {
+          "value_1": {
+            "bold": "Clenched Fist",
+            "values": {
+              "value_1": ": The hand strikes 1 creature or object within 1 square of it. Make a melee spell attack for the hand using your game statistics. On a hit, the target takes 4d8 force damage."
+            }
+          },
+          "value_2": {
+            "bold": "Forceful Hand",
+            "values": {
+              "value_1": ": The hand attempts to push a creature within 1 square of it in a direction you choose. Make a check with the hand’s Strength contested by the Strength (Athletics) check of the target. If the target is Medium or smaller, you have advantage on the check. If you succeed, the hand pushes the target up to 1 square plus a number of feet/meters equal to 5x your spellcasting ability modifier. The hand moves with the target to remain within 1 square of it."
+            }
+          },
+          "value_3": {
+            "bold": "Grasping Hand",
+            "values": {
+              "value_1": ": The hand attempts to grapple a Huge or smaller creature within 1 square of it. You use the hand’s Strength score to resolve the grapple. If the target is Medium or smaller, you have advantage on the check. While the hand is grappling the target, you can use a bonus action to have the hand crush it. When you do so, the target takes bludgeoning damage equal to 2d6 + your spellcasting ability modifier."
+            }
+          },
+          "value_4": {
+            "bold": "Interposing Hand",
+            "values": {
+              "value_1": ": The hand interposes itself between you and a creature you choose until you give the hand a different command. The hand moves to stay between you and the target, providing you with half cover against the target. The target can’t move through the hand’s space if its Strength score is less than or equal to the hand’s Strength score. If its Strength score is higher than the hand’s Strength score, the target can move toward you through the hand’s space, but that space is difficult terrain for the target."
+            }
+          }
+        },
+        "description_after": {
+          "value_1": "When you cast this spell using a spell slot of 6th level or higher, the damage from the clenched fist option increases by 2d8 and the damage from the grasping hand increases by 2d6 for each slot level above 5th."
+        }
+      },
+      "awaken": {
+        "name": "Awaken",
+        "description": {
+          "value_1": "After spending the casting time tracing magical pathways within a precious gemstone, you touch a Huge or smaller beast or plant. The target must have either no Intelligence score or an Intelligence of 3 or less. The target gains an Intelligence of 10. The target also gains the ability to speak 1 language you know.",
+          "value_2": "If the target is a plant, it gains the ability to move its limbs, roots, vines, creepers, and so forth, and it gains senses similar to a human’s. Your GM chooses statistics appropriate for the awakened plant, such as the statistics for the awakened shrub or the awakened tree.",
+          "value_3": "The awakened beast or plant is charmed by you for 30 days or until you or your companions do anything harmful to it. When the charmed condition ends, the awakened creature chooses whether to remain friendly to you, based on how you treated it while it was charmed."
+        }
+      },
+      "cloudkill": {
+        "name": "Cloudkill",
+        "description": {
+          "value_1": "You create a 4 square radius sphere of poisonous, yellow-green fog centered on a point you choose within range. The fog spreads around corners. It lasts for the duration or until strong wind disperses the fog, ending the spell. Its area is heavily obscured.",
+          "value_2": "When a creature enters the spell’s area for the first time on a turn or starts its turn there, that creature must make a Constitution saving throw. The creature takes 5d8 poison damage on a failed save, or half as much damage on a successful one.",
+          "value_3": "Creatures are affected even if they hold their breath or don’t need to breathe.",
+          "value_4": "The fog moves 2 squares away from you at the start of each of your turns, rolling along the surface of the ground. The vapors, being heavier than air, sink to the lowest level of the land, even pouring down openings.",
+          "value_5": "When you cast this spell using a spell slot of 6th level or higher, the damage increases by 1d8 for each slot level above 5th."
+        }
+      },
+      "commune": {
+        "name": "Commune",
+        "description": {
+          "value_1": "You contact your deity or a divine proxy and ask up to 3 questions that can be answered with a yes or no. You must ask your questions before the spell ends. You receive a correct answer for each question.",
+          "value_2": "Divine beings aren’t necessarily omniscient, so you might receive \"Unclear\" as an answer if a question pertains to information that lies beyond the deity’s knowledge. In a case where a one-word answer could be misleading or contrary to the deity’s interests, the GM might offer a short phrase as an answer instead.",
+          "value_3": "If you cast the spell 2 or more times before finishing your next long rest, there is a cumulative 25% chance for each casting after the first that you get no answer. The GM makes this roll in secret."
+        }
+      },
+      "commune_with_nature": {
+        "name": "Commune with Nature",
+        "description": {
+          "value_1": "You briefly become one with nature and gain knowledge of the surrounding territory. In the outdoors, the spell gives you knowledge of the land within 3 miles or 5 kilometers of you. In caves and other natural underground settings, the radius is limited to 300 feet or 91.5 meters. The spell doesn’t function where nature has been replaced by construction, such as in dungeons and towns.",
+          "value_2": "You instantly gain knowledge of up to 3 facts of your choice about any of the following subjects as they relate to the area:"
+        },
+        "description_list": {
+          "value_1": "Terrain and bodies of water",
+          "value_2": "Prevalent plants, minerals, animals, or peoples",
+          "value_3": "Powerful celestials, fey, fiends, elementals, or undead",
+          "value_4": "Influence from other planes of existence",
+          "value_5": "Buildings"
+        },
+        "description_after": {
+          "value_1": "For example, you could determine the location of powerful undead in the area, the location of major sources of safe drinking water, and the location of any nearby towns."
+        }
+      },
+      "cone_of_cold": {
+        "name": "Cone of Cold",
+        "description": {
+          "value_1": "A blast of cold air erupts from your hands. Each creature in a 12 square cone must make a Constitution saving throw. A creature takes 8d8 cold damage on a failed save, or half as much damage on a successful one.",
+          "value_2": "A creature killed by this spell becomes a frozen statue until it thaws.",
+          "value_3": "When you cast this spell using a spell slot of 6th level or higher, the damage increases by 1d8 for each slot level above 5th."
+        }
+      },
+      "conjure_elemental": {
+        "name": "Conjure Elemental",
+        "description": {
+          "value_1": "You call forth an elemental servant. Choose an area of air, earth, fire, or water that fills a 2 square cube within range. An elemental of challenge rating 5 or lower appropriate to the area you chose appears in an unoccupied space within 2 squares of it. For example, a fire elemental emerges from a bonfire, and an earth elemental rises up from the ground.",
+          "value_2": "The elemental disappears when it drops to 0 hit points or when the spell ends.",
+          "value_3": "The elemental is friendly to you and your companions for the duration. Roll initiative for the elemental, which has its own turns. It obeys any verbal commands that you issue to it (no action required by you). If you don’t issue any commands to the elemental, it defends itself from hostile creatures but otherwise takes no actions.",
+          "value_4": "If your concentration is broken, the elemental doesn’t disappear. Instead, you lose control of the elemental, it becomes hostile toward you and your companions, and it might attack. An uncontrolled elemental can’t be dismissed by you, and it disappears 1 hour after you summoned it.",
+          "value_5": "The GM has the elemental’s statistics.",
+          "value_6": "When you cast this spell using a spell slot of 6th level or higher, the challenge rating increases by 1 for each slot level above 5th."
+        }
+      },
+      "contact_other_plane": {
+        "name": "Contact Other Plane",
+        "description": {
+          "value_1": "You mentally contact a demigod, the spirit of a long-dead sage, or some other mysterious entity from another plane. Contacting this extraplanar intelligence can strain or even break your mind. When you cast this spell, make a DC 15 Intelligence saving throw. On a failure, you take 6d6 psychic damage and are insane until you finish a long rest. While insane, you can’t take actions, can’t understand what other creatures say, can’t read, and speak only in gibberish. A greater restoration spell cast on you ends this effect.",
+          "value_2": "On a successful save, you can ask the entity up to 5 questions. You must ask your questions before the spell ends. The GM answers each question with one-word answer, such as \"yes\", \"no\", \"maybe\", \"never\", \"irrelevant\", or \"unknown\". If a one-word answer would be misleading, the GM might instead offer a short phrase as an answer."
+        }
+      },
+      "contagion": {
+        "name": "Contagion",
+        "description": {
+          "value_1": "Your touch inflicts disease. Make a melee spell attack against a creature within your reach. On a hit, you afflict the creature with a disease of your choice from any of the ones described below.",
+          "value_2": "At the end of each of the target’s turns, it must make a Constitution saving throw. After failing 3 of these saving throws, the disease’s effects last for the duration, and the creature stops making these saves. After succeeding on 3 of these saving throws, the creature recovers from the disease, and the spell ends.",
+          "value_3": "Since this spell induces a natural disease in its target, any effect that removes a disease or otherwise heals a disease’s effects apply to it."
+        },
+        "description_list": {
+          "value_1": {
+            "bold": "Blinding Sickness",
+            "values": {
+              "value_1": ": Pain grips the creature’s mind, and its eyes turn milky white. The creature has disadvantage on Wisdom checks and Wisdom saving throws and is blinded."
+            }
+          },
+          "value_2": {
+            "bold": "Filth Fever",
+            "values": {
+              "value_1": ": A raging fever sweeps through the creature’s body. The creature has disadvantage on Strength checks, Strength saving throws, and attack rolls that use Strength."
+            }
+          },
+          "value_3": {
+            "bold": "Flesh Rot",
+            "values": {
+              "value_1": ": The creature’s flesh decays. The creature has disadvantage on Charisma checks and vulnerability to all damage."
+            }
+          },
+          "value_4": {
+            "bold": "Mindfire",
+            "values": {
+              "value_1": ": The creature’s mind becomes feverish. The creature has disadvantage on Intelligence checks and Intelligence saving throws, and the creature behaves as if under the effects of the confusion spell during combat."
+            }
+          },
+          "value_5": {
+            "bold": "Seizure",
+            "values": {
+              "value_1": ": The creature is overcome with shaking. The creature has disadvantage on Dexterity checks, Dexterity saving throws, and attack rolls that use Dexterity."
+            }
+          },
+          "value_6": {
+            "bold": "Slimy Doom",
+            "values": {
+              "value_1": ": The creature begins to bleed uncontrollably. The creature has disadvantage on Constitution checks and Constitution saving throws. In addition, whenever the creature takes damage, it is stunned until the end of its next turn."
+            }
+          }
+        }
+      },
+      "creation": {
+        "name": "Creation",
+        "description": {
+          "value_1": "You pull wisps of shadow material from the Plane of Shadow to create a nonliving object of vegetable matter within range: soft goods, rope, wood, or something similar. You can also use this spell to create mineral objects such as stone, crystal, or metal. The object created must be no larger than a 1 square cube, and the object must be of a form and material that you have seen before.",
+          "value_2": "The duration depends on the object’s material. If the object is composed of multiple materials, use the shortest duration.",
+          "value_3": "Using any material created by this spell as another spell’s material component causes the spell to fail.",
+          "value_4": "When you cast this spell using a spell slot of 6th level or higher, the cube increases by 1 square for each slot level above 5th."
+        },
+        "description_list": {
+          "value_1": {
+            "bold": "Vegetable Matter",
+            "values": {
+              "value_1": ": 1 Day"
+            }
+          },
+          "value_2": {
+            "bold": "Stone or Crystal",
+            "values": {
+              "value_1": ": 12 Hours"
+            }
+          },
+          "value_3": {
+            "bold": "Precious Metals",
+            "values": {
+              "value_1": ": 1 Hour"
+            }
+          },
+          "value_4": {
+            "bold": "Gems",
+            "values": {
+              "value_1": ": 10 Minutes"
+            }
+          },
+          "value_5": {
+            "bold": "Adamantine or Mithral",
+            "values": {
+              "value_1": ": 1 Minute"
+            }
+          }
         }
       }
     },
