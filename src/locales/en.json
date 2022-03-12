@@ -905,21 +905,27 @@
       "stoneskin": "Diamond dust worth 100gp, which the spell consumes",
       "suggestion_1": "A snake's tongue",
       "suggestion_2": "A bit of honeycomb or a drop of sweet oil",
+      "sunbeam": "A magnifying glass",
       "telepathic_bond": "Pieces of eggshell from 2 different kinds of creatures",
       "teleportation_circle": "Rare chalks and inks infused with precious gems with 50gp, which the spell consumes",
       "tiny_hut": "A small crystal bead",
       "tongues": "A small clay model of a ziggurat",
+      "true_seeing": "An ointment for the eyes that costs 25gp; is made from mushroom powder, saffron, and fat; and is consumed by the spell",
       "unseen_servant_1": "A piece of string",
       "unseen_servant_2": "A bit of wood",
       "wall_of_fire": "A small piece of phosphorus",
       "wall_of_force": "A pinch of powder made by crushing a clear gemstone",
+      "wall_of_ice": "A small piece of quartz",
       "wall_of_stone": "A small block of granite",
+      "wall_of_thorns": "A handful of thorns",
       "wall_of_water_1": "A pinch of sea salt",
       "wall_of_water_2": "A conch shell",
       "warding_bond": "A pair of platinum rings worth at least 50gp each, which you and the target must wear for the duration",
       "water_breathing": "A short reed or piece of straw",
       "water_walk": "A piece of cork",
       "web": "A bit of spiderweb",
+      "wind_walk_1": "Fire",
+      "wind_walk_2": "Holy Water",
       "wind_wall_1": "A tiny fan",
       "wind_wall_2": "A feather of exotic origin"
     },
@@ -965,6 +971,9 @@
       "per_ray": "per Ray",
       "per_turn": "per Turn",
       "phantasmal_killer": "4d10 Psychic per turn for the duration (up to 10 turns)",
+      "sunbeam": "6d8 Radiant and blinded until your next turn",
+      "wall_of_ice": "10d6 Cold if formed on a creature. 5d6 Cold if destroyed.",
+      "wall_of_thorns": "7d8 Piercing if formed on a creature. 7d8 Slashing while a creature is in the wall.",
       "wall_of_water": "10d6 Bludgeoning if formed on a creature. 2d6 Cold if destroyed."
     },
     "reactions": {
@@ -3480,14 +3489,14 @@
       "wall_of_force": {
         "name": "Wall of Force",
         "description": {
-          "value_1": "An invisible wall of force springs into existence at a point you choose within range. The wall appears in any orientation you choose, as a horizontal or vertical barrier or at an angle. It can be free floating or resting on a solid surface. You can form it into a hemispherical dome or a sphere with a radius of up to 2 squares, or you can shape a flat surface made up of 10 2x2 square panels. Each panel must be contiguous with another panel. In any form, the wall is 1/4 inch or 1/2 centimeter thick. It lasts for the duration. If the wall cuts through a creature's space when it appears, the creature is pushed to one side of the wall (your choice which side).",
+          "value_1": "An invisible wall of force springs into existence at a point you choose within range. The wall appears in any orientation you choose, as a horizontal or vertical barrier or at an angle. It can be free floating or resting on a solid surface. You can form it into a hemispherical dome or a sphere with a radius of up to 2 squares, or you can shape a flat surface made up of ten 2x2 square panels. Each panel must be contiguous with another panel. In any form, the wall is 1/4 inch or 1/2 centimeter thick. It lasts for the duration. If the wall cuts through a creature's space when it appears, the creature is pushed to one side of the wall (your choice which side).",
           "value_2": "Nothing can physically pass through the wall. It is immune to all damage and can't be dispelled by the Dispel Magic spell. A Disintegrate spell destroys the wall instantly, however. The wall also extends into the Ethereal Plane, blocking ethereal travel through the wall."
         }
       },
       "wall_of_stone": {
         "name": "Wall of Stone",
         "description": {
-          "value_1": "A nonmagical wall of solid stone springs into existence at a point you choose within range. The wall is 6 inches or 15 centimeters thick and is composed of 10 2x2 square panels. Each panel must be contiguous with at least 1 other panel. Alternatively, you can create 2x4 square panels that are only 3 inches or 7.5 centimeters thick.",
+          "value_1": "A nonmagical wall of solid stone springs into existence at a point you choose within range. The wall is 6 inches or 15 centimeters thick and is composed of ten 2x2 square panels. Each panel must be contiguous with at least 1 other panel. Alternatively, you can create 2x4 square panels that are only 3 inches or 7.5 centimeters thick.",
           "value_2": "If the wall cuts through a creature's space when it appears, the creature is pushed to 1 side of the wall (your choice). If a creature would be surrounded on all sides by the wall (or the wall and another solid surface), that creature can make a Dexterity saving throw. On a success, it can use its reaction to move up to its speed so that it is no longer enclosed by the wall.",
           "value_3": "The wall can have any shape you desire, though it can't occupy the same space as a creature or object. The wall doesn't need to be vertical or rest on any firm foundation. It must, however, merge with and be solidly supported by existing stone. Thus, you can use this spell to bridge a chasm or create a ramp.",
           "value_4": "If you create a span greater than 4 squares in length, you must 1/2 the size of each panel to create supports. You can crudely shape the wall to create crenelations, battlements, and so on.",
@@ -3498,7 +3507,7 @@
       "wall_of_water": {
         "name": "Wall of Water",
         "description": {
-          "value_1": "You create a wall of water. The wall forms in any orientation you desire, as a horizontal or vertical barrier, or at an angle. It can be free floating or resting on a solid surface. You can form it into a hemispherical dome or a sphere with a radius of up 2 squares, or you can shape a flat surface made of 10 2x2 square panels. Each panel must be contiguous with another panel. The wall is 6 inches or 15 centimeters thick and lasts for the duration of the spell, crashing to the ground in a sodden mess when the duration ends.",
+          "value_1": "You create a wall of water. The wall forms in any orientation you desire, as a horizontal or vertical barrier, or at an angle. It can be free floating or resting on a solid surface. You can form it into a hemispherical dome or a sphere with a radius of up 2 squares, or you can shape a flat surface made of ten 2x2 square panels. Each panel must be contiguous with another panel. The wall is 6 inches or 15 centimeters thick and lasts for the duration of the spell, crashing to the ground in a sodden mess when the duration ends.",
           "value_2": "If the wall cuts through a creature's space when it is formed, the creature is pushed to 1 side of the wall (your choice) and must succeed at a Dexterity save or suffer 10d6 bludgeoning damage, half damage with a successful save. The wall is clear, but blocks effects and attacks that attempt to pass through it, as well as creatures.",
           "value_3": "The wall is a physical object with AC 10 and 30 hit points per 2x2 square section. Reducing a section of a wall to 0 hit points destroyed it and leaves behind a blue-white field of elemental energy. A creature passing through this sheet for the first time on a turn must succeed at a Constitution save or suffer 2d6 cold damage (half damage with a successful save).",
           "value_4": "When this spell is cast using a spell slot of 6th level or higher, the damage the wall inflicts through any effect increases by 2d6."
@@ -3763,6 +3772,60 @@
           "value_2": "When the condition you specify occurs, the illusion springs into existence and performs in the manner you described. Once the illusion finishes performing, it disappears and remains dormant for 10 minutes. After this time, the illusion can be activated again.",
           "value_3": "The triggering condition can be as general or as detailed as you like, though it must be based on visual or audible conditions that occur within 6 squares of the area. For example, you could create an illusion of yourself to appear and warn off others who attempt to open a trapped door, or you could set the illusion to trigger only when a creature says the correct word or phrase.",
           "value_4": "Physical interaction with the image reveals it to be an illusion, because things can pass through it. A creature that uses its action to examine the image can determine that it is an illusion with a successful Intelligence (Investigation) check against your spell save DC. If a creature discerns the illusion for what it is, the creature can see through the image, and any noise it makes sounds hollow to the creature."
+        }
+      },
+      "sunbeam": {
+        "name": "Sunbeam",
+        "description": {
+          "value_1": "A beam of brilliant light flashes out from your hand in a 1 square wide, 12 square long line. Each creature in the line must make a Constitution saving throw. On a failed save, a creature takes 6d8 radiant damage and is blinded until your next turn. On a successful save, it takes half as much damage and isn’t blinded by this spell. Undead and oozes have disadvantage on this saving throw.",
+          "value_2": "You can create a new line of radiance as your action on any turn until the spell ends.",
+          "value_3": "For the duration, a mote of brilliant radiance shines in your hand. It sheds bright light in a 6 square radius and dim light for an additional 6 squares. This light is sunlight."
+        }
+      },
+      "transport_via_plants": {
+        "name": "Transport via Plants",
+        "description": {
+          "value_1": "This spell creates a magical link between a Large or larger inanimate plant within range and another plant, at any distance, on the same plane of existence. You must have seen or touched the destination plant at least once before. For the duration, any creature can step into the target plant and exit from the destination plant by using 1 square of movement."
+        }
+      },
+      "true_seeing": {
+        "name": "True Seeing",
+        "description": {
+          "value_1": "This spell gives the willing creature you touch the ability to see things as they actually are. For the duration, the creature has truesight, notices secret doors hidden by magic, and can see into the Ethereal Plane, all out to a range of 24 squares."
+        }
+      },
+      "wall_of_ice": {
+        "name": "Wall of Ice",
+        "description": {
+          "value_1": "You create a wall of ice on a solid surface within range. You can form it into a hemispherical dome or a sphere with a radius of up to 2 squares, or you can shape a flat surface made up of ten 2 square panels. Each panel must be contiguous with another panel. In any form, the wall is 1 foot or 30.5 centimeters thick and lasts for the duration.",
+          "value_2": "If the wall cuts through a creature’s space when it appears, the creature within its area is pushed to 1 side of the wall and must make a Dexterity saving throw. On a failed save, the creature takes 10d6 cold damage, or half as much damage on a successful save.",
+          "value_3": "The wall is an object that can be damaged and thus breached. It has AC 12 and 30 hit points per 2 square section, and it is vulnerable to fire damage. Reducing a 2 square section of wall to 0 hit points destroys it and leaves behind a sheet of frigid air in the space the wall occupied. A creature moving through the sheet of frigid air for the first time on a turn must make a Constitution saving throw. That creature takes 5d6 cold damage on a failed save, or half as much damage on a successful one.",
+          "value_4": "When you cast this spell using a spell slot of 7th level or higher, the damage the wall deals when it appears increases by 2d6, and the damage from passing through the sheet of frigid air increases by 1d6, for each slot level above 6th."
+        }
+      },
+      "wall_of_thorns": {
+        "name": "Wall of Thorns",
+        "description": {
+          "value_1": "You create a wall of tough, pliable, tangled brush bristling with needle-sharp thorns. The wall appears within range on a solid surface and lasts for the duration. You choose to make the wall up to 12 squares long, 2 squares high, and 1 square thick or a circle that has a 4 square diameter and is up to 4 squares high and 1 square thick.",
+          "valus_2": "The wall blocks line of sight.",
+          "value_3": "When the wall appears, each creature within its area must make a Dexterity saving throw. On a failed save, a creature takes 7d8 piercing damage, or half as much damage on a successful save.",
+          "value_4": "A creature can move through the wall, albeit slowly and painfully. For every 1 foot or 30.5 centimeters a creature moves through the wall, it must spend 4 feet or 1.2 meters of movement. Furthermore, the first time a creature enters the wall on a turn or ends its turn there, the creature must make a Dexterity saving throw. It takes 7d8 slashing damage on a failed save, or half as much damage on a successful one.",
+          "value_5": "When you cast this spell using a spell slot of 7th level or higher, both types of damage increase by 1d8 for each slot level above 6th."
+        }
+      },
+      "wind_walk": {
+        "name": "Wind Walk",
+        "description": {
+          "value_1": "You and up to 10 willing creatures you can see within range assume a gaseous form for the duration, appearing as wisps of cloud. While in this cloud form, a creature has a flying speed of 60 squares and has resistance to damage from nonmagical weapons. The only actions a creature can take in this form are the Dash action or to revert to its normal form.",
+          "value_2": "Reverting takes 1 minute, during which time a creature is incapacitated and can’t move. Until the spell ends, a creature can revert to cloud form, which also requires the 1 minute transformation.",
+          "value_3": "If a creature is in cloud form and flying when the effect ends, the creature descends 12 squares per round for 1 minute until it lands, which it does safely. If it can’t land after 1 minute, the creature falls the remaining distance."
+        }
+      },
+      "word_of_recall": {
+        "name": "Word of Recall",
+        "description": {
+          "value_1": "You and up to 5 willing creatures within 1 square of you instantly teleport to a previously designated sanctuary. You and any creatures that teleport with you appear in the nearest unoccupied space to the spot you designated when you prepared your sanctuary (see below). If you cast this spell without first preparing a sanctuary, the spell has no effect.",
+          "value_2": "You must designate a sanctuary by casting this spell within a location, such as a temple, dedicated to or strongly linked to your deity. If you attempt to cast the spell in this manner in an area that isn’t dedicated to your deity, the spell has no effect."
         }
       }
     },

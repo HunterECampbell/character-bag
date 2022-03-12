@@ -409,6 +409,128 @@ const level6 = [
     duration: i18n.t("spells.durations.until_dispelled"),
     description: i18n.t("spells.level_6.programmed_illusion.description"),
   },
+
+  {
+    id: "sunbeam",
+    name: i18n.t("spells.level_6.sunbeam.name"),
+    school: i18n.t("spells.schools.evocation"),
+    damage: { description: i18n.t("spells.general_descriptions.sunbeam") },
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.sunbeam"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: {
+      description: `${i18n.t("general_labels.self")} (12 ${i18n.t(
+        "damage_types.line"
+      )})`,
+    },
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
+        "spells.durations.minute"
+      )}`,
+    },
+    description: i18n.t("spells.level_6.sunbeam.description"),
+  },
+
+  {
+    id: "transport-via-plants",
+    name: i18n.t("spells.level_6.transport_via_plants.name"),
+    school: i18n.t("spells.schools.conjuration"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `2 ${i18n.t("general_labels.squares")}`,
+    duration: `1 ${i18n.t("spells.durations.round")}`,
+    description: i18n.t("spells.level_6.transport_via_plants.description"),
+  },
+
+  {
+    id: "true-seeing",
+    name: i18n.t("spells.level_6.true_seeing.name"),
+    school: i18n.t("spells.schools.divination"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.true_seeing"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: i18n.t("general_labels.touch"),
+    duration: `1 ${i18n.t("spells.durations.hour")}`,
+    description: i18n.t("spells.level_6.true_seeing.description"),
+  },
+
+  {
+    id: "wall-of-ice",
+    name: i18n.t("spells.level_6.wall_of_ice.name"),
+    school: i18n.t("spells.schools.evocation"),
+    damage: { description: i18n.t("spells.general_descriptions.wall_of_ice") },
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.wall_of_ice"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `24 ${i18n.t("general_labels.squares")}`,
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 10 ${i18n.t(
+        "spells.durations.minutes"
+      )}`,
+    },
+    description: i18n.t("spells.level_6.wall_of_ice.description"),
+  },
+
+  {
+    id: "wall-of-thorns",
+    name: i18n.t("spells.level_6.wall_of_thorns.name"),
+    school: i18n.t("spells.schools.conjuration"),
+    damage: {
+      description: i18n.t("spells.general_descriptions.wall_of_thorns"),
+    },
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.wall_of_thorns"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `24 ${i18n.t("general_labels.squares")}`,
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 10 ${i18n.t(
+        "spells.durations.minutes"
+      )}`,
+    },
+    description: i18n.t("spells.level_6.wall_of_thorns.description"),
+  },
+
+  {
+    id: "wind-walk",
+    name: i18n.t("spells.level_6.wind_walk.name"),
+    school: i18n.t("spells.schools.transmutation"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.wind_walk_1"),
+      i18n.t("spells.components.wind_walk_2"),
+    ],
+    castingTime: `1 ${i18n.t("spells.durations.minute")}`,
+    range: `6 ${i18n.t("general_labels.squares")}`,
+    duration: `8 ${i18n.t("spells.durations.hours")}`,
+    description: i18n.t("spells.level_6.wind_walk.description"),
+  },
+
+  {
+    id: "word-of-recall",
+    name: i18n.t("spells.level_6.word_of_recall.name"),
+    school: i18n.t("spells.schools.conjuration"),
+    components: [i18n.t("spells.components.verbal")],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `1 ${i18n.t("general_labels.square")}`,
+    duration: { description: i18n.t("spells.durations.instantaneous") },
+    description: i18n.t("spells.level_6.word_of_recall.description"),
+  },
 ];
 
 export default level6;
