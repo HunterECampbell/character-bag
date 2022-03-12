@@ -805,6 +805,11 @@
       "goodberry": "A sprig of mistletoe",
       "grease": "A bit of pork rind or butter",
       "greater_restoration": "Diamond dust worth at least 100gp, which the spell consumes",
+      "guards_and_wards_1": "Burning incense",
+      "guards_and_wards_2": "A small measure of brimstone and oil",
+      "guards_and_wards_3": "A knotted string",
+      "guards_and_wards_4": "A small amount of umber hulk blood",
+      "guards_and_wards_5": "A small silver rod worth at least 10gp",
       "gust_of_wind": "A legume seed",
       "hallow": "Herbs, oils, and incense worth at least 1,000gp, which the spell consumes",
       "hallucinatory_terrain_1": "A stone",
@@ -813,6 +818,7 @@
       "haste": "A shaving of licorice root",
       "heat_metal_1": "A piece of iron",
       "heat_metal_2": "A flame",
+      "heroes_feast": "A gem-encrusted bowl worth at least 1,000gp, which the spell consumes",
       "hideous_laughter_1": "Tiny tarts",
       "hideous_laughter_2": "A feather waved in the air",
       "hold_monster": "A small, straight piece of iron",
@@ -826,6 +832,7 @@
       "insect_plague_1": "A few grains of sugar",
       "insect_plague_2": "Some kernels of grain",
       "insect_plague_3": "A smear of fat",
+      "instant_summons": "A sapphire worth 1,000gp",
       "invisibility": "An eyelash encased in gum arabic",
       "jump": "A grasshopper's hind leg",
       "legend_lore_1": "Incense worth at least 250gp, which the spell consumes",
@@ -840,13 +847,18 @@
       "longstrider": "A pinch of dirt",
       "mage_armor": "A piece of cured leather",
       "magic_circle": "Holy water or powdered silver and iron worth at least 100gp, which the spell consumes",
+      "magic_jar": "A gem, crystal, reliquary, or some other ornamental container worth at least 500gp",
       "magic_mouth": "A small bit of honeycomb and jade dust worth at least 10gp, which the spell consumes",
       "major_image": "A bit of fleece",
+      "mass_suggestion_1": "A snake’s tongue",
+      "mass_suggestion_2": "A bit of honeycomb or a drop of sweet oil",
       "mending": "2 lodestones",
       "message": "A short piece of copper wire",
       "minor_illusion": "A bit of fleece",
       "moonbeam_1": "Several seeds of any moonseed plant",
       "moonbeam_2": "A piece of opalescent feldspar",
+      "move_earth_1": "An iron blade",
+      "move_earth_2": "A small bag containing a mixture of clay, loam, and sand",
       "nondetection": "A pinch of diamond dust worth 25gp sprinkled over the target, which the spell consumes",
       "passwall": "A pinch of sesame seeds",
       "pass_without_trace_1": "Mistletoe leaf ashes",
@@ -857,6 +869,8 @@
       "private_sanctum_2": "A piece of opaque glass",
       "private_sanctum_3": "A wad of cotton or cloth",
       "private_sanctum_4": "Powdered chrysolite",
+      "programmed_illusion_1": "A bit of fleece",
+      "programmed_illusion_2": "Jade dust worth at least 25gp",
       "protection_from_evil_and_good": "Holy water or powdered silver and iron, which the spell consumes",
       "raise_dead": "A diamond worth at least 500gp, which the spell consumes",
       "reincarnate": "Rare oils and unguents worth at least 1,000gp, which the spell consumes",
@@ -938,7 +952,10 @@
       "geas": "5d10 Psychic, once per day, if disobedient",
       "glyph_of_warding": "Equal to your chosen glyph's damage",
       "guardian_of_faith": "20 Radiant per creature up to 60 damage",
+      "harm": "without reducing the target below 1 HP. On a failed save, for 1 hour, the target's HP Max is reduced by the damage dealt.",
+      "heal": "and removes blindness, deafness, and any diseases",
       "heal_half_damage": "Recover HP equal to 1/2 the damage you dealt",
+      "heroes_feast": "For 24 hours, all creatures who feast have their HP and HP Max increased by 2d10, all diseases and poisons cured, and becomes immune to poison and being frightened",
       "ice_storm": "2d8 Bludgeoning and 4d6 Cold",
       "if_evil": "if you are evil",
       "if_good_or_neutral": "if you are good or neutral",
@@ -3615,6 +3632,137 @@
           "value_2": "Any spell of 5th level or lower cast from outside the barrier can't affect creatures or objects within it, even if the spell is cast using a higher level spell slot. Such a spell can target creatures and objects within the barrier, but the spell has no effect on them.",
           "value_3": "Similarly, the area within the barrier is excluded from the areas affected by such spells.",
           "value_4": "When you cast this spell using a spell slot of 7th level or higher, the barrier blocks spells of 1 level higher for each slot level above 6th."
+        }
+      },
+      "guards_and_wards": {
+        "name": "Guards and Wards",
+        "description": {
+          "value_1": "You create a ward that protects up to 2,500 square feet or 762 square meters of floor space (an area 10 squares square, or one hundred 1 square squares or twenty-five 2 square squares). The warded area can be up to 4 squares tall, and shaped as you desire. You can ward several stories of a stronghold by dividing the area among them, as long as you can walk into each contiguous area while you are casting the spell.",
+          "value_2": "When you cast this spell, you can specify individuals that are unaffected by any or all of the effects that you choose. You can also specify a password that, when spoken aloud, makes the speaker immune to these effects.",
+          "value_3": "Guards and Wards creates the following effects within the warded area:"
+        },
+        "description_list": {
+          "value_1": {
+            "bold": "Corridors",
+            "values": {
+              "value_1": ": Fog fills all the warded corridors, making them heavily obscured. In addition, at each intersection or branching passage offering a choice of direction, there is a 50% chance that a creature other than you will believe it is going in the opposite direction from the one it chooses."
+            }
+          },
+          "value_2": {
+            "bold": "Doors",
+            "values": {
+              "value_1": ": All doors in the warded area are magically locked, as if sealed by an Arcane Lock spell. In addition, you can cover up to 10 doors with an illusion (equivalent to the illusory object function of the Minor Illusion spell) to make them appear as plain sections of wall."
+            }
+          },
+          "value_3": {
+            "bold": "Stairs",
+            "values": {
+              "value_1": ": Webs fill all stairs in the warded area from top to bottom, as the Web spell. These strands regrow in 10 minutes if they are burned or torn away while Guards and Wards lasts."
+            }
+          },
+          "value_4": {
+            "bold": "Other Spell Effect",
+            "values": {
+              "value_1": ": You can place your choice of 1 of the following magical effects within the warded area of the stronghold:",
+              "sublist": {
+                "value_1": "Place the spell Dancing Lights in 4 corridors. You can designate a simple program that the lights repeat as long as Guards and Wards lasts.",
+                "value_2": "Place the spell Magic Mouth in 2 locations.",
+                "value_3": "Place the spell Stinking Cloud in 2 locations. The vapors appear in the places you designate; they return within 10 minutes if dispersed by wind while Guards and Wards lasts.",
+                "value_4": "Place a constant Gust of Wind spell in 1 corridor or room.",
+                "value_5": "Place a Suggestion spell in 1 location. You select an area of up to 1 square, and any creature that enters or passes through the area receives the suggestion mentally."
+              }
+            }
+          }
+        },
+        "description_after": {
+          "value_1": "The whole warded area radiates magic. A Dispel Magic spell cast on a specific effect, if successful, removes only that effect.",
+          "value_2": "You can create a permanently Guarded and Warded structure by casting this spell there every day for 1 year."
+        }
+      },
+      "harm": {
+        "name": "Harm",
+        "description": {
+          "value_1": "You unleash a virulent disease on a creature that you can see within range. The target must make a Constitution saving throw. On a failed save, it takes 14d6 necrotic damage, or half as much damage on a successful save.",
+          "value_2": "The damage can’t reduce the target’s hit points below 1.",
+          "value_3": "If the target fails the saving throw, its hit point maximum is reduced for 1 hour by an amount equal to the necrotic damage it took. Any effect that removes a disease allows a creature’s hit point maximum to return to normal before that time passes."
+        }
+      },
+      "heal": {
+        "name": "Heal",
+        "description": {
+          "value_1": "Choose a creature that you can see within range. A surge of positive energy washes through the creature, causing it to regain 70 hit points.",
+          "value_2": "This spell also ends blindness, deafness, and any diseases affecting the target.",
+          "value_3": "This spell has no effect on constructs or undead.",
+          "value_4": "When you cast this spell using a spell slot of 7th level or higher, the amount of healing increases by 10 for each slot level above 6th."
+        }
+      },
+      "heroes_feast": {
+        "name": "Heroes' Feast",
+        "description": {
+          "value_1": "You bring forth a great feast, including magnificent food and drink. The feast takes 1 hour to consume and disappears at the end of that time, and the beneficial effects don’t set in until this hour is over.",
+          "value_2": "Up to 12 other creatures can partake of the feast.",
+          "value_3": "A creature that partakes of the feast gains several benefits. The creature is cured of all diseases and poisons, becomes immune to poison and being frightened, and makes all Wisdom saving throws with advantage. Its hit point maximum also increases by 2d10, and it gains the same number of hit points. These benefits last for 24 hours."
+        }
+      },
+      "instant_summons": {
+        "name": "Instant Summons",
+        "description": {
+          "value_1": "You touch an object weighing 10 pounds or 4.5 kilos or less whose longest dimension is 6 feet or 2 meters or less. The spell leaves an invisible mark on its surface and invisibly inscribes the name of the item on the sapphire you use as the material component. Each time you cast this spell, you must use a different sapphire.",
+          "value_2": "At any time thereafter, you can use your action to speak the item’s name and crush the sapphire. The item instantly appears in your hand regardless of physical or planar distances, and the spell ends.",
+          "value_3": "If another creature is holding or carrying the item, crushing the sapphire doesn’t transport the item to you, but instead you learn who the creature possessing the object is and roughly where that creature is located at that moment.",
+          "value_4": "The Dispel Magic spell or a similar effect successfully applied to the sapphire ends this spell’s effect."
+        }
+      },
+      "magic_jar": {
+        "name": "Magic Jar",
+        "description": {
+          "value_1": "Your body falls into a catatonic state as your soul leaves it and enters the container you used for the spell’s material component. While your soul inhabits the container, you are aware of your surroundings as if you were in the container’s space. You can’t move or use reactions. The only action you can take is to project your soul up to 20 squares out of the container, either returning to your living body (and ending the spell) or attempting to possess a humanoids body.",
+          "value_2": "You can attempt to possess any humanoid within 20 squares of you that you can see (creatures warded by a Protection from Evil and Good or Magic Circle spell can’t be possessed). The target must make a Charisma saving throw. On a failure, your soul moves into the target’s body, and the target’s soul becomes trapped in the container. On a success, the target resists your efforts to possess it, and you can’t attempt to possess it again for 24 hours.",
+          "value_3": "Once you possess a creature’s body, you control it. Your game statistics are replaced by the statistics of the creature, though you retain your alignment and your Intelligence, Wisdom, and Charisma scores. You retain the benefit of your own class features. If the target has any class levels, you can’t use any of its class features. Meanwhile, the possessed creature’s soul can perceive from the container using its own senses, but it can’t move or take actions at all.",
+          "value_4": "While possessing a body, you can use your action to return from the host body to the container if it is within 20 squares of you, returning the host creature’s soul to its body. If the host body dies while you’re in it, the creature dies, and you must make a Charisma saving throw against your own spellcasting DC. On a success, you return to the container if it is within 20 squares of you. Otherwise, you die.",
+          "value_5": "If the container is destroyed or the spell ends, your soul immediately returns to your body. If your body is more than 20 squares away from you or if your body is dead when you attempt to return to it, you die. If another creature’s soul is in the container when it is destroyed, the creature’s soul returns to its body if the body is alive and within 20 squares. Otherwise, that creature dies.",
+          "value_6": "When the spell ends, the container is destroyed."
+        }
+      },
+      "mass_suggestion": {
+        "name": "Mass Suggestion",
+        "description": {
+          "value_1": "You suggest a course of activity (limited to a sentence or two) and magically influence up to 12 creatures of your choice that you can see within range and that can hear and understand you. Creatures that can’t be charmed are immune to this effect. The suggestion must be worded in such a manner as to make the course of action sound reasonable. Asking the creature to stab itself, throw itself onto a spear, immolate itself, or do some other obviously harmful act automatically negates the effect of the spell.",
+          "value_2": "Each target must make a Wisdom saving throw. On a failed save, it pursues the course of action you described to the best of its ability. The suggested course of action can continue for the entire duration. If the suggested activity can be completed in a shorter time, the spell ends when the subject finishes what it was asked to do.",
+          "value_3": "You can also specify conditions that will trigger a special activity during the duration. For example, you might suggest that a group of soldiers give all their money to the first beggar they meet. If the condition isn’t met before the spell ends, the activity isn’t performed.",
+          "value_4": "If you or any of your companions damage a creature affected by this spell, the spell ends for that creature.",
+          "value_5": "When you cast this spell using a 7th level spell slot, the duration is 10 days. When you use an 8th level spell slot, the duration is 30 days. When you use a 9th level spell slot, the duration is a year and a day."
+        }
+      },
+      "move_earth": {
+        "name": "Move Earth",
+        "description": {
+          "value_1": "Choose an area of terrain no larger than 8 squares on a side within range. You can reshape dirt, sand, or clay in the area in any manner you choose for the duration. You can raise or lower the area’s elevation, create or fill in a trench, erect or flatten a wall, or form a pillar. The extent of any such changes can’t exceed 1/2 the area’s largest dimension. So, if you affect an 8 squares square, you can create a pillar up to 4 squares high, raise or lower the square’s elevation by up to 4 squares, dig a trench up to 4 squares deep, and so on.",
+          "value_2": "It takes 10 minutes for these changes to complete. At the end of every 10 minutes you spend concentrating on the spell, you can choose a new area of terrain to affect.",
+          "value_3": "Because the terrain’s transformation occurs slowly, creatures in the area can’t usually be trapped or injured by the ground’s movement.",
+          "value_4": "This spell can’t manipulate natural stone or stone construction. Rocks and structures shift to accommodate the new terrain. If the way you shape the terrain would make a structure unstable, it might collapse. Similarly, this spell doesn’t directly affect plant growth. The moved earth carries any plants along with it."
+        }
+      },
+      "planar_ally": {
+        "name": "Planar Ally",
+        "description": {
+          "value_1": "You beseech an otherworldly entity for aid. The being must be known to you: a god, a primordial, a demon prince, or some other being of cosmic power. That entity sends a celestial, an elemental, or a fiend loyal to it to aid you, making the creature appear in an unoccupied space within range. If you know a specific creature’s name, you can speak that name when you cast this spell to request that creature, though you might get a different creature anyway (GM’s choice).",
+          "value_2": "When the creature appears, it is under no compulsion to behave in any particular way. You can ask the creature to perform a service in exchange for payment, but it isn’t obliged to do so. The requested task could range from simple (fly us across the chasm, or help us fight a battle) to complex (spy on our enemies, or protect us during our foray into the dungeon). You must be able to communicate with the creature to bargain for its services.",
+          "value_3": "Payment can take a variety of forms. A celestial might require a sizable donation of gold or magic items to an allied temple, while a fiend might demand a living sacrifice or a gift of treasure. Some creatures might exchange their service for a quest undertaken by you.",
+          "value_4": "As a rule of thumb, a task that can be measured in minutes requires a payment worth 100gp per minute. A task measured in hours requires 1,000gp per hour. And a task measured in days (up to 10 days) requires 10,000gp per day. The GM can adjust these payments based on the circumstances under which you cast the spell. If the task is aligned with the creature’s ethos, the payment might be halved or even waived. Nonhazardous tasks typically require only 1/2 the suggested payment, while especially dangerous tasks might require a greater gift.",
+          "value_5": "Creatures rarely accept tasks that seem suicidal.",
+          "value_6": "After the creature completes the task, or when the agreed-upon duration of service expires, the creature returns to its home plane after reporting back to you, if appropriate to the task and if possible.",
+          "value_7": "If you are unable to agree on a price for the creature’s service, the creature immediately returns to its home plane.",
+          "value_8": "A creature enlisted to join your group counts as a member of it, receiving a full share of experience points awarded."
+        }
+      },
+      "programmed_illusion": {
+        "name": "Programmed Illusion",
+        "description": {
+          "value_1": "You create an illusion of an object, a creature, or some other visible phenomenon within range that activates when a specific condition occurs. The illusion is imperceptible until then. It must be no larger than a 6 square cube, and you decide when you cast the spell how the illusion behaves and what sounds it makes. This scripted performance can last up to 5 minutes.",
+          "value_2": "When the condition you specify occurs, the illusion springs into existence and performs in the manner you described. Once the illusion finishes performing, it disappears and remains dormant for 10 minutes. After this time, the illusion can be activated again.",
+          "value_3": "The triggering condition can be as general or as detailed as you like, though it must be based on visual or audible conditions that occur within 6 squares of the area. For example, you could create an illusion of yourself to appear and warn off others who attempt to open a trapped door, or you could set the illusion to trigger only when a creature says the correct word or phrase.",
+          "value_4": "Physical interaction with the image reveals it to be an illusion, because things can pass through it. A creature that uses its action to examine the image can determine that it is an illusion with a successful Intelligence (Investigation) check against your spell save DC. If a creature discerns the illusion for what it is, the creature can see through the image, and any noise it makes sounds hollow to the creature."
         }
       }
     },

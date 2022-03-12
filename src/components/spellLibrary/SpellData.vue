@@ -113,15 +113,28 @@
             <span
               v-for="(item, index) in value.values"
               :key="`sub-value-${index}`"
-              >{{ item }}</span
             >
+              <ul
+                class="spell-description-sublist"
+                v-if="typeof item === 'object'"
+              >
+                <li
+                  class="spell-description-list-value"
+                  v-for="(subValue, index) in item"
+                  :key="`description-sub-list-value-${index}`"
+                >
+                  {{ subValue }}
+                </li>
+              </ul>
+              <span v-else>{{ item }}</span>
+            </span>
           </span>
         </li>
       </ul>
       <p
         class="spell-description"
         v-for="(value, index) in spellData.descriptionAfter"
-        :key="`description-value-${index}`"
+        :key="`description-value-after-${index}`"
       >
         {{ value }}
       </p>
@@ -206,6 +219,11 @@ export default {
 
       .spell-description-list-value {
         margin-bottom: 8px;
+      }
+
+      .spell-description-sublist {
+        margin-top: 8px;
+        list-style-type: disc;
       }
     }
   }

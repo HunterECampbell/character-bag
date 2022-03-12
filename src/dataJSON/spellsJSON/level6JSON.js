@@ -234,6 +234,181 @@ const level6 = [
     },
     description: i18n.t("spells.level_6.globe_of_invulnerability.description"),
   },
+
+  {
+    id: "guards-and-wards",
+    name: i18n.t("spells.level_6.guards_and_wards.name"),
+    school: i18n.t("spells.schools.abjuration"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.guards_and_wards_1"),
+      i18n.t("spells.components.guards_and_wards_2"),
+      i18n.t("spells.components.guards_and_wards_3"),
+      i18n.t("spells.components.guards_and_wards_4"),
+      i18n.t("spells.components.guards_and_wards_5"),
+    ],
+    castingTime: `10 ${i18n.t("spells.durations.minutes")}`,
+    range: i18n.t("general_labels.touch"),
+    duration: `24 ${i18n.t("spells.durations.hours")}`,
+    description: i18n.t("spells.level_6.guards_and_wards.description"),
+    descriptionList: i18n.t("spells.level_6.guards_and_wards.description_list"),
+    descriptionAfter: i18n.t(
+      "spells.level_6.guards_and_wards.description_after"
+    ),
+  },
+
+  {
+    id: "harm",
+    name: i18n.t("spells.level_6.harm.name"),
+    school: i18n.t("spells.schools.necromancy"),
+    damage: {
+      description: `14d6 ${i18n.t("damage_types.necrotic")} ${i18n.t(
+        "spells.general_descriptions.harm"
+      )}`,
+    },
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `12 ${i18n.t("general_labels.squares")}`,
+    duration: { description: i18n.t("spells.durations.instantaneous") },
+    description: i18n.t("spells.level_6.harm.description"),
+  },
+
+  {
+    id: "heal",
+    name: i18n.t("spells.level_6.heal.name"),
+    school: i18n.t("spells.schools.evocation"),
+    healing: {
+      description: `70 ${i18n.t("general_labels.hp")} ${i18n.t(
+        "spells.general_descriptions.heal"
+      )}`,
+    },
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `12 ${i18n.t("general_labels.squares")}`,
+    duration: { description: i18n.t("spells.durations.instantaneous") },
+    description: i18n.t("spells.level_6.heal.description"),
+  },
+
+  {
+    id: "heroes-feast",
+    name: i18n.t("spells.level_6.heroes_feast.name"),
+    school: i18n.t("spells.schools.conjuration"),
+    healing: {
+      description: i18n.t("spells.general_descriptions.heroes_feast"),
+    },
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.heroes_feast"),
+    ],
+    castingTime: `10 ${i18n.t("spells.durations.minutes")}`,
+    range: `6 ${i18n.t("general_labels.squares")}`,
+    duration: { description: i18n.t("spells.durations.instantaneous") },
+    description: i18n.t("spells.level_6.heroes_feast.description"),
+  },
+
+  {
+    id: "instant-summons",
+    name: i18n.t("spells.level_6.instant_summons.name"),
+    school: i18n.t("spells.schools.conjuration"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.instant_summons"),
+    ],
+    castingTime: `1 ${i18n.t("spells.durations.minute")}`,
+    range: i18n.t("general_labels.touch"),
+    duration: i18n.t("spells.durations.until_dispelled"),
+    description: i18n.t("spells.level_6.instant_summons.description"),
+  },
+
+  {
+    id: "magic-jar",
+    name: i18n.t("spells.level_6.magic_jar.name"),
+    school: i18n.t("spells.schools.necromancy"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.magic_jar"),
+    ],
+    castingTime: `1 ${i18n.t("spells.durations.minute")}`,
+    range: i18n.t("general_labels.self"),
+    duration: i18n.t("spells.durations.until_dispelled"),
+    description: i18n.t("spells.level_6.magic_jar.description"),
+  },
+
+  {
+    id: "mass-suggestion",
+    name: i18n.t("spells.level_6.mass_suggestion.name"),
+    school: i18n.t("spells.schools.enchantment"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.mass_suggestion_1"),
+      i18n.t("spells.components.mass_suggestion_2"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `12 ${i18n.t("general_labels.squares")}`,
+    duration: `24 ${i18n.t("spells.durations.hours")}`,
+    description: i18n.t("spells.level_6.mass_suggestion.description"),
+  },
+
+  {
+    id: "move-earth",
+    name: i18n.t("spells.level_6.move_earth.name"),
+    school: i18n.t("spells.schools.transmutation"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.move_earth_1"),
+      i18n.t("spells.components.move_earth_2"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `24 ${i18n.t("general_labels.squares")}`,
+    duration: {
+      description: `${i18n.t("spells.durations.concentration")} 2 ${i18n.t(
+        "spells.durations.hours"
+      )}`,
+    },
+    description: i18n.t("spells.level_6.move_earth.description"),
+  },
+
+  {
+    id: "planar-ally",
+    name: i18n.t("spells.level_6.planar_ally.name"),
+    school: i18n.t("spells.schools.conjuration"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+    ],
+    castingTime: `10 ${i18n.t("spells.durations.minutes")}`,
+    range: `12 ${i18n.t("general_labels.squares")}`,
+    duration: { description: i18n.t("spells.durations.instantaneous") },
+    description: i18n.t("spells.level_6.planar_ally.description"),
+  },
+
+  {
+    id: "programmed-illusion",
+    name: i18n.t("spells.level_6.programmed_illusion.name"),
+    school: i18n.t("spells.schools.illusion"),
+    components: [
+      i18n.t("spells.components.verbal"),
+      i18n.t("spells.components.hand_movement"),
+      i18n.t("spells.components.programmed_illusion_1"),
+      i18n.t("spells.components.programmed_illusion_2"),
+    ],
+    castingTime: `1 ${i18n.t("general_labels.action")}`,
+    range: `24 ${i18n.t("general_labels.squares")}`,
+    duration: i18n.t("spells.durations.until_dispelled"),
+    description: i18n.t("spells.level_6.programmed_illusion.description"),
+  },
 ];
 
 export default level6;
