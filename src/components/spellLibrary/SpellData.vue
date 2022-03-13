@@ -134,6 +134,7 @@
       <ul class="spell-description-list" v-if="spellData.descriptionList">
         <li
           class="spell-description-list-value"
+          :class="{ 'spell-description-list-empty-value': !value }"
           v-for="(value, index) in spellData.descriptionList"
           :key="`description-list-value-${index}`"
         >
@@ -274,6 +275,11 @@ export default {
 
       .spell-description-list-value {
         margin-bottom: 8px;
+        clear: both;
+      }
+      .spell-description-list-empty-value {
+        list-style-type: none;
+        margin-bottom: 32px;
       }
 
       .spell-description-sublist {
