@@ -101,6 +101,36 @@
       >
         {{ value }}
       </p>
+
+      <table
+        class="spell-description-table"
+        v-if="
+          spellData.descriptionTableHeaders && spellData.descriptionTableValues
+        "
+      >
+        <tr class="table-columns">
+          <th
+            v-for="(header, index) in spellData.descriptionTableHeaders"
+            :key="`table-header-${index}`"
+          >
+            {{ header }}
+          </th>
+        </tr>
+        <tr
+          class="table-rows"
+          v-for="(row, index) in spellData.descriptionTableValues"
+          :key="`table-row-${index}`"
+        >
+          <td
+            class="table-data-item"
+            v-for="(item, index) in row"
+            :key="`table-data-${index}`"
+          >
+            {{ item }}
+          </td>
+        </tr>
+      </table>
+
       <ul class="spell-description-list" v-if="spellData.descriptionList">
         <li
           class="spell-description-list-value"
@@ -131,6 +161,7 @@
           </span>
         </li>
       </ul>
+
       <p
         class="spell-description"
         v-for="(value, index) in spellData.descriptionAfter"
@@ -194,6 +225,7 @@ export default {
     .spell-data-value-list {
       font-size: 20px;
       text-align: left;
+      padding-right: 4px;
     }
   }
 
@@ -212,6 +244,29 @@ export default {
       color: var(--primary-text-color);
       white-space: pre-line;
     }
+
+    .spell-description-table {
+      width: 100%;
+      margin-bottom: 32px;
+      border-collapse: collapse;
+
+      tr {
+        border: solid 2px var(--primary-text-color);
+
+        &:nth-child(even) {
+          background: var(--primary-color-lighter);
+        }
+      }
+
+      th,
+      td {
+        color: var(--primary-text-color);
+        text-align: left;
+        padding: 6px 8px;
+        font-size: 18px;
+      }
+    }
+
     .spell-description-list {
       font-size: 20px;
       color: var(--primary-text-color);

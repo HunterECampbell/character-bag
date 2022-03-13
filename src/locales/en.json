@@ -760,6 +760,8 @@
       "darkness_1": "Bat fur",
       "darkness_2": "A drop of pitch or a piece of coal",
       "darkvision": "A pinch of dried carrot or an agate",
+      "delayed_blast_fireball_1": "Sulfur",
+      "delayed_blast_fireball_2": "A tiny ball of bat guano",
       "destroy_water": "Few grains of sand for destroying",
       "detect_poison_and_disease": "A yew leaf",
       "detect_thoughts": "A copper piece",
@@ -795,6 +797,7 @@
       "forbiddance_1": "A sprinkling of holy water",
       "forbiddance_2": "Rare incense",
       "forbiddance_3": "Powdered ruby worth at least 1,000gp",
+      "forcecage": "Ruby dust worth 1,500gp",
       "freedom_of_movement": "A leather strap, bound around the arm or a similar appendage",
       "freezing_sphere": "A small crystal sphere",
       "gaseous_form_1": "A bit of gauze",
@@ -849,6 +852,10 @@
       "magic_circle": "Holy water or powdered silver and iron worth at least 100gp, which the spell consumes",
       "magic_jar": "A gem, crystal, reliquary, or some other ornamental container worth at least 500gp",
       "magic_mouth": "A small bit of honeycomb and jade dust worth at least 10gp, which the spell consumes",
+      "magnificent_mansion_1": "A miniature portal carved from ivory",
+      "magnificent_mansion_2": "A small piece of polished marble",
+      "magnificent_mansion_3": "A tiny silver spoon",
+      "magnificent_mansion_4": "Each item must be worth at least 5gp",
       "major_image": "A bit of fleece",
       "mass_suggestion_1": "A snake’s tongue",
       "mass_suggestion_2": "A bit of honeycomb or a drop of sweet oil",
@@ -864,6 +871,7 @@
       "pass_without_trace_1": "Mistletoe leaf ashes",
       "pass_without_trace_2": "A spruce sprig",
       "planar_binding": "A jewel worth at least 1,000gp, which the spell consumes",
+      "plane_shift": "A forked, metal rod worth at least 250gp, attuned to a particular plane of existence",
       "polymorph": "A caterpillar cocoon",
       "private_sanctum_1": "A thin sheet of lead",
       "private_sanctum_2": "A piece of opaque glass",
@@ -871,11 +879,17 @@
       "private_sanctum_4": "Powdered chrysolite",
       "programmed_illusion_1": "A bit of fleece",
       "programmed_illusion_2": "Jade dust worth at least 25gp",
+      "project_image": "A small replica of you made from materials worth at least 5gp",
       "protection_from_evil_and_good": "Holy water or powdered silver and iron, which the spell consumes",
       "raise_dead": "A diamond worth at least 500gp, which the spell consumes",
+      "regenerate_1": "A prayer wheel",
+      "regenerate_2": "Holy water",
       "reincarnate": "Rare oils and unguents worth at least 1,000gp, which the spell consumes",
       "resilient_sphere": "A hemispherical piece of clear crystal and a matching hemispherical piece of gum arabic",
       "resistance": "Miniature cloak",
+      "resurrection": "A diamond worth at least 1,000gp, which the spell consumes",
+      "reverse_gravity_1": "A lodestone",
+      "reverse_gravity_2": "Iron filings",
       "revivify": "Diamonds worth 300gp, which the spell consumes",
       "rope_trick_1": "Powdered corn extract",
       "rope_trick_2": "A twisted loop of parchment",
@@ -885,12 +899,16 @@
       "see_invisibility_1": "A pinch of talc",
       "see_invisibility_2": "A small sprinkling of powdered silver",
       "sending": "A short piece of fine copper wire",
+      "sequester": "A powder composed of diamond, emerald, ruby, and sapphire dust worth at least 5,000gp, which the spell consumes",
       "shatter": "A chip of mica",
       "shield_of_faith": "A small parchment with a bit of holy text written on it",
       "shillelagh_1": "Mistletoe",
       "shillelagh_2": "A shamrock leaf",
       "shillelagh_3": "A club or quarterstaff",
       "silent_image": "A bit of fleece",
+      "simulacrum_1": "Snow or ice in quantities sufficient to make a life-size copy of the duplicated creature",
+      "simulacrum_2": "Some hair, fingernail clippings, or other piece of that creature’s body placed inside the snow or ice",
+      "simulacrum_3": "Powdered ruby worth 1,500gp, sprinkled over the duplicate and consumed by the spell",
       "sleep": "A pinch of fine sand, rose petals, or a cricket",
       "sleet_storm_1": "A pinch of dust",
       "sleet_storm_2": "A few drops of water",
@@ -906,6 +924,7 @@
       "suggestion_1": "A snake's tongue",
       "suggestion_2": "A bit of honeycomb or a drop of sweet oil",
       "sunbeam": "A magnifying glass",
+      "symbol": "Mercury, phosphorus, and powdered diamond and opal with a total value of at least 1,000 gp, which the spell consumes",
       "telepathic_bond": "Pieces of eggshell from 2 different kinds of creatures",
       "teleportation_circle": "Rare chalks and inks infused with precious gems with 50gp, which the spell consumes",
       "tiny_hut": "A small crystal bead",
@@ -951,6 +970,7 @@
       "black_tentacles": "and Restrained. Roll 3d6 per turn restrained.",
       "control_water": "for Whirlpool. Roll 2d8 per turn in the vortex.",
       "creation": "Depends on the material you create",
+      "delayed_blast_fireball": "12d6 Fire + 1d6 Fire for every turn it doesn't detonate (up to 10 turns)",
       "dream_damage": "3d6 Psychic if you cause a nightmare",
       "dream_range": "Infinite, if on the same plane of existence as the targeted creature",
       "fire_shield": "Fire with Warm Shield or 2d8 Cold with Cold Shield",
@@ -971,6 +991,8 @@
       "per_ray": "per Ray",
       "per_turn": "per Turn",
       "phantasmal_killer": "4d10 Psychic per turn for the duration (up to 10 turns)",
+      "prismatic_spray": "10d6 of the matching color's damage type or a condition",
+      "regenerate": "4d8 + 15 HP and 1 HP per turn for the duration (600 turns).",
       "sunbeam": "6d8 Radiant and blinded until your next turn",
       "wall_of_ice": "10d6 Cold if formed on a creature. 5d6 Cold if destroyed.",
       "wall_of_thorns": "7d8 Piercing if formed on a creature. 7d8 Slashing while a creature is in the wall.",
@@ -3837,6 +3859,408 @@
           "value_2": "The celestial is friendly to you and your companions for the duration. Roll initiative for the celestial, which has its own turns. It obeys any verbal commands that you issue to it (no action required by you), as long as they don’t violate its alignment. If you don’t issue any commands to the celestial, it defends itself from hostile creatures but otherwise takes no actions.",
           "value_3": "The GM has the celestial’s statistics.",
           "value_4": "When you cast this spell using a 9th level spell slot, you summon a celestial of challenge rating 5 or lower."
+        }
+      },
+      "delayed_blast_fireball": {
+        "name": "Delayed Blast Fireball",
+        "description": {
+          "value_1": "A beam of yellow light flashes from your pointing finger, then condenses to linger at a chosen point within range as a glowing bead for the duration. When the spell ends, either because your concentration is broken or because you decide to end it, the bead blossoms with a low roar into an explosion of flame that spreads around corners. Each creature in a 4 square radius sphere centered on that point must make a Dexterity saving throw. A creature takes fire damage equal to the total accumulated damage on a failed save, or half as much damage on a successful one.",
+          "value_2": "The spell’s base damage is 12d6. If at the end of your turn the bead has not yet detonated, the damage increases by 1d6.",
+          "value_3": "If the glowing bead is touched before the interval has expired, the creature touching it must make a Dexterity saving throw. On a failed save, the spell ends immediately, causing the bead to erupt in flame. On a successful save, the creature can throw the bead up to 8 squares. When it strikes a creature or a solid object, the spell ends, and the bead explodes.",
+          "value_4": "The fire damages objects in the area and ignites flammable objects that aren’t being worn or carried.",
+          "value_5": "When you cast this spell using a spell slot of 8th level or higher, the base damage increases by 1d6 for each slot level above 7th."
+        }
+      },
+      "divine_word": {
+        "name": "Divine Word",
+        "description": {
+          "value_1": "You utter a divine word, imbued with the power that shaped the world at the dawn of creation. Choose any number of creatures you can see within range. Each creature that can hear you must make a Charisma saving throw. On a failed save, a creature suffers an effect based on its current hit points.",
+          "value_2": "Regardless of its current hit points, a celestial, an elemental, a fey, or a fiend that fails its save is forced back to its plane of origin (if it isn’t there already) and can’t return to your current plane for 24 hours by any means short of a Wish spell."
+        },
+        "description_list": {
+          "value_1": {
+            "bold": "50 hit points or fewer",
+            "values": {
+              "value_1": ": Deafened for 1 minute"
+            }
+          },
+          "value_2": {
+            "bold": "40 hit points or fewer",
+            "values": {
+              "value_1": ": Deafened and blinded for 10 minutes"
+            }
+          },
+          "value_3": {
+            "bold": "30 hit points or fewer",
+            "values": {
+              "value_1": ": Deafened, blinded, and stunned for 1 hour"
+            }
+          },
+          "value_4": {
+            "bold": "20 hit points or fewer",
+            "values": {
+              "value_1": ": Killed instantly."
+            }
+          }
+        }
+      },
+      "etherealness": {
+        "name": "Etherealness",
+        "description": {
+          "value_1": "You step into the border regions of the Ethereal Plane, in the area where it overlaps with your current plane. You remain in the Border Ethereal for the duration or until you use your action to dismiss the spell. During this time, you can move in any direction. If you move up or down, every square of movement costs an extra square. You can see and hear the plane you originated from, but everything there looks gray, and you can’t see anything more than 12 squares away.",
+          "value_2": "While on the Ethereal Plane, you can only affect and be affected by other creatures on that plane. Creatures that aren’t on the Ethereal Plane can’t perceive you and can’t interact with you, unless a special ability or magic has given them the ability to do so.",
+          "value_3": "You ignore all objects and effects that aren’t on the Ethereal Plane, allowing you to move through objects you perceive on the plane you originated from.",
+          "value_4": "When the spell ends, you immediately return to the plane you originated from in the spot you currently occupy. If you occupy the same spot as a solid object or creature when this happens, you are immediately shunted to the nearest unoccupied space that you can occupy and take force damage equal to 2x the number of feet/meters you are moved.",
+          "value_5": "This spell has no effect if you cast it while you are on the Ethereal Plane or a plane that doesn’t border it, such as one of the Outer Planes.",
+          "value_6": "When you cast this spell using a spell slot of 8th level or higher, you can target up to 3 willing creatures (including you) for each slot level above 7th. The creatures must be within 2 squares of you when you cast the spell."
+        }
+      },
+      "finger_of_death": {
+        "name": "Finger of Death",
+        "description": {
+          "value_1": "You send negative energy coursing through a creature that you can see within range, causing it searing pain. The target must make a Constitution saving throw. It takes 7d8 + 30 necrotic damage on a failed save, or half as much damage on a successful one.",
+          "value_2": "A humanoid killed by this spell rises at the start of your next turn as a zombie that is permanently under your command, following your verbal orders to the best of its ability."
+        }
+      },
+      "fire_storm": {
+        "name": "Fire Storm",
+        "description": {
+          "value_1": "A storm made up of sheets of roaring flame appears in a location you choose within range. The area of the storm consists of up to ten 2 square cubes, which you can arrange as you wish. Each cube must have at least 1 face adjacent to the face of another cube.",
+          "value_2": "Each creature in the area must make a Dexterity saving throw. It takes 7d10 fire damage on a failed save, or half as much damage on a successful one.",
+          "value_3": "The fire damages objects in the area and ignites flammable objects that aren’t being worn or carried. If you choose, plant life in the area is unaffected by this spell."
+        }
+      },
+      "forcecage": {
+        "name": "Forcecage",
+        "description": {
+          "value_1": "An immobile, invisible, cube-shaped prison composed of magical force springs into existence around an area you choose within range. The prison can be a cage or a solid box, as you choose.",
+          "value_2": "A prison in the shape of a cage can be up to 4 squares on a side and is made from 1/2 inch or 1 centimeter diameter bars spaced 1/2 inch or 1 centimeter apart.",
+          "value_3": "A prison in the shape of a box can be up to 2 squares on a side, creating a solid barrier that prevents any matter from passing through it and blocking any spells cast into or out from the area.",
+          "value_4": "When you cast the spell, any creature that is completely inside the cage’s area is trapped. Creatures only partially within the area, or those too large to fit inside the area, are pushed away from the center of the area until they are completely outside the area.",
+          "value_5": "A creature inside the cage can’t leave it by nonmagical means. If the creature tries to use teleportation or interplanar travel to leave the cage, it must first make a Charisma saving throw. On a success, the creature can use that magic to exit the cage. On a failure, the creature can’t exit the cage and wastes the use of the spell or effect. The cage also extends into the Ethereal Plane, blocking ethereal travel.",
+          "value_6": "This spell can’t be dispelled by the Dispel Magic spell."
+        }
+      },
+      "magnificent_mansion": {
+        "name": "Magnificent Mansion",
+        "description": {
+          "value_1": "You conjure an extradimensional dwelling in range that lasts for the duration. You choose where its 1 entrance is located. The entrance shimmers faintly and is 1 square wide and 2 squares tall. You and any creature you designate when you cast the spell can enter the extradimensional dwelling as long as the portal remains open.",
+          "value_2": "You can open or close the portal if you are within 6 squares of it. While closed, the portal is invisible.",
+          "value_3": "Beyond the portal is a magnificent foyer with numerous chambers beyond. The atmosphere is clean, fresh, and warm.",
+          "value_4": "You can create any floor plan you like, but the space can’t exceed 50 cubes, each cube being 2 squares on each side. The place is furnished and decorated as you choose. It contains sufficient food to serve a 9 course banquet for up to 100 people. A staff of 100 near-transparent servants attends all who enter. You decide the visual appearance of these servants and their attire. They are completely obedient to your orders. Each servant can perform any task a normal human servant could perform, but they can’t attack or take any action that would directly harm another creature. Thus the servants can fetch things, clean, mend, fold clothes, light fires, serve food, pour wine, and so on. The servants can go anywhere in the mansion but can’t leave it. Furnishings and other objects created by this spell dissipate into smoke if removed from the mansion.",
+          "value_5": "When the spell ends, any creatures inside the extradimensional space are expelled into the open spaces nearest to the entrance."
+        }
+      },
+      "plane_shift": {
+        "name": "Plane Shift",
+        "description": {
+          "value_1": "You and up to 8 willing creatures who link hands in a circle are transported to a different plane of existence. You can specify a target destination in general terms, such as the City of Brass on the Elemental Plane of Fire or the palace of Dispater on the 2nd level of the Nine Hells, and you appear in or near that destination. If you are trying to reach the City of Brass, for example, you might arrive in its Street of Steel, before its Gate of Ashes, or looking at the city from across the Sea of Fire, at the GM’s discretion.",
+          "value_2": "Alternatively, if you know the sigil sequence of a teleportation circle on another plane of existence, this spell can take you to that circle. If the teleportation circle is too small to hold all the creatures you transported, they appear in the closest unoccupied spaces next to the circle.",
+          "value_3": "You can use this spell to banish an unwilling creature to another plane. Choose a creature within your reach and make a melee spell attack against it. On a hit, the creature must make a Charisma saving throw. If the creature fails this save, it is transported to a random location on the plane of existence you specify. A creature so transported must find its own way back to your current plane of existence."
+        }
+      },
+      "prismatic_spray": {
+        "name": "Prismatic Spray",
+        "description": {
+          "value_1": "Eight multicolored rays of light flash from your hand. Each ray is a different color and has a different power and purpose. Each creature in a 12 square cone must make a Dexterity saving throw. For each target, roll 1d8 to determine which color ray affects it."
+        },
+        "description_list": {
+          "value_1": {
+            "bold": "1: Red",
+            "values": {
+              "value_1": ": The target takes 10d6 fire damage on a failed save, or half as much damage on a successful one."
+            }
+          },
+          "value_2": {
+            "bold": "2: Orange",
+            "values": {
+              "value_1": ": The target takes 10d6 acid damage on a failed save, or half as much damage on a successful one."
+            }
+          },
+          "value_3": {
+            "bold": "3: Yellow",
+            "values": {
+              "value_1": ": The target takes 10d6 lightning damage on a failed save, or half as much damage on a successful one."
+            }
+          },
+          "value_4": {
+            "bold": "4: Green",
+            "values": {
+              "value_1": ": The target takes 10d6 poison damage on a failed save, or half as much damage on a successful one."
+            }
+          },
+          "value_5": {
+            "bold": "5: Blue",
+            "values": {
+              "value_1": ": The target takes 10d6 cold damage on a failed save, or half as much damage on a successful one."
+            }
+          },
+          "value_6": {
+            "bold": "6: Indigo",
+            "values": {
+              "value_1": ": On a failed save, the target is restrained. It must then make a Constitution saving throw at the end of each of its turns. If it successfully saves 3 times, the spell ends. If it fails its save 3 times, it permanently turns to stone and is subjected to the petrified condition. The successes and failures don’t need to be consecutive; keep track of both until the target collects 3 of a kind."
+            }
+          },
+          "value_7": {
+            "bold": "7: Violet",
+            "values": {
+              "value_1": ": On a failed save, the target is blinded. It must then make a Wisdom saving throw at the start of your next turn. A successful save ends the blindness. If it fails that save, the creature is transported to another plane of existence of the GM’s choosing and is no longer blinded. (Typically, a creature that is on a plane that isn’t its home plane is banished home, while other creatures are usually cast into the Astral or Ethereal planes.)"
+            }
+          },
+          "value_8": {
+            "bold": "8: Special",
+            "values": {
+              "value_1": ": The target is struck by 2 rays. Roll 2 more times and add those ray's effects."
+            }
+          }
+        }
+      },
+      "project_image": {
+        "name": "Project Image",
+        "description": {
+          "value_1": "You create an illusory copy of yourself that lasts for the duration. The copy can appear at any location within range that you have seen before, regardless of intervening obstacles. The illusion looks and sounds like you but is intangible.",
+          "value_2": "You can use your action to move this illusion up to 2x your speed, and make it gesture, speak, and behave in whatever way you choose. It mimics your mannerisms perfectly.",
+          "value_3": "You can see through its eyes and hear through its ears as if you were in its space. On your turn as a bonus action, you can switch from using its senses to using your own, or back again. While you are using its senses, you are blinded and deafened in regard to your own surroundings.",
+          "value_4": "Physical interaction with the image reveals it to be an illusion, because things can pass through it. A creature that uses its action to examine the image can determine that it is an illusion with a successful Intelligence (Investigation) check against your spell save DC. If a creature discerns the illusion for what it is, the creature can see through the image, and any noise it makes sounds hollow to the creature."
+        }
+      },
+      "regenerate": {
+        "name": "Regenerate",
+        "description": {
+          "value_1": "You touch a creature and stimulate its natural healing ability. The target regains 4d8 + 15 hit points. For the duration of the spell, the target regains 1 hit point at the start of each of its turns (10 hit points each minute).",
+          "value_2": "The target’s severed body members (fingers, legs, tails, and so on), if any, are restored after 2 minutes. If you have the severed part and hold it to the stump, the spell instantaneously causes the limb to knit to the stump."
+        }
+      },
+      "resurrection": {
+        "name": "Resurrection",
+        "description": {
+          "value_1": "You touch a dead creature that has been dead for no more than a century, that didn’t die of old age, and that isn’t undead. If its soul is free and willing, the target returns to life with all its hit points.",
+          "value_2": "This spell neutralizes any poisons and cures normal diseases afflicting the creature when it died. It doesn’t, however, remove magical diseases, curses, and the like; if such effects aren’t removed prior to casting the spell, they afflict the target on its return to life.",
+          "value_3": "This spell closes all mortal wounds and restores any missing body parts.",
+          "value_4": "Coming back from the dead is an ordeal. The target takes a -4 penalty to all attack rolls, saving throws, and ability checks. Every time the target finishes a long rest, the penalty is reduced by 1 until it disappears.",
+          "value_5": "Casting this spell to restore life to a creature that has been dead for 1 year or longer taxes you greatly. Until you finish a long rest, you can’t cast spells again, and you have disadvantage on all attack rolls, ability checks, and saving throws."
+        }
+      },
+      "reverse_gravity": {
+        "name": "Reverse Gravity",
+        "description": {
+          "value_1": "This spell reverses gravity in a 10 square radius, 20 square high cylinder centered on a point within range. All creatures and objects that aren’t somehow anchored to the ground in the area fall upward and reach the top of the area when you cast this spell. A creature can make a Dexterity saving throw to grab onto a fixed object it can reach, thus avoiding the fall.",
+          "value_2": "If some solid object (such as a ceiling) is encountered in this fall, falling objects and creatures strike it just as they would during a normal downward fall. If an object or creature reaches the top of the area without striking anything, it remains there, oscillating slightly, for the duration.",
+          "value_3": "At the end of the duration, affected objects and creatures fall back down."
+        }
+      },
+      "sequester": {
+        "name": "Sequester",
+        "description": {
+          "value_1": "By means of this spell, a willing creature or an object can be hidden away, safe from detection for the duration. When you cast the spell and touch the target, it becomes invisible and can’t be targeted by divination spells or perceived through scrying sensors created by divination spells.",
+          "value_2": "If the target is a creature, it falls into a state of suspended animation. Time ceases to flow for it, and it doesn’t grow older.",
+          "value_3": "You can set a condition for the spell to end early. The condition can be anything you choose, but it must occur or be visible within 1 mile or 1.5 kilometers of the target. Examples include \"after 1,000 years\" or \"when the tarrasque awakens.\" This spell also ends if the target takes any damage."
+        }
+      },
+      "simulacrum": {
+        "name": "Simulacrum",
+        "description": {
+          "value_1": "You shape an illusory duplicate of 1 beast or humanoid that is within range for the entire casting time of the spell. The duplicate is a creature, partially real and formed from ice or snow, and it can take actions and otherwise be affected as a normal creature. It appears to be the same as the original, but it has 1/2 the creature’s hit point maximum and is formed without any equipment. Otherwise, the illusion uses all the statistics of the creature it duplicates.",
+          "value_2": "The simulacrum is friendly to you and creatures you designate. It obeys your spoken commands, moving and acting in accordance with your wishes and acting on your turn in combat. The simulacrum lacks the ability to learn or become more powerful, so it never increases its level or other abilities, nor can it regain expended spell slots.",
+          "value_3": "If the simulacrum is damaged, you can repair it in an alchemical laboratory, using rare herbs and minerals worth 100gp per hit point it regains. The simulacrum lasts until it drops to 0 hit points, at which point it reverts to snow and melts instantly.",
+          "value_4": "If you cast this spell again, any currently active duplicates you created with this spell are instantly destroyed."
+        }
+      },
+      "symbol": {
+        "name": "Symbol",
+        "description": {
+          "value_1": "When you cast this spell, you inscribe a harmful glyph either on a surface (such as a section of floor, a wall, or a table) or within an object that can be closed to conceal the glyph (such as a book, a scroll, or a treasure chest).",
+          "value_2": "If you choose a surface, the glyph can cover an area of the surface no larger than 2 squares in diameter.",
+          "value_3": "If you choose an object, that object must remain in its place; if the object is moved more than 2 squares from where you cast this spell, the glyph is broken, and the spell ends without being triggered.",
+          "value_4": "The glyph is nearly invisible, requiring an Intelligence (Investigation) check against your spell save DC to find it.",
+          "value_5": "You decide what triggers the glyph when you cast the spell. For glyphs inscribed on a surface, the most typical triggers include touching or stepping on the glyph, removing another object covering it, approaching within a certain distance of it, or manipulating the object that holds it. For glyphs inscribed within an object, the most common triggers are opening the object, approaching within a certain distance of it, or seeing or reading the glyph.",
+          "value_6": "You can further refine the trigger so the spell is activated only under certain circumstances or according to a creature’s physical characteristics (such as height or weight), or physical kind (for example, the ward could be set to affect hags or shapechangers). You can also specify creatures that don’t trigger the glyph, such as those who say a certain password.",
+          "value_7": "When you inscribe the glyph, choose 1 of the options below for its effect. Once triggered, the glyph glows, filling a 12 square radius sphere with dim light for 10 minutes, after which time the spell ends. Each creature in the sphere when the glyph activates is targeted by its effect, as is a creature that enters the sphere for the first time on a turn or ends its turn there."
+        },
+        "description_list": {
+          "value_1": {
+            "bold": "Death",
+            "values": {
+              "value_1": ": Each target must make a Constitution saving throw, taking 10d10 necrotic damage on a failed save, or half as much damage on a successful save."
+            }
+          },
+          "value_2": {
+            "bold": "Discord",
+            "values": {
+              "value_1": ": Each target must make a Constitution saving throw. On a failed save, a target bickers and argues with other creatures for 1 minute. During this time, it is incapable of meaningful communication and has disadvantage on attack rolls and ability checks."
+            }
+          },
+          "value_3": {
+            "bold": "Fear",
+            "values": {
+              "value_1": ": Each target must make a Wisdom saving throw and becomes frightened for 1 minute on a failed save. While frightened, the target drops whatever it is holding and must move at least 6 squares away from the glyph on each of its turns, if able."
+            }
+          },
+          "value_4": {
+            "bold": "Hopelessness",
+            "values": {
+              "value_1": ": Each target must make a Charisma saving throw. On a failed save, the target is overwhelmed with despair for 1 minute. During this time, it can’t attack or target any creature with harmful abilities, spells, or other magical effects."
+            }
+          },
+          "value_5": {
+            "bold": "Insanity",
+            "values": {
+              "value_1": ": Each target must make an Intelligence saving throw. On a failed save, the target is driven insane for 1 minute. An insane creature can’t take actions, can’t understand what other creatures say, can’t read, and speaks only in gibberish. The GM controls its movement, which is erratic."
+            }
+          },
+          "value_6": {
+            "bold": "Pain",
+            "values": {
+              "value_1": ": Each target must make a Constitution saving throw and becomes incapacitated with excruciating pain for 1 minute on a failed save."
+            }
+          },
+          "value_7": {
+            "bold": "Sleep",
+            "values": {
+              "value_1": ": Each target must make a Wisdom saving throw and falls unconscious for 10 minutes on a failed save. A creature awakens if it takes damage or if someone uses an action to shake or slap it awake."
+            }
+          },
+          "value_8": {
+            "bold": "Stunning",
+            "values": {
+              "value_1": ": Each target must make a Wisdom saving throw and becomes stunned for 1 minute on a failed save."
+            }
+          }
+        }
+      },
+      "teleport": {
+        "name": "Teleport",
+        "description": {
+          "value_1": "This spell instantly transports you and up to 8 willing creatures of your choice that you can see within range, or a single object that you can see within range, to a destination you select. If you target an object, it must be able to fit entirely inside a 2 square cube, and it can’t be held or carried by an unwilling creature.",
+          "value_2": "The destination you choose must be known to you, and it must be on the same plane of existence as you. Your familiarity with the destination determines whether you arrive there successfully. The GM rolls 1d100 and consults the table."
+        },
+        "description_table": {
+          "headers": {
+            "value_1": "Familiarity",
+            "value_2": "Mishap",
+            "value_3": "Similar Area",
+            "value_4": "Off Target",
+            "value_5": "On Target"
+          },
+          "rows": {
+            "row_1": {
+              "value_1": "Permanent Circle",
+              "value_2": "—",
+              "value_3": "—",
+              "value_4": "—",
+              "value_5": "01-100"
+            },
+            "row_2": {
+              "value_1": "Associated Object",
+              "value_2": "—",
+              "value_3": "—",
+              "value_4": "—",
+              "value_5": "01-100"
+            },
+            "row_3": {
+              "value_1": "Very Familiar",
+              "value_2": "01-05",
+              "value_3": "06-13",
+              "value_4": "14-24",
+              "value_5": "25-100"
+            },
+            "row_4": {
+              "value_1": "Seen Casually",
+              "value_2": "01-33",
+              "value_3": "34-43",
+              "value_4": "44-53",
+              "value_5": "54-100"
+            },
+            "row_5": {
+              "value_1": "Viewed Once",
+              "value_2": "01-43",
+              "value_3": "44-53",
+              "value_4": "54-73",
+              "value_5": "74-100"
+            },
+            "row_6": {
+              "value_1": "Description",
+              "value_2": "01-43",
+              "value_3": "44-53",
+              "value_4": "54-73",
+              "value_5": "74-100"
+            },
+            "row_7": {
+              "value_1": "False Destination",
+              "value_2": "01-50",
+              "value_3": "51-100",
+              "value_4": "—",
+              "value_5": "—"
+            }
+          }
+        },
+        "description_list": {
+          "value_1": {
+            "bold": "Permanent Circle",
+            "values": {
+              "value_1": ": A permanent teleportation circle whose sigil sequence you know."
+            }
+          },
+          "value_2": {
+            "bold": "Associated Object",
+            "values": {
+              "value_1": ": You possess an object taken from the desired destination within the last 6 months, such as a book from a wizard‘s library, bed linen from a royal suite, or a chunk of marble from a lich’s secret tomb."
+            }
+          },
+          "value_3": {
+            "bold": "Very Familiar",
+            "values": {
+              "value_1": ": A place you have been very often, a place you have carefully studied, or a place you can see when you cast the spell."
+            }
+          },
+          "value_4": {
+            "bold": "Seen Casually",
+            "values": {
+              "value_1": ": Someplace you have seen more than once but with which you aren’t very familiar."
+            }
+          },
+          "value_5": {
+            "bold": "Viewed Once",
+            "values": {
+              "value_1": ": A place you have seen once, possibly using magic."
+            }
+          },
+          "value_6": {
+            "bold": "Description",
+            "values": {
+              "value_1": ": A place whose location and appearance you know through someone else’s description, perhaps from a map."
+            }
+          },
+          "value_7": {
+            "bold": "False Destination",
+            "values": {
+              "value_1": ": A place that doesn’t exist. Perhaps you tried to scry an enemy’s sanctum but instead viewed an illusion, or you are attempting to teleport to a familiar location that no longer exists."
+            }
+          },
+          "value_8": {
+            "bold": "On Target",
+            "values": {
+              "value_1": ": You and your group (or the target object) appear where you want to."
+            }
+          },
+          "value_9": {
+            "bold": "Off Target",
+            "values": {
+              "value_1": ": You and your group (or the target object) appear a random distance away from the destination in a random direction. Distance off target is 1d10 by 1d10 percent of the distance that was to be traveled. For example, if you tried to travel 120 miles or 193 kilometers, landed off target, and rolled a 5 and 3 on the two d10s, then you would be off target by 15%, or 18 miles or 29 kilometers. The GM determines the direction off target randomly by rolling 1d8 and designating 1 as north, 2 as northeast, 3 as east, and so on around the points of the compass. If you were teleporting to a coastal city and wound up 18 miles or 29 kilometers out at sea, you could be in trouble."
+            }
+          },
+          "value_10": {
+            "bold": "Similar Area",
+            "values": {
+              "value_1": ": You and your group (or the target object) wind up in a different area that’s visually or thematically similar to the target area. If you are heading for your home laboratory, for example, you might wind up in another wizard‘s laboratory or in an alchemical supply shop that has many of the same tools and implements as your laboratory. Generally, you appear in the closest similar place, but since the spell has no range limit, you could conceivably wind up anywhere on the plane."
+            }
+          },
+          "value_11": {
+            "bold": "Mishap",
+            "values": {
+              "value_1": ": The spell’s unpredictable magic results in a difficult journey. Each teleporting creature (or the target object) takes 3d10 force damage, and the GM rerolls on the table to see where you wind up (multiple mishaps can occur, dealing damage each time)."
+            }
+          }
         }
       }
     },
