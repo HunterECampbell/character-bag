@@ -842,7 +842,7 @@
       "hideous_laughter_2": "A feather waved in the air",
       "hold_monster": "A small, straight piece of iron",
       "hold_person": "A small, straight piece of iron",
-      "holy_aura": "A tiny reliquary worth at least 1,000gp containing a sacred relic, such as a scrap of cloth from a saint’s robe or a piece of parchment from a religious text",
+      "holy_aura": "A tiny reliquary worth at least 1,000gp containing a sacred relic, such as a scrap of cloth from a saint's robe or a piece of parchment from a religious text",
       "hypnotic_pattern": "A glowing stick of incense or a crystal vial filled with phosphorescent material",
       "ice_storm_1": "A pinch of dust",
       "ice_storm_2": "A few drops of water",
@@ -876,7 +876,7 @@
       "magnificent_mansion_3": "A tiny silver spoon",
       "magnificent_mansion_4": "Each item must be worth at least 5gp",
       "major_image": "A bit of fleece",
-      "mass_suggestion_1": "A snake’s tongue",
+      "mass_suggestion_1": "A snake's tongue",
       "mass_suggestion_2": "A bit of honeycomb or a drop of sweet oil",
       "mending": "2 lodestones",
       "message": "A short piece of copper wire",
@@ -927,7 +927,7 @@
       "shillelagh_3": "A club or quarterstaff",
       "silent_image": "A bit of fleece",
       "simulacrum_1": "Snow or ice in quantities sufficient to make a life-size copy of the duplicated creature",
-      "simulacrum_2": "Some hair, fingernail clippings, or other piece of that creature’s body placed inside the snow or ice",
+      "simulacrum_2": "Some hair, fingernail clippings, or other piece of that creature's body placed inside the snow or ice",
       "simulacrum_3": "Powdered ruby worth 1,500gp, sprinkled over the duplicate and consumed by the spell",
       "sleep": "A pinch of fine sand, rose petals, or a cricket",
       "sleet_storm_1": "A pinch of dust",
@@ -946,7 +946,7 @@
       "sunbeam": "A magnifying glass",
       "sunburst_1": "Fire",
       "sunburst_2": "A piece of sunstone",
-      "symbol": "Mercury, phosphorus, and powdered diamond and opal with a total value of at least 1,000 gp, which the spell consumes",
+      "symbol": "Mercury, phosphorus, and powdered diamond and opal with a total value of at least 1,000gp, which the spell consumes",
       "telepathic_bond": "Pieces of eggshell from 2 different kinds of creatures",
       "teleportation_circle": "Rare chalks and inks infused with precious gems with 50gp, which the spell consumes",
       "tiny_hut": "A small crystal bead",
@@ -3749,8 +3749,8 @@
         "name": "Harm",
         "description": {
           "value_1": "You unleash a virulent disease on a creature that you can see within range. The target must make a Constitution saving throw. On a failed save, it takes 14d6 necrotic damage, or half as much damage on a successful save.",
-          "value_2": "The damage can’t reduce the target’s hit points below 1.",
-          "value_3": "If the target fails the saving throw, its hit point maximum is reduced for 1 hour by an amount equal to the necrotic damage it took. Any effect that removes a disease allows a creature’s hit point maximum to return to normal before that time passes."
+          "value_2": "The damage can't reduce the target's hit points below 1.",
+          "value_3": "If the target fails the saving throw, its hit point maximum is reduced for 1 hour by an amount equal to the necrotic damage it took. Any effect that removes a disease allows a creature's hit point maximum to return to normal before that time passes."
         }
       },
       "heal": {
@@ -3765,7 +3765,7 @@
       "heroes_feast": {
         "name": "Heroes' Feast",
         "description": {
-          "value_1": "You bring forth a great feast, including magnificent food and drink. The feast takes 1 hour to consume and disappears at the end of that time, and the beneficial effects don’t set in until this hour is over.",
+          "value_1": "You bring forth a great feast, including magnificent food and drink. The feast takes 1 hour to consume and disappears at the end of that time, and the beneficial effects don't set in until this hour is over.",
           "value_2": "Up to 12 other creatures can partake of the feast.",
           "value_3": "A creature that partakes of the feast gains several benefits. The creature is cured of all diseases and poisons, becomes immune to poison and being frightened, and makes all Wisdom saving throws with advantage. Its hit point maximum also increases by 2d10, and it gains the same number of hit points. These benefits last for 24 hours."
         }
@@ -3774,28 +3774,28 @@
         "name": "Instant Summons",
         "description": {
           "value_1": "You touch an object weighing 10 pounds or 4.5 kilos or less whose longest dimension is 6 feet or 2 meters or less. The spell leaves an invisible mark on its surface and invisibly inscribes the name of the item on the sapphire you use as the material component. Each time you cast this spell, you must use a different sapphire.",
-          "value_2": "At any time thereafter, you can use your action to speak the item’s name and crush the sapphire. The item instantly appears in your hand regardless of physical or planar distances, and the spell ends.",
-          "value_3": "If another creature is holding or carrying the item, crushing the sapphire doesn’t transport the item to you, but instead you learn who the creature possessing the object is and roughly where that creature is located at that moment.",
-          "value_4": "The Dispel Magic spell or a similar effect successfully applied to the sapphire ends this spell’s effect."
+          "value_2": "At any time thereafter, you can use your action to speak the item's name and crush the sapphire. The item instantly appears in your hand regardless of physical or planar distances, and the spell ends.",
+          "value_3": "If another creature is holding or carrying the item, crushing the sapphire doesn't transport the item to you, but instead you learn who the creature possessing the object is and roughly where that creature is located at that moment.",
+          "value_4": "The Dispel Magic spell or a similar effect successfully applied to the sapphire ends this spell's effect."
         }
       },
       "magic_jar": {
         "name": "Magic Jar",
         "description": {
-          "value_1": "Your body falls into a catatonic state as your soul leaves it and enters the container you used for the spell’s material component. While your soul inhabits the container, you are aware of your surroundings as if you were in the container’s space. You can’t move or use reactions. The only action you can take is to project your soul up to 20 squares out of the container, either returning to your living body (and ending the spell) or attempting to possess a humanoids body.",
-          "value_2": "You can attempt to possess any humanoid within 20 squares of you that you can see (creatures warded by a Protection from Evil and Good or Magic Circle spell can’t be possessed). The target must make a Charisma saving throw. On a failure, your soul moves into the target’s body, and the target’s soul becomes trapped in the container. On a success, the target resists your efforts to possess it, and you can’t attempt to possess it again for 24 hours.",
-          "value_3": "Once you possess a creature’s body, you control it. Your game statistics are replaced by the statistics of the creature, though you retain your alignment and your Intelligence, Wisdom, and Charisma scores. You retain the benefit of your own class features. If the target has any class levels, you can’t use any of its class features. Meanwhile, the possessed creature’s soul can perceive from the container using its own senses, but it can’t move or take actions at all.",
-          "value_4": "While possessing a body, you can use your action to return from the host body to the container if it is within 20 squares of you, returning the host creature’s soul to its body. If the host body dies while you’re in it, the creature dies, and you must make a Charisma saving throw against your own spellcasting DC. On a success, you return to the container if it is within 20 squares of you. Otherwise, you die.",
-          "value_5": "If the container is destroyed or the spell ends, your soul immediately returns to your body. If your body is more than 20 squares away from you or if your body is dead when you attempt to return to it, you die. If another creature’s soul is in the container when it is destroyed, the creature’s soul returns to its body if the body is alive and within 20 squares. Otherwise, that creature dies.",
+          "value_1": "Your body falls into a catatonic state as your soul leaves it and enters the container you used for the spell's material component. While your soul inhabits the container, you are aware of your surroundings as if you were in the container's space. You can't move or use reactions. The only action you can take is to project your soul up to 20 squares out of the container, either returning to your living body (and ending the spell) or attempting to possess a humanoids body.",
+          "value_2": "You can attempt to possess any humanoid within 20 squares of you that you can see (creatures warded by a Protection from Evil and Good or Magic Circle spell can't be possessed). The target must make a Charisma saving throw. On a failure, your soul moves into the target's body, and the target's soul becomes trapped in the container. On a success, the target resists your efforts to possess it, and you can't attempt to possess it again for 24 hours.",
+          "value_3": "Once you possess a creature's body, you control it. Your game statistics are replaced by the statistics of the creature, though you retain your alignment and your Intelligence, Wisdom, and Charisma scores. You retain the benefit of your own class features. If the target has any class levels, you can't use any of its class features. Meanwhile, the possessed creature's soul can perceive from the container using its own senses, but it can't move or take actions at all.",
+          "value_4": "While possessing a body, you can use your action to return from the host body to the container if it is within 20 squares of you, returning the host creature's soul to its body. If the host body dies while you're in it, the creature dies, and you must make a Charisma saving throw against your own spellcasting DC. On a success, you return to the container if it is within 20 squares of you. Otherwise, you die.",
+          "value_5": "If the container is destroyed or the spell ends, your soul immediately returns to your body. If your body is more than 20 squares away from you or if your body is dead when you attempt to return to it, you die. If another creature's soul is in the container when it is destroyed, the creature's soul returns to its body if the body is alive and within 20 squares. Otherwise, that creature dies.",
           "value_6": "When the spell ends, the container is destroyed."
         }
       },
       "mass_suggestion": {
         "name": "Mass Suggestion",
         "description": {
-          "value_1": "You suggest a course of activity (limited to a sentence or two) and magically influence up to 12 creatures of your choice that you can see within range and that can hear and understand you. Creatures that can’t be charmed are immune to this effect. The suggestion must be worded in such a manner as to make the course of action sound reasonable. Asking the creature to stab itself, throw itself onto a spear, immolate itself, or do some other obviously harmful act automatically negates the effect of the spell.",
+          "value_1": "You suggest a course of activity (limited to a sentence or two) and magically influence up to 12 creatures of your choice that you can see within range and that can hear and understand you. Creatures that can't be charmed are immune to this effect. The suggestion must be worded in such a manner as to make the course of action sound reasonable. Asking the creature to stab itself, throw itself onto a spear, immolate itself, or do some other obviously harmful act automatically negates the effect of the spell.",
           "value_2": "Each target must make a Wisdom saving throw. On a failed save, it pursues the course of action you described to the best of its ability. The suggested course of action can continue for the entire duration. If the suggested activity can be completed in a shorter time, the spell ends when the subject finishes what it was asked to do.",
-          "value_3": "You can also specify conditions that will trigger a special activity during the duration. For example, you might suggest that a group of soldiers give all their money to the first beggar they meet. If the condition isn’t met before the spell ends, the activity isn’t performed.",
+          "value_3": "You can also specify conditions that will trigger a special activity during the duration. For example, you might suggest that a group of soldiers give all their money to the first beggar they meet. If the condition isn't met before the spell ends, the activity isn't performed.",
           "value_4": "If you or any of your companions damage a creature affected by this spell, the spell ends for that creature.",
           "value_5": "When you cast this spell using a 7th level spell slot, the duration is 10 days. When you use an 8th level spell slot, the duration is 30 days. When you use a 9th level spell slot, the duration is a year and a day."
         }
@@ -3803,22 +3803,22 @@
       "move_earth": {
         "name": "Move Earth",
         "description": {
-          "value_1": "Choose an area of terrain no larger than 8 squares on a side within range. You can reshape dirt, sand, or clay in the area in any manner you choose for the duration. You can raise or lower the area’s elevation, create or fill in a trench, erect or flatten a wall, or form a pillar. The extent of any such changes can’t exceed 1/2 the area’s largest dimension. So, if you affect an 8 squares square, you can create a pillar up to 4 squares high, raise or lower the square’s elevation by up to 4 squares, dig a trench up to 4 squares deep, and so on.",
+          "value_1": "Choose an area of terrain no larger than 8 squares on a side within range. You can reshape dirt, sand, or clay in the area in any manner you choose for the duration. You can raise or lower the area's elevation, create or fill in a trench, erect or flatten a wall, or form a pillar. The extent of any such changes can't exceed 1/2 the area's largest dimension. So, if you affect an 8 squares square, you can create a pillar up to 4 squares high, raise or lower the square's elevation by up to 4 squares, dig a trench up to 4 squares deep, and so on.",
           "value_2": "It takes 10 minutes for these changes to complete. At the end of every 10 minutes you spend concentrating on the spell, you can choose a new area of terrain to affect.",
-          "value_3": "Because the terrain’s transformation occurs slowly, creatures in the area can’t usually be trapped or injured by the ground’s movement.",
-          "value_4": "This spell can’t manipulate natural stone or stone construction. Rocks and structures shift to accommodate the new terrain. If the way you shape the terrain would make a structure unstable, it might collapse. Similarly, this spell doesn’t directly affect plant growth. The moved earth carries any plants along with it."
+          "value_3": "Because the terrain's transformation occurs slowly, creatures in the area can't usually be trapped or injured by the ground's movement.",
+          "value_4": "This spell can't manipulate natural stone or stone construction. Rocks and structures shift to accommodate the new terrain. If the way you shape the terrain would make a structure unstable, it might collapse. Similarly, this spell doesn't directly affect plant growth. The moved earth carries any plants along with it."
         }
       },
       "planar_ally": {
         "name": "Planar Ally",
         "description": {
-          "value_1": "You beseech an otherworldly entity for aid. The being must be known to you: a god, a primordial, a demon prince, or some other being of cosmic power. That entity sends a celestial, an elemental, or a fiend loyal to it to aid you, making the creature appear in an unoccupied space within range. If you know a specific creature’s name, you can speak that name when you cast this spell to request that creature, though you might get a different creature anyway (GM’s choice).",
-          "value_2": "When the creature appears, it is under no compulsion to behave in any particular way. You can ask the creature to perform a service in exchange for payment, but it isn’t obliged to do so. The requested task could range from simple (fly us across the chasm, or help us fight a battle) to complex (spy on our enemies, or protect us during our foray into the dungeon). You must be able to communicate with the creature to bargain for its services.",
+          "value_1": "You beseech an otherworldly entity for aid. The being must be known to you: a god, a primordial, a demon prince, or some other being of cosmic power. That entity sends a celestial, an elemental, or a fiend loyal to it to aid you, making the creature appear in an unoccupied space within range. If you know a specific creature's name, you can speak that name when you cast this spell to request that creature, though you might get a different creature anyway (GM's choice).",
+          "value_2": "When the creature appears, it is under no compulsion to behave in any particular way. You can ask the creature to perform a service in exchange for payment, but it isn't obliged to do so. The requested task could range from simple (fly us across the chasm, or help us fight a battle) to complex (spy on our enemies, or protect us during our foray into the dungeon). You must be able to communicate with the creature to bargain for its services.",
           "value_3": "Payment can take a variety of forms. A celestial might require a sizable donation of gold or magic items to an allied temple, while a fiend might demand a living sacrifice or a gift of treasure. Some creatures might exchange their service for a quest undertaken by you.",
-          "value_4": "As a rule of thumb, a task that can be measured in minutes requires a payment worth 100gp per minute. A task measured in hours requires 1,000gp per hour. And a task measured in days (up to 10 days) requires 10,000gp per day. The GM can adjust these payments based on the circumstances under which you cast the spell. If the task is aligned with the creature’s ethos, the payment might be halved or even waived. Nonhazardous tasks typically require only 1/2 the suggested payment, while especially dangerous tasks might require a greater gift.",
+          "value_4": "As a rule of thumb, a task that can be measured in minutes requires a payment worth 100gp per minute. A task measured in hours requires 1,000gp per hour. And a task measured in days (up to 10 days) requires 10,000gp per day. The GM can adjust these payments based on the circumstances under which you cast the spell. If the task is aligned with the creature's ethos, the payment might be halved or even waived. Nonhazardous tasks typically require only 1/2 the suggested payment, while especially dangerous tasks might require a greater gift.",
           "value_5": "Creatures rarely accept tasks that seem suicidal.",
           "value_6": "After the creature completes the task, or when the agreed-upon duration of service expires, the creature returns to its home plane after reporting back to you, if appropriate to the task and if possible.",
-          "value_7": "If you are unable to agree on a price for the creature’s service, the creature immediately returns to its home plane.",
+          "value_7": "If you are unable to agree on a price for the creature's service, the creature immediately returns to its home plane.",
           "value_8": "A creature enlisted to join your group counts as a member of it, receiving a full share of experience points awarded."
         }
       },
@@ -3834,7 +3834,7 @@
       "sunbeam": {
         "name": "Sunbeam",
         "description": {
-          "value_1": "A beam of brilliant light flashes out from your hand in a 1 square wide, 12 square long line. Each creature in the line must make a Constitution saving throw. On a failed save, a creature takes 6d8 radiant damage and is blinded until your next turn. On a successful save, it takes half as much damage and isn’t blinded by this spell. Undead and oozes have disadvantage on this saving throw.",
+          "value_1": "A beam of brilliant light flashes out from your hand in a 1 square wide, 12 square long line. Each creature in the line must make a Constitution saving throw. On a failed save, a creature takes 6d8 radiant damage and is blinded until your next turn. On a successful save, it takes half as much damage and isn't blinded by this spell. Undead and oozes have disadvantage on this saving throw.",
           "value_2": "You can create a new line of radiance as your action on any turn until the spell ends.",
           "value_3": "For the duration, a mote of brilliant radiance shines in your hand. It sheds bright light in a 6 square radius and dim light for an additional 6 squares. This light is sunlight."
         }
@@ -3855,7 +3855,7 @@
         "name": "Wall of Ice",
         "description": {
           "value_1": "You create a wall of ice on a solid surface within range. You can form it into a hemispherical dome or a sphere with a radius of up to 2 squares, or you can shape a flat surface made up of ten 2 square panels. Each panel must be contiguous with another panel. In any form, the wall is 1 foot or 30.5 centimeters thick and lasts for the duration.",
-          "value_2": "If the wall cuts through a creature’s space when it appears, the creature within its area is pushed to 1 side of the wall and must make a Dexterity saving throw. On a failed save, the creature takes 10d6 cold damage, or half as much damage on a successful save.",
+          "value_2": "If the wall cuts through a creature's space when it appears, the creature within its area is pushed to 1 side of the wall and must make a Dexterity saving throw. On a failed save, the creature takes 10d6 cold damage, or half as much damage on a successful save.",
           "value_3": "The wall is an object that can be damaged and thus breached. It has AC 12 and 30 hit points per 2 square section, and it is vulnerable to fire damage. Reducing a 2 square section of wall to 0 hit points destroys it and leaves behind a sheet of frigid air in the space the wall occupied. A creature moving through the sheet of frigid air for the first time on a turn must make a Constitution saving throw. That creature takes 5d6 cold damage on a failed save, or half as much damage on a successful one.",
           "value_4": "When you cast this spell using a spell slot of 7th level or higher, the damage the wall deals when it appears increases by 2d6, and the damage from passing through the sheet of frigid air increases by 1d6, for each slot level above 6th."
         }
@@ -3874,15 +3874,15 @@
         "name": "Wind Walk",
         "description": {
           "value_1": "You and up to 10 willing creatures you can see within range assume a gaseous form for the duration, appearing as wisps of cloud. While in this cloud form, a creature has a flying speed of 60 squares and has resistance to damage from nonmagical weapons. The only actions a creature can take in this form are the Dash action or to revert to its normal form.",
-          "value_2": "Reverting takes 1 minute, during which time a creature is incapacitated and can’t move. Until the spell ends, a creature can revert to cloud form, which also requires the 1 minute transformation.",
-          "value_3": "If a creature is in cloud form and flying when the effect ends, the creature descends 12 squares per round for 1 minute until it lands, which it does safely. If it can’t land after 1 minute, the creature falls the remaining distance."
+          "value_2": "Reverting takes 1 minute, during which time a creature is incapacitated and can't move. Until the spell ends, a creature can revert to cloud form, which also requires the 1 minute transformation.",
+          "value_3": "If a creature is in cloud form and flying when the effect ends, the creature descends 12 squares per round for 1 minute until it lands, which it does safely. If it can't land after 1 minute, the creature falls the remaining distance."
         }
       },
       "word_of_recall": {
         "name": "Word of Recall",
         "description": {
           "value_1": "You and up to 5 willing creatures within 1 square of you instantly teleport to a previously designated sanctuary. You and any creatures that teleport with you appear in the nearest unoccupied space to the spot you designated when you prepared your sanctuary (see below). If you cast this spell without first preparing a sanctuary, the spell has no effect.",
-          "value_2": "You must designate a sanctuary by casting this spell within a location, such as a temple, dedicated to or strongly linked to your deity. If you attempt to cast the spell in this manner in an area that isn’t dedicated to your deity, the spell has no effect."
+          "value_2": "You must designate a sanctuary by casting this spell within a location, such as a temple, dedicated to or strongly linked to your deity. If you attempt to cast the spell in this manner in an area that isn't dedicated to your deity, the spell has no effect."
         }
       }
     },
@@ -3891,8 +3891,8 @@
         "name": "Conjure Celestial",
         "description": {
           "value_1": "You summon a celestial of challenge rating 4 or lower, which appears in an unoccupied space that you can see within range. The celestial disappears when it drops to 0 hit points or when the spell ends.",
-          "value_2": "The celestial is friendly to you and your companions for the duration. Roll initiative for the celestial, which has its own turns. It obeys any verbal commands that you issue to it (no action required by you), as long as they don’t violate its alignment. If you don’t issue any commands to the celestial, it defends itself from hostile creatures but otherwise takes no actions.",
-          "value_3": "The GM has the celestial’s statistics.",
+          "value_2": "The celestial is friendly to you and your companions for the duration. Roll initiative for the celestial, which has its own turns. It obeys any verbal commands that you issue to it (no action required by you), as long as they don't violate its alignment. If you don't issue any commands to the celestial, it defends itself from hostile creatures but otherwise takes no actions.",
+          "value_3": "The GM has the celestial's statistics.",
           "value_4": "When you cast this spell using a 9th level spell slot, you summon a celestial of challenge rating 5 or lower."
         }
       },
@@ -3900,9 +3900,9 @@
         "name": "Delayed Blast Fireball",
         "description": {
           "value_1": "A beam of yellow light flashes from your pointing finger, then condenses to linger at a chosen point within range as a glowing bead for the duration. When the spell ends, either because your concentration is broken or because you decide to end it, the bead blossoms with a low roar into an explosion of flame that spreads around corners. Each creature in a 4 square radius sphere centered on that point must make a Dexterity saving throw. A creature takes fire damage equal to the total accumulated damage on a failed save, or half as much damage on a successful one.",
-          "value_2": "The spell’s base damage is 12d6. If at the end of your turn the bead has not yet detonated, the damage increases by 1d6.",
+          "value_2": "The spell's base damage is 12d6. If at the end of your turn the bead has not yet detonated, the damage increases by 1d6.",
           "value_3": "If the glowing bead is touched before the interval has expired, the creature touching it must make a Dexterity saving throw. On a failed save, the spell ends immediately, causing the bead to erupt in flame. On a successful save, the creature can throw the bead up to 8 squares. When it strikes a creature or a solid object, the spell ends, and the bead explodes.",
-          "value_4": "The fire damages objects in the area and ignites flammable objects that aren’t being worn or carried.",
+          "value_4": "The fire damages objects in the area and ignites flammable objects that aren't being worn or carried.",
           "value_5": "When you cast this spell using a spell slot of 8th level or higher, the base damage increases by 1d6 for each slot level above 7th."
         }
       },
@@ -3910,7 +3910,7 @@
         "name": "Divine Word",
         "description": {
           "value_1": "You utter a divine word, imbued with the power that shaped the world at the dawn of creation. Choose any number of creatures you can see within range. Each creature that can hear you must make a Charisma saving throw. On a failed save, a creature suffers an effect based on its current hit points.",
-          "value_2": "Regardless of its current hit points, a celestial, an elemental, a fey, or a fiend that fails its save is forced back to its plane of origin (if it isn’t there already) and can’t return to your current plane for 24 hours by any means short of a Wish spell."
+          "value_2": "Regardless of its current hit points, a celestial, an elemental, a fey, or a fiend that fails its save is forced back to its plane of origin (if it isn't there already) and can't return to your current plane for 24 hours by any means short of a Wish spell."
         },
         "description_list": {
           "value_1": {
@@ -3942,11 +3942,11 @@
       "etherealness": {
         "name": "Etherealness",
         "description": {
-          "value_1": "You step into the border regions of the Ethereal Plane, in the area where it overlaps with your current plane. You remain in the Border Ethereal for the duration or until you use your action to dismiss the spell. During this time, you can move in any direction. If you move up or down, every square of movement costs an extra square. You can see and hear the plane you originated from, but everything there looks gray, and you can’t see anything more than 12 squares away.",
-          "value_2": "While on the Ethereal Plane, you can only affect and be affected by other creatures on that plane. Creatures that aren’t on the Ethereal Plane can’t perceive you and can’t interact with you, unless a special ability or magic has given them the ability to do so.",
-          "value_3": "You ignore all objects and effects that aren’t on the Ethereal Plane, allowing you to move through objects you perceive on the plane you originated from.",
+          "value_1": "You step into the border regions of the Ethereal Plane, in the area where it overlaps with your current plane. You remain in the Border Ethereal for the duration or until you use your action to dismiss the spell. During this time, you can move in any direction. If you move up or down, every square of movement costs an extra square. You can see and hear the plane you originated from, but everything there looks gray, and you can't see anything more than 12 squares away.",
+          "value_2": "While on the Ethereal Plane, you can only affect and be affected by other creatures on that plane. Creatures that aren't on the Ethereal Plane can't perceive you and can't interact with you, unless a special ability or magic has given them the ability to do so.",
+          "value_3": "You ignore all objects and effects that aren't on the Ethereal Plane, allowing you to move through objects you perceive on the plane you originated from.",
           "value_4": "When the spell ends, you immediately return to the plane you originated from in the spot you currently occupy. If you occupy the same spot as a solid object or creature when this happens, you are immediately shunted to the nearest unoccupied space that you can occupy and take force damage equal to 2x the number of feet/meters you are moved.",
-          "value_5": "This spell has no effect if you cast it while you are on the Ethereal Plane or a plane that doesn’t border it, such as one of the Outer Planes.",
+          "value_5": "This spell has no effect if you cast it while you are on the Ethereal Plane or a plane that doesn't border it, such as one of the Outer Planes.",
           "value_6": "When you cast this spell using a spell slot of 8th level or higher, you can target up to 3 willing creatures (including you) for each slot level above 7th. The creatures must be within 2 squares of you when you cast the spell."
         }
       },
@@ -3962,7 +3962,7 @@
         "description": {
           "value_1": "A storm made up of sheets of roaring flame appears in a location you choose within range. The area of the storm consists of up to ten 2 square cubes, which you can arrange as you wish. Each cube must have at least 1 face adjacent to the face of another cube.",
           "value_2": "Each creature in the area must make a Dexterity saving throw. It takes 7d10 fire damage on a failed save, or half as much damage on a successful one.",
-          "value_3": "The fire damages objects in the area and ignites flammable objects that aren’t being worn or carried. If you choose, plant life in the area is unaffected by this spell."
+          "value_3": "The fire damages objects in the area and ignites flammable objects that aren't being worn or carried. If you choose, plant life in the area is unaffected by this spell."
         }
       },
       "forcecage": {
@@ -3971,9 +3971,9 @@
           "value_1": "An immobile, invisible, cube-shaped prison composed of magical force springs into existence around an area you choose within range. The prison can be a cage or a solid box, as you choose.",
           "value_2": "A prison in the shape of a cage can be up to 4 squares on a side and is made from 1/2 inch or 1 centimeter diameter bars spaced 1/2 inch or 1 centimeter apart.",
           "value_3": "A prison in the shape of a box can be up to 2 squares on a side, creating a solid barrier that prevents any matter from passing through it and blocking any spells cast into or out from the area.",
-          "value_4": "When you cast the spell, any creature that is completely inside the cage’s area is trapped. Creatures only partially within the area, or those too large to fit inside the area, are pushed away from the center of the area until they are completely outside the area.",
-          "value_5": "A creature inside the cage can’t leave it by nonmagical means. If the creature tries to use teleportation or interplanar travel to leave the cage, it must first make a Charisma saving throw. On a success, the creature can use that magic to exit the cage. On a failure, the creature can’t exit the cage and wastes the use of the spell or effect. The cage also extends into the Ethereal Plane, blocking ethereal travel.",
-          "value_6": "This spell can’t be dispelled by the Dispel Magic spell."
+          "value_4": "When you cast the spell, any creature that is completely inside the cage's area is trapped. Creatures only partially within the area, or those too large to fit inside the area, are pushed away from the center of the area until they are completely outside the area.",
+          "value_5": "A creature inside the cage can't leave it by nonmagical means. If the creature tries to use teleportation or interplanar travel to leave the cage, it must first make a Charisma saving throw. On a success, the creature can use that magic to exit the cage. On a failure, the creature can't exit the cage and wastes the use of the spell or effect. The cage also extends into the Ethereal Plane, blocking ethereal travel.",
+          "value_6": "This spell can't be dispelled by the Dispel Magic spell."
         }
       },
       "magnificent_mansion": {
@@ -3982,14 +3982,14 @@
           "value_1": "You conjure an extradimensional dwelling in range that lasts for the duration. You choose where its 1 entrance is located. The entrance shimmers faintly and is 1 square wide and 2 squares tall. You and any creature you designate when you cast the spell can enter the extradimensional dwelling as long as the portal remains open.",
           "value_2": "You can open or close the portal if you are within 6 squares of it. While closed, the portal is invisible.",
           "value_3": "Beyond the portal is a magnificent foyer with numerous chambers beyond. The atmosphere is clean, fresh, and warm.",
-          "value_4": "You can create any floor plan you like, but the space can’t exceed 50 cubes, each cube being 2 squares on each side. The place is furnished and decorated as you choose. It contains sufficient food to serve a 9 course banquet for up to 100 people. A staff of 100 near-transparent servants attends all who enter. You decide the visual appearance of these servants and their attire. They are completely obedient to your orders. Each servant can perform any task a normal human servant could perform, but they can’t attack or take any action that would directly harm another creature. Thus the servants can fetch things, clean, mend, fold clothes, light fires, serve food, pour wine, and so on. The servants can go anywhere in the mansion but can’t leave it. Furnishings and other objects created by this spell dissipate into smoke if removed from the mansion.",
+          "value_4": "You can create any floor plan you like, but the space can't exceed 50 cubes, each cube being 2 squares on each side. The place is furnished and decorated as you choose. It contains sufficient food to serve a 9 course banquet for up to 100 people. A staff of 100 near-transparent servants attends all who enter. You decide the visual appearance of these servants and their attire. They are completely obedient to your orders. Each servant can perform any task a normal human servant could perform, but they can't attack or take any action that would directly harm another creature. Thus the servants can fetch things, clean, mend, fold clothes, light fires, serve food, pour wine, and so on. The servants can go anywhere in the mansion but can't leave it. Furnishings and other objects created by this spell dissipate into smoke if removed from the mansion.",
           "value_5": "When the spell ends, any creatures inside the extradimensional space are expelled into the open spaces nearest to the entrance."
         }
       },
       "plane_shift": {
         "name": "Plane Shift",
         "description": {
-          "value_1": "You and up to 8 willing creatures who link hands in a circle are transported to a different plane of existence. You can specify a target destination in general terms, such as the City of Brass on the Elemental Plane of Fire or the palace of Dispater on the 2nd level of the Nine Hells, and you appear in or near that destination. If you are trying to reach the City of Brass, for example, you might arrive in its Street of Steel, before its Gate of Ashes, or looking at the city from across the Sea of Fire, at the GM’s discretion.",
+          "value_1": "You and up to 8 willing creatures who link hands in a circle are transported to a different plane of existence. You can specify a target destination in general terms, such as the City of Brass on the Elemental Plane of Fire or the palace of Dispater on the 2nd level of the Nine Hells, and you appear in or near that destination. If you are trying to reach the City of Brass, for example, you might arrive in its Street of Steel, before its Gate of Ashes, or looking at the city from across the Sea of Fire, at the GM's discretion.",
           "value_2": "Alternatively, if you know the sigil sequence of a teleportation circle on another plane of existence, this spell can take you to that circle. If the teleportation circle is too small to hold all the creatures you transported, they appear in the closest unoccupied spaces next to the circle.",
           "value_3": "You can use this spell to banish an unwilling creature to another plane. Choose a creature within your reach and make a melee spell attack against it. On a hit, the creature must make a Charisma saving throw. If the creature fails this save, it is transported to a random location on the plane of existence you specify. A creature so transported must find its own way back to your current plane of existence."
         }
@@ -4033,13 +4033,13 @@
           "value_6": {
             "bold": "6: Indigo",
             "values": {
-              "value_1": ": On a failed save, the target is restrained. It must then make a Constitution saving throw at the end of each of its turns. If it successfully saves 3 times, the spell ends. If it fails its save 3 times, it permanently turns to stone and is subjected to the petrified condition. The successes and failures don’t need to be consecutive; keep track of both until the target collects 3 of a kind."
+              "value_1": ": On a failed save, the target is restrained. It must then make a Constitution saving throw at the end of each of its turns. If it successfully saves 3 times, the spell ends. If it fails its save 3 times, it permanently turns to stone and is subjected to the petrified condition. The successes and failures don't need to be consecutive; keep track of both until the target collects 3 of a kind."
             }
           },
           "value_7": {
             "bold": "7: Violet",
             "values": {
-              "value_1": ": On a failed save, the target is blinded. It must then make a Wisdom saving throw at the start of your next turn. A successful save ends the blindness. If it fails that save, the creature is transported to another plane of existence of the GM’s choosing and is no longer blinded. (Typically, a creature that is on a plane that isn’t its home plane is banished home, while other creatures are usually cast into the Astral or Ethereal planes.)"
+              "value_1": ": On a failed save, the target is blinded. It must then make a Wisdom saving throw at the start of your next turn. A successful save ends the blindness. If it fails that save, the creature is transported to another plane of existence of the GM's choosing and is no longer blinded. (Typically, a creature that is on a plane that isn't its home plane is banished home, while other creatures are usually cast into the Astral or Ethereal planes.)"
             }
           },
           "value_8": {
@@ -4063,23 +4063,23 @@
         "name": "Regenerate",
         "description": {
           "value_1": "You touch a creature and stimulate its natural healing ability. The target regains 4d8 + 15 hit points. For the duration of the spell, the target regains 1 hit point at the start of each of its turns (10 hit points each minute).",
-          "value_2": "The target’s severed body members (fingers, legs, tails, and so on), if any, are restored after 2 minutes. If you have the severed part and hold it to the stump, the spell instantaneously causes the limb to knit to the stump."
+          "value_2": "The target's severed body members (fingers, legs, tails, and so on), if any, are restored after 2 minutes. If you have the severed part and hold it to the stump, the spell instantaneously causes the limb to knit to the stump."
         }
       },
       "resurrection": {
         "name": "Resurrection",
         "description": {
-          "value_1": "You touch a dead creature that has been dead for no more than a century, that didn’t die of old age, and that isn’t undead. If its soul is free and willing, the target returns to life with all its hit points.",
-          "value_2": "This spell neutralizes any poisons and cures normal diseases afflicting the creature when it died. It doesn’t, however, remove magical diseases, curses, and the like; if such effects aren’t removed prior to casting the spell, they afflict the target on its return to life.",
+          "value_1": "You touch a dead creature that has been dead for no more than a century, that didn't die of old age, and that isn't undead. If its soul is free and willing, the target returns to life with all its hit points.",
+          "value_2": "This spell neutralizes any poisons and cures normal diseases afflicting the creature when it died. It doesn't, however, remove magical diseases, curses, and the like; if such effects aren't removed prior to casting the spell, they afflict the target on its return to life.",
           "value_3": "This spell closes all mortal wounds and restores any missing body parts.",
           "value_4": "Coming back from the dead is an ordeal. The target takes a -4 penalty to all attack rolls, saving throws, and ability checks. Every time the target finishes a long rest, the penalty is reduced by 1 until it disappears.",
-          "value_5": "Casting this spell to restore life to a creature that has been dead for 1 year or longer taxes you greatly. Until you finish a long rest, you can’t cast spells again, and you have disadvantage on all attack rolls, ability checks, and saving throws."
+          "value_5": "Casting this spell to restore life to a creature that has been dead for 1 year or longer taxes you greatly. Until you finish a long rest, you can't cast spells again, and you have disadvantage on all attack rolls, ability checks, and saving throws."
         }
       },
       "reverse_gravity": {
         "name": "Reverse Gravity",
         "description": {
-          "value_1": "This spell reverses gravity in a 10 square radius, 20 square high cylinder centered on a point within range. All creatures and objects that aren’t somehow anchored to the ground in the area fall upward and reach the top of the area when you cast this spell. A creature can make a Dexterity saving throw to grab onto a fixed object it can reach, thus avoiding the fall.",
+          "value_1": "This spell reverses gravity in a 10 square radius, 20 square high cylinder centered on a point within range. All creatures and objects that aren't somehow anchored to the ground in the area fall upward and reach the top of the area when you cast this spell. A creature can make a Dexterity saving throw to grab onto a fixed object it can reach, thus avoiding the fall.",
           "value_2": "If some solid object (such as a ceiling) is encountered in this fall, falling objects and creatures strike it just as they would during a normal downward fall. If an object or creature reaches the top of the area without striking anything, it remains there, oscillating slightly, for the duration.",
           "value_3": "At the end of the duration, affected objects and creatures fall back down."
         }
@@ -4087,15 +4087,15 @@
       "sequester": {
         "name": "Sequester",
         "description": {
-          "value_1": "By means of this spell, a willing creature or an object can be hidden away, safe from detection for the duration. When you cast the spell and touch the target, it becomes invisible and can’t be targeted by divination spells or perceived through scrying sensors created by divination spells.",
-          "value_2": "If the target is a creature, it falls into a state of suspended animation. Time ceases to flow for it, and it doesn’t grow older.",
+          "value_1": "By means of this spell, a willing creature or an object can be hidden away, safe from detection for the duration. When you cast the spell and touch the target, it becomes invisible and can't be targeted by divination spells or perceived through scrying sensors created by divination spells.",
+          "value_2": "If the target is a creature, it falls into a state of suspended animation. Time ceases to flow for it, and it doesn't grow older.",
           "value_3": "You can set a condition for the spell to end early. The condition can be anything you choose, but it must occur or be visible within 1 mile or 1.5 kilometers of the target. Examples include \"after 1,000 years\" or \"when the tarrasque awakens.\" This spell also ends if the target takes any damage."
         }
       },
       "simulacrum": {
         "name": "Simulacrum",
         "description": {
-          "value_1": "You shape an illusory duplicate of 1 beast or humanoid that is within range for the entire casting time of the spell. The duplicate is a creature, partially real and formed from ice or snow, and it can take actions and otherwise be affected as a normal creature. It appears to be the same as the original, but it has 1/2 the creature’s hit point maximum and is formed without any equipment. Otherwise, the illusion uses all the statistics of the creature it duplicates.",
+          "value_1": "You shape an illusory duplicate of 1 beast or humanoid that is within range for the entire casting time of the spell. The duplicate is a creature, partially real and formed from ice or snow, and it can take actions and otherwise be affected as a normal creature. It appears to be the same as the original, but it has 1/2 the creature's hit point maximum and is formed without any equipment. Otherwise, the illusion uses all the statistics of the creature it duplicates.",
           "value_2": "The simulacrum is friendly to you and creatures you designate. It obeys your spoken commands, moving and acting in accordance with your wishes and acting on your turn in combat. The simulacrum lacks the ability to learn or become more powerful, so it never increases its level or other abilities, nor can it regain expended spell slots.",
           "value_3": "If the simulacrum is damaged, you can repair it in an alchemical laboratory, using rare herbs and minerals worth 100gp per hit point it regains. The simulacrum lasts until it drops to 0 hit points, at which point it reverts to snow and melts instantly.",
           "value_4": "If you cast this spell again, any currently active duplicates you created with this spell are instantly destroyed."
@@ -4109,7 +4109,7 @@
           "value_3": "If you choose an object, that object must remain in its place; if the object is moved more than 2 squares from where you cast this spell, the glyph is broken, and the spell ends without being triggered.",
           "value_4": "The glyph is nearly invisible, requiring an Intelligence (Investigation) check against your spell save DC to find it.",
           "value_5": "You decide what triggers the glyph when you cast the spell. For glyphs inscribed on a surface, the most typical triggers include touching or stepping on the glyph, removing another object covering it, approaching within a certain distance of it, or manipulating the object that holds it. For glyphs inscribed within an object, the most common triggers are opening the object, approaching within a certain distance of it, or seeing or reading the glyph.",
-          "value_6": "You can further refine the trigger so the spell is activated only under certain circumstances or according to a creature’s physical characteristics (such as height or weight), or physical kind (for example, the ward could be set to affect hags or shapechangers). You can also specify creatures that don’t trigger the glyph, such as those who say a certain password.",
+          "value_6": "You can further refine the trigger so the spell is activated only under certain circumstances or according to a creature's physical characteristics (such as height or weight), or physical kind (for example, the ward could be set to affect hags or shapechangers). You can also specify creatures that don't trigger the glyph, such as those who say a certain password.",
           "value_7": "When you inscribe the glyph, choose 1 of the options below for its effect. Once triggered, the glyph glows, filling a 12 square radius sphere with dim light for 10 minutes, after which time the spell ends. Each creature in the sphere when the glyph activates is targeted by its effect, as is a creature that enters the sphere for the first time on a turn or ends its turn there."
         },
         "description_list": {
@@ -4134,13 +4134,13 @@
           "value_4": {
             "bold": "Hopelessness",
             "values": {
-              "value_1": ": Each target must make a Charisma saving throw. On a failed save, the target is overwhelmed with despair for 1 minute. During this time, it can’t attack or target any creature with harmful abilities, spells, or other magical effects."
+              "value_1": ": Each target must make a Charisma saving throw. On a failed save, the target is overwhelmed with despair for 1 minute. During this time, it can't attack or target any creature with harmful abilities, spells, or other magical effects."
             }
           },
           "value_5": {
             "bold": "Insanity",
             "values": {
-              "value_1": ": Each target must make an Intelligence saving throw. On a failed save, the target is driven insane for 1 minute. An insane creature can’t take actions, can’t understand what other creatures say, can’t read, and speaks only in gibberish. The GM controls its movement, which is erratic."
+              "value_1": ": Each target must make an Intelligence saving throw. On a failed save, the target is driven insane for 1 minute. An insane creature can't take actions, can't understand what other creatures say, can't read, and speaks only in gibberish. The GM controls its movement, which is erratic."
             }
           },
           "value_6": {
@@ -4166,7 +4166,7 @@
       "teleport": {
         "name": "Teleport",
         "description": {
-          "value_1": "This spell instantly transports you and up to 8 willing creatures of your choice that you can see within range, or a single object that you can see within range, to a destination you select. If you target an object, it must be able to fit entirely inside a 2 square cube, and it can’t be held or carried by an unwilling creature.",
+          "value_1": "This spell instantly transports you and up to 8 willing creatures of your choice that you can see within range, or a single object that you can see within range, to a destination you select. If you target an object, it must be able to fit entirely inside a 2 square cube, and it can't be held or carried by an unwilling creature.",
           "value_2": "The destination you choose must be known to you, and it must be on the same plane of existence as you. Your familiarity with the destination determines whether you arrive there successfully. The GM rolls 1d100 and consults the table."
         },
         "description_table": {
@@ -4239,7 +4239,7 @@
           "value_2": {
             "bold": "Associated Object",
             "values": {
-              "value_1": ": You possess an object taken from the desired destination within the last 6 months, such as a book from a wizard‘s library, bed linen from a royal suite, or a chunk of marble from a lich’s secret tomb."
+              "value_1": ": You possess an object taken from the desired destination within the last 6 months, such as a book from a wizard‘s library, bed linen from a royal suite, or a chunk of marble from a lich's secret tomb."
             }
           },
           "value_3": {
@@ -4251,7 +4251,7 @@
           "value_4": {
             "bold": "Seen Casually",
             "values": {
-              "value_1": ": Someplace you have seen more than once but with which you aren’t very familiar."
+              "value_1": ": Someplace you have seen more than once but with which you aren't very familiar."
             }
           },
           "value_5": {
@@ -4263,13 +4263,13 @@
           "value_6": {
             "bold": "Description",
             "values": {
-              "value_1": ": A place whose location and appearance you know through someone else’s description, perhaps from a map."
+              "value_1": ": A place whose location and appearance you know through someone else's description, perhaps from a map."
             }
           },
           "value_7": {
             "bold": "False Destination",
             "values": {
-              "value_1": ": A place that doesn’t exist. Perhaps you tried to scry an enemy’s sanctum but instead viewed an illusion, or you are attempting to teleport to a familiar location that no longer exists."
+              "value_1": ": A place that doesn't exist. Perhaps you tried to scry an enemy's sanctum but instead viewed an illusion, or you are attempting to teleport to a familiar location that no longer exists."
             }
           },
           "value_8": {
@@ -4287,13 +4287,13 @@
           "value_10": {
             "bold": "Similar Area",
             "values": {
-              "value_1": ": You and your group (or the target object) wind up in a different area that’s visually or thematically similar to the target area. If you are heading for your home laboratory, for example, you might wind up in another wizard‘s laboratory or in an alchemical supply shop that has many of the same tools and implements as your laboratory. Generally, you appear in the closest similar place, but since the spell has no range limit, you could conceivably wind up anywhere on the plane."
+              "value_1": ": You and your group (or the target object) wind up in a different area that's visually or thematically similar to the target area. If you are heading for your home laboratory, for example, you might wind up in another wizard‘s laboratory or in an alchemical supply shop that has many of the same tools and implements as your laboratory. Generally, you appear in the closest similar place, but since the spell has no range limit, you could conceivably wind up anywhere on the plane."
             }
           },
           "value_11": {
             "bold": "Mishap",
             "values": {
-              "value_1": ": The spell’s unpredictable magic results in a difficult journey. Each teleporting creature (or the target object) takes 3d10 force damage, and the GM rerolls on the table to see where you wind up (multiple mishaps can occur, dealing damage each time)."
+              "value_1": ": The spell's unpredictable magic results in a difficult journey. Each teleporting creature (or the target object) takes 3d10 force damage, and the GM rerolls on the table to see where you wind up (multiple mishaps can occur, dealing damage each time)."
             }
           }
         }
@@ -4304,15 +4304,15 @@
         "name": "Animal Shapes",
         "description": {
           "value_1": "Your magic turns others into beasts. Choose any number of willing creatures that you can see within range. You transform each target into the form of a Large or smaller beast with a challenge rating of 4 or lower. On subsequent turns, you can use your action to transform affected creatures into new forms.",
-          "value_2": "The transformation lasts for the duration for each target, or until the target drops to 0 hit points or dies. You can choose a different form for each target. A target’s game statistics are replaced by the statistics of the chosen beast, though the target retains its alignment and Intelligence, Wisdom, and Charisma scores. The target assumes the hit points of its new form, and when it reverts to its normal form, it returns to the number of hit points it had before it transformed. If it reverts as a result of dropping to 0 hit points, any excess damage carries over to its normal form. As long as the excess damage doesn’t reduce the creature’s normal form to 0 hit points, it isn’t knocked unconscious. The creature is limited in the actions it can perform by the nature of its new form, and it can’t speak or cast spells.",
-          "value_3": "The target’s gear melds into the new form. The target can’t activate, wield, or otherwise benefit from any of its equipment."
+          "value_2": "The transformation lasts for the duration for each target, or until the target drops to 0 hit points or dies. You can choose a different form for each target. A target's game statistics are replaced by the statistics of the chosen beast, though the target retains its alignment and Intelligence, Wisdom, and Charisma scores. The target assumes the hit points of its new form, and when it reverts to its normal form, it returns to the number of hit points it had before it transformed. If it reverts as a result of dropping to 0 hit points, any excess damage carries over to its normal form. As long as the excess damage doesn't reduce the creature's normal form to 0 hit points, it isn't knocked unconscious. The creature is limited in the actions it can perform by the nature of its new form, and it can't speak or cast spells.",
+          "value_3": "The target's gear melds into the new form. The target can't activate, wield, or otherwise benefit from any of its equipment."
         }
       },
       "antimagic_field": {
         "name": "Antimagic Field",
         "description": {
-          "value_1": "A 2 square radius invisible sphere of antimagic surrounds you. This area is divorced from the magical energy that suffuses the multiverse. Within the sphere, spells can’t be cast, summoned creatures disappear, and even magic items become mundane. Until the spell ends, the sphere moves with you, centered on you.",
-          "value_2": "Spells and other magical effects, except those created by an artifact or a deity, are suppressed in the sphere and can’t protrude into it. A slot expended to cast a suppressed spell is consumed. While an effect is suppressed, it doesn’t function, but the time it spends suppressed counts against its duration."
+          "value_1": "A 2 square radius invisible sphere of antimagic surrounds you. This area is divorced from the magical energy that suffuses the multiverse. Within the sphere, spells can't be cast, summoned creatures disappear, and even magic items become mundane. Until the spell ends, the sphere moves with you, centered on you.",
+          "value_2": "Spells and other magical effects, except those created by an artifact or a deity, are suppressed in the sphere and can't protrude into it. A slot expended to cast a suppressed spell is consumed. While an effect is suppressed, it doesn't function, but the time it spends suppressed counts against its duration."
         },
         "description_list": {
           "value_1": {
@@ -4324,7 +4324,7 @@
           "value_2": {
             "bold": "Areas of Magic",
             "values": {
-              "value_1": ": The area of another spell or magical effect, such as Fireball, can’t extend into the sphere. If the sphere overlaps an area of magic, the part of the area that is covered by the sphere is suppressed. For example, the flames created by a Wall of Fire spell are suppressed within the sphere, creating a gap in the wall if the overlap is large enough."
+              "value_1": ": The area of another spell or magical effect, such as Fireball, can't extend into the sphere. If the sphere overlaps an area of magic, the part of the area that is covered by the sphere is suppressed. For example, the flames created by a Wall of Fire spell are suppressed within the sphere, creating a gap in the wall if the overlap is large enough."
             }
           },
           "value_3": {
@@ -4336,7 +4336,7 @@
           "value_4": {
             "bold": "Magic Items",
             "values": {
-              "value_1": ": The properties and powers of magic items are suppressed in the sphere. For example, a +1 longsword in the sphere functions as a nonmagical longsword. A magic weapon’s properties and powers are suppressed if it is used against a target in the sphere or wielded by an attacker in the sphere. If a magic weapon or a piece of magic ammunition fully leaves the sphere (for example, if you fire a magic arrow or throw a magic spear at a target outside the sphere), the magic of the item ceases to be suppressed as soon as it exits."
+              "value_1": ": The properties and powers of magic items are suppressed in the sphere. For example, a +1 longsword in the sphere functions as a nonmagical longsword. A magic weapon's properties and powers are suppressed if it is used against a target in the sphere or wielded by an attacker in the sphere. If a magic weapon or a piece of magic ammunition fully leaves the sphere (for example, if you fire a magic arrow or throw a magic spear at a target outside the sphere), the magic of the item ceases to be suppressed as soon as it exits."
             }
           },
           "value_5": {
@@ -4354,7 +4354,7 @@
           "value_7": {
             "bold": "Dispel Magic",
             "values": {
-              "value_1": ": Spells and magical effects such as Dispel Magic have no effect on the sphere. Likewise, the spheres created by different Antimagic Field spells don’t nullify each other."
+              "value_1": ": Spells and magical effects such as Dispel Magic have no effect on the sphere. Likewise, the spheres created by different Antimagic Field spells don't nullify each other."
             }
           }
         }
@@ -4362,20 +4362,20 @@
       "antipathy_or_sympathy": {
         "name": "Antipathy or Sympathy",
         "description": {
-          "value_1": "This spell attracts or repels creatures of your choice. You target something within range, either a Huge or smaller object or creature or an area that is no larger than a 40 square cube. Then specify a kind of intelligent creature, such as red dragons, goblins, or vampires. You invest the target with an aura that either attracts or repels the specified creatures for the duration. Choose Antipathy or Sympathy as the aura’s effect.",
+          "value_1": "This spell attracts or repels creatures of your choice. You target something within range, either a Huge or smaller object or creature or an area that is no larger than a 40 square cube. Then specify a kind of intelligent creature, such as red dragons, goblins, or vampires. You invest the target with an aura that either attracts or repels the specified creatures for the duration. Choose Antipathy or Sympathy as the aura's effect.",
           "value_2": "A creature that successfully saves against this effect is immune to it for 1 minute, after which time it can be affected again."
         },
         "description_list": {
           "value_1": {
             "bold": "Antipathy",
             "values": {
-              "value_1": ": The enchantment causes creatures of the kind you designated to feel an intense urge to leave the area and avoid the target. When such a creature can see the target or comes within 12 squares of it, the creature must succeed on a Wisdom saving throw or become frightened. The creature remains frightened while it can see the target or is within 12 squares of it. While frightened by the target, the creature must use its movement to move to the nearest safe spot from which it can’t see the target. If the creature moves more than 12 squares from the target and can’t see it, the creature is no longer frightened, but the creature becomes frightened again if it regains sight of the target or moves within 12 squares of it."
+              "value_1": ": The enchantment causes creatures of the kind you designated to feel an intense urge to leave the area and avoid the target. When such a creature can see the target or comes within 12 squares of it, the creature must succeed on a Wisdom saving throw or become frightened. The creature remains frightened while it can see the target or is within 12 squares of it. While frightened by the target, the creature must use its movement to move to the nearest safe spot from which it can't see the target. If the creature moves more than 12 squares from the target and can't see it, the creature is no longer frightened, but the creature becomes frightened again if it regains sight of the target or moves within 12 squares of it."
             }
           },
           "value_2": {
             "bold": "Sympathy",
             "values": {
-              "value_1": ": The enchantment causes the specified creatures to feel an intense urge to approach the target while within 12 squares of it or able to see it. When such a creature can see the target or comes within 12 squares of it, the creature must succeed on a Wisdom saving throw or use its movement on each of its turns to enter the area or move within reach of the target. When the creature has done so, it can’t willingly move away from the target."
+              "value_1": ": The enchantment causes the specified creatures to feel an intense urge to approach the target while within 12 squares of it or able to see it. When such a creature can see the target or comes within 12 squares of it, the creature must succeed on a Wisdom saving throw or use its movement on each of its turns to enter the area or move within reach of the target. When the creature has done so, it can't willingly move away from the target."
             }
           },
           "value_3": {
@@ -4391,13 +4391,13 @@
         "description": {
           "value_1": "This spell grows an inert duplicate of a living creature as a safeguard against death. This clone forms inside a sealed vessel and grows to full size and maturity after 120 days; you can also choose to have the clone be a younger version of the same creature. It remains inert and endures indefinitely, as long as its vessel remains undisturbed.",
           "value_2": "At any time after the clone matures, if the original creature dies, its soul transfers to the clone, provided that the soul is free and willing to return.",
-          "value_3": "The clone is physically identical to the original and has the same personality, memories, and abilities, but none of the original’s equipment. The original creature’s physical remains, if they still exist, become inert and can’t thereafter be restored to life, since the creature’s soul is elsewhere."
+          "value_3": "The clone is physically identical to the original and has the same personality, memories, and abilities, but none of the original's equipment. The original creature's physical remains, if they still exist, become inert and can't thereafter be restored to life, since the creature's soul is elsewhere."
         }
       },
       "control_weather": {
         "name": "Control Weather",
         "description": {
-          "value_1": "You take control of the weather within 5 miles or 8 kilometers of you for the duration. You must be outdoors to cast this spell. Moving to a place where you don’t have a clear path to the sky ends the spell early.",
+          "value_1": "You take control of the weather within 5 miles or 8 kilometers of you for the duration. You must be outdoors to cast this spell. Moving to a place where you don't have a clear path to the sky ends the spell early.",
           "value_2": "When you cast the spell, you change the current weather conditions, which are determined by the GM based on the climate and season. You can change precipitation, temperature, and wind. It takes 1d4 * 10 minutes for the new conditions to take effect. Once they do so, you can change the conditions again.",
           "value_3": "When the spell ends, the weather gradually returns to normal.",
           "value_4": "When you change the weather conditions, find a current condition on the following lists and change its stage by 1, up or down. When changing the wind, you can change its direction."
@@ -4514,8 +4514,8 @@
         "name": "Dominate Monster",
         "description": {
           "value_1": "You attempt to beguile a creature that you can see within range. It must succeed on a Wisdom saving throw or be charmed by you for the duration. If you or creatures that are friendly to you are fighting it, it has advantage on the saving throw.",
-          "value_2": "While the creature is charmed, you have a telepathic link with it as long as the two of you are on the same plane of existence. You can use this telepathic link to issue commands to the creature while you are conscious (no action required), which it does its best to obey. You can specify a simple and general course of action, such as \"Attack that creature\", \"Run over there\", or \"Fetch that object\". If the creature completes the order and doesn’t receive further direction from you, it defends and preserves itself to the best of its ability.",
-          "value_3": "You can use your action to take total and precise control of the target. Until the end of your next turn, the creature takes only the actions you choose, and doesn’t do anything that you don’t allow it to do. During this time, you can also cause the creature to use a reaction, but this requires you to use your own reaction as well.",
+          "value_2": "While the creature is charmed, you have a telepathic link with it as long as the two of you are on the same plane of existence. You can use this telepathic link to issue commands to the creature while you are conscious (no action required), which it does its best to obey. You can specify a simple and general course of action, such as \"Attack that creature\", \"Run over there\", or \"Fetch that object\". If the creature completes the order and doesn't receive further direction from you, it defends and preserves itself to the best of its ability.",
+          "value_3": "You can use your action to take total and precise control of the target. Until the end of your next turn, the creature takes only the actions you choose, and doesn't do anything that you don't allow it to do. During this time, you can also cause the creature to use a reaction, but this requires you to use your own reaction as well.",
           "value_4": "Each time the target takes damage, it makes a new Wisdom saving throw against the spell. If the saving throw succeeds, the spell ends.",
           "value_5": "When you cast this spell with a 9th level spell slot, the duration is concentration, up to 8 hours."
         }
@@ -4524,7 +4524,7 @@
         "name": "Earthquake",
         "description": {
           "value_1": "You create a seismic disturbance at a point on the ground that you can see within range. For the duration, an intense tremor rips through the ground in a 20 square radius circle centered on that point and shakes creatures and structures in contact with the ground in that area.",
-          "value_2": "The ground in the area becomes difficult terrain. Each creature on the ground that is concentrating must make a Constitution saving throw. On a failed save, the creature’s concentration is broken.",
+          "value_2": "The ground in the area becomes difficult terrain. Each creature on the ground that is concentrating must make a Constitution saving throw. On a failed save, the creature's concentration is broken.",
           "value_3": "When you cast this spell and at the end of each turn you spend concentrating on it, each creature on the ground in the area must make a Dexterity saving throw. On a failed save, the creature is knocked prone.",
           "value_4": "This spell can have additional effects depending on the terrain in the area, as determined by the GM."
         },
@@ -4532,13 +4532,13 @@
           "value_1": {
             "bold": "Fissures",
             "values": {
-              "value_1": ": Fissures open throughout the spell’s area at the start of your next turn after you cast the spell. A total of 1d6 such fissures open in locations chosen by the GM. Each is 1d10 * 2 squares deep, 2 squares wide, and extends from 1 edge of the spell’s area to the opposite side. A creature standing on a spot where a fissure opens must succeed on a Dexterity saving throw or fall in. A creature that successfully saves moves with the fissure’s edge as it opens. A fissure that opens beneath a structure causes it to automatically collapse (see below)."
+              "value_1": ": Fissures open throughout the spell's area at the start of your next turn after you cast the spell. A total of 1d6 such fissures open in locations chosen by the GM. Each is 1d10 * 2 squares deep, 2 squares wide, and extends from 1 edge of the spell's area to the opposite side. A creature standing on a spot where a fissure opens must succeed on a Dexterity saving throw or fall in. A creature that successfully saves moves with the fissure's edge as it opens. A fissure that opens beneath a structure causes it to automatically collapse (see below)."
             }
           },
           "value_2": {
             "bold": "Structures",
             "values": {
-              "value_1": ": The tremor deals 50 bludgeoning damage to any structure in contact with the ground in the area when you cast the spell and at the start of each of your turns until the spell ends. If a structure drops to 0 hit points, it collapses and potentially damages nearby creatures. A creature within 1/2 the distance of a structure’s height must make a Dexterity saving throw. On a failed save, the creature takes 5d6 bludgeoning damage, is knocked prone, and is buried in the rubble, requiring a DC 20 Strength (Athletics) check as an action to escape. The GM can adjust the DC higher or lower, depending on the nature of the rubble. On a successful save, the creature takes half as much damage and doesn’t fall prone or become buried."
+              "value_1": ": The tremor deals 50 bludgeoning damage to any structure in contact with the ground in the area when you cast the spell and at the start of each of your turns until the spell ends. If a structure drops to 0 hit points, it collapses and potentially damages nearby creatures. A creature within 1/2 the distance of a structure's height must make a Dexterity saving throw. On a failed save, the creature takes 5d6 bludgeoning damage, is knocked prone, and is buried in the rubble, requiring a DC 20 Strength (Athletics) check as an action to escape. The GM can adjust the DC higher or lower, depending on the nature of the rubble. On a successful save, the creature takes half as much damage and doesn't fall prone or become buried."
             }
           }
         }
@@ -4547,7 +4547,7 @@
         "name": "Feeblemind",
         "description": {
           "value_1": "You blast the mind of a creature that you can see within range, attempting to shatter its intellect and personality. The target takes 4d6 psychic damage and must make an Intelligence saving throw.",
-          "value_2": "On a failed save, the creature’s Intelligence and Charisma scores become 1. The creature can’t cast spells, activate magic items, understand language, or communicate in any intelligible way. The creature can, however, identify its friends, follow them, and even protect them.",
+          "value_2": "On a failed save, the creature's Intelligence and Charisma scores become 1. The creature can't cast spells, activate magic items, understand language, or communicate in any intelligible way. The creature can, however, identify its friends, follow them, and even protect them.",
           "value_3": "At the end of every 30 days, the creature can repeat its saving throw against this spell. If it succeeds on its saving throw, the spell ends.",
           "value_4": "The spell can also be ended by the Greater Restoration, Heal, or Wish spells."
         }
@@ -4569,7 +4569,7 @@
         "name": "Incendiary Cloud",
         "description": {
           "value_1": "A swirling cloud of smoke shot through with white-hot embers appears in a 4 square radius sphere centered on a point within range. The cloud spreads around corners and is heavily obscured. It lasts for the duration or until a wind of moderate or greater speed (at least 10 miles per hour or 16 kilometers per hour) disperses it.",
-          "value_2": "When the cloud appears, each creature in it must make a Dexterity saving throw. A creature takes 10d8 fire damage on a failed save, or half as much damage on a successful one. A creature must also make this saving throw when it enters the spell’s area for the first time on a turn or ends its turn there.",
+          "value_2": "When the cloud appears, each creature in it must make a Dexterity saving throw. A creature takes 10d8 fire damage on a failed save, or half as much damage on a successful one. A creature must also make this saving throw when it enters the spell's area for the first time on a turn or ends its turn there.",
           "value_3": "The cloud moves 2 squares directly away from you in a direction that you choose at the start of each of your turns."
         }
       },
@@ -4584,7 +4584,7 @@
       "mind_blank": {
         "name": "Mind Blank",
         "description": {
-          "value_1": "Until the spell ends, 1 willing creature you touch is immune to psychic damage, any effect that would sense its emotions or read its thoughts, divination spells, and the charmed condition. The spell even foils Wish spells and spells or effects of similar power used to affect the target’s mind or to gain information about the target."
+          "value_1": "Until the spell ends, 1 willing creature you touch is immune to psychic damage, any effect that would sense its emotions or read its thoughts, divination spells, and the charmed condition. The spell even foils Wish spells and spells or effects of similar power used to affect the target's mind or to gain information about the target."
         }
       },
       "power_word_stun": {
@@ -4597,7 +4597,7 @@
       "sunburst": {
         "name": "Sunburst",
         "description": {
-          "value_1": "Brilliant sunlight flashes in a 12 square radius centered on a point you choose within range. Each creature in that light must make a Constitution saving throw. On a failed save, a creature takes 12d6 radiant damage and is blinded for 1 minute. On a successful save, it takes half as much damage and isn’t blinded by this spell. Undead and oozes have disadvantage on this saving throw.",
+          "value_1": "Brilliant sunlight flashes in a 12 square radius centered on a point you choose within range. Each creature in that light must make a Constitution saving throw. On a failed save, a creature takes 12d6 radiant damage and is blinded for 1 minute. On a successful save, it takes half as much damage and isn't blinded by this spell. Undead and oozes have disadvantage on this saving throw.",
           "value_2": "A creature blinded by this spell makes another Constitution saving throw at the end of each of its turns. On a successful save, it is no longer blinded.",
           "value_3": "This spell dispels any darkness in its area that was created by a spell."
         }
@@ -4607,19 +4607,19 @@
       "astral_projection": {
         "name": "Astral Projection",
         "description": {
-          "value_1": "You and up to 8 willing creatures within range project your astral bodies into the Astral Plane (the spell fails and the casting is wasted if you are already on that plane). The material body you leave behind is unconscious and in a state of suspended animation; it doesn’t need food or air and doesn’t age.",
+          "value_1": "You and up to 8 willing creatures within range project your astral bodies into the Astral Plane (the spell fails and the casting is wasted if you are already on that plane). The material body you leave behind is unconscious and in a state of suspended animation; it doesn't need food or air and doesn't age.",
           "value_2": "Your astral body resembles your mortal form in almost every way, replicating your game statistics and possessions. The principal difference is the addition of a silvery cord that extends from between your shoulder blades and trails behind you, fading to invisibility after 1 foot or 30.5 centimeters. This cord is your tether to your material body. As long as the tether remains intact, you can find your way home. If the cord is cut, something that can happen only when an effect specifically states that it does, your soul and body are separated, killing you instantly.",
           "value_3": "Your astral form can freely travel through the Astral Plane and can pass through portals there leading to any other plane. If you enter a new plane or return to the plane you were on when casting this spell, your body and possessions are transported along the silver cord, allowing you to re-enter your body as you enter the new plane.",
           "value_4": "Your astral form is a separate incarnation. Any damage or other effects that apply to it have no effect on your physical body, nor do they persist when you return to it.",
           "value_5": "The spell ends for you and your companions when you use your action to dismiss it. When the spell ends, the affected creature returns to its physical body, and it awakens.",
-          "value_6": "A successful Dispel Magic spell used against an astral or physical body ends the spell for that creature. If a creature’s original body or its astral form drops to 0 hit points, the spell ends for that creature. If the spell ends and the silver cord is intact, the cord pulls the creature’s astral form back to its body, ending its state of suspended animation.",
+          "value_6": "A successful Dispel Magic spell used against an astral or physical body ends the spell for that creature. If a creature's original body or its astral form drops to 0 hit points, the spell ends for that creature. If the spell ends and the silver cord is intact, the cord pulls the creature's astral form back to its body, ending its state of suspended animation.",
           "value_7": "If you are returned to your body prematurely, your companions remain in their astral forms and must find their own way back to their bodies, usually by dropping to 0 hit points."
         }
       },
       "foresight": {
         "name": "Foresight",
         "description": {
-          "value_1": "You touch a willing creature and bestow a limited ability to see into the immediate future. For the duration, the target can’t be surprised and has advantage on attack rolls, ability checks, and saving throws. Additionally, other creatures have disadvantage on attack rolls against the target for the duration.",
+          "value_1": "You touch a willing creature and bestow a limited ability to see into the immediate future. For the duration, the target can't be surprised and has advantage on attack rolls, ability checks, and saving throws. Additionally, other creatures have disadvantage on attack rolls against the target for the duration.",
           "value_2": "This spell immediately ends if you cast it again before its duration ends."
         }
       },
@@ -4629,13 +4629,13 @@
           "value_1": "You conjure a portal linking an unoccupied space you can see within range to a precise location on a different plane of existence. The portal is a circular opening, which you can make 1 to 4 squares in diameter. You can orient the portal in any direction you choose. The portal lasts for the duration.",
           "value_2": "The portal has a front and a back on each plane where it appears. Travel through the portal is possible only by moving through its front. Anything that does so is instantly transported to the other plane, appearing in the unoccupied space nearest to the portal.",
           "value_3": "Deities and other planar rulers can prevent portals created by this spell from opening in their presence or anywhere within their domains.",
-          "value_4": "When you cast this spell, you can speak the name of a specific creature (a pseudonym, title, or nickname doesn’t work). If that creature is on a plane other than the one you are on, the portal opens in the named creature’s immediate vicinity and draws the creature through it to the nearest unoccupied space on your side of the portal. You gain no special power over the creature, and it is free to act as the GM deems appropriate. It might leave, attack you, or help you."
+          "value_4": "When you cast this spell, you can speak the name of a specific creature (a pseudonym, title, or nickname doesn't work). If that creature is on a plane other than the one you are on, the portal opens in the named creature's immediate vicinity and draws the creature through it to the nearest unoccupied space on your side of the portal. You gain no special power over the creature, and it is free to act as the GM deems appropriate. It might leave, attack you, or help you."
         }
       },
       "imprisonment": {
         "name": "Imprisonment",
         "description": {
-          "value_1": "You create a magical restraint to hold a creature that you can see within range. The target must succeed on a Wisdom saving throw or be bound by the spell; if it succeeds, it is immune to this spell if you cast it again. While affected by this spell, the creature doesn’t need to breathe, eat, or drink, and it doesn’t age. Divination spells can’t locate or perceive the target.",
+          "value_1": "You create a magical restraint to hold a creature that you can see within range. The target must succeed on a Wisdom saving throw or be bound by the spell; if it succeeds, it is immune to this spell if you cast it again. While affected by this spell, the creature doesn't need to breathe, eat, or drink, and it doesn't age. Divination spells can't locate or perceive the target.",
           "value_2": "When you cast the spell, you choose 1 of the following forms of imprisonment:"
         },
         "description_list": {
@@ -4648,7 +4648,7 @@
           "value_2": {
             "bold": "Chaining",
             "values": {
-              "value_1": ": Heavy chains, firmly rooted in the ground, hold the target in place. The target is restrained until the spell ends, and it can’t move or be moved by any means until then. The special component for this version of the spell is a fine chain of precious metal."
+              "value_1": ": Heavy chains, firmly rooted in the ground, hold the target in place. The target is restrained until the spell ends, and it can't move or be moved by any means until then. The special component for this version of the spell is a fine chain of precious metal."
             }
           },
           "value_3": {
@@ -4660,19 +4660,19 @@
           "value_4": {
             "bold": "Minimus Containment",
             "values": {
-              "value_1": ": The target shrinks to a height of 1 inch or 2.5 centimeters and is imprisoned inside a gemstone or similar object. Light can pass through the gemstone normally (allowing the target to see out and other creatures to see in), but nothing else can pass through, even by means of teleportation or planar travel. The gemstone can’t be cut or broken while the spell remains in effect. The special component for this version of the spell is a large, transparent gemstone, such as a corundum, diamond, or ruby."
+              "value_1": ": The target shrinks to a height of 1 inch or 2.5 centimeters and is imprisoned inside a gemstone or similar object. Light can pass through the gemstone normally (allowing the target to see out and other creatures to see in), but nothing else can pass through, even by means of teleportation or planar travel. The gemstone can't be cut or broken while the spell remains in effect. The special component for this version of the spell is a large, transparent gemstone, such as a corundum, diamond, or ruby."
             }
           },
           "value_5": {
             "bold": "Slumber",
             "values": {
-              "value_1": ": The target falls asleep and can’t be awoken. The special component for this version of the spell consists of rare soporific herbs."
+              "value_1": ": The target falls asleep and can't be awoken. The special component for this version of the spell consists of rare soporific herbs."
             }
           }
         },
         "description_after": {
           "value_1": "During the casting of the spell, in any of its versions, you can specify a condition that will cause the spell to end and release the target. The condition can be as specific or as elaborate as you choose, but the GM must agree that the condition is reasonable and has a likelihood of coming to pass.",
-          "value_2": "The conditions can be based on a creature’s name, identity, or deity but otherwise must be based on observable actions or qualities and not based on intangibles such as level, class, or hit points.",
+          "value_2": "The conditions can be based on a creature's name, identity, or deity but otherwise must be based on observable actions or qualities and not based on intangibles such as level, class, or hit points.",
           "value_3": "A Dispel Magic spell can end the spell only if it is cast as a 9th level spell, targeting either the prison or the special component used to create it.",
           "value_4": "You can use a particular special component to create only 1 prison at a time. If you cast the spell again using the same component, the target of the first casting is immediately freed from its binding."
         }
@@ -4689,7 +4689,7 @@
         "description": {
           "value_1": "Blazing orbs of fire plummet to the ground at 4 different points you can see within range. Each creature in an 8 square radius sphere centered on each point you choose must make a Dexterity saving throw. The sphere spreads around corners. A creature takes 20d6 fire damage and 20d6 bludgeoning damage on a failed save, or half as much damage on a successful one.",
           "value_2": "A creature in the area of more than one fiery burst is affected only once.",
-          "value_3": "The spell damages objects in the area and ignites flammable objects that aren’t being worn or carried."
+          "value_3": "The spell damages objects in the area and ignites flammable objects that aren't being worn or carried."
         }
       },
       "power_word_kill": {
@@ -4703,20 +4703,20 @@
         "description": {
           "value_1": "A shimmering, multicolored plane of light forms a vertical opaque wall, up to 18 squares long, 6 squares high, and 1 inch or 2.5 centimeters thick, centered on a point you can see within range. Alternatively, you can shape the wall into a sphere up to 6 squares in diameter centered on a point you choose within range. The wall remains in place for the duration. If you position the wall so that it passes through a space occupied by a creature, the spell fails, and your action and the spell slot are wasted.",
           "value_2": "The wall sheds bright light out to a range of 20 squares and dim light for an additional 20 squares. You and creatures you designate at the time you cast the spell can pass through and remain near the wall without harm. If another creature that can see the wall moves to within 4 squares of it or starts its turn there, the creature must succeed on a Constitution saving throw or become blinded for 1 minute.",
-          "value_3": "The wall consists of 7 layers, each with a different color. When a creature attempts to reach into or pass through the wall, it does so 1 layer at a time through all the wall’s layers. As it passes or reaches through each layer, the creature must make a Dexterity saving throw or be affected by that layer’s properties as described below.",
+          "value_3": "The wall consists of 7 layers, each with a different color. When a creature attempts to reach into or pass through the wall, it does so 1 layer at a time through all the wall's layers. As it passes or reaches through each layer, the creature must make a Dexterity saving throw or be affected by that layer's properties as described below.",
           "value_4": "The wall can be destroyed, also 1 layer at a time, in order from red to violet, by means specific to each layer. Once a layer is destroyed, it remains so for the duration of the spell. A rod of cancellation destroys a prismatic wall, but an Antimagic Field spell has no effect on it."
         },
         "description_list": {
           "value_1": {
             "bold": "Red",
             "values": {
-              "value_1": ": The creature takes 10d6 fire damage on a failed save, or half as much damage on a successful one. While this layer is in place, nonmagical ranged attacks can’t pass through the wall. The layer can be destroyed by dealing at least 25 cold damage to it."
+              "value_1": ": The creature takes 10d6 fire damage on a failed save, or half as much damage on a successful one. While this layer is in place, nonmagical ranged attacks can't pass through the wall. The layer can be destroyed by dealing at least 25 cold damage to it."
             }
           },
           "value_2": {
             "bold": "Orange",
             "values": {
-              "value_1": ": The creature takes 10d6 acid damage on a failed save, or half as much damage on a successful one. While this layer is in place, magical ranged attacks can’t pass through the wall. The layer is destroyed by a strong wind."
+              "value_1": ": The creature takes 10d6 acid damage on a failed save, or half as much damage on a successful one. While this layer is in place, magical ranged attacks can't pass through the wall. The layer is destroyed by a strong wind."
             }
           },
           "value_3": {
@@ -4740,13 +4740,13 @@
           "value_6": {
             "bold": "Indigo",
             "values": {
-              "value_1": ": On a failed save, the creature is restrained. It must then make a Constitution saving throw at the end of each of its turns. If it successfully saves 3 times, the spell ends. If it fails its save 3 times, it permanently turns to stone and is subjected to the petrified condition. The successes and failures don’t need to be consecutive; keep track of both until the creature collects 3 of a kind. While this layer is in place, spells can’t be cast through the wall. The layer is destroyed by bright light shed by a Daylight spell or a similar spell of equal or higher level."
+              "value_1": ": On a failed save, the creature is restrained. It must then make a Constitution saving throw at the end of each of its turns. If it successfully saves 3 times, the spell ends. If it fails its save 3 times, it permanently turns to stone and is subjected to the petrified condition. The successes and failures don't need to be consecutive; keep track of both until the creature collects 3 of a kind. While this layer is in place, spells can't be cast through the wall. The layer is destroyed by bright light shed by a Daylight spell or a similar spell of equal or higher level."
             }
           },
           "value_7": {
             "bold": "Violet",
             "values": {
-              "value_1": ": On a failed save, the creature is blinded. It must then make a Wisdom saving throw at the start of your next turn. A successful save ends the blindness. If it fails that save, the creature is transported to another plane of the GM’s choosing and is no longer blinded. (Typically, a creature that is on a plane that isn’t its home plane is banished home, while other creatures are usually cast into the Astral or Ethereal planes.) This layer is destroyed by a Dispel Magic spell or a similar spell of equal or higher level that can end spells and magical effects."
+              "value_1": ": On a failed save, the creature is blinded. It must then make a Wisdom saving throw at the start of your next turn. A successful save ends the blindness. If it fails that save, the creature is transported to another plane of the GM's choosing and is no longer blinded. (Typically, a creature that is on a plane that isn't its home plane is banished home, while other creatures are usually cast into the Astral or Ethereal planes.) This layer is destroyed by a Dispel Magic spell or a similar spell of equal or higher level that can end spells and magical effects."
             }
           }
         }
@@ -4754,13 +4754,13 @@
       "shapechange": {
         "name": "Shapechange",
         "description": {
-          "value_1": "You assume the form of a different creature for the duration. The new form can be of any creature with a challenge rating equal to your level or lower. The creature can’t be a construct or an undead, and you must have seen the sort of creature at least once.",
+          "value_1": "You assume the form of a different creature for the duration. The new form can be of any creature with a challenge rating equal to your level or lower. The creature can't be a construct or an undead, and you must have seen the sort of creature at least once.",
           "value_2": "You transform into an average example of that creature, one without any class levels or the Spellcasting trait.",
-          "value_3": "Your game statistics are replaced by the statistics of the chosen creature, though you retain your alignment and Intelligence, Wisdom, and Charisma scores. You also retain all of your skill and saving throw proficiencies, in addition to gaining those of the creature. If the creature has the same proficiency as you and the bonus listed in its statistics is higher than yours, use the creature’s bonus in place of yours. You can’t use any legendary actions or lair actions of the new form.",
-          "value_4": "You assume the hit points and Hit Dice of the new form. When you revert to your normal form, you return to the number of hit points you had before you transformed. If you revert as a result of dropping to 0 hit points, any excess damage carries over to your normal form. As long as the excess damage doesn’t reduce your normal form to 0 hit points, you aren’t knocked unconscious.",
-          "value_5": "You retain the benefit of any features from your class, race, or other source and can use them, provided that your new form is physically capable of doing so. You can’t use any special senses you have (for example, darkvision) unless your new form also has that sense. You can only speak if the creature can normally speak.",
-          "value_6": "When you transform, you choose whether your equipment falls to the ground, merges into the new form, or is worn by it. Worn equipment functions as normal. The GM determines whether it is practical for the new form to wear a piece of equipment, based on the creature’s shape and size. Your equipment doesn’t change shape or size to match the new form, and any equipment that the new form can’t wear must either fall to the ground or merge into your new form. Equipment that merges has no effect in that state.",
-          "value_7": "During this spell’s duration, you can use your action to assume a different form following the same restrictions and rules for the original form, with 1 exception: if your new form has more hit points than your current one, your hit points remain at their current value."
+          "value_3": "Your game statistics are replaced by the statistics of the chosen creature, though you retain your alignment and Intelligence, Wisdom, and Charisma scores. You also retain all of your skill and saving throw proficiencies, in addition to gaining those of the creature. If the creature has the same proficiency as you and the bonus listed in its statistics is higher than yours, use the creature's bonus in place of yours. You can't use any legendary actions or lair actions of the new form.",
+          "value_4": "You assume the hit points and Hit Dice of the new form. When you revert to your normal form, you return to the number of hit points you had before you transformed. If you revert as a result of dropping to 0 hit points, any excess damage carries over to your normal form. As long as the excess damage doesn't reduce your normal form to 0 hit points, you aren't knocked unconscious.",
+          "value_5": "You retain the benefit of any features from your class, race, or other source and can use them, provided that your new form is physically capable of doing so. You can't use any special senses you have (for example, darkvision) unless your new form also has that sense. You can only speak if the creature can normally speak.",
+          "value_6": "When you transform, you choose whether your equipment falls to the ground, merges into the new form, or is worn by it. Worn equipment functions as normal. The GM determines whether it is practical for the new form to wear a piece of equipment, based on the creature's shape and size. Your equipment doesn't change shape or size to match the new form, and any equipment that the new form can't wear must either fall to the ground or merge into your new form. Equipment that merges has no effect in that state.",
+          "value_7": "During this spell's duration, you can use your action to assume a different form following the same restrictions and rules for the original form, with 1 exception: if your new form has more hit points than your current one, your hit points remain at their current value."
         }
       },
       "storm_of_vengeance": {
@@ -4779,7 +4779,7 @@
           "value_2": {
             "bold": "Round 3",
             "values": {
-              "value_1": ": You call 6 bolts of lightning from the cloud to strike 6 creatures or objects of your choice beneath the cloud. A given creature or object can’t be struck by more than 1 bolt. A struck creature must make a Dexterity saving throw. The creature takes 10d6 lightning damage on a failed save, or half as much damage on a successful one."
+              "value_1": ": You call 6 bolts of lightning from the cloud to strike 6 creatures or objects of your choice beneath the cloud. A given creature or object can't be struck by more than 1 bolt. A struck creature must make a Dexterity saving throw. The creature takes 10d6 lightning damage on a failed save, or half as much damage on a successful one."
             }
           },
           "value_3": {
@@ -4809,25 +4809,25 @@
         "description": {
           "value_1": "Choose 1 creature or nonmagical object that you can see within range. You transform the creature into a different creature, the creature into an object, or the object into a creature (the object must be neither worn nor carried by another creature). The transformation lasts for the duration, or until the target drops to 0 hit points or dies.",
           "value_2": "If you concentrate on this spell for the full duration, the transformation lasts until it is dispelled.",
-          "value_3": "This spell has no effect on a shapechanger or a creature with 0 hit points. An unwilling creature can make a Wisdom saving throw, and if it succeeds, it isn’t affected by this spell."
+          "value_3": "This spell has no effect on a shapechanger or a creature with 0 hit points. An unwilling creature can make a Wisdom saving throw, and if it succeeds, it isn't affected by this spell."
         },
         "description_list": {
           "value_1": {
             "bold": "Creature into Creature",
             "values": {
-              "value_1": ": If you turn a creature into another kind of creature, the new form can be any kind you choose whose challenge rating is equal to or less than the target’s (or its level, if the target doesn’t have a challenge rating). The target’s game statistics, including mental ability scores, are replaced by the statistics of the new form. It retains its alignment and personality. The target assumes the hit points of its new form, and when it reverts to its normal form, the creature returns to the number of hit points it had before it transformed. If it reverts as a result of dropping to 0 hit points, any excess damage carries over to its normal form. As long as the excess damage doesn’t reduce the creature’s normal form to 0 hit points, it isn’t knocked unconscious. The creature is limited in the actions it can perform by the nature of its new form, and it can’t speak, cast spells, or take any other action that requires hands or speech, unless its new form is capable of such actions. The target’s gear melds into the new form. The creature can’t activate, use, wield, or otherwise benefit from any of its equipment."
+              "value_1": ": If you turn a creature into another kind of creature, the new form can be any kind you choose whose challenge rating is equal to or less than the target's (or its level, if the target doesn't have a challenge rating). The target's game statistics, including mental ability scores, are replaced by the statistics of the new form. It retains its alignment and personality. The target assumes the hit points of its new form, and when it reverts to its normal form, the creature returns to the number of hit points it had before it transformed. If it reverts as a result of dropping to 0 hit points, any excess damage carries over to its normal form. As long as the excess damage doesn't reduce the creature's normal form to 0 hit points, it isn't knocked unconscious. The creature is limited in the actions it can perform by the nature of its new form, and it can't speak, cast spells, or take any other action that requires hands or speech, unless its new form is capable of such actions. The target's gear melds into the new form. The creature can't activate, use, wield, or otherwise benefit from any of its equipment."
             }
           },
           "value_2": {
             "bold": "Creature into Object",
             "values": {
-              "value_1": ": If you turn a creature into an object, it transforms along with whatever it is wearing and carrying into that form. The creature’s statistics become those of the object, and the creature has no memory of time spent in this form, after the spell ends and it returns to its normal form."
+              "value_1": ": If you turn a creature into an object, it transforms along with whatever it is wearing and carrying into that form. The creature's statistics become those of the object, and the creature has no memory of time spent in this form, after the spell ends and it returns to its normal form."
             }
           },
           "value_3": {
             "bold": "Object into Creature",
             "values": {
-              "value_1": ": You can turn an object into any kind of creature, as long as the creature’s size is no larger than the object’s size and the creature’s challenge rating is 9 or lower. The creature is friendly to you and your companions. It acts on each of your turns. You decide what action it takes and how it moves. The GM has the creature’s statistics and resolves all of its actions and movement. If the spell becomes permanent, you no longer control the creature. It might remain friendly to you, depending on how you have treated it."
+              "value_1": ": You can turn an object into any kind of creature, as long as the creature's size is no larger than the object's size and the creature's challenge rating is 9 or lower. The creature is friendly to you and your companions. It acts on each of your turns. You decide what action it takes and how it moves. The GM has the creature's statistics and resolves all of its actions and movement. If the spell becomes permanent, you no longer control the creature. It might remain friendly to you, depending on how you have treated it."
             }
           }
         }
@@ -4835,35 +4835,35 @@
       "true_resurrection": {
         "name": "True Resurrection",
         "description": {
-          "value_1": "You touch a creature that has been dead for no longer than 200 years and that died for any reason except old age. If the creature’s soul is free and willing, the creature is restored to life with all its hit points.",
+          "value_1": "You touch a creature that has been dead for no longer than 200 years and that died for any reason except old age. If the creature's soul is free and willing, the creature is restored to life with all its hit points.",
           "value_2": "This spell closes all wounds, neutralizes any poison, cures all diseases, and lifts any curses affecting the creature when it died. The spell replaces damaged or missing organs and limbs.",
-          "value_3": "The spell can even provide a new body if the original no longer exists, in which case you must speak the creature’s name. The creature then appears in an unoccupied space you choose within 2 squares of you."
+          "value_3": "The spell can even provide a new body if the original no longer exists, in which case you must speak the creature's name. The creature then appears in an unoccupied space you choose within 2 squares of you."
         }
       },
       "weird": {
         "name": "Weird",
         "description": {
-          "value_1": "Drawing on the deepest fears of a group of creatures, you create illusory creatures in their minds, visible only to them. Each creature in a 6 square radius sphere centered on a point of your choice within range must make a Wisdom saving throw. On a failed save, a creature becomes frightened for the duration. The illusion calls on the creature’s deepest fears, manifesting its worst nightmares as an implacable threat.",
-          "value_2": "At the end of each of the frightened creature’s turns, it must succeed on a Wisdom saving throw or take 4d10 psychic damage. On a successful save, the spell ends for that creature."
+          "value_1": "Drawing on the deepest fears of a group of creatures, you create illusory creatures in their minds, visible only to them. Each creature in a 6 square radius sphere centered on a point of your choice within range must make a Wisdom saving throw. On a failed save, a creature becomes frightened for the duration. The illusion calls on the creature's deepest fears, manifesting its worst nightmares as an implacable threat.",
+          "value_2": "At the end of each of the frightened creature's turns, it must succeed on a Wisdom saving throw or take 4d10 psychic damage. On a successful save, the spell ends for that creature."
         }
       },
       "wish": {
         "name": "Wish",
         "description": {
           "value_1": "Wish is the mightiest spell a mortal creature can cast. By simply speaking aloud, you can alter the very foundations of reality in accord with your desires.",
-          "value_2": "The basic use of this spell is to duplicate any other spell of 8th level or lower. You don’t need to meet any requirements in that spell, including costly components. The spell simply takes effect.",
+          "value_2": "The basic use of this spell is to duplicate any other spell of 8th level or lower. You don't need to meet any requirements in that spell, including costly components. The spell simply takes effect.",
           "value_3": "Alternatively, you can create 1 of the following effects of your choice:"
         },
         "description_list": {
-          "value_1": "You create 1 object of up to 25,000gp in value that isn’t a magic item. The object can be no more than 60 squares in any dimension, and it appears in an unoccupied space you can see on the ground.",
+          "value_1": "You create 1 object of up to 25,000gp in value that isn't a magic item. The object can be no more than 60 squares in any dimension, and it appears in an unoccupied space you can see on the ground.",
           "value_2": "You allow up to 20 creatures that you can see to regain all hit points, and you end all effects on them described in the greater restoration spell.",
           "value_3": "You grant up to 10 creatures that you can see resistance to a damage type you choose.",
-          "value_4": "You grant up to 10 creatures you can see immunity to a single spell or other magical effect for 8 hours. For instance, you could make yourself and all your companions immune to a lich’s life drain attack.",
-          "value_5": "You undo a single recent event by forcing a reroll of any roll made within the last round (including your last turn). Reality reshapes itself to accommodate the new result. For example, a Wish spell could undo an opponent’s successful save, a foe’s critical hit, or a friend’s failed save. You can force the reroll to be made with advantage or disadvantage, and you can choose whether to use the reroll or the original roll."
+          "value_4": "You grant up to 10 creatures you can see immunity to a single spell or other magical effect for 8 hours. For instance, you could make yourself and all your companions immune to a lich's life drain attack.",
+          "value_5": "You undo a single recent event by forcing a reroll of any roll made within the last round (including your last turn). Reality reshapes itself to accommodate the new result. For example, a Wish spell could undo an opponent's successful save, a foe's critical hit, or a friend's failed save. You can force the reroll to be made with advantage or disadvantage, and you can choose whether to use the reroll or the original roll."
         },
         "description_after": {
-          "value_1": "You might be able to achieve something beyond the scope of the above examples. State your wish to the GM as precisely as possible. The GM has great latitude in ruling what occurs in such an instance; the greater the wish, the greater the likelihood that something goes wrong. This spell might simply fail, the effect you desire might only be partly achieved, or you might suffer some unforeseen consequence as a result of how you worded the wish. For example, wishing that a villain were dead might propel you forward in time to a period when that villain is no longer alive, effectively removing you from the game. Similarly, wishing for a legendary magic item or artifact might instantly transport you to the presence of the item’s current owner.",
-          "value_2": "The stress of casting this spell to produce any effect other than duplicating another spell weakens you. After enduring that stress, each time you cast a spell until you finish a long rest, you take 1d10 necrotic damage per level of that spell. This damage can’t be reduced or prevented in any way. In addition, your Strength drops to 3, if it isn’t 3 or lower already, for 2d4 days. For each of those days that you spend resting and doing nothing more than light activity, your remaining recovery time decreases by 2 days. Finally, there is a 33% chance that you are unable to cast wish ever again if you suffer this stress."
+          "value_1": "You might be able to achieve something beyond the scope of the above examples. State your wish to the GM as precisely as possible. The GM has great latitude in ruling what occurs in such an instance; the greater the wish, the greater the likelihood that something goes wrong. This spell might simply fail, the effect you desire might only be partly achieved, or you might suffer some unforeseen consequence as a result of how you worded the wish. For example, wishing that a villain were dead might propel you forward in time to a period when that villain is no longer alive, effectively removing you from the game. Similarly, wishing for a legendary magic item or artifact might instantly transport you to the presence of the item's current owner.",
+          "value_2": "The stress of casting this spell to produce any effect other than duplicating another spell weakens you. After enduring that stress, each time you cast a spell until you finish a long rest, you take 1d10 necrotic damage per level of that spell. This damage can't be reduced or prevented in any way. In addition, your Strength drops to 3, if it isn't 3 or lower already, for 2d4 days. For each of those days that you spend resting and doing nothing more than light activity, your remaining recovery time decreases by 2 days. Finally, there is a 33% chance that you are unable to cast wish ever again if you suffer this stress."
         }
       }
     }
