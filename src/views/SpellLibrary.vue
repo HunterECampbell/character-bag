@@ -143,6 +143,7 @@
         <Level6Spells v-show="currentTabIndex === 6" key="6" />
         <Level7Spells v-show="currentTabIndex === 7" key="7" />
         <Level8Spells v-show="currentTabIndex === 8" key="8" />
+        <Level9Spells v-show="currentTabIndex === 9" key="9" />
       </transition-group>
     </div>
 
@@ -308,6 +309,7 @@ import Level5Spells from "@/components/spellLibrary/Level5Spells.vue";
 import Level6Spells from "@/components/spellLibrary/Level6Spells.vue";
 import Level7Spells from "@/components/spellLibrary/Level7Spells.vue";
 import Level8Spells from "@/components/spellLibrary/Level8Spells.vue";
+import Level9Spells from "@/components/spellLibrary/Level9Spells.vue";
 
 export default {
   name: "SpellLibrary",
@@ -321,6 +323,7 @@ export default {
     Level6Spells,
     Level7Spells,
     Level8Spells,
+    Level9Spells,
   },
   data() {
     return {
