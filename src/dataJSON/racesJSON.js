@@ -1185,14 +1185,6 @@ const races = [
             },
           ],
         },
-        "5th": {
-          spells: [
-            {
-              id: "wall-of-water",
-              name: i18n.t("spells.level_5.wall_of_water.name"),
-            },
-          ],
-        },
       },
       spells: [
         { id: "fog-cloud", name: i18n.t("spells.level_1.fog_cloud.name") },

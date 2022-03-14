@@ -964,8 +964,6 @@
       "wall_of_ice": "A small piece of quartz",
       "wall_of_stone": "A small block of granite",
       "wall_of_thorns": "A handful of thorns",
-      "wall_of_water_1": "A pinch of sea salt",
-      "wall_of_water_2": "A conch shell",
       "warding_bond": "A pair of platinum rings worth at least 50gp each, which you and the target must wear for the duration",
       "water_breathing": "A short reed or piece of straw",
       "water_walk": "A piece of cork",
@@ -1031,7 +1029,6 @@
       "sunburst": "12d6 Radiant and blinded for up to 1 minute (10 turns)",
       "wall_of_ice": "10d6 Cold if formed on a creature. 5d6 Cold if destroyed.",
       "wall_of_thorns": "7d8 Piercing if formed on a creature. 7d8 Slashing while a creature is in the wall.",
-      "wall_of_water": "10d6 Bludgeoning if formed on a creature. 2d6 Cold if destroyed.",
       "weird": "4d10 Psychic at the end of each turn affected (up to 10 turns)"
     },
     "reactions": {
@@ -3560,15 +3557,6 @@
           "value_4": "If you create a span greater than 4 squares in length, you must 1/2 the size of each panel to create supports. You can crudely shape the wall to create crenelations, battlements, and so on.",
           "value_5": "The wall is an object made of stone that can be damaged and thus breached. Each panel has AC 15 and 30 hit points per 1 inch or 2.5 centimeters of thickness. Reducing a panel to 0 hit points destroys it and might cause connected panels to collapse at the GM's discretion.",
           "value_6": "If you maintain your concentration on this spell for its whole duration, the wall becomes permanent and can't be dispelled. Otherwise, the wall disappears when the spell ends."
-        }
-      },
-      "wall_of_water": {
-        "name": "Wall of Water",
-        "description": {
-          "value_1": "You create a wall of water. The wall forms in any orientation you desire, as a horizontal or vertical barrier, or at an angle. It can be free floating or resting on a solid surface. You can form it into a hemispherical dome or a sphere with a radius of up 2 squares, or you can shape a flat surface made of ten 2x2 square panels. Each panel must be contiguous with another panel. The wall is 6 inches or 15 centimeters thick and lasts for the duration of the spell, crashing to the ground in a sodden mess when the duration ends.",
-          "value_2": "If the wall cuts through a creature's space when it is formed, the creature is pushed to 1 side of the wall (your choice) and must succeed at a Dexterity save or suffer 10d6 bludgeoning damage, half damage with a successful save. The wall is clear, but blocks effects and attacks that attempt to pass through it, as well as creatures.",
-          "value_3": "The wall is a physical object with AC 10 and 30 hit points per 2x2 square section. Reducing a section of a wall to 0 hit points destroyed it and leaves behind a blue-white field of elemental energy. A creature passing through this sheet for the first time on a turn must succeed at a Constitution save or suffer 2d6 cold damage (half damage with a successful save).",
-          "value_4": "When this spell is cast using a spell slot of 6th level or higher, the damage the wall inflicts through any effect increases by 2d6."
         }
       }
     },

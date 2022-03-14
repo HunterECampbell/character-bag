@@ -635,29 +635,6 @@ const level5 = [
     },
     description: i18n.t("spells.level_5.wall_of_stone.description"),
   },
-
-  {
-    id: "wall-of-water",
-    name: i18n.t("spells.level_5.wall_of_water.name"),
-    school: i18n.t("spells.schools.transmutation"),
-    damage: {
-      description: i18n.t("spells.general_descriptions.wall_of_water"),
-    },
-    components: [
-      i18n.t("spells.components.verbal"),
-      i18n.t("spells.components.hand_movement"),
-      i18n.t("spells.components.wall_of_water_1"),
-      i18n.t("spells.components.wall_of_water_2"),
-    ],
-    castingTime: `1 ${i18n.t("general_labels.action")}`,
-    range: `24 ${i18n.t("general_labels.squares")}`,
-    duration: {
-      description: `${i18n.t("spells.durations.concentration")} 10 ${i18n.t(
-        "spells.durations.minutes"
-      )}`,
-    },
-    description: i18n.t("spells.level_5.wall_of_water.description"),
-  },
 ];
 
 export default level5;
