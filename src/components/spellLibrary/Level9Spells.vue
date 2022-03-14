@@ -4,6 +4,9 @@
       <h1 id="library-level-9-header" class="card-header">
         {{ $t("spell_library.titles.level_9") }}
       </h1>
+      <p id="library-level-9-slots" class="card-subheader">
+        {{ spellSlots.level9.total }} {{ $t("general_labels.spell_slots") }}
+      </p>
 
       <section id="spells-cards-area">
         <button
@@ -112,7 +115,7 @@ export default {
     };
   },
   computed: {
-    ...mapGetters("spells", ["learnedSpells"]),
+    ...mapGetters("spells", ["learnedSpells", "spellSlots"]),
     learnedSpellIDs() {
       const spellIDs = this.learnedSpells.map((spell) => spell.id);
       return spellIDs;
@@ -150,6 +153,10 @@ export default {
   #spell-library-level-9 {
     overflow: auto;
     height: 100%;
+
+    .card-subheader {
+      margin-top: -16px;
+    }
 
     #spells-cards-area {
       display: flex;
