@@ -563,6 +563,12 @@ const races = [
       speed: `6 ${i18n.t("general_labels.squares")}`,
       languages: [i18n.t("languages.common"), i18n.t("languages.primordial")],
       resistances: [i18n.t("damage_types.acid")],
+      spells: [
+        {
+          id: "ray-of-frost",
+          name: i18n.t("spells.cantrips.ray_of_frost.name"),
+        },
+      ],
       levels: {
         "3rd": {
           spells: [
@@ -1182,6 +1188,14 @@ const races = [
             {
               id: "gust-of-wind",
               name: i18n.t("spells.level_2.gust_of_wind.name"),
+            },
+          ],
+        },
+        "5th": {
+          spells: [
+            {
+              id: "sleet-storm",
+              name: i18n.t("spells.level_3.sleet_storm.name"),
             },
           ],
         },
