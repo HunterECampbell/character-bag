@@ -8,7 +8,7 @@
           :class="{ 'active-tab': currentTabIndex === 0 }"
           type="button"
           :title="$t('character_creation.buttons.titles.races')"
-          @click="currentTabIndex = 0"
+          @click="updateTabIndexes(0)"
         >
           {{ $t("character_creation.buttons.races") }}
         </button>
@@ -21,7 +21,7 @@
           :class="{ 'active-tab': currentTabIndex === 1 }"
           type="button"
           :title="$t('character_creation.buttons.titles.classes')"
-          @click="currentTabIndex = 1"
+          @click="updateTabIndexes(1)"
         >
           {{ $t("character_creation.buttons.classes") }}
         </button>
@@ -34,7 +34,7 @@
           :class="{ 'active-tab': currentTabIndex === 2 }"
           type="button"
           :title="$t('character_creation.buttons.titles.abilities')"
-          @click="currentTabIndex = 2"
+          @click="updateTabIndexes(2)"
         >
           {{ $t("character_creation.buttons.abilities") }}
         </button>
@@ -47,7 +47,7 @@
           :class="{ 'active-tab': currentTabIndex === 3 }"
           type="button"
           :title="$t('character_creation.buttons.titles.description')"
-          @click="currentTabIndex = 3"
+          @click="updateTabIndexes(3)"
         >
           {{ $t("character_creation.buttons.description") }}
         </button>
@@ -60,7 +60,7 @@
           :class="{ 'active-tab': currentTabIndex === 4 }"
           type="button"
           :title="$t('character_creation.buttons.titles.spells')"
-          @click="currentTabIndex = 4"
+          @click="updateTabIndexes(4)"
         >
           {{ $t("character_creation.buttons.spells") }}
         </button>
@@ -73,7 +73,7 @@
           :class="{ 'active-tab': currentTabIndex === 5 }"
           type="button"
           :title="$t('character_creation.buttons.titles.equipment')"
-          @click="currentTabIndex = 5"
+          @click="updateTabIndexes(5)"
         >
           {{ $t("character_creation.buttons.equipment") }}
         </button>
@@ -86,7 +86,7 @@
           :class="{ 'active-tab': currentTabIndex === 6 }"
           type="button"
           :title="$t('character_creation.buttons.titles.gold')"
-          @click="currentTabIndex = 6"
+          @click="updateTabIndexes(6)"
         >
           {{ $t("character_creation.buttons.gold") }}
         </button>
@@ -99,7 +99,7 @@
           :class="{ 'active-tab': currentTabIndex === 7 }"
           type="button"
           :title="$t('character_creation.buttons.titles.themes')"
-          @click="currentTabIndex = 7"
+          @click="updateTabIndexes(7)"
         >
           {{ $t("character_creation.buttons.themes") }}
         </button>
@@ -109,8 +109,9 @@
     <div id="character-creation-body">
       <transition-group
         id="creation-transition-area"
-        name="slide"
-        mode="out-in"
+        :name="
+          previousTabIndex < currentTabIndex ? 'slide-left' : 'slide-right'
+        "
       >
         <CharacterCreationRaces
           v-show="currentTabIndex === 0"
@@ -136,7 +137,7 @@
             type="button"
             :title="$t('character_creation.buttons.titles.previous')"
             :disabled="currentTabIndex === 0"
-            @click="currentTabIndex--"
+            @click="decrementTabIndex"
           >
             <mdicon name="chevron-left" />
           </button>
@@ -151,8 +152,8 @@
             'character_creation.buttons.titles.dot'
           )}`"
           tabindex="0"
-          @click="currentTabIndex = 0"
-          @keydown.enter="currentTabIndex = 0"
+          @click="updateTabIndexes(0)"
+          @keydown.enter="updateTabIndexes(0)"
         />
         <div
           v-else
@@ -162,8 +163,8 @@
             'character_creation.buttons.titles.complete'
           )}`"
           tabindex="0"
-          @click="currentTabIndex = 0"
-          @keydown.enter="currentTabIndex = 0"
+          @click="updateTabIndexes(0)"
+          @keydown.enter="updateTabIndexes(0)"
         >
           <mdicon
             class="dot-complete"
@@ -181,8 +182,8 @@
             'character_creation.buttons.titles.dot'
           )}`"
           tabindex="0"
-          @click="currentTabIndex = 1"
-          @keydown.enter="currentTabIndex = 1"
+          @click="updateTabIndexes(1)"
+          @keydown.enter="updateTabIndexes(1)"
         />
         <div
           v-else
@@ -192,8 +193,8 @@
             'character_creation.buttons.titles.complete'
           )}`"
           tabindex="0"
-          @click="currentTabIndex = 1"
-          @keydown.enter="currentTabIndex = 1"
+          @click="updateTabIndexes(1)"
+          @keydown.enter="updateTabIndexes(1)"
         >
           <mdicon
             class="dot-complete"
@@ -211,8 +212,8 @@
             'character_creation.buttons.titles.dot'
           )}`"
           tabindex="0"
-          @click="currentTabIndex = 2"
-          @keydown.enter="currentTabIndex = 2"
+          @click="updateTabIndexes(2)"
+          @keydown.enter="updateTabIndexes(2)"
         />
         <div
           v-else
@@ -222,8 +223,8 @@
             'character_creation.buttons.titles.complete'
           )}`"
           tabindex="0"
-          @click="currentTabIndex = 2"
-          @keydown.enter="currentTabIndex = 2"
+          @click="updateTabIndexes(2)"
+          @keydown.enter="updateTabIndexes(2)"
         >
           <mdicon
             class="dot-complete"
@@ -241,8 +242,8 @@
             'character_creation.buttons.titles.dot'
           )}`"
           tabindex="0"
-          @click="currentTabIndex = 3"
-          @keydown.enter="currentTabIndex = 3"
+          @click="updateTabIndexes(3)"
+          @keydown.enter="updateTabIndexes(3)"
         />
         <div
           v-else
@@ -252,8 +253,8 @@
             'character_creation.buttons.titles.complete'
           )}`"
           tabindex="0"
-          @click="currentTabIndex = 3"
-          @keydown.enter="currentTabIndex = 3"
+          @click="updateTabIndexes(3)"
+          @keydown.enter="updateTabIndexes(3)"
         >
           <mdicon
             class="dot-complete"
@@ -271,8 +272,8 @@
             'character_creation.buttons.titles.dot'
           )}`"
           tabindex="0"
-          @click="currentTabIndex = 4"
-          @keydown.enter="currentTabIndex = 4"
+          @click="updateTabIndexes(4)"
+          @keydown.enter="updateTabIndexes(4)"
         />
         <div
           v-else
@@ -282,8 +283,8 @@
             'character_creation.buttons.titles.complete'
           )}`"
           tabindex="0"
-          @click="currentTabIndex = 4"
-          @keydown.enter="currentTabIndex = 4"
+          @click="updateTabIndexes(4)"
+          @keydown.enter="updateTabIndexes(4)"
         >
           <mdicon
             class="dot-complete"
@@ -301,8 +302,8 @@
             'character_creation.buttons.titles.dot'
           )}`"
           tabindex="0"
-          @click="currentTabIndex = 5"
-          @keydown.enter="currentTabIndex = 5"
+          @click="updateTabIndexes(5)"
+          @keydown.enter="updateTabIndexes(5)"
         />
         <div
           v-else
@@ -312,8 +313,8 @@
             'character_creation.buttons.titles.complete'
           )}`"
           tabindex="0"
-          @click="currentTabIndex = 5"
-          @keydown.enter="currentTabIndex = 5"
+          @click="updateTabIndexes(5)"
+          @keydown.enter="updateTabIndexes(5)"
         >
           <mdicon
             class="dot-complete"
@@ -331,8 +332,8 @@
             'character_creation.buttons.titles.dot'
           )}`"
           tabindex="0"
-          @click="currentTabIndex = 6"
-          @keydown.enter="currentTabIndex = 6"
+          @click="updateTabIndexes(6)"
+          @keydown.enter="updateTabIndexes(6)"
         />
         <div
           v-else
@@ -342,8 +343,8 @@
             'character_creation.buttons.titles.complete'
           )}`"
           tabindex="0"
-          @click="currentTabIndex = 6"
-          @keydown.enter="currentTabIndex = 6"
+          @click="updateTabIndexes(6)"
+          @keydown.enter="updateTabIndexes(6)"
         >
           <mdicon
             class="dot-complete"
@@ -361,8 +362,8 @@
             'character_creation.buttons.titles.dot'
           )}`"
           tabindex="0"
-          @click="currentTabIndex = 7"
-          @keydown.enter="currentTabIndex = 7"
+          @click="updateTabIndexes(7)"
+          @keydown.enter="updateTabIndexes(7)"
         />
         <div
           v-else
@@ -372,8 +373,8 @@
             'character_creation.buttons.titles.complete'
           )}`"
           tabindex="0"
-          @click="currentTabIndex = 7"
-          @keydown.enter="currentTabIndex = 7"
+          @click="updateTabIndexes(7)"
+          @keydown.enter="updateTabIndexes(7)"
         >
           <mdicon
             class="dot-complete"
@@ -389,7 +390,7 @@
             type="button"
             :title="$t('character_creation.buttons.titles.next')"
             :disabled="currentTabIndex === 7"
-            @click="currentTabIndex++"
+            @click="incrementTabIndex"
           >
             <mdicon name="chevron-right" />
           </button>
@@ -451,6 +452,7 @@ export default {
       descriptionIsValid: false,
       equipmentIsValid: false,
       goldIsValid: false,
+      previousTabIndex: 0,
       screenSize: 0,
       spellsAreValid: false,
       racesAreValid: false,
@@ -463,6 +465,18 @@ export default {
   methods: {
     createCharacter() {
       console.log("Create Character Click");
+    },
+    decrementTabIndex() {
+      this.previousTabIndex = this.currentTabIndex;
+      this.currentTabIndex--;
+    },
+    incrementTabIndex() {
+      this.previousTabIndex = this.currentTabIndex;
+      this.currentTabIndex++;
+    },
+    updateTabIndexes(newIndex) {
+      this.previousTabIndex = this.currentTabIndex;
+      this.currentTabIndex = newIndex;
     },
   },
 };
@@ -522,17 +536,34 @@ export default {
     #creation-transition-area {
       height: 95%;
       margin-top: 85px;
+      width: 100%;
+      display: grid;
+
+      div {
+        grid-column: 1;
+        grid-row: 1;
+        padding: 0 16px;
+        height: 53vh;
+      }
     }
 
-    .slide-leave-active,
-    .slide-enter-active {
+    .slide-left-enter-active,
+    .slide-left-leave-active,
+    .slide-right-enter-active,
+    .slide-right-leave-active {
       transition: 0.3s;
     }
-    .slide-enter {
+    .slide-left-enter {
+      transform: translate(100%, 0);
+    }
+    .slide-left-leave-to {
       transform: translate(-100%, 0);
     }
-    .slide-leave-to {
+    .slide-right-enter {
       transform: translate(-100%, 0);
+    }
+    .slide-right-leave-to {
+      transform: translate(100%, 0);
     }
   }
 

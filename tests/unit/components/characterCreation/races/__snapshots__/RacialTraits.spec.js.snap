@@ -890,7 +890,7 @@ exports[`Racial Traits Component Snapshot - Genasi Air 1`] = `
   <div class="racial-trait card">
     <p class="racial-trait-title">general_labels.spells</p>
     <li class="racial-trait-value-list">
-      spells.levitate.name
+      spells.level_2.levitate.name
     </li>
   </div>
 </section>
@@ -968,7 +968,7 @@ exports[`Racial Traits Component Snapshot - Genasi Earth 1`] = `
   <div class="racial-trait card">
     <p class="racial-trait-title">general_labels.spells</p>
     <li class="racial-trait-value-list">
-      spells.pass_without_trace.name
+      spells.level_2.pass_without_trace.name
     </li>
   </div>
 </section>
@@ -1048,7 +1048,7 @@ exports[`Racial Traits Component Snapshot - Genasi Fire 1`] = `
   <div class="racial-trait card">
     <p class="racial-trait-title">general_labels.spells</p>
     <li class="racial-trait-value-list">
-      spells.produce_flame.name
+      spells.cantrips.produce_flame.name
     </li>
   </div>
 </section>
@@ -1136,7 +1136,7 @@ exports[`Racial Traits Component Snapshot - Genasi Water 1`] = `
   <div class="racial-trait card">
     <p class="racial-trait-title">general_labels.spells</p>
     <li class="racial-trait-value-list">
-      spells.shape_water.name
+      spells.cantrips.ray_of_frost.name
     </li>
   </div>
 </section>
@@ -2262,7 +2262,7 @@ exports[`Racial Traits Component Snapshot - Owlfolk 1`] = `
   <div class="racial-trait card">
     <p class="racial-trait-title">general_labels.spells</p>
     <li class="racial-trait-value-list">
-      spells.detect_magic.name
+      spells.level_1.detect_magic.name
     </li>
   </div>
 </section>
@@ -2489,7 +2489,7 @@ exports[`Racial Traits Component Snapshot - Tiefling 1`] = `
   <div class="racial-trait card">
     <p class="racial-trait-title">general_labels.spells</p>
     <li class="racial-trait-value-list">
-      spells.thaumaturgy.name
+      spells.cantrips.thaumaturgy.name
     </li>
   </div>
 </section>
@@ -2596,7 +2596,7 @@ exports[`Racial Traits Component Snapshot - Triton 1`] = `
   <div class="racial-trait card">
     <p class="racial-trait-title">general_labels.spells</p>
     <li class="racial-trait-value-list">
-      spells.fog_cloud.name
+      spells.level_1.fog_cloud.name
     </li>
   </div>
 </section>

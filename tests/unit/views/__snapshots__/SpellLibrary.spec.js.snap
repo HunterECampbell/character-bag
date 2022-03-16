@@ -1,0 +1,113 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Spell Library View Snapshot - Desktop 1`] = `
+<div id="spell-library-page" class="view">
+  <div id="spell-library-header">
+    <section id="tabs-area"><button id="cantrips-section-button" type="button" title="spell_library.buttons.titles.cantrips" class="tab-button active-tab">
+        spell_library.buttons.cantrips
+      </button>
+      <mdicon-stub name="chevron-right" class="next-icon"></mdicon-stub> <button id="level-1-section-button" type="button" title="spell_library.buttons.titles.level_1" class="tab-button">
+        spell_library.buttons.level_1
+      </button>
+      <mdicon-stub name="chevron-right" class="next-icon"></mdicon-stub> <button id="level-2-section-button" type="button" title="spell_library.buttons.titles.level_2" class="tab-button">
+        spell_library.buttons.level_2
+      </button>
+      <mdicon-stub name="chevron-right" class="next-icon"></mdicon-stub> <button id="level-3-section-button" type="button" title="spell_library.buttons.titles.level_3" class="tab-button">
+        spell_library.buttons.level_3
+      </button>
+      <mdicon-stub name="chevron-right" class="next-icon"></mdicon-stub> <button id="level-4-section-button" type="button" title="spell_library.buttons.titles.level_4" class="tab-button">
+        spell_library.buttons.level_4
+      </button>
+      <mdicon-stub name="chevron-right" class="next-icon"></mdicon-stub> <button id="level-5-section-button" type="button" title="spell_library.buttons.titles.level_5" class="tab-button">
+        spell_library.buttons.level_5
+      </button>
+      <mdicon-stub name="chevron-right" class="next-icon"></mdicon-stub> <button id="level-6-section-button" type="button" title="spell_library.buttons.titles.level_6" class="tab-button">
+        spell_library.buttons.level_6
+      </button>
+      <mdicon-stub name="chevron-right" class="next-icon"></mdicon-stub> <button id="level-7-section-button" type="button" title="spell_library.buttons.titles.level_7" class="tab-button">
+        spell_library.buttons.level_7
+      </button>
+      <mdicon-stub name="chevron-right" class="next-icon"></mdicon-stub> <button id="level-8-section-button" type="button" title="spell_library.buttons.titles.level_8" class="tab-button">
+        spell_library.buttons.level_8
+      </button>
+      <mdicon-stub name="chevron-right" class="next-icon"></mdicon-stub> <button id="level-9-section-button" type="button" title="spell_library.buttons.titles.level_9" class="tab-button">
+        spell_library.buttons.level_9
+      </button>
+    </section>
+  </div>
+  <div id="spell-library-body">
+    <transition-group-stub name="slide-right" id="library-transition-area">
+      <cantrips-stub></cantrips-stub>
+      <level1spells-stub style="display: none;"></level1spells-stub>
+      <level2spells-stub style="display: none;"></level2spells-stub>
+      <level3spells-stub style="display: none;"></level3spells-stub>
+      <level4spells-stub style="display: none;"></level4spells-stub>
+      <level5spells-stub style="display: none;"></level5spells-stub>
+      <level6spells-stub style="display: none;"></level6spells-stub>
+      <level7spells-stub style="display: none;"></level7spells-stub>
+      <level8spells-stub style="display: none;"></level8spells-stub>
+      <level9spells-stub style="display: none;"></level9spells-stub>
+    </transition-group-stub>
+  </div>
+  <div id="spell-library-footer">
+    <section id="dot-buttons-area">
+      <div id="previous-section-area"><button id="previous-section-button" type="button" title="spell_library.buttons.titles.previous" disabled="disabled" class="icon-button-with-background">
+          <mdicon-stub name="chevron-left"></mdicon-stub>
+        </button></div>
+      <div id="cantrips-dot-button" title="spell_library.buttons.races spell_library.buttons.titles.dot" tabindex="0" class="dot-button active-dot-button"></div>
+      <div id="level-1-dot-button" title="spell_library.buttons.level_1 spell_library.buttons.titles.dot" tabindex="0" class="dot-button"></div>
+      <div id="level-2-dot-button" title="spell_library.buttons.level_2 spell_library.buttons.titles.dot" tabindex="0" class="dot-button"></div>
+      <div id="level-3-dot-button" title="spell_library.buttons.level_3 spell_library.buttons.titles.dot" tabindex="0" class="dot-button"></div>
+      <div id="level-4-dot-button" title="spell_library.buttons.level_4 spell_library.buttons.titles.dot" tabindex="0" class="dot-button"></div>
+      <div id="level-5-dot-button" title="spell_library.buttons.level_5 spell_library.buttons.titles.dot" tabindex="0" class="dot-button"></div>
+      <div id="level-6-dot-button" title="spell_library.buttons.level_6 spell_library.buttons.titles.dot" tabindex="0" class="dot-button"></div>
+      <div id="level-7-dot-button" title="spell_library.buttons.level_7 spell_library.buttons.titles.dot" tabindex="0" class="dot-button"></div>
+      <div id="level-8-dot-button" title="spell_library.buttons.level_8 spell_library.buttons.titles.dot" tabindex="0" class="dot-button"></div>
+      <div id="level-9-dot-button" title="spell_library.buttons.level_9 spell_library.buttons.titles.dot" tabindex="0" class="dot-button"></div>
+      <div id="next-section-area"><button id="next-section-button" type="button" title="spell_library.buttons.titles.next" class="icon-button-with-background">
+          <mdicon-stub name="chevron-right"></mdicon-stub>
+        </button></div>
+    </section>
+  </div>
+</div>
+`;
+
+exports[`Spell Library View Snapshot - Phone 1`] = `
+<div id="spell-library-page" class="view">
+  <!---->
+  <div id="spell-library-body">
+    <transition-group-stub name="slide-right" id="library-transition-area">
+      <cantrips-stub></cantrips-stub>
+      <level1spells-stub style="display: none;"></level1spells-stub>
+      <level2spells-stub style="display: none;"></level2spells-stub>
+      <level3spells-stub style="display: none;"></level3spells-stub>
+      <level4spells-stub style="display: none;"></level4spells-stub>
+      <level5spells-stub style="display: none;"></level5spells-stub>
+      <level6spells-stub style="display: none;"></level6spells-stub>
+      <level7spells-stub style="display: none;"></level7spells-stub>
+      <level8spells-stub style="display: none;"></level8spells-stub>
+      <level9spells-stub style="display: none;"></level9spells-stub>
+    </transition-group-stub>
+  </div>
+  <div id="spell-library-footer">
+    <section id="dot-buttons-area">
+      <div id="previous-section-area"><button id="previous-section-button" type="button" title="spell_library.buttons.titles.previous" disabled="disabled" class="icon-button-with-background">
+          <mdicon-stub name="chevron-left"></mdicon-stub>
+        </button></div>
+      <div id="cantrips-dot-button" title="spell_library.buttons.races spell_library.buttons.titles.dot" tabindex="0" class="dot-button active-dot-button"></div>
+      <div id="level-1-dot-button" title="spell_library.buttons.level_1 spell_library.buttons.titles.dot" tabindex="0" class="dot-button"></div>
+      <div id="level-2-dot-button" title="spell_library.buttons.level_2 spell_library.buttons.titles.dot" tabindex="0" class="dot-button"></div>
+      <div id="level-3-dot-button" title="spell_library.buttons.level_3 spell_library.buttons.titles.dot" tabindex="0" class="dot-button"></div>
+      <div id="level-4-dot-button" title="spell_library.buttons.level_4 spell_library.buttons.titles.dot" tabindex="0" class="dot-button"></div>
+      <div id="level-5-dot-button" title="spell_library.buttons.level_5 spell_library.buttons.titles.dot" tabindex="0" class="dot-button"></div>
+      <div id="level-6-dot-button" title="spell_library.buttons.level_6 spell_library.buttons.titles.dot" tabindex="0" class="dot-button"></div>
+      <div id="level-7-dot-button" title="spell_library.buttons.level_7 spell_library.buttons.titles.dot" tabindex="0" class="dot-button"></div>
+      <div id="level-8-dot-button" title="spell_library.buttons.level_8 spell_library.buttons.titles.dot" tabindex="0" class="dot-button"></div>
+      <div id="level-9-dot-button" title="spell_library.buttons.level_9 spell_library.buttons.titles.dot" tabindex="0" class="dot-button"></div>
+      <div id="next-section-area"><button id="next-section-button" type="button" title="spell_library.buttons.titles.next" class="icon-button-with-background">
+          <mdicon-stub name="chevron-right"></mdicon-stub>
+        </button></div>
+    </section>
+  </div>
+</div>
+`;

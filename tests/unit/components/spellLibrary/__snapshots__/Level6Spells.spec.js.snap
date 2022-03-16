@@ -1,0 +1,1157 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
+<div id="spell-library-level-6-area">
+  <section id="spell-library-level-6" class="card">
+    <h1 id="library-level-6-header" class="card-header">
+      spell_library.titles.level_6
+    </h1>
+    <p id="library-level-6-slots" class="card-subheader">
+      0 general_labels.spell_slots
+    </p>
+    <section class="spells-cards-area"><button id="blade-barrier-button" title="spells.level_6.blade_barrier.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.blade_barrier.name
+        </p>
+      </button><button id="chain-lightning-button" title="spells.level_6.chain_lightning.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.chain_lightning.name
+        </p>
+      </button><button id="circle-of-death-button" title="spells.level_6.circle_of_death.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.circle_of_death.name
+        </p>
+      </button><button id="conjure-fey-button" title="spells.level_6.conjure_fey.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.conjure_fey.name
+        </p>
+      </button><button id="contingency-button" title="spells.level_6.contingency.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.contingency.name
+        </p>
+      </button><button id="create-undead-button" title="spells.level_6.create_undead.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.create_undead.name
+        </p>
+      </button><button id="disintegrate-button" title="spells.level_6.disintegrate.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.disintegrate.name
+        </p>
+      </button><button id="eyebite-button" title="spells.level_6.eyebite.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.eyebite.name
+        </p>
+      </button><button id="find-the-path-button" title="spells.level_6.find_the_path.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.find_the_path.name
+        </p>
+      </button><button id="flesh-to-stone-button" title="spells.level_6.flesh_to_stone.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.flesh_to_stone.name
+        </p>
+      </button><button id="forbiddance-button" title="spells.level_6.forbiddance.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.forbiddance.name
+        </p>
+      </button><button id="freezing-sphere-button" title="spells.level_6.freezing_sphere.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.freezing_sphere.name
+        </p>
+      </button><button id="globe-of-invulnerability-button" title="spells.level_6.globe_of_invulnerability.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.globe_of_invulnerability.name
+        </p>
+      </button><button id="guards-and-wards-button" title="spells.level_6.guards_and_wards.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.guards_and_wards.name
+        </p>
+      </button><button id="harm-button" title="spells.level_6.harm.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.harm.name
+        </p>
+      </button><button id="heal-button" title="spells.level_6.heal.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <mdicon-stub name="bottle-tonic-plus" class="heal-icon spell-icon"></mdicon-stub>
+        </div>
+        <p class="spell-name">
+          spells.level_6.heal.name
+        </p>
+      </button><button id="heroes-feast-button" title="spells.level_6.heroes_feast.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <mdicon-stub name="bottle-tonic-plus" class="heal-icon spell-icon"></mdicon-stub>
+        </div>
+        <p class="spell-name">
+          spells.level_6.heroes_feast.name
+        </p>
+      </button><button id="instant-summons-button" title="spells.level_6.instant_summons.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.instant_summons.name
+        </p>
+      </button><button id="magic-jar-button" title="spells.level_6.magic_jar.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.magic_jar.name
+        </p>
+      </button><button id="mass-suggestion-button" title="spells.level_6.mass_suggestion.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.mass_suggestion.name
+        </p>
+      </button><button id="move-earth-button" title="spells.level_6.move_earth.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.move_earth.name
+        </p>
+      </button><button id="planar-ally-button" title="spells.level_6.planar_ally.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.planar_ally.name
+        </p>
+      </button><button id="programmed-illusion-button" title="spells.level_6.programmed_illusion.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.programmed_illusion.name
+        </p>
+      </button><button id="sunbeam-button" title="spells.level_6.sunbeam.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.sunbeam.name
+        </p>
+      </button><button id="transport-via-plants-button" title="spells.level_6.transport_via_plants.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.transport_via_plants.name
+        </p>
+      </button><button id="true-seeing-button" title="spells.level_6.true_seeing.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.true_seeing.name
+        </p>
+      </button><button id="wall-of-ice-button" title="spells.level_6.wall_of_ice.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.wall_of_ice.name
+        </p>
+      </button><button id="wall-of-thorns-button" title="spells.level_6.wall_of_thorns.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.wall_of_thorns.name
+        </p>
+      </button><button id="wind-walk-button" title="spells.level_6.wind_walk.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.wind_walk.name
+        </p>
+      </button><button id="word-of-recall-button" title="spells.level_6.word_of_recall.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.word_of_recall.name
+        </p>
+      </button></section>
+  </section>
+  <!---->
+</div>
+`;
+
+exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
+<div id="spell-library-level-6-area">
+  <section id="spell-library-level-6" class="card">
+    <h1 id="library-level-6-header" class="card-header">
+      spell_library.titles.level_6
+    </h1>
+    <p id="library-level-6-slots" class="card-subheader">
+      0 general_labels.spell_slots
+    </p>
+    <section class="spells-cards-area"><button id="blade-barrier-button" title="spells.level_6.blade_barrier.name spell_library.buttons.titles.default" class="spells-card card learned">
+        <div class="spell-icons-area">
+          <mdicon-stub name="check-bold" class="learned-icon spell-icon"></mdicon-stub>
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.blade_barrier.name
+        </p>
+      </button><button id="chain-lightning-button" title="spells.level_6.chain_lightning.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.chain_lightning.name
+        </p>
+      </button><button id="circle-of-death-button" title="spells.level_6.circle_of_death.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.circle_of_death.name
+        </p>
+      </button><button id="conjure-fey-button" title="spells.level_6.conjure_fey.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.conjure_fey.name
+        </p>
+      </button><button id="contingency-button" title="spells.level_6.contingency.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.contingency.name
+        </p>
+      </button><button id="create-undead-button" title="spells.level_6.create_undead.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.create_undead.name
+        </p>
+      </button><button id="disintegrate-button" title="spells.level_6.disintegrate.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.disintegrate.name
+        </p>
+      </button><button id="eyebite-button" title="spells.level_6.eyebite.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.eyebite.name
+        </p>
+      </button><button id="find-the-path-button" title="spells.level_6.find_the_path.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.find_the_path.name
+        </p>
+      </button><button id="flesh-to-stone-button" title="spells.level_6.flesh_to_stone.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.flesh_to_stone.name
+        </p>
+      </button><button id="forbiddance-button" title="spells.level_6.forbiddance.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.forbiddance.name
+        </p>
+      </button><button id="freezing-sphere-button" title="spells.level_6.freezing_sphere.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.freezing_sphere.name
+        </p>
+      </button><button id="globe-of-invulnerability-button" title="spells.level_6.globe_of_invulnerability.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.globe_of_invulnerability.name
+        </p>
+      </button><button id="guards-and-wards-button" title="spells.level_6.guards_and_wards.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.guards_and_wards.name
+        </p>
+      </button><button id="harm-button" title="spells.level_6.harm.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.harm.name
+        </p>
+      </button><button id="heal-button" title="spells.level_6.heal.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <mdicon-stub name="bottle-tonic-plus" class="heal-icon spell-icon"></mdicon-stub>
+        </div>
+        <p class="spell-name">
+          spells.level_6.heal.name
+        </p>
+      </button><button id="heroes-feast-button" title="spells.level_6.heroes_feast.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <mdicon-stub name="bottle-tonic-plus" class="heal-icon spell-icon"></mdicon-stub>
+        </div>
+        <p class="spell-name">
+          spells.level_6.heroes_feast.name
+        </p>
+      </button><button id="instant-summons-button" title="spells.level_6.instant_summons.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.instant_summons.name
+        </p>
+      </button><button id="magic-jar-button" title="spells.level_6.magic_jar.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.magic_jar.name
+        </p>
+      </button><button id="mass-suggestion-button" title="spells.level_6.mass_suggestion.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.mass_suggestion.name
+        </p>
+      </button><button id="move-earth-button" title="spells.level_6.move_earth.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.move_earth.name
+        </p>
+      </button><button id="planar-ally-button" title="spells.level_6.planar_ally.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.planar_ally.name
+        </p>
+      </button><button id="programmed-illusion-button" title="spells.level_6.programmed_illusion.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.programmed_illusion.name
+        </p>
+      </button><button id="sunbeam-button" title="spells.level_6.sunbeam.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.sunbeam.name
+        </p>
+      </button><button id="transport-via-plants-button" title="spells.level_6.transport_via_plants.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.transport_via_plants.name
+        </p>
+      </button><button id="true-seeing-button" title="spells.level_6.true_seeing.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.true_seeing.name
+        </p>
+      </button><button id="wall-of-ice-button" title="spells.level_6.wall_of_ice.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.wall_of_ice.name
+        </p>
+      </button><button id="wall-of-thorns-button" title="spells.level_6.wall_of_thorns.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.wall_of_thorns.name
+        </p>
+      </button><button id="wind-walk-button" title="spells.level_6.wind_walk.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.wind_walk.name
+        </p>
+      </button><button id="word-of-recall-button" title="spells.level_6.word_of_recall.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.word_of_recall.name
+        </p>
+      </button></section>
+  </section>
+  <!---->
+</div>
+`;
+
+exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`] = `
+<div id="spell-library-level-6-area">
+  <section id="spell-library-level-6" class="card">
+    <h1 id="library-level-6-header" class="card-header">
+      spell_library.titles.level_6
+    </h1>
+    <p id="library-level-6-slots" class="card-subheader">
+      0 general_labels.spell_slots
+    </p>
+    <section class="spells-cards-area"><button id="blade-barrier-button" title="spells.level_6.blade_barrier.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.blade_barrier.name
+        </p>
+      </button><button id="chain-lightning-button" title="spells.level_6.chain_lightning.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.chain_lightning.name
+        </p>
+      </button><button id="circle-of-death-button" title="spells.level_6.circle_of_death.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.circle_of_death.name
+        </p>
+      </button><button id="conjure-fey-button" title="spells.level_6.conjure_fey.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.conjure_fey.name
+        </p>
+      </button><button id="contingency-button" title="spells.level_6.contingency.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.contingency.name
+        </p>
+      </button><button id="create-undead-button" title="spells.level_6.create_undead.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.create_undead.name
+        </p>
+      </button><button id="disintegrate-button" title="spells.level_6.disintegrate.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.disintegrate.name
+        </p>
+      </button><button id="eyebite-button" title="spells.level_6.eyebite.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.eyebite.name
+        </p>
+      </button><button id="find-the-path-button" title="spells.level_6.find_the_path.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.find_the_path.name
+        </p>
+      </button><button id="flesh-to-stone-button" title="spells.level_6.flesh_to_stone.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.flesh_to_stone.name
+        </p>
+      </button><button id="forbiddance-button" title="spells.level_6.forbiddance.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.forbiddance.name
+        </p>
+      </button><button id="freezing-sphere-button" title="spells.level_6.freezing_sphere.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.freezing_sphere.name
+        </p>
+      </button><button id="globe-of-invulnerability-button" title="spells.level_6.globe_of_invulnerability.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.globe_of_invulnerability.name
+        </p>
+      </button><button id="guards-and-wards-button" title="spells.level_6.guards_and_wards.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.guards_and_wards.name
+        </p>
+      </button><button id="harm-button" title="spells.level_6.harm.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.harm.name
+        </p>
+      </button><button id="heal-button" title="spells.level_6.heal.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <mdicon-stub name="bottle-tonic-plus" class="heal-icon spell-icon"></mdicon-stub>
+        </div>
+        <p class="spell-name">
+          spells.level_6.heal.name
+        </p>
+      </button><button id="heroes-feast-button" title="spells.level_6.heroes_feast.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <mdicon-stub name="bottle-tonic-plus" class="heal-icon spell-icon"></mdicon-stub>
+        </div>
+        <p class="spell-name">
+          spells.level_6.heroes_feast.name
+        </p>
+      </button><button id="instant-summons-button" title="spells.level_6.instant_summons.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.instant_summons.name
+        </p>
+      </button><button id="magic-jar-button" title="spells.level_6.magic_jar.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.magic_jar.name
+        </p>
+      </button><button id="mass-suggestion-button" title="spells.level_6.mass_suggestion.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.mass_suggestion.name
+        </p>
+      </button><button id="move-earth-button" title="spells.level_6.move_earth.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.move_earth.name
+        </p>
+      </button><button id="planar-ally-button" title="spells.level_6.planar_ally.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.planar_ally.name
+        </p>
+      </button><button id="programmed-illusion-button" title="spells.level_6.programmed_illusion.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.programmed_illusion.name
+        </p>
+      </button><button id="sunbeam-button" title="spells.level_6.sunbeam.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.sunbeam.name
+        </p>
+      </button><button id="transport-via-plants-button" title="spells.level_6.transport_via_plants.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.transport_via_plants.name
+        </p>
+      </button><button id="true-seeing-button" title="spells.level_6.true_seeing.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.true_seeing.name
+        </p>
+      </button><button id="wall-of-ice-button" title="spells.level_6.wall_of_ice.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.wall_of_ice.name
+        </p>
+      </button><button id="wall-of-thorns-button" title="spells.level_6.wall_of_thorns.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.wall_of_thorns.name
+        </p>
+      </button><button id="wind-walk-button" title="spells.level_6.wind_walk.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.wind_walk.name
+        </p>
+      </button><button id="word-of-recall-button" title="spells.level_6.word_of_recall.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.word_of_recall.name
+        </p>
+      </button></section>
+  </section>
+  <div id="spell-data-modal" class="modal">
+    <div id="spell-data-card" class="card">
+      <div id="spell-data-header-area">
+        <h1 id="spell-data-header" class="card-header">
+          spells.level_6.blade_barrier.name
+        </h1> <button title="spell_library.buttons.titles.close" class="close-modal-button icon-button">
+          <mdicon-stub name="close"></mdicon-stub>
+        </button>
+      </div>
+      <div id="spell-data-body-area">
+        <spelldata-stub spelldata="[object Object]"></spelldata-stub>
+      </div>
+      <div id="spell-data-footer-area" class="card-footer"><button id="learn-level-6-button" title="spell_library.buttons.titles.learn_spell" class="primary-button">
+          spell_library.buttons.learn_spell
+        </button></div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] = `
+<div id="spell-library-level-6-area">
+  <section id="spell-library-level-6" class="card">
+    <h1 id="library-level-6-header" class="card-header">
+      spell_library.titles.level_6
+    </h1>
+    <p id="library-level-6-slots" class="card-subheader">
+      0 general_labels.spell_slots
+    </p>
+    <section class="spells-cards-area"><button id="blade-barrier-button" title="spells.level_6.blade_barrier.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.blade_barrier.name
+        </p>
+      </button><button id="chain-lightning-button" title="spells.level_6.chain_lightning.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.chain_lightning.name
+        </p>
+      </button><button id="circle-of-death-button" title="spells.level_6.circle_of_death.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.circle_of_death.name
+        </p>
+      </button><button id="conjure-fey-button" title="spells.level_6.conjure_fey.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.conjure_fey.name
+        </p>
+      </button><button id="contingency-button" title="spells.level_6.contingency.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.contingency.name
+        </p>
+      </button><button id="create-undead-button" title="spells.level_6.create_undead.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.create_undead.name
+        </p>
+      </button><button id="disintegrate-button" title="spells.level_6.disintegrate.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.disintegrate.name
+        </p>
+      </button><button id="eyebite-button" title="spells.level_6.eyebite.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.eyebite.name
+        </p>
+      </button><button id="find-the-path-button" title="spells.level_6.find_the_path.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.find_the_path.name
+        </p>
+      </button><button id="flesh-to-stone-button" title="spells.level_6.flesh_to_stone.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.flesh_to_stone.name
+        </p>
+      </button><button id="forbiddance-button" title="spells.level_6.forbiddance.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.forbiddance.name
+        </p>
+      </button><button id="freezing-sphere-button" title="spells.level_6.freezing_sphere.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.freezing_sphere.name
+        </p>
+      </button><button id="globe-of-invulnerability-button" title="spells.level_6.globe_of_invulnerability.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.globe_of_invulnerability.name
+        </p>
+      </button><button id="guards-and-wards-button" title="spells.level_6.guards_and_wards.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.guards_and_wards.name
+        </p>
+      </button><button id="harm-button" title="spells.level_6.harm.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.harm.name
+        </p>
+      </button><button id="heal-button" title="spells.level_6.heal.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <mdicon-stub name="bottle-tonic-plus" class="heal-icon spell-icon"></mdicon-stub>
+        </div>
+        <p class="spell-name">
+          spells.level_6.heal.name
+        </p>
+      </button><button id="heroes-feast-button" title="spells.level_6.heroes_feast.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <mdicon-stub name="bottle-tonic-plus" class="heal-icon spell-icon"></mdicon-stub>
+        </div>
+        <p class="spell-name">
+          spells.level_6.heroes_feast.name
+        </p>
+      </button><button id="instant-summons-button" title="spells.level_6.instant_summons.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.instant_summons.name
+        </p>
+      </button><button id="magic-jar-button" title="spells.level_6.magic_jar.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.magic_jar.name
+        </p>
+      </button><button id="mass-suggestion-button" title="spells.level_6.mass_suggestion.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.mass_suggestion.name
+        </p>
+      </button><button id="move-earth-button" title="spells.level_6.move_earth.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.move_earth.name
+        </p>
+      </button><button id="planar-ally-button" title="spells.level_6.planar_ally.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.planar_ally.name
+        </p>
+      </button><button id="programmed-illusion-button" title="spells.level_6.programmed_illusion.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.programmed_illusion.name
+        </p>
+      </button><button id="sunbeam-button" title="spells.level_6.sunbeam.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.sunbeam.name
+        </p>
+      </button><button id="transport-via-plants-button" title="spells.level_6.transport_via_plants.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.transport_via_plants.name
+        </p>
+      </button><button id="true-seeing-button" title="spells.level_6.true_seeing.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.true_seeing.name
+        </p>
+      </button><button id="wall-of-ice-button" title="spells.level_6.wall_of_ice.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.wall_of_ice.name
+        </p>
+      </button><button id="wall-of-thorns-button" title="spells.level_6.wall_of_thorns.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.wall_of_thorns.name
+        </p>
+      </button><button id="wind-walk-button" title="spells.level_6.wind_walk.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.wind_walk.name
+        </p>
+      </button><button id="word-of-recall-button" title="spells.level_6.word_of_recall.name spell_library.buttons.titles.default" class="spells-card card">
+        <div class="spell-icons-area">
+          <!---->
+          <!---->
+          <!---->
+        </div>
+        <p class="spell-name">
+          spells.level_6.word_of_recall.name
+        </p>
+      </button></section>
+  </section>
+  <!---->
+</div>
+`;

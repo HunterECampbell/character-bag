@@ -1,0 +1,256 @@
+<template>
+  <div id="spell-library-level-2-area">
+    <section id="spell-library-level-2" class="card">
+      <h1 id="library-level-2-header" class="card-header">
+        {{ $t("spell_library.titles.level_2") }}
+      </h1>
+      <p id="library-level-2-slots" class="card-subheader">
+        {{ spellSlots.level2.total }} {{ $t("general_labels.spell_slots") }}
+      </p>
+
+      <section class="spells-cards-area">
+        <button
+          :id="`${spell.id}-button`"
+          class="spells-card card"
+          :class="{
+            learned: learnedSpellIDs && learnedSpellIDs.includes(spell.id),
+          }"
+          :title="`${spell.name} ${$t('spell_library.buttons.titles.default')}`"
+          v-for="(spell, index) in spells"
+          :key="spell.id"
+          @click="openModalWithSpellData(index)"
+        >
+          <div class="spell-icons-area">
+            <mdicon
+              v-if="learnedSpellIDs && learnedSpellIDs.includes(spell.id)"
+              class="learned-icon spell-icon"
+              name="check-bold"
+            />
+            <mdicon
+              v-if="spell.damage"
+              class="attack-icon spell-icon"
+              name="sword-cross"
+            />
+            <mdicon
+              v-if="spell.healing"
+              class="heal-icon spell-icon"
+              name="bottle-tonic-plus"
+            />
+          </div>
+          <p class="spell-name">
+            {{ spell.name }}
+          </p>
+        </button>
+      </section>
+    </section>
+
+    <div v-if="showSpellData" id="spell-data-modal" class="modal">
+      <div id="spell-data-card" class="card" v-on-clickaway="closeModal">
+        <div id="spell-data-header-area">
+          <h1 id="spell-data-header" class="card-header">
+            {{ displayedSpellData.name }}
+          </h1>
+
+          <button
+            class="close-modal-button icon-button"
+            :title="$t('spell_library.buttons.titles.close')"
+            @click="closeModal"
+          >
+            <mdicon name="close" />
+          </button>
+        </div>
+
+        <div id="spell-data-body-area">
+          <SpellData :spellData="displayedSpellData" />
+        </div>
+
+        <div id="spell-data-footer-area" class="card-footer">
+          <button
+            v-if="
+              learnedSpells.level2 &&
+              !learnedSpells.level2.includes(displayedSpellData)
+            "
+            id="learn-level-2-button"
+            class="primary-button"
+            :title="$t('spell_library.buttons.titles.learn_spell')"
+            @click="
+              learnSpell({ level: 'level2', payload: displayedSpellData });
+              showSpellData = false;
+            "
+          >
+            {{ $t("spell_library.buttons.learn_spell") }}
+          </button>
+          <button
+            v-else
+            id="unlearn-level-2-button"
+            class="red-button"
+            :title="$t('spell_library.buttons.titles.forget_spell')"
+            @click="
+              forgetSpell({ level: 'level2', payload: displayedSpellData });
+              showSpellData = false;
+            "
+          >
+            {{ $t("spell_library.buttons.forget_spell") }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+import { mixin as clickaway } from "vue-clickaway";
+import level2JSON from "@/dataJSON/spellsJSON/level2JSON";
+import SpellData from "@/components/spellLibrary/SpellData.vue";
+import { mapGetters, mapMutations } from "vuex";
+
+export default {
+  name: "Level2Spells",
+  mixins: [clickaway],
+  components: {
+    SpellData,
+  },
+  data() {
+    return {
+      displayedSpellData: {},
+      spells: [],
+      showSpellData: false,
+    };
+  },
+  computed: {
+    ...mapGetters("spells", ["learnedSpells", "spellSlots"]),
+    learnedSpellIDs() {
+      const spellIDs = this.learnedSpells.level2.map((spell) => spell.id);
+      return spellIDs;
+    },
+  },
+  created() {
+    this.spells = level2JSON.map((spell) => {
+      return {
+        id: spell.id,
+        name: spell.name,
+        damage: spell.damage,
+        healing: spell.healing,
+      };
+    });
+  },
+  methods: {
+    ...mapMutations("spells", ["forgetSpell", "learnSpell"]),
+    closeModal() {
+      this.showSpellData = false;
+      this.displayedSpellData = {};
+    },
+    openModalWithSpellData(index) {
+      this.displayedSpellData = level2JSON[index];
+      this.showSpellData = true;
+    },
+  },
+};
+</script>
+
+<style lang="scss" scoped>
+#spell-library-level-2-area {
+  height: 94%;
+  margin-top: -42px;
+
+  #spell-library-level-2 {
+    overflow: auto;
+    height: 100%;
+
+    .card-subheader {
+      margin-top: -16px;
+    }
+
+    .spells-cards-area {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      text-align: center;
+      flex-wrap: wrap;
+      padding: 0 16px;
+      overflow: auto;
+
+      .spells-card {
+        height: 175px;
+        width: 175px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        align-self: center;
+        border: solid 4px transparent;
+        background: var(--primary-color-transparent);
+        margin: 16px;
+        padding: 0;
+        position: relative;
+        transition-duration: 0.3s;
+        cursor: pointer;
+
+        &:hover {
+          border: solid 4px var(--primary-text-color);
+        }
+
+        &:disabled {
+          background: $disabled;
+          cursor: default !important;
+          border: solid 4px transparent !important;
+          box-shadow: none !important;
+
+          .spell-name {
+            color: var(--secondary-text-color);
+          }
+        }
+
+        .spell-icons-area {
+          width: 90%;
+          position: absolute;
+          top: 4px;
+          display: flex;
+          justify-content: flex-end;
+
+          .spell-icon svg {
+            fill: var(--primary-text-color);
+          }
+
+          .learned-icon {
+            width: 100%;
+            text-align: left;
+          }
+        }
+
+        .spell-name {
+          font-size: 20px;
+          color: var(--primary-text-color);
+          margin: 8px 0;
+        }
+      }
+      .learned {
+        border: solid 4px var(--primary-text-color);
+      }
+    }
+  }
+
+  #spell-data-card {
+    width: 60%;
+    max-height: 80%;
+
+    #spell-data-header-area {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+
+      .card-header {
+        width: 100%;
+        margin-right: -48px;
+      }
+
+      .close-modal-button {
+        align-self: flex-start;
+      }
+    }
+
+    #spell-data-body-area {
+      overflow: auto;
+    }
+  }
+}
+</style>

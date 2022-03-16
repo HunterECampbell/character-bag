@@ -471,7 +471,9 @@ const races = [
       size: i18n.t("sizes.medium"),
       speed: `6 ${i18n.t("general_labels.squares")}`,
       languages: [i18n.t("languages.common"), i18n.t("languages.primordial")],
-      spells: [{ id: null, name: i18n.t("spells.levitate.name") }], // TODO: Get ID (Spell: Levitate)
+      spells: [
+        { id: "levitate", name: i18n.t("spells.level_2.levitate.name") },
+      ],
       general: [
         {
           title: i18n.t("racial_traits.unending_breath.title"),
@@ -494,7 +496,12 @@ const races = [
       size: i18n.t("sizes.medium"),
       speed: `6 ${i18n.t("general_labels.squares")}`,
       languages: [i18n.t("languages.common"), i18n.t("languages.primordial")],
-      spells: [{ id: null, name: i18n.t("spells.pass_without_trace.name") }], // TODO: Get ID (Spell: Pass Without Trace)
+      spells: [
+        {
+          id: "pass-without-trace",
+          name: i18n.t("spells.level_2.pass_without_trace.name"),
+        },
+      ],
       general: [
         {
           title: i18n.t("racial_traits.earth_walk.title"),
@@ -520,10 +527,20 @@ const races = [
       resistances: [i18n.t("damage_types.fire")],
       levels: {
         "3rd": {
-          spells: [{ id: null, name: i18n.t("spells.burning_hands.name") }], // TODO: Get ID (Spell: Burning Hands)
+          spells: [
+            {
+              id: "burning-hands",
+              name: i18n.t("spells.level_1.burning_hands.name"),
+            },
+          ],
         },
       },
-      spells: [{ id: null, name: i18n.t("spells.produce_flame.name") }], // TODO: Get ID (Spell: Produce Flame)
+      spells: [
+        {
+          id: "produce-flame",
+          name: i18n.t("spells.cantrips.produce_flame.name"),
+        },
+      ],
       general: [
         {
           title: i18n.t("racial_traits.dark_vision"),
@@ -546,14 +563,22 @@ const races = [
       speed: `6 ${i18n.t("general_labels.squares")}`,
       languages: [i18n.t("languages.common"), i18n.t("languages.primordial")],
       resistances: [i18n.t("damage_types.acid")],
+      spells: [
+        {
+          id: "ray-of-frost",
+          name: i18n.t("spells.cantrips.ray_of_frost.name"),
+        },
+      ],
       levels: {
         "3rd": {
           spells: [
-            { id: null, name: i18n.t("spells.create_or_destroy_water.name") },
-          ], // TODO: Get ID (Spell: Create or Destroy Water)
+            {
+              id: "create-or-destroy-water",
+              name: i18n.t("spells.level_1.create_or_destroy_water.name"),
+            },
+          ],
         },
       },
-      spells: [{ id: null, name: i18n.t("spells.shape_water.name") }], // TODO: Get ID (Spell: Shape Water)
       general: [
         {
           title: i18n.t("racial_traits.amphibious.title"),
@@ -1021,7 +1046,12 @@ const races = [
       speed: `6 ${i18n.t("general_labels.squares")}`,
       proficiencies: [i18n.t("skills.stealth")],
       languages: [i18n.t("languages.common")],
-      spells: [{ id: null, name: i18n.t("spells.detect_magic.name") }], // TODO: Get ID (Spell: Detect Magic)
+      spells: [
+        {
+          id: "detect-magic",
+          name: i18n.t("spells.level_1.detect_magic.name"),
+        },
+      ],
       general: [
         {
           title: i18n.t("racial_traits.dark_vision"),
@@ -1113,13 +1143,22 @@ const races = [
       languages: [i18n.t("languages.common"), i18n.t("languages.infernal")],
       levels: {
         "2nd": {
-          spells: [{ id: null, name: i18n.t("spells.hellish_rebuke.name") }], // TODO: Get ID (Spell: Hellish Rebuke)
+          spells: [
+            {
+              id: "hellish-rebuke",
+              name: i18n.t("spells.level_1.hellish_rebuke.name"),
+            },
+          ],
         },
         "5th": {
-          spells: [{ id: null, name: i18n.t("spells.darkness.name") }], // TODO: Get ID (Spell: Darkness)
+          spells: [
+            { id: "darkness", name: i18n.t("spells.level_2.darkness.name") },
+          ],
         },
       },
-      spells: [{ id: null, name: i18n.t("spells.thaumaturgy.name") }], // TODO: Get ID (Spell: Thaumaturgy)
+      spells: [
+        { id: "thaumaturgy", name: i18n.t("spells.cantrips.thaumaturgy.name") },
+      ],
       general: [
         {
           title: i18n.t("racial_traits.dark_vision"),
@@ -1145,13 +1184,25 @@ const races = [
       languages: [i18n.t("languages.common")],
       levels: {
         "3rd": {
-          spells: [{ id: null, name: i18n.t("spells.gust_of_wind.name") }], // TODO: Get ID (Spell: Gust of Wind)
+          spells: [
+            {
+              id: "gust-of-wind",
+              name: i18n.t("spells.level_2.gust_of_wind.name"),
+            },
+          ],
         },
         "5th": {
-          spells: [{ id: null, name: i18n.t("spells.wall_of_water.name") }], // TODO: Get ID (Spell: Wall of Water)
+          spells: [
+            {
+              id: "sleet-storm",
+              name: i18n.t("spells.level_3.sleet_storm.name"),
+            },
+          ],
         },
       },
-      spells: [{ id: null, name: i18n.t("spells.fog_cloud.name") }], // TODO: Get ID (Spell: Fog Cloud)
+      spells: [
+        { id: "fog-cloud", name: i18n.t("spells.level_1.fog_cloud.name") },
+      ],
       general: [
         {
           title: i18n.t("racial_traits.amphibious.title"),
