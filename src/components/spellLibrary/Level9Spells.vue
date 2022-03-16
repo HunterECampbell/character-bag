@@ -8,7 +8,7 @@
         {{ spellSlots.level9.total }} {{ $t("general_labels.spell_slots") }}
       </p>
 
-      <section id="spells-cards-area">
+      <section class="spells-cards-area">
         <button
           :id="`${spell.id}-button`"
           class="spells-card card"
@@ -158,7 +158,7 @@ export default {
       margin-top: -16px;
     }
 
-    #spells-cards-area {
+    .spells-cards-area {
       display: flex;
       flex-direction: row;
       justify-content: center;

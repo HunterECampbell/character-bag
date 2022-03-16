@@ -5,7 +5,7 @@
         {{ $t("spell_library.titles.cantrips") }}
       </h1>
 
-      <section id="spells-cards-area">
+      <section class="spells-cards-area">
         <button
           :id="`${spell.id}-button`"
           class="spells-card card"
@@ -151,7 +151,7 @@ export default {
     overflow: auto;
     height: 100%;
 
-    #spells-cards-area {
+    .spells-cards-area {
       display: flex;
       flex-direction: row;
       justify-content: center;
