@@ -30,7 +30,7 @@ exports[`Character Creation View Snapshot - All Sections are Valid 1`] = `
     </section>
   </div>
   <div id="character-creation-body">
-    <transition-group-stub name="slide" id="creation-transition-area" mode="out-in">
+    <transition-group-stub name="slide-right" id="creation-transition-area">
       <charactercreationraces-stub></charactercreationraces-stub>
       <charactercreationclasses-stub style="display: none;"></charactercreationclasses-stub>
       <charactercreationabilities-stub style="display: none;"></charactercreationabilities-stub>
@@ -111,7 +111,7 @@ exports[`Character Creation View Snapshot - Desktop 1`] = `
     </section>
   </div>
   <div id="character-creation-body">
-    <transition-group-stub name="slide" id="creation-transition-area" mode="out-in">
+    <transition-group-stub name="slide-right" id="creation-transition-area">
       <charactercreationraces-stub></charactercreationraces-stub>
       <charactercreationclasses-stub style="display: none;"></charactercreationclasses-stub>
       <charactercreationabilities-stub style="display: none;"></charactercreationabilities-stub>
@@ -150,7 +150,7 @@ exports[`Character Creation View Snapshot - Phone 1`] = `
 <div id="character-creation-page" class="view">
   <!---->
   <div id="character-creation-body">
-    <transition-group-stub name="slide" id="creation-transition-area" mode="out-in">
+    <transition-group-stub name="slide-right" id="creation-transition-area">
       <charactercreationraces-stub></charactercreationraces-stub>
       <charactercreationclasses-stub style="display: none;"></charactercreationclasses-stub>
       <charactercreationabilities-stub style="display: none;"></charactercreationabilities-stub>
