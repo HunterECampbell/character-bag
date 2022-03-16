@@ -96,50 +96,62 @@ describe("Character Creation View", () => {
   it("Tabs - Goes to Races Section", async () => {
     wrapper.vm.currentTabIndex = 1;
     await wrapper.vm.$nextTick();
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(1);
     wrapper.find("#races-section-button").trigger("click");
     await wrapper.vm.$nextTick();
 
+    expect(wrapper.vm.previousTabIndex).toBe(1);
     expect(wrapper.vm.currentTabIndex).toBe(0);
   });
 
   it("Tabs - Goes to Classes Section", async () => {
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(0);
     wrapper.find("#classes-section-button").trigger("click");
     await wrapper.vm.$nextTick();
 
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(1);
   });
 
   it("Tabs - Goes to Abilities Section", async () => {
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(0);
     wrapper.find("#abilities-section-button").trigger("click");
     await wrapper.vm.$nextTick();
 
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(2);
   });
 
   it("Tabs - Goes to Description Section", async () => {
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(0);
     wrapper.find("#description-section-button").trigger("click");
     await wrapper.vm.$nextTick();
 
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(3);
   });
 
   it("Tabs - Goes to Spells Section", async () => {
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(0);
     wrapper.find("#spells-section-button").trigger("click");
     await wrapper.vm.$nextTick();
 
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(4);
   });
 
   it("Tabs - Goes to Equipment Section", async () => {
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(0);
     wrapper.find("#equipment-section-button").trigger("click");
     await wrapper.vm.$nextTick();
 
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(5);
   });
 
@@ -152,62 +164,76 @@ describe("Character Creation View", () => {
   });
 
   it("Tabs - Goes to Themes Section", async () => {
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(0);
     wrapper.find("#themes-section-button").trigger("click");
     await wrapper.vm.$nextTick();
 
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(7);
   });
 
   it("Pagination Arrows - Goes to Next Section", async () => {
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(0);
     wrapper.find("#next-section-button").trigger("click");
     await wrapper.vm.$nextTick();
 
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(1);
   });
 
   it("Pagination Arrows - Goes to Previous Section", async () => {
     wrapper.vm.currentTabIndex = 1;
     await wrapper.vm.$nextTick();
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(1);
     wrapper.find("#previous-section-button").trigger("click");
     await wrapper.vm.$nextTick();
 
+    expect(wrapper.vm.previousTabIndex).toBe(1);
     expect(wrapper.vm.currentTabIndex).toBe(0);
   });
 
   it("Pagination Dots - Goes to Races Section", async () => {
     wrapper.vm.currentTabIndex = 1;
     await wrapper.vm.$nextTick();
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(1);
     wrapper.find("#races-dot-button").trigger("click");
     await wrapper.vm.$nextTick();
 
+    expect(wrapper.vm.previousTabIndex).toBe(1);
     expect(wrapper.vm.currentTabIndex).toBe(0);
   });
 
   it("Pagination Dots - Goes to Classes Section", async () => {
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(0);
     wrapper.find("#classes-dot-button").trigger("click");
     await wrapper.vm.$nextTick();
 
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(1);
   });
 
   it("Pagination Dots - Goes to Abilities Section", async () => {
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(0);
     wrapper.find("#abilities-dot-button").trigger("click");
     await wrapper.vm.$nextTick();
 
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(2);
   });
 
   it("Pagination Dots - Goes to Description Section", async () => {
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(0);
     wrapper.find("#description-dot-button").trigger("click");
     await wrapper.vm.$nextTick();
 
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(3);
   });
 
@@ -220,31 +246,38 @@ describe("Character Creation View", () => {
   });
 
   it("Pagination Dots - Goes to Equipment Section", async () => {
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(0);
     wrapper.find("#equipment-dot-button").trigger("click");
     await wrapper.vm.$nextTick();
 
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(5);
   });
 
   it("Pagination Dots - Goes to Gold Section", async () => {
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(0);
     wrapper.find("#gold-dot-button").trigger("click");
     await wrapper.vm.$nextTick();
 
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(6);
   });
 
   it("Pagination Dots - Goes to Themes Section", async () => {
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(0);
     wrapper.find("#themes-dot-button").trigger("click");
     await wrapper.vm.$nextTick();
 
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(7);
   });
 
   it("Pagination Check Icons - Goes to Races Section", async () => {
     wrapper.vm.currentTabIndex = 1;
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(1);
 
     wrapper.vm.racesAreValid = true;
@@ -252,10 +285,12 @@ describe("Character Creation View", () => {
     wrapper.find("#races-check-button").trigger("click");
     await wrapper.vm.$nextTick();
 
+    expect(wrapper.vm.previousTabIndex).toBe(1);
     expect(wrapper.vm.currentTabIndex).toBe(0);
   });
 
   it("Pagination Check Icons - Goes to Classes Section", async () => {
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(0);
 
     wrapper.vm.classesAreValid = true;
@@ -263,10 +298,12 @@ describe("Character Creation View", () => {
     wrapper.find("#classes-check-button").trigger("click");
     await wrapper.vm.$nextTick();
 
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(1);
   });
 
   it("Pagination Check Icons - Goes to Abilities Section", async () => {
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(0);
 
     wrapper.vm.abilitiesAreValid = true;
@@ -274,10 +311,12 @@ describe("Character Creation View", () => {
     wrapper.find("#abilities-check-button").trigger("click");
     await wrapper.vm.$nextTick();
 
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(2);
   });
 
   it("Pagination Check Icons - Goes to Description Section", async () => {
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(0);
 
     wrapper.vm.descriptionIsValid = true;
@@ -285,10 +324,12 @@ describe("Character Creation View", () => {
     wrapper.find("#description-check-button").trigger("click");
     await wrapper.vm.$nextTick();
 
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(3);
   });
 
   it("Pagination Check Icons - Goes to Spells Section", async () => {
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(0);
 
     wrapper.vm.spellsAreValid = true;
@@ -296,10 +337,12 @@ describe("Character Creation View", () => {
     wrapper.find("#spells-check-button").trigger("click");
     await wrapper.vm.$nextTick();
 
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(4);
   });
 
   it("Pagination Check Icons - Goes to Equipment Section", async () => {
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(0);
 
     wrapper.vm.equipmentIsValid = true;
@@ -307,10 +350,12 @@ describe("Character Creation View", () => {
     wrapper.find("#equipment-check-button").trigger("click");
     await wrapper.vm.$nextTick();
 
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(5);
   });
 
   it("Pagination Check Icons - Goes to Gold Section", async () => {
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(0);
 
     wrapper.vm.goldIsValid = true;
@@ -318,10 +363,12 @@ describe("Character Creation View", () => {
     wrapper.find("#gold-check-button").trigger("click");
     await wrapper.vm.$nextTick();
 
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(6);
   });
 
   it("Pagination Check Icons - Goes to Themes Section", async () => {
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(0);
 
     wrapper.vm.themesAreValid = true;
@@ -329,6 +376,7 @@ describe("Character Creation View", () => {
     wrapper.find("#themes-check-button").trigger("click");
     await wrapper.vm.$nextTick();
 
+    expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(7);
   });
 });
