@@ -63,12 +63,15 @@
 
         <div id="spell-data-footer-area" class="card-footer">
           <button
-            v-if="learnedSpells && !learnedSpells.includes(displayedSpellData)"
+            v-if="
+              learnedSpells.cantrips &&
+              !learnedSpells.cantrips.includes(displayedSpellData)
+            "
             id="learn-cantrip-button"
             class="primary-button"
             :title="$t('spell_library.buttons.titles.learn_spell')"
             @click="
-              learnSpell(displayedSpellData);
+              learnSpell({ level: 'cantrips', payload: displayedSpellData });
               showSpellData = false;
             "
           >
@@ -80,7 +83,7 @@
             class="red-button"
             :title="$t('spell_library.buttons.titles.forget_spell')"
             @click="
-              forgetSpell(displayedSpellData);
+              forgetSpell({ level: 'cantrips', payload: displayedSpellData });
               showSpellData = false;
             "
           >
@@ -114,7 +117,7 @@ export default {
   computed: {
     ...mapGetters("spells", ["learnedSpells"]),
     learnedSpellIDs() {
-      const spellIDs = this.learnedSpells.map((spell) => spell.id);
+      const spellIDs = this.learnedSpells.cantrips.map((spell) => spell.id);
       return spellIDs;
     },
   },

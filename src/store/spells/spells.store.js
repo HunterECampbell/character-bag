@@ -1,6 +1,17 @@
 function initialState() {
   return {
-    learnedSpells: [],
+    learnedSpells: {
+      cantrips: [],
+      level1: [],
+      level2: [],
+      level3: [],
+      level4: [],
+      level5: [],
+      level6: [],
+      level7: [],
+      level8: [],
+      level9: [],
+    },
     spellSlots: {
       level1: {
         used: 0,
@@ -56,11 +67,14 @@ const auth = {
   },
 
   mutations: {
-    forgetSpell(state, payload) {
-      state.learnedSpells.splice(state.learnedSpells.indexOf(payload), 1);
+    forgetSpell(state, args) {
+      state.learnedSpells[args.level].splice(
+        state.learnedSpells[args.level].indexOf(args.payload),
+        1
+      );
     },
-    learnSpell(state, payload) {
-      state.learnedSpells.push(payload);
+    learnSpell(state, args) {
+      state.learnedSpells[args.level].push(args.payload);
     },
   },
 };
