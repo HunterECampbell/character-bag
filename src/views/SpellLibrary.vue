@@ -8,7 +8,7 @@
           :class="{ 'active-tab': currentTabIndex === 0 }"
           type="button"
           :title="$t('spell_library.buttons.titles.cantrips')"
-          @click="currentTabIndex = 0"
+          @click="updateTabIndexes(0)"
         >
           {{ $t("spell_library.buttons.cantrips") }}
         </button>
@@ -21,7 +21,7 @@
           :class="{ 'active-tab': currentTabIndex === 1 }"
           type="button"
           :title="$t('spell_library.buttons.titles.level_1')"
-          @click="currentTabIndex = 1"
+          @click="updateTabIndexes(1)"
         >
           {{ $t("spell_library.buttons.level_1") }}
         </button>
@@ -34,7 +34,7 @@
           :class="{ 'active-tab': currentTabIndex === 2 }"
           type="button"
           :title="$t('spell_library.buttons.titles.level_2')"
-          @click="currentTabIndex = 2"
+          @click="updateTabIndexes(2)"
         >
           {{ $t("spell_library.buttons.level_2") }}
         </button>
@@ -47,7 +47,7 @@
           :class="{ 'active-tab': currentTabIndex === 3 }"
           type="button"
           :title="$t('spell_library.buttons.titles.level_3')"
-          @click="currentTabIndex = 3"
+          @click="updateTabIndexes(3)"
         >
           {{ $t("spell_library.buttons.level_3") }}
         </button>
@@ -60,7 +60,7 @@
           :class="{ 'active-tab': currentTabIndex === 4 }"
           type="button"
           :title="$t('spell_library.buttons.titles.level_4')"
-          @click="currentTabIndex = 4"
+          @click="updateTabIndexes(4)"
         >
           {{ $t("spell_library.buttons.level_4") }}
         </button>
@@ -73,7 +73,7 @@
           :class="{ 'active-tab': currentTabIndex === 5 }"
           type="button"
           :title="$t('spell_library.buttons.titles.level_5')"
-          @click="currentTabIndex = 5"
+          @click="updateTabIndexes(5)"
         >
           {{ $t("spell_library.buttons.level_5") }}
         </button>
@@ -86,7 +86,7 @@
           :class="{ 'active-tab': currentTabIndex === 6 }"
           type="button"
           :title="$t('spell_library.buttons.titles.level_6')"
-          @click="currentTabIndex = 6"
+          @click="updateTabIndexes(6)"
         >
           {{ $t("spell_library.buttons.level_6") }}
         </button>
@@ -99,7 +99,7 @@
           :class="{ 'active-tab': currentTabIndex === 7 }"
           type="button"
           :title="$t('spell_library.buttons.titles.level_7')"
-          @click="currentTabIndex = 7"
+          @click="updateTabIndexes(7)"
         >
           {{ $t("spell_library.buttons.level_7") }}
         </button>
@@ -112,7 +112,7 @@
           :class="{ 'active-tab': currentTabIndex === 8 }"
           type="button"
           :title="$t('spell_library.buttons.titles.level_8')"
-          @click="currentTabIndex = 8"
+          @click="updateTabIndexes(8)"
         >
           {{ $t("spell_library.buttons.level_8") }}
         </button>
@@ -125,7 +125,7 @@
           :class="{ 'active-tab': currentTabIndex === 9 }"
           type="button"
           :title="$t('spell_library.buttons.titles.level_9')"
-          @click="currentTabIndex = 9"
+          @click="updateTabIndexes(9)"
         >
           {{ $t("spell_library.buttons.level_9") }}
         </button>
@@ -133,7 +133,12 @@
     </div>
 
     <div id="spell-library-body">
-      <transition-group id="library-transition-area" name="slide" mode="out-in">
+      <transition-group
+        id="library-transition-area"
+        :name="
+          previousTabIndex < currentTabIndex ? 'slide-left' : 'slide-right'
+        "
+      >
         <Cantrips v-show="currentTabIndex === 0" key="0" />
         <Level1Spells v-show="currentTabIndex === 1" key="1" />
         <Level2Spells v-show="currentTabIndex === 2" key="2" />
@@ -156,7 +161,7 @@
             type="button"
             :title="$t('spell_library.buttons.titles.previous')"
             :disabled="currentTabIndex === 0"
-            @click="currentTabIndex--"
+            @click="decrementTabIndex"
           >
             <mdicon name="chevron-left" />
           </button>
@@ -170,8 +175,8 @@
             'spell_library.buttons.titles.dot'
           )}`"
           tabindex="0"
-          @click="currentTabIndex = 0"
-          @keydown.enter="currentTabIndex = 0"
+          @click="updateTabIndexes(0)"
+          @keydown.enter="updateTabIndexes(0)"
         />
 
         <div
@@ -182,8 +187,8 @@
             'spell_library.buttons.titles.dot'
           )}`"
           tabindex="0"
-          @click="currentTabIndex = 1"
-          @keydown.enter="currentTabIndex = 1"
+          @click="updateTabIndexes(1)"
+          @keydown.enter="updateTabIndexes(1)"
         />
 
         <div
@@ -194,8 +199,8 @@
             'spell_library.buttons.titles.dot'
           )}`"
           tabindex="0"
-          @click="currentTabIndex = 2"
-          @keydown.enter="currentTabIndex = 2"
+          @click="updateTabIndexes(2)"
+          @keydown.enter="updateTabIndexes(2)"
         />
 
         <div
@@ -206,8 +211,8 @@
             'spell_library.buttons.titles.dot'
           )}`"
           tabindex="0"
-          @click="currentTabIndex = 3"
-          @keydown.enter="currentTabIndex = 3"
+          @click="updateTabIndexes(3)"
+          @keydown.enter="updateTabIndexes(3)"
         />
 
         <div
@@ -218,8 +223,8 @@
             'spell_library.buttons.titles.dot'
           )}`"
           tabindex="0"
-          @click="currentTabIndex = 4"
-          @keydown.enter="currentTabIndex = 4"
+          @click="updateTabIndexes(4)"
+          @keydown.enter="updateTabIndexes(4)"
         />
 
         <div
@@ -230,8 +235,8 @@
             'spell_library.buttons.titles.dot'
           )}`"
           tabindex="0"
-          @click="currentTabIndex = 5"
-          @keydown.enter="currentTabIndex = 5"
+          @click="updateTabIndexes(5)"
+          @keydown.enter="updateTabIndexes(5)"
         />
 
         <div
@@ -242,8 +247,8 @@
             'spell_library.buttons.titles.dot'
           )}`"
           tabindex="0"
-          @click="currentTabIndex = 6"
-          @keydown.enter="currentTabIndex = 6"
+          @click="updateTabIndexes(6)"
+          @keydown.enter="updateTabIndexes(6)"
         />
 
         <div
@@ -254,8 +259,8 @@
             'spell_library.buttons.titles.dot'
           )}`"
           tabindex="0"
-          @click="currentTabIndex = 7"
-          @keydown.enter="currentTabIndex = 7"
+          @click="updateTabIndexes(7)"
+          @keydown.enter="updateTabIndexes(7)"
         />
 
         <div
@@ -266,8 +271,8 @@
             'spell_library.buttons.titles.dot'
           )}`"
           tabindex="0"
-          @click="currentTabIndex = 8"
-          @keydown.enter="currentTabIndex = 8"
+          @click="updateTabIndexes(8)"
+          @keydown.enter="updateTabIndexes(8)"
         />
 
         <div
@@ -278,8 +283,8 @@
             'spell_library.buttons.titles.dot'
           )}`"
           tabindex="0"
-          @click="currentTabIndex = 9"
-          @keydown.enter="currentTabIndex = 9"
+          @click="updateTabIndexes(9)"
+          @keydown.enter="updateTabIndexes(9)"
         />
 
         <div id="next-section-area">
@@ -289,7 +294,7 @@
             type="button"
             :title="$t('spell_library.buttons.titles.next')"
             :disabled="currentTabIndex === 9"
-            @click="currentTabIndex++"
+            @click="incrementTabIndex"
           >
             <mdicon name="chevron-right" />
           </button>
@@ -328,11 +333,26 @@ export default {
   data() {
     return {
       currentTabIndex: 0,
+      previousTabIndex: 0,
       screenSize: 0,
     };
   },
   created() {
     this.screenSize = window.innerWidth;
+  },
+  methods: {
+    decrementTabIndex() {
+      this.previousTabIndex = this.currentTabIndex;
+      this.currentTabIndex--;
+    },
+    incrementTabIndex() {
+      this.previousTabIndex = this.currentTabIndex;
+      this.currentTabIndex++;
+    },
+    updateTabIndexes(newIndex) {
+      this.previousTabIndex = this.currentTabIndex;
+      this.currentTabIndex = newIndex;
+    },
   },
 };
 </script>
@@ -392,20 +412,33 @@ export default {
       height: 95%;
       margin-top: 85px;
       width: 100%;
-      padding: 4px;
+      display: grid;
+
+      div {
+        grid-column: 1;
+        grid-row: 1;
+        padding: 0 16px;
+        height: 65vh;
+      }
     }
 
-    .slide-leave-active {
-      display: none;
-    }
-    .slide-enter-active {
+    .slide-left-enter-active,
+    .slide-left-leave-active,
+    .slide-right-enter-active,
+    .slide-right-leave-active {
       transition: 0.3s;
     }
-    .slide-enter {
+    .slide-left-enter {
+      transform: translate(100%, 0);
+    }
+    .slide-left-leave-to {
       transform: translate(-100%, 0);
     }
-    .slide-leave-to {
+    .slide-right-enter {
       transform: translate(-100%, 0);
+    }
+    .slide-right-leave-to {
+      transform: translate(100%, 0);
     }
   }
 
