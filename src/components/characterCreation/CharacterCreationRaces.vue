@@ -72,7 +72,7 @@
 
         <div id="race-data-body-area">
           <RacialTraits :racialData="displayedRaceData" />
-          <BonusSelections
+          <RaceBonusSelections
             v-if="displayedRaceData.bonuses"
             :racialData="displayedRaceData"
             @allBonusesSelected="setBonusesAreValid"
@@ -113,14 +113,14 @@
 <script>
 import { mixin as clickaway } from "vue-clickaway";
 import racesJSON from "@/dataJSON/racesJSON";
-import BonusSelections from "@/components/general/BonusSelections.vue";
+import RaceBonusSelections from "@/components/featuresAndTraits/RaceBonusSelections.vue";
 import RacialTraits from "@/components/featuresAndTraits/RacialTraits.vue";
 
 export default {
   name: "CharacterCreationRaces",
   mixins: [clickaway],
   components: {
-    BonusSelections,
+    RaceBonusSelections,
     RacialTraits,
   },
   data() {

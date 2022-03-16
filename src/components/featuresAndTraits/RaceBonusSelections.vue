@@ -481,7 +481,7 @@
 
 <script>
 export default {
-  name: "BonusSelections",
+  name: "RaceBonusSelections",
   props: {
     racialData: {
       type: Object,

@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`Bonus Selections Component Snapshot - Aarakocra 1`] = `
+exports[`Race Bonus Selections Component Snapshot - Aarakocra 1`] = `
 <div class="bonus-selections">
   <!---->
   <h1 class="bonus-header card-header">
@@ -20,7 +20,7 @@ exports[`Bonus Selections Component Snapshot - Aarakocra 1`] = `
 </div>
 `;
 
-exports[`Bonus Selections Component Snapshot - Aasimar 1`] = `
+exports[`Race Bonus Selections Component Snapshot - Aasimar 1`] = `
 <div class="bonus-selections">
   <!---->
   <h1 class="bonus-header card-header">
@@ -77,7 +77,7 @@ exports[`Bonus Selections Component Snapshot - Aasimar 1`] = `
 </div>
 `;
 
-exports[`Bonus Selections Component Snapshot - Bugbear 1`] = `
+exports[`Race Bonus Selections Component Snapshot - Bugbear 1`] = `
 <div class="bonus-selections">
   <!---->
   <h1 class="bonus-header card-header">
@@ -97,7 +97,7 @@ exports[`Bonus Selections Component Snapshot - Bugbear 1`] = `
 </div>
 `;
 
-exports[`Bonus Selections Component Snapshot - Centaur 1`] = `
+exports[`Race Bonus Selections Component Snapshot - Centaur 1`] = `
 <div class="bonus-selections">
   <!---->
   <h1 class="bonus-header card-header">
@@ -169,7 +169,7 @@ exports[`Bonus Selections Component Snapshot - Centaur 1`] = `
 </div>
 `;
 
-exports[`Bonus Selections Component Snapshot - Changeling 1`] = `
+exports[`Race Bonus Selections Component Snapshot - Changeling 1`] = `
 <div class="bonus-selections">
   <!---->
   <h1 class="bonus-header card-header">
@@ -226,7 +226,7 @@ exports[`Bonus Selections Component Snapshot - Changeling 1`] = `
 </div>
 `;
 
-exports[`Bonus Selections Component Snapshot - Custom Race 1`] = `
+exports[`Race Bonus Selections Component Snapshot - Custom Race 1`] = `
 <div class="bonus-selections">
   <div class="input-area"><label for="custom-race-input">character_creation.races.modal.inputs.race</label> <input id="custom-race-input"></div>
   <h1 class="bonus-header card-header">
@@ -1093,7 +1093,7 @@ exports[`Bonus Selections Component Snapshot - Custom Race 1`] = `
 </div>
 `;
 
-exports[`Bonus Selections Component Snapshot - Default 1`] = `
+exports[`Race Bonus Selections Component Snapshot - Default 1`] = `
 <div class="bonus-selections">
   <!---->
   <h1 class="bonus-header card-header">
@@ -1113,7 +1113,7 @@ exports[`Bonus Selections Component Snapshot - Default 1`] = `
 </div>
 `;
 
-exports[`Bonus Selections Component Snapshot - Dragonborn 1`] = `
+exports[`Race Bonus Selections Component Snapshot - Dragonborn 1`] = `
 <div class="bonus-selections">
   <!---->
   <h1 class="bonus-header card-header">
@@ -1240,7 +1240,7 @@ exports[`Bonus Selections Component Snapshot - Dragonborn 1`] = `
 </div>
 `;
 
-exports[`Bonus Selections Component Snapshot - Dwarf 1`] = `
+exports[`Race Bonus Selections Component Snapshot - Dwarf 1`] = `
 <div class="bonus-selections">
   <!---->
   <h1 class="bonus-header card-header">
@@ -1273,7 +1273,7 @@ exports[`Bonus Selections Component Snapshot - Dwarf 1`] = `
 </div>
 `;
 
-exports[`Bonus Selections Component Snapshot - Elf 1`] = `
+exports[`Race Bonus Selections Component Snapshot - Elf 1`] = `
 <div class="bonus-selections">
   <!---->
   <h1 class="bonus-header card-header">
@@ -1293,7 +1293,7 @@ exports[`Bonus Selections Component Snapshot - Elf 1`] = `
 </div>
 `;
 
-exports[`Bonus Selections Component Snapshot - Fairy 1`] = `
+exports[`Race Bonus Selections Component Snapshot - Fairy 1`] = `
 <div class="bonus-selections">
   <!---->
   <h1 class="bonus-header card-header">
@@ -1313,7 +1313,7 @@ exports[`Bonus Selections Component Snapshot - Fairy 1`] = `
 </div>
 `;
 
-exports[`Bonus Selections Component Snapshot - Genasi Air 1`] = `
+exports[`Race Bonus Selections Component Snapshot - Genasi Air 1`] = `
 <div class="bonus-selections">
   <!---->
   <h1 class="bonus-header card-header">
@@ -1333,7 +1333,7 @@ exports[`Bonus Selections Component Snapshot - Genasi Air 1`] = `
 </div>
 `;
 
-exports[`Bonus Selections Component Snapshot - Genasi Earth 1`] = `
+exports[`Race Bonus Selections Component Snapshot - Genasi Earth 1`] = `
 <div class="bonus-selections">
   <!---->
   <h1 class="bonus-header card-header">
@@ -1353,7 +1353,7 @@ exports[`Bonus Selections Component Snapshot - Genasi Earth 1`] = `
 </div>
 `;
 
-exports[`Bonus Selections Component Snapshot - Genasi Fire 1`] = `
+exports[`Race Bonus Selections Component Snapshot - Genasi Fire 1`] = `
 <div class="bonus-selections">
   <!---->
   <h1 class="bonus-header card-header">
@@ -1373,7 +1373,7 @@ exports[`Bonus Selections Component Snapshot - Genasi Fire 1`] = `
 </div>
 `;
 
-exports[`Bonus Selections Component Snapshot - Genasi Water 1`] = `
+exports[`Race Bonus Selections Component Snapshot - Genasi Water 1`] = `
 <div class="bonus-selections">
   <!---->
   <h1 class="bonus-header card-header">
@@ -1393,7 +1393,7 @@ exports[`Bonus Selections Component Snapshot - Genasi Water 1`] = `
 </div>
 `;
 
-exports[`Bonus Selections Component Snapshot - Gnome 1`] = `
+exports[`Race Bonus Selections Component Snapshot - Gnome 1`] = `
 <div class="bonus-selections">
   <!---->
   <h1 class="bonus-header card-header">
@@ -1413,7 +1413,7 @@ exports[`Bonus Selections Component Snapshot - Gnome 1`] = `
 </div>
 `;
 
-exports[`Bonus Selections Component Snapshot - Goblin 1`] = `
+exports[`Race Bonus Selections Component Snapshot - Goblin 1`] = `
 <div class="bonus-selections">
   <!---->
   <h1 class="bonus-header card-header">
@@ -1498,7 +1498,7 @@ exports[`Bonus Selections Component Snapshot - Goblin 1`] = `
 </div>
 `;
 
-exports[`Bonus Selections Component Snapshot - Half-Elf 1`] = `
+exports[`Race Bonus Selections Component Snapshot - Half-Elf 1`] = `
 <div class="bonus-selections">
   <!---->
   <h1 class="bonus-header card-header">
@@ -1833,7 +1833,7 @@ exports[`Bonus Selections Component Snapshot - Half-Elf 1`] = `
 </div>
 `;
 
-exports[`Bonus Selections Component Snapshot - Half-Orc 1`] = `
+exports[`Race Bonus Selections Component Snapshot - Half-Orc 1`] = `
 <div class="bonus-selections">
   <!---->
   <h1 class="bonus-header card-header">
@@ -1853,7 +1853,7 @@ exports[`Bonus Selections Component Snapshot - Half-Orc 1`] = `
 </div>
 `;
 
-exports[`Bonus Selections Component Snapshot - Halfling 1`] = `
+exports[`Race Bonus Selections Component Snapshot - Halfling 1`] = `
 <div class="bonus-selections">
   <!---->
   <h1 class="bonus-header card-header">
@@ -1873,7 +1873,7 @@ exports[`Bonus Selections Component Snapshot - Halfling 1`] = `
 </div>
 `;
 
-exports[`Bonus Selections Component Snapshot - Hobgoblin 1`] = `
+exports[`Race Bonus Selections Component Snapshot - Hobgoblin 1`] = `
 <div class="bonus-selections">
   <!---->
   <h1 class="bonus-header card-header">
@@ -1893,7 +1893,7 @@ exports[`Bonus Selections Component Snapshot - Hobgoblin 1`] = `
 </div>
 `;
 
-exports[`Bonus Selections Component Snapshot - Human 1`] = `
+exports[`Race Bonus Selections Component Snapshot - Human 1`] = `
 <div class="bonus-selections">
   <!---->
   <h1 class="bonus-header card-header">
@@ -2024,7 +2024,7 @@ exports[`Bonus Selections Component Snapshot - Human 1`] = `
 </div>
 `;
 
-exports[`Bonus Selections Component Snapshot - Kobold 1`] = `
+exports[`Race Bonus Selections Component Snapshot - Kobold 1`] = `
 <div class="bonus-selections">
   <!---->
   <h1 class="bonus-header card-header">
@@ -2059,7 +2059,7 @@ exports[`Bonus Selections Component Snapshot - Kobold 1`] = `
 </div>
 `;
 
-exports[`Bonus Selections Component Snapshot - Leonin 1`] = `
+exports[`Race Bonus Selections Component Snapshot - Leonin 1`] = `
 <div class="bonus-selections">
   <!---->
   <h1 class="bonus-header card-header">
@@ -2079,7 +2079,7 @@ exports[`Bonus Selections Component Snapshot - Leonin 1`] = `
 </div>
 `;
 
-exports[`Bonus Selections Component Snapshot - Lizardfolk 1`] = `
+exports[`Race Bonus Selections Component Snapshot - Lizardfolk 1`] = `
 <div class="bonus-selections">
   <!---->
   <h1 class="bonus-header card-header">
@@ -2248,7 +2248,7 @@ exports[`Bonus Selections Component Snapshot - Lizardfolk 1`] = `
 </div>
 `;
 
-exports[`Bonus Selections Component Snapshot - Minotaur 1`] = `
+exports[`Race Bonus Selections Component Snapshot - Minotaur 1`] = `
 <div class="bonus-selections">
   <!---->
   <h1 class="bonus-header card-header">
@@ -2305,7 +2305,7 @@ exports[`Bonus Selections Component Snapshot - Minotaur 1`] = `
 </div>
 `;
 
-exports[`Bonus Selections Component Snapshot - Orc 1`] = `
+exports[`Race Bonus Selections Component Snapshot - Orc 1`] = `
 <div class="bonus-selections">
   <!---->
   <h1 class="bonus-header card-header">
@@ -2325,64 +2325,7 @@ exports[`Bonus Selections Component Snapshot - Orc 1`] = `
 </div>
 `;
 
-exports[`Bonus Selections Component Snapshot - Owlfolk 1`] = `
-<div class="bonus-selections">
-  <!---->
-  <h1 class="bonus-header card-header">
-    general_labels.select_bonus
-  </h1>
-  <!---->
-  <!---->
-  <!---->
-  <!---->
-  <!---->
-  <!---->
-  <!---->
-  <!---->
-  <!---->
-  <div class="bonus-section">
-    <h1 class="card-subheader">
-      general_labels.choose
-      1
-      general_labels.language
-    </h1>
-    <div class="bonus-item-area"><button id="language-bonus-0" title="languages.abyssal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">languages.abyssal</p>
-      </button><button id="language-bonus-1" title="languages.celestial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">languages.celestial</p>
-      </button><button id="language-bonus-2" title="languages.deep_speech character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">languages.deep_speech</p>
-      </button><button id="language-bonus-3" title="languages.draconic character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">languages.draconic</p>
-      </button><button id="language-bonus-4" title="languages.dwarvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">languages.dwarvish</p>
-      </button><button id="language-bonus-5" title="languages.elvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">languages.elvish</p>
-      </button><button id="language-bonus-6" title="languages.giant character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">languages.giant</p>
-      </button><button id="language-bonus-7" title="languages.gnomish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">languages.gnomish</p>
-      </button><button id="language-bonus-8" title="languages.goblin character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">languages.goblin</p>
-      </button><button id="language-bonus-9" title="languages.halfling character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">languages.halfling</p>
-      </button><button id="language-bonus-10" title="languages.infernal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">languages.infernal</p>
-      </button><button id="language-bonus-11" title="languages.orc character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">languages.orc</p>
-      </button><button id="language-bonus-12" title="languages.primordial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">languages.primordial</p>
-      </button><button id="language-bonus-13" title="languages.sylvan character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">languages.sylvan</p>
-      </button><button id="language-bonus-14" title="languages.undercommon character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">languages.undercommon</p>
-      </button></div>
-  </div>
-  <!---->
-</div>
-`;
-
-exports[`Bonus Selections Component Snapshot - Rabbitfolk 1`] = `
+exports[`Race Bonus Selections Component Snapshot - Owlfolk 1`] = `
 <div class="bonus-selections">
   <!---->
   <h1 class="bonus-header card-header">
@@ -2439,7 +2382,64 @@ exports[`Bonus Selections Component Snapshot - Rabbitfolk 1`] = `
 </div>
 `;
 
-exports[`Bonus Selections Component Snapshot - Satyr 1`] = `
+exports[`Race Bonus Selections Component Snapshot - Rabbitfolk 1`] = `
+<div class="bonus-selections">
+  <!---->
+  <h1 class="bonus-header card-header">
+    general_labels.select_bonus
+  </h1>
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  <div class="bonus-section">
+    <h1 class="card-subheader">
+      general_labels.choose
+      1
+      general_labels.language
+    </h1>
+    <div class="bonus-item-area"><button id="language-bonus-0" title="languages.abyssal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.abyssal</p>
+      </button><button id="language-bonus-1" title="languages.celestial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.celestial</p>
+      </button><button id="language-bonus-2" title="languages.deep_speech character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.deep_speech</p>
+      </button><button id="language-bonus-3" title="languages.draconic character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.draconic</p>
+      </button><button id="language-bonus-4" title="languages.dwarvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.dwarvish</p>
+      </button><button id="language-bonus-5" title="languages.elvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.elvish</p>
+      </button><button id="language-bonus-6" title="languages.giant character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.giant</p>
+      </button><button id="language-bonus-7" title="languages.gnomish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.gnomish</p>
+      </button><button id="language-bonus-8" title="languages.goblin character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.goblin</p>
+      </button><button id="language-bonus-9" title="languages.halfling character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.halfling</p>
+      </button><button id="language-bonus-10" title="languages.infernal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.infernal</p>
+      </button><button id="language-bonus-11" title="languages.orc character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.orc</p>
+      </button><button id="language-bonus-12" title="languages.primordial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.primordial</p>
+      </button><button id="language-bonus-13" title="languages.sylvan character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.sylvan</p>
+      </button><button id="language-bonus-14" title="languages.undercommon character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
+        <p class="bonus-item-label">languages.undercommon</p>
+      </button></div>
+  </div>
+  <!---->
+</div>
+`;
+
+exports[`Race Bonus Selections Component Snapshot - Satyr 1`] = `
 <div class="bonus-selections">
   <!---->
   <h1 class="bonus-header card-header">
@@ -2459,7 +2459,7 @@ exports[`Bonus Selections Component Snapshot - Satyr 1`] = `
 </div>
 `;
 
-exports[`Bonus Selections Component Snapshot - Tiefling 1`] = `
+exports[`Race Bonus Selections Component Snapshot - Tiefling 1`] = `
 <div class="bonus-selections">
   <!---->
   <h1 class="bonus-header card-header">
@@ -2479,7 +2479,7 @@ exports[`Bonus Selections Component Snapshot - Tiefling 1`] = `
 </div>
 `;
 
-exports[`Bonus Selections Component Snapshot - Triton 1`] = `
+exports[`Race Bonus Selections Component Snapshot - Triton 1`] = `
 <div class="bonus-selections">
   <!---->
   <h1 class="bonus-header card-header">

@@ -109,7 +109,7 @@
       "buttons": {
         "titles": {
           "default": "Button",
-          "custom": "Custom Race Button"
+          "custom": "Custom Race"
         }
       },
       "modal": {
@@ -138,6 +138,40 @@
             "speed_bonus": "Speed Bonus Button",
             "resistance_bonus": "Resistance Bonus Button",
             "general_traits_bonus": "Racial Trait Bonus Button"
+          }
+        }
+      }
+    },
+    "classes": {
+      "title": "Choose a Class",
+      "subtitles": {
+        "hit_points": "Hit Points",
+        "proficiency_bonus": "Proficiency Bonus",
+        "skill_proficiencies": "Skill Proficiencies",
+        "armor_proficiencies": "Armor Proficiencies",
+        "weapon_proficiencies": "Weapon Proficiencies",
+        "starting_equipment": "Starting Equipment"
+      },
+      "buttons": {
+        "titles": {
+          "default": "Button",
+          "custom": "Custom Class"
+        }
+      },
+      "modal": {
+        "inputs": {
+          "class": "Class"
+        },
+        "buttons": {
+          "select_class": "Select Class",
+          "deselect_class": "Deselect Class",
+          "save_bonuses": "Save Bonuses",
+          "titles": {
+            "general": "Button",
+            "close": "Close Modal Button",
+            "select_class": "Select Class Button",
+            "deselect_class": "Deselect Class Button",
+            "save_bonuses": "Save Bonuses Button"
           }
         }
       }
@@ -244,6 +278,25 @@
     "woodcarvers_tools": "Woodcarver's Tools"
   },
 
+  "classes": {
+    "custom": "Custom",
+    "barbarian": "Barbarian",
+    "bard": "Bard",
+    "cleric": "Cleric",
+    "druid": "Druid",
+    "figher": "Figher",
+    "monk": "Monk",
+    "paladin": "Paladin",
+    "ranger": "Ranger",
+    "rogue": "Rogue",
+    "sorcerer": "Sorcerer",
+    "warlock": "Warlock",
+    "wizard": "Wizard",
+    "labels": {
+      "per_barbarian_level": "per Barbarian level"
+    }
+  },
+
   "damage_types": {
     "acid": "Acid",
     "bludgeoning": "Bludgeoning",
@@ -304,7 +357,10 @@
     "gaming_set_proficiency": "Gaming Set Proficiency",
     "gaming_set_proficiencies": "Gaming Set Proficiencies",
     "hemisphere": "Hemisphere",
+    "hit_dice": "Hit Dice",
     "hp": "HP",
+    "hp_at_first_level": "HP at 1st Level",
+    "hp_at_higher_levels": "HP at Higher Levels",
     "immediately": "immediately",
     "language": "Language",
     "languages": "Languages",
@@ -315,6 +371,7 @@
     "miles": "Miles",
     "na": "N/A",
     "or": "or",
+    "per_level": "per level",
     "proficiency": "Proficiency",
     "proficiencies": "Proficiencies",
     "racial_trait": "Racial Trait",
@@ -385,48 +442,99 @@
     "viol": "Viol"
   },
 
+  "packs": {
+    "explorers_pack": {
+      "title": "Explorer's Pack",
+      "backpack": "A Backpack",
+      "bedroll": "A Bedroll",
+      "mess_kit": "A Mess Kit",
+      "tinderbox": "A Tinderbox",
+      "torches": "10 Torches",
+      "rations": "10 Days of Rations",
+      "waterskin": "A Waterskin",
+      "hempen_rope": "10 Squares of Hempen Rope"
+    }
+  },
+
   "proficiencies": {
     "battleaxe": "Battleaxe",
+    "battleaxes": "Battleaxes",
     "blowgun": "Blowgun",
+    "blowguns": "Blowguns",
     "club": "Club",
+    "clubs": "Clubs",
     "dagger": "Dagger",
+    "daggers": "Daggers",
     "dart": "Dart",
+    "darts": "Darts",
     "flail": "Flail",
+    "flails": "Flails",
     "glaive": "Glaive",
+    "glaives": "Glaives",
     "greataxe": "Greataxe",
+    "greataxes": "Greataxes",
     "greatclub": "Greatclub",
+    "greatclubs": "Greatclubs",
     "greatsword": "Greatsword",
+    "greatswords": "Greatswords",
     "halberd": "Halberd",
+    "halberds": "Halberds",
     "handaxe": "Handaxe",
+    "handaxes": "Handaxes",
     "hand_crossbow": "Hand Crossbow",
+    "hand_crossbows": "Hand Crossbows",
     "heavy_armor": "Heavy Armor",
     "heavy_crossbow": "Heavy Crossbow",
+    "heavy_crossbows": "Heavy Crossbows",
     "javelin": "Javelin",
+    "javelins": "Javelins",
     "lance": "Lance",
+    "lances": "Lances",
     "light_armor": "Light Armor",
     "light_crossbow": "Light Crossbow",
+    "light_crossbows": "Light Crossbows",
     "light_hammer": "Light Hammer",
+    "light_hammers": "Light Hammers",
     "longbow": "Longbow",
+    "longbows": "Longbows",
     "longsword": "Longsword",
+    "longswords": "Longswords",
     "mace": "Mace",
+    "maces": "Maces",
     "maul": "Maul",
+    "mauls": "Mauls",
     "medium_armor": "Medium Armor",
     "morningstar": "Morningstar",
+    "morningstars": "Morningstars",
     "net": "Net",
+    "nets": "Nets",
     "pike": "Pike",
+    "pikes": "Pikes",
     "quarterstaff": "Quarterstaff",
+    "quarterstaffs": "Quarterstaffs",
     "rapier": "Rapier",
+    "rapiers": "Rapiers",
     "scimitar": "Scimitar",
+    "scimitars": "Scimitars",
     "shields": "Shields",
     "shortbow": "Shortbow",
+    "shortbows": "Shortbows",
     "shortsword": "Shortsword",
+    "shortswords": "Shortswords",
     "sickle": "Sickle",
+    "sickles": "Sickles",
     "sling": "Sling",
+    "slings": "Slings",
     "spear": "Spear",
+    "spears": "Spears",
     "trident": "Trident",
+    "tridents": "Tridents",
     "warhammer": "Warhammer",
+    "warhammers": "Warhammers",
     "war_pick": "War Pick",
-    "whip": "Whip"
+    "war_picks": "War Picks",
+    "whip": "Whip",
+    "whips": "Whips"
   },
 
   "races": {
@@ -4874,6 +4982,9 @@
       "intelligence": "INT",
       "strength": "STR",
       "wisdom": "WIS"
+    },
+    "labels": {
+      "constitution_modifier": "your Constitution Modifier"
     }
   },
 

@@ -1,15 +1,15 @@
 import { shallowMount, createLocalVue } from "@vue/test-utils";
 
-import BonusSelections from "@/components/general/BonusSelections.vue";
+import RaceBonusSelections from "@/components/featuresAndTraits/RaceBonusSelections.vue";
 import racesJSON from "@/dataJSON/racesJSON";
 
 const localVue = createLocalVue();
 
-describe("Bonus Selections Component", () => {
+describe("Race Bonus Selections Component", () => {
   let wrapper;
 
   beforeEach(() => {
-    wrapper = shallowMount(BonusSelections, {
+    wrapper = shallowMount(RaceBonusSelections, {
       mocks: {
         $t: (msg) => msg,
       },

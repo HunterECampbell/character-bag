@@ -1,0 +1,347 @@
+<template>
+  <section class="class-features-area" v-if="classData.classFeatures">
+    <div id="hp-area" class="feature-section">
+      <h2 class="card-subheader">
+        {{ $t("character_creation.classes.subtitles.hit_points") }}
+      </h2>
+
+      <section class="class-features-subarea">
+        <div class="class-feature card">
+          <p class="class-feature-title">{{ $t("general_labels.hit_dice") }}</p>
+          <p
+            class="class-feature-value-number-string"
+            :class="{
+              'class-feature-description':
+                classData.classFeatures.hitDice.description,
+            }"
+          >
+            {{
+              classData.classFeatures.hitDice.description
+                ? classData.classFeatures.hitDice.description
+                : classData.classFeatures.hitDice
+            }}
+          </p>
+        </div>
+
+        <div class="class-feature card">
+          <p class="class-feature-title">
+            {{ $t("general_labels.hp_at_first_level") }}
+          </p>
+          <p
+            class="class-feature-value-number-string"
+            :class="{
+              'class-feature-description':
+                classData.classFeatures.hitPointsAtFirstLevel.description,
+            }"
+          >
+            {{
+              classData.classFeatures.hitPointsAtFirstLevel.description
+                ? classData.classFeatures.hitPointsAtFirstLevel.description
+                : classData.classFeatures.hitPointsAtFirstLevel
+            }}
+          </p>
+        </div>
+
+        <div class="class-feature card">
+          <p class="class-feature-title">
+            {{ $t("general_labels.hp_at_higher_levels") }}
+          </p>
+          <p
+            class="class-feature-value-number-string"
+            :class="{
+              'class-feature-description':
+                classData.classFeatures.hitPointsAtHigherLevels.description,
+            }"
+          >
+            {{
+              classData.classFeatures.hitPointsAtHigherLevels.description
+                ? classData.classFeatures.hitPointsAtHigherLevels.description
+                : classData.classFeatures.hitPointsAtHigherLevels
+            }}
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <div id="proficiency-bonus-area" class="feature-section">
+      <h2 class="card-subheader">
+        {{ $t("character_creation.classes.subtitles.proficiency_bonus") }}
+      </h2>
+
+      <section class="class-features-subarea">
+        <div class="class-feature card">
+          <p class="class-feature-value-number">
+            +{{ classData.classFeatures.level1.proficiencyBonus }}
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <div
+      v-if="savingThrowProficiencies.length > 0"
+      id="saving-throw-proficiencies-area"
+      class="feature-section"
+    >
+      <h2 class="card-subheader">
+        {{ $t("character_creation.classes.subtitles.skill_proficiencies") }}
+      </h2>
+
+      <section class="class-features-subarea">
+        <div
+          class="class-feature small-feature card"
+          v-for="(item, index) in savingThrowProficiencies"
+          :key="`armor-proficiency-${index}`"
+        >
+          <p class="class-feature-single-value">
+            {{ item }}
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <div
+      v-if="armorProficiencies.length > 0"
+      id="armor-proficiencies-area"
+      class="feature-section"
+    >
+      <h2 class="card-subheader">
+        {{ $t("character_creation.classes.subtitles.armor_proficiencies") }}
+      </h2>
+
+      <section class="class-features-subarea">
+        <div
+          class="class-feature small-feature card"
+          v-for="(item, index) in armorProficiencies"
+          :key="`armor-proficiency-${index}`"
+        >
+          <p class="class-feature-single-value">
+            {{ item }}
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <div
+      v-if="weaponProficiencies.length > 0"
+      id="weapon-proficiencies-area"
+      class="feature-section"
+    >
+      <h2 class="card-subheader">
+        {{ $t("character_creation.classes.subtitles.weapon_proficiencies") }}
+      </h2>
+
+      <section class="class-features-subarea">
+        <div
+          class="class-feature small-feature card"
+          v-for="(item, index) in weaponProficiencies"
+          :key="`weapon-proficiency-${index}`"
+        >
+          <p class="class-feature-single-value">
+            {{ item }}
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <div
+      v-if="equipment.length > 0"
+      id="equipment-area"
+      class="feature-section"
+    >
+      <h2 class="card-subheader">
+        {{ $t("character_creation.classes.subtitles.starting_equipment") }}
+      </h2>
+
+      <section class="class-features-subarea">
+        <div
+          class="class-feature small-feature card"
+          :class="{ 'pack-item': item.pack }"
+          v-for="(item, index) in equipment"
+          :key="`weapon-proficiency-${index}`"
+        >
+          <div v-if="item.pack">
+            <p class="class-feature-title">
+              {{ $t(`packs.${item.pack}.title`) }}
+            </p>
+            <div class="pack-items-list">
+              <ul>
+                <li
+                  v-for="(packItem, index) in packs[item.pack]"
+                  :key="`pack-item-${index}`"
+                >
+                  {{ packItem }}
+                </li>
+              </ul>
+            </div>
+          </div>
+          <p v-else class="class-feature-single-value">
+            {{ item }}
+          </p>
+        </div>
+      </section>
+    </div>
+  </section>
+</template>
+
+<script>
+export default {
+  name: "ClassFeatures",
+  props: {
+    classData: {
+      type: Object,
+      required: true,
+    },
+  },
+  data() {
+    return {
+      availableMartialWeapons: [
+        this.$t("proficiencies.battleaxe"),
+        this.$t("proficiencies.flail"),
+        this.$t("proficiencies.glaive"),
+        this.$t("proficiencies.greataxe"),
+        this.$t("proficiencies.greatsword"),
+        this.$t("proficiencies.halberd"),
+        this.$t("proficiencies.lance"),
+        this.$t("proficiencies.longsword"),
+        this.$t("proficiencies.maul"),
+        this.$t("proficiencies.morningstar"),
+        this.$t("proficiencies.pike"),
+        this.$t("proficiencies.rapier"),
+        this.$t("proficiencies.scimitar"),
+        this.$t("proficiencies.shortsword"),
+        this.$t("proficiencies.trident"),
+        this.$t("proficiencies.war_pick"),
+        this.$t("proficiencies.warhammer"),
+        this.$t("proficiencies.whip"),
+      ],
+      availableSimpleWeapons: [
+        this.$t("proficiencies.club"),
+        this.$t("proficiencies.dagger"),
+        this.$t("proficiencies.greatclub"),
+        this.$t("proficiencies.handaxe"),
+        this.$t("proficiencies.javelin"),
+        this.$t("proficiencies.light_hammer"),
+        this.$t("proficiencies.mace"),
+        this.$t("proficiencies.quarterstaff"),
+        this.$t("proficiencies.sickle"),
+        this.$t("proficiencies.spear"),
+      ],
+      packs: {
+        explorers_pack: [
+          this.$t("packs.explorers_pack.backpack"),
+          this.$t("packs.explorers_pack.bedroll"),
+          this.$t("packs.explorers_pack.mess_kit"),
+          this.$t("packs.explorers_pack.tinderbox"),
+          this.$t("packs.explorers_pack.torches"),
+          this.$t("packs.explorers_pack.rations"),
+          this.$t("packs.explorers_pack.waterskin"),
+          this.$t("packs.explorers_pack.hempen_rope"),
+        ],
+      },
+    };
+  },
+  computed: {
+    armorProficiencies() {
+      return this.classData.classFeatures.armor ?? [];
+    },
+    equipment() {
+      return this.classData.classFeatures.equipment ?? [];
+    },
+    savingThrowProficiencies() {
+      return this.classData.classFeatures.savingThrows ?? [];
+    },
+    weaponProficiencies() {
+      let weapons = [];
+
+      if (this.classData.classFeatures.weapons.includes("martial_weapons"))
+        weapons.push(...this.availableMartialWeapons);
+      if (this.classData.classFeatures.weapons.includes("simple_weapons"))
+        weapons.push(...this.availableSimpleWeapons);
+      if (
+        !this.classData.classFeatures.weapons.includes("martial_weapons") &&
+        !this.classData.classFeatures.weapons.includes("simple_weapons")
+      )
+        weapons = this.classData.classFeatures.weapons;
+
+      return weapons.sort();
+    },
+  },
+};
+</script>
+
+<style lang="scss" scoped>
+.class-features-area {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  .class-features-subarea {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+
+  .class-feature {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    background: var(--primary-color-transparent);
+    height: 175px;
+    width: 175px;
+    margin: 12px;
+
+    .class-feature-title {
+      font-size: 28px;
+      margin-top: 0;
+      margin-bottom: 4px;
+    }
+
+    .class-feature-description {
+      font-size: 24px !important;
+    }
+    .class-feature-single-value {
+      font-size: 24px;
+      margin: auto;
+    }
+    .class-feature-value-number {
+      font-size: 48px;
+      margin: auto;
+    }
+    .class-feature-value-number-string {
+      font-size: 36px;
+      margin: auto;
+    }
+    // .class-feature-value-list {
+    //   font-size: 20px;
+    //   text-align: left;
+    // }
+    // .class-feature-value-text {
+    //   font-size: 19px;
+    //   margin: auto;
+    //   padding: 8px 0;
+    // }
+  }
+  .small-feature {
+    height: 125px;
+    width: 125px;
+  }
+  .pack-item {
+    height: 250px !important;
+    width: 200px !important;
+    position: relative;
+
+    .pack-items-list {
+      overflow: auto;
+      max-height: 70%;
+
+      li {
+        text-align: left;
+        font-size: 20px;
+      }
+    }
+  }
+}
+</style>
