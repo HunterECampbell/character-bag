@@ -1142,6 +1142,7 @@ export default {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+  padding-bottom: 24px;
 
   .bonus-item {
     height: 150px;
