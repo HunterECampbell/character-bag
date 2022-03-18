@@ -71,7 +71,7 @@
       <section class="class-features-subarea">
         <div class="class-feature card">
           <p class="class-feature-value-number">
-            +{{ classData.classFeatures.level1.proficiencyBonus }}
+            +{{ classData.classFeatures.levels.level1.proficiencyBonus }}
           </p>
         </div>
       </section>
@@ -275,6 +275,7 @@ export default {
   flex-direction: column;
   justify-content: center;
   flex-wrap: wrap;
+  margin-bottom: -24px;
 
   .class-features-subarea {
     display: flex;
@@ -341,6 +342,9 @@ export default {
         text-align: left;
         font-size: 20px;
       }
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(white, 0.7);
     }
   }
 }

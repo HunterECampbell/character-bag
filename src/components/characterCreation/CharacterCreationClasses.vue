@@ -78,11 +78,18 @@
 
         <div id="class-data-body-area">
           <ClassFeatures :classData="displayedClassData" />
+
+          <div class="divider" />
+
           <ClassBonusSelections
             v-if="displayedClassData.bonuses"
             :classData="displayedClassData"
             @allBonusesSelected="setBonusesAreValid"
           />
+
+          <div class="divider" />
+
+          <ClassLevelFeatures :classData="displayedClassData" />
         </div>
 
         <div id="class-data-footer-area" class="card-footer">
@@ -123,6 +130,7 @@ import { mixin as clickaway } from "vue-clickaway";
 import classesJSON from "@/dataJSON/classesJSON";
 import ClassBonusSelections from "@/components/featuresAndTraits/ClassBonusSelections.vue";
 import ClassFeatures from "@/components/featuresAndTraits/ClassFeatures.vue";
+import ClassLevelFeatures from "@/components/featuresAndTraits/ClassLevelFeatures.vue";
 
 export default {
   name: "CharacterCreationClasses",
@@ -130,6 +138,7 @@ export default {
   components: {
     ClassBonusSelections,
     ClassFeatures,
+    ClassLevelFeatures,
   },
   data() {
     return {

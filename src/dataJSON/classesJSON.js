@@ -40,8 +40,395 @@ const classes = [
         { pack: "explorers_pack" },
         `4 ${i18n.t("proficiencies.javelins")}`,
       ],
-      level1: {
-        proficiencyBonus: 2,
+      levels: {
+        level1: {
+          proficiencyBonus: 2,
+          rages: 2,
+          rageDamage: 2,
+          features: [
+            {
+              name: i18n.t("character_creation.classes.barbarian.rage.name"),
+              activationTime: `1 ${i18n.t("general_labels.bonus_action")}`,
+              advantages: [i18n.t("stats.strength")],
+              resistances: [
+                i18n.t("damage_types.bludgeoning"),
+                i18n.t("damage_types.piercing"),
+                i18n.t("damage_types.slashing"),
+              ],
+              duration: {
+                description: `1 ${i18n.t(
+                  "spells.durations.minute"
+                )} (10 ${i18n.t("spells.durations.turns")})`,
+              },
+              description: i18n.t(
+                "character_creation.classes.barbarian.rage.description"
+              ),
+              descriptionList: i18n.t(
+                "character_creation.classes.barbarian.rage.description_list"
+              ),
+              descriptionAfter: i18n.t(
+                "character_creation.classes.barbarian.rage.description_after"
+              ),
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.barbarian.unarmored_defense.name"
+              ),
+              armorClass: {
+                description: i18n.t(
+                  "character_creation.classes.barbarian.unarmored_defense.armor_class"
+                ),
+              },
+              description: i18n.t(
+                "character_creation.classes.barbarian.unarmored_defense.description"
+              ),
+            },
+          ],
+        },
+        level2: {
+          proficiencyBonus: 2,
+          rages: 2,
+          rageDamage: 2,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.barbarian.reckless_attack.name"
+              ),
+              advantages: [
+                `${i18n.t("stats.strength")} ${i18n.t(
+                  "general_labels.weapon_attacks"
+                )}`,
+              ],
+              disadvantages: [
+                `${i18n.t("general_labels.weapon_attacks")} ${i18n.t(
+                  "general_labels.against_you"
+                )}`,
+              ],
+              description: i18n.t(
+                "character_creation.classes.barbarian.reckless_attack.description"
+              ),
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.barbarian.danger_sense.name"
+              ),
+              advantages: [
+                `${i18n.t("stats.dexterity")} - ${i18n.t(
+                  "general_labels.effects_you_can_see"
+                )}`,
+              ],
+              description: i18n.t(
+                "character_creation.classes.barbarian.danger_sense.description"
+              ),
+            },
+          ],
+        },
+        level3: {
+          proficiencyBonus: 2,
+          rages: 3,
+          rageDamage: 2,
+          features: [
+            {
+              name: i18n.t("character_creation.classes.barbarian.frenzy.name"),
+              bonuses: [
+                i18n.t("character_creation.classes.barbarian.frenzy.advantage"),
+              ],
+              penalties: [`+1 ${i18n.t("general_labels.exhaustion_level")}`],
+              description: i18n.t(
+                "character_creation.classes.barbarian.frenzy.description"
+              ),
+            },
+          ],
+        },
+        level4: {
+          proficiencyBonus: 2,
+          rages: 3,
+          rageDamage: 2,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_1"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level5: {
+          proficiencyBonus: 3,
+          rages: 3,
+          rageDamage: 2,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.barbarian.extra_attack.name"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.barbarian.extra_attack.bonus"
+                ),
+              ],
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.barbarian.fast_movement.name"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.barbarian.fast_movement.bonus"
+                ),
+              ],
+            },
+          ],
+        },
+        level6: {
+          proficiencyBonus: 3,
+          rages: 4,
+          rageDamage: 2,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.barbarian.mindless_rage.name"
+              ),
+              immunities: [
+                i18n.t(
+                  "character_creation.classes.barbarian.mindless_rage.immunity"
+                ),
+              ],
+              description: i18n.t(
+                "character_creation.classes.barbarian.mindless_rage.description"
+              ),
+            },
+          ],
+        },
+        level7: {
+          proficiencyBonus: 3,
+          rages: 4,
+          rageDamage: 2,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.barbarian.feral_instinct.name"
+              ),
+              advantages: [i18n.t("general_labels.initiative")],
+              description: i18n.t(
+                "character_creation.classes.barbarian.feral_instinct.description"
+              ),
+            },
+          ],
+        },
+        level8: {
+          proficiencyBonus: 3,
+          rages: 4,
+          rageDamage: 2,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_2"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level9: {
+          proficiencyBonus: 4,
+          rages: 4,
+          rageDamage: 3,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.barbarian.brutal_critical.name_1"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.barbarian.brutal_critical.bonus_1"
+                ),
+              ],
+            },
+          ],
+        },
+        level10: {
+          proficiencyBonus: 4,
+          rages: 4,
+          rageDamage: 3,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.barbarian.intimidating_presence.name"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.barbarian.intimidating_presence.bonus"
+                ),
+              ],
+              description: i18n.t(
+                "character_creation.classes.barbarian.intimidating_presence.description"
+              ),
+            },
+          ],
+        },
+        level11: {
+          proficiencyBonus: 4,
+          rages: 4,
+          rageDamage: 3,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.barbarian.relentless_rage.name"
+              ),
+              description: i18n.t(
+                "character_creation.classes.barbarian.relentless_rage.description"
+              ),
+            },
+          ],
+        },
+        level12: {
+          proficiencyBonus: 4,
+          rages: 5,
+          rageDamage: 3,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_3"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level13: {
+          proficiencyBonus: 5,
+          rages: 5,
+          rageDamage: 3,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.barbarian.brutal_critical.name_2"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.barbarian.brutal_critical.bonus_2"
+                ),
+              ],
+            },
+          ],
+        },
+        level14: {
+          proficiencyBonus: 5,
+          rages: 5,
+          rageDamage: 3,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.barbarian.retaliation.name"
+              ),
+              activationTime: `1 ${i18n.t("general_labels.reaction")}`,
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.barbarian.retaliation.bonus"
+                ),
+              ],
+            },
+          ],
+        },
+        level15: {
+          proficiencyBonus: 5,
+          rages: 5,
+          rageDamage: 3,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.barbarian.persistent_rage.name"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.barbarian.persistent_rage.bonus"
+                ),
+              ],
+            },
+          ],
+        },
+        level16: {
+          proficiencyBonus: 5,
+          rages: 5,
+          rageDamage: 4,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_4"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level17: {
+          proficiencyBonus: 6,
+          rages: 6,
+          rageDamage: 4,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.barbarian.brutal_critical.name_3"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.barbarian.brutal_critical.bonus_3"
+                ),
+              ],
+            },
+          ],
+        },
+        level18: {
+          proficiencyBonus: 6,
+          rages: 6,
+          rageDamage: 4,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.barbarian.indomitable_might.name"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.barbarian.indomitable_might.bonus"
+                ),
+              ],
+            },
+          ],
+        },
+        level19: {
+          proficiencyBonus: 6,
+          rages: 6,
+          rageDamage: 4,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_5"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level20: {
+          proficiencyBonus: 6,
+          rages: i18n.t("general_labels.unlimited"),
+          rageDamage: 4,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.barbarian.primal_champion.name"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.barbarian.primal_champion.bonus_1"
+                ),
+                i18n.t(
+                  "character_creation.classes.barbarian.primal_champion.bonus_2"
+                ),
+              ],
+              description: i18n.t(
+                "character_creation.classes.barbarian.primal_champion.description"
+              ),
+            },
+          ],
+        },
       },
     },
     bonuses: {

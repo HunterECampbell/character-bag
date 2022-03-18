@@ -72,6 +72,14 @@
 
         <div id="race-data-body-area">
           <RacialTraits :racialData="displayedRaceData" />
+
+          <div
+            class="divider"
+            v-if="
+              displayedRaceData.id !== 'custom' && displayedRaceData.bonuses
+            "
+          />
+
           <RaceBonusSelections
             v-if="displayedRaceData.bonuses"
             :racialData="displayedRaceData"

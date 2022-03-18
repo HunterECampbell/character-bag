@@ -150,7 +150,20 @@
         "skill_proficiencies": "Skill Proficiencies",
         "armor_proficiencies": "Armor Proficiencies",
         "weapon_proficiencies": "Weapon Proficiencies",
-        "starting_equipment": "Starting Equipment"
+        "starting_equipment": "Starting Equipment",
+        "class_features": "Class Features"
+      },
+      "labels": {
+        "ability_score": "Ability Score",
+        "activation_time": "Activation Time",
+        "duration": "Duration",
+        "armor_class": "Armor Class",
+        "bonuses": "Bonuses",
+        "penalties": "Penalties",
+        "immunities": "Immunities",
+        "advantages": "Advantages",
+        "disadvantages": "Disadvantages",
+        "resistances": "Resistances"
       },
       "buttons": {
         "titles": {
@@ -172,6 +185,128 @@
             "select_class": "Select Class Button",
             "deselect_class": "Deselect Class Button",
             "save_bonuses": "Save Bonuses Button"
+          }
+        }
+      },
+      "ability_score_improvement": {
+        "name_1": "Ability Score Improvement 1",
+        "name_2": "Ability Score Improvement 2",
+        "name_3": "Ability Score Improvement 3",
+        "name_4": "Ability Score Improvement 4",
+        "name_5": "Ability Score Improvement 5"
+      },
+      "barbarian": {
+        "rage": {
+          "name": "Rage",
+          "description": {
+            "value_1": "In battle, you fight with primal ferocity. On your turn, you can enter a rage as a bonus action.",
+            "value_2": "While raging, you gain the following benefits if you aren’t wearing heavy armor:"
+          },
+          "description_list": {
+            "value_1": "You have advantage on Strength checks and Strength saving throws.",
+            "value_2": "When you make a melee weapon attack using Strength, you gain a bonus to the damage roll that increases as you gain levels as a barbarian, as shown in your Rage Damage.",
+            "value_3": "You have resistance to bludgeoning, piercing, and slashing damage."
+          },
+          "description_after": {
+            "value_1": "If you are able to cast spells, you can’t cast them or concentrate on them while raging.",
+            "value_2": "Your rage lasts for 1 minute (10 turns). It ends early if you are knocked unconscious or if your turn ends and you haven’t attacked a hostile creature since your last turn or taken damage since then. You can also end your rage on your turn as a bonus action.",
+            "value_3": "Once you have raged the number of times shown for your barbarian level, you must finish a long rest before you can rage again."
+          }
+        },
+        "unarmored_defense": {
+          "name": "Unarmored Defense",
+          "armor_class": "10 + your Dexterity Modifier + your Constitution Modifier",
+          "description": {
+            "value_1": "While you are not wearing any armor, your Armor Class equals 10 + your Dexterity modifier + your Constitution modifier.",
+            "value_2": "You can use a shield and still gain this benefit."
+          }
+        },
+        "reckless_attack": {
+          "name": "Reckless Attack",
+          "description": {
+            "value_1": "You can throw aside all concern for defense to attack with fierce desperation. When you make your first attack on your turn, you can decide to attack recklessly. Doing so gives you advantage on melee weapon attack rolls using Strength during this turn, but attack rolls against you have advantage until your next turn."
+          }
+        },
+        "danger_sense": {
+          "name": "Danger Sense",
+          "description": {
+            "value_1": "You gain an uncanny sense of when things nearby aren’t as they should be, giving you an edge when you dodge away from danger.",
+            "value_2": "You have advantage on Dexterity saving throws against effects that you can see, such as traps and spells.",
+            "value_3": "To gain this benefit, you can’t be blinded, deafened, or incapacitated."
+          }
+        },
+        "frenzy": {
+          "name": "Frenzy",
+          "advantage": "+1 Weapon Attack as a Bonus Action during your Rage",
+          "description": {
+            "value_1": "You can go into a frenzy when you rage. If you do so, for the duration of your rage you can make a single melee weapon attack as a bonus action on each of your turns after this one.",
+            "value_2": "When your rage ends, you suffer 1 level of exhaustion."
+          }
+        },
+        "extra_attack": {
+          "name": "Extra Attack",
+          "bonus": "Attack Twice"
+        },
+        "fast_movement": {
+          "name": "Fast Movement",
+          "bonus": "2 Square Speed Boost without Heavy Armor equipped"
+        },
+        "mindless_rage": {
+          "name": "Mindless Rage",
+          "immunity": "Charmed and Frightened during your Rage",
+          "description": {
+            "value_1": "You can’t be charmed or frightened while raging. If you are charmed or frightened when you enter your rage, the effect is suspended for the duration of the rage."
+          }
+        },
+        "feral_instinct": {
+          "name": "Feral Instinct",
+          "description": {
+            "value_1": "Your instincts are so honed that you have advantage on initiative rolls.",
+            "value_2": "Additionally, if you are surprised at the beginning of combat and aren’t incapacitated, you can act normally on your first turn, but only if you enter your Rage before doing anything else on that turn."
+          }
+        },
+        "brutal_critical": {
+          "name_1": "Brutal Critical 1",
+          "name_2": "Brutal Critical 2",
+          "name_3": "Brutal Critical 3",
+          "bonus_1": "+1 Dice Roll on Critical Damage",
+          "bonus_2": "+2 Dice Rolls on Critical Damage",
+          "bonus_3": "+3 Dice Rolls on Critical Damage"
+        },
+        "intimidating_presence": {
+          "name": "Intimidating Presence",
+          "bonus": "Frighten 1 Creature",
+          "description": {
+            "value_1": "You can use your action to frighten someone with your menacing presence. When you do so, choose 1 creature that you can see within 6 squares of you. If the creature can see or hear you, it must succeed on a Wisdom saving throw (DC equal to 8 + your proficiency bonus + your Charisma modifier) or be frightened of you until the end of your next turn. On subsequent turns, you can use your action to extend the duration of this effect on the frightened creature until the end of your next turn. This effect ends if the creature ends its turn out of line of sight or more than 12 squares away from you.",
+            "value_2": "If the creature succeeds on its saving throw, you can’t use this feature on that creature again for 24 hours."
+          }
+        },
+        "relentless_rage": {
+          "name": "Relentless Rage",
+          "description": {
+            "value_1": "Your rage can keep you fighting despite grievous wounds. If you drop to 0 hit points while you’re raging and don’t die outright, you can make a DC 10 Constitution saving throw. If you succeed, you drop to 1 hit point instead.",
+            "value_2": "Each time you use this feature after the first, the DC increases by 5. When you finish a short or long rest, the DC resets to 10."
+          }
+        },
+        "retaliation": {
+          "name": "Retaliation",
+          "bonus": "Make an Attack as a Reaction"
+        },
+        "persistent_rage": {
+          "name": "Persistent Rage",
+          "bonus": "Your rage only ends if you fall unconscious or if you choose to end it."
+        },
+        "indomitable_might": {
+          "name": "Indomitable Might",
+          "bonus": "If your total for a Strength check is less than your Strength score, you can use that score in place of the total."
+        },
+        "primal_champion": {
+          "name": "Primal Champion",
+          "bonus_1": "+4 Constitution",
+          "bonus_2": "+4 Strength",
+          "description": {
+            "value_1": "You embody the power of the wilds.",
+            "value_2": "Your Strength and Constitution scores increase by 4. Your maximum for those scores is now 24."
           }
         }
       }
@@ -343,15 +478,19 @@
   "general_labels": {
     "action": "Action",
     "advantages": "Advantages",
+    "against_you": "Against You",
     "and": "and",
     "artisan_tool_proficiency": "Artisan Tool Proficiency",
     "artisan_tool_proficiencies": "Artisan Tool Proficiencies",
+    "bonus": "Bonus",
     "bonus_action": "Bonus Action",
     "choose": "Choose",
     "current_hp": "Current HP",
     "disadvantages": "Disadvantages",
     "each_target": "Each target",
+    "effects_you_can_see": "For effects you can see",
     "end_its_next_turn": "at the end of its next turn",
+    "exhaustion_level": "Exhaustion Level",
     "gain": "Gain",
     "gains": "gains",
     "gaming_set_proficiency": "Gaming Set Proficiency",
@@ -362,10 +501,12 @@
     "hp_at_first_level": "HP at 1st Level",
     "hp_at_higher_levels": "HP at Higher Levels",
     "immediately": "immediately",
+    "initiative": "Initiative",
     "item": "Item",
     "items": "Items",
     "language": "Language",
     "languages": "Languages",
+    "level": "Level",
     "kilometer": "Kilometer",
     "kilometers": "Kilometers",
     "max_hp": "Max HP",
@@ -409,6 +550,7 @@
     "temporary_hp": "Temporary HP",
     "touch": "Touch",
     "unlimited": "Unlimited",
+    "weapon_attacks": "Weapon Attacks",
     "your": "Your"
   },
 
