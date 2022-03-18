@@ -463,6 +463,84 @@ const classes = [
       },
     },
   },
+
+  {
+    id: "bard",
+    name: i18n.t("classes.bard"),
+    icon: "BardIcon",
+    classFeatures: {
+      hitDice: {
+        description: `1d8 ${i18n.t("classes.labels.per_bard_level")}`,
+      },
+      hitPointsAtFirstLevel: {
+        description: `8 + ${i18n.t("stats.labels.constitution_modifier")}`,
+      },
+      hitPointsAtHigherLevels: {
+        description: `1d8 + ${i18n.t(
+          "stats.labels.constitution_modifier"
+        )} ${i18n.t("general_labels.per_level")}`,
+      },
+      savingThrows: [i18n.t("stats.charisma"), i18n.t("stats.dexterity")],
+      armor: [i18n.t("proficiencies.light_armor")],
+      weapons: [
+        "simple_weapons",
+        i18n.t("proficiencies.hand_crossbow"),
+        i18n.t("proficiencies.longsword"),
+        i18n.t("proficiencies.rapier"),
+        i18n.t("proficiencies.shortsword"),
+      ],
+      equipment: [
+        i18n.t("armors.leather"),
+        `${i18n.t("general_labels.a")} ${i18n.t("proficiencies.dagger")}`,
+      ],
+      levels: {
+        level1: {
+          proficiencyBonus: 2,
+        },
+      },
+    },
+    bonuses: {
+      equipment: {
+        choices: [
+          {
+            choices: [
+              [i18n.t("proficiencies.longsword")],
+              [i18n.t("proficiencies.rapier")],
+              ["simple_weapons"],
+            ],
+            amount: 1,
+            selected: [],
+          },
+          {
+            choices: [
+              [{ pack: "diplomats_pack" }],
+              [{ pack: "entertainers_pack" }],
+            ],
+            amount: 1,
+            selected: [],
+          },
+          {
+            choices: [
+              [i18n.t("musical_instruments.lute")],
+              ["musical_instruments"],
+            ],
+            amount: 1,
+            selected: [],
+          },
+        ],
+      },
+      skills: {
+        choices: ["all"],
+        amount: 3,
+        selected: [],
+      },
+      proficiencies: {
+        choices: ["musical_instruments"],
+        amount: 3,
+        selected: [],
+      },
+    },
+  },
 ];
 
 export default classes;

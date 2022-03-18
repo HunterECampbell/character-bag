@@ -237,6 +237,13 @@ export default {
 
           .class-icon {
             fill: var(--secondary-text-color);
+
+            ::v-deep .cls-1,
+            ::v-deep .cls-2,
+            ::v-deep .cls-3,
+            ::v-deep .cls-4 {
+              stroke: var(--secondary-text-color);
+            }
           }
 
           .custom-icon {
@@ -253,6 +260,13 @@ export default {
         .class-icon {
           padding: 8px 0;
           fill: var(--primary-text-color);
+
+          ::v-deep .cls-1,
+          ::v-deep .cls-2,
+          ::v-deep .cls-3,
+          ::v-deep .cls-4 {
+            stroke: var(--primary-text-color);
+          }
         }
       }
       .selected-class {

@@ -393,6 +393,10 @@
     }
   },
 
+  "armors": {
+    "leather": "Leather Armor"
+  },
+
   "artisan_tools": {
     "alchemists_supplies": "Alchemist's Supplies",
     "brewers_supplies": "Brewer's Supplies",
@@ -428,7 +432,8 @@
     "warlock": "Warlock",
     "wizard": "Wizard",
     "labels": {
-      "per_barbarian_level": "per Barbarian level"
+      "per_barbarian_level": "per Barbarian level",
+      "per_bard_level": "per Bard level"
     }
   },
 
@@ -476,6 +481,7 @@
   },
 
   "general_labels": {
+    "a": "A",
     "action": "Action",
     "advantages": "Advantages",
     "against_you": "Against You",
@@ -587,6 +593,30 @@
   },
 
   "packs": {
+    "diplomats_pack": {
+      "title": "Diplomat's Pack",
+      "chest": "A Chest",
+      "maps_and_scrolls": "2 Cases for Maps and Scrolls",
+      "fine_clothes": "A set of Fine Clothes",
+      "bottle_of_ink": "A Bottle of Ink",
+      "ink_pen": "An Ink Pen",
+      "lamp": "A Lamp",
+      "oil_flasks": "2 Oil Flasks",
+      "paper": "5 Sheets of Paper",
+      "perfume": "A Vial of Perfume",
+      "sealing_wax": "Sealing Wax",
+      "soap": "Soap"
+    },
+    "entertainers_pack": {
+      "title": "Entertainer's Pack",
+      "backpack": "A Backpack",
+      "bedroll": "A Bedroll",
+      "costumes": "2 Costumes",
+      "candles": "5 Candles",
+      "rations": "5 Days of Rations",
+      "waterskin": "A Waterskin",
+      "disguise_kit": "A Disguise Kit"
+    },
     "explorers_pack": {
       "title": "Explorer's Pack",
       "backpack": "A Backpack",

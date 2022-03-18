@@ -315,15 +315,6 @@ export default {
       font-size: 36px;
       margin: auto;
     }
-    // .class-feature-value-list {
-    //   font-size: 20px;
-    //   text-align: left;
-    // }
-    // .class-feature-value-text {
-    //   font-size: 19px;
-    //   margin: auto;
-    //   padding: 8px 0;
-    // }
   }
   .small-feature {
     height: 125px;

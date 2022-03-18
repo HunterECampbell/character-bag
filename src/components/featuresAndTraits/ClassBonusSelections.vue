@@ -63,7 +63,7 @@
         </h1>
         <div
           class="bonus-item-area item-group-area"
-          :class="{ 'item-group-area-or': index === itemGroup.length - 1 }"
+          :class="{ 'item-group-area-or': index < choice.choices.length - 1 }"
           v-for="(itemGroup, index) in choice.choices"
           :key="`equipment-item-group-${index}`"
         >
@@ -91,7 +91,7 @@
               <p class="bonus-item-label">{{ item }}</p>
             </button>
           </div>
-          <p v-if="index === itemGroup.length - 1" class="equipment-or">
+          <p v-if="index < choice.choices.length - 1" class="equipment-or">
             {{ $t("general_labels.or").toUpperCase() }}
           </p>
         </div>
