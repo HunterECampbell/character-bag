@@ -71,13 +71,18 @@
             <button
               :id="`equipment-bonus-${index}`"
               class="bonus-item card"
-              :class="{ selected: choice.selected.includes(item) }"
+              :class="{
+                selected: choice.selected.includes(item),
+                'pack-item': checkIsAPack(itemGroup),
+              }"
               v-for="(item, index) in getAvailableItems(
                 itemGroup,
                 choice.choices
               )"
               :key="`equipment-item-${index}`"
-              :title="`${item} ${$t(
+              :title="`${
+                item.pack ? $t(`packs.${item.pack}.title`) : item
+              } ${$t(
                 'character_creation.classes.modal.buttons.titles.general'
               )}`"
               :disabled="!choice.selected.includes(item) && choice.amount === 0"
@@ -88,7 +93,22 @@
                 )
               "
             >
-              <p class="bonus-item-label">{{ item }}</p>
+              <div class="pack-div" v-if="checkIsAPack(itemGroup)">
+                <p class="class-feature-title">
+                  {{ $t(`packs.${item.pack}.title`) }}
+                </p>
+                <div class="pack-items-list">
+                  <ul>
+                    <li
+                      v-for="(packItem, index) in packs[item.pack]"
+                      :key="`pack-item-${index}`"
+                    >
+                      {{ packItem }}
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <p v-else class="bonus-item-label">{{ item }}</p>
             </button>
           </div>
           <p v-if="index < choice.choices.length - 1" class="equipment-or">
@@ -133,6 +153,18 @@ export default {
         this.$t("proficiencies.warhammer"),
         this.$t("proficiencies.whip"),
       ],
+      availableMusicalInstruments: [
+        this.$t("musical_instruments.bagpipes"),
+        this.$t("musical_instruments.drum"),
+        this.$t("musical_instruments.dulcimer"),
+        this.$t("musical_instruments.flute"),
+        this.$t("musical_instruments.lute"),
+        this.$t("musical_instruments.lyre"),
+        this.$t("musical_instruments.horn"),
+        this.$t("musical_instruments.pan_flute"),
+        this.$t("musical_instruments.shawm"),
+        this.$t("musical_instruments.viol"),
+      ],
       availableSimpleWeapons: [
         this.$t("proficiencies.club"),
         this.$t("proficiencies.dagger"),
@@ -165,6 +197,30 @@ export default {
         this.$t("skills.stealth"),
         this.$t("skills.survival"),
       ],
+      packs: {
+        diplomats_pack: [
+          this.$t("packs.diplomats_pack.chest"),
+          this.$t("packs.diplomats_pack.maps_and_scrolls"),
+          this.$t("packs.diplomats_pack.fine_clothes"),
+          this.$t("packs.diplomats_pack.bottle_of_ink"),
+          this.$t("packs.diplomats_pack.ink_pen"),
+          this.$t("packs.diplomats_pack.lamp"),
+          this.$t("packs.diplomats_pack.oil_flasks"),
+          this.$t("packs.diplomats_pack.paper"),
+          this.$t("packs.diplomats_pack.perfume"),
+          this.$t("packs.diplomats_pack.sealing_wax"),
+          this.$t("packs.diplomats_pack.soap"),
+        ],
+        entertainers_pack: [
+          this.$t("packs.entertainers_pack.backpack"),
+          this.$t("packs.entertainers_pack.bedroll"),
+          this.$t("packs.entertainers_pack.costumes"),
+          this.$t("packs.entertainers_pack.candles"),
+          this.$t("packs.entertainers_pack.rations"),
+          this.$t("packs.entertainers_pack.waterskin"),
+          this.$t("packs.entertainers_pack.disguise_kit"),
+        ],
+      },
     };
   },
   computed: {
@@ -190,6 +246,9 @@ export default {
     this.checkIsValid();
   },
   methods: {
+    checkIsAPack(item) {
+      return item[0].pack;
+    },
     checkIsValid() {
       let skillsAreValid = false;
       let equipmentSelectionsAreValid = true;
@@ -215,7 +274,10 @@ export default {
     },
     getAvailableItems(itemList, choiceGroups) {
       const itemLists = {
+        diplomats_pack: this.packs.diplomats_pack,
+        entertainers_pack: this.packs.entertainers_pack,
         martial_weapons: this.availableMartialWeapons,
+        musical_instruments: this.availableMusicalInstruments,
         simple_weapons: this.availableSimpleWeapons,
       };
 
@@ -314,6 +376,34 @@ export default {
       text-align: center;
       font-size: 24px;
       margin: 0;
+    }
+  }
+  .pack-item {
+    height: 282px !important;
+    width: 232px !important;
+    position: relative;
+
+    .pack-div {
+      height: 100%;
+
+      .class-feature-title {
+        font-size: 28px;
+        margin-top: 0;
+        margin-bottom: 4px;
+      }
+
+      .pack-items-list {
+        overflow: auto;
+        max-height: 70%;
+
+        li {
+          text-align: left;
+          font-size: 20px;
+        }
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(white, 0.7);
+      }
     }
   }
   .selected {

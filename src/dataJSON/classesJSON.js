@@ -513,8 +513,7 @@ const classes = [
           },
           {
             choices: [
-              [{ pack: "diplomats_pack" }],
-              [{ pack: "entertainers_pack" }],
+              [{ pack: "diplomats_pack" }, { pack: "entertainers_pack" }],
             ],
             amount: 1,
             selected: [],

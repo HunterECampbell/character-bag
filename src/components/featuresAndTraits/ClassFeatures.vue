@@ -226,6 +226,7 @@ export default {
         this.$t("proficiencies.sickle"),
         this.$t("proficiencies.spear"),
       ],
+      musicalInstruments: {},
       packs: {
         explorers_pack: [
           this.$t("packs.explorers_pack.backpack"),
@@ -253,15 +254,13 @@ export default {
     weaponProficiencies() {
       let weapons = [];
 
-      if (this.classData.classFeatures.weapons.includes("martial_weapons"))
-        weapons.push(...this.availableMartialWeapons);
-      if (this.classData.classFeatures.weapons.includes("simple_weapons"))
-        weapons.push(...this.availableSimpleWeapons);
-      if (
-        !this.classData.classFeatures.weapons.includes("martial_weapons") &&
-        !this.classData.classFeatures.weapons.includes("simple_weapons")
-      )
-        weapons = this.classData.classFeatures.weapons;
+      this.classData.classFeatures.weapons.forEach((weapon) => {
+        if (weapon === "martial_weapons")
+          weapons.push(...this.availableMartialWeapons);
+        else if (weapon === "simple_weapons")
+          weapons.push(...this.availableSimpleWeapons);
+        else weapons.push(weapon);
+      });
 
       return weapons.sort();
     },
