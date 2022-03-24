@@ -312,6 +312,33 @@
             "value_2": "Your Strength and Constitution scores increase by 4. Your maximum for those scores is now 24."
           }
         }
+      },
+      "bard": {
+        "spell_save_dc": "your Charisma Modifier",
+        "spell_attack_modifier": "your Charisma Modifier",
+        "spellcasting": {
+          "name": "Spellcasting",
+          "description": {
+            "value_1": "You have learned to untangle and reshape the fabric of reality in harmony with your wishes and music.",
+            "value_2": "Your spells are part of your vast repertoire, magic that you can tune to different situations.",
+            "value_3": "You can use a musical instrument as a spellcasting focus for your bard spells.",
+            "value_4": "Charisma is your spellcasting ability for your bard spells. Your magic comes from the heart and soul you pour into the performance of your music or oration. You use your Charisma whenever a spell refers to your spellcasting ability. In addition, you use your Charisma modifier when setting the saving throw DC for a bard spell you cast and when making an attack roll with one."
+          },
+          "description_list": {
+            "value_1": {
+              "bold": "Spell Save DC",
+              "values": {
+                "value_1": ": 8 + your Proficiency Bonus + your Charisma Modifier"
+              }
+            },
+            "value_2": {
+              "bold": "Spell Attack Modifier",
+              "values": {
+                "value_1": ": Your Proficiency Bonus + your Charisma Modifier"
+              }
+            }
+          }
+        }
       }
     }
   },
@@ -550,8 +577,11 @@
     "skill_bonuses": "Skill Bonuses",
     "speed": "Speed",
     "speeds": "Speeds",
+    "spell_attack_modifier": "Spell Attack Modifier",
+    "spellcasting_ability": "Spellcasting Ability",
     "spellcasting_ability_modifier": "your spellcasting ability modifier",
     "spells": "Spells",
+    "spell_save_dc": "Spell Save DC",
     "spell_slots": "Spell Slots",
     "square": "Square",
     "squares": "Squares",

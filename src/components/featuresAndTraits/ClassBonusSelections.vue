@@ -375,14 +375,16 @@ export default {
       let allowedCantrips = [];
       let filteredCantrips = {};
 
-      if (this.bonuses.cantrips?.choices.length > 0) {
+      if (this.classData.classFeatures?.availableSpells.cantrips.length > 0) {
         cantripsJSON.forEach((cantrip) => {
-          this.bonuses.cantrips.choices.forEach((choice) => {
-            if (choice === cantrip.id) {
-              cantrip.type = "cantrips";
-              allowedCantrips.push(cantrip);
+          this.classData.classFeatures?.availableSpells.cantrips.forEach(
+            (choice) => {
+              if (choice === cantrip.id) {
+                cantrip.type = "cantrips";
+                allowedCantrips.push(cantrip);
+              }
             }
-          });
+          );
         });
 
         filteredCantrips = {
@@ -401,14 +403,18 @@ export default {
       let allowedLevel1Spells = [];
       let filteredLevel1Spells = {};
 
-      if (this.bonuses.level1Spells?.choices.length > 0) {
+      if (
+        this.classData.classFeatures?.availableSpells.level1Spells.length > 0
+      ) {
         level1JSON.forEach((level1Spell) => {
-          this.bonuses.level1Spells.choices.forEach((choice) => {
-            if (choice === level1Spell.id) {
-              level1Spell.type = "level1Spells";
-              allowedLevel1Spells.push(level1Spell);
+          this.classData.classFeatures?.availableSpells.level1Spells.forEach(
+            (choice) => {
+              if (choice === level1Spell.id) {
+                level1Spell.type = "level1Spells";
+                allowedLevel1Spells.push(level1Spell);
+              }
             }
-          });
+          );
         });
 
         filteredLevel1Spells = {

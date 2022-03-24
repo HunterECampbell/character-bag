@@ -4,6 +4,52 @@
       {{ $t("character_creation.classes.subtitles.class_features") }}
     </h1>
 
+    <div class="feature-section">
+      <div class="feature-subsection">
+        <div class="feature-data-area">
+          <div
+            class="feature-data card"
+            v-if="classData.classFeatures.spellcastingAbility"
+          >
+            <p class="feature-data-title">
+              {{ $t("general_labels.spellcasting_ability") }}
+            </p>
+            <p class="feature-data-value-number-string">
+              {{ classData.classFeatures.spellcastingAbility }}
+            </p>
+          </div>
+
+          <div
+            class="feature-data card"
+            v-if="classData.classFeatures.spellSaveDC"
+          >
+            <p class="feature-data-title">
+              {{ $t("general_labels.spell_save_dc") }}
+            </p>
+            <p class="feature-data-description">
+              <!-- TODO: Get current level -->
+              {{ 8 + classData.classFeatures.levels.level1.proficiencyBonus }} +
+              {{ classData.classFeatures.spellSaveDC }}
+            </p>
+          </div>
+
+          <div
+            class="feature-data card"
+            v-if="classData.classFeatures.spellAttackModifier"
+          >
+            <p class="feature-data-title">
+              {{ $t("general_labels.spell_attack_modifier") }}
+            </p>
+            <p class="feature-data-description">
+              <!-- TODO: Get current level -->
+              {{ classData.classFeatures.levels.level1.proficiencyBonus }} +
+              {{ classData.classFeatures.spellAttackModifier }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div
       class="feature-section"
       v-for="(level, levelIndex, index) in classData.classFeatures.levels"
