@@ -56,14 +56,15 @@
       </section>
     </section>
 
-    <div v-if="showClassData" id="class-data-modal" class="modal">
+    <div
+      v-if="showClassData"
+      id="class-data-modal"
+      class="modal"
+      :class="{ 'spell-modal-open': spellModalOpen }"
+    >
       <div id="class-data-card" class="card" v-on-clickaway="closeModal">
         <div id="class-data-header-area">
-          <h1
-            id="class-data-header"
-            class="card-header"
-            :class="{ 'spell-modal-open': spellModalOpen }"
-          >
+          <h1 id="class-data-header" class="card-header">
             {{
               displayedClassData.name
                 ? displayedClassData.name
@@ -306,7 +307,23 @@ export default {
   }
 
   .spell-modal-open {
-    color: transparent;
+    visibility: hidden;
+
+    ::v-deep .bonus-selections {
+      visibility: visible;
+    }
+
+    #class-data-footer-area,
+    #class-data-header-area,
+    ::v-deep .bonus-section,
+    ::v-deep .bonus-header,
+    ::v-deep .input-area {
+      opacity: 0;
+    }
+
+    ::v-deep .spell-data-modal {
+      visibility: visible;
+    }
   }
 }
 </style>

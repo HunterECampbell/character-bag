@@ -405,7 +405,7 @@ export default {
         level1JSON.forEach((level1Spell) => {
           this.bonuses.level1Spells.choices.forEach((choice) => {
             if (choice === level1Spell.id) {
-              level1Spell.type = "level1";
+              level1Spell.type = "level1Spells";
               allowedLevel1Spells.push(level1Spell);
             }
           });
@@ -507,15 +507,6 @@ export default {
     openModalWithSpellData(spell) {
       this.displayedSpellData = spell;
       this.showSpellData = true;
-      console.log(
-        "open",
-        this.displayedSpellData.type,
-        this.bonuses[this.displayedSpellData.type],
-        this.bonuses[this.displayedSpellData.type].selected,
-        this.bonuses[this.displayedSpellData.type].selected.includes(
-          this.displayedSpellData
-        )
-      );
       this.$emit("updateSpellModalIsOpen", true);
     },
     updateEquipmentSelections(choice, choicesGroupIndex) {
@@ -590,6 +581,7 @@ export default {
     align-items: center;
     background: var(--primary-color-transparent);
     border: solid 4px transparent;
+    position: relative;
     transition-duration: 0.3s;
     cursor: pointer;
 
@@ -599,6 +591,10 @@ export default {
       cursor: default !important;
       border: solid 4px transparent !important;
       box-shadow: none !important;
+
+      .spell-icon svg {
+        fill: var(--secondary-text-color) !important;
+      }
     }
 
     &:hover {

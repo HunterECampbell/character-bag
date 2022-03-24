@@ -577,7 +577,7 @@ const classes = [
           "thunderwave",
           "unseen-servant",
         ],
-        amount: 2,
+        amount: 4,
         selected: [],
       },
     },
