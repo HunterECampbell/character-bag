@@ -33,7 +33,7 @@
           v-for="(skill, index) in skills.choices"
           :key="`skill-bonus-${index}`"
           :title="`${skill} ${$t(
-            'character_creation.classes.modal.buttons.titles.size_bonus'
+            'character_creation.classes.modal.buttons.titles.skill_bonus'
           )}`"
           :disabled="
             !bonuses.skills.selected.includes(skill) &&
@@ -42,6 +42,94 @@
           @click="updateSkillSelections(skill)"
         >
           <p class="bonus-item-label">{{ skill }}</p>
+        </button>
+      </div>
+    </div>
+
+    <div class="bonus-section" v-if="cantrips && cantrips.choices">
+      <h1 class="card-subheader">
+        {{ $t("general_labels.choose") }}
+        {{ cantrips.amount }}
+        {{
+          cantrips.amount === 1
+            ? $t("general_labels.cantrip")
+            : $t("general_labels.cantrips")
+        }}
+      </h1>
+      <div class="bonus-item-area">
+        <button
+          :id="`cantrip-bonus-${index}`"
+          class="bonus-item card"
+          :class="{ selected: bonuses.cantrips.selected.includes(cantrip) }"
+          v-for="(cantrip, index) in cantrips.choices"
+          :key="`cantrip-bonus-${index}`"
+          :title="`${cantrip.name} ${$t(
+            'character_creation.classes.modal.buttons.titles.cantrip_bonus'
+          )}`"
+          :disabled="
+            !bonuses.cantrips.selected.includes(cantrip) &&
+            bonuses.cantrips.amount === 0
+          "
+          @click="openModalWithSpellData(cantrip)"
+        >
+          <div class="spell-icons-area">
+            <mdicon
+              v-if="cantrip.damage"
+              class="attack-icon spell-icon"
+              name="sword-cross"
+            />
+            <mdicon
+              v-if="cantrip.healing"
+              class="heal-icon spell-icon"
+              name="bottle-tonic-plus"
+            />
+          </div>
+          <p class="bonus-item-label">{{ cantrip.name }}</p>
+        </button>
+      </div>
+    </div>
+
+    <div class="bonus-section" v-if="level1Spells && level1Spells.choices">
+      <h1 class="card-subheader">
+        {{ $t("general_labels.choose") }}
+        {{ level1Spells.amount }}
+        {{
+          level1Spells.amount === 1
+            ? $t("general_labels.level_1_spell")
+            : $t("general_labels.level_1_spells")
+        }}
+      </h1>
+      <div class="bonus-item-area">
+        <button
+          :id="`level-1-spell-bonus-${index}`"
+          class="bonus-item card"
+          :class="{
+            selected: bonuses.level1Spells.selected.includes(level1Spell),
+          }"
+          v-for="(level1Spell, index) in level1Spells.choices"
+          :key="`level-1-spell-bonus-${index}`"
+          :title="`${level1Spell.name} ${$t(
+            'character_creation.classes.modal.buttons.titles.level_1_spell_bonus'
+          )}`"
+          :disabled="
+            !bonuses.level1Spells.selected.includes(level1Spell) &&
+            bonuses.level1Spells.amount === 0
+          "
+          @click="openModalWithSpellData(level1Spell)"
+        >
+          <div class="spell-icons-area">
+            <mdicon
+              v-if="level1Spell.damage"
+              class="attack-icon spell-icon"
+              name="sword-cross"
+            />
+            <mdicon
+              v-if="level1Spell.healing"
+              class="heal-icon spell-icon"
+              name="bottle-tonic-plus"
+            />
+          </div>
+          <p class="bonus-item-label">{{ level1Spell.name }}</p>
         </button>
       </div>
     </div>
@@ -117,14 +205,69 @@
         </div>
       </div>
     </div>
+
+    <div v-if="showSpellData" id="spell-data-modal" class="modal">
+      <div id="spell-data-card" class="card" v-on-clickaway="closeModal">
+        <div id="spell-data-header-area">
+          <h1 id="spell-data-header" class="card-header">
+            {{ displayedSpellData.name }}
+          </h1>
+
+          <button
+            class="close-modal-button icon-button"
+            :title="$t('spell_library.buttons.titles.close')"
+            @click="closeModal"
+          >
+            <mdicon name="close" />
+          </button>
+        </div>
+
+        <div id="spell-data-body-area">
+          <SpellData :spellData="displayedSpellData" />
+        </div>
+
+        <div id="spell-data-footer-area" class="card-footer">
+          <button
+            v-if="
+              !bonuses[displayedSpellData.type].selected.includes(
+                displayedSpellData
+              )
+            "
+            id="learn-cantrip-button"
+            class="primary-button"
+            :title="$t('spell_library.buttons.titles.learn_spell')"
+            @click="updateSpellSelections(displayedSpellData.type)"
+          >
+            {{ $t("spell_library.buttons.learn_spell") }}
+          </button>
+          <button
+            v-else
+            id="unlearn-cantrip-button"
+            class="red-button"
+            :title="$t('spell_library.buttons.titles.forget_spell')"
+            @click="updateSpellSelections(displayedSpellData.type)"
+          >
+            {{ $t("spell_library.buttons.forget_spell") }}
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
 <script>
+import { mixin as clickaway } from "vue-clickaway";
 import { isEqual } from "lodash";
+import cantripsJSON from "@/dataJSON/spellsJSON/cantripsJSON";
+import level1JSON from "@/dataJSON/spellsJSON/level1JSON";
+import SpellData from "@/components/spellLibrary/SpellData.vue";
 
 export default {
   name: "BonusSelections",
+  mixins: [clickaway],
+  components: {
+    SpellData,
+  },
   props: {
     classData: {
       type: Object,
@@ -221,14 +364,61 @@ export default {
           this.$t("packs.entertainers_pack.disguise_kit"),
         ],
       },
+      showSpellData: false,
     };
   },
   computed: {
     bonuses() {
       return this.classData.bonuses;
     },
+    cantrips() {
+      let allowedCantrips = [];
+      let filteredCantrips = {};
+
+      if (this.bonuses.cantrips?.choices.length > 0) {
+        cantripsJSON.forEach((cantrip) => {
+          this.bonuses.cantrips.choices.forEach((choice) => {
+            if (choice === cantrip.id) {
+              cantrip.type = "cantrips";
+              allowedCantrips.push(cantrip);
+            }
+          });
+        });
+
+        filteredCantrips = {
+          choices: allowedCantrips,
+          amount: this.bonuses.cantrips.amount,
+          selected: this.bonuses.cantrips.selected,
+        };
+      }
+
+      return filteredCantrips;
+    },
     equipment() {
       return this.bonuses.equipment ?? [];
+    },
+    level1Spells() {
+      let allowedLevel1Spells = [];
+      let filteredLevel1Spells = {};
+
+      if (this.bonuses.level1Spells?.choices.length > 0) {
+        level1JSON.forEach((level1Spell) => {
+          this.bonuses.level1Spells.choices.forEach((choice) => {
+            if (choice === level1Spell.id) {
+              level1Spell.type = "level1";
+              allowedLevel1Spells.push(level1Spell);
+            }
+          });
+        });
+
+        filteredLevel1Spells = {
+          choices: allowedLevel1Spells,
+          amount: this.bonuses.level1Spells.amount,
+          selected: this.bonuses.level1Spells.selected,
+        };
+      }
+
+      return filteredLevel1Spells;
     },
     skills() {
       let choices = [];
@@ -251,13 +441,24 @@ export default {
     },
     checkIsValid() {
       let skillsAreValid = false;
+      let cantripsAreValid = false;
+      let level1SpellsAreValid = false;
       let equipmentSelectionsAreValid = true;
+      // TODO:
       // let customClassNameIsValid =
       //   this.classData.id === "custom" && this.classData.name.length > 0;
 
       if (this.skills && Object.entries(this.skills).length > 0) {
         if (this.skills.amount === 0) skillsAreValid = true;
       } else skillsAreValid = true;
+
+      if (this.cantrips && Object.entries(this.cantrips).length > 0) {
+        if (this.cantrips.amount === 0) cantripsAreValid = true;
+      } else cantripsAreValid = true;
+
+      if (this.level1Spells && Object.entries(this.level1Spells).length > 0) {
+        if (this.level1Spells.amount === 0) level1SpellsAreValid = true;
+      } else level1SpellsAreValid = true;
 
       let equipmentListsValidity = [];
       this.bonuses.equipment.choices.forEach((choiceGroup) => {
@@ -269,8 +470,16 @@ export default {
 
       this.$emit(
         "allBonusesSelected",
-        skillsAreValid && equipmentSelectionsAreValid
+        skillsAreValid &&
+          cantripsAreValid &&
+          level1SpellsAreValid &&
+          equipmentSelectionsAreValid
       );
+    },
+    closeModal() {
+      this.showSpellData = false;
+      this.displayedSpellData = {};
+      this.$emit("updateSpellModalIsOpen", false);
     },
     getAvailableItems(itemList, choiceGroups) {
       const itemLists = {
@@ -295,18 +504,19 @@ export default {
 
       return itemLists[itemList] ?? itemList;
     },
-    updateSkillSelections(skill) {
-      if (this.bonuses.skills.selected.includes(skill)) {
-        this.bonuses.skills.selected.splice(
-          this.bonuses.skills.selected.indexOf(skill),
-          1
-        );
-        this.bonuses.skills.amount++;
-      } else {
-        this.bonuses.skills.selected.push(skill);
-        this.bonuses.skills.amount--;
-      }
-      this.checkIsValid();
+    openModalWithSpellData(spell) {
+      this.displayedSpellData = spell;
+      this.showSpellData = true;
+      console.log(
+        "open",
+        this.displayedSpellData.type,
+        this.bonuses[this.displayedSpellData.type],
+        this.bonuses[this.displayedSpellData.type].selected,
+        this.bonuses[this.displayedSpellData.type].selected.includes(
+          this.displayedSpellData
+        )
+      );
+      this.$emit("updateSpellModalIsOpen", true);
     },
     updateEquipmentSelections(choice, choicesGroupIndex) {
       if (
@@ -325,6 +535,34 @@ export default {
         this.bonuses.equipment.choices[choicesGroupIndex].selected.push(choice);
         this.bonuses.equipment.choices[choicesGroupIndex].amount--;
       }
+      this.checkIsValid();
+    },
+    updateSkillSelections(skill) {
+      if (this.bonuses.skills.selected.includes(skill)) {
+        this.bonuses.skills.selected.splice(
+          this.bonuses.skills.selected.indexOf(skill),
+          1
+        );
+        this.bonuses.skills.amount++;
+      } else {
+        this.bonuses.skills.selected.push(skill);
+        this.bonuses.skills.amount--;
+      }
+      this.checkIsValid();
+    },
+    updateSpellSelections(type) {
+      if (this.bonuses[type].selected.includes(this.displayedSpellData)) {
+        this.bonuses[type].selected.splice(
+          this.bonuses[type].selected.indexOf(this.displayedSpellData),
+          1
+        );
+        this.bonuses[type].amount++;
+      } else {
+        this.bonuses[type].selected.push(this.displayedSpellData);
+        this.bonuses[type].amount--;
+      }
+      this.showSpellData = false;
+      this.$emit("updateSpellModalIsOpen", false);
       this.checkIsValid();
     },
   },
@@ -376,6 +614,23 @@ export default {
       text-align: center;
       font-size: 24px;
       margin: 0;
+    }
+
+    .spell-icons-area {
+      width: 90%;
+      position: absolute;
+      top: 4px;
+      display: flex;
+      justify-content: flex-end;
+
+      .spell-icon svg {
+        fill: var(--primary-text-color);
+      }
+
+      .learned-icon {
+        width: 100%;
+        text-align: left;
+      }
     }
   }
   .pack-item {
@@ -432,6 +687,30 @@ export default {
 }
 .item-group-area-or {
   padding-bottom: 0;
+}
+
+#spell-data-card {
+  width: 60%;
+  max-height: 80%;
+
+  #spell-data-header-area {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    .card-header {
+      width: 100%;
+      margin-right: -48px;
+    }
+
+    .close-modal-button {
+      align-self: flex-start;
+    }
+  }
+
+  #spell-data-body-area {
+    overflow: auto;
+  }
 }
 
 @media (max-width: $phone) {

@@ -184,7 +184,10 @@
             "close": "Close Modal Button",
             "select_class": "Select Class Button",
             "deselect_class": "Deselect Class Button",
-            "save_bonuses": "Save Bonuses Button"
+            "save_bonuses": "Save Bonuses Button",
+            "skill_bonus": "Skill Bonus Button",
+            "cantrip_bonus": "Cantrip Button",
+            "level_1_spell_bonus": "Level 1 Spell Button"
           }
         }
       },
@@ -490,6 +493,8 @@
     "artisan_tool_proficiencies": "Artisan Tool Proficiencies",
     "bonus": "Bonus",
     "bonus_action": "Bonus Action",
+    "cantrip": "Cantrip",
+    "cantrips": "Cantrips",
     "choose": "Choose",
     "current_hp": "Current HP",
     "disadvantages": "Disadvantages",
@@ -513,6 +518,8 @@
     "language": "Language",
     "languages": "Languages",
     "level": "Level",
+    "level_1_spell": "Spell - Level 1",
+    "level_1_spells": "Spells - Level 1",
     "kilometer": "Kilometer",
     "kilometers": "Kilometers",
     "max_hp": "Max HP",

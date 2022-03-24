@@ -59,7 +59,11 @@
     <div v-if="showClassData" id="class-data-modal" class="modal">
       <div id="class-data-card" class="card" v-on-clickaway="closeModal">
         <div id="class-data-header-area">
-          <h1 id="class-data-header" class="card-header">
+          <h1
+            id="class-data-header"
+            class="card-header"
+            :class="{ 'spell-modal-open': spellModalOpen }"
+          >
             {{
               displayedClassData.name
                 ? displayedClassData.name
@@ -85,6 +89,7 @@
             v-if="displayedClassData.bonuses"
             :classData="displayedClassData"
             @allBonusesSelected="setBonusesAreValid"
+            @updateSpellModalIsOpen="spellModalOpen = $event"
           />
 
           <div class="divider" />
@@ -147,6 +152,7 @@ export default {
       classes: [],
       selectedClass: {},
       showClassData: false,
+      spellModalOpen: false,
     };
   },
   created() {
@@ -297,6 +303,10 @@ export default {
     #class-data-body-area {
       overflow: auto;
     }
+  }
+
+  .spell-modal-open {
+    color: transparent;
   }
 }
 </style>
