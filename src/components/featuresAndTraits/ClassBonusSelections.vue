@@ -375,7 +375,7 @@ export default {
       let allowedCantrips = [];
       let filteredCantrips = {};
 
-      if (this.classData.classFeatures?.availableSpells.cantrips.length > 0) {
+      if (this.classData.classFeatures?.availableSpells?.cantrips.length > 0) {
         cantripsJSON.forEach((cantrip) => {
           this.classData.classFeatures?.availableSpells.cantrips.forEach(
             (choice) => {
@@ -404,7 +404,7 @@ export default {
       let filteredLevel1Spells = {};
 
       if (
-        this.classData.classFeatures?.availableSpells.level1Spells.length > 0
+        this.classData.classFeatures?.availableSpells?.level1Spells.length > 0
       ) {
         level1JSON.forEach((level1Spell) => {
           this.classData.classFeatures?.availableSpells.level1Spells.forEach(

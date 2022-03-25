@@ -91,6 +91,24 @@
             </p>
           </div>
 
+          <div class="feature-data card" v-if="feature.range">
+            <p class="feature-data-title">
+              {{ $t("character_creation.classes.labels.range") }}
+            </p>
+            <p
+              class="feature-data-value-number-string"
+              :class="{
+                'feature-data-description': feature.range.description,
+              }"
+            >
+              {{
+                feature.range.description
+                  ? feature.range.description
+                  : feature.range
+              }}
+            </p>
+          </div>
+
           <div class="feature-data card" v-if="feature.duration">
             <p class="feature-data-title">
               {{ $t("character_creation.classes.labels.duration") }}
@@ -274,6 +292,17 @@
           </div>
         </div>
       </div>
+
+      <div v-if="!level.features" class="empty-feature-area">
+        <h2 class="class-feature-title">
+          {{ $t("general_labels.level") }}
+          {{ getLevel(levelIndex) }}
+        </h2>
+        <h2 class="class-feature-subtitle">
+          {{ $t("character_creation.classes.labels.no_new_features") }}
+        </h2>
+      </div>
+
       <div
         class="divider"
         v-if="
@@ -415,6 +444,27 @@ export default {
         background: rgba(white, 0.7);
       }
     }
+  }
+}
+
+.empty-feature-area {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 16px;
+
+  .class-feature-title {
+    font-size: 36px;
+    margin-top: 0;
+    margin-bottom: 16px;
+  }
+
+  .class-feature-subtitle {
+    font-size: 28px;
+    margin-top: 0;
+    margin-bottom: 16px;
   }
 }
 

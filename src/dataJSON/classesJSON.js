@@ -637,8 +637,227 @@ const classes = [
                 "character_creation.classes.bard.spellcasting.description_list"
               ),
             },
+            {
+              name: i18n.t(
+                "character_creation.classes.bard.bardic_inspiration.name_1"
+              ),
+              range: `12 ${i18n.t("general_labels.squares")}`,
+              duration: `10 ${i18n.t("spells.durations.minutes")}`,
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.bard.bardic_inspiration.bonus_1"
+                ),
+              ],
+              description: i18n.t(
+                "character_creation.classes.bard.bardic_inspiration.description"
+              ),
+            },
           ],
-          bonus: {}, // TODO: Spell Selections (Start at level 2)
+        },
+        level2: {
+          proficiencyBonus: 2,
+          spellSlots: {
+            level1: 3,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.bard.jack_of_all_trades.name"
+              ),
+              description: i18n.t(
+                "character_creation.classes.bard.jack_of_all_trades.description"
+              ),
+            },
+            {
+              name: i18n.t("character_creation.classes.bard.song_of_rest.name"),
+              bonuses: [
+                i18n.t("character_creation.classes.bard.song_of_rest.bonus"),
+              ],
+              description: i18n.t(
+                "character_creation.classes.bard.song_of_rest.description"
+              ),
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: ["level1"],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level3: {
+          proficiencyBonus: 2,
+          spellSlots: {
+            level1: 4,
+            level2: 2,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.bard.college_of_lore.name"
+              ),
+              description: i18n.t(
+                "character_creation.classes.bard.college_of_lore.description"
+              ),
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.bard.cutting_words.name"
+              ),
+              range: `12 ${i18n.t("general_labels.squares")}`,
+              bonuses: [
+                i18n.t("character_creation.classes.bard.cutting_words.bonus"),
+              ],
+              description: i18n.t(
+                "character_creation.classes.bard.cutting_words.description"
+              ),
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: ["level1", "level2"],
+              amount: 1,
+              selected: [],
+            },
+            proficiencies: {
+              choices: ["skills"],
+              amount: 3,
+              selected: [],
+            },
+          },
+        },
+        level4: {
+          proficiencyBonus: 2,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_1"
+              ),
+              abilityScore: 2,
+            },
+          ],
+          bonuses: {
+            cantrips: {
+              amount: 1,
+              selected: [],
+            },
+            spells: {
+              choices: ["level1", "level2"],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level5: {
+          proficiencyBonus: 3,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 2,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.bard.bardic_inspiration.name_2"
+              ),
+              range: `12 ${i18n.t("general_labels.squares")}`,
+              duration: `10 ${i18n.t("spells.durations.minutes")}`,
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.bard.bardic_inspiration.bonus_2"
+                ),
+              ],
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.bard.font_of_inspiration.name"
+              ),
+              description: i18n.t(
+                "character_creation.classes.bard.font_of_inspiration.description"
+              ),
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: ["level1", "level2", "level3"],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level6: {
+          proficiencyBonus: 3,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+          },
+          features: [
+            {
+              name: i18n.t("character_creation.classes.bard.countercharm.name"),
+              range: `6 ${i18n.t("general_labels.squares")}`,
+              duration: i18n.t("spells.durations.end_of_next_turn"),
+              advantages: [
+                i18n.t("effects.charmed"),
+                i18n.t("effects.frightened"),
+              ],
+              description: i18n.t(
+                "character_creation.classes.bard.countercharm.description"
+              ),
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: ["all", "level1", "level2", "level3"],
+              amount: 3,
+              selected: [],
+            },
+          },
+        },
+        level7: {
+          proficiencyBonus: 3,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 1,
+          },
+          bonuses: {
+            spells: {
+              choices: ["level1", "level2", "level3", "level4"],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level8: {
+          proficiencyBonus: 3,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 2,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_1"
+              ),
+              abilityScore: 2,
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: ["level1", "level2", "level3", "level4"],
+              amount: 1,
+              selected: [],
+            },
+          },
         },
       },
     },

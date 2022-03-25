@@ -156,6 +156,7 @@
       "labels": {
         "ability_score": "Ability Score",
         "activation_time": "Activation Time",
+        "range": "Range",
         "duration": "Duration",
         "armor_class": "Armor Class",
         "bonuses": "Bonuses",
@@ -163,7 +164,8 @@
         "immunities": "Immunities",
         "advantages": "Advantages",
         "disadvantages": "Disadvantages",
-        "resistances": "Resistances"
+        "resistances": "Resistances",
+        "no_new_features": "No New Class Features for this Level"
       },
       "buttons": {
         "titles": {
@@ -337,6 +339,63 @@
                 "value_1": ": Your Proficiency Bonus + your Charisma Modifier"
               }
             }
+          }
+        },
+        "bardic_inspiration": {
+          "name_1": "Bardic Inspiration 1",
+          "name_2": "Bardic Inspiration 2",
+          "name_3": "Bardic Inspiration 3",
+          "name_4": "Bardic Inspiration 4",
+          "bonus_1": "1 time use 1d6, added to any check for 1 creature",
+          "bonus_2": "1 time use 1d8, added to any check for 1 creature",
+          "bonus_3": "1 time use 1d10, added to any check for 1 creature",
+          "bonus_4": "1 time use 1d12, added to any check for 1 creature",
+          "description": {
+            "value_1": "You can inspire others through stirring words or music. To do so, you use a bonus action on your turn to choose 1 creature other than yourself within 12 squares of you who can hear you. That creature gains 1 Bardic Inspiration die, a d6.",
+            "value_2": "Once within the next 10 minutes, the creature can roll the die and add the number rolled to 1 ability check, attack roll, or saving throw it makes. The creature can wait until after it rolls the d20 before deciding to use the Bardic Inspiration die, but must decide before the GM says whether the roll succeeds or fails.",
+            "value_3": "Once the Bardic Inspiration die is rolled, it is lost. A creature can have only 1 Bardic Inspiration die at a time.",
+            "value_4": "You can use this feature a number of times equal to your Charisma modifier (a minimum of once). You regain any expended uses when you finish a long rest.",
+            "value_5": "Your Bardic Inspiration die changes when you reach certain levels in this class. The die becomes a d8 at 5th level, a d10 at 10th level, and a d12 at 15th level."
+          }
+        },
+        "jack_of_all_trades": {
+          "name": "Jack of All Trades",
+          "description": {
+            "value_1": "You can add 1/2 your proficiency bonus, rounded down, to any ability check you make that doesn’t already include your proficiency bonus."
+          }
+        },
+        "song_of_rest": {
+          "name": "Song of Rest",
+          "bonus": "+1d6 while healing during a short rest",
+          "description": {
+            "value_1": "You can use soothing music or oration to help revitalize your wounded allies during a short rest. If you or any friendly creatures who can hear your performance regain hit points at the end of the short rest by spending 1 or more Hit Dice, each of those creatures regains an extra 1d6 hit points.",
+            "value_2": "The extra hit points increase when you reach certain levels in this class, to 1d8 at 9th level, 1d10 at 13th level, and 1d12 at 17th level."
+          }
+        },
+        "college_of_lore": {
+          "name": "College of Lore",
+          "description": {
+            "value_1": "You join the College of Lore and gain proficiency with 3 skills of your choice."
+          }
+        },
+        "cutting_words": {
+          "name": "Cutting Words",
+          "bonus": "-1d6 from a creature's check",
+          "description": {
+            "value_1": "You learn how to use your wit to distract, confuse, and otherwise sap the confidence and competence of others. When a creature that you can see within 12 squares of you makes an attack roll, an ability check, or a damage roll, you can use your reaction to expend 1 of your uses of Bardic Inspiration, rolling a Bardic Inspiration die and subtracting the number rolled from the creature’s roll. You can choose to use this feature after the creature makes its roll, but before the GM determines whether the attack roll or ability check succeeds or fails, or before the creature deals its damage.",
+            "value_2": "The creature is immune if it can’t hear you or if it’s immune to being charmed."
+          }
+        },
+        "font_of_inspiration": {
+          "name": "Font of Inspiration",
+          "description": {
+            "value_1": "You regain all of your expended uses of Bardic Inspiration when you finish a short or long rest."
+          }
+        },
+        "countercharm": {
+          "name": "Countercharm",
+          "description": {
+            "value_1": "You gain the ability to use musical notes or words of power to disrupt mind-influencing effects. As an action, you can start a performance that lasts until the end of your next turn. During that time, you and any friendly creatures within 6 squares of you have advantage on saving throws against being frightened or charmed. A creature must be able to hear you to gain this benefit. The performance ends early if you are incapacitated or silenced or if you voluntarily end it (no action required)."
           }
         }
       }
@@ -1296,6 +1355,7 @@
       "concentration": "Concentration, up to",
       "day": "Day",
       "days": "Days",
+      "end_of_next_turn": "End of Next Turn",
       "instantaneous": "Instantaneous",
       "hour": "Hour",
       "hours": "Hours",
