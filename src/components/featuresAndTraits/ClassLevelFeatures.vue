@@ -61,8 +61,8 @@
         :key="`class-feature-${index}`"
       >
         <h2 class="class-feature-title">
-          {{ feature.name }} - {{ $t("general_labels.level") }}
-          {{ getLevel(levelIndex) }}
+          {{ $t("general_labels.level") }} {{ getLevel(levelIndex) }} -
+          {{ feature.name }}
         </h2>
 
         <div class="feature-data-area">
@@ -150,11 +150,24 @@
             v-if="feature.bonuses && feature.bonuses.length > 0"
           >
             <p class="feature-data-title">
-              {{ $t("character_creation.classes.labels.bonuses") }}
+              {{
+                feature.bonuses.length === 1
+                  ? $t("character_creation.classes.labels.bonus")
+                  : $t("character_creation.classes.labels.bonuses")
+              }}
             </p>
-            <div class="list-area">
+            <div
+              class="list-area"
+              :class="{
+                'list-area-single-item': feature.bonuses.length === 1,
+              }"
+            >
               <li
                 class="feature-data-value-list"
+                :class="{
+                  'feature-data-value-list-single-item':
+                    feature.bonuses.length === 1,
+                }"
                 v-for="(bonus, index) in feature.bonuses"
                 :key="index"
               >
@@ -388,6 +401,9 @@ export default {
           .list-area {
             overflow: auto;
           }
+          .list-area-single-item {
+            margin: auto;
+          }
 
           .feature-data-description {
             font-size: 24px !important;
@@ -409,6 +425,13 @@ export default {
             font-size: 20px;
             text-align: left;
             padding-right: 4px;
+          }
+          .feature-data-value-list-single-item {
+            font-size: 20px;
+            text-align: center;
+            list-style-type: none;
+            margin: auto;
+            padding: 0;
           }
         }
       }

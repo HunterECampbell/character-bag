@@ -4,6 +4,7 @@ i18n.silentTranslationWarn = true;
 
 // TODO:
 // ! Updated attacks that use "stats.abbreviated" (Import from class/stats?)  Have it say something like: "stats.abbreviated" || importedValue
+// ! Remember to use doubleProficiencies
 // ^^^ THIS WILL BE DONE ON THE FEATURES & TRAITS PAGE
 
 const classes = [
@@ -669,9 +670,11 @@ const classes = [
               ),
             },
             {
-              name: i18n.t("character_creation.classes.bard.song_of_rest.name"),
+              name: i18n.t(
+                "character_creation.classes.bard.song_of_rest.name_1"
+              ),
               bonuses: [
-                i18n.t("character_creation.classes.bard.song_of_rest.bonus"),
+                i18n.t("character_creation.classes.bard.song_of_rest.bonus_1"),
               ],
               description: i18n.t(
                 "character_creation.classes.bard.song_of_rest.description"
@@ -723,6 +726,11 @@ const classes = [
             proficiencies: {
               choices: ["skills"],
               amount: 3,
+              selected: [],
+            },
+            doubleProficiencies: {
+              choices: ["skills"],
+              amount: 2,
               selected: [],
             },
           },
@@ -846,7 +854,7 @@ const classes = [
           features: [
             {
               name: i18n.t(
-                "character_creation.classes.ability_score_improvement.name_1"
+                "character_creation.classes.ability_score_improvement.name_2"
               ),
               abilityScore: 2,
             },
@@ -858,6 +866,395 @@ const classes = [
               selected: [],
             },
           },
+        },
+        level9: {
+          proficiencyBonus: 4,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.bard.song_of_rest.name_2"
+              ),
+              bonuses: [
+                i18n.t("character_creation.classes.bard.song_of_rest.bonus_2"),
+              ],
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: ["level1", "level2", "level3", "level4", "level5"],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level10: {
+          proficiencyBonus: 4,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.bard.bardic_inspiration.name_3"
+              ),
+              range: `12 ${i18n.t("general_labels.squares")}`,
+              duration: `10 ${i18n.t("spells.durations.minutes")}`,
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.bard.bardic_inspiration.bonus_3"
+                ),
+              ],
+            },
+          ],
+          bonuses: {
+            cantrips: {
+              amount: 1,
+              selected: [],
+            },
+            spells: {
+              choices: [
+                "all",
+                "cantrips",
+                "level1",
+                "level2",
+                "level3",
+                "level4",
+                "level5",
+              ],
+              amount: 4,
+              selected: [],
+            },
+            doubleProficiencies: {
+              choices: ["skills"],
+              amount: 2,
+              selected: [],
+            },
+          },
+        },
+        level11: {
+          proficiencyBonus: 4,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+            level6: 1,
+          },
+          bonuses: {
+            spells: {
+              choices: [
+                "level1",
+                "level2",
+                "level3",
+                "level4",
+                "level5",
+                "level6",
+              ],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level12: {
+          proficiencyBonus: 4,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+            level6: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_3"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level13: {
+          proficiencyBonus: 5,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+            level6: 1,
+            level7: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.bard.song_of_rest.name_3"
+              ),
+              bonuses: [
+                i18n.t("character_creation.classes.bard.song_of_rest.bonus_3"),
+              ],
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: [
+                "level1",
+                "level2",
+                "level3",
+                "level4",
+                "level5",
+                "level6",
+                "level7",
+              ],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level14: {
+          proficiencyBonus: 5,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+            level6: 1,
+            level7: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.bard.song_of_rest.name_3"
+              ),
+              bonuses: [
+                i18n.t("character_creation.classes.bard.song_of_rest.bonus_3"),
+              ],
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.bard.peerless_skill.name"
+              ),
+              description: i18n.t(
+                "character_creation.classes.bard.peerless_skill.description"
+              ),
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: [
+                "all",
+                "cantrips",
+                "level1",
+                "level2",
+                "level3",
+                "level4",
+                "level5",
+                "level6",
+                "level7",
+              ],
+              amount: 4,
+              selected: [],
+            },
+          },
+        },
+        level15: {
+          proficiencyBonus: 5,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+            level6: 1,
+            level7: 1,
+            level8: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.bard.bardic_inspiration.name_4"
+              ),
+              range: `12 ${i18n.t("general_labels.squares")}`,
+              duration: `10 ${i18n.t("spells.durations.minutes")}`,
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.bard.bardic_inspiration.bonus_4"
+                ),
+              ],
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: [
+                "level1",
+                "level2",
+                "level3",
+                "level4",
+                "level5",
+                "level6",
+                "level7",
+                "level8",
+              ],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level16: {
+          proficiencyBonus: 5,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+            level6: 1,
+            level7: 1,
+            level8: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_4"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level17: {
+          proficiencyBonus: 6,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+            level6: 1,
+            level7: 1,
+            level8: 1,
+            level9: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.bard.song_of_rest.name_4"
+              ),
+              bonuses: [
+                i18n.t("character_creation.classes.bard.song_of_rest.bonus_4"),
+              ],
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: [
+                "level1",
+                "level2",
+                "level3",
+                "level4",
+                "level5",
+                "level6",
+                "level7",
+                "level8",
+                "level9",
+              ],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level18: {
+          proficiencyBonus: 6,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 3,
+            level6: 1,
+            level7: 1,
+            level8: 1,
+            level9: 1,
+          },
+          bonuses: {
+            spells: {
+              choices: [
+                "all",
+                "cantrips",
+                "level1",
+                "level2",
+                "level3",
+                "level4",
+                "level5",
+                "level6",
+                "level7",
+                "level8",
+                "level9",
+              ],
+              amount: 4,
+              selected: [],
+            },
+          },
+        },
+        level19: {
+          proficiencyBonus: 6,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 3,
+            level6: 2,
+            level7: 1,
+            level8: 1,
+            level9: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_5"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level20: {
+          proficiencyBonus: 6,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 3,
+            level6: 2,
+            level7: 2,
+            level8: 1,
+            level9: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.bard.superior_inspiration.name"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.bard.superior_inspiration.bonus"
+                ),
+              ],
+            },
+          ],
         },
       },
     },
