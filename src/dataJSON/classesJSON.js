@@ -1307,6 +1307,226 @@ const classes = [
       },
     },
   },
+
+  {
+    id: "cleric",
+    name: i18n.t("classes.cleric"),
+    icon: "ClericIcon",
+    classFeatures: {
+      hitDice: {
+        description: `1d8 ${i18n.t("classes.labels.per_cleric_level")}`,
+      },
+      hitPointsAtFirstLevel: {
+        description: `8 + ${i18n.t("stats.labels.constitution_modifier")}`,
+      },
+      hitPointsAtHigherLevels: {
+        description: `1d8 + ${i18n.t(
+          "stats.labels.constitution_modifier"
+        )} ${i18n.t("general_labels.per_level")}`,
+      },
+      savingThrows: [i18n.t("stats.charisma"), i18n.t("stats.wisdom")],
+      armor: [
+        i18n.t("proficiencies.light_armor"),
+        i18n.t("proficiencies.medium_armor"),
+        i18n.t("proficiencies.shields"),
+      ],
+      weapons: ["simple_weapons"],
+      equipment: [
+        i18n.t("armors.shield"),
+        i18n.t("character_creation.classes.cleric.holy_symbol"),
+      ],
+      spellcastingAbility: i18n.t("stats.wisdom"),
+      spellSaveDC: i18n.t("character_creation.classes.cleric.spell_save_dc"),
+      spellAttackModifier: i18n.t(
+        "character_creation.classes.cleric.spell_attack_modifier"
+      ),
+      availableSpells: {
+        cantrips: [
+          "guidance",
+          "light",
+          "mending",
+          "resistance",
+          "sacred-flame",
+          "thaumaturgy",
+        ],
+        level1Spells: [
+          "bane",
+          "bless",
+          "command",
+          "create-or-destroy-water",
+          "cure-wounds",
+          "detect-evil-and-good",
+          "detect-magic",
+          "detect-poison-and-disease",
+          "guiding-bolt",
+          "healing-word",
+          "inflict-wounds",
+          "protection-from-evil-and-good",
+          "purify-food-and-drink",
+          "sanctuary",
+          "shield-of-faith",
+        ],
+        level2Spells: [
+          "aid",
+          "augury",
+          "blindness-or-deafness",
+          "calm-emotions",
+          "continual-flame",
+          "enhance-ability",
+          "find-traps",
+          "gentle-repose",
+          "hold-person",
+          "lesser-restoration",
+          "locate-object",
+          "prayer-of-healing",
+          "protection-from-poison",
+          "silence",
+          "spiritual-weapon",
+          "warding-bond",
+          "zone-of-truth",
+        ],
+        level3Spells: [
+          "animate-dead",
+          "beacon-of-hope",
+          "clairvoyance",
+          "create-food-or-water",
+          "daylight",
+          "dispel-magic",
+          "glyph-of-warding",
+          "magic-circle",
+          "mass-healing-word",
+          "meld-into-stone",
+          "protection-from-energy",
+          "remove-curse",
+          "revivify",
+          "sending",
+          "speak-with-dead",
+          "spirit-guardians",
+          "tongues",
+          "water-walk",
+        ],
+        level4Spells: [
+          "banishment",
+          "control-water",
+          "death-ward",
+          "divination",
+          "freedom-of-movement",
+          "locate-creature",
+          "stone-shape",
+        ],
+        level5Spells: [
+          "dispel-evil-and-good",
+          "flame-strike",
+          "geas",
+          "greater-restoration",
+          "hallow",
+          "insect-plague",
+          "legend-lore",
+          "mass-cure-wounds",
+          "planar-binding",
+          "raise-dead",
+          "scrying",
+        ],
+        level6Spells: [
+          "blade-barrier",
+          "create-undead",
+          "find-the-path",
+          "forbiddance",
+          "harm",
+          "heal",
+          "heroes-feast",
+          "planar-ally",
+          "true-seeing",
+          "word-of-recall",
+        ],
+        level7Spells: [
+          "conjure-celestial",
+          "divine-word",
+          "etherealness",
+          "fire-storm",
+          "planar-shift",
+          "regenerate",
+        ],
+        level8Spells: [
+          "antimagic-field",
+          "control-weather",
+          "earthquake",
+          "holy-aura",
+        ],
+        level9Spells: [
+          "astral-projection",
+          "gate",
+          "mass-heal",
+          "true-resurrection",
+        ],
+      },
+      levels: {
+        level1: {
+          proficiencyBonus: 2,
+        },
+      },
+    },
+    bonuses: {
+      skills: {
+        choices: [
+          i18n.t("skills.history"),
+          i18n.t("skills.insight"),
+          i18n.t("skills.medicine"),
+          i18n.t("skills.persuasion"),
+          i18n.t("skills.religion"),
+        ],
+        amount: 2,
+        selected: [],
+      },
+      equipment: {
+        choices: [
+          {
+            choices: [
+              [i18n.t("proficiencies.mace"), i18n.t("proficiencies.warhammer")],
+            ],
+            amount: 1,
+            selected: [],
+          },
+          {
+            choices: [
+              [
+                i18n.t("armors.scale_mail"),
+                i18n.t("armors.leather"),
+                i18n.t("armors.chain_mail"),
+              ],
+            ],
+            amount: 1,
+            selected: [],
+          },
+          {
+            choices: [
+              [
+                i18n.t(
+                  "character_creation.classes.cleric.light_crossbow_with_20_bolts"
+                ),
+              ],
+              ["simple_weapons"],
+            ],
+            amount: 1,
+            selected: [],
+          },
+          {
+            choices: [[{ pack: "priests_pack" }, { pack: "explorers_pack" }]],
+            amount: 1,
+            selected: [],
+          },
+        ],
+      },
+      cantrips: {
+        amount: 3,
+        selected: [],
+      },
+      level1Spells: {
+        amount: 2,
+        selected: [],
+      },
+    },
+  },
 ];
 
 export default classes;

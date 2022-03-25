@@ -363,6 +363,28 @@ export default {
           this.$t("packs.entertainers_pack.waterskin"),
           this.$t("packs.entertainers_pack.disguise_kit"),
         ],
+        explorers_pack: [
+          this.$t("packs.explorers_pack.backpack"),
+          this.$t("packs.explorers_pack.bedroll"),
+          this.$t("packs.explorers_pack.mess_kit"),
+          this.$t("packs.explorers_pack.tinderbox"),
+          this.$t("packs.explorers_pack.torches"),
+          this.$t("packs.explorers_pack.rations"),
+          this.$t("packs.explorers_pack.waterskin"),
+          this.$t("packs.explorers_pack.hempen_rope"),
+        ],
+        priests_pack: [
+          this.$t("packs.priests_pack.backpack"),
+          this.$t("packs.priests_pack.blanket"),
+          this.$t("packs.priests_pack.candles"),
+          this.$t("packs.priests_pack.tinderbox"),
+          this.$t("packs.priests_pack.alms_box"),
+          this.$t("packs.priests_pack.incense_blocks"),
+          this.$t("packs.priests_pack.censer"),
+          this.$t("packs.priests_pack.vestments"),
+          this.$t("packs.priests_pack.rations"),
+          this.$t("packs.priests_pack.waterskin"),
+        ],
       },
       showSpellData: false,
     };
@@ -645,8 +667,7 @@ export default {
 
       .class-feature-title {
         font-size: 28px;
-        margin-top: 0;
-        margin-bottom: 4px;
+        margin: 0 12px 4px 12px;
       }
 
       .pack-items-list {

@@ -415,6 +415,12 @@
           "name": "Superior Inspiration",
           "bonus": "When you roll initiative and have no uses of Bardic Inspiration left, you regain 1 use."
         }
+      },
+      "cleric": {
+        "spell_save_dc": "your Wisdom Modifier",
+        "spell_attack_modifier": "your Wisdom Modifier",
+        "light_crossbow_with_20_bolts": "Light Crossbow with 20 Bolts",
+        "holy_symbol": "A Holy Symbol"
       }
     }
   },
@@ -500,7 +506,10 @@
   },
 
   "armors": {
-    "leather": "Leather Armor"
+    "chain_mail": "Chain Mail",
+    "leather": "Leather Armor",
+    "scale_mail": "Scale Mail",
+    "shield": "Shield"
   },
 
   "artisan_tools": {
@@ -539,7 +548,8 @@
     "wizard": "Wizard",
     "labels": {
       "per_barbarian_level": "per Barbarian level",
-      "per_bard_level": "per Bard level"
+      "per_bard_level": "per Bard level",
+      "per_cleric_level": "per Cleric level"
     }
   },
 
@@ -740,6 +750,19 @@
       "rations": "10 Days of Rations",
       "waterskin": "A Waterskin",
       "hempen_rope": "10 Squares of Hempen Rope"
+    },
+    "priests_pack": {
+      "title": "Priest's Pack",
+      "backpack": "A Backpack",
+      "blanket": "A Blanket",
+      "candles": "10 Candles",
+      "tinderbox": "A Tinderbox",
+      "alms_box": "An Alms Box",
+      "incense_blocks": "2 Blocks of Incense",
+      "censer": "A Censer",
+      "vestments": "Vestments",
+      "rations": "2 Days of Rations",
+      "waterskin": "A Waterskin"
     }
   },
 
