@@ -352,10 +352,17 @@ export default {
     .pack-items-list {
       overflow: auto;
       max-height: 70%;
+      margin-top: 16px;
 
-      li {
-        text-align: left;
-        font-size: 20px;
+      ul {
+        margin: 0;
+        padding-left: 24px;
+        padding-right: 8px;
+
+        li {
+          text-align: left;
+          font-size: 20px;
+        }
       }
     }
     ::-webkit-scrollbar-thumb {

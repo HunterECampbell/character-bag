@@ -5,7 +5,7 @@ i18n.silentTranslationWarn = true;
 // TODO:
 // ! Updated attacks that use "stats.abbreviated" (Import from class/stats?)  Have it say something like: "stats.abbreviated" || importedValue
 // ! Remember to use doubleProficiencies
-// ! Remember to use inheritedSpells
+// ! Remember to use inheritedSpells (Druid will be a little different, so account for that)
 // ^^^ THIS WILL BE DONE ON THE FEATURES & TRAITS PAGE
 
 const classes = [
@@ -2191,9 +2191,458 @@ const classes = [
             },
           ],
         },
+        level2: {
+          proficiencyBonus: 2,
+          spellSlots: {
+            level1: 3,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.druid.wild_shape.name_1"
+              ),
+              bonuses: [
+                i18n.t("character_creation.classes.druid.wild_shape.bonus_1"),
+              ],
+              uses: i18n.t("character_creation.classes.druid.wild_shape.uses"),
+              description: i18n.t(
+                "character_creation.classes.druid.wild_shape.description"
+              ),
+              descriptionList: i18n.t(
+                "character_creation.classes.druid.wild_shape.description_list"
+              ),
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.druid.natural_recovery.name"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.druid.natural_recovery.bonus"
+                ),
+              ],
+              description: i18n.t(
+                "character_creation.classes.druid.natural_recovery.description"
+              ),
+            },
+          ],
+          bonuses: {
+            cantrips: {
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level3: {
+          proficiencyBonus: 2,
+          spellSlots: {
+            level1: 4,
+            level2: 2,
+          },
+          inheritedSpells: {
+            level1Spells: {
+              arctic: ["hold-person", "spike-growth"],
+              coastal: ["mirror-image", "misty-step"],
+              desert: ["blur", "silence"],
+              forest: ["barkskin", "spider-climb"],
+              grassland: ["invisibility", "pass-without-trace"],
+              mountain: ["spider-climb", "spike-growth"],
+              swamp: ["acid-arrow", "darkness"],
+            },
+          },
+        },
+        level4: {
+          proficiencyBonus: 2,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.druid.wild_shape.name_2"
+              ),
+              bonuses: [
+                i18n.t("character_creation.classes.druid.wild_shape.bonus_2"),
+              ],
+              uses: i18n.t("character_creation.classes.druid.wild_shape.uses"),
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_1"
+              ),
+              abilityScore: 2,
+            },
+          ],
+          bonuses: {
+            cantrips: {
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level5: {
+          proficiencyBonus: 3,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 2,
+          },
+          inheritedSpells: {
+            level1Spells: {
+              arctic: ["steel-storm", "slow"],
+              coastal: ["water-breathing", "water-walk"],
+              desert: ["create-food-and-water", "protection-from-energy"],
+              forest: ["call-lightning", "plant-growth"],
+              grassland: ["daylight", "haste"],
+              mountain: ["lightning-bolt", "meld-into-stone"],
+              swamp: ["water-walk", "stinking-cloud"],
+            },
+          },
+        },
+        level6: {
+          proficiencyBonus: 3,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.druid.lands_stride.name"
+              ),
+              advantages: [
+                i18n.t(
+                  "character_creation.classes.druid.lands_stride.advantage"
+                ),
+              ],
+              bonuses: [
+                i18n.t("character_creation.classes.druid.lands_stride.bonus_1"),
+                i18n.t("character_creation.classes.druid.lands_stride.bonus_2"),
+              ],
+              description: i18n.t(
+                "character_creation.classes.druid.lands_stride.description"
+              ),
+            },
+          ],
+        },
+        level7: {
+          proficiencyBonus: 3,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 1,
+          },
+          inheritedSpells: {
+            level1Spells: {
+              arctic: ["freedom-of-movement", "ice-storm"],
+              coastal: ["control-water", "freedom-of-movement"],
+              desert: ["blight", "hallucinatory-terrain"],
+              forest: ["divination", "freedom-of-movement"],
+              grassland: ["divination", "freedom-of-movement"],
+              mountain: ["stone-shape", "stoneskin"],
+              swamp: ["freedom-of-movement", "locate-creature"],
+            },
+          },
+        },
+        level8: {
+          proficiencyBonus: 3,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 2,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.druid.wild_shape.name_3"
+              ),
+              bonuses: [
+                i18n.t("character_creation.classes.druid.wild_shape.bonus_3"),
+              ],
+              uses: i18n.t("character_creation.classes.druid.wild_shape.uses"),
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_2"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level9: {
+          proficiencyBonus: 4,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 1,
+          },
+          inheritedSpells: {
+            level1Spells: {
+              arctic: ["commune-with-nature", "cone-of-cold"],
+              coastal: ["conjure-elemental", "scrying"],
+              desert: ["insect-plague", "wall-of-stone"],
+              forest: ["commune-with-nature", "tree-stride"],
+              grassland: ["dream", "insect-plague"],
+              mountain: ["passwall", "wall-of-stone"],
+              swamp: ["insect-plague", "scrying"],
+            },
+          },
+        },
+        level10: {
+          proficiencyBonus: 4,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.druid.natures_ward.name"
+              ),
+              immunities: [
+                i18n.t("damage_types.disease"),
+                i18n.t("damage_types.poison"),
+                i18n.t(
+                  "character_creation.classes.druid.natures_ward.immunity"
+                ),
+              ],
+            },
+          ],
+          bonuses: {
+            cantrips: {
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level11: {
+          proficiencyBonus: 4,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+            level6: 1,
+          },
+        },
+        level12: {
+          proficiencyBonus: 4,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+            level6: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_3"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level13: {
+          proficiencyBonus: 5,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+            level6: 1,
+            level7: 1,
+          },
+        },
+        level14: {
+          proficiencyBonus: 5,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+            level6: 1,
+            level7: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.druid.natures_sanctuary.name"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.druid.natures_sanctuary.bonus"
+                ),
+              ],
+              description: i18n.t(
+                "character_creation.classes.druid.natures_sanctuary.description"
+              ),
+            },
+          ],
+        },
+        level15: {
+          proficiencyBonus: 5,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+            level6: 1,
+            level7: 1,
+            level8: 1,
+          },
+        },
+        level16: {
+          proficiencyBonus: 5,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+            level6: 1,
+            level7: 1,
+            level8: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_4"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level17: {
+          proficiencyBonus: 6,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+            level6: 1,
+            level7: 1,
+            level8: 1,
+            level9: 1,
+          },
+        },
+        level18: {
+          proficiencyBonus: 6,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 3,
+            level6: 1,
+            level7: 1,
+            level8: 1,
+            level9: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.druid.timeless_body.name"
+              ),
+              bonuses: [
+                i18n.t("character_creation.classes.druid.timeless_body.bonus"),
+              ],
+              description: i18n.t(
+                "character_creation.classes.druid.timeless_body.description"
+              ),
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.druid.beast_spells.name"
+              ),
+              bonuses: [
+                i18n.t("character_creation.classes.druid.beast_spells.bonus"),
+              ],
+              description: i18n.t(
+                "character_creation.classes.druid.beast_spells.description"
+              ),
+            },
+          ],
+        },
+        level19: {
+          proficiencyBonus: 6,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 3,
+            level6: 2,
+            level7: 1,
+            level8: 1,
+            level9: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_5"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level20: {
+          proficiencyBonus: 6,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 3,
+            level6: 2,
+            level7: 2,
+            level8: 1,
+            level9: 1,
+          },
+          features: [
+            {
+              name: i18n.t("character_creation.classes.druid.archdruid.name"),
+              bonuses: [
+                i18n.t("character_creation.classes.druid.archdruid.bonus_1"),
+                i18n.t("character_creation.classes.druid.archdruid.bonus_2"),
+              ],
+              description: i18n.t(
+                "character_creation.classes.druid.archdruid.description"
+              ),
+            },
+          ],
+        },
       },
     },
     bonuses: {
+      lands: {
+        choices: [
+          "arctic",
+          "coastal",
+          "desert",
+          "forest",
+          "grassland",
+          "mountain",
+          "swamp",
+        ],
+        amount: 1,
+        selected: [],
+      },
       skills: {
         choices: [
           i18n.t("skills.arcana"),

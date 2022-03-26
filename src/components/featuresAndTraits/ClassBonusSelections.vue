@@ -15,6 +15,49 @@
       {{ $t("general_labels.select_bonus") }}
     </h1>
 
+    <div class="bonus-section" v-if="lands && lands.choices">
+      <h1 class="card-subheader">
+        {{ $t("general_labels.choose") }}
+        {{ lands.amount }}
+        {{ $t("general_labels.land") }}
+      </h1>
+      <h2 class="mini-subheader">
+        {{ $t("character_creation.classes.druid.land") }}
+      </h2>
+      <div class="bonus-item-area">
+        <button
+          :id="`land-bonus-${index}`"
+          class="bonus-item card pack-item land-item"
+          :class="{ selected: bonuses.lands.selected.includes(land) }"
+          v-for="(land, index) in lands.choices"
+          :key="`land-bonus-${index}`"
+          :title="`${land} ${$t(
+            'character_creation.classes.modal.buttons.titles.land_bonus'
+          )}`"
+          :disabled="
+            !bonuses.lands.selected.includes(land) && bonuses.lands.amount === 0
+          "
+          @click="updateLandSelections(land)"
+        >
+          <div class="pack-div">
+            <p class="class-feature-title">
+              {{ $t(`character_creation.classes.druid.lands.${land}.title`) }}
+            </p>
+            <div class="pack-items-list">
+              <ul>
+                <li
+                  v-for="(landSpell, index) in availableLands[land]"
+                  :key="`land-spell-${index}`"
+                >
+                  {{ landSpell }}
+                </li>
+              </ul>
+            </div>
+          </div>
+        </button>
+      </div>
+    </div>
+
     <div class="bonus-section" v-if="skills && skills.choices">
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
@@ -276,6 +319,136 @@ export default {
   },
   data() {
     return {
+      availableLands: {
+        arctic: [
+          this.$t("character_creation.classes.druid.lands.arctic.hold_person"),
+          this.$t("character_creation.classes.druid.lands.arctic.spike_growth"),
+          this.$t("character_creation.classes.druid.lands.arctic.sleet_storm"),
+          this.$t("character_creation.classes.druid.lands.arctic.slow"),
+          this.$t(
+            "character_creation.classes.druid.lands.arctic.freedom_of_movement"
+          ),
+          this.$t("character_creation.classes.druid.lands.arctic.ice_storm"),
+          this.$t(
+            "character_creation.classes.druid.lands.arctic.commune_with_nature"
+          ),
+          this.$t("character_creation.classes.druid.lands.arctic.cone_of_cold"),
+        ],
+        coastal: [
+          this.$t(
+            "character_creation.classes.druid.lands.coastal.mirror_image"
+          ),
+          this.$t("character_creation.classes.druid.lands.coastal.misty_step"),
+          this.$t(
+            "character_creation.classes.druid.lands.coastal.water_breathing"
+          ),
+          this.$t("character_creation.classes.druid.lands.coastal.water_walk"),
+          this.$t(
+            "character_creation.classes.druid.lands.coastal.control_water"
+          ),
+          this.$t(
+            "character_creation.classes.druid.lands.coastal.freedom_of_movement"
+          ),
+          this.$t(
+            "character_creation.classes.druid.lands.coastal.conjure_elemental"
+          ),
+          this.$t("character_creation.classes.druid.lands.coastal.scrying"),
+        ],
+        desert: [
+          this.$t("character_creation.classes.druid.lands.desert.blur"),
+          this.$t("character_creation.classes.druid.lands.desert.silence"),
+          this.$t(
+            "character_creation.classes.druid.lands.desert.create_food_and_water"
+          ),
+          this.$t(
+            "character_creation.classes.druid.lands.desert.protection_from_energy"
+          ),
+          this.$t("character_creation.classes.druid.lands.desert.blight"),
+          this.$t(
+            "character_creation.classes.druid.lands.desert.hallucinatory_terrain"
+          ),
+          this.$t(
+            "character_creation.classes.druid.lands.desert.insect_plague"
+          ),
+          this.$t(
+            "character_creation.classes.druid.lands.desert.wall_of_stone"
+          ),
+        ],
+        forest: [
+          this.$t("character_creation.classes.druid.lands.forest.barkskin"),
+          this.$t("character_creation.classes.druid.lands.forest.spider_climb"),
+          this.$t(
+            "character_creation.classes.druid.lands.forest.call_lightning"
+          ),
+          this.$t("character_creation.classes.druid.lands.forest.plant_growth"),
+          this.$t("character_creation.classes.druid.lands.forest.divination"),
+          this.$t(
+            "character_creation.classes.druid.lands.forest.freedom_of_movement"
+          ),
+          this.$t(
+            "character_creation.classes.druid.lands.forest.commune_with_nature"
+          ),
+          this.$t("character_creation.classes.druid.lands.forest.tree_stride"),
+        ],
+        grassland: [
+          this.$t(
+            "character_creation.classes.druid.lands.grassland.invisibility"
+          ),
+          this.$t(
+            "character_creation.classes.druid.lands.grassland.pass_without_trace"
+          ),
+          this.$t("character_creation.classes.druid.lands.grassland.daylight"),
+          this.$t("character_creation.classes.druid.lands.grassland.haste"),
+          this.$t(
+            "character_creation.classes.druid.lands.grassland.divination"
+          ),
+          this.$t(
+            "character_creation.classes.druid.lands.grassland.freedom_of_movement"
+          ),
+          this.$t("character_creation.classes.druid.lands.grassland.dream"),
+          this.$t(
+            "character_creation.classes.druid.lands.grassland.insect_plague"
+          ),
+        ],
+        mountain: [
+          this.$t(
+            "character_creation.classes.druid.lands.mountain.spider_climb"
+          ),
+          this.$t(
+            "character_creation.classes.druid.lands.mountain.spike_growth"
+          ),
+          this.$t(
+            "character_creation.classes.druid.lands.mountain.lightning_bolt"
+          ),
+          this.$t(
+            "character_creation.classes.druid.lands.mountain.meld_into_stone"
+          ),
+          this.$t(
+            "character_creation.classes.druid.lands.mountain.stone_shape"
+          ),
+          this.$t("character_creation.classes.druid.lands.mountain.stoneskin"),
+          this.$t("character_creation.classes.druid.lands.mountain.passwall"),
+          this.$t(
+            "character_creation.classes.druid.lands.mountain.wall_of_stone"
+          ),
+        ],
+        swamp: [
+          this.$t("character_creation.classes.druid.lands.swamp.acid_arrow"),
+          this.$t("character_creation.classes.druid.lands.swamp.darkness"),
+          this.$t("character_creation.classes.druid.lands.swamp.water_walk"),
+          this.$t(
+            "character_creation.classes.druid.lands.swamp.stinking_cloud"
+          ),
+          this.$t(
+            "character_creation.classes.druid.lands.swamp.freedom_of_movement"
+          ),
+          this.$t(
+            "character_creation.classes.druid.lands.swamp.locate_creature"
+          ),
+          this.$t("character_creation.classes.druid.lands.swamp.insect_plague"),
+          this.$t("character_creation.classes.druid.lands.swamp.scrying"),
+        ],
+      },
       availableMartialWeapons: [
         this.$t("proficiencies.battleaxe"),
         this.$t("proficiencies.blowgun"),
@@ -442,6 +615,9 @@ export default {
     equipment() {
       return this.bonuses.equipment ?? [];
     },
+    lands() {
+      return this.bonuses.lands ?? [];
+    },
     level1Spells() {
       let allowedLevel1Spells = [];
       let filteredLevel1Spells = {};
@@ -491,6 +667,7 @@ export default {
       return item[0].pack;
     },
     checkIsValid() {
+      let landsAreValid = false;
       let skillsAreValid = false;
       let cantripsAreValid = false;
       let level1SpellsAreValid = false;
@@ -498,6 +675,10 @@ export default {
       // TODO:
       // let customClassNameIsValid =
       //   this.classData.id === "custom" && this.classData.name.length > 0;
+
+      if (this.lands && Object.entries(this.lands).length > 0) {
+        if (this.lands.amount === 0) landsAreValid = true;
+      } else landsAreValid = true;
 
       if (this.skills && Object.entries(this.skills).length > 0) {
         if (this.skills.amount === 0) skillsAreValid = true;
@@ -521,7 +702,8 @@ export default {
 
       this.$emit(
         "allBonusesSelected",
-        skillsAreValid &&
+        landsAreValid &&
+          skillsAreValid &&
           cantripsAreValid &&
           level1SpellsAreValid &&
           equipmentSelectionsAreValid
@@ -577,6 +759,19 @@ export default {
       } else {
         this.bonuses.equipment.choices[choicesGroupIndex].selected.push(choice);
         this.bonuses.equipment.choices[choicesGroupIndex].amount--;
+      }
+      this.checkIsValid();
+    },
+    updateLandSelections(land) {
+      if (this.bonuses.lands.selected.includes(land)) {
+        this.bonuses.lands.selected.splice(
+          this.bonuses.lands.selected.indexOf(land),
+          1
+        );
+        this.bonuses.lands.amount++;
+      } else {
+        this.bonuses.lands.selected.push(land);
+        this.bonuses.lands.amount--;
       }
       this.checkIsValid();
     },
@@ -681,6 +876,12 @@ export default {
       }
     }
   }
+  .land-item {
+    .pack-items-list {
+      overflow: auto;
+      max-height: 80% !important;
+    }
+  }
   .pack-item {
     height: 282px !important;
     width: 232px !important;
@@ -697,10 +898,18 @@ export default {
       .pack-items-list {
         overflow: auto;
         max-height: 70%;
+        margin-top: 16px;
 
-        li {
-          text-align: left;
-          font-size: 20px;
+        ul {
+          margin: 0;
+          padding-left: 24px;
+          padding-right: 8px;
+
+          li {
+            text-align: left;
+            font-size: 20px;
+            font-weight: normal;
+          }
         }
       }
       ::-webkit-scrollbar-thumb {
@@ -758,6 +967,13 @@ export default {
   #spell-data-body-area {
     overflow: auto;
   }
+}
+
+.mini-subheader {
+  font-size: 24px;
+  text-align: center;
+  width: 70%;
+  margin: -16px auto 24px auto;
 }
 
 @media (max-width: $phone) {
