@@ -127,6 +127,24 @@
             </p>
           </div>
 
+          <div class="feature-data card" v-if="feature.uses">
+            <p class="feature-data-title">
+              {{ $t("character_creation.classes.labels.uses") }}
+            </p>
+            <p
+              class="feature-data-value-number-string"
+              :class="{
+                'feature-data-description': feature.uses.description,
+              }"
+            >
+              {{
+                feature.uses.description
+                  ? feature.uses.description
+                  : feature.uses
+              }}
+            </p>
+          </div>
+
           <div class="feature-data card" v-if="feature.armorClass">
             <p class="feature-data-title">
               {{ $t("character_creation.classes.labels.armor_class") }}
@@ -427,11 +445,12 @@ export default {
             padding-right: 4px;
           }
           .feature-data-value-list-single-item {
-            font-size: 20px;
+            font-size: 24px;
             text-align: center;
             list-style-type: none;
             margin: auto;
             padding: 0;
+            overflow: auto;
           }
         }
       }

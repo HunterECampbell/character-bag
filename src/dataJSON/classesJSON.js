@@ -5,6 +5,7 @@ i18n.silentTranslationWarn = true;
 // TODO:
 // ! Updated attacks that use "stats.abbreviated" (Import from class/stats?)  Have it say something like: "stats.abbreviated" || importedValue
 // ! Remember to use doubleProficiencies
+// ! Remember to use inheritedSpells
 // ^^^ THIS WILL BE DONE ON THE FEATURES & TRAITS PAGE
 
 const classes = [
@@ -1328,6 +1329,7 @@ const classes = [
       armor: [
         i18n.t("proficiencies.light_armor"),
         i18n.t("proficiencies.medium_armor"),
+        i18n.t("proficiencies.heavy_armor"),
         i18n.t("proficiencies.shields"),
       ],
       weapons: ["simple_weapons"],
@@ -1351,10 +1353,8 @@ const classes = [
         ],
         level1Spells: [
           "bane",
-          "bless",
           "command",
           "create-or-destroy-water",
-          "cure-wounds",
           "detect-evil-and-good",
           "detect-magic",
           "detect-poison-and-disease",
@@ -1376,18 +1376,15 @@ const classes = [
           "find-traps",
           "gentle-repose",
           "hold-person",
-          "lesser-restoration",
           "locate-object",
           "prayer-of-healing",
           "protection-from-poison",
           "silence",
-          "spiritual-weapon",
           "warding-bond",
           "zone-of-truth",
         ],
         level3Spells: [
           "animate-dead",
-          "beacon-of-hope",
           "clairvoyance",
           "create-food-or-water",
           "daylight",
@@ -1398,7 +1395,6 @@ const classes = [
           "meld-into-stone",
           "protection-from-energy",
           "remove-curse",
-          "revivify",
           "sending",
           "speak-with-dead",
           "spirit-guardians",
@@ -1408,7 +1404,6 @@ const classes = [
         level4Spells: [
           "banishment",
           "control-water",
-          "death-ward",
           "divination",
           "freedom-of-movement",
           "locate-creature",
@@ -1422,9 +1417,7 @@ const classes = [
           "hallow",
           "insect-plague",
           "legend-lore",
-          "mass-cure-wounds",
           "planar-binding",
-          "raise-dead",
           "scrying",
         ],
         level6Spells: [
@@ -1463,6 +1456,486 @@ const classes = [
       levels: {
         level1: {
           proficiencyBonus: 2,
+          spellSlots: {
+            level1: 2,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.cleric.spellcasting.name"
+              ),
+              description: i18n.t(
+                "character_creation.classes.cleric.spellcasting.description"
+              ),
+              descriptionList: i18n.t(
+                "character_creation.classes.cleric.spellcasting.description_list"
+              ),
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.cleric.disciple_of_life.name"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.cleric.disciple_of_life.bonus"
+                ),
+              ],
+              description: i18n.t(
+                "character_creation.classes.cleric.disciple_of_life.description"
+              ),
+            },
+          ],
+          inheritedSpells: {
+            level1Spells: ["bless", "cure-wounds"],
+          },
+        },
+        level2: {
+          proficiencyBonus: 2,
+          spellSlots: {
+            level1: 3,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.cleric.channel_divinity.name_1"
+              ),
+              uses: i18n.t(
+                "character_creation.classes.cleric.channel_divinity.uses_1"
+              ),
+              description: i18n.t(
+                "character_creation.classes.cleric.channel_divinity.description"
+              ),
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.cleric.turn_undead.name"
+              ),
+              range: `6 ${i18n.t("general_labels.squares")}`,
+              description: i18n.t(
+                "character_creation.classes.cleric.turn_undead.description"
+              ),
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.cleric.preserve_life.name"
+              ),
+              range: `6 ${i18n.t("general_labels.squares")}`,
+              bonuses: [
+                i18n.t("character_creation.classes.cleric.preserve_life.bonus"),
+              ],
+              description: i18n.t(
+                "character_creation.classes.cleric.preserve_life.description"
+              ),
+            },
+          ],
+        },
+        level3: {
+          proficiencyBonus: 2,
+          spellSlots: {
+            level1: 4,
+            level2: 2,
+          },
+          inheritedSpells: {
+            level2Spells: ["lesser-restoration", "spiritual-weapon"],
+          },
+        },
+        level4: {
+          proficiencyBonus: 2,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_1"
+              ),
+              abilityScore: 2,
+            },
+          ],
+          bonuses: {
+            cantrips: {
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level5: {
+          proficiencyBonus: 3,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 2,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.cleric.destroy_undead.name_1"
+              ),
+              range: `6 ${i18n.t("general_labels.squares")}`,
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.cleric.destroy_undead.bonus_1"
+                ),
+              ],
+              description: i18n.t(
+                "character_creation.classes.cleric.destroy_undead.description"
+              ),
+            },
+          ],
+          inheritedSpells: {
+            level3Spells: ["beacon-of-hope", "revivify"],
+          },
+        },
+        level6: {
+          proficiencyBonus: 3,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.cleric.channel_divinity.name_2"
+              ),
+              uses: i18n.t(
+                "character_creation.classes.cleric.channel_divinity.uses_2"
+              ),
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.cleric.blessed_healer.name"
+              ),
+              bonus: i18n.t(
+                "character_creation.classes.cleric.blessed_healer.bonus"
+              ),
+              description: i18n.t(
+                "character_creation.classes.cleric.blessed_healer.description"
+              ),
+            },
+          ],
+        },
+        level7: {
+          proficiencyBonus: 3,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 1,
+          },
+          inheritedSpells: {
+            level4Spells: ["death-ward", "guardian-of-faith"],
+          },
+        },
+        level8: {
+          proficiencyBonus: 3,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 2,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_2"
+              ),
+              abilityScore: 2,
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.cleric.destroy_undead.name_2"
+              ),
+              range: `6 ${i18n.t("general_labels.squares")}`,
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.cleric.destroy_undead.bonus_2"
+                ),
+              ],
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.cleric.divine_strike.name"
+              ),
+              bonuses: [
+                i18n.t("character_creation.classes.cleric.divine_strike.bonus"),
+              ],
+              description: i18n.t(
+                "character_creation.classes.cleric.divine_strike.description"
+              ),
+            },
+          ],
+        },
+        level9: {
+          proficiencyBonus: 4,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 1,
+          },
+          inheritedSpells: {
+            level5Spells: ["mass-cure-wounds", "raise-dead"],
+          },
+        },
+        level10: {
+          proficiencyBonus: 4,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.cleric.divine_intervention.name_1"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.cleric.divine_intervention.bonus_1"
+                ),
+              ],
+              description: i18n.t(
+                "character_creation.classes.cleric.divine_intervention.description"
+              ),
+            },
+          ],
+          bonuses: {
+            cantrips: {
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level11: {
+          proficiencyBonus: 4,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+            level6: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.cleric.destroy_undead.name_3"
+              ),
+              range: `6 ${i18n.t("general_labels.squares")}`,
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.cleric.destroy_undead.bonus_3"
+                ),
+              ],
+            },
+          ],
+        },
+        level12: {
+          proficiencyBonus: 4,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+            level6: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_3"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level13: {
+          proficiencyBonus: 5,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+            level6: 1,
+            level7: 1,
+          },
+        },
+        level14: {
+          proficiencyBonus: 5,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+            level6: 1,
+            level7: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.cleric.destroy_undead.name_4"
+              ),
+              range: `6 ${i18n.t("general_labels.squares")}`,
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.cleric.destroy_undead.bonus_4"
+                ),
+              ],
+            },
+          ],
+        },
+        level15: {
+          proficiencyBonus: 5,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+            level6: 1,
+            level7: 1,
+            level8: 1,
+          },
+        },
+        level16: {
+          proficiencyBonus: 5,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+            level6: 1,
+            level7: 1,
+            level8: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_4"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level17: {
+          proficiencyBonus: 6,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+            level6: 1,
+            level7: 1,
+            level8: 1,
+            level9: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.cleric.destroy_undead.name_5"
+              ),
+              range: `6 ${i18n.t("general_labels.squares")}`,
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.cleric.destroy_undead.bonus_5"
+                ),
+              ],
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.cleric.supreme_healing.name"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.cleric.supreme_healing.bonus"
+                ),
+              ],
+              description: i18n.t(
+                "character_creation.classes.cleric.supreme_healing.description"
+              ),
+            },
+          ],
+        },
+        level18: {
+          proficiencyBonus: 6,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 3,
+            level6: 1,
+            level7: 1,
+            level8: 1,
+            level9: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.cleric.channel_divinity.name_3"
+              ),
+              uses: i18n.t(
+                "character_creation.classes.cleric.channel_divinity.uses_3"
+              ),
+            },
+          ],
+        },
+        level19: {
+          proficiencyBonus: 6,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 3,
+            level6: 2,
+            level7: 1,
+            level8: 1,
+            level9: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_5"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level20: {
+          proficiencyBonus: 6,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 3,
+            level6: 2,
+            level7: 2,
+            level8: 1,
+            level9: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.cleric.divine_intervention.name_2"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.cleric.divine_intervention.bonus_2"
+                ),
+              ],
+            },
+          ],
         },
       },
     },

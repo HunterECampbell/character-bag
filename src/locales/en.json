@@ -158,6 +158,7 @@
         "activation_time": "Activation Time",
         "range": "Range",
         "duration": "Duration",
+        "uses": "Uses",
         "armor_class": "Armor Class",
         "bonus": "Bonus",
         "bonuses": "Bonuses",
@@ -420,7 +421,119 @@
         "spell_save_dc": "your Wisdom Modifier",
         "spell_attack_modifier": "your Wisdom Modifier",
         "light_crossbow_with_20_bolts": "Light Crossbow with 20 Bolts",
-        "holy_symbol": "A Holy Symbol"
+        "holy_symbol": "A Holy Symbol",
+        "spellcasting": {
+          "name": "Spellcasting",
+          "description": {
+            "value_1": "As a conduit for divine power, you can cast cleric spells.",
+            "value_2": "You can use a holy symbol as a spellcasting focus for your cleric spells.",
+            "value_3": "You prepare the list of cleric spells that are available for you to cast, choosing from the cleric spell list. When you do so, choose a number of cleric spells equal to your Wisdom modifier + your cleric level (minimum of 1 spell). The spells must be of a level for which you have spell slots.",
+            "value_4": "For example, if you are a 3rd level cleric, you have 4 1st level and 2 2nd level spell slots. With a Wisdom of 16, your list of prepared spells can include 6 spells of 1st or 2nd level, in any combination. If you prepare the 1st level spell cure wounds, you can cast it using a 1st level or 2nd level slot. Casting the spell doesn’t remove it from your list of prepared spells.",
+            "value_5": "You can change your list of prepared spells when you finish a long rest. Preparing a new list of cleric spells requires time spent in prayer and meditation: at least 1 minute per spell level for each spell on your list.",
+            "value_6": "Wisdom is your spellcasting ability for your cleric spells. The power of your spells comes from your devotion to your deity. You use your Wisdom whenever a cleric spell refers to your spellcasting ability. In addition, you use your Wisdom modifier when setting the saving throw DC for a cleric spell you cast and when making an attack roll with one."
+          },
+          "description_list": {
+            "value_1": {
+              "bold": "Spell Save DC",
+              "values": {
+                "value_1": ": 8 + your Proficiency Bonus + your Wisdom Modifier"
+              }
+            },
+            "value_2": {
+              "bold": "Spell Attack Modifier",
+              "values": {
+                "value_1": ": Your Proficiency Bonus + your Wisdom Modifier"
+              }
+            }
+          }
+        },
+        "disciple_of_life": {
+          "name": "Disciple of Life",
+          "bonus": "Healing Spells do 2 + the spell's level",
+          "description": {
+            "value_1": "Your healing spells are more effective. Whenever you use a spell of 1st level or higher to restore hit points to a creature, the creature regains additional hit points equal to 2 + the spell’s level."
+          }
+        },
+        "channel_divinity": {
+          "name_1": "Channel Divinity 1",
+          "name_2": "Channel Divinity 2",
+          "name_3": "Channel Divinity 3",
+          "uses_1": "1 Time per Rest",
+          "uses_2": "2 Times per Rest",
+          "uses_3": "3 Times per Rest",
+          "description": {
+            "value_1": "You gain the ability to channel divine energy directly from your deity, using that energy to fuel magical effects. You start with 2 such effects: Turn Undead and Preserve Life.",
+            "value_2": "When you use your Channel Divinity, you choose which effect to create. You must then finish a short or long rest to use your Channel Divinity again.",
+            "value_3": "Beginning at 6th level, you can use your Channel Divinity 2 times between rests, and beginning at 18th level, you can use it 3 times between rests. When you finish a short or long rest, you regain your expended uses."
+          }
+        },
+        "turn_undead": {
+          "name": "Turn Undead",
+          "description": {
+            "value_1": "As an action, you present your holy symbol and speak a prayer censuring the undead. Each undead that can see or hear you within 6 squares of you must make a Wisdom saving throw. If the creature fails its saving throw, it is turned for 1 minute (10 turns) or until it takes any damage.",
+            "value_2": "A turned creature must spend its turns trying to move as far away from you as it can, and it can’t willingly move to a space within 6 squares of you. It also can’t take reactions. For its action, it can use only the Dash action or try to escape from an effect that prevents it from moving. If there’s nowhere to move, the creature can use the Dodge action."
+          }
+        },
+        "preserve_life": {
+          "name": "Preserve Life",
+          "bonus": "Heal other's HP equal to 5x your level",
+          "description": {
+            "value_1": "You can use your Channel Divinity to heal the badly injured.",
+            "value_2": "As an action, you present your holy symbol and evoke healing energy that can restore a number of hit points equal to 5x your cleric level.",
+            "value_3": "Choose any creatures within 6 squares of you, and divide those hit points among them. This feature can restore a creature to no more than 1/2 of its hit point maximum.",
+            "value_4": "You can’t use this feature on an undead or a construct."
+          }
+        },
+        "destroy_undead": {
+          "name_1": "Destroy Undead 1",
+          "name_2": "Destroy Undead 2",
+          "name_3": "Destroy Undead 3",
+          "name_4": "Destroy Undead 4",
+          "name_5": "Destroy Undead 5",
+          "bonus_1": "CR 1/2 Undead are instantly destroyed",
+          "bonus_2": "CR 1 Undead are instantly destroyed",
+          "bonus_3": "CR 2 Undead are instantly destroyed",
+          "bonus_4": "CR 3 Undead are instantly destroyed",
+          "bonus_5": "CR 4 Undead are instantly destroyed",
+          "description": {
+            "value_1": "When an undead fails its saving throw against your Turn Undead, the creature is instantly destroyed if its challenge rating is at or below a certain threshold."
+          }
+        },
+        "blessed_healer": {
+          "name": "Blessed Healer",
+          "bonus": "Healing others heals you 2 + the spell's level",
+          "description": {
+            "value_1": "The healing spells you cast on others heal you as well. When you cast a spell of 1st level or higher that restores hit points to a creature other than you, you regain hit points equal to 2 + the spell’s level."
+          }
+        },
+        "divine_strike": {
+          "name": "Divine Strike",
+          "bonus": "+1d8 Radiant per weapon attack",
+          "description": {
+            "value_1": "You gain the ability to infuse your weapon strikes with divine energy.",
+            "value_2": "Once on each of your turns when you hit a creature with a weapon attack, you can cause the attack to deal an extra 1d8 radiant damage to the target.",
+            "value_3": "When you reach 14th level, the extra damage increases to 2d8."
+          }
+        },
+        "divine_intervention": {
+          "name_1": "Divine Intervention 1",
+          "name_2": "Divine Intervention 2",
+          "bonus_1": "Call on your deity to help you by rolling 1d%",
+          "bonus_2": "Call on your deity to help you without rolling your dice",
+          "description": {
+            "value_1": "You can call on your deity to intervene on your behalf when your need is great.",
+            "value_2": "Imploring your deity’s aid requires you to use your action. Describe the assistance you seek, and roll percentile dice. If you roll a number equal to or lower than your cleric level, your deity intervenes. The GM chooses the nature of the intervention; the effect of any cleric spell or cleric domain spell would be appropriate.",
+            "value_3": "If your deity intervenes, you can’t use this feature again for 7 days. Otherwise, you can use it again after you finish a long rest.",
+            "value_4": "At 20th level, your call for intervention succeeds automatically, no roll required."
+          }
+        },
+        "supreme_healing": {
+          "name": "Supreme Healing",
+          "bonus": "Healing spells automatically use the highest dice number",
+          "description": {
+            "value_1": "When you would normally roll one or more dice to restore hit points with a spell, you instead use the highest number possible for each die. For example, instead of restoring 2d6 hit points to a creature, you restore 12."
+          }
+        }
       }
     }
   },

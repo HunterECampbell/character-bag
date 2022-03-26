@@ -2,8 +2,6 @@
   <svg
     data-name="Layer 1"
     xmlns="http://www.w3.org/2000/svg"
-    width="395.6774"
-    height="395.6774"
     viewBox="0 0 395.6774 395.6774"
   >
     <path
