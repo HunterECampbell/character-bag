@@ -1994,7 +1994,238 @@ const classes = [
         amount: 3,
         selected: [],
       },
-      level1Spells: {
+    },
+  },
+
+  {
+    id: "druid",
+    name: i18n.t("classes.druid"),
+    icon: "DruidIcon",
+    classFeatures: {
+      hitDice: {
+        description: `1d8 ${i18n.t("classes.labels.per_druid_level")}`,
+      },
+      hitPointsAtFirstLevel: {
+        description: `8 + ${i18n.t("stats.labels.constitution_modifier")}`,
+      },
+      hitPointsAtHigherLevels: {
+        description: `1d8 + ${i18n.t(
+          "stats.labels.constitution_modifier"
+        )} ${i18n.t("general_labels.per_level")}`,
+      },
+      savingThrows: [i18n.t("stats.intelligence"), i18n.t("stats.wisdom")],
+      armor: [
+        i18n.t("proficiencies.nonmetal_light_armor"),
+        i18n.t("proficiencies.nonmetal_medium_armor"),
+        i18n.t("proficiencies.nonmetal_shields"),
+      ],
+      weapons: [
+        i18n.t("proficiencies.clubs"),
+        i18n.t("proficiencies.daggers"),
+        i18n.t("proficiencies.darts"),
+        i18n.t("proficiencies.javelins"),
+        i18n.t("proficiencies.maces"),
+        i18n.t("proficiencies.quarterstaffs"),
+        i18n.t("proficiencies.scimitars"),
+        i18n.t("proficiencies.sickles"),
+        i18n.t("proficiencies.slings"),
+        i18n.t("proficiencies.spears"),
+      ],
+      tools: [i18n.t("tools_kits.herbalism_set")],
+      equipment: [
+        { pack: "explorers_pack" },
+        i18n.t("armors.leather"),
+        i18n.t("character_creation.classes.druid.druidic_focus"),
+      ],
+      languages: [i18n.t("languages.druidic")],
+      spellcastingAbility: i18n.t("stats.wisdom"),
+      spellSaveDC: i18n.t("character_creation.classes.cleric.spell_save_dc"),
+      spellAttackModifier: i18n.t(
+        "character_creation.classes.cleric.spell_attack_modifier"
+      ),
+      availableSpells: {
+        cantrips: [
+          "guidance",
+          "mending",
+          "produce-flame",
+          "resistance",
+          "shillelagh",
+        ],
+        level1Spells: [
+          "charm-person",
+          "create-or-destroy-water",
+          "cure-wounds",
+          "detect-magic",
+          "detect-poison-and-disease",
+          "entangle",
+          "faerie-fire",
+          "fog-cloud",
+          "healing-word",
+          "jump",
+          "longstrider",
+          "purify-food-and-drink",
+          "speak-with-animals",
+          "thunderwave",
+        ],
+        level2Spells: [
+          "animal-messenger",
+          "barkskin",
+          "darkvision",
+          "enhance-ability",
+          "find-traps",
+          "flame-blade",
+          "flaming-sphere",
+          "gust-of-wind",
+          "heat-metal",
+          "hold-person",
+          "lesser-restoration",
+          "locate-animals-or-plants",
+          "locate-object",
+          "moonbeam",
+          "pass-without-trace",
+          "protection-from-poison",
+          "spike-growth",
+        ],
+        level3Spells: [
+          "call-lightning",
+          "conjure-animals",
+          "daylight",
+          "dispel-magic",
+          "meld-into-stone",
+          "plant-growth",
+          "protection-from-energy",
+          "sleet-storm",
+          "speak-with-plants",
+          "water-breathing",
+          "water-walk",
+          "wind-wall",
+        ],
+        level4Spells: [
+          "blight",
+          "confusion",
+          "conjure-minor-elementals",
+          "conjure-woodland-beings",
+          "control-water",
+          "dominate-beast",
+          "freedom-of-movement",
+          "giant-insect",
+          "hallucinatory-terrain",
+          "ice-storm",
+          "locate-creature",
+          "polymorph",
+          "stone-shape",
+          "stoneskin",
+          "wall-of-fire",
+        ],
+        level5Spells: [
+          "antilife-shell",
+          "awaken",
+          "commune-with-nature",
+          "conjure-elemental",
+          "contagion",
+          "geas",
+          "greater-restoration",
+          "insect-plague",
+          "mass-cure-wounds",
+          "planar-binding",
+          "reincarnate",
+          "scrying",
+          "tree-stride",
+          "wall-of-stone",
+        ],
+        level6Spells: [
+          "conjure-fey",
+          "find-the-path",
+          "heal",
+          "heroes-feast",
+          "move-earth",
+          "sunbeam",
+          "transport-via-plants",
+          "wall-of-thorns",
+          "wind-walk",
+        ],
+        level7Spells: [
+          "fire-storm",
+          "plane-shift",
+          "regenerate",
+          "reverse-gravity",
+        ],
+        level8Spells: [
+          "animal-shapes",
+          "antipathy-or-sympathy",
+          "control-weather",
+          "earthquake",
+          "feeblemind",
+          "sunburst",
+        ],
+        level9Spells: [
+          "foresight",
+          "shapechange",
+          "storm-of-vengeance",
+          "true-resurrection",
+        ],
+      },
+      levels: {
+        level1: {
+          proficiencyBonus: 2,
+          spellSlots: {
+            level1: 2,
+          },
+          features: [
+            {
+              name: i18n.t("character_creation.classes.druid.druidic.name"),
+              description: i18n.t(
+                "character_creation.classes.druid.druidic.description"
+              ),
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.druid.spellcasting.name"
+              ),
+              description: i18n.t(
+                "character_creation.classes.druid.spellcasting.description"
+              ),
+              descriptionList: i18n.t(
+                "character_creation.classes.druid.spellcasting.description_list"
+              ),
+            },
+          ],
+        },
+      },
+    },
+    bonuses: {
+      skills: {
+        choices: [
+          i18n.t("skills.arcana"),
+          i18n.t("skills.animal_handling"),
+          i18n.t("skills.insight"),
+          i18n.t("skills.medicine"),
+          i18n.t("skills.nature"),
+          i18n.t("skills.perception"),
+          i18n.t("skills.religion"),
+          i18n.t("skills.survival"),
+        ],
+        amount: 2,
+        selected: [],
+      },
+      equipment: {
+        choices: [
+          {
+            choices: [[i18n.t("armors.wooden_shield")], ["simple_weapons"]],
+            amount: 1,
+            selected: [],
+          },
+          {
+            choices: [
+              [i18n.t("proficiencies.scimitar")],
+              ["simple_melee_weapons"],
+            ],
+            amount: 1,
+            selected: [],
+          },
+        ],
+      },
+      cantrips: {
         amount: 2,
         selected: [],
       },

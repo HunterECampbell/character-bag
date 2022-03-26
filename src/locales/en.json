@@ -146,6 +146,7 @@
       "title": "Choose a Class",
       "subtitles": {
         "hit_points": "Hit Points",
+        "languages": "Languages",
         "proficiency_bonus": "Proficiency Bonus",
         "skill_proficiencies": "Skill Proficiencies",
         "armor_proficiencies": "Armor Proficiencies",
@@ -534,6 +535,42 @@
             "value_1": "When you would normally roll one or more dice to restore hit points with a spell, you instead use the highest number possible for each die. For example, instead of restoring 2d6 hit points to a creature, you restore 12."
           }
         }
+      },
+      "druid": {
+        "spell_save_dc": "your Wisdom Modifier",
+        "spell_attack_modifier": "your Wisdom Modifier",
+        "druidic_focus": "Druidic Focus",
+        "druidic": {
+          "name": "Druidic",
+          "description": {
+            "value_1": "You know Druidic, the secret language of druids. You can speak the language and use it to leave hidden messages. You and others who know this language automatically spot such a message. Others spot the message’s presence with a successful DC 15 Wisdom (Perception) check but can’t decipher it without magic."
+          }
+        },
+        "spellcasting": {
+          "name": "Spellcasting",
+          "description": {
+            "value_1": "Drawing on the divine essence of nature itself, you can cast spells to shape that essence to your will.",
+            "value_2": "You can use a druidic focus as a spellcasting focus for your druid spells.",
+            "value_3": "You prepare the list of druid spells that are available for you to cast. When you do so, choose a number of druid spells equal to your Wisdom modifier + your druid level (minimum of 1 spell). The spells must be of a level for which you have spell slots.",
+            "value_4": "For example, if you are a 3rd level druid, you have 4 1st level and 2 2nd level spell slots. With a Wisdom of 16, your list of prepared spells can include 6 spells of 1st or 2nd level, in any combination. If you prepare the 1st level spell Cure Wounds, you can cast it using a 1st level or 2nd level slot. Casting the spell doesn’t remove it from your list of prepared spells.",
+            "value_5": "You can also change your list of prepared spells when you finish a long rest. Preparing a new list of druid spells requires time spent in prayer and meditation: at least 1 minute per spell level for each spell on your list.",
+            "value_6": "Wisdom is your spellcasting ability for your druid spells, since your magic draws upon your devotion and attunement to nature. You use your Wisdom whenever a spell refers to your spellcasting ability. In addition, you use your Wisdom modifier when setting the saving throw DC for a druid spell you cast and when making an attack roll with one."
+          },
+          "description_list": {
+            "value_1": {
+              "bold": "Spell Save DC",
+              "values": {
+                "value_1": ": 8 + your Proficiency Bonus + your Wisdom Modifier"
+              }
+            },
+            "value_2": {
+              "bold": "Spell Attack Modifier",
+              "values": {
+                "value_1": ": Your Proficiency Bonus + your Wisdom Modifier"
+              }
+            }
+          }
+        }
       }
     }
   },
@@ -622,7 +659,8 @@
     "chain_mail": "Chain Mail",
     "leather": "Leather Armor",
     "scale_mail": "Scale Mail",
-    "shield": "Shield"
+    "shield": "Shield",
+    "wooden_shield": "Wooden Shield"
   },
 
   "artisan_tools": {
@@ -662,7 +700,8 @@
     "labels": {
       "per_barbarian_level": "per Barbarian level",
       "per_bard_level": "per Bard level",
-      "per_cleric_level": "per Cleric level"
+      "per_cleric_level": "per Cleric level",
+      "per_druid_level": "per Druid level"
     }
   },
 
@@ -798,6 +837,7 @@
 
   "languages": {
     "common": "Common",
+    "druidic": "Druidic",
     "dwarvish": "Dwarvish",
     "elvish": "Elvish",
     "giant": "Giant",
@@ -930,6 +970,9 @@
     "morningstar": "Morningstar",
     "morningstars": "Morningstars",
     "net": "Net",
+    "nonmetal_light_armor": "Nonmetal Light Armor",
+    "nonmetal_medium_armor": "Nonmetal Medium Armor",
+    "nonmetal_shields": "Nonmetal Shields",
     "nets": "Nets",
     "pike": "Pike",
     "pikes": "Pikes",

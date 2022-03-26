@@ -63,6 +63,28 @@
       </section>
     </div>
 
+    <div
+      v-if="languages.length > 0"
+      id="languages-area"
+      class="feature-section"
+    >
+      <h2 class="card-subheader">
+        {{ $t("character_creation.classes.subtitles.languages") }}
+      </h2>
+
+      <section class="class-features-subarea">
+        <div
+          class="class-feature small-feature card"
+          v-for="(language, index) in languages"
+          :key="`language-${index}`"
+        >
+          <p class="class-feature-single-value">
+            {{ language }}
+          </p>
+        </div>
+      </section>
+    </div>
+
     <div id="proficiency-bonus-area" class="feature-section">
       <h2 class="card-subheader">
         {{ $t("character_creation.classes.subtitles.proficiency_bonus") }}
@@ -247,6 +269,9 @@ export default {
     },
     equipment() {
       return this.classData.classFeatures.equipment ?? [];
+    },
+    languages() {
+      return this.classData.classFeatures.languages ?? [];
     },
     savingThrowProficiencies() {
       return this.classData.classFeatures.savingThrows ?? [];

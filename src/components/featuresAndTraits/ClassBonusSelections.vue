@@ -278,15 +278,20 @@ export default {
     return {
       availableMartialWeapons: [
         this.$t("proficiencies.battleaxe"),
+        this.$t("proficiencies.blowgun"),
         this.$t("proficiencies.flail"),
         this.$t("proficiencies.glaive"),
         this.$t("proficiencies.greataxe"),
         this.$t("proficiencies.greatsword"),
         this.$t("proficiencies.halberd"),
+        this.$t("proficiencies.hand_crossbow"),
+        this.$t("proficiencies.heavy_crossbow"),
         this.$t("proficiencies.lance"),
+        this.$t("proficiencies.longbow"),
         this.$t("proficiencies.longsword"),
         this.$t("proficiencies.maul"),
         this.$t("proficiencies.morningstar"),
+        this.$t("proficiencies.net"),
         this.$t("proficiencies.pike"),
         this.$t("proficiencies.rapier"),
         this.$t("proficiencies.scimitar"),
@@ -308,7 +313,7 @@ export default {
         this.$t("musical_instruments.shawm"),
         this.$t("musical_instruments.viol"),
       ],
-      availableSimpleWeapons: [
+      availableSimpleMeleeWeapons: [
         this.$t("proficiencies.club"),
         this.$t("proficiencies.dagger"),
         this.$t("proficiencies.greatclub"),
@@ -318,6 +323,22 @@ export default {
         this.$t("proficiencies.mace"),
         this.$t("proficiencies.quarterstaff"),
         this.$t("proficiencies.sickle"),
+        this.$t("proficiencies.spear"),
+      ],
+      availableSimpleWeapons: [
+        this.$t("proficiencies.club"),
+        this.$t("proficiencies.dagger"),
+        this.$t("proficiencies.dart"),
+        this.$t("proficiencies.greatclub"),
+        this.$t("proficiencies.handaxe"),
+        this.$t("proficiencies.javelin"),
+        this.$t("proficiencies.light_crossbow"),
+        this.$t("proficiencies.light_hammer"),
+        this.$t("proficiencies.mace"),
+        this.$t("proficiencies.quarterstaff"),
+        this.$t("proficiencies.shortbow"),
+        this.$t("proficiencies.sickle"),
+        this.$t("proficiencies.sling"),
         this.$t("proficiencies.spear"),
       ],
       availableSkills: [
@@ -426,7 +447,9 @@ export default {
       let filteredLevel1Spells = {};
 
       if (
-        this.classData.classFeatures?.availableSpells?.level1Spells.length > 0
+        this.classData.classFeatures?.availableSpells?.level1Spells.length >
+          0 &&
+        this.classData.bonuses.level1Spells
       ) {
         level1JSON.forEach((level1Spell) => {
           this.classData.classFeatures?.availableSpells.level1Spells.forEach(
@@ -515,6 +538,7 @@ export default {
         entertainers_pack: this.packs.entertainers_pack,
         martial_weapons: this.availableMartialWeapons,
         musical_instruments: this.availableMusicalInstruments,
+        simple_melee_weapons: this.availableSimpleMeleeWeapons,
         simple_weapons: this.availableSimpleWeapons,
       };
 
