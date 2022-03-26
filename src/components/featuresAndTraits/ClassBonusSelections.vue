@@ -548,6 +548,17 @@ export default {
           this.$t("packs.diplomats_pack.sealing_wax"),
           this.$t("packs.diplomats_pack.soap"),
         ],
+        dungeoneers_pack: [
+          this.$t("packs.dungeoneers_pack.backpack"),
+          this.$t("packs.dungeoneers_pack.crowbar"),
+          this.$t("packs.dungeoneers_pack.hammer"),
+          this.$t("packs.dungeoneers_pack.pitons"),
+          this.$t("packs.dungeoneers_pack.torches"),
+          this.$t("packs.dungeoneers_pack.tinderbox"),
+          this.$t("packs.dungeoneers_pack.rations"),
+          this.$t("packs.dungeoneers_pack.waterskin"),
+          this.$t("packs.dungeoneers_pack.hempen_rope"),
+        ],
         entertainers_pack: [
           this.$t("packs.entertainers_pack.backpack"),
           this.$t("packs.entertainers_pack.bedroll"),
@@ -725,18 +736,41 @@ export default {
       };
 
       // Filter the item choices so there are no duplicates from other choices arrays
-      if (itemLists[itemList]) {
-        choiceGroups.forEach((group) => {
-          if (!isEqual(itemList, group)) {
-            group.forEach((item) => {
-              if (itemLists[itemList].includes(item))
-                itemLists[itemList].splice(item, 1);
+      let fullItemList = [];
+      if (itemList.length > 1) {
+        itemList.forEach((itemValue) => {
+          if (itemLists[itemValue]) {
+            choiceGroups.forEach((group) => {
+              if (!isEqual(itemValue, group)) {
+                group.forEach((item) => {
+                  if (itemLists[itemValue].includes(item))
+                    itemLists[itemValue].splice(item, 1);
+                });
+              }
             });
-          }
+            fullItemList.push(itemLists[itemValue]);
+          } else fullItemList.push(itemValue);
         });
+      } else {
+        if (itemLists[itemList]) {
+          choiceGroups.forEach((group) => {
+            if (!isEqual(itemList, group)) {
+              group.forEach((item) => {
+                if (itemLists[itemList].includes(item))
+                  itemLists[itemList].splice(item, 1);
+              });
+            }
+          });
+          fullItemList.push(itemLists[itemList]);
+        }
       }
 
-      return itemLists[itemList] ?? itemList;
+      let returnList = null;
+      if (fullItemList.flat().length > 0) returnList = fullItemList.flat();
+      else if (itemLists[itemList]) returnList = itemLists[itemList];
+      else returnList = itemList;
+
+      return returnList;
     },
     openModalWithSpellData(spell) {
       this.displayedSpellData = spell;

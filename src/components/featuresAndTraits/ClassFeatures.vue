@@ -166,6 +166,28 @@
     </div>
 
     <div
+      v-if="toolProficiencies.length > 0"
+      id="tool-proficiencies-area"
+      class="feature-section"
+    >
+      <h2 class="card-subheader">
+        {{ $t("character_creation.classes.subtitles.tool_proficiencies") }}
+      </h2>
+
+      <section class="class-features-subarea">
+        <div
+          class="class-feature small-feature card"
+          v-for="(item, index) in toolProficiencies"
+          :key="`tool-proficiency-${index}`"
+        >
+          <p class="class-feature-single-value">
+            {{ item }}
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <div
       v-if="equipment.length > 0"
       id="equipment-area"
       class="feature-section"
@@ -275,6 +297,9 @@ export default {
     },
     savingThrowProficiencies() {
       return this.classData.classFeatures.savingThrows ?? [];
+    },
+    toolProficiencies() {
+      return this.classData.classFeatures.tools ?? [];
     },
     weaponProficiencies() {
       let weapons = [];

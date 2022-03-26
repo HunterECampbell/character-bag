@@ -151,6 +151,7 @@
         "skill_proficiencies": "Skill Proficiencies",
         "armor_proficiencies": "Armor Proficiencies",
         "weapon_proficiencies": "Weapon Proficiencies",
+        "tool_proficiencies": "Tool Proficiencies",
         "starting_equipment": "Starting Equipment",
         "class_features": "Class Features"
       },
@@ -726,6 +727,11 @@
             "value_2": "Additionally, you can ignore the Hand Movement and Verbal components of your druid spells, as well as any Material components that lack a cost and aren’t consumed by a spell. You gain this benefit in both your normal shape and your beast shape from Wild Shape."
           }
         }
+      },
+      "fighter": {
+        "longbow_with_20_arrows": "Longbow with 20 Arrows",
+        "light_crossbow_with_20_bolts": "Light Crossbow with 20 Bolts",
+        "handaxes": "2 Handaxes"
       }
     }
   },
@@ -844,20 +850,14 @@
     "bard": "Bard",
     "cleric": "Cleric",
     "druid": "Druid",
-    "figher": "Figher",
+    "fighter": "Fighter",
     "monk": "Monk",
     "paladin": "Paladin",
     "ranger": "Ranger",
     "rogue": "Rogue",
     "sorcerer": "Sorcerer",
     "warlock": "Warlock",
-    "wizard": "Wizard",
-    "labels": {
-      "per_barbarian_level": "per Barbarian level",
-      "per_bard_level": "per Bard level",
-      "per_cleric_level": "per Cleric level",
-      "per_druid_level": "per Druid level"
-    }
+    "wizard": "Wizard"
   },
 
   "damage_types": {
@@ -1039,6 +1039,18 @@
       "perfume": "A Vial of Perfume",
       "sealing_wax": "Sealing Wax",
       "soap": "Soap"
+    },
+    "dungeoneers_pack": {
+      "title": "Dungeoneer's Pack",
+      "backpack": "A Backpack",
+      "crowbar": "A Crowbar",
+      "hammer": "A Hammer",
+      "pitons": "10 Pitons",
+      "torches": "10 Torches",
+      "tinderbox": "A Tinderbox",
+      "rations": "10 Days of Rations",
+      "waterskin": "A Waterskin",
+      "hempen_rope": "10 Squares of Hempen Rope"
     },
     "entertainers_pack": {
       "title": "Entertainer's Pack",

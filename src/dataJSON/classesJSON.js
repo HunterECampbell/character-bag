@@ -21,7 +21,7 @@ const classes = [
     icon: "BarbarianIcon",
     classFeatures: {
       hitDice: {
-        description: `1d12 ${i18n.t("classes.labels.per_barbarian_level")}`,
+        description: `1d12 ${i18n.t("general_labels.per_level")}`,
       },
       hitPointsAtFirstLevel: {
         description: `12 + ${i18n.t("stats.labels.constitution_modifier")}`,
@@ -472,7 +472,7 @@ const classes = [
     icon: "BardIcon",
     classFeatures: {
       hitDice: {
-        description: `1d8 ${i18n.t("classes.labels.per_bard_level")}`,
+        description: `1d8 ${i18n.t("general_labels.per_level")}`,
       },
       hitPointsAtFirstLevel: {
         description: `8 + ${i18n.t("stats.labels.constitution_modifier")}`,
@@ -1315,7 +1315,7 @@ const classes = [
     icon: "ClericIcon",
     classFeatures: {
       hitDice: {
-        description: `1d8 ${i18n.t("classes.labels.per_cleric_level")}`,
+        description: `1d8 ${i18n.t("general_labels.per_level")}`,
       },
       hitPointsAtFirstLevel: {
         description: `8 + ${i18n.t("stats.labels.constitution_modifier")}`,
@@ -2003,7 +2003,7 @@ const classes = [
     icon: "DruidIcon",
     classFeatures: {
       hitDice: {
-        description: `1d8 ${i18n.t("classes.labels.per_druid_level")}`,
+        description: `1d8 ${i18n.t("general_labels.per_level")}`,
       },
       hitPointsAtFirstLevel: {
         description: `8 + ${i18n.t("stats.labels.constitution_modifier")}`,
@@ -2031,7 +2031,7 @@ const classes = [
         i18n.t("proficiencies.slings"),
         i18n.t("proficiencies.spears"),
       ],
-      tools: [i18n.t("tools_kits.herbalism_set")],
+      tools: [i18n.t("tool_kits.herbalism_set")],
       equipment: [
         { pack: "explorers_pack" },
         i18n.t("armors.leather"),
@@ -2677,6 +2677,96 @@ const classes = [
       cantrips: {
         amount: 2,
         selected: [],
+      },
+    },
+  },
+
+  {
+    id: "fighter",
+    name: i18n.t("classes.fighter"),
+    icon: "FighterIcon",
+    classFeatures: {
+      hitDice: {
+        description: `1d10 ${i18n.t("general_labels.per_level")}`,
+      },
+      hitPointsAtFirstLevel: {
+        description: `10 + ${i18n.t("stats.labels.constitution_modifier")}`,
+      },
+      hitPointsAtHigherLevels: {
+        description: `1d10 + ${i18n.t(
+          "stats.labels.constitution_modifier"
+        )} ${i18n.t("general_labels.per_level")}`,
+      },
+      savingThrows: [i18n.t("stats.constitution"), i18n.t("stats.strength")],
+      armor: [
+        i18n.t("proficiencies.light_armor"),
+        i18n.t("proficiencies.medium_armor"),
+        i18n.t("proficiencies.heavy_armor"),
+        i18n.t("proficiencies.shields"),
+      ],
+      weapons: ["simple_weapons", "martial_weapons"],
+      levels: {
+        level1: {
+          proficiencyBonus: 2,
+          features: [],
+        },
+      },
+    },
+    bonuses: {
+      skills: {
+        choices: [
+          i18n.t("skills.acrobatics"),
+          i18n.t("skills.animal_handling"),
+          i18n.t("skills.athletics"),
+          i18n.t("skills.history"),
+          i18n.t("skills.insight"),
+          i18n.t("skills.intimidation"),
+          i18n.t("skills.perception"),
+          i18n.t("skills.survival"),
+        ],
+        amount: 2,
+        selected: [],
+      },
+      equipment: {
+        choices: [
+          {
+            choices: [
+              [
+                i18n.t("armors.chain_mail"),
+                i18n.t("armors.leather"),
+                i18n.t(
+                  "character_creation.classes.fighter.longbow_with_20_arrows"
+                ),
+              ],
+            ],
+            amount: 1,
+            selected: [],
+          },
+          {
+            choices: [[i18n.t("armors.shield"), "martial_weapons"]],
+            amount: 2,
+            selected: [],
+          },
+          {
+            choices: [
+              [
+                i18n.t(
+                  "character_creation.classes.fighter.light_crossbow_with_20_bolts"
+                ),
+                i18n.t("character_creation.classes.fighter.handaxes"),
+              ],
+            ],
+            amount: 1,
+            selected: [],
+          },
+          {
+            choices: [
+              [{ pack: "dungeoneers_pack" }, { pack: "explorers_pack" }],
+            ],
+            amount: 1,
+            selected: [],
+          },
+        ],
       },
     },
   },
