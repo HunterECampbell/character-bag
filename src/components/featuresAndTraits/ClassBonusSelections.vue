@@ -31,7 +31,9 @@
           :class="{ selected: bonuses.lands.selected.includes(land) }"
           v-for="(land, index) in lands.choices"
           :key="`land-bonus-${index}`"
-          :title="`${land} ${$t(
+          :title="`${$t(
+            `character_creation.classes.druid.lands.${land}.title`
+          )} ${$t(
             'character_creation.classes.modal.buttons.titles.land_bonus'
           )}`"
           :disabled="
@@ -54,6 +56,53 @@
               </ul>
             </div>
           </div>
+        </button>
+      </div>
+    </div>
+
+    <div class="bonus-section" v-if="fightingStyles && fightingStyles.choices">
+      <h1 class="card-subheader">
+        {{ $t("general_labels.choose") }}
+        {{ fightingStyles.amount }}
+        {{ $t("general_labels.fighting_style") }}
+      </h1>
+      <h2 class="mini-subheader">
+        {{ $t("character_creation.classes.fighter.fighting_style") }}
+      </h2>
+      <div class="bonus-item-area">
+        <button
+          :id="`fighting-style-bonus-${index}`"
+          class="bonus-item card fighting-style-item"
+          :class="{
+            selected: bonuses.fightingStyles.selected.includes(fightingStyle),
+          }"
+          v-for="(fightingStyle, index) in fightingStyles.choices"
+          :key="`fighting-style-bonus-${index}`"
+          :title="`${$t(
+            `character_creation.classes.fighter.fighting_styles.${fightingStyle}.title`
+          )} ${$t(
+            'character_creation.classes.modal.buttons.titles.fighting_style_bonus'
+          )}`"
+          :disabled="
+            !bonuses.fightingStyles.selected.includes(fightingStyle) &&
+            bonuses.fightingStyles.amount === 0
+          "
+          @click="updateFightingStyleSelections(fightingStyle)"
+        >
+          <p class="class-feature-title">
+            {{
+              $t(
+                `character_creation.classes.fighter.fighting_styles.${fightingStyle}.title`
+              )
+            }}
+          </p>
+          <p class="class-feature-description">
+            {{
+              $t(
+                `character_creation.classes.fighter.fighting_styles.${fightingStyle}.description`
+              )
+            }}
+          </p>
         </button>
       </div>
     </div>
@@ -626,6 +675,10 @@ export default {
     equipment() {
       return this.bonuses.equipment ?? [];
     },
+    fightingStyles() {
+      console.log("here", this.bonuses.fightingStyles);
+      return this.bonuses.fightingStyles ?? [];
+    },
     lands() {
       return this.bonuses.lands ?? [];
     },
@@ -679,6 +732,7 @@ export default {
     },
     checkIsValid() {
       let landsAreValid = false;
+      let fightingStylesAreValid = false;
       let skillsAreValid = false;
       let cantripsAreValid = false;
       let level1SpellsAreValid = false;
@@ -690,6 +744,13 @@ export default {
       if (this.lands && Object.entries(this.lands).length > 0) {
         if (this.lands.amount === 0) landsAreValid = true;
       } else landsAreValid = true;
+
+      if (
+        this.fightingStyles &&
+        Object.entries(this.fightingStyles).length > 0
+      ) {
+        if (this.fightingStyles.amount === 0) fightingStylesAreValid = true;
+      } else fightingStylesAreValid = true;
 
       if (this.skills && Object.entries(this.skills).length > 0) {
         if (this.skills.amount === 0) skillsAreValid = true;
@@ -714,6 +775,7 @@ export default {
       this.$emit(
         "allBonusesSelected",
         landsAreValid &&
+          fightingStylesAreValid &&
           skillsAreValid &&
           cantripsAreValid &&
           level1SpellsAreValid &&
@@ -793,6 +855,19 @@ export default {
       } else {
         this.bonuses.equipment.choices[choicesGroupIndex].selected.push(choice);
         this.bonuses.equipment.choices[choicesGroupIndex].amount--;
+      }
+      this.checkIsValid();
+    },
+    updateFightingStyleSelections(fightingStyle) {
+      if (this.bonuses.fightingStyles.selected.includes(fightingStyle)) {
+        this.bonuses.fightingStyles.selected.splice(
+          this.bonuses.fightingStyles.selected.indexOf(fightingStyle),
+          1
+        );
+        this.bonuses.fightingStyles.amount++;
+      } else {
+        this.bonuses.fightingStyles.selected.push(fightingStyle);
+        this.bonuses.fightingStyles.amount--;
       }
       this.checkIsValid();
     },
@@ -914,6 +989,26 @@ export default {
     .pack-items-list {
       overflow: auto;
       max-height: 80% !important;
+    }
+  }
+  .fighting-style-item {
+    height: 225px;
+    width: 225px;
+
+    .class-feature-title {
+      margin: 0;
+      padding-bottom: 16px;
+    }
+
+    .class-feature-description {
+      font-size: 24px;
+      font-weight: normal;
+      overflow: auto;
+      margin: auto;
+      padding-right: 8px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(white, 0.7);
     }
   }
   .pack-item {

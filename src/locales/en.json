@@ -192,6 +192,7 @@
             "deselect_class": "Deselect Class Button",
             "save_bonuses": "Save Bonuses Button",
             "land_bonus": "Land Button",
+            "fighting_style_bonus": "Fighting Style Button",
             "skill_bonus": "Skill Bonus Button",
             "cantrip_bonus": "Cantrip Button",
             "level_1_spell_bonus": "Level 1 Spell Button"
@@ -731,7 +732,34 @@
       "fighter": {
         "longbow_with_20_arrows": "Longbow with 20 Arrows",
         "light_crossbow_with_20_bolts": "Light Crossbow with 20 Bolts",
-        "handaxes": "2 Handaxes"
+        "handaxes": "2 Handaxes",
+        "fighting_style": "You adopt a particular style of fighting as your specialty. You can’t take a Fighting Style option more than once, even if you later get to choose again.",
+        "fighting_styles": {
+          "one_weapon_fighting": {
+            "title": "1 Weapon Fighting",
+            "description": "+2 Damage when using 1 Handed Weapons"
+          },
+          "two_weapon_fighting": {
+            "title": "2 Weapon Fighting",
+            "description": "You can add your ability modifier to the damage of your second weapon"
+          },
+          "archery": {
+            "title": "Archery",
+            "description": "+2 Attack for Ranged Weapons"
+          },
+          "defense": {
+            "title": "Defense",
+            "description": "+1 AC when wearing Armor"
+          },
+          "great_weapon_fighting": {
+            "title": "Great Weapon Fighting",
+            "description": "You can reroll your damage if you attack with a 2 Handed Weapon and cause 2 or less damage"
+          },
+          "protection": {
+            "title": "Protection",
+            "description": "When you are wielding a shield and are 1 square away from an ally, you can cause their attacker to roll with disadvantage"
+          }
+        }
       }
     }
   },
@@ -923,6 +951,7 @@
     "effects_you_can_see": "For effects you can see",
     "end_its_next_turn": "at the end of its next turn",
     "exhaustion_level": "Exhaustion Level",
+    "fighting_style": "Fighting Style",
     "gain": "Gain",
     "gains": "gains",
     "gaming_set_proficiency": "Gaming Set Proficiency",

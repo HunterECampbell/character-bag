@@ -2713,6 +2713,18 @@ const classes = [
       },
     },
     bonuses: {
+      fightingStyles: {
+        choices: [
+          "one_weapon_fighting",
+          "two_weapon_fighting",
+          "archery",
+          "defense",
+          "great_weapon_fighting",
+          "protection",
+        ],
+        amount: 1,
+        selected: [],
+      },
       skills: {
         choices: [
           i18n.t("skills.acrobatics"),
