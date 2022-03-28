@@ -2708,7 +2708,292 @@ const classes = [
       levels: {
         level1: {
           proficiencyBonus: 2,
-          features: [],
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.fighter.second_wind.name"
+              ),
+              activationTime: `1 ${i18n.t("general_labels.bonus_action")}`,
+              bonuses: [
+                i18n.t("character_creation.classes.fighter.second_wind.bonus"),
+              ],
+              description: i18n.t(
+                "character_creation.classes.fighter.second_wind.description"
+              ),
+            },
+          ],
+        },
+        level2: {
+          proficiencyBonus: 2,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.fighter.action_surge.name_1"
+              ),
+              activationTime: `1 ${i18n.t("general_labels.bonus_action")}`,
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.fighter.action_surge.bonus_1"
+                ),
+              ],
+              description: i18n.t(
+                "character_creation.classes.fighter.action_surge.description"
+              ),
+            },
+          ],
+        },
+        level3: {
+          proficiencyBonus: 2,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.fighter.improved_critical.name"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.fighter.improved_critical.bonus"
+                ),
+              ],
+            },
+          ],
+        },
+        level4: {
+          proficiencyBonus: 2,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_1"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level5: {
+          proficiencyBonus: 3,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.fighter.extra_attack.name_1"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.fighter.extra_attack.bonus_1"
+                ),
+              ],
+            },
+          ],
+        },
+        level6: {
+          proficiencyBonus: 3,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_2"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level7: {
+          proficiencyBonus: 3,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.fighter.remarkable_athlete.name"
+              ),
+              description: i18n.t(
+                "character_creation.classes.fighter.remarkable_athlete.description"
+              ),
+            },
+          ],
+        },
+        level8: {
+          proficiencyBonus: 3,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_3"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level9: {
+          proficiencyBonus: 4,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.fighter.indomitable.name_1"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.fighter.indomitable.bonus_1"
+                ),
+              ],
+              description: i18n.t(
+                "character_creation.classes.fighter.indomitable.description"
+              ),
+            },
+          ],
+        },
+        level10: {
+          proficiencyBonus: 4,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.fighter.additional_fighting_style.name"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.fighter.additional_fighting_style.bonus"
+                ),
+              ],
+            },
+          ],
+        },
+        level11: {
+          proficiencyBonus: 4,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.fighter.extra_attack.name_2"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.fighter.extra_attack.bonus_2"
+                ),
+              ],
+            },
+          ],
+        },
+        level12: {
+          proficiencyBonus: 4,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_4"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level13: {
+          proficiencyBonus: 5,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.fighter.indomitable.name_2"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.fighter.indomitable.bonus_2"
+                ),
+              ],
+            },
+          ],
+        },
+        level14: {
+          proficiencyBonus: 5,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_5"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level15: {
+          proficiencyBonus: 5,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.fighter.superior_critical.name"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.fighter.superior_critical.bonus"
+                ),
+              ],
+            },
+          ],
+        },
+        level16: {
+          proficiencyBonus: 5,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_6"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level17: {
+          proficiencyBonus: 6,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.fighter.action_surge.name_2"
+              ),
+              activationTime: `1 ${i18n.t("general_labels.bonus_action")}`,
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.fighter.action_surge.bonus_2"
+                ),
+              ],
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.fighter.indomitable.name_3"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.fighter.indomitable.bonus_3"
+                ),
+              ],
+            },
+          ],
+        },
+        level18: {
+          proficiencyBonus: 6,
+          features: [
+            {
+              name: i18n.t("character_creation.classes.fighter.survivor.name"),
+              bonuses: [
+                i18n.t("character_creation.classes.fighter.survivor.bonus"),
+              ],
+              description: i18n.t(
+                "character_creation.classes.fighter.survivor.description"
+              ),
+            },
+          ],
+        },
+        level19: {
+          proficiencyBonus: 6,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_7"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level20: {
+          proficiencyBonus: 6,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.fighter.extra_attack.name_3"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.fighter.extra_attack.bonus_3"
+                ),
+              ],
+            },
+          ],
         },
       },
     },

@@ -204,7 +204,9 @@
         "name_2": "Ability Score Improvement 2",
         "name_3": "Ability Score Improvement 3",
         "name_4": "Ability Score Improvement 4",
-        "name_5": "Ability Score Improvement 5"
+        "name_5": "Ability Score Improvement 5",
+        "name_6": "Ability Score Improvement 6",
+        "name_7": "Ability Score Improvement 7"
       },
       "barbarian": {
         "rage": {
@@ -758,6 +760,71 @@
           "protection": {
             "title": "Protection",
             "description": "When you are wielding a shield and are 1 square away from an ally, you can cause their attacker to roll with disadvantage"
+          }
+        },
+        "second_wind": {
+          "name": "Second Wind",
+          "bonus": "Once per rest, heal yourself 1d10 + your level",
+          "description": {
+            "value_1": "You have a limited well of stamina that you can draw on to protect yourself from harm. On your turn, you can use a bonus action to regain hit points equal to 1d10 + your fighter level. Once you use this feature, you must finish a short or long rest before you can use it again."
+          }
+        },
+        "action_surge": {
+          "name_1": "Action Surge 1",
+          "name_2": "Action Surge 2",
+          "bonus_1": "Once per rest, take an additional action",
+          "bonus_2": "2x per rest, take an additional action",
+          "description": {
+            "value_1": "You can push yourself beyond your normal limits for a moment. On your turn, you can take 1 additional action on top of your regular action and a possible bonus action.",
+            "value_2": "Once you use this feature, you must finish a short or long rest before you can use it again.",
+            "value_3": "Starting at 17th level, you can use it 2x before a rest, but only once on the same turn."
+          }
+        },
+        "improved_critical": {
+          "name": "Improved Critical",
+          "bonus": "Rolling 19-20 counts as a critical hit"
+        },
+        "extra_attack": {
+          "name_1": "Extra Attack 1",
+          "name_2": "Extra Attack 2",
+          "name_3": "Extra Attack 3",
+          "bonus_1": "Attack 2x per turn",
+          "bonus_2": "Attack 3x per turn",
+          "bonus_3": "Attack 4x per turn"
+        },
+        "remarkable_athlete": {
+          "name": "Remarkable Athlete",
+          "description": {
+            "value_1": "You can add 1/2 your proficiency bonus (round up) to any Strength, Dexterity, or Constitution check you make that doesn’t already use your proficiency bonus.",
+            "value_2": "In addition, when you make a running long jump, the distance you can cover increases by a number of feet/meters (each square is 5 feet or 1.5 meters) equal to your Strength modifier."
+          }
+        },
+        "indomitable": {
+          "name_1": "Indomitable 1",
+          "name_2": "Indomitable 2",
+          "name_3": "Indomitable 3",
+          "bonus_1": "Once per long rest, reroll on a failed saving throw",
+          "bonus_2": "2x per long rest, reroll on a failed saving throw",
+          "bonus_3": "3x per long rest, reroll on a failed saving throw",
+          "description": {
+            "value_1": "You can reroll a saving throw that you fail. If you do so, you must use the new roll, and you can’t use this feature again until you finish a long rest.",
+            "value_2": "You can use this feature 2x between long rests starting at 13th level and 3x times between long rests starting at 17th level."
+          }
+        },
+        "additional_fighting_style": {
+          "name": "Additional Fighting Style",
+          "bonus": "You can choose a 2nd Fighting Style"
+        },
+        "superior_critical": {
+          "name": "Superior Critical",
+          "bonus": "Rolling 18-20 counts as a critical hit"
+        },
+        "survivor": {
+          "name": "Survivor",
+          "bonus": "When you are below 1/2 health, you heal 5 + you Constitution modifier per turn",
+          "description": {
+            "value_1": "You attain the pinnacle of resilience in battle. At the start of each of your turns, you regain hit points equal to 5 + your Constitution modifier if you have no more than 1/2 of your hit points left.",
+            "value_2": "You don’t gain this benefit if you have 0 hit points."
           }
         }
       }
