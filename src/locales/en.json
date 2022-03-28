@@ -827,6 +827,202 @@
             "value_2": "You don’t gain this benefit if you have 0 hit points."
           }
         }
+      },
+      "monk": {
+        "ki_point": "Ki Point",
+        "ki_points": "Ki Points",
+        "ki_points_needed": "Ki Points Needed",
+        "unarmored_defense": {
+          "name": "Unarmored Defense",
+          "bonus": "While you are wearing no armor and not wielding a shield, your AC equals 10 + your Dexterity modifier + your Wisdom modifier."
+        },
+        "martial_arts": {
+          "name_1": "Martial Arts 1",
+          "name_2": "Martial Arts 2",
+          "name_3": "Martial Arts 3",
+          "name_4": "Martial Arts 4",
+          "bonus_1": "Use Dexterity for attack and damage rolls",
+          "bonus_2_1": "Roll 1d4 for unarmed attacks",
+          "bonus_2_2": "Roll 1d6 for unarmed attacks",
+          "bonus_2_3": "Roll 1d8 for unarmed attacks",
+          "bonus_2_4": "Roll 1d10 for unarmed attacks",
+          "bonus_3": "Use your Bonus Action to make another attack",
+          "description": {
+            "value_1": "Your practice of martial arts gives you mastery of combat styles that use unarmed strikes and monk weapons, which are shortswords and any simple melee weapons that don’t have the 2-handed or heavy property.",
+            "value_2": "You gain the following benefits while you are unarmed or wielding only monk weapons and you aren’t wearing armor or wielding a shield:"
+          },
+          "description_list": {
+            "value_1": "You can use Dexterity instead of Strength for the attack and damage rolls of your unarmed strikes and monk weapons.",
+            "value_2": "You can roll 1d4 in place of the normal damage of your unarmed strike or monk weapon. This die changes as you gain monk levels.",
+            "value_3": "When you use the Attack action with an unarmed strike or a monk weapon on your turn, you can make 1 unarmed strike as a bonus action. For example, if you take the Attack action and attack with a quarterstaff, you can also make an unarmed strike as a bonus action, assuming you haven’t already taken a bonus action this turn."
+          },
+          "description_after": {
+            "value_1": "Certain monasteries use specialized forms of the monk weapons. For example, you might use a club that is 2 lengths of wood connected by a short chain (called a nunchaku) or a sickle with a shorter, straighter blade (called a kama). Whatever name you use for a monk weapon, you can use the game statistics provided for the weapon."
+          }
+        },
+        "ki": {
+          "name": "Ki",
+          "bonus": "Start at 2 Ki Points, then +1 per level",
+          "description": {
+            "value_1": "Your training allows you to harness the mystic energy of ki. Your access to this energy is represented by a number of ki points. Your monk level determines the number of points you have (starting at 2, then +1 per level).",
+            "value_2": "You can spend these points to fuel various ki features. You start knowing 3 such features: Flurry of Blows, Patient Defense, and Step of the Wind. You learn more ki features as you gain levels in this class.",
+            "value_3": "When you spend a ki point, it is unavailable until you finish a short or long rest, at the end of which you draw all of your expended ki back into yourself. You must spend at least 30 minutes of the rest meditating to regain your ki points.",
+            "value_4": "Some of your ki features require your target to make a saving throw to resist the feature’s effects. The saving throw DC is calculated as follows:"
+          },
+          "description_list": {
+            "value_1": "8 + your proficiency bonus + your Wisdom modifier"
+          }
+        },
+        "flurry_of_blows": {
+          "name": "Flurry of Blows",
+          "bonus": "Make 2 Unarmed Strikes"
+        },
+        "patient_defense": {
+          "name": "Patient Defense",
+          "bonus": "Dodge as a bonus action on your turn"
+        },
+        "step_of_the_wind": {
+          "name": "Step of the Wind",
+          "bonus_1": "Disengage or Dash as a bonus action on your turn",
+          "bonus_2": "2x Jump distance"
+        },
+        "unarmored_movement": {
+          "name_1": "Unarmored Movement 1",
+          "name_2": "Unarmored Movement 2",
+          "name_3": "Unarmored Movement 3",
+          "name_4": "Unarmored Movement 4",
+          "name_5": "Unarmored Movement 5",
+          "name_6": "Unarmored Movement 6",
+          "bonus_1": "+2 Speed",
+          "bonus_2": "+3 Speed",
+          "bonus_3": "Move along vertical surfaces and liquids without falling",
+          "bonus_4": "+4 Speed",
+          "bonus_5": "+5 Speed",
+          "bonus_6": "+6 Speed",
+          "description": {
+            "value_1": "Your speed increases by 2 squares while you are not wearing armor or wielding a shield. This bonus increases when you reach certain monk levels.",
+            "value_2": "At 9th level, you gain the ability to move along vertical surfaces and across liquids on your turn without falling during the move."
+          }
+        },
+        "open_hand_technique": {
+          "name": "Open Hand Technique",
+          "description": {
+            "value_1": "You can manipulate your enemy’s ki when you harness your own.",
+            "value_2": "Whenever you hit a creature with 1 of the attacks granted by your Flurry of Blows, you can impose 1 of the following effects on that target:"
+          },
+          "description_list": {
+            "value_1": "It must succeed on a Dexterity saving throw or be knocked prone.",
+            "value_2": "It must make a Strength saving throw. If it fails, you can push it up to 3 squares away from you.",
+            "value_3": "It can’t take reactions until the end of your next turn."
+          }
+        },
+        "deflect_missiles": {
+          "name": "Deflect Missiles",
+          "bonus": "Reduce ranged attack damage against you by 1d10 + your Dexterity modifier + your monk level",
+          "description": {
+            "value_1": "You can use your reaction to deflect or catch the missile when you are hit by a ranged weapon attack. When you do so, the damage you take from the attack is reduced by 1d10 + your Dexterity modifier + your monk level.",
+            "value_2": "If you reduce the damage to 0, you can catch the missile if it is small enough for you to hold in 1 hand and you have at least 1 hand free. If you catch a missile in this way, you can spend 1 ki point to make a ranged attack with the weapon or piece of ammunition you just caught, as part of the same reaction. You make this attack with proficiency, regardless of your weapon proficiencies, and the missile counts as a monk weapon for the attack, which has a normal range of 4 squares and a long range of 12 squares."
+          }
+        },
+        "slow_fall": {
+          "name": "Slow Fall",
+          "bonus": "Reduce fall damage by 5x your monk level"
+        },
+        "extra_attack": {
+          "name": "Extra Attack",
+          "bonus": "Attack 2x per turn"
+        },
+        "stunning_strike": {
+          "name": "Stunning Strike",
+          "bonus": "Stun an opponent with a melee weapon attack",
+          "description": {
+            "value_1": "You can interfere with the flow of ki in an opponent’s body.",
+            "value_2": "When you hit another creature with a melee weapon attack, you can spend 1 ki point to attempt a stunning strike. The target must succeed on a Constitution saving throw or be stunned until the end of your next turn."
+          }
+        },
+        "ki_empowered_strikes": {
+          "name": "Ki-Empowered Strikes",
+          "bonus": "Unarmed strikes count as Magical"
+        },
+        "wholeness_of_body": {
+          "name": "Wholeness of Body",
+          "bonus": "Once per long rest, heal yourself 3x your monk level"
+        },
+        "evasion": {
+          "name": "Evasion",
+          "description": {
+            "value_1": "Your instinctive agility lets you dodge out of the way of certain area effects, such as a Blue Dragon’s Lightning Breath or a Fireball spell.",
+            "value_2": "When you are subjected to an effect that allows you to make a Dexterity saving throw to take only 1/2 damage, you instead take no damage if you succeed on the saving throw, and only 1/2 damage if you fail."
+          }
+        },
+        "stillness_of_mind": {
+          "name": "Stillness of Mind",
+          "bonus": "Break out of charmed or frightened effects"
+        },
+        "purity_of_body": {
+          "name": "Purity of Body"
+        },
+        "tranquility": {
+          "name": "Tranquility",
+          "duration": "Dispelled or Take a Long Rest",
+          "description": {
+            "value_1": "You can enter a special meditation that surrounds you with an aura of peace.",
+            "value_2": "At the end of a long rest, you gain the effect of a Sanctuary spell that lasts until the start of your next long rest (the spell can end early as normal).",
+            "value_3": "Sanctuary Spell Effects:"
+          },
+          "description_list": {
+            "value_1": "You ward yourself against attack. Until the spell ends, any creature who targets you with an attack or a harmful spell must first make a Wisdom saving throw. On a failed save, the creature must choose a new target or lose the attack or spell. This spell doesn't protect you from area effects, such as the explosion of a Fireball spell.",
+            "value_2": "If you make an attack or cast a spell that affects an enemy creature, this effect ends."
+          },
+          "description_after": {
+            "value_1": "The saving throw DC for the spell equals 8 + your Wisdom modifier + your proficiency bonus."
+          }
+        },
+        "tongue_of_the_sun_and_moon": {
+          "name": "Tongue of the Sun and Moon",
+          "bonus_1": "You can understand all spoken languages",
+          "bonus_2": "Any creature that can understand a language can understand what you say"
+        },
+        "diamond_soul": {
+          "name": "Diamond Soul",
+          "bonus_1": "You have proficiency in all saving throws",
+          "bonus_2": "Use 1 ki point to reroll a failed saving throw"
+        },
+        "timeless_body": {
+          "name": "Timeless Body",
+          "bonus_1": "You no longer need food or water",
+          "bonus_2": "You no longer suffer from old age and can't be aged magically (you can still die of old age, though)"
+        },
+        "quivering_palm": {
+          "name": "Quivering Palm",
+          "damage": "Reduced to 0 HP or 10d10 Necrotic",
+          "description": {
+            "value_1": "You gain the ability to set up lethal vibrations in someone’s body. When you hit a creature with an unarmed strike, you can spend 3 ki points to start these imperceptible vibrations, which last for a number of days equal to your monk level. The vibrations are harmless unless you use your action to end them. To do so, you and the target must be on the same plane of existence.",
+            "value_2": "When you use this action, the creature must make a Constitution saving throw. If it fails, it is reduced to 0 hit points. If it succeeds, it takes 10d10 necrotic damage.",
+            "value_3": "You can have only 1 creature under the effect of this feature at a time. You can choose to end the vibrations harmlessly without using an action."
+          }
+        },
+        "empty_body": {
+          "name": "Empty Body",
+          "ki_points_needed": "4 for Invisibility, 8 for Astral Projection",
+          "description": {
+            "value_1": "You can use your action to spend 4 ki points to become invisible for 1 minute. During that time, you also have resistance to all damage but force damage.",
+            "value_2": "Additionally, you can spend 8 ki points to cast the Astral Projection spell, without needing material components. When you do so, you can’t take any other creatures with you.",
+            "value_3": "Astral Projection Effects:"
+          },
+          "description_list": {
+            "value_1": "You project your astral body into the Astral Plane (the spell fails and the casting is wasted if you are already on that plane). The material body you leave behind is unconscious and in a state of suspended animation; it doesn't need food or air and doesn't age.",
+            "value_2": "Your astral body resembles your mortal form in almost every way, replicating your game statistics and possessions. The principal difference is the addition of a silvery cord that extends from between your shoulder blades and trails behind you, fading to invisibility after 1 foot or 30.5 centimeters. This cord is your tether to your material body. As long as the tether remains intact, you can find your way home. If the cord is cut, something that can happen only when an effect specifically states that it does, your soul and body are separated, killing you instantly.",
+            "value_3": "Your astral form can freely travel through the Astral Plane and can pass through portals there leading to any other plane. If you enter a new plane or return to the plane you were on when casting this spell, your body and possessions are transported along the silver cord, allowing you to re-enter your body as you enter the new plane.",
+            "value_4": "Your astral form is a separate incarnation. Any damage or other effects that apply to it have no effect on your physical body, nor do they persist when you return to it.",
+            "value_5": "The spell ends for you when you use your action to dismiss it. When the spell ends, you return to your physical body and awaken.",
+            "value_6": "A successful Dispel Magic spell used against an astral or physical body ends the spell. If your original body or your astral form drops to 0 hit points, the spell ends. If the spell ends and the silver cord is intact, the cord pulls your astral form back to your body, ending your state of suspended animation."
+          }
+        },
+        "perfect_body": {
+          "name": "Perfect Body",
+          "bonus": "When you roll for initiative and have no ki points remaining, you regain 4 ki points."
+        }
       }
     }
   },
@@ -2493,7 +2689,7 @@
       "sanctuary": {
         "name": "Sanctuary",
         "description": {
-          "value_1": "You ward a creature within range against attack. Until the spell ends, any creature who targets the warded creature with an attack or a harmful spell must first make a Wisdom saving throw. On a failed save, the creature must choose a new target or lose the attack or spell. This spell doesn't protect the warded creature from area effects, such as the explosion of a fireball.",
+          "value_1": "You ward a creature within range against attack. Until the spell ends, any creature who targets the warded creature with an attack or a harmful spell must first make a Wisdom saving throw. On a failed save, the creature must choose a new target or lose the attack or spell. This spell doesn't protect the warded creature from area effects, such as the explosion of a Fireball spell.",
           "value_2": "If the warded creature makes an attack or casts a spell that affects an enemy creature, this spell ends."
         }
       },

@@ -127,6 +127,42 @@
             </p>
           </div>
 
+          <div class="feature-data card" v-if="feature.kiPointsNeeded">
+            <p class="feature-data-title">
+              {{ $t("character_creation.classes.monk.ki_points_needed") }}
+            </p>
+            <p
+              class="feature-data-value-number"
+              :class="{
+                'feature-data-description': feature.kiPointsNeeded.description,
+              }"
+            >
+              {{
+                feature.kiPointsNeeded.description
+                  ? feature.kiPointsNeeded.description
+                  : feature.kiPointsNeeded
+              }}
+            </p>
+          </div>
+
+          <div class="feature-data card" v-if="feature.damage">
+            <p class="feature-data-title">
+              {{ $t("spells.damage") }}
+            </p>
+            <p
+              class="feature-data-value-number-string"
+              :class="{
+                'feature-data-description': feature.damage.description,
+              }"
+            >
+              {{
+                feature.damage.description
+                  ? feature.damage.description
+                  : feature.damage
+              }}
+            </p>
+          </div>
+
           <div class="feature-data card" v-if="feature.uses">
             <p class="feature-data-title">
               {{ $t("character_creation.classes.labels.uses") }}

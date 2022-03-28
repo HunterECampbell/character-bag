@@ -3090,7 +3090,498 @@ const classes = [
       levels: {
         level1: {
           proficiencyBonus: 2,
-          features: [],
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.monk.unarmored_defense.name"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.monk.unarmored_defense.bonus"
+                ),
+              ],
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.monk.martial_arts.name_1"
+              ),
+              bonuses: [
+                i18n.t("character_creation.classes.monk.martial_arts.bonus_1"),
+                i18n.t(
+                  "character_creation.classes.monk.martial_arts.bonus_2_1"
+                ),
+                i18n.t("character_creation.classes.monk.martial_arts.bonus_3"),
+              ],
+              description: i18n.t(
+                "character_creation.classes.monk.martial_arts.description"
+              ),
+              descriptionList: i18n.t(
+                "character_creation.classes.monk.martial_arts.description_list"
+              ),
+              descriptionAfter: i18n.t(
+                "character_creation.classes.monk.martial_arts.description_after"
+              ),
+            },
+          ],
+        },
+        level2: {
+          proficiencyBonus: 2,
+          kiPoints: 2,
+          features: [
+            {
+              name: i18n.t("character_creation.classes.monk.ki.name"),
+              bonuses: [i18n.t("character_creation.classes.monk.ki.bonus")],
+              description: i18n.t(
+                "character_creation.classes.monk.ki.description"
+              ),
+              descriptionList: i18n.t(
+                "character_creation.classes.monk.ki.description_list"
+              ),
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.monk.flurry_of_blows.name"
+              ),
+              activationTime: `1 ${i18n.t("general_labels.bonus_action")}`,
+              kiPointsNeeded: 1,
+              bonuses: [
+                i18n.t("character_creation.classes.monk.flurry_of_blows.bonus"),
+              ],
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.monk.patient_defense.name"
+              ),
+              activationTime: `1 ${i18n.t("general_labels.bonus_action")}`,
+              kiPointsNeeded: 1,
+              bonuses: [
+                i18n.t("character_creation.classes.monk.patient_defense.bonus"),
+              ],
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.monk.step_of_the_wind.name"
+              ),
+              activationTime: `1 ${i18n.t("general_labels.bonus_action")}`,
+              kiPointsNeeded: 1,
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.monk.step_of_the_wind.bonus_1"
+                ),
+                i18n.t(
+                  "character_creation.classes.monk.step_of_the_wind.bonus_2"
+                ),
+              ],
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.monk.unarmored_movement.name_1"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.monk.unarmored_movement.bonus_1"
+                ),
+              ],
+              description: i18n.t(
+                "character_creation.classes.monk.unarmored_movement.description"
+              ),
+            },
+          ],
+        },
+        level3: {
+          proficiencyBonus: 2,
+          kiPoints: 3,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.monk.open_hand_technique.name"
+              ),
+              description: i18n.t(
+                "character_creation.classes.monk.open_hand_technique.description"
+              ),
+              descriptionList: i18n.t(
+                "character_creation.classes.monk.open_hand_technique.description_list"
+              ),
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.monk.deflect_missiles.name"
+              ),
+              activationTime: `1 ${i18n.t("general_labels.reaction")}`,
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.monk.deflect_missiles.bonus"
+                ),
+              ],
+              description: i18n.t(
+                "character_creation.classes.monk.deflect_missiles.description"
+              ),
+            },
+          ],
+        },
+        level4: {
+          proficiencyBonus: 2,
+          kiPoints: 4,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_1"
+              ),
+              abilityScore: 2,
+            },
+            {
+              name: i18n.t("character_creation.classes.monk.slow_fall.name"),
+              activationTime: `1 ${i18n.t("general_labels.reaction")}`,
+              bonuses: [
+                i18n.t("character_creation.classes.monk.slow_fall.bonus"),
+              ],
+            },
+          ],
+        },
+        level5: {
+          proficiencyBonus: 3,
+          kiPoints: 5,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.monk.martial_arts.name_2"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.monk.martial_arts.bonus_2_2"
+                ),
+              ],
+            },
+            {
+              name: i18n.t("character_creation.classes.monk.extra_attack.name"),
+              bonuses: [
+                i18n.t("character_creation.classes.monk.extra_attack.bonus"),
+              ],
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.monk.stunning_strike.name"
+              ),
+              kiPointsNeeded: 1,
+              duration: `1 ${i18n.t("spells.durations.turn")}`,
+              bonuses: [
+                i18n.t("character_creation.classes.monk.stunning_strike.bonus"),
+              ],
+              description: i18n.t(
+                "character_creation.classes.monk.stunning_strike.description"
+              ),
+            },
+          ],
+        },
+        level6: {
+          proficiencyBonus: 3,
+          kiPoints: 6,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.monk.unarmored_movement.name_2"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.monk.unarmored_movement.bonus_2"
+                ),
+              ],
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.monk.ki_empowered_strikes.name"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.monk.ki_empowered_strikes.bonus"
+                ),
+              ],
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.monk.wholeness_of_body.name"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.monk.wholeness_of_body.bonus"
+                ),
+              ],
+            },
+          ],
+        },
+        level7: {
+          proficiencyBonus: 3,
+          kiPoints: 7,
+          features: [
+            {
+              name: i18n.t("character_creation.classes.monk.evasion.name"),
+              description: i18n.t(
+                "character_creation.classes.monk.evasion.description"
+              ),
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.monk.stillness_of_mind.name"
+              ),
+              activationTime: `1 ${i18n.t("general_labels.action")}`,
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.monk.stillness_of_mind.bonus"
+                ),
+              ],
+            },
+          ],
+        },
+        level8: {
+          proficiencyBonus: 3,
+          kiPoints: 8,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_2"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level9: {
+          proficiencyBonus: 4,
+          kiPoints: 9,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.monk.unarmored_movement.name_3"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.monk.unarmored_movement.bonus_3"
+                ),
+              ],
+            },
+          ],
+        },
+        level10: {
+          proficiencyBonus: 4,
+          kiPoints: 10,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.monk.unarmored_movement.name_4"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.monk.unarmored_movement.bonus_4"
+                ),
+              ],
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.monk.purity_of_body.name"
+              ),
+              immunities: [
+                i18n.t("damage_types.disease"),
+                i18n.t("damage_types.poison"),
+              ],
+            },
+          ],
+        },
+        level11: {
+          proficiencyBonus: 4,
+          kiPoints: 11,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.monk.martial_arts.name_3"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.monk.martial_arts.bonus_2_3"
+                ),
+              ],
+            },
+            {
+              name: i18n.t("character_creation.classes.monk.tranquility.name"),
+              duration: {
+                description: i18n.t(
+                  "character_creation.classes.monk.tranquility.duration"
+                ),
+              },
+              description: i18n.t(
+                "character_creation.classes.monk.tranquility.description"
+              ),
+              descriptionList: i18n.t(
+                "character_creation.classes.monk.tranquility.description_list"
+              ),
+              descriptionAfter: i18n.t(
+                "character_creation.classes.monk.tranquility.description_after"
+              ),
+            },
+          ],
+        },
+        level12: {
+          proficiencyBonus: 4,
+          kiPoints: 12,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_3"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level13: {
+          proficiencyBonus: 5,
+          kiPoints: 13,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.monk.tongue_of_the_sun_and_moon.name"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.monk.tongue_of_the_sun_and_moon.bonus_1"
+                ),
+                i18n.t(
+                  "character_creation.classes.monk.tongue_of_the_sun_and_moon.bonus_2"
+                ),
+              ],
+            },
+          ],
+        },
+        level14: {
+          proficiencyBonus: 5,
+          kiPoints: 14,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.monk.unarmored_movement.name_5"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.monk.unarmored_movement.bonus_5"
+                ),
+              ],
+            },
+            {
+              name: i18n.t("character_creation.classes.monk.diamond_soul.name"),
+              bonuses: [
+                i18n.t("character_creation.classes.monk.diamond_soul.bonus_1"),
+                i18n.t("character_creation.classes.monk.diamond_soul.bonus_2"),
+              ],
+            },
+          ],
+        },
+        level15: {
+          proficiencyBonus: 5,
+          kiPoints: 15,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.monk.timeless_body.name"
+              ),
+              bonuses: [
+                i18n.t("character_creation.classes.monk.timeless_body.bonus_1"),
+                i18n.t("character_creation.classes.monk.timeless_body.bonus_2"),
+              ],
+            },
+          ],
+        },
+        level16: {
+          proficiencyBonus: 5,
+          kiPoints: 16,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_4"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level17: {
+          proficiencyBonus: 6,
+          kiPoints: 17,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.monk.martial_arts.name_4"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.monk.martial_arts.bonus_2_4"
+                ),
+              ],
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.monk.quivering_palm.name"
+              ),
+              kiPointsNeeded: 3,
+              damage: {
+                description: i18n.t(
+                  "character_creation.classes.monk.quivering_palm.damage"
+                ),
+              },
+              description: i18n.t(
+                "character_creation.classes.monk.quivering_palm.description"
+              ),
+            },
+          ],
+        },
+        level18: {
+          proficiencyBonus: 6,
+          kiPoints: 18,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.monk.unarmored_movement.name_6"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.monk.unarmored_movement.bonus_6"
+                ),
+              ],
+            },
+            {
+              name: i18n.t("character_creation.classes.monk.empty_body.name"),
+              kiPointsNeeded: {
+                description: i18n.t(
+                  "character_creation.classes.monk.empty_body.ki_points_needed"
+                ),
+              },
+              description: i18n.t(
+                "character_creation.classes.monk.empty_body.description"
+              ),
+              descriptionList: i18n.t(
+                "character_creation.classes.monk.empty_body.description_list"
+              ),
+            },
+          ],
+        },
+        level19: {
+          proficiencyBonus: 6,
+          kiPoints: 19,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_5"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level20: {
+          proficiencyBonus: 6,
+          kiPoints: 20,
+          features: [
+            {
+              name: i18n.t("character_creation.classes.monk.perfect_body.name"),
+              bonuses: [
+                i18n.t("character_creation.classes.monk.perfect_body.bonus"),
+              ],
+            },
+          ],
         },
       },
     },
