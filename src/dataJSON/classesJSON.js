@@ -3067,6 +3067,69 @@ const classes = [
       },
     },
   },
+
+  {
+    id: "monk",
+    name: i18n.t("classes.monk"),
+    icon: "MonkIcon",
+    classFeatures: {
+      hitDice: {
+        description: `1d8 ${i18n.t("general_labels.per_level")}`,
+      },
+      hitPointsAtFirstLevel: {
+        description: `8 + ${i18n.t("stats.labels.constitution_modifier")}`,
+      },
+      hitPointsAtHigherLevels: {
+        description: `1d8 + ${i18n.t(
+          "stats.labels.constitution_modifier"
+        )} ${i18n.t("general_labels.per_level")}`,
+      },
+      savingThrows: [i18n.t("stats.dexterity"), i18n.t("stats.strength")],
+      weapons: [i18n.t("proficiencies.shortswords"), "simple_weapons"],
+      equipment: [`10 ${i18n.t("proficiencies.darts")}`],
+      levels: {
+        level1: {
+          proficiencyBonus: 2,
+          features: [],
+        },
+      },
+    },
+    bonuses: {
+      skills: {
+        choices: [
+          i18n.t("skills.acrobatics"),
+          i18n.t("skills.athletics"),
+          i18n.t("skills.history"),
+          i18n.t("skills.insight"),
+          i18n.t("skills.religion"),
+          i18n.t("skills.stealth"),
+        ],
+        amount: 2,
+        selected: [],
+      },
+      tools: {
+        choices: [i18n.t("tool_kits.artisan_tools"), "musical_instruments"],
+        amount: 1,
+        selected: [],
+      },
+      equipment: {
+        choices: [
+          {
+            choices: [[i18n.t("proficiencies.shortsword")], ["simple_weapons"]],
+            amount: 1,
+            selected: [],
+          },
+          {
+            choices: [
+              [{ pack: "dungeoneers_pack" }, { pack: "explorers_pack" }],
+            ],
+            amount: 1,
+            selected: [],
+          },
+        ],
+      },
+    },
+  },
 ];
 
 export default classes;

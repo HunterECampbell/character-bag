@@ -113,8 +113,8 @@
         {{ skills.amount }}
         {{
           skills.amount === 1
-            ? $t("general_labels.skill")
-            : $t("general_labels.skills")
+            ? $t("general_labels.skill_proficiency")
+            : $t("general_labels.skill_proficiencies")
         }}
       </h1>
       <div class="bonus-item-area">
@@ -226,6 +226,36 @@
       </div>
     </div>
 
+    <div class="bonus-section" v-if="tools && tools.choices">
+      <h1 class="card-subheader">
+        {{ $t("general_labels.choose") }}
+        {{ tools.amount }}
+        {{
+          tools.amount === 1
+            ? $t("general_labels.tool_proficiency")
+            : $t("general_labels.tool_proficiencies")
+        }}
+      </h1>
+      <div class="bonus-item-area">
+        <button
+          :id="`tool-bonus-${index}`"
+          class="bonus-item card"
+          :class="{ selected: bonuses.tools.selected.includes(tool) }"
+          v-for="(tool, index) in tools.choices"
+          :key="`tool-bonus-${index}`"
+          :title="`${tool} ${$t(
+            'character_creation.classes.modal.buttons.titles.tool_bonus'
+          )}`"
+          :disabled="
+            !bonuses.tools.selected.includes(tool) && bonuses.tools.amount === 0
+          "
+          @click="updateToolSelections(tool)"
+        >
+          <p class="bonus-item-label">{{ tool }}</p>
+        </button>
+      </div>
+    </div>
+
     <div class="bonus-section" v-if="equipment && equipment.choices">
       <div
         class="bonus-section-loop"
@@ -237,8 +267,8 @@
           {{ choice.amount }}
           {{
             choice.amount === 1
-              ? $t("general_labels.item")
-              : $t("general_labels.items")
+              ? $t("general_labels.equipment_item")
+              : $t("general_labels.equipment_items")
           }}
         </h1>
         <div
@@ -676,7 +706,6 @@ export default {
       return this.bonuses.equipment ?? [];
     },
     fightingStyles() {
-      console.log("here", this.bonuses.fightingStyles);
       return this.bonuses.fightingStyles ?? [];
     },
     lands() {
@@ -722,6 +751,20 @@ export default {
       }
       return choices;
     },
+    tools() {
+      let choices = [];
+      if (this.bonuses?.tools?.choices.length > 0) {
+        this.bonuses.tools.choices.forEach((choice) => {
+          if (choice === "musical_instruments")
+            choices.push(this.availableMusicalInstruments);
+          else choices.push(choice);
+        });
+        // eslint-disable-next-line vue/no-side-effects-in-computed-properties
+        this.bonuses.tools.choices = choices.flat();
+        choices = this.bonuses.tools;
+      }
+      return choices;
+    },
   },
   created() {
     this.checkIsValid();
@@ -736,6 +779,7 @@ export default {
       let skillsAreValid = false;
       let cantripsAreValid = false;
       let level1SpellsAreValid = false;
+      let toolsAreValid = false;
       let equipmentSelectionsAreValid = true;
       // TODO:
       // let customClassNameIsValid =
@@ -764,6 +808,10 @@ export default {
         if (this.level1Spells.amount === 0) level1SpellsAreValid = true;
       } else level1SpellsAreValid = true;
 
+      if (this.tools && Object.entries(this.tools).length > 0) {
+        if (this.tools.amount === 0) toolsAreValid = true;
+      } else toolsAreValid = true;
+
       let equipmentListsValidity = [];
       this.bonuses.equipment.choices.forEach((choiceGroup) => {
         equipmentListsValidity.push(choiceGroup.amount === 0);
@@ -779,6 +827,7 @@ export default {
           skillsAreValid &&
           cantripsAreValid &&
           level1SpellsAreValid &&
+          toolsAreValid &&
           equipmentSelectionsAreValid
       );
     },
@@ -910,6 +959,19 @@ export default {
       }
       this.showSpellData = false;
       this.$emit("updateSpellModalIsOpen", false);
+      this.checkIsValid();
+    },
+    updateToolSelections(tool) {
+      if (this.bonuses.tools.selected.includes(tool)) {
+        this.bonuses.tools.selected.splice(
+          this.bonuses.tools.selected.indexOf(tool),
+          1
+        );
+        this.bonuses.tools.amount++;
+      } else {
+        this.bonuses.tools.selected.push(tool);
+        this.bonuses.tools.amount--;
+      }
       this.checkIsValid();
     },
   },
