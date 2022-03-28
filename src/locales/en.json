@@ -1023,6 +1023,10 @@
           "name": "Perfect Body",
           "bonus": "When you roll for initiative and have no ki points remaining, you regain 4 ki points."
         }
+      },
+      "paladin": {
+        "holy_symbol": "A Holy Symbol",
+        "javelins": "5 Javelins"
       }
     }
   },
@@ -1447,6 +1451,7 @@
     "rapiers": "Rapiers",
     "scimitar": "Scimitar",
     "scimitars": "Scimitars",
+    "shield": "Shield",
     "shields": "Shields",
     "shortbow": "Shortbow",
     "shortbows": "Shortbows",

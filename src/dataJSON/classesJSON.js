@@ -3621,6 +3621,119 @@ const classes = [
       },
     },
   },
+
+  {
+    id: "paladin",
+    name: i18n.t("classes.paladin"),
+    icon: "PaladinIcon",
+    classFeatures: {
+      hitDice: {
+        description: `1d10 ${i18n.t("general_labels.per_level")}`,
+      },
+      hitPointsAtFirstLevel: {
+        description: `10 + ${i18n.t("stats.labels.constitution_modifier")}`,
+      },
+      hitPointsAtHigherLevels: {
+        description: `1d10 + ${i18n.t(
+          "stats.labels.constitution_modifier"
+        )} ${i18n.t("general_labels.per_level")}`,
+      },
+      savingThrows: [i18n.t("stats.charisma"), i18n.t("stats.wisdom")],
+      armor: [
+        i18n.t("proficiencies.light_armor"),
+        i18n.t("proficiencies.medium_armor"),
+        i18n.t("proficiencies.heavy_armor"),
+        i18n.t("proficiencies.shields"),
+      ],
+      weapons: ["simple_weapons", "martial_weapons"],
+      equipment: [
+        i18n.t("armors.chain_mail"),
+        i18n.t("character_creation.classes.paladin.holy_symbol"),
+      ],
+      availableSpells: {
+        cantrips: [],
+        level1Spells: [
+          "bless",
+          "command",
+          "cure-wounds",
+          "detect-evil-and-good",
+          "detect-magic",
+          "detect-poison-and-disease",
+          "divine-favor",
+          "heroism",
+          "protection-from-evil-and-good",
+          "purify-food-and-drink",
+          "shield-of-faith",
+        ],
+        level2Spells: [
+          "aid",
+          "find-steed",
+          "lesser-restoration",
+          "locate-object",
+          "magic-weapon",
+          "protection-from-poison",
+          "zone-of-truth",
+        ],
+        level3Spells: [
+          "create-food-and-water",
+          "daylight",
+          "dispel-magic",
+          "magic-circle",
+          "remove-curse",
+          "revivify",
+        ],
+        level4Spells: ["banishment", "death-ward", "locate-creature"],
+        level5Spells: ["dispel-evil-and-good", "geas", "raise-dead"],
+        level6Spells: [],
+        level7Spells: [],
+        level8Spells: [],
+        level9Spells: [],
+      },
+      levels: {
+        level1: {
+          proficiencyBonus: 2,
+          spellSlots: {},
+          features: [],
+        },
+      },
+    },
+    bonuses: {
+      skills: {
+        choices: [
+          i18n.t("skills.athletics"),
+          i18n.t("skills.insight"),
+          i18n.t("skills.intimidation"),
+          i18n.t("skills.medicine"),
+          i18n.t("skills.persuasion"),
+          i18n.t("skills.religion"),
+        ],
+        amount: 2,
+        selected: [],
+      },
+      equipment: {
+        choices: [
+          {
+            choices: [[i18n.t("proficiencies.shield"), "martial_weapons"]],
+            amount: 2,
+            selected: [],
+          },
+          {
+            choices: [
+              [i18n.t("character_creation.classes.paladin.javelins")],
+              ["simple_melee_weapons"],
+            ],
+            amount: 1,
+            selected: [],
+          },
+          {
+            choices: [[{ pack: "explorers_pack" }, { pack: "priests_pack" }]],
+            amount: 1,
+            selected: [],
+          },
+        ],
+      },
+    },
+  },
 ];
 
 export default classes;
