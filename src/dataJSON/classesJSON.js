@@ -3650,6 +3650,11 @@ const classes = [
         i18n.t("armors.chain_mail"),
         i18n.t("character_creation.classes.paladin.holy_symbol"),
       ],
+      spellcastingAbility: i18n.t("stats.charisma"),
+      spellSaveDC: i18n.t("character_creation.classes.paladin.spell_save_dc"),
+      spellAttackModifier: i18n.t(
+        "character_creation.classes.paladin.spell_attack_modifier"
+      ),
       availableSpells: {
         cantrips: [],
         level1Spells: [
@@ -3661,23 +3666,19 @@ const classes = [
           "detect-poison-and-disease",
           "divine-favor",
           "heroism",
-          "protection-from-evil-and-good",
           "purify-food-and-drink",
           "shield-of-faith",
         ],
         level2Spells: [
           "aid",
           "find-steed",
-          "lesser-restoration",
           "locate-object",
           "magic-weapon",
           "protection-from-poison",
-          "zone-of-truth",
         ],
         level3Spells: [
           "create-food-and-water",
           "daylight",
-          "dispel-magic",
           "magic-circle",
           "remove-curse",
           "revivify",
@@ -3693,7 +3694,534 @@ const classes = [
         level1: {
           proficiencyBonus: 2,
           spellSlots: {},
-          features: [],
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.paladin.divine_sense.name"
+              ),
+              uses: {
+                description: i18n.t(
+                  "character_creation.classes.paladin.divine_sense.uses"
+                ),
+              },
+              activationTime: `1 ${i18n.t("general_labels.action")}`,
+              range: `12 ${i18n.t("general_labels.squares")}`,
+              duration: {
+                description: i18n.t("general_labels.end_of_your_next_turn"),
+              },
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.paladin.divine_sense.bonus_1"
+                ),
+                i18n.t(
+                  "character_creation.classes.paladin.divine_sense.bonus_2"
+                ),
+              ],
+              description: i18n.t(
+                "character_creation.classes.paladin.divine_sense.description"
+              ),
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.paladin.lay_on_hands.name"
+              ),
+              uses: {
+                description: i18n.t(
+                  "character_creation.classes.paladin.lay_on_hands.uses"
+                ),
+              },
+              activationTime: `1 ${i18n.t("general_labels.action")}`,
+              range: i18n.t("general_labels.touch"),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.paladin.lay_on_hands.bonus_1"
+                ),
+                i18n.t(
+                  "character_creation.classes.paladin.lay_on_hands.bonus_2"
+                ),
+              ],
+              description: i18n.t(
+                "character_creation.classes.paladin.lay_on_hands.description"
+              ),
+            },
+          ],
+        },
+        level2: {
+          proficiencyBonus: 2,
+          spellSlots: {
+            level1: 2,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.paladin.fighting_style.name"
+              ),
+              description: i18n.t(
+                "character_creation.classes.paladin.fighting_style.description"
+              ),
+              descriptionList: i18n.t(
+                "character_creation.classes.paladin.fighting_style.description_list"
+              ),
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.paladin.spellcasting.name"
+              ),
+              description: i18n.t(
+                "character_creation.classes.paladin.spellcasting.description"
+              ),
+              descriptionList: i18n.t(
+                "character_creation.classes.paladin.spellcasting.description_list"
+              ),
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.paladin.divine_smite.name"
+              ),
+              range: i18n.t("general_labels.touch"),
+              damage: `+2d8 ${i18n.t("damage_types.radiant")}`,
+              description: i18n.t(
+                "character_creation.classes.paladin.divine_smite.description"
+              ),
+            },
+          ],
+        },
+        level3: {
+          proficiencyBonus: 2,
+          spellSlots: {
+            level1: 3,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.paladin.tenets_of_devotion.name"
+              ),
+              description: i18n.t(
+                "character_creation.classes.paladin.tenets_of_devotion.description"
+              ),
+              descriptionList: i18n.t(
+                "character_creation.classes.paladin.tenets_of_devotion.description_list"
+              ),
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.paladin.breaking_your_oath.name"
+              ),
+              description: i18n.t(
+                "character_creation.classes.paladin.breaking_your_oath.description"
+              ),
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.paladin.sacred_weapon.name"
+              ),
+              uses: i18n.t(
+                "character_creation.classes.paladin.sacred_weapon.uses"
+              ),
+              activationTime: `1 ${i18n.t("general_labels.action")}`,
+              duration: {
+                description: `1 ${i18n.t(
+                  "spells.durations.minute"
+                )} (10 ${i18n.t("spells.durations.turns")})`,
+              },
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.paladin.sacred_weapon.bonus"
+                ),
+              ],
+              description: i18n.t(
+                "character_creation.classes.paladin.sacred_weapon.description"
+              ),
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.paladin.turn_the_unholy.name"
+              ),
+              uses: i18n.t(
+                "character_creation.classes.paladin.turn_the_unholy.uses"
+              ),
+              activationTime: `1 ${i18n.t("general_labels.action")}`,
+              range: `6 ${i18n.t("general_labels.squares")}`,
+              duration: {
+                description: `1 ${i18n.t(
+                  "spells.durations.minute"
+                )} (10 ${i18n.t("spells.durations.turns")})`,
+              },
+              description: i18n.t(
+                "character_creation.classes.paladin.turn_the_unholy.description"
+              ),
+            },
+          ],
+          inheritedSpells: {
+            level1Spells: ["protection-from-evil-and-good", "sanctuary"],
+          },
+        },
+        level4: {
+          proficiencyBonus: 2,
+          spellSlots: {
+            level1: 3,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_1"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level5: {
+          proficiencyBonus: 3,
+          spellSlots: {
+            level1: 4,
+            level2: 2,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.paladin.extra_attack.name"
+              ),
+              bonuses: [
+                i18n.t("character_creation.classes.paladin.extra_attack.bonus"),
+              ],
+            },
+          ],
+          inheritedSpells: {
+            level2Spells: ["lesser-restoration", "zone-of-truth"],
+          },
+        },
+        level6: {
+          proficiencyBonus: 3,
+          spellSlots: {
+            level1: 4,
+            level2: 2,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.paladin.aura_of_protection.name_1"
+              ),
+              range: `2 ${i18n.t("general_labels.squares")}`,
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.paladin.aura_of_protection.bonus"
+                ),
+              ],
+              description: i18n.t(
+                "character_creation.classes.paladin.aura_of_protection.description"
+              ),
+            },
+          ],
+        },
+        level7: {
+          proficiencyBonus: 3,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.paladin.aura_of_devotion.name_1"
+              ),
+              range: `2 ${i18n.t("general_labels.squares")}`,
+              immunities: [
+                i18n.t(
+                  "character_creation.classes.paladin.aura_of_devotion.immunity"
+                ),
+              ],
+              description: i18n.t(
+                "character_creation.classes.paladin.aura_of_devotion.description"
+              ),
+            },
+          ],
+        },
+        level8: {
+          proficiencyBonus: 3,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_2"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level9: {
+          proficiencyBonus: 4,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 2,
+          },
+          inheritedSpells: {
+            level3Spells: ["beacon-of-hope", "dispel-magic"],
+          },
+        },
+        level10: {
+          proficiencyBonus: 4,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 2,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.paladin.aura_of_courage.name_1"
+              ),
+              range: `2 ${i18n.t("general_labels.squares")}`,
+              immunities: [
+                i18n.t(
+                  "character_creation.classes.paladin.aura_of_courage.immunity"
+                ),
+              ],
+              description: i18n.t(
+                "character_creation.classes.paladin.aura_of_courage.description"
+              ),
+            },
+          ],
+        },
+        level11: {
+          proficiencyBonus: 4,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.paladin.improved_divine_smite.name"
+              ),
+              damage: `+1d8 ${i18n.t("damage_types.radiant")}`,
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.paladin.improved_divine_smite.bonus"
+                ),
+              ],
+              description: i18n.t(
+                "character_creation.classes.paladin.improved_divine_smite.description"
+              ),
+            },
+          ],
+        },
+        level12: {
+          proficiencyBonus: 4,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_3"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level13: {
+          proficiencyBonus: 5,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 1,
+          },
+          inheritedSpells: {
+            level4Spells: ["freedom-of-movement", "guardian-of-faith"],
+          },
+        },
+        level14: {
+          proficiencyBonus: 5,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.paladin.cleansing_touch.name"
+              ),
+              uses: {
+                description: i18n.t(
+                  "character_creation.classes.paladin.cleansing_touch.uses"
+                ),
+              },
+              range: `${i18n.t("general_labels.self")} ${i18n.t(
+                "general_labels.or"
+              )} ${i18n.t("general_labels.touch")}`,
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.paladin.cleansing_touch.bonus"
+                ),
+              ],
+              description: i18n.t(
+                "character_creation.classes.paladin.cleansing_touch.description"
+              ),
+            },
+          ],
+        },
+        level15: {
+          proficiencyBonus: 5,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 2,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.paladin.purity_of_spirit.name"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.paladin.purity_of_spirit.bonus"
+                ),
+              ],
+              description: i18n.t(
+                "character_creation.classes.paladin.purity_of_spirit.description"
+              ),
+              descriptionList: i18n.t(
+                "character_creation.classes.paladin.purity_of_spirit.description_list"
+              ),
+            },
+          ],
+        },
+        level16: {
+          proficiencyBonus: 5,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 2,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_4"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level17: {
+          proficiencyBonus: 6,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 1,
+          },
+          inheritedSpells: {
+            level5Spells: ["commune", "flame-strike"],
+          },
+        },
+        level18: {
+          proficiencyBonus: 6,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.paladin.aura_of_protection.name_2"
+              ),
+              range: `6 ${i18n.t("general_labels.squares")}`,
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.paladin.aura_of_protection.bonus"
+                ),
+              ],
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.paladin.aura_of_devotion.name_2"
+              ),
+              range: `6 ${i18n.t("general_labels.squares")}`,
+              immunities: [
+                i18n.t(
+                  "character_creation.classes.paladin.aura_of_devotion.immunity"
+                ),
+              ],
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.paladin.aura_of_courage.name_2"
+              ),
+              range: `6 ${i18n.t("general_labels.squares")}`,
+              immunities: [
+                i18n.t(
+                  "character_creation.classes.paladin.aura_of_courage.immunity"
+                ),
+              ],
+            },
+          ],
+        },
+        level19: {
+          proficiencyBonus: 6,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_5"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level20: {
+          proficiencyBonus: 6,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.paladin.holy_nimbus.name"
+              ),
+              range: `6 ${i18n.t("general_labels.squares")}`,
+              damage: `10 ${i18n.t("damage_types.radiant")}`,
+              activationTime: `1 ${i18n.t("general_labels.action")}`,
+              duration: {
+                description: `1 ${i18n.t(
+                  "spells.durations.minute"
+                )} (10 ${i18n.t("spells.durations.turns")})`,
+              },
+              advantages: [
+                i18n.t(
+                  "character_creation.classes.paladin.holy_nimbus.advantage"
+                ),
+              ],
+              description: i18n.t(
+                "character_creation.classes.paladin.holy_nimbus.description"
+              ),
+            },
+          ],
         },
       },
     },
