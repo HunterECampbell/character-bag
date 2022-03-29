@@ -4262,6 +4262,135 @@ const classes = [
       },
     },
   },
+
+  {
+    id: "ranger",
+    name: i18n.t("classes.ranger"),
+    icon: "RangerIcon",
+    classFeatures: {
+      hitDice: {
+        description: `1d10 ${i18n.t("general_labels.per_level")}`,
+      },
+      hitPointsAtFirstLevel: {
+        description: `10 + ${i18n.t("stats.labels.constitution_modifier")}`,
+      },
+      hitPointsAtHigherLevels: {
+        description: `1d10 + ${i18n.t(
+          "stats.labels.constitution_modifier"
+        )} ${i18n.t("general_labels.per_level")}`,
+      },
+      savingThrows: [i18n.t("stats.dexterity"), i18n.t("stats.strength")],
+      armor: [
+        i18n.t("proficiencies.light_armor"),
+        i18n.t("proficiencies.medium_armor"),
+        i18n.t("proficiencies.shields"),
+      ],
+      weapons: ["simple_weapons", "martial_weapons"],
+      equipment: [i18n.t("character_creation.classes.ranger.longbow")],
+      spellcastingAbility: i18n.t("stats.charisma"),
+      spellSaveDC: i18n.t("character_creation.classes.ranger.spell_save_dc"),
+      spellAttackModifier: i18n.t(
+        "character_creation.classes.ranger.spell_attack_modifier"
+      ),
+      availableSpells: {
+        cantrips: [],
+        level1Spells: [
+          "alarm",
+          "cure-wounds",
+          "detect-magic",
+          "detect-poison-and-disease",
+          "fog-cloud",
+          "jump",
+          "longstrider",
+          "speak-with-animals",
+        ],
+        level2Spells: [
+          "animal-messenger",
+          "barkskin",
+          "darkvision",
+          "find-traps",
+          "lesser-restoration",
+          "locate-animals-or-plants",
+          "locate-object",
+          "pass-without-trace",
+          "protection-from-poison",
+          "silence",
+          "spike-growth",
+        ],
+        level3Spells: [
+          "conjure-animals",
+          "daylight",
+          "nondetection",
+          "plant-growth",
+          "protection-from-energy",
+          "speak-with-plants",
+          "water-breathing",
+          "water-walk",
+          "wind-wall",
+        ],
+        level4Spells: [
+          "conjure-woodland-beings",
+          "freedom-of-movement",
+          "locate-creature",
+          "stoneskin",
+        ],
+        level5Spells: ["commune-with-nature", "tree-stride"],
+        level6Spells: [],
+        level7Spells: [],
+        level8Spells: [],
+        level9Spells: [],
+      },
+      levels: {
+        level1: {
+          proficiencyBonus: 2,
+          spellSlots: {},
+          features: [],
+        },
+      },
+    },
+    bonuses: {
+      skills: {
+        choices: [
+          i18n.t("skills.animal_handling"),
+          i18n.t("skills.athletics"),
+          i18n.t("skills.insight"),
+          i18n.t("skills.investigation"),
+          i18n.t("skills.nature"),
+          i18n.t("skills.perception"),
+          i18n.t("skills.stealth"),
+          i18n.t("skills.survival"),
+        ],
+        amount: 3,
+        selected: [],
+      },
+      equipment: {
+        choices: [
+          {
+            choices: [[i18n.t("armors.scale_mail"), i18n.t("armors.leather")]],
+            amount: 1,
+            selected: [],
+          },
+          {
+            choices: [
+              [
+                `2 ${i18n.t("proficiencies.shortswords")}`,
+                "simple_melee_weapons",
+              ],
+            ],
+            amount: 2,
+            selected: [],
+          },
+          {
+            choices: [
+              [{ pack: "dungeoneers_pack" }, { pack: "explorers_pack" }],
+            ],
+            amount: 1,
+            selected: [],
+          },
+        ],
+      },
+    },
+  },
 ];
 
 export default classes;

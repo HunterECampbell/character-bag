@@ -1106,7 +1106,7 @@
         "tenets_of_devotion": {
           "name": "Tenets of Devotion",
           "description": {
-            "value_1": "Though the exact words and strictures vary, paladins share these tenets."
+            "value_1": "Though the exact words and strictures vary, paladins share these oath tenets."
           },
           "description_list": {
             "value_1": {
@@ -1142,7 +1142,7 @@
           }
         },
         "breaking_your_oath": {
-          "name": "Breaking Your Oath",
+          "name": "Breaking Your Oath Tenets",
           "description": {
             "value_1": "A paladin tries to hold to the highest standards of conduct, but even the most virtuous paladin is fallible. Sometimes the right path proves too demanding, sometimes a situation calls for the lesser of two evils, and sometimes the heat of emotion causes a paladin to transgress his or her oath tenets.",
             "value_2": "A paladin who has broken a vow typically seeks absolution from a cleric who shares his or her faith or from another paladin of the same order. The paladin might spend an all-night vigil in prayer as a sign of penitence, or undertake a fast or similar act of self-denial. After a rite of confession and forgiveness, the paladin starts fresh.",
@@ -1234,6 +1234,11 @@
             "value_3": "In addition, for the duration, you have advantage on saving throws against spells cast by fiends or undead."
           }
         }
+      },
+      "ranger": {
+        "spell_save_dc": "your Wisdom Modifier",
+        "spell_attack_modifier": "your Wisdom Modifier",
+        "longbow": "A longbow and a quiver of 20 arrows"
       }
     }
   },
