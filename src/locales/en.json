@@ -193,6 +193,9 @@
             "save_bonuses": "Save Bonuses Button",
             "land_bonus": "Land Button",
             "fighting_style_bonus": "Fighting Style Button",
+            "favored_enemy": "Favored Enemy Button",
+            "enemy_languages": "Favored Enemy Language Button",
+            "favored_terrain": "Favored Terrain Button",
             "skill_bonus": "Skill Bonus Button",
             "cantrip_bonus": "Cantrip Button",
             "level_1_spell_bonus": "Level 1 Spell Button"
@@ -1238,7 +1241,26 @@
       "ranger": {
         "spell_save_dc": "your Wisdom Modifier",
         "spell_attack_modifier": "your Wisdom Modifier",
-        "longbow": "A longbow and a quiver of 20 arrows"
+        "longbow": "A longbow and a quiver of 20 arrows",
+        "enemy_languages": "The available languages will be active.",
+        "favored_enemy": {
+          "name_1": "Favored Enemy 1",
+          "name_2": "Favored Enemy 2",
+          "name_3": "Favored Enemy 3",
+          "subheader": "You will have significant experience studying, tracking, hunting, and even talking to your favored enemy selection.",
+          "advantage_1": "Wisdom (Survival), when tracking your favored enemy",
+          "advantage_2": "Intelligence, when recalling information about your favored enemy",
+          "description": {
+            "value_1": "You have significant experience studying, tracking, hunting, and even talking to a certain type of enemy (Selected above).",
+            "value_2": "You have advantage on Wisdom (Survival) checks to track your favored enemies, as well as on Intelligence checks to recall information about them.",
+            "value_3": "When you gain this feature, you also learn 1 language of your choice (Selected above) that is spoken by your favored enemies, if they speak one at all.",
+            "value_4": "You choose 1 additional favored enemy, as well as an associated language, at 6th and 14th level. As you gain levels, your choices should reflect the types of monsters you have encountered on your adventures."
+          }
+        },
+        "favored_terrain": {
+          "name": "Favored Terrain",
+          "subheader": "You will be particularly familiar with your selected natural environment and will be adept at traveling and surviving in such regions."
+        }
       }
     }
   },
@@ -1406,6 +1428,33 @@
     "unconscious": "Unconscious"
   },
 
+  "enemy_types": {
+    "aberration": "Aberration",
+    "aberrations": "Aberrations",
+    "beast": "Beast",
+    "beasts": "Beasts",
+    "celestial": "Celestial",
+    "celestials": "Celestials",
+    "construct": "Construct",
+    "constructs": "Constructs",
+    "dragon": "Dragon",
+    "dragons": "Dragons",
+    "elemental": "Elemental",
+    "elementals": "Elementals",
+    "fey": "Fey",
+    "fiend": "Fiend",
+    "fiends": "Fiends",
+    "giant": "Giant",
+    "giants": "Giants",
+    "monstrosity": "Monstrosity",
+    "monstrosities": "Monstrosities",
+    "ooze": "Ooze",
+    "oozes": "Oozes",
+    "plant": "Plant",
+    "plants": "Plants",
+    "undead": "Undead"
+  },
+
   "gaming_sets": {
     "dice_set": "Dice Set",
     "playing_card_set": "Playing Card Set"
@@ -1430,9 +1479,12 @@
     "effects_you_can_see": "For effects you can see",
     "end_of_your_next_turn": "End of your next turn",
     "end_its_next_turn": "at the end of its next turn",
+    "enemy_language": "Favored Enemy Language",
     "equipment_item": "Equipment Item",
     "equipment_items": "Equipment Items",
     "exhaustion_level": "Exhaustion Level",
+    "favored_enemy": "Favored Enemy",
+    "favored_terrain": "Favored Terrain",
     "fighting_style": "Fighting Style",
     "gain": "Gain",
     "gains": "gains",
@@ -1448,6 +1500,8 @@
     "land": "Land",
     "language": "Language",
     "languages": "Languages",
+    "left_hand": "Left Hand",
+    "left_handed": "Left Handed",
     "level": "Level",
     "level_1_spell": "Spell - Level 1",
     "level_1_spells": "Spells - Level 1",
@@ -1467,6 +1521,8 @@
     "reaction": "Reaction",
     "resistance": "Resistance",
     "resistances": "Resistances",
+    "right_hand": "Right Hand",
+    "right_handed": "Right Handed",
     "round": "Round",
     "rounds": "Rounds",
     "select_bonus": "Select Your Bonuses",
@@ -6136,6 +6192,16 @@
     "labels": {
       "constitution_modifier": "your Constitution Modifier"
     }
+  },
+
+  "terrains": {
+    "arctic": "Arctic",
+    "coast": "Coast",
+    "desert": "Desert",
+    "forest": "Forest",
+    "grassland": "Grassland",
+    "mountain": "Mountain",
+    "swamp": "Swamp"
   },
 
   "tool_kits": {

@@ -107,6 +107,106 @@
       </div>
     </div>
 
+    <div class="bonus-section" v-if="favoredEnemies && favoredEnemies.choices">
+      <h1 class="card-subheader">
+        {{ $t("general_labels.choose") }}
+        {{ favoredEnemies.amount }}
+        {{ $t("general_labels.favored_enemy") }}
+      </h1>
+      <h2 class="mini-subheader">
+        {{ $t("character_creation.classes.ranger.favored_enemy.subheader") }}
+      </h2>
+      <div class="bonus-item-area">
+        <button
+          :id="`favored-enemy-bonus-${index}`"
+          class="bonus-item card"
+          :class="{
+            selected: bonuses.favoredEnemies.selected.includes(favoredEnemy),
+          }"
+          v-for="(favoredEnemy, index) in favoredEnemies.choices"
+          :key="`favored-enemy-bonus-${index}`"
+          :title="`${favoredEnemy} ${$t(
+            'character_creation.classes.modal.buttons.titles.favored_enemy'
+          )}`"
+          :disabled="
+            !bonuses.favoredEnemies.selected.includes(favoredEnemy) &&
+            bonuses.favoredEnemies.amount === 0
+          "
+          @click="updateFavoredEnemySelections(favoredEnemy)"
+        >
+          <p class="bonus-item-label">{{ favoredEnemy }}</p>
+        </button>
+      </div>
+    </div>
+
+    <div class="bonus-section" v-if="enemyLanguages">
+      <h1 class="card-subheader">
+        {{ $t("general_labels.choose") }}
+        {{ enemyLanguages.amount }}
+        {{ $t("general_labels.enemy_language") }}
+      </h1>
+      <h2 class="mini-subheader">
+        {{ $t("character_creation.classes.ranger.enemy_languages") }}
+      </h2>
+      <div class="bonus-item-area">
+        <button
+          :id="`enemy-languages-bonus-${index}`"
+          class="bonus-item card"
+          :class="{
+            selected: bonuses.enemyLanguages.selected.includes(enemyLanguage),
+          }"
+          v-for="(enemyLanguage, index) in enemyLanguages.choices"
+          :key="`enemy-languages-bonus-${index}`"
+          :title="`${enemyLanguage} ${$t(
+            'character_creation.classes.modal.buttons.titles.enemy_languages'
+          )}`"
+          :disabled="
+            (!bonuses.enemyLanguages.selected.includes(enemyLanguage) &&
+              bonuses.enemyLanguages.amount === 0) ||
+            !allowedEnemyLanguages.includes(enemyLanguage)
+          "
+          @click="updateEnemyLanguageSelections(enemyLanguage)"
+        >
+          <p class="bonus-item-label">{{ enemyLanguage }}</p>
+        </button>
+      </div>
+    </div>
+
+    <div
+      class="bonus-section"
+      v-if="favoredTerrains && favoredTerrains.choices"
+    >
+      <h1 class="card-subheader">
+        {{ $t("general_labels.choose") }}
+        {{ favoredTerrains.amount }}
+        {{ $t("general_labels.favored_terrain") }}
+      </h1>
+      <h2 class="mini-subheader">
+        {{ $t("character_creation.classes.ranger.favored_terrain.subheader") }}
+      </h2>
+      <div class="bonus-item-area">
+        <button
+          :id="`favored-terrain-bonus-${index}`"
+          class="bonus-item card"
+          :class="{
+            selected: bonuses.favoredTerrains.selected.includes(favoredTerrain),
+          }"
+          v-for="(favoredTerrain, index) in favoredTerrains.choices"
+          :key="`favored-terrain-bonus-${index}`"
+          :title="`${favoredTerrain} ${$t(
+            'character_creation.classes.modal.buttons.titles.favored_terrain'
+          )}`"
+          :disabled="
+            !bonuses.favoredTerrains.selected.includes(favoredTerrain) &&
+            bonuses.favoredTerrains.amount === 0
+          "
+          @click="updateFavoredTerrainSelections(favoredTerrain)"
+        >
+          <p class="bonus-item-label">{{ favoredTerrain }}</p>
+        </button>
+      </div>
+    </div>
+
     <div class="bonus-section" v-if="skills && skills.choices">
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
@@ -398,6 +498,31 @@ export default {
   },
   data() {
     return {
+      allowedEnemyLanguages: [],
+      availableFavoredEnemies: [
+        this.$t("enemy_types.aberrations"),
+        this.$t("enemy_types.beasts"),
+        this.$t("enemy_types.celestials"),
+        this.$t("enemy_types.constructs"),
+        this.$t("enemy_types.dragons"),
+        this.$t("enemy_types.elementals"),
+        this.$t("enemy_types.fey"),
+        this.$t("enemy_types.fiends"),
+        this.$t("enemy_types.giants"),
+        this.$t("enemy_types.monstrosities"),
+        this.$t("enemy_types.oozes"),
+        this.$t("enemy_types.plants"),
+        this.$t("enemy_types.undead"),
+      ],
+      availableFavoredTerrains: [
+        this.$t("terrains.arctic"),
+        this.$t("terrains.coast"),
+        this.$t("terrains.desert"),
+        this.$t("terrains.forest"),
+        this.$t("terrains.grassland"),
+        this.$t("terrains.mountain"),
+        this.$t("terrains.swamp"),
+      ],
       availableLands: {
         arctic: [
           this.$t("character_creation.classes.druid.lands.arctic.hold_person"),
@@ -528,6 +653,24 @@ export default {
           this.$t("character_creation.classes.druid.lands.swamp.scrying"),
         ],
       },
+      availableLanguages: [
+        this.$t("languages.abyssal"),
+        this.$t("languages.celestial"),
+        this.$t("languages.common"),
+        this.$t("languages.deep_speech"),
+        this.$t("languages.draconic"),
+        this.$t("languages.dwarvish"),
+        this.$t("languages.elvish"),
+        this.$t("languages.giant"),
+        this.$t("languages.gnomish"),
+        this.$t("languages.goblin"),
+        this.$t("languages.halfling"),
+        this.$t("languages.infernal"),
+        this.$t("languages.orc"),
+        this.$t("languages.primordial"),
+        this.$t("languages.sylvan"),
+        this.$t("languages.undercommon"),
+      ],
       availableMartialWeapons: [
         this.$t("proficiencies.battleaxe"),
         this.$t("proficiencies.blowgun"),
@@ -613,6 +756,28 @@ export default {
         this.$t("skills.stealth"),
         this.$t("skills.survival"),
       ],
+      enemyLanguagesSpoken: {
+        aberrations: [
+          this.$t("languages.deep_speech"),
+          this.$t("languages.undercommon"),
+        ],
+        beasts: [],
+        celestials: [this.$t("languages.celestial")],
+        constructs: [],
+        dragons: [this.$t("languages.draconic")],
+        elementals: [this.$t("languages.primordial")],
+        fey: [this.$t("languages.sylvan")],
+        fiends: [this.$t("languages.abyssal"), this.$t("languages.infernal")],
+        giants: [this.$t("languages.giant")],
+        monstrosities: [
+          this.$t("languages.primordial"),
+          this.$t("languages.sylvan"),
+          this.$t("languages.undercommon"),
+        ],
+        oozes: [],
+        plants: [],
+        undead: [],
+      },
       packs: {
         diplomats_pack: [
           this.$t("packs.diplomats_pack.chest"),
@@ -702,8 +867,41 @@ export default {
 
       return filteredCantrips;
     },
+    enemyLanguages() {
+      let choices = [];
+      if (this.bonuses?.enemyLanguages) {
+        if (this.bonuses.enemyLanguages?.choices?.[0] === "all") {
+          // eslint-disable-next-line vue/no-side-effects-in-computed-properties
+          this.bonuses.enemyLanguages.choices = this.availableLanguages;
+        }
+        choices = this.bonuses.enemyLanguages;
+      }
+      return choices;
+    },
     equipment() {
       return this.bonuses.equipment ?? [];
+    },
+    favoredEnemies() {
+      let choices = [];
+      if (this.bonuses?.favoredEnemies) {
+        if (this.bonuses.favoredEnemies?.choices?.[0] === "all") {
+          // eslint-disable-next-line vue/no-side-effects-in-computed-properties
+          this.bonuses.favoredEnemies.choices = this.availableFavoredEnemies;
+        }
+        choices = this.bonuses.favoredEnemies;
+      }
+      return choices;
+    },
+    favoredTerrains() {
+      let choices = [];
+      if (this.bonuses?.favoredTerrains) {
+        if (this.bonuses.favoredTerrains?.choices?.[0] === "all") {
+          // eslint-disable-next-line vue/no-side-effects-in-computed-properties
+          this.bonuses.favoredTerrains.choices = this.availableFavoredTerrains;
+        }
+        choices = this.bonuses.favoredTerrains;
+      }
+      return choices;
     },
     fightingStyles() {
       return this.bonuses.fightingStyles ?? [];
@@ -767,6 +965,7 @@ export default {
     },
   },
   created() {
+    this.filterEnemyLanguages();
     this.checkIsValid();
   },
   methods: {
@@ -776,6 +975,9 @@ export default {
     checkIsValid() {
       let landsAreValid = false;
       let fightingStylesAreValid = false;
+      let favoredEnemiesAreValid = false;
+      let enemyLanguagesAreValid = false;
+      let favoredTerrainsAreValid = false;
       let skillsAreValid = false;
       let cantripsAreValid = false;
       let level1SpellsAreValid = false;
@@ -795,6 +997,27 @@ export default {
       ) {
         if (this.fightingStyles.amount === 0) fightingStylesAreValid = true;
       } else fightingStylesAreValid = true;
+
+      if (
+        this.favoredEnemies &&
+        Object.entries(this.favoredEnemies).length > 0
+      ) {
+        if (this.favoredEnemies.amount === 0) favoredEnemiesAreValid = true;
+      } else favoredEnemiesAreValid = true;
+
+      if (
+        this.enemyLanguages &&
+        Object.entries(this.enemyLanguages).length > 0
+      ) {
+        if (this.enemyLanguages.amount === 0) enemyLanguagesAreValid = true;
+      } else enemyLanguagesAreValid = true;
+
+      if (
+        this.favoredTerrains &&
+        Object.entries(this.favoredTerrains).length > 0
+      ) {
+        if (this.favoredTerrains.amount === 0) favoredTerrainsAreValid = true;
+      } else favoredTerrainsAreValid = true;
 
       if (this.skills && Object.entries(this.skills).length > 0) {
         if (this.skills.amount === 0) skillsAreValid = true;
@@ -824,6 +1047,9 @@ export default {
         "allBonusesSelected",
         landsAreValid &&
           fightingStylesAreValid &&
+          favoredEnemiesAreValid &&
+          enemyLanguagesAreValid &&
+          favoredTerrainsAreValid &&
           skillsAreValid &&
           cantripsAreValid &&
           level1SpellsAreValid &&
@@ -835,6 +1061,45 @@ export default {
       this.showSpellData = false;
       this.displayedSpellData = {};
       this.$emit("updateSpellModalIsOpen", false);
+    },
+    filterEnemyLanguages() {
+      if (this.bonuses.favoredEnemies.selected.length > 0) {
+        const selectedEnemy =
+          this.bonuses.favoredEnemies.selected[0].toLowerCase();
+        this.allowedEnemyLanguages = this.enemyLanguagesSpoken[selectedEnemy];
+        switch (selectedEnemy) {
+          case "beasts":
+          case "constructs":
+          case "oozes":
+          case "plants":
+          case "undead":
+            this.bonuses.enemyLanguages.amount = 0;
+            this.bonuses.enemyLanguages.selected = [];
+            break;
+          case "celestials":
+          case "dragons":
+          case "elementals":
+          case "fey":
+          case "giants":
+            this.bonuses.enemyLanguages.amount = 0;
+            this.bonuses.enemyLanguages.selected.push(
+              this.allowedEnemyLanguages[0]
+            );
+            break;
+
+          case "aberrations":
+          case "fiends":
+          case "monstrosities":
+            this.bonuses.enemyLanguages.amount = 1;
+            break;
+          default:
+            break;
+        }
+      } else {
+        this.bonuses.enemyLanguages.amount = 0;
+        this.bonuses.enemyLanguages.selected = [];
+        this.allowedEnemyLanguages = [];
+      }
     },
     getAvailableItems(itemList, choiceGroups) {
       const itemLists = {
@@ -888,6 +1153,19 @@ export default {
       this.showSpellData = true;
       this.$emit("updateSpellModalIsOpen", true);
     },
+    updateEnemyLanguageSelections(enemyLanguage) {
+      if (this.bonuses.enemyLanguages.selected.includes(enemyLanguage)) {
+        this.bonuses.enemyLanguages.selected.splice(
+          this.bonuses.enemyLanguages.selected.indexOf(enemyLanguage),
+          1
+        );
+        this.bonuses.enemyLanguages.amount++;
+      } else {
+        this.bonuses.enemyLanguages.selected.push(enemyLanguage);
+        this.bonuses.enemyLanguages.amount--;
+      }
+      this.checkIsValid();
+    },
     updateEquipmentSelections(choice, choicesGroupIndex) {
       if (
         this.bonuses.equipment.choices[choicesGroupIndex].selected.includes(
@@ -904,6 +1182,33 @@ export default {
       } else {
         this.bonuses.equipment.choices[choicesGroupIndex].selected.push(choice);
         this.bonuses.equipment.choices[choicesGroupIndex].amount--;
+      }
+      this.checkIsValid();
+    },
+    updateFavoredEnemySelections(favoredEnemy) {
+      if (this.bonuses.favoredEnemies.selected.includes(favoredEnemy)) {
+        this.bonuses.favoredEnemies.selected.splice(
+          this.bonuses.favoredEnemies.selected.indexOf(favoredEnemy),
+          1
+        );
+        this.bonuses.favoredEnemies.amount++;
+      } else {
+        this.bonuses.favoredEnemies.selected.push(favoredEnemy);
+        this.bonuses.favoredEnemies.amount--;
+      }
+      this.filterEnemyLanguages();
+      this.checkIsValid();
+    },
+    updateFavoredTerrainSelections(favoredTerrain) {
+      if (this.bonuses.favoredTerrains.selected.includes(favoredTerrain)) {
+        this.bonuses.favoredTerrains.selected.splice(
+          this.bonuses.favoredTerrains.selected.indexOf(favoredTerrain),
+          1
+        );
+        this.bonuses.favoredTerrains.amount++;
+      } else {
+        this.bonuses.favoredTerrains.selected.push(favoredTerrain);
+        this.bonuses.favoredTerrains.amount--;
       }
       this.checkIsValid();
     },

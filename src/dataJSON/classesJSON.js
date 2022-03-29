@@ -4344,7 +4344,24 @@ const classes = [
         level1: {
           proficiencyBonus: 2,
           spellSlots: {},
-          features: [],
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ranger.favored_enemy.name_1"
+              ),
+              advantages: [
+                i18n.t(
+                  "character_creation.classes.ranger.favored_enemy.advantage_1"
+                ),
+                i18n.t(
+                  "character_creation.classes.ranger.favored_enemy.advantage_2"
+                ),
+              ],
+              description: i18n.t(
+                "character_creation.classes.ranger.favored_enemy.description"
+              ),
+            },
+          ],
         },
       },
     },
@@ -4363,6 +4380,21 @@ const classes = [
         amount: 3,
         selected: [],
       },
+      favoredEnemies: {
+        choices: ["all"],
+        amount: 1,
+        selected: [],
+      },
+      enemyLanguages: {
+        choices: ["all"],
+        amount: 0,
+        selected: [],
+      },
+      favoredTerrains: {
+        choices: ["all"],
+        amount: 1,
+        selected: [],
+      },
       equipment: {
         choices: [
           {
@@ -4373,7 +4405,12 @@ const classes = [
           {
             choices: [
               [
-                `2 ${i18n.t("proficiencies.shortswords")}`,
+                `${i18n.t("general_labels.right_handed")} ${i18n.t(
+                  "proficiencies.shortsword"
+                )}`,
+                `${i18n.t("general_labels.left_handed")} ${i18n.t(
+                  "proficiencies.shortsword"
+                )}`,
                 "simple_melee_weapons",
               ],
             ],
