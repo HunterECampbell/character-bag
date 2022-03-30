@@ -261,7 +261,7 @@
         },
         "extra_attack": {
           "name": "Extra Attack",
-          "bonus": "Attack Twice"
+          "bonus": "Attack 2x per turn"
         },
         "fast_movement": {
           "name": "Fast Movement",
@@ -1244,10 +1244,12 @@
         "longbow": "A longbow and a quiver of 20 arrows",
         "enemy_languages": "The available languages will be active.",
         "favored_enemy": {
+          "subheader": "You will have significant experience studying, tracking, hunting, and even talking to your favored enemy selection.",
           "name_1": "Favored Enemy 1",
           "name_2": "Favored Enemy 2",
           "name_3": "Favored Enemy 3",
-          "subheader": "You will have significant experience studying, tracking, hunting, and even talking to your favored enemy selection.",
+          "bonus_1": "Choose a 2nd Favored Enemy",
+          "bonus_2": "Choose a 3rd Favored Enemy",
           "advantage_1": "Wisdom (Survival), when tracking your favored enemy",
           "advantage_2": "Intelligence, when recalling information about your favored enemy",
           "description": {
@@ -1258,8 +1260,209 @@
           }
         },
         "favored_terrain": {
-          "name": "Favored Terrain",
-          "subheader": "You will be particularly familiar with your selected natural environment and will be adept at traveling and surviving in such regions."
+          "subheader": "You will be particularly familiar with your selected natural environment and will be adept at traveling and surviving in such regions.",
+          "name_1": "Natural Explorer 1",
+          "name_2": "Natural Explorer 2",
+          "name_3": "Natural Explorer 3",
+          "bonus_1": "Choose a 2nd Favored Terrain",
+          "bonus_2": "Choose a 3rd Favored Terrain",
+          "advantage": "2x Skill Proficiency with checks related to your favored terrain",
+          "description": {
+            "value_1": "You are particularly familiar with 1 type of natural environment (Selected above) and are adept at traveling and surviving in such regions.",
+            "value_2": "When you make an Intelligence or Wisdom check related to your favored terrain, your proficiency bonus is doubled if you are using a skill that you’re proficient in.",
+            "value_3": "While traveling for an hour or more in your favored terrain, you gain the following benefits:"
+          },
+          "description_list": {
+            "value_1": "Difficult terrain doesn’t slow your group’s travel.",
+            "value_2": "Your group can’t become lost except by magical means.",
+            "value_3": "Even when you are engaged in another activity while traveling (such as foraging, navigating, or tracking), you remain alert to danger.",
+            "value_4": "If you are traveling alone, you can move stealthily at a normal pace.",
+            "value_5": "When you forage, you find 2x as much food as you normally would.",
+            "value_6": "While tracking other creatures, you also learn their exact number, their sizes, and how long ago they passed through the area."
+          },
+          "description_after": {
+            "value_1": "You choose additional favored terrain types at 6th and 10th level."
+          }
+        },
+        "fighting_style": {
+          "name": "Fighting Style",
+          "description": {
+            "value_1": "You adopt a style of fighting as your specialty.",
+            "value_2": "You can’t take a Fighting Style option more than once, even if you later get to choose again.",
+            "value_3": "Available Fighting Styles:"
+          },
+          "description_list": {
+            "one_weapon_fighting": "1 Weapon Fighting",
+            "two_weapon_fighting": "2 Weapon Fighting",
+            "archery": "Archery",
+            "defense": "Defense"
+          }
+        },
+        "spellcasting": {
+          "name": "Spellcasting",
+          "description": {
+            "value_1": "You have learned to use the magical essence of nature to cast spells, much as a druid does.",
+            "value_2": "Wisdom is your spellcasting ability for your ranger spells, since your magic draws on your attunement to nature. You use your Wisdom whenever a spell refers to your spellcasting ability. In addition, you use your Wisdom modifier when setting the saving throw DC for a ranger spell you cast and when making an attack roll with one."
+          },
+          "description_list": {
+            "value_1": {
+              "bold": "Spell Save DC",
+              "values": {
+                "value_1": ": 8 + your Proficiency Bonus + your Wisdom Modifier"
+              }
+            },
+            "value_2": {
+              "bold": "Spell Attack Modifier",
+              "values": {
+                "value_1": ": Your Proficiency Bonus + your Wisdom Modifier"
+              }
+            }
+          }
+        },
+        "hunters_prey": {
+          "name": "Hunter's Prey",
+          "description": {
+            "value_1": "You gain 1 of the following features of your choice:"
+          },
+          "description_list": {
+            "value_1": {
+              "bold": "Colossus Slayer",
+              "values": {
+                "value_1": ": Your tenacity can wear down the most potent foes. When you hit a creature with a weapon attack, the creature takes an extra 1d8 damage if it’s below its hit point maximum. You can deal this extra damage only once per turn."
+              }
+            },
+            "value_2": {
+              "bold": "Giant Killer",
+              "values": {
+                "value_1": ": When a Large or larger creature within 1 square of you hits or misses you with an attack, you can use your reaction to attack that creature immediately after its attack, provided that you can see the creature."
+              }
+            },
+            "value_3": {
+              "bold": "Horde Breaker",
+              "values": {
+                "value_1": ": Once on each of your turns when you make a weapon attack, you can make another attack with the same weapon against a different creature that is within 1 square of the original target and within range of your weapon."
+              }
+            }
+          }
+        },
+        "primeval_awareness": {
+          "name": "Primeval Awareness",
+          "range": "1 mile or 1.5 kilometers (or 6 miles or 9.5 kilometers if you are in your favored terrain)",
+          "duration": "1 minute per spell slot",
+          "description": {
+            "value_1": "You can use your action and expend 1 ranger spell slot to focus your awareness on the region around you. For 1 minute per level of the spell slot you expend, you can sense whether the following types of creatures are present within 1 mile or 1.5 kilometers of you (or within up to 6 miles or 9.5 kilometers if you are in your favored terrain): aberrations, celestials, dragons, elementals, fey, fiends, and undead.",
+            "value_2": "This feature doesn’t reveal the creatures’ location or number."
+          }
+        },
+        "extra_attack": {
+          "name": "Extra Attack",
+          "bonus": "Attack 2x per turn"
+        },
+        "defensive_tactics": {
+          "name": "Defensive Tactics",
+          "description": {
+            "value_1": "You gain 1 of the following features of your choice:"
+          },
+          "description_list": {
+            "value_1": {
+              "bold": "Escape the Horde",
+              "values": {
+                "value_1": ": Opportunity attacks against you are made with disadvantage."
+              }
+            },
+            "value_2": {
+              "bold": "Multiattack Defense",
+              "values": {
+                "value_1": ": When a creature hits you with an attack, you gain a +4 bonus to AC against all subsequent attacks made by that creature for the rest of the turn."
+              }
+            },
+            "value_3": {
+              "bold": "Steel Will",
+              "values": {
+                "value_1": ": You have advantage on saving throws against being frightened."
+              }
+            }
+          }
+        },
+        "lands_stride": {
+          "name": "Land's Stride",
+          "description": {
+            "value_1": "Moving through nonmagical difficult terrain costs you no extra movement.",
+            "value_2": "You can also pass through nonmagical plants without being slowed by them and without taking damage from them if they have thorns, spines, or a similar hazard.",
+            "value_3": "In addition, you have advantage on saving throws against plants that are magically created or manipulated to impede movement, such those created by the Entangle spell."
+          }
+        },
+        "hide_in_plain_sight": {
+          "name": "Hide in Plain Sight",
+          "bonus": "+10 bonus to Dexterity (Stealth) checks",
+          "description": {
+            "value_1": "You can spend 1 minute creating camouflage for yourself. You must have access to fresh mud, dirt, plants, soot, and other naturally occurring materials with which to create your camouflage.",
+            "value_2": "Once you are camouflaged in this way, you can try to hide by pressing yourself up against a solid surface, such as a tree or wall, that is at least as tall and wide as you are. You gain a +10 bonus to Dexterity (Stealth) checks as long as you remain there without moving or taking actions. Once you move or take an action or a reaction, you must camouflage yourself again to gain this benefit."
+          }
+        },
+        "multiattack": {
+          "name": "Multiattack",
+          "description": {
+            "value_1": "You gain 1 of the following features of your choice:"
+          },
+          "description_list": {
+            "value_1": {
+              "bold": "Volley",
+              "values": {
+                "value_1": ": You can use your action to make a ranged attack against any number of creatures within 2 squares of a point you can see within your weapon’s range. You must have ammunition for each target, as normal, and you make a separate attack roll for each target."
+              }
+            },
+            "value_2": {
+              "bold": "Whirlwind Attack",
+              "values": {
+                "value_1": ": You can use your action to make a melee attack against any number of creatures within 1 square of you, with a separate attack roll for each target."
+              }
+            }
+          }
+        },
+        "vanish": {
+          "name": "Vanish",
+          "bonus_1": "Hide as a bonus action",
+          "bonus_2": "You can't be tracked by nonmagical means, unless you leave a trail"
+        },
+        "superior_hunters_defense": {
+          "name": "Superior Hunter's Defense",
+          "description": {
+            "value_1": "You gain 1 of the following features of your choice:"
+          },
+          "description_list": {
+            "value_1": {
+              "bold": "Evasion",
+              "values": {
+                "value_1": ": When you are subjected to an effect, such as a Red Dragon’s Fiery Breath or a Lightning Bolt spell, that allows you to make a Dexterity saving throw to take only 1/2 damage, you instead take no damage if you succeed on the saving throw, and only 1/2 damage if you fail."
+              }
+            },
+            "value_2": {
+              "bold": "Stand Against the Tide",
+              "values": {
+                "value_1": ": When a hostile creature misses you with a melee attack, you can use your reaction to force that creature to repeat the same attack against another creature (other than itself) of your choice."
+              }
+            },
+            "value_3": {
+              "bold": "Uncanny Dodge",
+              "values": {
+                "value_1": ": When an attacker that you can see hits you with an attack, you can use your reaction to 1/2 the attack’s damage against you."
+              }
+            }
+          }
+        },
+        "feral_senses": {
+          "name": "Feral Senses",
+          "bonus_1": "You no longer have disadvantage when attacking a creature you can't see",
+          "bonus_2": "You can sense invisible creatures if you are not blind or deaf"
+        },
+        "foe_slayer": {
+          "name": "Foe Slayer",
+          "bonus": "Add your Wisdom modifier to your attack or damage rolls",
+          "description": {
+            "value_1": "You become an unparalleled hunter of your enemies.",
+            "value_2": "Once on each of your turns, you can add your Wisdom modifier to the attack roll or the damage roll of an attack you make against 1 of your favored enemies. You can choose to use this feature before or after the roll, but before any effects of the roll are applied."
+          }
         }
       }
     }
@@ -1479,13 +1682,17 @@
     "effects_you_can_see": "For effects you can see",
     "end_of_your_next_turn": "End of your next turn",
     "end_its_next_turn": "at the end of its next turn",
-    "enemy_language": "Favored Enemy Language",
+    "enemy_language": "Favored Enemy Language to Learn",
+    "enemy_languages": "Favored Enemy Languages to Learn",
     "equipment_item": "Equipment Item",
     "equipment_items": "Equipment Items",
     "exhaustion_level": "Exhaustion Level",
     "favored_enemy": "Favored Enemy",
+    "favored_enemies": "Favored Enemies",
     "favored_terrain": "Favored Terrain",
+    "favored_terrains": "Favored Terrains",
     "fighting_style": "Fighting Style",
+    "fighting_styles": "Fighting Styles",
     "gain": "Gain",
     "gains": "gains",
     "gaming_set_proficiency": "Gaming Set Proficiency",
@@ -1498,9 +1705,9 @@
     "immediately": "immediately",
     "initiative": "Initiative",
     "land": "Land",
+    "lands": "Lands",
     "language": "Language",
     "languages": "Languages",
-    "left_hand": "Left Hand",
     "left_handed": "Left Handed",
     "level": "Level",
     "level_1_spell": "Spell - Level 1",
@@ -1521,7 +1728,6 @@
     "reaction": "Reaction",
     "resistance": "Resistance",
     "resistances": "Resistances",
-    "right_hand": "Right Hand",
     "right_handed": "Right Handed",
     "round": "Round",
     "rounds": "Rounds",
@@ -1544,6 +1750,7 @@
     "spellcasting_ability_modifier": "your spellcasting ability modifier",
     "spells": "Spells",
     "spell_save_dc": "Spell Save DC",
+    "spell_slot": "Spell Slot",
     "spell_slots": "Spell Slots",
     "square": "Square",
     "squares": "Squares",

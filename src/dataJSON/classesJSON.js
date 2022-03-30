@@ -4361,6 +4361,497 @@ const classes = [
                 "character_creation.classes.ranger.favored_enemy.description"
               ),
             },
+            {
+              name: i18n.t(
+                "character_creation.classes.ranger.favored_terrain.name_1"
+              ),
+              activationTime: `1 ${i18n.t("spells.durations.hour")}`,
+              advantages: [
+                i18n.t(
+                  "character_creation.classes.ranger.favored_terrain.advantage"
+                ),
+              ],
+              description: i18n.t(
+                "character_creation.classes.ranger.favored_terrain.description"
+              ),
+              descriptionList: i18n.t(
+                "character_creation.classes.ranger.favored_terrain.description_list"
+              ),
+              descriptionAfter: i18n.t(
+                "character_creation.classes.ranger.favored_terrain.description_after"
+              ),
+            },
+          ],
+        },
+        level2: {
+          proficiencyBonus: 2,
+          spellSlots: {
+            level1: 2,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ranger.fighting_style.name"
+              ),
+              description: i18n.t(
+                "character_creation.classes.ranger.fighting_style.description"
+              ),
+              descriptionList: i18n.t(
+                "character_creation.classes.ranger.fighting_style.description_list"
+              ),
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.ranger.spellcasting.name"
+              ),
+              description: i18n.t(
+                "character_creation.classes.ranger.spellcasting.description"
+              ),
+              descriptionList: i18n.t(
+                "character_creation.classes.ranger.spellcasting.description_list"
+              ),
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: ["level1"],
+              amount: 2,
+              selected: [],
+            },
+          },
+        },
+        level3: {
+          proficiencyBonus: 2,
+          spellSlots: {
+            level1: 3,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ranger.hunters_prey.name"
+              ),
+              description: i18n.t(
+                "character_creation.classes.ranger.hunters_prey.description"
+              ),
+              descriptionList: i18n.t(
+                "character_creation.classes.ranger.hunters_prey.description_list"
+              ),
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.ranger.primeval_awareness.name"
+              ),
+              uses: `1 ${i18n.t("general_labels.spell_slot")}`,
+              range: {
+                description: i18n.t(
+                  "character_creation.classes.ranger.primeval_awareness.range"
+                ),
+              },
+              duration: {
+                description: i18n.t(
+                  "character_creation.classes.ranger.primeval_awareness.duration"
+                ),
+              },
+              description: i18n.t(
+                "character_creation.classes.ranger.primeval_awareness.description"
+              ),
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: ["level1"],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level4: {
+          proficiencyBonus: 2,
+          spellSlots: {
+            level1: 3,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_1"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level5: {
+          proficiencyBonus: 3,
+          spellSlots: {
+            level1: 4,
+            level2: 2,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ranger.extra_attack.name"
+              ),
+              bonuses: [
+                i18n.t("character_creation.classes.ranger.extra_attack.bonus"),
+              ],
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: ["level1", "level2"],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level6: {
+          proficiencyBonus: 3,
+          spellSlots: {
+            level1: 4,
+            level2: 2,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ranger.favored_enemy.name_2"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.ranger.favored_enemy.bonus_1"
+                ),
+              ],
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.ranger.favored_terrain.name_2"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.ranger.favored_terrain.bonus_1"
+                ),
+              ],
+            },
+          ],
+        },
+        level7: {
+          proficiencyBonus: 3,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ranger.defensive_tactics.name"
+              ),
+              description: i18n.t(
+                "character_creation.classes.ranger.defensive_tactics.description"
+              ),
+              descriptionList: i18n.t(
+                "character_creation.classes.ranger.defensive_tactics.description_list"
+              ),
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: ["level1", "level2"],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level8: {
+          proficiencyBonus: 3,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_2"
+              ),
+              abilityScore: 2,
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.ranger.lands_stride.name"
+              ),
+              description: i18n.t(
+                "character_creation.classes.ranger.lands_stride.description"
+              ),
+            },
+          ],
+        },
+        level9: {
+          proficiencyBonus: 4,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 2,
+          },
+          bonuses: {
+            spells: {
+              choices: ["level1", "level2", "level3"],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level10: {
+          proficiencyBonus: 4,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 2,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ranger.favored_terrain.name_3"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.ranger.favored_terrain.bonus_2"
+                ),
+              ],
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.ranger.hide_in_plain_sight.name"
+              ),
+              activationTime: `1 ${i18n.t("spells.durations.minute")}`,
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.ranger.hide_in_plain_sight.bonus"
+                ),
+              ],
+              description: i18n.t(
+                "character_creation.classes.ranger.hide_in_plain_sight.description"
+              ),
+            },
+          ],
+        },
+        level11: {
+          proficiencyBonus: 4,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ranger.multiattack.name"
+              ),
+              description: i18n.t(
+                "character_creation.classes.ranger.multiattack.description"
+              ),
+              descriptionList: i18n.t(
+                "character_creation.classes.ranger.multiattack.description_list"
+              ),
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: ["level1", "level2", "level3"],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level12: {
+          proficiencyBonus: 4,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_3"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level13: {
+          proficiencyBonus: 5,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 1,
+          },
+          bonuses: {
+            spells: {
+              choices: ["level1", "level2", "level3", "level4"],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level14: {
+          proficiencyBonus: 5,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ranger.favored_enemy.name_3"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.ranger.favored_enemy.bonus_2"
+                ),
+              ],
+            },
+            {
+              name: i18n.t("character_creation.classes.ranger.vanish.name"),
+              bonuses: [
+                i18n.t("character_creation.classes.ranger.vanish.bonus_1"),
+                i18n.t("character_creation.classes.ranger.vanish.bonus_2"),
+              ],
+            },
+          ],
+        },
+        level15: {
+          proficiencyBonus: 5,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 2,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ranger.superior_hunters_defense.name"
+              ),
+              description: i18n.t(
+                "character_creation.classes.ranger.superior_hunters_defense.description"
+              ),
+              descriptionList: i18n.t(
+                "character_creation.classes.ranger.superior_hunters_defense.description_list"
+              ),
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: ["level1", "level2", "level3", "level4"],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level16: {
+          proficiencyBonus: 5,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 2,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_4"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level17: {
+          proficiencyBonus: 6,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 1,
+          },
+          bonuses: {
+            spells: {
+              choices: ["level1", "level2", "level3", "level4", "level5"],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level18: {
+          proficiencyBonus: 6,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ranger.feral_senses.name"
+              ),
+              range: `6 ${i18n.t("general_labels.squares")}`,
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.ranger.feral_senses.bonus_1"
+                ),
+                i18n.t(
+                  "character_creation.classes.ranger.feral_senses.bonus_2"
+                ),
+              ],
+            },
+          ],
+        },
+        level19: {
+          proficiencyBonus: 6,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_5"
+              ),
+              abilityScore: 2,
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: ["level1", "level2", "level3", "level4", "level5"],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level20: {
+          proficiencyBonus: 6,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+          },
+          features: [
+            {
+              name: i18n.t("character_creation.classes.ranger.foe_slayer.name"),
+              bonuses: [
+                i18n.t("character_creation.classes.ranger.foe_slayer.bonus"),
+              ],
+              description: i18n.t(
+                "character_creation.classes.ranger.foe_slayer.description"
+              ),
+            },
           ],
         },
       },

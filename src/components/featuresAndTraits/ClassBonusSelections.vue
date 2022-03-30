@@ -19,7 +19,11 @@
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
         {{ lands.amount }}
-        {{ $t("general_labels.land") }}
+        {{
+          lands.amount === 1
+            ? $t("general_labels.land")
+            : $t("general_labels.lands")
+        }}
       </h1>
       <h2 class="mini-subheader">
         {{ $t("character_creation.classes.druid.land") }}
@@ -64,7 +68,11 @@
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
         {{ fightingStyles.amount }}
-        {{ $t("general_labels.fighting_style") }}
+        {{
+          fightingStyles.amount === 1
+            ? $t("general_labels.fighting_style")
+            : $t("general_labels.fighting_styles")
+        }}
       </h1>
       <h2 class="mini-subheader">
         {{ $t("character_creation.classes.fighter.fighting_style") }}
@@ -111,7 +119,11 @@
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
         {{ favoredEnemies.amount }}
-        {{ $t("general_labels.favored_enemy") }}
+        {{
+          favoredEnemies.amount === 1
+            ? $t("general_labels.favored_enemy")
+            : $t("general_labels.favored_enemies")
+        }}
       </h1>
       <h2 class="mini-subheader">
         {{ $t("character_creation.classes.ranger.favored_enemy.subheader") }}
@@ -143,7 +155,11 @@
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
         {{ enemyLanguages.amount }}
-        {{ $t("general_labels.enemy_language") }}
+        {{
+          enemyLanguages.amount === 1
+            ? $t("general_labels.enemy_language")
+            : $t("general_labels.enemy_languages")
+        }}
       </h1>
       <h2 class="mini-subheader">
         {{ $t("character_creation.classes.ranger.enemy_languages") }}
@@ -179,7 +195,11 @@
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
         {{ favoredTerrains.amount }}
-        {{ $t("general_labels.favored_terrain") }}
+        {{
+          favoredTerrains.amount === 1
+            ? $t("general_labels.favored_terrain")
+            : $t("general_labels.favored_terrains")
+        }}
       </h1>
       <h2 class="mini-subheader">
         {{ $t("character_creation.classes.ranger.favored_terrain.subheader") }}
