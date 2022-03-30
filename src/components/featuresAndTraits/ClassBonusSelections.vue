@@ -151,7 +151,7 @@
       </div>
     </div>
 
-    <div class="bonus-section" v-if="enemyLanguages">
+    <div class="bonus-section" v-if="favoredEnemies && favoredEnemies.choices">
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
         {{ enemyLanguages.amount }}
@@ -799,6 +799,22 @@ export default {
         undead: [],
       },
       packs: {
+        burglars_pack: [
+          this.$t("packs.burglars_pack.backpack"),
+          this.$t("packs.burglars_pack.ball_bearings"),
+          this.$t("packs.burglars_pack.string"),
+          this.$t("packs.burglars_pack.bell"),
+          this.$t("packs.burglars_pack.candles"),
+          this.$t("packs.burglars_pack.crowbar"),
+          this.$t("packs.burglars_pack.hammer"),
+          this.$t("packs.burglars_pack.pitons"),
+          this.$t("packs.burglars_pack.hooded_lantern"),
+          this.$t("packs.burglars_pack.oil_flasks"),
+          this.$t("packs.burglars_pack.rations"),
+          this.$t("packs.burglars_pack.tinderbox"),
+          this.$t("packs.burglars_pack.waterskin"),
+          this.$t("packs.burglars_pack.hempen_rope"),
+        ],
         diplomats_pack: [
           this.$t("packs.diplomats_pack.chest"),
           this.$t("packs.diplomats_pack.maps_and_scrolls"),
@@ -853,6 +869,15 @@ export default {
           this.$t("packs.priests_pack.vestments"),
           this.$t("packs.priests_pack.rations"),
           this.$t("packs.priests_pack.waterskin"),
+        ],
+        scholars_pack: [
+          this.$t("packs.scholars_pack.backpack"),
+          this.$t("packs.scholars_pack.book_of_lore"),
+          this.$t("packs.scholars_pack.bottle_of_ink"),
+          this.$t("packs.scholars_pack.ink_pen"),
+          this.$t("packs.scholars_pack.parchment"),
+          this.$t("packs.scholars_pack.bag_of_sand"),
+          this.$t("packs.scholars_pack.knife"),
         ],
       },
       showSpellData: false,

@@ -4919,6 +4919,116 @@ const classes = [
       },
     },
   },
+
+  {
+    id: "rogue",
+    name: i18n.t("classes.rogue"),
+    icon: "RogueIcon",
+    classFeatures: {
+      hitDice: {
+        description: `1d8 ${i18n.t("general_labels.per_level")}`,
+      },
+      hitPointsAtFirstLevel: {
+        description: `8 + ${i18n.t("stats.labels.constitution_modifier")}`,
+      },
+      hitPointsAtHigherLevels: {
+        description: `1d8 + ${i18n.t(
+          "stats.labels.constitution_modifier"
+        )} ${i18n.t("general_labels.per_level")}`,
+      },
+      savingThrows: [i18n.t("stats.dexterity"), i18n.t("stats.intelligence")],
+      armor: [i18n.t("proficiencies.light_armor")],
+      weapons: [
+        "simple_weapons",
+        i18n.t("proficiencies.hand_crossbows"),
+        i18n.t("proficiencies.longswords"),
+        i18n.t("proficiencies.rapiers"),
+        i18n.t("proficiencies.shortswords"),
+      ],
+      equipment: [
+        i18n.t("armors.leather"),
+        i18n.t("character_creation.classes.rogue.daggers"),
+        i18n.t("tool_kits.thieving_tools"),
+      ],
+      levels: {
+        level1: {
+          proficiencyBonus: 2,
+          features: [
+            // {
+            //   name: i18n.t(
+            //     "character_creation.classes.ranger.favored_enemy.name_1"
+            //   ),
+            //   advantages: [
+            //     i18n.t(
+            //       "character_creation.classes.ranger.favored_enemy.advantage_1"
+            //     ),
+            //     i18n.t(
+            //       "character_creation.classes.ranger.favored_enemy.advantage_2"
+            //     ),
+            //   ],
+            //   description: i18n.t(
+            //     "character_creation.classes.ranger.favored_enemy.description"
+            //   ),
+            // },
+          ],
+        },
+      },
+    },
+    bonuses: {
+      skills: {
+        choices: [
+          i18n.t("skills.acrobatics"),
+          i18n.t("skills.athletics"),
+          i18n.t("skills.deception"),
+          i18n.t("skills.insight"),
+          i18n.t("skills.intimidation"),
+          i18n.t("skills.investigation"),
+          i18n.t("skills.perception"),
+          i18n.t("skills.performance"),
+          i18n.t("skills.persuasion"),
+          i18n.t("skills.sleight_of_hand"),
+          i18n.t("skills.stealth"),
+        ],
+        amount: 4,
+        selected: [],
+      },
+      equipment: {
+        choices: [
+          {
+            choices: [
+              [
+                i18n.t("proficiencies.rapier"),
+                i18n.t("proficiencies.shortsword"),
+              ],
+            ],
+            amount: 1,
+            selected: [],
+          },
+          {
+            choices: [
+              [
+                i18n.t("character_creation.classes.rogue.shortbow_and_arrows"),
+                i18n.t("proficiencies.shortsword"),
+              ],
+            ],
+            amount: 1,
+            selected: [],
+          },
+          {
+            choices: [
+              [
+                { pack: "burglars_pack" },
+                { pack: "dungeoneers_pack" },
+                { pack: "explorers_pack" },
+              ],
+            ],
+            amount: 1,
+            selected: [],
+          },
+        ],
+      },
+    },
+  },
 ];
 
 export default classes;

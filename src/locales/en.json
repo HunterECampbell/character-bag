@@ -1464,6 +1464,10 @@
             "value_2": "Once on each of your turns, you can add your Wisdom modifier to the attack roll or the damage roll of an attack you make against 1 of your favored enemies. You can choose to use this feature before or after the roll, but before any effects of the roll are applied."
           }
         }
+      },
+      "rogue": {
+        "daggers": "2 Daggers",
+        "shortbow_and_arrows": "A shortbow and quiver of 20 arrows"
       }
     }
   },
@@ -1802,6 +1806,23 @@
   },
 
   "packs": {
+    "burglars_pack": {
+      "title": "Burglar's Pack",
+      "backpack": "A Backpack",
+      "ball_bearings": "A Bag of 1,000 Ball Bearings",
+      "string": "10 feet or 3 meters of string",
+      "bell": "A Bell",
+      "candles": "5 Candles",
+      "crowbar": "A Crowbar",
+      "hammer": "A Hammer",
+      "pitons": "10 Pitons",
+      "hooded_lantern": "A Hooded Lantern",
+      "oil_flasks": "2 Flasks of Oil",
+      "rations": "5 Days of Rations",
+      "tinderbox": "A Tinderbox",
+      "waterskin": "A Waterskin",
+      "hempen_rope": "10 Squares of Hempen Rope"
+    },
     "diplomats_pack": {
       "title": "Diplomat's Pack",
       "chest": "A Chest",
@@ -1810,7 +1831,7 @@
       "bottle_of_ink": "A Bottle of Ink",
       "ink_pen": "An Ink Pen",
       "lamp": "A Lamp",
-      "oil_flasks": "2 Oil Flasks",
+      "oil_flasks": "2 Flasks of Oil",
       "paper": "5 Sheets of Paper",
       "perfume": "A Vial of Perfume",
       "sealing_wax": "Sealing Wax",
@@ -1861,6 +1882,16 @@
       "vestments": "Vestments",
       "rations": "2 Days of Rations",
       "waterskin": "A Waterskin"
+    },
+    "scholars_pack": {
+      "title": "Scholar's Pack",
+      "backpack": "A Backpack",
+      "book_of_lore": "A Book of Lore",
+      "bottle_of_ink": "A Bottle of Ink",
+      "ink_pen": "An Ink Pen",
+      "parchment": "10 Sheets of Parchment",
+      "bag_of_sand": "A Little Bag of Sand",
+      "knife": "A Small Knife"
     }
   },
 
