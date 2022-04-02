@@ -5387,6 +5387,856 @@ const classes = [
       },
     },
   },
+
+  {
+    id: "sorcerer",
+    name: i18n.t("classes.sorcerer"),
+    icon: "SorcererIcon",
+    classFeatures: {
+      hitDice: {
+        description: `1d6 ${i18n.t("general_labels.per_level")}`,
+      },
+      hitPointsAtFirstLevel: {
+        description: `7 + ${i18n.t("stats.labels.constitution_modifier")}`,
+      },
+      hitPointsAtHigherLevels: {
+        description: `1d6 + 1 + ${i18n.t(
+          "stats.labels.constitution_modifier"
+        )} ${i18n.t("general_labels.per_level")}`,
+      },
+      savingThrows: [i18n.t("stats.charisma"), i18n.t("stats.constitution")],
+      weapons: [
+        i18n.t("proficiencies.daggers"),
+        i18n.t("proficiencies.darts"),
+        i18n.t("proficiencies.slings"),
+        i18n.t("proficiencies.quarterstaffs"),
+        i18n.t("proficiencies.light_crossbows"),
+      ],
+      languages: [i18n.t("languages.draconic")],
+      equipment: [`2 ${i18n.t("proficiencies.daggers")}`],
+      spellcastingAbility: i18n.t("stats.charisma"),
+      spellSaveDC: i18n.t("character_creation.classes.sorcerer.spell_save_dc"),
+      spellAttackModifier: i18n.t(
+        "character_creation.classes.sorcerer.spell_attack_modifier"
+      ),
+      availableSpells: {
+        cantrips: [
+          "acid-splash",
+          "chill-touch",
+          "dancing-lights",
+          "fire-bolt",
+          "light",
+          "mage-hand",
+          "mending",
+          "message",
+          "minor-illusion",
+          "prestidigitation",
+          "ray-of-frost",
+          "shocking-grasp",
+          "true-strike",
+        ],
+        level1Spells: [
+          "burning-hands",
+          "charm-person",
+          "color-spray",
+          "comprehend-languages",
+          "detect-magic",
+          "disguise-self",
+          "expeditious-retreat",
+          "false-life",
+          "feather-fall",
+          "fog-cloud",
+          "jump",
+          "mage-armor",
+          "magic-missile",
+          "shield",
+          "silent-image",
+          "sleep",
+          "thunderwave",
+        ],
+        level2Spells: [
+          "alter-self",
+          "blindness-or-deafness",
+          "blur",
+          "darkness",
+          "darkvision",
+          "detect-thoughts",
+          "enhance-ability",
+          "enlarge-or-reduce",
+          "gust-of-wind",
+          "hold-person",
+          "invisibility",
+          "knock",
+          "levitate",
+          "mirror-image",
+          "misty-step",
+          "scorching-ray",
+          "see-invisibility",
+          "shatter",
+          "spider-climb",
+          "suggestion",
+          "web",
+        ],
+        level3Spells: [
+          "blink",
+          "clairvoyance",
+          "daylight",
+          "dispel-magic",
+          "fear",
+          "fireball",
+          "fly",
+          "gaseous-form",
+          "haste",
+          "hypnotic-pattern",
+          "lightning-bolt",
+          "major-image",
+          "protection-from-energy",
+          "sleet-storm",
+          "slow",
+          "stinking-cloud",
+          "tongues",
+          "water-breathing",
+          "water-walk",
+        ],
+        level4Spells: [
+          "banishment",
+          "blight",
+          "confusion",
+          "dimension-door",
+          "dominate-beast",
+          "greater-invisibility",
+          "ice-storm",
+          "polymorph",
+          "stoneskin",
+          "wall-of-fire",
+        ],
+        level5Spells: [
+          "cloudkill",
+          "cone-of-cold",
+          "creation",
+          "dominate-person",
+          "hold-monster",
+          "insect-plague",
+          "seeming",
+          "telekinesis",
+          "teleportation-circle",
+          "wall-of-stone",
+        ],
+        level6Spells: [
+          "chain-lightning",
+          "circle-of-death",
+          "disintegrate",
+          "eyebite",
+          "globe-of-invulnerability",
+          "mass-suggestion",
+          "move-earth",
+          "sunbeam",
+          "true-seeing",
+        ],
+        level7Spells: [
+          "delayed-blast-fireball",
+          "etherealness",
+          "finger-of-death",
+          "fire-storm",
+          "plane-shift",
+          "prismatic-spray",
+          "reverse-gravity",
+          "teleport",
+        ],
+        level8Spells: [
+          "dominate-monster",
+          "earthquake",
+          "incendiary-cloud",
+          "power-word-stun",
+          "sunburst",
+        ],
+        level9Spells: [
+          "gate",
+          "meteor-swarm",
+          "power-word-kill",
+          "time-stop",
+          "wish",
+        ],
+      },
+      levels: {
+        level1: {
+          proficiencyBonus: 2,
+          sorceryPoints: 0,
+          spellSlots: {
+            level1: 2,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.sorcerer.spellcasting.name"
+              ),
+              description: i18n.t(
+                "character_creation.classes.sorcerer.spellcasting.description"
+              ),
+              descriptionList: i18n.t(
+                "character_creation.classes.sorcerer.spellcasting.description_list"
+              ),
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.sorcerer.dragon_ancestor.name"
+              ),
+              advantages: [
+                i18n.t(
+                  "character_creation.classes.sorcerer.dragon_ancestor.advantage"
+                ),
+              ],
+              description: i18n.t(
+                "character_creation.classes.sorcerer.dragon_ancestor.description"
+              ),
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.sorcerer.draconic_resilience.name"
+              ),
+              armorClass: {
+                description: i18n.t(
+                  "character_creation.classes.sorcerer.draconic_resilience.armor_class"
+                ),
+              },
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.sorcerer.draconic_resilience.bonus"
+                ),
+              ],
+              description: i18n.t(
+                "character_creation.classes.sorcerer.draconic_resilience.description"
+              ),
+            },
+          ],
+        },
+        level2: {
+          proficiencyBonus: 2,
+          sorceryPoints: 2,
+          spellSlots: {
+            level1: 3,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.sorcerer.font_of_magic.name"
+              ),
+              description: i18n.t(
+                "character_creation.classes.sorcerer.font_of_magic.description"
+              ),
+              descriptionList: i18n.t(
+                "character_creation.classes.sorcerer.font_of_magic.description_list"
+              ),
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: ["level1"],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level3: {
+          proficiencyBonus: 2,
+          sorceryPoints: 3,
+          spellSlots: {
+            level1: 4,
+            level2: 2,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.sorcerer.metamagic.name_1"
+              ),
+              description: i18n.t(
+                "character_creation.classes.sorcerer.metamagic.description"
+              ),
+              descriptionList: i18n.t(
+                "character_creation.classes.sorcerer.metamagic.description_list"
+              ),
+              descriptionAfter: i18n.t(
+                "character_creation.classes.sorcerer.metamagic.description_after"
+              ),
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: ["level1", "level2"],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level4: {
+          proficiencyBonus: 2,
+          sorceryPoints: 4,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_1"
+              ),
+              abilityScore: 2,
+            },
+          ],
+          bonuses: {
+            cantrips: {
+              amount: 1,
+              selected: [],
+            },
+            spells: {
+              choices: ["level1", "level2"],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level5: {
+          proficiencyBonus: 3,
+          sorceryPoints: 5,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 2,
+          },
+          bonuses: {
+            spells: {
+              choices: ["level1", "level2", "level3"],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level6: {
+          proficiencyBonus: 3,
+          sorceryPoints: 6,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.sorcerer.elemental_affinity.name"
+              ),
+              description: i18n.t(
+                "character_creation.classes.sorcerer.elemental_affinity.description"
+              ),
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: ["level1", "level2", "level3"],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level7: {
+          proficiencyBonus: 3,
+          sorceryPoints: 7,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 1,
+          },
+          bonuses: {
+            spells: {
+              choices: ["level1", "level2", "level3", "level4"],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level8: {
+          proficiencyBonus: 3,
+          sorceryPoints: 8,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 2,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_2"
+              ),
+              abilityScore: 2,
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: ["level1", "level2", "level3", "level4"],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level9: {
+          proficiencyBonus: 4,
+          sorceryPoints: 9,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 1,
+          },
+          bonuses: {
+            spells: {
+              choices: ["level1", "level2", "level3", "level4", "level5"],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level10: {
+          proficiencyBonus: 4,
+          sorceryPoints: 10,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.sorcerer.metamagic.name_2"
+              ),
+              bonuses: [
+                i18n.t("character_creation.classes.sorcerer.metamagic.bonus"),
+              ],
+            },
+          ],
+          bonuses: {
+            cantrips: {
+              amount: 1,
+              selected: [],
+            },
+            spells: {
+              choices: ["level1", "level2", "level3", "level4", "level5"],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level11: {
+          proficiencyBonus: 4,
+          sorceryPoints: 11,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+            level6: 1,
+          },
+          bonuses: {
+            spells: {
+              choices: [
+                "level1",
+                "level2",
+                "level3",
+                "level4",
+                "level5",
+                "level6",
+              ],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level12: {
+          proficiencyBonus: 4,
+          sorceryPoints: 12,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+            level6: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_3"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level13: {
+          proficiencyBonus: 5,
+          sorceryPoints: 13,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+            level6: 1,
+            level7: 1,
+          },
+          bonuses: {
+            spells: {
+              choices: [
+                "level1",
+                "level2",
+                "level3",
+                "level4",
+                "level5",
+                "level6",
+                "level7",
+              ],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level14: {
+          proficiencyBonus: 5,
+          sorceryPoints: 14,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+            level6: 1,
+            level7: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.sorcerer.dragon_wings.name"
+              ),
+              activationTime: `1 ${i18n.t("general_labels.bonus_action")}`,
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.sorcerer.dragon_wings.bonus"
+                ),
+              ],
+              description: i18n.t(
+                "character_creation.classes.sorcerer.dragon_wings.description"
+              ),
+            },
+          ],
+        },
+        level15: {
+          proficiencyBonus: 5,
+          sorceryPoints: 15,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+            level6: 1,
+            level7: 1,
+            level8: 1,
+          },
+          bonuses: {
+            spells: {
+              choices: [
+                "level1",
+                "level2",
+                "level3",
+                "level4",
+                "level5",
+                "level6",
+                "level7",
+                "level8",
+              ],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level16: {
+          proficiencyBonus: 5,
+          sorceryPoints: 16,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+            level6: 1,
+            level7: 1,
+            level8: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_4"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level17: {
+          proficiencyBonus: 6,
+          sorceryPoints: 17,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+            level6: 1,
+            level7: 1,
+            level8: 1,
+            level9: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.sorcerer.metamagic.name_3"
+              ),
+              bonuses: [
+                i18n.t("character_creation.classes.sorcerer.metamagic.bonus"),
+              ],
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: [
+                "level1",
+                "level2",
+                "level3",
+                "level4",
+                "level5",
+                "level6",
+                "level7",
+                "level8",
+                "level9",
+              ],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level18: {
+          proficiencyBonus: 6,
+          sorceryPoints: 18,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 3,
+            level6: 1,
+            level7: 1,
+            level8: 1,
+            level9: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.sorcerer.draconic_presence.name"
+              ),
+              activationTime: `1 ${i18n.t("general_labels.action")}`,
+              sorceryPointsNeeded: 5,
+              range: `12 ${i18n.t("general_labels.squares")}`,
+              duration: `1 ${i18n.t("spells.durations.minute")}`,
+              description: i18n.t(
+                "character_creation.classes.sorcerer.draconic_presence.description"
+              ),
+            },
+          ],
+        },
+        level19: {
+          proficiencyBonus: 6,
+          sorceryPoints: 19,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 3,
+            level6: 2,
+            level7: 1,
+            level8: 1,
+            level9: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_5"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level20: {
+          proficiencyBonus: 6,
+          sorceryPoints: 20,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 3,
+            level6: 2,
+            level7: 2,
+            level8: 1,
+            level9: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.sorcerer.sorcerous_restoration.name"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.sorcerer.sorcerous_restoration.bonus"
+                ),
+              ],
+            },
+          ],
+        },
+      },
+    },
+    bonuses: {
+      skills: {
+        choices: [
+          i18n.t("skills.arcana"),
+          i18n.t("skills.deception"),
+          i18n.t("skills.insight"),
+          i18n.t("skills.intimidation"),
+          i18n.t("skills.persuasion"),
+          i18n.t("skills.religion"),
+        ],
+        amount: 2,
+        selected: [],
+      },
+      dragonAncestors: {
+        choices: [
+          {
+            dragon: i18n.t(
+              "character_creation.classes.sorcerer.dragon_ancestor.dragons.black.name"
+            ),
+            damageType: i18n.t(
+              "character_creation.classes.sorcerer.dragon_ancestor.dragons.black.damage_type"
+            ),
+          },
+          {
+            dragon: i18n.t(
+              "character_creation.classes.sorcerer.dragon_ancestor.dragons.blue.name"
+            ),
+            damageType: i18n.t(
+              "character_creation.classes.sorcerer.dragon_ancestor.dragons.blue.damage_type"
+            ),
+          },
+          {
+            dragon: i18n.t(
+              "character_creation.classes.sorcerer.dragon_ancestor.dragons.brass.name"
+            ),
+            damageType: i18n.t(
+              "character_creation.classes.sorcerer.dragon_ancestor.dragons.brass.damage_type"
+            ),
+          },
+          {
+            dragon: i18n.t(
+              "character_creation.classes.sorcerer.dragon_ancestor.dragons.bronze.name"
+            ),
+            damageType: i18n.t(
+              "character_creation.classes.sorcerer.dragon_ancestor.dragons.bronze.damage_type"
+            ),
+          },
+          {
+            dragon: i18n.t(
+              "character_creation.classes.sorcerer.dragon_ancestor.dragons.copper.name"
+            ),
+            damageType: i18n.t(
+              "character_creation.classes.sorcerer.dragon_ancestor.dragons.copper.damage_type"
+            ),
+          },
+          {
+            dragon: i18n.t(
+              "character_creation.classes.sorcerer.dragon_ancestor.dragons.gold.name"
+            ),
+            damageType: i18n.t(
+              "character_creation.classes.sorcerer.dragon_ancestor.dragons.gold.damage_type"
+            ),
+          },
+          {
+            dragon: i18n.t(
+              "character_creation.classes.sorcerer.dragon_ancestor.dragons.green.name"
+            ),
+            damageType: i18n.t(
+              "character_creation.classes.sorcerer.dragon_ancestor.dragons.green.damage_type"
+            ),
+          },
+          {
+            dragon: i18n.t(
+              "character_creation.classes.sorcerer.dragon_ancestor.dragons.silver.name"
+            ),
+            damageType: i18n.t(
+              "character_creation.classes.sorcerer.dragon_ancestor.dragons.silver.damage_type"
+            ),
+          },
+          {
+            dragon: i18n.t(
+              "character_creation.classes.sorcerer.dragon_ancestor.dragons.white.name"
+            ),
+            damageType: i18n.t(
+              "character_creation.classes.sorcerer.dragon_ancestor.dragons.white.damage_type"
+            ),
+          },
+        ],
+        amount: 1,
+        selected: [],
+      },
+      equipment: {
+        choices: [
+          {
+            choices: [
+              [i18n.t("character_creation.classes.sorcerer.light_crossbow")],
+              ["simple_weapons"],
+            ],
+            amount: 1,
+            selected: [],
+          },
+          {
+            choices: [
+              [
+                i18n.t("character_creation.classes.sorcerer.arcane_focus"),
+                i18n.t("character_creation.classes.sorcerer.component_pouch"),
+              ],
+            ],
+            amount: 1,
+            selected: [],
+          },
+          {
+            choices: [
+              [{ pack: "dungeoneers_pack" }, { pack: "explorers_pack" }],
+            ],
+            amount: 1,
+            selected: [],
+          },
+        ],
+      },
+      cantrips: {
+        amount: 4,
+        selected: [],
+      },
+      level1Spells: {
+        amount: 2,
+        selected: [],
+      },
+    },
+  },
 ];
 
 export default classes;

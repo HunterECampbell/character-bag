@@ -227,6 +227,48 @@
       </div>
     </div>
 
+    <div
+      class="bonus-section"
+      v-if="dragonAncestors && dragonAncestors.choices"
+    >
+      <h1 class="card-subheader">
+        {{ $t("general_labels.choose") }}
+        {{ dragonAncestors.amount }}
+        {{
+          dragonAncestors.amount === 1
+            ? $t("general_labels.dragon_ancestor")
+            : $t("general_labels.dragon_ancestors")
+        }}
+      </h1>
+      <h2 class="mini-subheader">
+        {{
+          $t("character_creation.classes.sorcerer.dragon_ancestor.subheader")
+        }}
+      </h2>
+      <div class="bonus-item-area">
+        <button
+          :id="`dragon-ancestor-bonus-${index}`"
+          class="bonus-item card"
+          :class="{
+            selected: bonuses.dragonAncestors.selected.includes(dragonAncestor),
+          }"
+          v-for="(dragonAncestor, index) in dragonAncestors.choices"
+          :key="`dragon-ancestor-bonus-${index}`"
+          :title="`${dragonAncestor.dragon} ${$t(
+            'character_creation.classes.modal.buttons.titles.dragon_ancestor'
+          )}`"
+          :disabled="
+            !bonuses.dragonAncestors.selected.includes(dragonAncestor) &&
+            bonuses.dragonAncestors.amount === 0
+          "
+          @click="updateDragonAncestorSelections(dragonAncestor)"
+        >
+          <p class="bonus-item-label-large">{{ dragonAncestor.dragon }}</p>
+          <p class="bonus-item-label">{{ dragonAncestor.damageType }}</p>
+        </button>
+      </div>
+    </div>
+
     <div class="bonus-section" v-if="skills && skills.choices">
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
@@ -950,6 +992,9 @@ export default {
 
       return filteredCantrips;
     },
+    dragonAncestors() {
+      return this.bonuses.dragonAncestors ?? [];
+    },
     enemyLanguages() {
       let choices = [];
       if (this.bonuses?.enemyLanguages) {
@@ -1064,6 +1109,7 @@ export default {
       let favoredEnemiesAreValid = false;
       let enemyLanguagesAreValid = false;
       let favoredTerrainsAreValid = false;
+      let dragonAncestorsAreValid = false;
       let skillsAreValid = false;
       let expertisesAreValid = false;
       let cantripsAreValid = false;
@@ -1106,6 +1152,13 @@ export default {
         if (this.favoredTerrains.amount === 0) favoredTerrainsAreValid = true;
       } else favoredTerrainsAreValid = true;
 
+      if (
+        this.dragonAncestors &&
+        Object.entries(this.dragonAncestors).length > 0
+      ) {
+        if (this.dragonAncestors.amount === 0) dragonAncestorsAreValid = true;
+      } else dragonAncestorsAreValid = true;
+
       if (this.skills && Object.entries(this.skills).length > 0) {
         if (this.skills.amount === 0) skillsAreValid = true;
       } else skillsAreValid = true;
@@ -1141,6 +1194,7 @@ export default {
           favoredEnemiesAreValid &&
           enemyLanguagesAreValid &&
           favoredTerrainsAreValid &&
+          dragonAncestorsAreValid &&
           skillsAreValid &&
           expertisesAreValid &&
           cantripsAreValid &&
@@ -1155,7 +1209,7 @@ export default {
       this.$emit("updateSpellModalIsOpen", false);
     },
     filterEnemyLanguages() {
-      if (this.bonuses.favoredEnemies.selected.length > 0) {
+      if (this.bonuses?.favoredEnemies?.selected.length > 0) {
         const selectedEnemy =
           this.bonuses.favoredEnemies.selected[0].toLowerCase();
         this.allowedEnemyLanguages = this.enemyLanguagesSpoken[selectedEnemy];
@@ -1188,9 +1242,11 @@ export default {
             break;
         }
       } else {
-        this.bonuses.enemyLanguages.amount = 0;
-        this.bonuses.enemyLanguages.selected = [];
-        this.allowedEnemyLanguages = [];
+        if (this.bonuses?.enemyLanguages) {
+          this.bonuses.enemyLanguages.amount = 0;
+          this.bonuses.enemyLanguages.selected = [];
+          this.allowedEnemyLanguages = [];
+        }
       }
     },
     getAvailableItems(itemList, choiceGroups) {
@@ -1244,6 +1300,19 @@ export default {
       this.displayedSpellData = spell;
       this.showSpellData = true;
       this.$emit("updateSpellModalIsOpen", true);
+    },
+    updateDragonAncestorSelections(dragonAncestor) {
+      if (this.bonuses.dragonAncestors.selected.includes(dragonAncestor)) {
+        this.bonuses.dragonAncestors.selected.splice(
+          this.bonuses.dragonAncestors.selected.indexOf(dragonAncestor),
+          1
+        );
+        this.bonuses.dragonAncestors.amount++;
+      } else {
+        this.bonuses.dragonAncestors.selected.push(dragonAncestor);
+        this.bonuses.dragonAncestors.amount--;
+      }
+      this.checkIsValid();
     },
     updateEnemyLanguageSelections(enemyLanguage) {
       if (this.bonuses.enemyLanguages.selected.includes(enemyLanguage)) {

@@ -145,6 +145,27 @@
             </p>
           </div>
 
+          <div class="feature-data card" v-if="feature.sorceryPointsNeeded">
+            <p class="feature-data-title">
+              {{
+                $t("character_creation.classes.sorcerer.sorcery_points_needed")
+              }}
+            </p>
+            <p
+              class="feature-data-value-number"
+              :class="{
+                'feature-data-description':
+                  feature.sorceryPointsNeeded.description,
+              }"
+            >
+              {{
+                feature.sorceryPointsNeeded.description
+                  ? feature.sorceryPointsNeeded.description
+                  : feature.sorceryPointsNeeded
+              }}
+            </p>
+          </div>
+
           <div class="feature-data card" v-if="feature.damage">
             <p class="feature-data-title">
               {{ $t("spells.damage") }}

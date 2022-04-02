@@ -196,7 +196,9 @@
             "favored_enemy": "Favored Enemy Button",
             "enemy_languages": "Favored Enemy Language Button",
             "favored_terrain": "Favored Terrain Button",
+            "dragon_ancestor": "Ancestor Button",
             "skill_bonus": "Skill Bonus Button",
+            "expertise_bonus": "Expertise Button",
             "cantrip_bonus": "Cantrip Button",
             "level_1_spell_bonus": "Level 1 Spell Button"
           }
@@ -1576,6 +1578,225 @@
           "bonus_1": "If your attack misses a target within range, you can turn the miss into a hit",
           "bonus_2": "If you fail an ability check, you can treat the roll as a 20"
         }
+      },
+      "sorcerer": {
+        "sorcery_points_needed": "Sorcery Points Needed",
+        "light_crossbow": "Light Crossbow with 20 Bolts",
+        "component_pouch": "Component Pouch",
+        "arcane_focus": "Arcane Focus",
+        "spell_save_dc": "your Charisma Modifier",
+        "spell_attack_modifier": "your Charisma Modifier",
+        "spellcasting": {
+          "name": "Spellcasting",
+          "description": {
+            "value_1": "An event in your past, or in the life of a parent or ancestor, left an indelible mark on you, infusing you with arcane magic. This font of magic, whatever its origin, fuels your spells.",
+            "value_2": "Charisma is your spellcasting ability for your sorcerer spells, since the power of your magic relies on your ability to project your will into the world. You use your Charisma whenever a spell refers to your spellcasting ability. In addition, you use your Charisma modifier when setting the saving throw DC for a sorcerer spell you cast and when making an attack roll with one."
+          },
+          "description_list": {
+            "value_1": {
+              "bold": "Spell Save DC",
+              "values": {
+                "value_1": ": 8 + your Proficiency Bonus + your Charisma Modifier"
+              }
+            },
+            "value_2": {
+              "bold": "Spell Attack Modifier",
+              "values": {
+                "value_1": ": Your Proficiency Bonus + your Charisma Modifier"
+              }
+            }
+          }
+        },
+        "dragon_ancestor": {
+          "subheader": "The damage type associated with the dragon ancestor you choose is used by features you gain later.",
+          "name": "Dragon Ancestor",
+          "advantage": "2x Charisma checks when interacting with dragons",
+          "description": {
+            "value_1": "You choose 1 type of dragon as your ancestor (Chosen above). The damage type associated with each dragon is used by features you gain later.",
+            "value_2": "You can speak, read, and write Draconic. Additionally, whenever you make a Charisma check when interacting with dragons, your proficiency bonus is doubled if it applies to the check."
+          },
+          "dragons": {
+            "black": {
+              "name": "Black Dragon",
+              "damage_type": "Acid Damage"
+            },
+            "blue": {
+              "name": "Blue Dragon",
+              "damage_type": "Lightning Damage"
+            },
+            "brass": {
+              "name": "Brass Dragon",
+              "damage_type": "Fire Damage"
+            },
+            "bronze": {
+              "name": "Bronze Dragon",
+              "damage_type": "Lightning Damage"
+            },
+            "copper": {
+              "name": "Copper Dragon",
+              "damage_type": "Acid Damage"
+            },
+            "gold": {
+              "name": "Gold Dragon",
+              "damage_type": "Fire Damage"
+            },
+            "green": {
+              "name": "Green Dragon",
+              "damage_type": "Poison Damage"
+            },
+            "red": {
+              "name": "Red Dragon",
+              "damage_type": "Fire Damage"
+            },
+            "silver": {
+              "name": "Silver Dragon",
+              "damage_type": "Cold Damage"
+            },
+            "white": {
+              "name": "White Dragon",
+              "damage_type": "Cold Damage"
+            }
+          }
+        },
+        "draconic_resilience": {
+          "name": "Draconic Resilience",
+          "armor_class": "13 + your Dexterity modifier",
+          "bonus": "+1 Max HP per level",
+          "description": {
+            "value_1": "As magic flows through your body, it causes physical traits of your dragon ancestors to emerge. Your hit point maximum increases by 1 and increases by 1 again whenever you gain a level in this class.",
+            "value_2": "Additionally, parts of your skin are covered by a thin sheen of dragon-like scales. When you aren’t wearing armor, your AC equals 13 + your Dexterity modifier."
+          }
+        },
+        "font_of_magic": {
+          "name": "Font of Magic",
+          "description": {
+            "value_1": "You tap into a deep wellspring of magic within yourself. This wellspring is represented by Sorcery Points, which allow you to create a variety of magical effects.",
+            "value_2": "You have 2 Sorcery Points, and you gain 1 per level. You can never have more sorcery points than shown for your level. You regain all spent sorcery points when you finish a long rest.",
+            "value_3": "You can use your sorcery points to gain additional spell slots, or sacrifice spell slots to gain additional sorcery points. You learn other ways to use your sorcery points as you reach higher levels.",
+            "value_4": "You can transform unexpended sorcery points into 1 spell slot as a bonus action on your turn. The Creating Spell Slots list shows the cost of creating a spell slot of a given level. You can create spell slots no higher than 5th level spell slots. Any spell slot you create with this feature vanishes when you finish a long rest.",
+            "value_5": "Creating Spell Slots:"
+          },
+          "description_list": {
+            "value_1": {
+              "bold": "1st Level Spell Slot",
+              "values": {
+                "value_1": ": 2 Sorcery Points"
+              }
+            },
+            "value_2": {
+              "bold": "2nd Level Spell Slot",
+              "values": {
+                "value_1": ": 3 Sorcery Points"
+              }
+            },
+            "value_3": {
+              "bold": "3rd Level Spell Slot",
+              "values": {
+                "value_1": ": 5 Sorcery Points"
+              }
+            },
+            "value_4": {
+              "bold": "4th Level Spell Slot",
+              "values": {
+                "value_1": ": 6 Sorcery Points"
+              }
+            },
+            "value_5": {
+              "bold": "5th Level Spell Slot",
+              "values": {
+                "value_1": ": 7 Sorcery Points"
+              }
+            }
+          }
+        },
+        "metamagic": {
+          "name_1": "Metamagic 1",
+          "name_2": "Metamagic 2",
+          "name_3": "Metamagic 3",
+          "bonus": "Choose 1 additional Metamagic option",
+          "description": {
+            "value_1": "You gain the ability to twist your spells to suit your needs.",
+            "value_2": "You gain 2 of the following Metamagic options of your choice:"
+          },
+          "description_list": {
+            "value_1": {
+              "bold": "Careful Spell",
+              "values": {
+                "value_1": ": When you cast a spell that forces other creatures to make a saving throw, you can protect some of those creatures from the spell’s full force. To do so, you spend 1 Sorcery Point and choose a number of those creatures up to your Charisma modifier (minimum of 1 creature). A chosen creature automatically succeeds on its saving throw against the spell."
+              }
+            },
+            "value_2": {
+              "bold": "Distant Spell",
+              "values": {
+                "value_1": ": When you cast a spell that has a range of 1 square or greater, you can spend 1 Sorcery Point to double the range of the spell. When you cast a spell that has a range of touch, you can spend 1 Sorcery Point to make the range of the spell 6 squares."
+              }
+            },
+            "value_3": {
+              "bold": "Empowered Spell",
+              "values": {
+                "value_1": ": When you roll damage for a spell, you can spend 1 Sorcery Point to reroll a number of the damage dice up to your Charisma modifier (minimum of 1). You must use the new rolls. You can use Empowered Spell even if you have already used a different Metamagic option during the casting of the spell."
+              }
+            },
+            "value_4": {
+              "bold": "Extended Spell",
+              "values": {
+                "value_1": ": When you cast a spell that has a duration of 1 minute or longer, you can spend 1 Sorcery Point to double its duration, to a maximum duration of 24 hours."
+              }
+            },
+            "value_5": {
+              "bold": "Heightened Spell",
+              "values": {
+                "value_1": ": When you cast a spell that forces a creature to make a saving throw to resist its effects, you can spend 3 Sorcery Points to give 1 target of the spell disadvantage on its first saving throw made against the spell."
+              }
+            },
+            "value_6": {
+              "bold": "Quickened Spell",
+              "values": {
+                "value_1": ": When you cast a spell that has a casting time of 1 action, you can spend 2 Sorcery Points to change the casting time to 1 bonus action for this casting."
+              }
+            },
+            "value_7": {
+              "bold": "Subtle Spell",
+              "values": {
+                "value_1": ": When you cast a spell, you can spend 1 Sorcery Point to cast it without any hand movement or verbal components."
+              }
+            },
+            "value_8": {
+              "bold": "Twinned Spell",
+              "values": {
+                "value_1": ": When you cast a spell that targets only 1 creature and doesn’t have a range of self, you can spend a number of Sorcery Points equal to the spell’s level to target a 2nd creature in range with the same spell (1 Sorcery Point if the spell is a Cantrip). To be eligible, a spell must be incapable of targeting more than 1 creature at the spell’s current level. For example, the spells Magic Missile and Scorching Ray aren’t eligible, but the spells Ray of Frost and Chromatic Orb are."
+              }
+            }
+          },
+          "description_after": {
+            "value_1": "You gain another 1 additional Metamagic option at 10th and 17th level."
+          }
+        },
+        "elemental_affinity": {
+          "name": "Elemental Affinity",
+          "description": {
+            "value_1": "When you cast a spell that deals damage of the type associated with your draconic ancestry, you can add your Charisma modifier to 1 damage roll of that spell. At the same time, you can spend 1 Sorcery Point to gain resistance to that damage type for 1 hour."
+          }
+        },
+        "dragon_wings": {
+          "name": "Dragon Wings",
+          "bonus": "Gain a flying speed equal to your current speed",
+          "description": {
+            "value_1": "You gain the ability to sprout a pair of dragon wings from your back, gaining a flying speed equal to your current speed. You can create these wings as a bonus action on your turn. They last until you dismiss them as a bonus action on your turn.",
+            "value_2": "You can’t manifest your wings while wearing armor unless the armor is made to accommodate them, and clothing not made to accommodate your wings might be destroyed when you manifest them."
+          }
+        },
+        "draconic_presence": {
+          "name": "Draconic Presence",
+          "description": {
+            "value_1": "You can channel the dread presence of your dragon ancestor, causing those around you to become awestruck or frightened.",
+            "value_2": "As an action, you can spend 5 Sorcery Points to draw on this power and exude an aura of awe or fear (your choice) to a distance of 12 squares. For 1 minute or until you lose your concentration (as if you were casting a concentration spell), each hostile creature that starts its turn in this aura must succeed on a Wisdom saving throw or be charmed (if you chose awe) or frightened (if you chose fear) until the aura ends. A creature that succeeds on this saving throw is immune to your aura for 24 hours."
+          }
+        },
+        "sorcerous_restoration": {
+          "name": "Sorcerous Restoration",
+          "bonus": "You regain 4 expended Sorcery Points whenever you finish a short rest."
+        }
       }
     }
   },
@@ -1809,6 +2030,8 @@
     "choose": "Choose",
     "current_hp": "Current HP",
     "disadvantages": "Disadvantages",
+    "dragon_ancestor": "Dragon Ancestor",
+    "dragon_ancestors": "Dragon Ancestors",
     "each_target": "Each target",
     "effects_you_can_see": "For effects you can see",
     "end_of_your_next_turn": "End of your next turn",
