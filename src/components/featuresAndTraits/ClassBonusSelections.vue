@@ -258,6 +258,44 @@
       </div>
     </div>
 
+    <div class="bonus-section" v-if="expertises && expertises.choices">
+      <h1 class="card-subheader">
+        {{ $t("general_labels.choose") }}
+        {{ expertises.amount }}
+        {{
+          expertises.amount === 1
+            ? $t("general_labels.expertise")
+            : $t("general_labels.expertises")
+        }}
+      </h1>
+      <h2 class="mini-subheader">
+        {{ $t("character_creation.classes.rogue.expertise.subheader_1") }}
+      </h2>
+      <h2 class="mini-subheader">
+        {{ $t("character_creation.classes.rogue.expertise.subheader_2") }}
+      </h2>
+      <div class="bonus-item-area">
+        <button
+          :id="`expertise-bonus-${index}`"
+          class="bonus-item card"
+          :class="{ selected: bonuses.expertises.selected.includes(expertise) }"
+          v-for="(expertise, index) in expertises.choices"
+          :key="`expertise-bonus-${index}`"
+          :title="`${expertise} ${$t(
+            'character_creation.classes.modal.buttons.titles.expertise_bonus'
+          )}`"
+          :disabled="
+            (!bonuses.expertises.selected.includes(expertise) &&
+              bonuses.expertises.amount === 0) ||
+            (!bonuses.skills.selected.includes(expertise) && index !== 0)
+          "
+          @click="updateExpertiseSelections(expertise)"
+        >
+          <p class="bonus-item-label">{{ expertise }}</p>
+        </button>
+      </div>
+    </div>
+
     <div class="bonus-section" v-if="cantrips && cantrips.choices">
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
@@ -926,6 +964,9 @@ export default {
     equipment() {
       return this.bonuses.equipment ?? [];
     },
+    expertises() {
+      return this.bonuses.expertises ?? [];
+    },
     favoredEnemies() {
       let choices = [];
       if (this.bonuses?.favoredEnemies) {
@@ -1024,6 +1065,7 @@ export default {
       let enemyLanguagesAreValid = false;
       let favoredTerrainsAreValid = false;
       let skillsAreValid = false;
+      let expertisesAreValid = false;
       let cantripsAreValid = false;
       let level1SpellsAreValid = false;
       let toolsAreValid = false;
@@ -1068,6 +1110,10 @@ export default {
         if (this.skills.amount === 0) skillsAreValid = true;
       } else skillsAreValid = true;
 
+      if (this.expertises && Object.entries(this.expertises).length > 0) {
+        if (this.expertises.amount === 0) expertisesAreValid = true;
+      } else expertisesAreValid = true;
+
       if (this.cantrips && Object.entries(this.cantrips).length > 0) {
         if (this.cantrips.amount === 0) cantripsAreValid = true;
       } else cantripsAreValid = true;
@@ -1096,6 +1142,7 @@ export default {
           enemyLanguagesAreValid &&
           favoredTerrainsAreValid &&
           skillsAreValid &&
+          expertisesAreValid &&
           cantripsAreValid &&
           level1SpellsAreValid &&
           toolsAreValid &&
@@ -1230,6 +1277,19 @@ export default {
       }
       this.checkIsValid();
     },
+    updateExpertiseSelections(expertise) {
+      if (this.bonuses.expertises.selected.includes(expertise)) {
+        this.bonuses.expertises.selected.splice(
+          this.bonuses.expertises.selected.indexOf(expertise),
+          1
+        );
+        this.bonuses.expertises.amount++;
+      } else {
+        this.bonuses.expertises.selected.push(expertise);
+        this.bonuses.expertises.amount--;
+      }
+      this.checkIsValid();
+    },
     updateFavoredEnemySelections(favoredEnemy) {
       if (this.bonuses.favoredEnemies.selected.includes(favoredEnemy)) {
         this.bonuses.favoredEnemies.selected.splice(
@@ -1290,6 +1350,14 @@ export default {
           1
         );
         this.bonuses.skills.amount++;
+
+        if (this.bonuses.expertises?.selected.includes(skill)) {
+          this.bonuses.expertises.selected.splice(
+            this.bonuses.expertises.selected.indexOf(skill),
+            1
+          );
+          this.bonuses.expertises.amount++;
+        }
       } else {
         this.bonuses.skills.selected.push(skill);
         this.bonuses.skills.amount--;

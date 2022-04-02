@@ -1467,7 +1467,115 @@
       },
       "rogue": {
         "daggers": "2 Daggers",
-        "shortbow_and_arrows": "A shortbow and quiver of 20 arrows"
+        "shortbow_and_arrows": "A shortbow and quiver of 20 arrows",
+        "expertise": {
+          "subheader_1": "Your proficiency bonus is doubled for your selected expertises.",
+          "subheader_2": "Only those items you have proficiency in and haven't selected will be active.",
+          "name_1": "Expertise 1",
+          "name_2": "Expertise 2",
+          "description_1": {
+            "value_1": "Your proficiency bonus is doubled for any ability check you make that uses either of the chosen proficiencies (Chosen above).",
+            "value_2": "At 6th level, you can choose 2 more of your proficiencies (in skills or with thieves’ tools) to gain this benefit."
+          },
+          "description_2": {
+            "value_1": "Choose 2 more of your proficiencies (in skills or with thieves’ tools) to gain a 2x proficiency bonus."
+          }
+        },
+        "sneak_attack": {
+          "name_1": "Sneak Attack 1",
+          "name_2": "Sneak Attack 2",
+          "name_3": "Sneak Attack 3",
+          "name_4": "Sneak Attack 4",
+          "name_5": "Sneak Attack 5",
+          "name_6": "Sneak Attack 6",
+          "name_7": "Sneak Attack 7",
+          "name_8": "Sneak Attack 8",
+          "name_9": "Sneak Attack 9",
+          "name_10": "Sneak Attack 10",
+          "damage_1": "+1d6",
+          "damage_2": "+2d6",
+          "damage_3": "+3d6",
+          "damage_4": "+4d6",
+          "damage_5": "+5d6",
+          "damage_6": "+6d6",
+          "damage_7": "+7d6",
+          "damage_8": "+8d6",
+          "damage_9": "+9d6",
+          "damage_10": "+10d6",
+          "description": {
+            "value_1": "You know how to strike subtly and exploit a foe’s distraction. Once per turn, you can deal an extra 1d6 damage to 1 creature you hit with an attack if you have advantage on the attack roll.",
+            "value_2": "Your attack must use a finesse or a ranged weapon.",
+            "value_3": "You don’t need advantage on the attack roll if another enemy of the target is within 1 square of it, that enemy isn’t incapacitated, and you don’t have disadvantage on the attack roll.",
+            "value_4": "The amount of the extra damage increases as you gain levels in this class."
+          }
+        },
+        "thieves_cant": {
+          "name": "Thieves' Cant",
+          "description": {
+            "value_1": "During your rogue training you learned Thieves’ Cant, a secret mix of dialect, jargon, and code that allows you to hide messages in seemingly normal conversation. Only another creature that knows Thieves’ Cant understands such messages. It takes 4x longer to convey such a message than it does to speak the same idea plainly.",
+            "value_2": "In addition, you understand a set of secret signs and symbols used to convey short, simple messages, such as whether an area is dangerous or the territory of a thieves’ guild, whether loot is nearby, or whether the people in an area are easy marks or will provide a safe house for thieves on the run."
+          }
+        },
+        "cunning_action": {
+          "name": "Cunning Action"
+        },
+        "fast_hands": {
+          "name": "Fast Hands",
+          "description": {
+            "value_1": "You can use the bonus action granted by your Cunning Action to make a Dexterity (Sleight of Hand) check, use your thieves’ tools to disarm a trap or open a lock, or take the Use an Object action."
+          }
+        },
+        "uncanny_dodge": {
+          "name": "Uncanny Dodge",
+          "bonus": "Take 1/2 Damage"
+        },
+        "evasion": {
+          "name": "Evasion",
+          "description": {
+            "value_1": "You can nimbly dodge out of the way of certain area effects, such as a Red Dragon’s Fiery Breath or an Ice Storm spell.",
+            "value_2": "When you are subjected to an effect that allows you to make a Dexterity saving throw to take only 1/2 damage, you instead take no damage if you succeed on the saving throw, and only 1/2 damage if you fail."
+          }
+        },
+        "supreme_sneak": {
+          "name": "Supreme Sneak",
+          "advantage": "Dexterity (Stealth) checks if you move no more than 1/2 your speed on the same turn."
+        },
+        "reliable_talent": {
+          "name": "Reliable Talent",
+          "bonus": "Proficiency ability checks of 9 or lower act as a 10 instead",
+          "description": {
+            "value_1": "You have refined your chosen skills until they approach perfection. Whenever you make an ability check that lets you add your proficiency bonus, you can treat a d20 roll of 9 or lower as a 10."
+          }
+        },
+        "use_magic_device": {
+          "name": "Use Magic Device",
+          "bonus": "You ignore all class, race, and level requirements on the use of magic items."
+        },
+        "blindsense": {
+          "name": "Blindsense",
+          "bonus": "If you are able to hear, you are aware of the location of any hidden or invisible creature within 2 squares of you."
+        },
+        "slippery_mind": {
+          "name": "Slippery Mind",
+          "bonus": "You gain proficiency in Wisdom saving throws."
+        },
+        "thiefs_reflexes": {
+          "name": "Thief's Reflexes",
+          "description": {
+            "value_1": "You have become adept at laying ambushes and quickly escaping danger. You can take 2 turns during the 1st round of any combat. You take your 1st turn at your normal initiative and your 2nd turn at your initiative minus 10.",
+            "value_2": "You can’t use this feature when you are surprised."
+          }
+        },
+        "elusive": {
+          "name": "Elusive",
+          "bonus": "No attack roll has advantage against you while you aren’t incapacitated."
+        },
+        "stroke_of_luck": {
+          "name": "Stroke of Luck",
+          "uses": "Once per rest",
+          "bonus_1": "If your attack misses a target within range, you can turn the miss into a hit",
+          "bonus_2": "If you fail an ability check, you can treat the roll as a 20"
+        }
       }
     }
   },
@@ -1550,6 +1658,25 @@
       "onyx": "Onyx",
       "obsidian": "Obsidian"
     }
+  },
+
+  "actions": {
+    "attack": "Attack",
+    "cast_a_spell": "Cast a Spell",
+    "dash": "Dash",
+    "disengage": "Disengage",
+    "dodge": "Dodge",
+    "escape": "Escape",
+    "grapple": "Grapple",
+    "help": "Help",
+    "hide": "Hide",
+    "improvise": "Improvise",
+    "ready": "Ready",
+    "search": "Search",
+    "shove": "Shove",
+    "use_class_feature": "Use Class Feature",
+    "use_object": "Use Object",
+    "use_shield": "Use Shield"
   },
 
   "armors": {
@@ -1691,6 +1818,8 @@
     "equipment_item": "Equipment Item",
     "equipment_items": "Equipment Items",
     "exhaustion_level": "Exhaustion Level",
+    "expertise": "Expertise",
+    "expertises": "Expertises",
     "favored_enemy": "Favored Enemy",
     "favored_enemies": "Favored Enemies",
     "favored_terrain": "Favored Terrain",
@@ -1789,6 +1918,7 @@
     "infernal": "Infernal",
     "primordial": "Primordial",
     "sylvan": "Sylvan",
+    "thieves_cant": "Thieves' Cant",
     "undercommon": "Undercommon"
   },
 
@@ -6451,6 +6581,6 @@
     "musical_instrument": "Musical Instrument",
     "navigator_tools": "Navigator Tools",
     "poisoners_kit": "Poisoners Kit",
-    "thieving_tools": "Thieving Tools"
+    "thieves_tools": "Thieves' Tools"
   }
 }

@@ -4945,31 +4945,371 @@ const classes = [
         i18n.t("proficiencies.rapiers"),
         i18n.t("proficiencies.shortswords"),
       ],
+      tools: [i18n.t("tool_kits.thieves_tools")],
       equipment: [
         i18n.t("armors.leather"),
         i18n.t("character_creation.classes.rogue.daggers"),
-        i18n.t("tool_kits.thieving_tools"),
+        i18n.t("tool_kits.thieves_tools"),
       ],
+      languages: [i18n.t("languages.thieves_cant")],
       levels: {
         level1: {
           proficiencyBonus: 2,
           features: [
-            // {
-            //   name: i18n.t(
-            //     "character_creation.classes.ranger.favored_enemy.name_1"
-            //   ),
-            //   advantages: [
-            //     i18n.t(
-            //       "character_creation.classes.ranger.favored_enemy.advantage_1"
-            //     ),
-            //     i18n.t(
-            //       "character_creation.classes.ranger.favored_enemy.advantage_2"
-            //     ),
-            //   ],
-            //   description: i18n.t(
-            //     "character_creation.classes.ranger.favored_enemy.description"
-            //   ),
-            // },
+            {
+              name: i18n.t("character_creation.classes.rogue.expertise.name_1"),
+              description: i18n.t(
+                "character_creation.classes.rogue.expertise.description_1"
+              ),
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.rogue.sneak_attack.name_1"
+              ),
+              activationTime: `1 ${i18n.t("spells.durations.turn")}`,
+              damage: i18n.t(
+                "character_creation.classes.rogue.sneak_attack.damage_1"
+              ),
+              description: i18n.t(
+                "character_creation.classes.rogue.sneak_attack.description"
+              ),
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.rogue.thieves_cant.name"
+              ),
+              description: i18n.t(
+                "character_creation.classes.rogue.thieves_cant.description"
+              ),
+            },
+          ],
+        },
+        level2: {
+          proficiencyBonus: 2,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.rogue.cunning_action.name"
+              ),
+              activationTime: `1 ${i18n.t("general_labels.bonus_action")}`,
+              bonuses: [
+                i18n.t("actions.dash"),
+                i18n.t("actions.disengage"),
+                i18n.t("actions.hide"),
+              ],
+            },
+          ],
+        },
+        level3: {
+          proficiencyBonus: 2,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.rogue.sneak_attack.name_2"
+              ),
+              activationTime: `1 ${i18n.t("spells.durations.turn")}`,
+              damage: i18n.t(
+                "character_creation.classes.rogue.sneak_attack.damage_2"
+              ),
+            },
+            {
+              name: i18n.t("character_creation.classes.rogue.fast_hands.name"),
+              activationTime: `1 ${i18n.t("general_labels.bonus_action")}`,
+              description: i18n.t(
+                "character_creation.classes.rogue.fast_hands.description"
+              ),
+            },
+          ],
+        },
+        level4: {
+          proficiencyBonus: 2,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_1"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level5: {
+          proficiencyBonus: 3,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.rogue.sneak_attack.name_3"
+              ),
+              activationTime: `1 ${i18n.t("spells.durations.turn")}`,
+              damage: i18n.t(
+                "character_creation.classes.rogue.sneak_attack.damage_3"
+              ),
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.rogue.uncanny_dodge.name"
+              ),
+              activationTime: `1 ${i18n.t("general_labels.reaction")}`,
+              bonuses: [
+                i18n.t("character_creation.classes.rogue.uncanny_dodge.bonus"),
+              ],
+            },
+          ],
+        },
+        level6: {
+          proficiencyBonus: 3,
+          features: [
+            {
+              name: i18n.t("character_creation.classes.rogue.expertise.name_2"),
+              description: i18n.t(
+                "character_creation.classes.rogue.expertise.description_2"
+              ),
+            },
+          ],
+        },
+        level7: {
+          proficiencyBonus: 3,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.rogue.sneak_attack.name_4"
+              ),
+              activationTime: `1 ${i18n.t("spells.durations.turn")}`,
+              damage: i18n.t(
+                "character_creation.classes.rogue.sneak_attack.damage_4"
+              ),
+            },
+            {
+              name: i18n.t("character_creation.classes.rogue.evasion.name"),
+              description: i18n.t(
+                "character_creation.classes.rogue.evasion.description"
+              ),
+            },
+          ],
+        },
+        level8: {
+          proficiencyBonus: 3,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_2"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level9: {
+          proficiencyBonus: 4,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.rogue.sneak_attack.name_5"
+              ),
+              activationTime: `1 ${i18n.t("spells.durations.turn")}`,
+              damage: i18n.t(
+                "character_creation.classes.rogue.sneak_attack.damage_5"
+              ),
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.rogue.supreme_sneak.name"
+              ),
+              advantages: [
+                i18n.t(
+                  "character_creation.classes.rogue.supreme_sneak.advantage"
+                ),
+              ],
+            },
+          ],
+        },
+        level10: {
+          proficiencyBonus: 4,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_3"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level11: {
+          proficiencyBonus: 4,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.rogue.sneak_attack.name_6"
+              ),
+              activationTime: `1 ${i18n.t("spells.durations.turn")}`,
+              damage: i18n.t(
+                "character_creation.classes.rogue.sneak_attack.damage_6"
+              ),
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.rogue.reliable_talent.name"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.rogue.reliable_talent.bonus"
+                ),
+              ],
+              description: i18n.t(
+                "character_creation.classes.rogue.reliable_talent.description"
+              ),
+            },
+          ],
+        },
+        level12: {
+          proficiencyBonus: 4,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_4"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level13: {
+          proficiencyBonus: 5,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.rogue.sneak_attack.name_7"
+              ),
+              activationTime: `1 ${i18n.t("spells.durations.turn")}`,
+              damage: i18n.t(
+                "character_creation.classes.rogue.sneak_attack.damage_7"
+              ),
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.rogue.use_magic_device.name"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.rogue.use_magic_device.bonus"
+                ),
+              ],
+            },
+          ],
+        },
+        level14: {
+          proficiencyBonus: 5,
+          features: [
+            {
+              name: i18n.t("character_creation.classes.rogue.blindsense.name"),
+              bonuses: [
+                i18n.t("character_creation.classes.rogue.blindsense.bonus"),
+              ],
+            },
+          ],
+        },
+        level15: {
+          proficiencyBonus: 5,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.rogue.sneak_attack.name_8"
+              ),
+              activationTime: `1 ${i18n.t("spells.durations.turn")}`,
+              damage: i18n.t(
+                "character_creation.classes.rogue.sneak_attack.damage_8"
+              ),
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.rogue.slippery_mind.name"
+              ),
+              bonuses: [
+                i18n.t("character_creation.classes.rogue.slippery_mind.bonus"),
+              ],
+            },
+          ],
+        },
+        level16: {
+          proficiencyBonus: 5,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_5"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level17: {
+          proficiencyBonus: 6,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.rogue.sneak_attack.name_9"
+              ),
+              activationTime: `1 ${i18n.t("spells.durations.turn")}`,
+              damage: i18n.t(
+                "character_creation.classes.rogue.sneak_attack.damage_9"
+              ),
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.rogue.thiefs_reflexes.name"
+              ),
+              description: i18n.t(
+                "character_creation.classes.rogue.thiefs_reflexes.description"
+              ),
+            },
+          ],
+        },
+        level18: {
+          proficiencyBonus: 6,
+          features: [
+            {
+              name: i18n.t("character_creation.classes.rogue.elusive.name"),
+              bonuses: [
+                i18n.t("character_creation.classes.rogue.elusive.bonus"),
+              ],
+            },
+          ],
+        },
+        level19: {
+          proficiencyBonus: 6,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_6"
+              ),
+              abilityScore: 2,
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.rogue.sneak_attack.name_10"
+              ),
+              activationTime: `1 ${i18n.t("spells.durations.turn")}`,
+              damage: i18n.t(
+                "character_creation.classes.rogue.sneak_attack.damage_10"
+              ),
+            },
+          ],
+        },
+        level20: {
+          proficiencyBonus: 6,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.rogue.stroke_of_luck.name"
+              ),
+              uses: i18n.t(
+                "character_creation.classes.rogue.stroke_of_luck.uses"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.rogue.stroke_of_luck.bonus_1"
+                ),
+                i18n.t(
+                  "character_creation.classes.rogue.stroke_of_luck.bonus_2"
+                ),
+              ],
+            },
           ],
         },
       },
@@ -4990,6 +5330,24 @@ const classes = [
           i18n.t("skills.stealth"),
         ],
         amount: 4,
+        selected: [],
+      },
+      expertises: {
+        choices: [
+          i18n.t("tool_kits.thieves_tools"),
+          i18n.t("skills.acrobatics"),
+          i18n.t("skills.athletics"),
+          i18n.t("skills.deception"),
+          i18n.t("skills.insight"),
+          i18n.t("skills.intimidation"),
+          i18n.t("skills.investigation"),
+          i18n.t("skills.perception"),
+          i18n.t("skills.performance"),
+          i18n.t("skills.persuasion"),
+          i18n.t("skills.sleight_of_hand"),
+          i18n.t("skills.stealth"),
+        ],
+        amount: 2,
         selected: [],
       },
       equipment: {
