@@ -1797,6 +1797,13 @@
           "name": "Sorcerous Restoration",
           "bonus": "You regain 4 expended Sorcery Points whenever you finish a short rest."
         }
+      },
+      "warlock": {
+        "spell_save_dc": "your Charisma Modifier",
+        "spell_attack_modifier": "your Charisma Modifier",
+        "light_crossbow": "Light Crossbow with 20 Bolts",
+        "component_pouch": "Component Pouch",
+        "arcane_focus": "Arcane Focus"
       }
     }
   },

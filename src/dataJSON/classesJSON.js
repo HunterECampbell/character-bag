@@ -6237,6 +6237,197 @@ const classes = [
       },
     },
   },
+
+  {
+    id: "warlock",
+    name: i18n.t("classes.warlock"),
+    icon: "WarlockIcon",
+    classFeatures: {
+      hitDice: {
+        description: `1d8 ${i18n.t("general_labels.per_level")}`,
+      },
+      hitPointsAtFirstLevel: {
+        description: `8 + ${i18n.t("stats.labels.constitution_modifier")}`,
+      },
+      hitPointsAtHigherLevels: {
+        description: `1d8 + ${i18n.t(
+          "stats.labels.constitution_modifier"
+        )} ${i18n.t("general_labels.per_level")}`,
+      },
+      savingThrows: [i18n.t("stats.charisma"), i18n.t("stats.wisdom")],
+      weapons: ["simple_weapons"],
+      armor: [i18n.t("proficiencies.light_armor")],
+      equipment: [
+        `2 ${i18n.t("proficiencies.daggers")}`,
+        i18n.t("armors.leather"),
+      ],
+      spellcastingAbility: i18n.t("stats.charisma"),
+      spellSaveDC: i18n.t("character_creation.classes.warlock.spell_save_dc"),
+      spellAttackModifier: i18n.t(
+        "character_creation.classes.warlock.spell_attack_modifier"
+      ),
+      availableSpells: {
+        cantrips: [
+          "chill-touch",
+          "mage-hand",
+          "minor-illusion",
+          "prestidigitation",
+          "true-strike",
+        ],
+        level1Spells: [
+          "charm-person",
+          "comprehend-languages",
+          "expeditious-retreat",
+          "illusory-script",
+          "protection-from-evil-and-good",
+          "unseen-servant",
+        ],
+        level2Spells: [
+          "darkness",
+          "enthrall",
+          "hold-person",
+          "invisibility",
+          "mirror-image",
+          "misty-step",
+          "ray-of-enfeeblement",
+          "shatter",
+          "spider-climb",
+          "suggestion",
+        ],
+        level3Spells: [
+          "dispel-magic",
+          "fear",
+          "fly",
+          "gaseous-form",
+          "hypnotic-pattern",
+          "magic-circle",
+          "major-image",
+          "remove-curse",
+          "tongues",
+          "vampiric-touch",
+        ],
+        level4Spells: [
+          "banishment",
+          "blight",
+          "dimension-door",
+          "hallucinatory-terrain",
+        ],
+        level5Spells: [
+          "contact-other-plane",
+          "dream",
+          "hold-monster",
+          "scrying",
+        ],
+        level6Spells: [
+          "circle-of-death",
+          "conjure-fey",
+          "create-undead",
+          "eyebite",
+          "flesh-to-stone",
+          "mass-suggestion",
+          "true-seeing",
+        ],
+        level7Spells: [
+          "etherealness",
+          "finger-of-death",
+          "forcecage",
+          "plane-shift",
+        ],
+        level8Spells: [
+          "demiplane",
+          "dominate-monster",
+          "feeblemind",
+          "glibness",
+          "power-word-stun",
+        ],
+        level9Spells: [
+          "astral-projection",
+          "foresight",
+          "imprisonment",
+          "power-word-kill",
+          "true-polymorph",
+        ],
+      },
+      levels: {
+        level1: {
+          proficiencyBonus: 2,
+          spellSlots: {
+            level1: 2,
+          },
+          features: [
+            // {
+            //   name: i18n.t(
+            //     "character_creation.classes.sorcerer.spellcasting.name"
+            //   ),
+            //   description: i18n.t(
+            //     "character_creation.classes.sorcerer.spellcasting.description"
+            //   ),
+            //   descriptionList: i18n.t(
+            //     "character_creation.classes.sorcerer.spellcasting.description_list"
+            //   ),
+            // },
+          ],
+        },
+      },
+    },
+    bonuses: {
+      skills: {
+        choices: [
+          i18n.t("skills.arcana"),
+          i18n.t("skills.deception"),
+          i18n.t("skills.history"),
+          i18n.t("skills.intimidation"),
+          i18n.t("skills.investigation"),
+          i18n.t("skills.nature"),
+          i18n.t("skills.religion"),
+        ],
+        amount: 2,
+        selected: [],
+      },
+      equipment: {
+        choices: [
+          {
+            choices: [
+              [i18n.t("character_creation.classes.warlock.light_crossbow")],
+              ["simple_weapons"],
+            ],
+            amount: 1,
+            selected: [],
+          },
+          {
+            choices: [["simple_weapons"]],
+            amount: 1,
+            selected: [],
+          },
+          {
+            choices: [
+              [
+                i18n.t("character_creation.classes.warlock.arcane_focus"),
+                i18n.t("character_creation.classes.warlock.component_pouch"),
+              ],
+            ],
+            amount: 1,
+            selected: [],
+          },
+          {
+            choices: [
+              [{ pack: "dungeoneers_pack" }, { pack: "scholars_pack" }],
+            ],
+            amount: 1,
+            selected: [],
+          },
+        ],
+      },
+      cantrips: {
+        amount: 2,
+        selected: [],
+      },
+      level1Spells: {
+        amount: 2,
+        selected: [],
+      },
+    },
+  },
 ];
 
 export default classes;
