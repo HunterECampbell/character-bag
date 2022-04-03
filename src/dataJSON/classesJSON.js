@@ -6873,6 +6873,123 @@ const classes = [
       },
     },
   },
+
+  {
+    id: "wizard",
+    name: i18n.t("classes.wizard"),
+    icon: "WizardIcon",
+    classFeatures: {
+      hitDice: {
+        description: `1d6 ${i18n.t("general_labels.per_level")}`,
+      },
+      hitPointsAtFirstLevel: {
+        description: `6 + ${i18n.t("stats.labels.constitution_modifier")}`,
+      },
+      hitPointsAtHigherLevels: {
+        description: `1d6 + ${i18n.t(
+          "stats.labels.constitution_modifier"
+        )} ${i18n.t("general_labels.per_level")}`,
+      },
+      savingThrows: [i18n.t("stats.intelligence"), i18n.t("stats.wisdom")],
+      weapons: [
+        i18n.t("proficiencies.daggers"),
+        i18n.t("proficiencies.darts"),
+        i18n.t("proficiencies.slings"),
+        i18n.t("proficiencies.quarterstaffs"),
+        i18n.t("proficiencies.light_crossbows"),
+      ],
+      equipment: [i18n.t("character_creation.classes.wizard.spellbook")],
+      spellcastingAbility: i18n.t("stats.intelligence"),
+      spellSaveDC: i18n.t("character_creation.classes.wizard.spell_save_dc"),
+      spellAttackModifier: i18n.t(
+        "character_creation.classes.wizard.spell_attack_modifier"
+      ),
+      availableSpells: {
+        cantrips: [],
+        level1Spells: [],
+        level2Spells: [],
+        level3Spells: [],
+        level4Spells: [],
+        level5Spells: [],
+        level6Spells: [],
+        level7Spells: [],
+        level8Spells: [],
+        level9Spells: [],
+      },
+      levels: {
+        level1: {
+          proficiencyBonus: 2,
+          spellSlots: {
+            level1: 2,
+          },
+          features: [
+            // {
+            //   name: i18n.t(
+            //     "character_creation.classes.warlock.pact_magic.name"
+            //   ),
+            //   description: i18n.t(
+            //     "character_creation.classes.warlock.pact_magic.description"
+            //   ),
+            //   descriptionList: i18n.t(
+            //     "character_creation.classes.warlock.pact_magic.description_list"
+            //   ),
+            // },
+          ],
+        },
+      },
+    },
+    bonuses: {
+      skills: {
+        choices: [
+          i18n.t("skills.arcana"),
+          i18n.t("skills.history"),
+          i18n.t("skills.insight"),
+          i18n.t("skills.investigation"),
+          i18n.t("skills.medicine"),
+          i18n.t("skills.religion"),
+        ],
+        amount: 2,
+        selected: [],
+      },
+      equipment: {
+        choices: [
+          {
+            choices: [
+              [
+                i18n.t("proficiencies.dagger"),
+                i18n.t("proficiencies.quarterstaff"),
+              ],
+            ],
+            amount: 1,
+            selected: [],
+          },
+          {
+            choices: [
+              [
+                i18n.t("character_creation.classes.wizard.arcane_focus"),
+                i18n.t("character_creation.classes.wizard.component_pouch"),
+              ],
+            ],
+            amount: 1,
+            selected: [],
+          },
+          {
+            choices: [[{ pack: "explorers_pack" }, { pack: "scholars_pack" }]],
+            amount: 1,
+            selected: [],
+          },
+        ],
+      },
+      cantrips: {
+        amount: 3,
+        selected: [],
+      },
+      level1Spells: {
+        amount: 2,
+        selected: [],
+      },
+    },
+  },
 ];
 
 export default classes;

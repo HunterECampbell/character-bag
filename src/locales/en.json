@@ -1922,6 +1922,13 @@
             "value_3": "Once you regain spell slots with this feature, you must finish a long rest before you can do so again."
           }
         }
+      },
+      "wizard": {
+        "spell_save_dc": "your Intelligence Modifier",
+        "spell_attack_modifier": "your Intelligence Modifier",
+        "component_pouch": "Component Pouch",
+        "arcane_focus": "Arcane Focus",
+        "spellbook": "A Spellbook"
       }
     }
   },
