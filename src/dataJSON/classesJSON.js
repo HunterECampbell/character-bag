@@ -7128,17 +7128,38 @@ const classes = [
             level1: 2,
           },
           features: [
-            // {
-            //   name: i18n.t(
-            //     "character_creation.classes.warlock.pact_magic.name"
-            //   ),
-            //   description: i18n.t(
-            //     "character_creation.classes.warlock.pact_magic.description"
-            //   ),
-            //   descriptionList: i18n.t(
-            //     "character_creation.classes.warlock.pact_magic.description_list"
-            //   ),
-            // },
+            {
+              name: i18n.t(
+                "character_creation.classes.wizard.spellcasting.name"
+              ),
+              description: i18n.t(
+                "character_creation.classes.wizard.spellcasting.description"
+              ),
+              descriptionList: i18n.t(
+                "character_creation.classes.wizard.spellcasting.description_list"
+              ),
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.wizard.your_spellbook.name"
+              ),
+              description: i18n.t(
+                "character_creation.classes.wizard.your_spellbook.description"
+              ),
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.wizard.arcane_recovery.name"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.wizard.arcane_recovery.bonus"
+                ),
+              ],
+              description: i18n.t(
+                "character_creation.classes.wizard.arcane_recovery.description"
+              ),
+            },
           ],
         },
       },
@@ -7190,7 +7211,7 @@ const classes = [
         selected: [],
       },
       level1Spells: {
-        amount: 2,
+        amount: 6,
         selected: [],
       },
     },
