@@ -1803,7 +1803,125 @@
         "spell_attack_modifier": "your Charisma Modifier",
         "light_crossbow": "Light Crossbow with 20 Bolts",
         "component_pouch": "Component Pouch",
-        "arcane_focus": "Arcane Focus"
+        "arcane_focus": "Arcane Focus",
+        "pact_magic": {
+          "name": "Pact Magic",
+          "description": {
+            "value_1": "Your arcane research and the magic bestowed on you by your The Fiend have given you facility with spells.",
+            "value_2": "You can use an arcane focus as a spellcasting focus for your warlock spells.",
+            "value_3": "To cast 1 of your warlock spells of 1st level or higher, you must expend a spell slot. You regain all expended spell slots when you finish a short or long rest. For example, when you are 5th level, you have 2 3rd level spell slots. To cast the 1st level spell Thunderwave, you must spend 1 of those 3rd level slots, and you cast it as a 3rd level spell.",
+            "value_4": "Charisma is your spellcasting ability for your warlock spells, so you use your Charisma whenever a spell refers to your spellcasting ability. In addition, you use your Charisma modifier when setting the saving throw DC for a warlock spell you cast and when making an attack roll with one."
+          },
+          "description_list": {
+            "value_1": {
+              "bold": "Spell Save DC",
+              "values": {
+                "value_1": ": 8 + your Proficiency Bonus + your Charisma Modifier"
+              }
+            },
+            "value_2": {
+              "bold": "Spell Attack Modifier",
+              "values": {
+                "value_1": ": Your Proficiency Bonus + your Charisma Modifier"
+              }
+            }
+          }
+        },
+        "dark_ones_blessing": {
+          "name": "Dark One's Blessing",
+          "description": {
+            "value_1": "When you reduce a hostile creature to 0 hit points, you gain temporary hit points equal to your Charisma modifier + your warlock level (minimum of 1)"
+          }
+        },
+        "eldritch_invocations": {
+          "name": "Eldritch Invocations",
+          "description": {
+            "value_1": "In your study of occult lore, you have unearthed Eldritch Invocations, fragments of forbidden knowledge that imbue you with an abiding magical ability.",
+            "value_2": "You gain 2 Eldritch Invocations of your choice. When you gain certain warlock levels, you gain additional invocations of your choice.",
+            "value_3": "Additionally, when you gain a level in this class, you can choose 1 of the invocations you know and replace it with another invocation that you could learn at that level."
+          }
+        },
+        "pact_boon": {
+          "name": "Pact Boon",
+          "description": {
+            "value_1": "The Fiend bestows a gift upon you for your loyal service.",
+            "value_2": "You gain 1 of the following features:"
+          },
+          "description_list": {
+            "value_1": "Pact of the Arrow",
+            "value_2": "Pact of the Blade",
+            "value_3": "Pact of the Chain",
+            "value_4": "Pact of Stolen Power",
+            "value_5": "Pact of the Skull",
+            "value_6": "Pact of the Tome"
+          }
+        },
+        "dark_ones_own_luck": {
+          "name": "Dark One's Own Luck",
+          "bonus": "+1d10 to any check or saving throw",
+          "description": {
+            "value_1": "You can call on your patron to alter fate in your favor. When you make an ability check or a saving throw, you can use this feature to add 1d10 to your roll. You can do so after seeing the initial roll but before any of the roll’s effects occur.",
+            "value_2": "Once you use this feature, you can’t use it again until you finish a short or long rest."
+          }
+        },
+        "fiendish_resilience": {
+          "name": "Fiendish Resilience",
+          "description": {
+            "value_1": "You can choose 1 damage type when you finish a short or long rest. You gain resistance to that damage type until you choose a different one with this feature.",
+            "value_2": "Damage from magical weapons or silver weapons ignores this resistance.",
+            "value_3": "Available Damage Types:"
+          },
+          "description_list": {
+            "value_1": "Acid",
+            "value_2": "Bludgeoning",
+            "value_3": "Cold",
+            "value_4": "Disease",
+            "value_5": "Fire",
+            "value_6": "Force",
+            "value_7": "Lightning",
+            "value_8": "Necrotic",
+            "value_9": "Piercing",
+            "value_10": "Poison",
+            "value_11": "Psychic",
+            "value_12": "Radiant",
+            "value_13": "Slashing",
+            "value_14": "Thunder"
+          }
+        },
+        "mystic_arcanum": {
+          "name_1": "Mystic Arcanum 1",
+          "name_2": "Mystic Arcanum 2",
+          "name_3": "Mystic Arcanum 3",
+          "name_4": "Mystic Arcanum 4",
+          "bonus_1": "Choose 1 Level 6 Spell to learn",
+          "bonus_2": "Choose 1 Level 7 Spell to learn",
+          "bonus_3": "Choose 1 Level 8 Spell to learn",
+          "bonus_4": "Choose 1 Level 9 Spell to learn",
+          "description": {
+            "value_1": "The Fiend bestows upon you a magical secret called an Arcanum. Choose 1 6th level spell from the warlock spell list as this arcanum.",
+            "value_2": "You can cast your arcanum spell once without expending a spell slot.",
+            "value_3": "You regain all uses of your Mystic Arcanum when you finish a long rest.",
+            "value_4": "At higher levels, you gain more warlock spells of your choice that can be cast in this way: 1 level 7 spell at 13th level, 1 level 8 spell at 15th level, and 1 level 9 spell at 17th level."
+          }
+        },
+        "hurl_through_hell": {
+          "name": "Hurl Through Hell",
+          "damage": "10d10 Psychic, if not a fiend",
+          "description": {
+            "value_1": "When you hit a creature with an attack, you can use this feature to instantly transport the target through the lower planes. The creature disappears and hurtles through a nightmare landscape.",
+            "value_2": "At the end of your next turn, the target returns to the space it previously occupied, or the nearest unoccupied space. If the target is not a fiend, it takes 10d10 psychic damage as it reels from its horrific experience.",
+            "value_3": "Once you use this feature, you can’t use it again until you finish a long rest."
+          }
+        },
+        "eldritch_master": {
+          "name": "Eldritch Master",
+          "bonus": "Regain all spell slots",
+          "description": {
+            "value_1": "You can draw on your inner reserve of mystical power while entreating The Fiend to regain expended spell slots.",
+            "value_2": "You can spend 1 minute entreating The Fiend for aid to regain all your expended spell slots from your Pact Magic feature.",
+            "value_3": "Once you regain spell slots with this feature, you must finish a long rest before you can do so again."
+          }
+        }
       }
     }
   },

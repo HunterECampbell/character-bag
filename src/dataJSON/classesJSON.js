@@ -7,6 +7,8 @@ i18n.silentTranslationWarn = true;
 // ! Remember to use doubleProficiencies
 // ! Remember to use inheritedSpells (Druid will be a little different, so account for that)
 // ^^^ THIS WILL BE DONE ON THE FEATURES & TRAITS PAGE
+// ! Check level up bonuses for separate spell selections (i.e. level6Spells: {} (up to level9Spells))
+// ^^^ THIS WILL BE DONE ON THE LEVEL UP MODAL
 
 const classes = [
   {
@@ -6275,7 +6277,9 @@ const classes = [
           "true-strike",
         ],
         level1Spells: [
+          "burning-hands",
           "charm-person",
+          "command",
           "comprehend-languages",
           "expeditious-retreat",
           "illusory-script",
@@ -6283,6 +6287,7 @@ const classes = [
           "unseen-servant",
         ],
         level2Spells: [
+          "blindness-or-deafness",
           "darkness",
           "enthrall",
           "hold-person",
@@ -6290,6 +6295,7 @@ const classes = [
           "mirror-image",
           "misty-step",
           "ray-of-enfeeblement",
+          "scorching-ray",
           "shatter",
           "spider-climb",
           "suggestion",
@@ -6297,12 +6303,14 @@ const classes = [
         level3Spells: [
           "dispel-magic",
           "fear",
+          "fireball",
           "fly",
           "gaseous-form",
           "hypnotic-pattern",
           "magic-circle",
           "major-image",
           "remove-curse",
+          "stinking-cloud",
           "tongues",
           "vampiric-touch",
         ],
@@ -6310,11 +6318,15 @@ const classes = [
           "banishment",
           "blight",
           "dimension-door",
+          "fire-shield",
           "hallucinatory-terrain",
+          "wall-of-fire",
         ],
         level5Spells: [
           "contact-other-plane",
           "dream",
+          "flame-strike",
+          "hallow",
           "hold-monster",
           "scrying",
         ],
@@ -6351,21 +6363,454 @@ const classes = [
       levels: {
         level1: {
           proficiencyBonus: 2,
+          invocationsKnown: 0,
+          spellSlots: {
+            level1: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.warlock.pact_magic.name"
+              ),
+              description: i18n.t(
+                "character_creation.classes.warlock.pact_magic.description"
+              ),
+              descriptionList: i18n.t(
+                "character_creation.classes.warlock.pact_magic.description_list"
+              ),
+            },
+            {
+              name: i18n.t(
+                "character_creation.classes.warlock.dark_ones_blessing.name"
+              ),
+              description: i18n.t(
+                "character_creation.classes.warlock.dark_ones_blessing.description"
+              ),
+            },
+          ],
+        },
+        level2: {
+          proficiencyBonus: 2,
+          invocationsKnown: 2,
           spellSlots: {
             level1: 2,
           },
           features: [
-            // {
-            //   name: i18n.t(
-            //     "character_creation.classes.sorcerer.spellcasting.name"
-            //   ),
-            //   description: i18n.t(
-            //     "character_creation.classes.sorcerer.spellcasting.description"
-            //   ),
-            //   descriptionList: i18n.t(
-            //     "character_creation.classes.sorcerer.spellcasting.description_list"
-            //   ),
-            // },
+            {
+              name: i18n.t(
+                "character_creation.classes.warlock.eldritch_invocations.name"
+              ),
+              description: i18n.t(
+                "character_creation.classes.warlock.eldritch_invocations.description"
+              ),
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: ["level1"],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level3: {
+          proficiencyBonus: 2,
+          invocationsKnown: 2,
+          spellSlots: {
+            level2: 2,
+          },
+          features: [
+            {
+              name: i18n.t("character_creation.classes.warlock.pact_boon.name"),
+              description: i18n.t(
+                "character_creation.classes.warlock.pact_boon.description"
+              ),
+              descriptionList: i18n.t(
+                "character_creation.classes.warlock.pact_boon.description_list"
+              ),
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: ["level1", "level2"],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level4: {
+          proficiencyBonus: 2,
+          invocationsKnown: 2,
+          spellSlots: {
+            level2: 2,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_1"
+              ),
+              abilityScore: 2,
+            },
+          ],
+          bonuses: {
+            cantrips: {
+              amount: 1,
+              selected: [],
+            },
+            spells: {
+              choices: ["level1", "level2"],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level5: {
+          proficiencyBonus: 3,
+          invocationsKnown: 3,
+          spellSlots: {
+            level3: 2,
+          },
+          bonuses: {
+            spells: {
+              choices: ["level1", "level2", "level3"],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level6: {
+          proficiencyBonus: 3,
+          invocationsKnown: 3,
+          spellSlots: {
+            level3: 2,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.warlock.dark_ones_own_luck.name"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.warlock.dark_ones_own_luck.bonus"
+                ),
+              ],
+              description: i18n.t(
+                "character_creation.classes.warlock.dark_ones_own_luck.description"
+              ),
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: ["level1", "level2", "level3"],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level7: {
+          proficiencyBonus: 3,
+          invocationsKnown: 4,
+          spellSlots: {
+            level4: 2,
+          },
+          bonuses: {
+            spells: {
+              choices: ["level1", "level2", "level3", "level4"],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level8: {
+          proficiencyBonus: 3,
+          invocationsKnown: 4,
+          spellSlots: {
+            level4: 2,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_2"
+              ),
+              abilityScore: 2,
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: ["level1", "level2", "level3", "level4"],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level9: {
+          proficiencyBonus: 4,
+          invocationsKnown: 5,
+          spellSlots: {
+            level5: 2,
+          },
+          bonuses: {
+            spells: {
+              choices: ["level1", "level2", "level3", "level4", "level5"],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level10: {
+          proficiencyBonus: 4,
+          invocationsKnown: 5,
+          spellSlots: {
+            level5: 2,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.warlock.fiendish_resilience.name"
+              ),
+              description: i18n.t(
+                "character_creation.classes.warlock.fiendish_resilience.description"
+              ),
+              descriptionList: i18n.t(
+                "character_creation.classes.warlock.fiendish_resilience.description_list"
+              ),
+            },
+          ],
+          bonuses: {
+            cantrips: {
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level11: {
+          proficiencyBonus: 4,
+          invocationsKnown: 5,
+          spellSlots: {
+            level5: 3,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.warlock.mystic_arcanum.name_1"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.warlock.mystic_arcanum.bonus_1"
+                ),
+              ],
+              description: i18n.t(
+                "character_creation.classes.warlock.mystic_arcanum.description"
+              ),
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: ["level1", "level2", "level3", "level4", "level5"],
+              amount: 1,
+              selected: [],
+            },
+            level6Spell: {
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level12: {
+          proficiencyBonus: 4,
+          invocationsKnown: 6,
+          spellSlots: {
+            level5: 3,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_3"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level13: {
+          proficiencyBonus: 5,
+          invocationsKnown: 6,
+          spellSlots: {
+            level5: 3,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.warlock.mystic_arcanum.name_2"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.warlock.mystic_arcanum.bonus_2"
+                ),
+              ],
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: ["level1", "level2", "level3", "level4", "level5"],
+              amount: 1,
+              selected: [],
+            },
+            level7Spell: {
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level14: {
+          proficiencyBonus: 5,
+          invocationsKnown: 6,
+          spellSlots: {
+            level5: 3,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.warlock.hurl_through_hell.name"
+              ),
+              damage: {
+                description: i18n.t(
+                  "character_creation.classes.warlock.hurl_through_hell.damage"
+                ),
+              },
+              duration: {
+                description: i18n.t("general_labels.end_of_your_next_turn"),
+              },
+              description: i18n.t(
+                "character_creation.classes.warlock.hurl_through_hell.description"
+              ),
+            },
+          ],
+        },
+        level15: {
+          proficiencyBonus: 5,
+          invocationsKnown: 7,
+          spellSlots: {
+            level5: 3,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.warlock.mystic_arcanum.name_3"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.warlock.mystic_arcanum.bonus_3"
+                ),
+              ],
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: ["level1", "level2", "level3", "level4", "level5"],
+              amount: 1,
+              selected: [],
+            },
+            level8Spell: {
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level16: {
+          proficiencyBonus: 5,
+          invocationsKnown: 7,
+          spellSlots: {
+            level5: 3,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_4"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level17: {
+          proficiencyBonus: 6,
+          invocationsKnown: 7,
+          spellSlots: {
+            level5: 4,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.warlock.mystic_arcanum.name_4"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.warlock.mystic_arcanum.bonus_4"
+                ),
+              ],
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: ["level1", "level2", "level3", "level4", "level5"],
+              amount: 1,
+              selected: [],
+            },
+            level9Spell: {
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level18: {
+          proficiencyBonus: 6,
+          invocationsKnown: 8,
+          spellSlots: {
+            level5: 4,
+          },
+        },
+        level19: {
+          proficiencyBonus: 6,
+          invocationsKnown: 8,
+          spellSlots: {
+            level5: 4,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_5"
+              ),
+              abilityScore: 2,
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: ["level1", "level2", "level3", "level4", "level5"],
+              amount: 1,
+              selected: [],
+            },
+          },
+        },
+        level20: {
+          proficiencyBonus: 6,
+          invocationsKnown: 8,
+          spellSlots: {
+            level5: 4,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.warlock.eldritch_master.name"
+              ),
+              activationTime: `1 ${i18n.t("spells.durations.minute")}`,
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.warlock.eldritch_master.bonus"
+                ),
+              ],
+              description: i18n.t(
+                "character_creation.classes.warlock.eldritch_master.description"
+              ),
+            },
           ],
         },
       },
