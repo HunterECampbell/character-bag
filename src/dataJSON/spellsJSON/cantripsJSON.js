@@ -14,7 +14,7 @@ const cantrips = [
     ],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `12 ${i18n.t("general_labels.squares")}`,
-    duration: { description: i18n.t("spells.durations.instantaneous") },
+    duration: { description: i18n.t("durations.instantaneous") },
     description: i18n.t("spells.cantrips.acid_splash.description"),
   },
 
@@ -29,7 +29,7 @@ const cantrips = [
     ],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `24 ${i18n.t("general_labels.squares")}`,
-    duration: `1 ${i18n.t("spells.durations.turn")}`,
+    duration: `1 ${i18n.t("durations.turn")}`,
     description: i18n.t("spells.cantrips.chill_touch.description"),
   },
 
@@ -45,8 +45,8 @@ const cantrips = [
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `24 ${i18n.t("general_labels.squares")}`,
     duration: {
-      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
-        "spells.durations.minute"
+      description: `${i18n.t("durations.concentration")} 1 ${i18n.t(
+        "durations.minute"
       )}`,
     },
     description: i18n.t("spells.cantrips.dancing_lights.description"),
@@ -62,7 +62,7 @@ const cantrips = [
     ],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `6 ${i18n.t("general_labels.squares")}`,
-    duration: { description: i18n.t("spells.durations.instantaneous") },
+    duration: { description: i18n.t("durations.instantaneous") },
     description: i18n.t("spells.cantrips.druidcraft.description"),
     descriptionList: [
       i18n.t("spells.cantrips.druidcraft.description_list.value_1"),
@@ -83,7 +83,7 @@ const cantrips = [
     ],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `24 ${i18n.t("general_labels.squares")}`,
-    duration: { description: i18n.t("spells.durations.instantaneous") },
+    duration: { description: i18n.t("durations.instantaneous") },
     description: i18n.t("spells.cantrips.eldritch_blast.description"),
   },
 
@@ -98,7 +98,7 @@ const cantrips = [
     ],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `24 ${i18n.t("general_labels.squares")}`,
-    duration: { description: i18n.t("spells.durations.instantaneous") },
+    duration: { description: i18n.t("durations.instantaneous") },
     description: i18n.t("spells.cantrips.fire_bolt.description"),
   },
 
@@ -113,8 +113,8 @@ const cantrips = [
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: i18n.t("general_labels.touch"),
     duration: {
-      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
-        "spells.durations.minute"
+      description: `${i18n.t("durations.concentration")} 1 ${i18n.t(
+        "durations.minute"
       )}`,
     },
     description: i18n.t("spells.cantrips.guidance.description"),
@@ -130,7 +130,7 @@ const cantrips = [
     ],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: i18n.t("general_labels.touch"),
-    duration: `1 ${i18n.t("spells.durations.hour")}`,
+    duration: `1 ${i18n.t("durations.hour")}`,
     description: i18n.t("spells.cantrips.light.description"),
   },
 
@@ -144,7 +144,7 @@ const cantrips = [
     ],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `6 ${i18n.t("general_labels.squares")}`,
-    duration: `1 ${i18n.t("spells.durations.minute")}`,
+    duration: `1 ${i18n.t("durations.minute")}`,
     description: i18n.t("spells.cantrips.mage_hand.description"),
   },
 
@@ -159,7 +159,7 @@ const cantrips = [
     ],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: i18n.t("general_labels.touch"),
-    duration: { description: i18n.t("spells.durations.instantaneous") },
+    duration: { description: i18n.t("durations.instantaneous") },
     description: i18n.t("spells.cantrips.mending.description"),
   },
 
@@ -174,7 +174,7 @@ const cantrips = [
     ],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `24 ${i18n.t("general_labels.squares")}`,
-    duration: `1 ${i18n.t("spells.durations.round")}`,
+    duration: `1 ${i18n.t("durations.round")}`,
     description: i18n.t("spells.cantrips.message.description"),
   },
 
@@ -188,7 +188,7 @@ const cantrips = [
     ],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `6 ${i18n.t("general_labels.squares")}`,
-    duration: `1 ${i18n.t("spells.durations.minute")}`,
+    duration: `1 ${i18n.t("durations.minute")}`,
     description: i18n.t("spells.cantrips.minor_illusion.description"),
   },
 
@@ -203,7 +203,7 @@ const cantrips = [
     ],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `2 ${i18n.t("general_labels.squares")}`,
-    duration: { description: i18n.t("spells.durations.instantaneous") },
+    duration: { description: i18n.t("durations.instantaneous") },
     description: i18n.t("spells.cantrips.poison_spray.description"),
   },
 
@@ -217,9 +217,7 @@ const cantrips = [
     ],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `2 ${i18n.t("general_labels.squares")}`,
-    duration: `${i18n.t("spells.durations.up_to")} 1 ${i18n.t(
-      "spells.durations.hour"
-    )}`,
+    duration: `${i18n.t("durations.up_to")} 1 ${i18n.t("durations.hour")}`,
     description: i18n.t("spells.cantrips.prestidigitation.description"),
     descriptionList: i18n.t(
       "spells.cantrips.prestidigitation.description_list"
@@ -239,7 +237,7 @@ const cantrips = [
     range: `${i18n.t("general_labels.self")} ${i18n.t(
       "general_labels.or"
     )} 6 ${i18n.t("general_labels.squares")}`,
-    duration: `10 ${i18n.t("spells.durations.minutes")}`,
+    duration: `10 ${i18n.t("durations.minutes")}`,
     description: i18n.t("spells.cantrips.produce_flame.description"),
   },
 
@@ -254,7 +252,7 @@ const cantrips = [
     ],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `12 ${i18n.t("general_labels.squares")}`,
-    duration: { description: i18n.t("spells.durations.instantaneous") },
+    duration: { description: i18n.t("durations.instantaneous") },
     description: i18n.t("spells.cantrips.ray_of_frost.description"),
   },
 
@@ -270,8 +268,8 @@ const cantrips = [
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: i18n.t("general_labels.touch"),
     duration: {
-      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
-        "spells.durations.minute"
+      description: `${i18n.t("durations.concentration")} 1 ${i18n.t(
+        "durations.minute"
       )}`,
     },
     description: i18n.t("spells.cantrips.resistance.description"),
@@ -288,7 +286,7 @@ const cantrips = [
     ],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `12 ${i18n.t("general_labels.squares")}`,
-    duration: { description: i18n.t("spells.durations.instantaneous") },
+    duration: { description: i18n.t("durations.instantaneous") },
     description: i18n.t("spells.cantrips.sacred_flame.description"),
   },
 
@@ -306,7 +304,7 @@ const cantrips = [
     ],
     castingTime: `1 ${i18n.t("general_labels.bonus_action")}`,
     range: i18n.t("general_labels.touch"),
-    duration: `1 ${i18n.t("spells.durations.minute")}`,
+    duration: `1 ${i18n.t("durations.minute")}`,
     description: i18n.t("spells.cantrips.shillelagh.description"),
   },
 
@@ -321,7 +319,7 @@ const cantrips = [
     ],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: i18n.t("general_labels.touch"),
-    duration: { description: i18n.t("spells.durations.instantaneous") },
+    duration: { description: i18n.t("durations.instantaneous") },
     description: i18n.t("spells.cantrips.shocking_grasp.description"),
   },
 
@@ -332,9 +330,7 @@ const cantrips = [
     components: [i18n.t("spells.components.verbal")],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `6 ${i18n.t("general_labels.squares")}`,
-    duration: `${i18n.t("spells.durations.up_to")} 1 ${i18n.t(
-      "spells.durations.minute"
-    )}`,
+    duration: `${i18n.t("durations.up_to")} 1 ${i18n.t("durations.minute")}`,
     description: i18n.t("spells.cantrips.thaumaturgy.description"),
     descriptionList: i18n.t("spells.cantrips.thaumaturgy.description_list"),
   },
@@ -346,9 +342,7 @@ const cantrips = [
     components: [i18n.t("spells.components.hand_movement")],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `6 ${i18n.t("general_labels.squares")}`,
-    duration: `${i18n.t("spells.durations.up_to")} 1 ${i18n.t(
-      "spells.durations.round"
-    )}`,
+    duration: `${i18n.t("durations.up_to")} 1 ${i18n.t("durations.round")}`,
     description: i18n.t("spells.cantrips.true_strike.description"),
   },
 
@@ -360,7 +354,7 @@ const cantrips = [
     components: [i18n.t("spells.components.verbal")],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `12 ${i18n.t("general_labels.squares")}`,
-    duration: { description: i18n.t("spells.durations.instantaneous") },
+    duration: { description: i18n.t("durations.instantaneous") },
     description: i18n.t("spells.cantrips.vicious_mockery.description"),
   },
 ];

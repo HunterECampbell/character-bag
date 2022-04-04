@@ -14,8 +14,8 @@ const level8 = [
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `6 ${i18n.t("general_labels.squares")}`,
     duration: {
-      description: `${i18n.t("spells.durations.concentration")} 24 ${i18n.t(
-        "spells.durations.hours"
+      description: `${i18n.t("durations.concentration")} 24 ${i18n.t(
+        "durations.hours"
       )}`,
     },
     description: i18n.t("spells.level_8.animal_shapes.description"),
@@ -37,8 +37,8 @@ const level8 = [
       )})`,
     },
     duration: {
-      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
-        "spells.durations.hour"
+      description: `${i18n.t("durations.concentration")} 1 ${i18n.t(
+        "durations.hour"
       )}`,
     },
     description: i18n.t("spells.level_8.antimagic_field.description"),
@@ -55,9 +55,9 @@ const level8 = [
       i18n.t("spells.components.antipathy_or_sympathy_1"),
       i18n.t("spells.components.antipathy_or_sympathy_2"),
     ],
-    castingTime: `1 ${i18n.t("spells.durations.hour")}`,
+    castingTime: `1 ${i18n.t("durations.hour")}`,
     range: `12 ${i18n.t("general_labels.squares")}`,
-    duration: `10 ${i18n.t("spells.durations.days")}`,
+    duration: `10 ${i18n.t("durations.days")}`,
     description: i18n.t("spells.level_8.antipathy_or_sympathy.description"),
     descriptionList: i18n.t(
       "spells.level_8.antipathy_or_sympathy.description_list"
@@ -74,9 +74,9 @@ const level8 = [
       i18n.t("spells.components.clone_1"),
       i18n.t("spells.components.clone_2"),
     ],
-    castingTime: `1 ${i18n.t("spells.durations.hour")}`,
+    castingTime: `1 ${i18n.t("durations.hour")}`,
     range: i18n.t("general_labels.touch"),
-    duration: { description: i18n.t("spells.durations.instantaneous") },
+    duration: { description: i18n.t("durations.instantaneous") },
     description: i18n.t("spells.level_8.clone.description"),
   },
 
@@ -90,7 +90,7 @@ const level8 = [
       i18n.t("spells.components.control_weather_1"),
       i18n.t("spells.components.control_weather_2"),
     ],
-    castingTime: `10 ${i18n.t("spells.durations.minutes")}`,
+    castingTime: `10 ${i18n.t("durations.minutes")}`,
     range: {
       description: `${i18n.t("general_labels.self")} (5 ${i18n.t(
         "general_labels.mile"
@@ -99,8 +99,8 @@ const level8 = [
       )} ${i18n.t("general_labels.radius")})`,
     },
     duration: {
-      description: `${i18n.t("spells.durations.concentration")} 8 ${i18n.t(
-        "spells.durations.hours"
+      description: `${i18n.t("durations.concentration")} 8 ${i18n.t(
+        "durations.hours"
       )}`,
     },
     description: i18n.t("spells.level_8.control_weather.description"),
@@ -114,7 +114,7 @@ const level8 = [
     components: [i18n.t("spells.components.hand_movement")],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `6 ${i18n.t("general_labels.squares")}`,
-    duration: `1 ${i18n.t("spells.durations.hour")}`,
+    duration: `1 ${i18n.t("durations.hour")}`,
     description: i18n.t("spells.level_8.demiplane.description"),
   },
 
@@ -129,8 +129,8 @@ const level8 = [
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `12 ${i18n.t("general_labels.squares")}`,
     duration: {
-      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
-        "spells.durations.hour"
+      description: `${i18n.t("durations.concentration")} 1 ${i18n.t(
+        "durations.hour"
       )}`,
     },
     description: i18n.t("spells.level_8.dominate_monster.description"),
@@ -151,8 +151,8 @@ const level8 = [
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `100 ${i18n.t("general_labels.squares")}`,
     duration: {
-      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
-        "spells.durations.minute"
+      description: `${i18n.t("durations.concentration")} 1 ${i18n.t(
+        "durations.minute"
       )}`,
     },
     description: i18n.t("spells.level_8.earthquake.description"),
@@ -171,7 +171,7 @@ const level8 = [
     ],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `30 ${i18n.t("general_labels.squares")}`,
-    duration: { description: i18n.t("spells.durations.instantaneous") },
+    duration: { description: i18n.t("durations.instantaneous") },
     description: i18n.t("spells.level_8.feeblemind.description"),
   },
 
@@ -182,7 +182,7 @@ const level8 = [
     components: [i18n.t("spells.components.verbal")],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: i18n.t("general_labels.self"),
-    duration: `1 ${i18n.t("spells.durations.hour")}`,
+    duration: `1 ${i18n.t("durations.hour")}`,
     description: i18n.t("spells.level_8.glibness.description"),
   },
 
@@ -198,8 +198,8 @@ const level8 = [
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: i18n.t("general_labels.self"),
     duration: {
-      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
-        "spells.durations.minute"
+      description: `${i18n.t("durations.concentration")} 1 ${i18n.t(
+        "durations.minute"
       )}`,
     },
     description: i18n.t("spells.level_8.holy_aura.description"),
@@ -219,8 +219,8 @@ const level8 = [
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `30 ${i18n.t("general_labels.squares")}`,
     duration: {
-      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
-        "spells.durations.minute"
+      description: `${i18n.t("durations.concentration")} 1 ${i18n.t(
+        "durations.minute"
       )}`,
     },
     description: i18n.t("spells.level_8.incendiary_cloud.description"),
@@ -237,8 +237,8 @@ const level8 = [
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `12 ${i18n.t("general_labels.squares")}`,
     duration: {
-      description: `${i18n.t("spells.durations.concentration")} 10 ${i18n.t(
-        "spells.durations.minutes"
+      description: `${i18n.t("durations.concentration")} 10 ${i18n.t(
+        "durations.minutes"
       )}`,
     },
     description: i18n.t("spells.level_8.maze.description"),
@@ -254,7 +254,7 @@ const level8 = [
     ],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: i18n.t("general_labels.touch"),
-    duration: `24 ${i18n.t("spells.durations.hours")}`,
+    duration: `24 ${i18n.t("durations.hours")}`,
     description: i18n.t("spells.level_8.mind_blank.description"),
   },
 
@@ -265,7 +265,7 @@ const level8 = [
     components: [i18n.t("spells.components.verbal")],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `12 ${i18n.t("general_labels.squares")}`,
-    duration: { description: i18n.t("spells.durations.instantaneous") },
+    duration: { description: i18n.t("durations.instantaneous") },
     description: i18n.t("spells.level_8.power_word_stun.description"),
   },
 
@@ -282,7 +282,7 @@ const level8 = [
     ],
     castingTime: `1 ${i18n.t("general_labels.action")}`,
     range: `30 ${i18n.t("general_labels.squares")}`,
-    duration: { description: i18n.t("spells.durations.instantaneous") },
+    duration: { description: i18n.t("durations.instantaneous") },
     description: i18n.t("spells.level_8.sunburst.description"),
   },
 ];

@@ -2234,6 +2234,25 @@
     "sphere": "Square Sphere"
   },
 
+  "durations": {
+    "concentration": "Concentration, up to",
+    "day": "Day",
+    "days": "Days",
+    "end_of_next_turn": "End of Next Turn",
+    "instantaneous": "Instantaneous",
+    "hour": "Hour",
+    "hours": "Hours",
+    "minute": "Minute",
+    "minutes": "Minutes",
+    "round": "Round",
+    "rounds": "Rounds",
+    "triggered": "Triggered",
+    "turn": "Turn",
+    "turns": "Turns",
+    "until_dispelled": "Until Dispelled",
+    "up_to": "Up to"
+  },
+
   "effects": {
     "blinded": "Blinded",
     "charmed": "Charmed",
@@ -3150,24 +3169,6 @@
       "wind_walk_2": "Holy Water",
       "wind_wall_1": "A tiny fan",
       "wind_wall_2": "A feather of exotic origin"
-    },
-    "durations": {
-      "concentration": "Concentration, up to",
-      "day": "Day",
-      "days": "Days",
-      "end_of_next_turn": "End of Next Turn",
-      "instantaneous": "Instantaneous",
-      "hour": "Hour",
-      "hours": "Hours",
-      "minute": "Minute",
-      "minutes": "Minutes",
-      "round": "Round",
-      "rounds": "Rounds",
-      "triggered": "Triggered",
-      "turn": "Turn",
-      "turns": "Turns",
-      "until_dispelled": "Until Dispelled",
-      "up_to": "Up to"
     },
     "general_descriptions": {
       "arcane_hand": "Clenched Fist deals 4d8 Force. Grasping Hand deals 2d6 Bludgeoning + spellcasting ability modifier",
