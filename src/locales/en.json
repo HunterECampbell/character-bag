@@ -1976,6 +1976,94 @@
             "value_2": "Once per day when you finish a short rest, you can choose expended spell slots to recover. The spell slots can have a combined level that is equal to or less than 1/2 your wizard level (rounded up), and none of the slots can be 6th level or higher.",
             "value_3": "For example, if you’re a 4th level wizard, you can recover up to 2 levels worth of spell slots. You can recover either a 2nd level spell slot or 2 1st level spell slots."
           }
+        },
+        "arcane_tradition": {
+          "name": "Arcane Tradition",
+          "description": {
+            "value_1": "Choose an Arcane Tradition, shaping your practice of magic through 1 of several schools.",
+            "value_2": "Your choice grants you features at 2nd level and again at 6th, 10th, and 14th level.",
+            "value_3": "Arcane Traditions:"
+          },
+          "description_list": {
+            "value_1": {
+              "bold": "Abjuration",
+              "values": {
+                "value_1": ": Emphasizes magic that blocks, banishes, or protects."
+              }
+            },
+            "value_2": {
+              "bold": "Conjuration",
+              "values": {
+                "value_1": ": Emphasizes magic that produce objects and creatures out of thin air."
+              }
+            },
+            "value_3": {
+              "bold": "Divination",
+              "values": {
+                "value_1": ": Emphasizes magic that parts the veils of space, time, and consciousness so that they can see clearly."
+              }
+            },
+            "value_4": {
+              "bold": "Enchantment",
+              "values": {
+                "value_1": ": Emphasizes magic that entrances and beguiles other people and monsters."
+              }
+            },
+            "value_5": {
+              "bold": "Evocation",
+              "values": {
+                "value_1": ": Emphasizes magic that creates powerful elemental effects such as bitter cold, searing flame, rolling thunder, crackling lightning, and burning acid."
+              }
+            },
+            "value_6": {
+              "bold": "Illusion",
+              "values": {
+                "value_1": ": Emphasizes magic that dazzles the senses, befuddles the mind, and tricks even the wisest folk."
+              }
+            },
+            "value_7": {
+              "bold": "Necromancy",
+              "values": {
+                "value_1": ": Emphasizes magic that influences the cosmic forces of life, death, and undeath."
+              }
+            },
+            "value_8": {
+              "bold": "Ritualism",
+              "values": {
+                "value_1": ": Emphasizes the occult science and alien mathematics taught by creatures of the Mythos."
+              }
+            },
+            "value_9": {
+              "bold": "Ruin Warden",
+              "values": {
+                "value_1": ": These wizards are unusual among their kind in that they value history and legacies and focus their magical studies with a singular goal - to protect the Site of Ruin from intrusions."
+              }
+            },
+            "value_10": {
+              "bold": "Transmutation",
+              "values": {
+                "value_1": ": Emphasizes magic that modifies energy and matter."
+              }
+            }
+          }
+        },
+        "spell_mastery": {
+          "name": "Spell Mastery",
+          "bonus": "No spell slots expended for your 2 chosen spells",
+          "description": {
+            "value_1": "You have achieved such mastery over certain spells that you can cast them at will.",
+            "value_2": "Choose a 1st level wizard spell and a 2nd level wizard spell that are in your spellbook. You can cast those spells at their lowest level without expending a spell slot when you have them prepared. If you want to cast either spell at a higher level, you must expend a spell slot as normal.",
+            "value_3": "By spending 8 hours in study, you can exchange one or both of the spells you chose for different spells of the same levels."
+          }
+        },
+        "signature_spells": {
+          "name": "Signature Spells",
+          "bonus": "No spell slots expended for your 2 chosen level 3 spells",
+          "description": {
+            "value_1": "You gain mastery over 2 powerful spells and can cast them with little effort.",
+            "value_2": "Choose 3 3rd level wizard spells in your spellbook as your signature spells. You always have these spells prepared, they don’t count against the number of spells you have prepared, and you can cast each of them once at 3rd level without expending a spell slot. When you do so, you can’t do so again until you finish a short or long rest.",
+            "value_3": "If you want to cast either spell at a higher level, you must expend a spell slot as normal."
+          }
         }
       }
     }
@@ -2201,6 +2289,8 @@
     "advantages": "Advantages",
     "against_you": "Against You",
     "and": "and",
+    "arcane_tradition_feature": "Arcane Tradition Feature",
+    "arcane_tradition_features": "Arcane Tradition Features",
     "artisan_tool_proficiency": "Artisan Tool Proficiency",
     "artisan_tool_proficiencies": "Artisan Tool Proficiencies",
     "bonus": "Bonus",

@@ -6,8 +6,10 @@ i18n.silentTranslationWarn = true;
 // ! Updated attacks that use "stats.abbreviated" (Import from class/stats?)  Have it say something like: "stats.abbreviated" || importedValue
 // ! Remember to use doubleProficiencies
 // ! Remember to use inheritedSpells (Druid will be a little different, so account for that)
+// ! Filter Wizard Arcane Traditions based on their selection
 // ^^^ THIS WILL BE DONE ON THE FEATURES & TRAITS PAGE
 // ! Check level up bonuses for separate spell selections (i.e. level6Spells: {} (up to level9Spells))
+// ! Filter Wizard Arcane Traditions based on their selection
 // ^^^ THIS WILL BE DONE ON THE LEVEL UP MODAL
 
 const classes = [
@@ -7161,6 +7163,540 @@ const classes = [
               ),
             },
           ],
+        },
+        level2: {
+          proficiencyBonus: 2,
+          spellSlots: {
+            level1: 3,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.wizard.arcane_tradition.name"
+              ),
+              description: i18n.t(
+                "character_creation.classes.wizard.arcane_tradition.description"
+              ),
+              descriptionList: i18n.t(
+                "character_creation.classes.wizard.arcane_tradition.description_list"
+              ),
+            },
+            {
+              name: `2 ${i18n.t("general_labels.arcane_tradition_features")}`,
+            },
+          ],
+          bonuses: {
+            cantrips: {
+              amount: 1,
+              selected: [],
+            },
+            spells: {
+              choices: ["level1"],
+              amount: 2,
+              selected: [],
+            },
+          },
+        },
+        level3: {
+          proficiencyBonus: 2,
+          spellSlots: {
+            level1: 4,
+            level2: 2,
+          },
+          bonuses: {
+            spells: {
+              choices: ["level1", "level2"],
+              amount: 2,
+              selected: [],
+            },
+          },
+        },
+        level4: {
+          proficiencyBonus: 2,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_1"
+              ),
+              abilityScore: 2,
+            },
+          ],
+          bonuses: {
+            cantrips: {
+              amount: 1,
+              selected: [],
+            },
+            spells: {
+              choices: ["level1", "level2"],
+              amount: 2,
+              selected: [],
+            },
+          },
+        },
+        level5: {
+          proficiencyBonus: 3,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 2,
+          },
+          bonuses: {
+            spells: {
+              choices: ["level1", "level2", "level3"],
+              amount: 2,
+              selected: [],
+            },
+          },
+        },
+        level6: {
+          proficiencyBonus: 3,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+          },
+          features: [
+            {
+              name: `1 ${i18n.t("general_labels.arcane_tradition_feature")}`,
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: ["level1", "level2", "level3"],
+              amount: 2,
+              selected: [],
+            },
+          },
+        },
+        level7: {
+          proficiencyBonus: 3,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 1,
+          },
+          bonuses: {
+            spells: {
+              choices: ["level1", "level2", "level3", "level4"],
+              amount: 2,
+              selected: [],
+            },
+          },
+        },
+        level8: {
+          proficiencyBonus: 3,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 2,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_2"
+              ),
+              abilityScore: 2,
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: ["level1", "level2", "level3", "level4"],
+              amount: 2,
+              selected: [],
+            },
+          },
+        },
+        level9: {
+          proficiencyBonus: 4,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 1,
+          },
+          bonuses: {
+            spells: {
+              choices: ["level1", "level2", "level3", "level4", "level5"],
+              amount: 2,
+              selected: [],
+            },
+          },
+        },
+        level10: {
+          proficiencyBonus: 4,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+          },
+          features: [
+            {
+              name: `1 ${i18n.t("general_labels.arcane_tradition_feature")}`,
+            },
+          ],
+          bonuses: {
+            cantrips: {
+              amount: 1,
+              selected: [],
+            },
+            spells: {
+              choices: ["level1", "level2", "level3", "level4", "level5"],
+              amount: 2,
+              selected: [],
+            },
+          },
+        },
+        level11: {
+          proficiencyBonus: 4,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+            level6: 1,
+          },
+          bonuses: {
+            spells: {
+              choices: [
+                "level1",
+                "level2",
+                "level3",
+                "level4",
+                "level5",
+                "level6",
+              ],
+              amount: 2,
+              selected: [],
+            },
+          },
+        },
+        level12: {
+          proficiencyBonus: 4,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+            level6: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_3"
+              ),
+              abilityScore: 2,
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: [
+                "level1",
+                "level2",
+                "level3",
+                "level4",
+                "level5",
+                "level6",
+              ],
+              amount: 2,
+              selected: [],
+            },
+          },
+        },
+        level13: {
+          proficiencyBonus: 5,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+            level6: 1,
+            level7: 1,
+          },
+          bonuses: {
+            spells: {
+              choices: [
+                "level1",
+                "level2",
+                "level3",
+                "level4",
+                "level5",
+                "level6",
+                "level7",
+              ],
+              amount: 2,
+              selected: [],
+            },
+          },
+        },
+        level14: {
+          proficiencyBonus: 5,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+            level6: 1,
+            level7: 1,
+          },
+          features: [
+            {
+              name: `1 ${i18n.t("general_labels.arcane_tradition_feature")}`,
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: [
+                "level1",
+                "level2",
+                "level3",
+                "level4",
+                "level5",
+                "level6",
+                "level7",
+              ],
+              amount: 2,
+              selected: [],
+            },
+          },
+        },
+        level15: {
+          proficiencyBonus: 5,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+            level6: 1,
+            level7: 1,
+            level8: 1,
+          },
+          bonuses: {
+            spells: {
+              choices: [
+                "level1",
+                "level2",
+                "level3",
+                "level4",
+                "level5",
+                "level6",
+                "level7",
+                "level8",
+              ],
+              amount: 2,
+              selected: [],
+            },
+          },
+        },
+        level16: {
+          proficiencyBonus: 5,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+            level6: 1,
+            level7: 1,
+            level8: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_4"
+              ),
+              abilityScore: 2,
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: [
+                "level1",
+                "level2",
+                "level3",
+                "level4",
+                "level5",
+                "level6",
+                "level7",
+                "level8",
+              ],
+              amount: 2,
+              selected: [],
+            },
+          },
+        },
+        level17: {
+          proficiencyBonus: 6,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 2,
+            level6: 1,
+            level7: 1,
+            level8: 1,
+            level9: 1,
+          },
+          bonuses: {
+            spells: {
+              choices: [
+                "level1",
+                "level2",
+                "level3",
+                "level4",
+                "level5",
+                "level6",
+                "level7",
+                "level8",
+                "level9",
+              ],
+              amount: 2,
+              selected: [],
+            },
+          },
+        },
+        level18: {
+          proficiencyBonus: 6,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 3,
+            level6: 1,
+            level7: 1,
+            level8: 1,
+            level9: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.wizard.spell_mastery.name"
+              ),
+              bonuses: [
+                i18n.t("character_creation.classes.wizard.spell_mastery.bonus"),
+              ],
+              description: i18n.t(
+                "character_creation.classes.wizard.spell_mastery.description"
+              ),
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: [
+                "level1",
+                "level2",
+                "level3",
+                "level4",
+                "level5",
+                "level6",
+                "level7",
+                "level8",
+                "level9",
+              ],
+              amount: 2,
+              selected: [],
+            },
+          },
+        },
+        level19: {
+          proficiencyBonus: 6,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 3,
+            level6: 2,
+            level7: 1,
+            level8: 1,
+            level9: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_4"
+              ),
+              abilityScore: 2,
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: [
+                "level1",
+                "level2",
+                "level3",
+                "level4",
+                "level5",
+                "level6",
+                "level7",
+                "level8",
+                "level9",
+              ],
+              amount: 2,
+              selected: [],
+            },
+          },
+        },
+        level20: {
+          proficiencyBonus: 6,
+          spellSlots: {
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            level4: 3,
+            level5: 3,
+            level6: 2,
+            level7: 2,
+            level8: 1,
+            level9: 1,
+          },
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.wizard.signature_spells.name"
+              ),
+              bonuses: [
+                i18n.t(
+                  "character_creation.classes.wizard.signature_spells.bonus"
+                ),
+              ],
+              description: i18n.t(
+                "character_creation.classes.wizard.signature_spells.description"
+              ),
+            },
+          ],
+          bonuses: {
+            spells: {
+              choices: [
+                "level1",
+                "level2",
+                "level3",
+                "level4",
+                "level5",
+                "level6",
+                "level7",
+                "level8",
+                "level9",
+              ],
+              amount: 2,
+              selected: [],
+            },
+          },
         },
       },
     },
