@@ -84,7 +84,7 @@
         <div id="class-data-body-area">
           <ClassFeatures :classData="displayedClassData" />
 
-          <div class="divider" />
+          <div class="divider" v-if="displayedClassData.id !== 'custom'" />
 
           <ClassBonusSelections
             v-if="displayedClassData.bonuses"
@@ -93,7 +93,7 @@
             @updateSpellModalIsOpen="spellModalOpen = $event"
           />
 
-          <div class="divider" />
+          <div class="divider" v-if="displayedClassData.id !== 'custom'" />
 
           <ClassLevelFeatures :classData="displayedClassData" />
         </div>

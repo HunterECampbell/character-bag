@@ -148,7 +148,6 @@
         "hit_points": "Hit Points",
         "languages": "Languages",
         "proficiency_bonus": "Proficiency Bonus",
-        "skill_proficiencies": "Skill Proficiencies",
         "armor_proficiencies": "Armor Proficiencies",
         "weapon_proficiencies": "Weapon Proficiencies",
         "tool_proficiencies": "Tool Proficiencies",
@@ -169,7 +168,10 @@
         "advantages": "Advantages",
         "disadvantages": "Disadvantages",
         "resistances": "Resistances",
-        "no_new_features": "No New Class Features for this Level"
+        "no_new_features": "No New Class Features for this Level",
+        "hit_points_value": "Hit Points Value",
+        "hit_points_value_subheader": "This will determine the HP you gain per level",
+        "spell_modifier": "This will determine the stat you use when casting spells"
       },
       "buttons": {
         "titles": {
@@ -197,10 +199,16 @@
             "enemy_languages": "Favored Enemy Language Button",
             "favored_terrain": "Favored Terrain Button",
             "dragon_ancestor": "Ancestor Button",
+            "hit_point_bonus": "Hit Point Button",
+            "stat_bonus": "Stat Bonus Button",
             "skill_bonus": "Skill Bonus Button",
             "expertise_bonus": "Expertise Button",
             "cantrip_bonus": "Cantrip Button",
-            "level_1_spell_bonus": "Level 1 Spell Button"
+            "level_1_spell_bonus": "Level 1 Spell Button",
+            "tool_bonus": "Tool Proficiency Button",
+            "armor_bonus": "Armor Proficiency Button",
+            "weapon_bonus": "Weapon Proficiency Button",
+            "spell_modifier_bonus": "Spell Modifier Button"
           }
         }
       },
@@ -2169,10 +2177,19 @@
   },
 
   "armors": {
+    "breastplate": "Breastplate",
     "chain_mail": "Chain Mail",
+    "chain_shirt": "Chain Shirt",
+    "half_plate": "Half Plate",
+    "hide": "Hide Armor",
     "leather": "Leather Armor",
+    "padded": "Padded Armor",
+    "plate": "Plate Armor",
+    "ring_mail": "Ring Mail",
     "scale_mail": "Scale Mail",
     "shield": "Shield",
+    "splint": "Splint Armor",
+    "studded_leather": "Studded Leather Armor",
     "wooden_shield": "Wooden Shield"
   },
 
@@ -2312,6 +2329,8 @@
     "arcane_tradition_features": "Arcane Tradition Features",
     "artisan_tool_proficiency": "Artisan Tool Proficiency",
     "artisan_tool_proficiencies": "Artisan Tool Proficiencies",
+    "armor_proficiency": "Armor Proficiency",
+    "armor_proficiencies": "Armor Proficiencies",
     "bonus": "Bonus",
     "bonus_action": "Bonus Action",
     "cantrip": "Cantrip",
@@ -2359,6 +2378,8 @@
     "level_1_spells": "Spells - Level 1",
     "kilometer": "Kilometer",
     "kilometers": "Kilometers",
+    "martial_melee_weapons": "Martial Melee Weapons",
+    "martial_ranged_weapons": "Martial Ranged Weapons",
     "max_hp": "Max HP",
     "mile": "Mile",
     "miles": "Miles",
@@ -2380,6 +2401,8 @@
     "select_traits": "Select Your Traits",
     "self": "Self",
     "sight": "Sight",
+    "simple_melee_weapons": "Simple Melee Weapons",
+    "simple_ranged_weapons": "Simple Ranged Weapons",
     "size": "Size",
     "sizes": "Sizes",
     "skill": "Skill",
@@ -2393,6 +2416,8 @@
     "spell_attack_modifier": "Spell Attack Modifier",
     "spellcasting_ability": "Spellcasting Ability",
     "spellcasting_ability_modifier": "your spellcasting ability modifier",
+    "spell_modifier": "Spell Modifier",
+    "spell_modifiers": "Spell Modifiers",
     "spells": "Spells",
     "spell_save_dc": "Spell Save DC",
     "spell_slot": "Spell Slot",
@@ -2401,6 +2426,8 @@
     "squares": "Squares",
     "stat": "Stat",
     "stats": "Stats",
+    "stat_proficiency": "Stat Proficiency",
+    "stat_proficiencies": "Stat Proficiencies",
     "stat_bonus": "Stat Bonus",
     "stat_bonuses": "Stat Bonuses",
     "swimming_speed": "Swimming Speed",
@@ -2410,6 +2437,8 @@
     "touch": "Touch",
     "unlimited": "Unlimited",
     "weapon_attacks": "Weapon Attacks",
+    "weapon_proficiency": "Weapon Proficiency",
+    "weapon_proficiencies": "Weapon Proficiencies",
     "your": "Your"
   },
 

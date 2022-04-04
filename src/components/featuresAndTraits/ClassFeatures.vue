@@ -1,5 +1,5 @@
 <template>
-  <section class="class-features-area" v-if="classData.classFeatures">
+  <section class="class-features-area" v-if="classData.id !== 'custom'">
     <div id="hp-area" class="feature-section">
       <h2 class="card-subheader">
         {{ $t("character_creation.classes.subtitles.hit_points") }}
@@ -105,7 +105,7 @@
       class="feature-section"
     >
       <h2 class="card-subheader">
-        {{ $t("character_creation.classes.subtitles.skill_proficiencies") }}
+        {{ $t("general_labels.stat_proficiencies") }}
       </h2>
 
       <section class="class-features-subarea">
@@ -304,13 +304,15 @@ export default {
     weaponProficiencies() {
       let weapons = [];
 
-      this.classData.classFeatures.weapons.forEach((weapon) => {
-        if (weapon === "martial_weapons")
-          weapons.push(...this.availableMartialWeapons);
-        else if (weapon === "simple_weapons")
-          weapons.push(...this.availableSimpleWeapons);
-        else weapons.push(weapon);
-      });
+      if (this.classData.classFeatures.weapons) {
+        this.classData.classFeatures.weapons.forEach((weapon) => {
+          if (weapon === "martial_weapons")
+            weapons.push(...this.availableMartialWeapons);
+          else if (weapon === "simple_weapons")
+            weapons.push(...this.availableSimpleWeapons);
+          else weapons.push(weapon);
+        });
+      }
 
       return weapons.sort();
     },

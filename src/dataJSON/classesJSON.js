@@ -16,7 +16,200 @@ const classes = [
   {
     id: "custom",
     name: "",
-    bonuses: {},
+    classFeatures: {
+      levels: {
+        level1: {
+          proficiencyBonus: 2,
+        },
+        level2: {
+          proficiencyBonus: 2,
+        },
+        level3: {
+          proficiencyBonus: 2,
+        },
+        level4: {
+          proficiencyBonus: 2,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_1"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level5: {
+          proficiencyBonus: 3,
+        },
+        level6: {
+          proficiencyBonus: 3,
+        },
+        level7: {
+          proficiencyBonus: 3,
+        },
+        level8: {
+          proficiencyBonus: 3,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_2"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level9: {
+          proficiencyBonus: 4,
+        },
+        level10: {
+          proficiencyBonus: 4,
+        },
+        level11: {
+          proficiencyBonus: 4,
+        },
+        level12: {
+          proficiencyBonus: 4,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_3"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level13: {
+          proficiencyBonus: 5,
+        },
+        level14: {
+          proficiencyBonus: 5,
+        },
+        level15: {
+          proficiencyBonus: 5,
+        },
+        level16: {
+          proficiencyBonus: 5,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_4"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level17: {
+          proficiencyBonus: 6,
+        },
+        level18: {
+          proficiencyBonus: 6,
+        },
+        level19: {
+          proficiencyBonus: 6,
+          features: [
+            {
+              name: i18n.t(
+                "character_creation.classes.ability_score_improvement.name_5"
+              ),
+              abilityScore: 2,
+            },
+          ],
+        },
+        level20: {
+          proficiencyBonus: 6,
+        },
+      },
+    },
+    bonuses: {
+      hitPoints: {
+        choices: [4, 6, 8, 10, 12],
+        amount: 1,
+        selected: [],
+      },
+      stats: {
+        choices: ["all"],
+        amount: 2,
+        selected: [],
+      },
+      skills: {
+        choices: ["all"],
+        amount: 3,
+        selected: [],
+      },
+      armors: {
+        choices: [
+          i18n.t("proficiencies.light_armor"),
+          i18n.t("proficiencies.medium_armor"),
+          i18n.t("proficiencies.heavy_armor"),
+          i18n.t("proficiencies.shields"),
+        ],
+        amount: 2,
+        selected: [],
+      },
+      weapons: {
+        choices: [
+          i18n.t("general_labels.martial_melee_weapons"),
+          i18n.t("general_labels.martial_ranged_weapons"),
+          i18n.t("general_labels.simple_melee_weapons"),
+          i18n.t("general_labels.simple_ranged_weapons"),
+        ],
+        amount: 2,
+        selected: [],
+      },
+      spellModifiers: {
+        choices: ["all"],
+        amount: 1,
+        selected: [],
+      },
+      equipment: {
+        choices: [
+          {
+            choices: [["simple_weapons", "martial_weapons"]],
+            amount: 2,
+            selected: [],
+          },
+          {
+            choices: [["all_armors"]],
+            amount: 1,
+            selected: [],
+          },
+          {
+            choices: [
+              [
+                i18n.t("character_creation.classes.warlock.arcane_focus"),
+                i18n.t("character_creation.classes.warlock.component_pouch"),
+                "musical_instruments",
+              ],
+            ],
+            amount: 2,
+            selected: [],
+          },
+          {
+            choices: [
+              [
+                { pack: "burglars_pack" },
+                { pack: "diplomats_pack" },
+                { pack: "dungeoneers_pack" },
+                { pack: "entertainers_pack" },
+                { pack: "explorers_pack" },
+                { pack: "priests_pack" },
+                { pack: "scholars_pack" },
+              ],
+            ],
+            amount: 1,
+            selected: [],
+          },
+        ],
+      },
+      cantrips: {
+        amount: 2,
+        selected: [],
+      },
+      level1Spells: {
+        amount: 2,
+        selected: [],
+      },
+    },
   },
 
   {

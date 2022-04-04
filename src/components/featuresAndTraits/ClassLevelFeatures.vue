@@ -1,5 +1,5 @@
 <template>
-  <section class="class-features-area">
+  <section class="class-features-area" v-if="classData.id !== 'custom'">
     <h1 class="class-features-level-title">
       {{ $t("character_creation.classes.subtitles.class_features") }}
     </h1>

@@ -269,6 +269,66 @@
       </div>
     </div>
 
+    <div class="bonus-section" v-if="hitPoints && hitPoints.choices">
+      <h1 class="card-subheader">
+        {{ $t("general_labels.choose") }}
+        {{ hitPoints.amount }}
+        {{ $t("character_creation.classes.labels.hit_points_value") }}
+      </h1>
+      <h2 class="mini-subheader">
+        {{ $t("character_creation.classes.labels.hit_points_value_subheader") }}
+      </h2>
+      <div class="bonus-item-area">
+        <button
+          :id="`hit-point-bonus-${index}`"
+          class="bonus-item card"
+          :class="{ selected: bonuses.hitPoints.selected.includes(hitPoint) }"
+          v-for="(hitPoint, index) in hitPoints.choices"
+          :key="`hit-point-bonus-${index}`"
+          :title="`${hitPoint} ${$t(
+            'character_creation.classes.modal.buttons.titles.hit_point_bonus'
+          )}`"
+          :disabled="
+            !bonuses.hitPoints.selected.includes(hitPoint) &&
+            bonuses.hitPoints.amount === 0
+          "
+          @click="updateHitPointSelections(hitPoint)"
+        >
+          <p class="bonus-item-number">{{ hitPoint }}</p>
+        </button>
+      </div>
+    </div>
+
+    <div class="bonus-section" v-if="stats && stats.choices">
+      <h1 class="card-subheader">
+        {{ $t("general_labels.choose") }}
+        {{ stats.amount }}
+        {{
+          stats.amount === 1
+            ? $t("general_labels.stat_proficiency")
+            : $t("general_labels.stat_proficiencies")
+        }}
+      </h1>
+      <div class="bonus-item-area">
+        <button
+          :id="`stat-bonus-${index}`"
+          class="bonus-item card"
+          :class="{ selected: bonuses.stats.selected.includes(stat) }"
+          v-for="(stat, index) in stats.choices"
+          :key="`stat-bonus-${index}`"
+          :title="`${stat} ${$t(
+            'character_creation.classes.modal.buttons.titles.stat_bonus'
+          )}`"
+          :disabled="
+            !bonuses.stats.selected.includes(stat) && bonuses.stats.amount === 0
+          "
+          @click="updateStatSelections(stat)"
+        >
+          <p class="bonus-item-label">{{ stat }}</p>
+        </button>
+      </div>
+    </div>
+
     <div class="bonus-section" v-if="skills && skills.choices">
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
@@ -338,6 +398,42 @@
       </div>
     </div>
 
+    <div class="bonus-section" v-if="spellModifiers && spellModifiers.choices">
+      <h1 class="card-subheader">
+        {{ $t("general_labels.choose") }}
+        {{ spellModifiers.amount }}
+        {{
+          spellModifiers.amount === 1
+            ? $t("general_labels.spell_modifier")
+            : $t("general_labels.spell_modifiers")
+        }}
+      </h1>
+      <h2 class="mini-subheader">
+        {{ $t("character_creation.classes.labels.spell_modifier") }}
+      </h2>
+      <div class="bonus-item-area">
+        <button
+          :id="`spell-modifier-bonus-${index}`"
+          class="bonus-item card"
+          :class="{
+            selected: bonuses.spellModifiers.selected.includes(spellModifier),
+          }"
+          v-for="(spellModifier, index) in spellModifiers.choices"
+          :key="`spell-modifier-bonus-${index}`"
+          :title="`${spellModifier} ${$t(
+            'character_creation.classes.modal.buttons.titles.spell_modifier_bonus'
+          )}`"
+          :disabled="
+            !bonuses.spellModifiers.selected.includes(spellModifier) &&
+            bonuses.spellModifiers.amount === 0
+          "
+          @click="updateSpellModifierSelections(spellModifier)"
+        >
+          <p class="bonus-item-label">{{ spellModifier }}</p>
+        </button>
+      </div>
+    </div>
+
     <div class="bonus-section" v-if="cantrips && cantrips.choices">
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
@@ -364,15 +460,15 @@
           "
           @click="openModalWithSpellData(cantrip)"
         >
-          <div class="spell-icons-area">
+          <div class="icons-area">
             <mdicon
               v-if="cantrip.damage"
-              class="attack-icon spell-icon"
+              class="attack-icon icon"
               name="sword-cross"
             />
             <mdicon
               v-if="cantrip.healing"
-              class="heal-icon spell-icon"
+              class="heal-icon icon"
               name="bottle-tonic-plus"
             />
           </div>
@@ -409,15 +505,15 @@
           "
           @click="openModalWithSpellData(level1Spell)"
         >
-          <div class="spell-icons-area">
+          <div class="icons-area">
             <mdicon
               v-if="level1Spell.damage"
-              class="attack-icon spell-icon"
+              class="attack-icon icon"
               name="sword-cross"
             />
             <mdicon
               v-if="level1Spell.healing"
-              class="heal-icon spell-icon"
+              class="heal-icon icon"
               name="bottle-tonic-plus"
             />
           </div>
@@ -452,6 +548,68 @@
           @click="updateToolSelections(tool)"
         >
           <p class="bonus-item-label">{{ tool }}</p>
+        </button>
+      </div>
+    </div>
+
+    <div class="bonus-section" v-if="armors && armors.choices">
+      <h1 class="card-subheader">
+        {{ $t("general_labels.choose") }}
+        {{ armors.amount }}
+        {{
+          armors.amount === 1
+            ? $t("general_labels.armor_proficiency")
+            : $t("general_labels.armor_proficiencies")
+        }}
+      </h1>
+      <div class="bonus-item-area">
+        <button
+          :id="`armor-bonus-${index}`"
+          class="bonus-item card"
+          :class="{ selected: bonuses.armors.selected.includes(armor) }"
+          v-for="(armor, index) in armors.choices"
+          :key="`armor-bonus-${index}`"
+          :title="`${armor} ${$t(
+            'character_creation.classes.modal.buttons.titles.armor_bonus'
+          )}`"
+          :disabled="
+            !bonuses.armors.selected.includes(armor) &&
+            bonuses.armors.amount === 0
+          "
+          @click="updateArmorSelections(armor)"
+        >
+          <p class="bonus-item-label">{{ armor }}</p>
+        </button>
+      </div>
+    </div>
+
+    <div class="bonus-section" v-if="weapons && weapons.choices">
+      <h1 class="card-subheader">
+        {{ $t("general_labels.choose") }}
+        {{ weapons.amount }}
+        {{
+          weapons.amount === 1
+            ? $t("general_labels.weapon_proficiency")
+            : $t("general_labels.weapon_proficiencies")
+        }}
+      </h1>
+      <div class="bonus-item-area">
+        <button
+          :id="`weapon-bonus-${index}`"
+          class="bonus-item card"
+          :class="{ selected: bonuses.weapons.selected.includes(weapon) }"
+          v-for="(weapon, index) in weapons.choices"
+          :key="`weapon-bonus-${index}`"
+          :title="`${weapon} ${$t(
+            'character_creation.classes.modal.buttons.titles.weapon_bonus'
+          )}`"
+          :disabled="
+            !bonuses.weapons.selected.includes(weapon) &&
+            bonuses.weapons.amount === 0
+          "
+          @click="updateWeaponSelections(weapon)"
+        >
+          <p class="bonus-item-label">{{ weapon }}</p>
         </button>
       </div>
     </div>
@@ -599,6 +757,22 @@ export default {
   data() {
     return {
       allowedEnemyLanguages: [],
+      availableArmors: [
+        this.$t("armors.breastplate"),
+        this.$t("armors.chain_mail"),
+        this.$t("armors.chain_shirt"),
+        this.$t("armors.half_plate"),
+        this.$t("armors.hide"),
+        this.$t("armors.leather"),
+        this.$t("armors.padded"),
+        this.$t("armors.plate"),
+        this.$t("armors.ring_mail"),
+        this.$t("armors.scale_mail"),
+        this.$t("armors.shield"),
+        this.$t("armors.splint"),
+        this.$t("armors.studded_leather"),
+        this.$t("armors.wooden_shield"),
+      ],
       availableFavoredEnemies: [
         this.$t("enemy_types.aberrations"),
         this.$t("enemy_types.beasts"),
@@ -856,6 +1030,14 @@ export default {
         this.$t("skills.stealth"),
         this.$t("skills.survival"),
       ],
+      availableStats: [
+        this.$t("stats.charisma"),
+        this.$t("stats.constitution"),
+        this.$t("stats.dexterity"),
+        this.$t("stats.intelligence"),
+        this.$t("stats.strength"),
+        this.$t("stats.wisdom"),
+      ],
       enemyLanguagesSpoken: {
         aberrations: [
           this.$t("languages.deep_speech"),
@@ -964,6 +1146,9 @@ export default {
     };
   },
   computed: {
+    armors() {
+      return this.bonuses.armors ?? [];
+    },
     bonuses() {
       return this.classData.bonuses;
     },
@@ -1037,6 +1222,9 @@ export default {
     fightingStyles() {
       return this.bonuses.fightingStyles ?? [];
     },
+    hitPoints() {
+      return this.bonuses.hitPoints ?? [];
+    },
     lands() {
       return this.bonuses.lands ?? [];
     },
@@ -1080,6 +1268,28 @@ export default {
       }
       return choices;
     },
+    spellModifiers() {
+      let choices = [];
+      if (this.bonuses?.spellModifiers) {
+        if (this.bonuses.spellModifiers?.choices?.[0] === "all") {
+          // eslint-disable-next-line vue/no-side-effects-in-computed-properties
+          this.bonuses.spellModifiers.choices = this.availableStats;
+        }
+        choices = this.bonuses.spellModifiers;
+      }
+      return choices;
+    },
+    stats() {
+      let choices = [];
+      if (this.bonuses?.stats) {
+        if (this.bonuses.stats?.choices?.[0] === "all") {
+          // eslint-disable-next-line vue/no-side-effects-in-computed-properties
+          this.bonuses.stats.choices = this.availableStats;
+        }
+        choices = this.bonuses.stats;
+      }
+      return choices;
+    },
     tools() {
       let choices = [];
       if (this.bonuses?.tools?.choices.length > 0) {
@@ -1093,6 +1303,9 @@ export default {
         choices = this.bonuses.tools;
       }
       return choices;
+    },
+    weapons() {
+      return this.bonuses.weapons ?? [];
     },
   },
   created() {
@@ -1110,15 +1323,19 @@ export default {
       let enemyLanguagesAreValid = false;
       let favoredTerrainsAreValid = false;
       let dragonAncestorsAreValid = false;
+      let hitPointsAreValid = false;
+      let statsAreValid = false;
       let skillsAreValid = false;
       let expertisesAreValid = false;
+      let spellModifiersAreValid = false;
       let cantripsAreValid = false;
       let level1SpellsAreValid = false;
       let toolsAreValid = false;
+      let armorsAreValid = false;
+      let weaponsAreValid = false;
       let equipmentSelectionsAreValid = true;
-      // TODO:
-      // let customClassNameIsValid =
-      //   this.classData.id === "custom" && this.classData.name.length > 0;
+      let customClassNameIsValid =
+        this.classData.id === "custom" && this.classData.name.length > 0;
 
       if (this.lands && Object.entries(this.lands).length > 0) {
         if (this.lands.amount === 0) landsAreValid = true;
@@ -1159,6 +1376,14 @@ export default {
         if (this.dragonAncestors.amount === 0) dragonAncestorsAreValid = true;
       } else dragonAncestorsAreValid = true;
 
+      if (this.hitPoints && Object.entries(this.hitPoints).length > 0) {
+        if (this.hitPoints.amount === 0) hitPointsAreValid = true;
+      } else hitPointsAreValid = true;
+
+      if (this.stats && Object.entries(this.stats).length > 0) {
+        if (this.stats.amount === 0) statsAreValid = true;
+      } else statsAreValid = true;
+
       if (this.skills && Object.entries(this.skills).length > 0) {
         if (this.skills.amount === 0) skillsAreValid = true;
       } else skillsAreValid = true;
@@ -1166,6 +1391,13 @@ export default {
       if (this.expertises && Object.entries(this.expertises).length > 0) {
         if (this.expertises.amount === 0) expertisesAreValid = true;
       } else expertisesAreValid = true;
+
+      if (
+        this.spellModifiers &&
+        Object.entries(this.spellModifiers).length > 0
+      ) {
+        if (this.spellModifiers.amount === 0) spellModifiersAreValid = true;
+      } else spellModifiersAreValid = true;
 
       if (this.cantrips && Object.entries(this.cantrips).length > 0) {
         if (this.cantrips.amount === 0) cantripsAreValid = true;
@@ -1178,6 +1410,14 @@ export default {
       if (this.tools && Object.entries(this.tools).length > 0) {
         if (this.tools.amount === 0) toolsAreValid = true;
       } else toolsAreValid = true;
+
+      if (this.armors && Object.entries(this.armors).length > 0) {
+        if (this.armors.amount === 0) armorsAreValid = true;
+      } else armorsAreValid = true;
+
+      if (this.weapons && Object.entries(this.weapons).length > 0) {
+        if (this.weapons.amount === 0) weaponsAreValid = true;
+      } else weaponsAreValid = true;
 
       let equipmentListsValidity = [];
       this.bonuses.equipment.choices.forEach((choiceGroup) => {
@@ -1195,12 +1435,18 @@ export default {
           enemyLanguagesAreValid &&
           favoredTerrainsAreValid &&
           dragonAncestorsAreValid &&
+          hitPointsAreValid &&
+          statsAreValid &&
           skillsAreValid &&
           expertisesAreValid &&
+          spellModifiersAreValid &&
           cantripsAreValid &&
           level1SpellsAreValid &&
           toolsAreValid &&
-          equipmentSelectionsAreValid
+          armorsAreValid &&
+          weaponsAreValid &&
+          equipmentSelectionsAreValid &&
+          customClassNameIsValid
       );
     },
     closeModal() {
@@ -1251,8 +1497,7 @@ export default {
     },
     getAvailableItems(itemList, choiceGroups) {
       const itemLists = {
-        diplomats_pack: this.packs.diplomats_pack,
-        entertainers_pack: this.packs.entertainers_pack,
+        all_armors: this.availableArmors,
         martial_weapons: this.availableMartialWeapons,
         musical_instruments: this.availableMusicalInstruments,
         simple_melee_weapons: this.availableSimpleMeleeWeapons,
@@ -1300,6 +1545,19 @@ export default {
       this.displayedSpellData = spell;
       this.showSpellData = true;
       this.$emit("updateSpellModalIsOpen", true);
+    },
+    updateArmorSelections(armor) {
+      if (this.bonuses.armors.selected.includes(armor)) {
+        this.bonuses.armors.selected.splice(
+          this.bonuses.armors.selected.indexOf(armor),
+          1
+        );
+        this.bonuses.armors.amount++;
+      } else {
+        this.bonuses.armors.selected.push(armor);
+        this.bonuses.armors.amount--;
+      }
+      this.checkIsValid();
     },
     updateDragonAncestorSelections(dragonAncestor) {
       if (this.bonuses.dragonAncestors.selected.includes(dragonAncestor)) {
@@ -1399,6 +1657,19 @@ export default {
       }
       this.checkIsValid();
     },
+    updateHitPointSelections(hitPoint) {
+      if (this.bonuses.hitPoints.selected.includes(hitPoint)) {
+        this.bonuses.hitPoints.selected.splice(
+          this.bonuses.hitPoints.selected.indexOf(hitPoint),
+          1
+        );
+        this.bonuses.hitPoints.amount++;
+      } else {
+        this.bonuses.hitPoints.selected.push(hitPoint);
+        this.bonuses.hitPoints.amount--;
+      }
+      this.checkIsValid();
+    },
     updateLandSelections(land) {
       if (this.bonuses.lands.selected.includes(land)) {
         this.bonuses.lands.selected.splice(
@@ -1409,6 +1680,32 @@ export default {
       } else {
         this.bonuses.lands.selected.push(land);
         this.bonuses.lands.amount--;
+      }
+      this.checkIsValid();
+    },
+    updateSpellModifierSelections(spellModifier) {
+      if (this.bonuses.spellModifiers.selected.includes(spellModifier)) {
+        this.bonuses.spellModifiers.selected.splice(
+          this.bonuses.spellModifiers.selected.indexOf(spellModifier),
+          1
+        );
+        this.bonuses.spellModifiers.amount++;
+      } else {
+        this.bonuses.spellModifiers.selected.push(spellModifier);
+        this.bonuses.spellModifiers.amount--;
+      }
+      this.checkIsValid();
+    },
+    updateStatSelections(stat) {
+      if (this.bonuses.stats.selected.includes(stat)) {
+        this.bonuses.stats.selected.splice(
+          this.bonuses.stats.selected.indexOf(stat),
+          1
+        );
+        this.bonuses.stats.amount++;
+      } else {
+        this.bonuses.stats.selected.push(stat);
+        this.bonuses.stats.amount--;
       }
       this.checkIsValid();
     },
@@ -1461,6 +1758,19 @@ export default {
       }
       this.checkIsValid();
     },
+    updateWeaponSelections(weapon) {
+      if (this.bonuses.weapons.selected.includes(weapon)) {
+        this.bonuses.weapons.selected.splice(
+          this.bonuses.weapons.selected.indexOf(weapon),
+          1
+        );
+        this.bonuses.weapons.amount++;
+      } else {
+        this.bonuses.weapons.selected.push(weapon);
+        this.bonuses.weapons.amount--;
+      }
+      this.checkIsValid();
+    },
   },
 };
 </script>
@@ -1497,7 +1807,7 @@ export default {
       border: solid 4px transparent !important;
       box-shadow: none !important;
 
-      .spell-icon svg {
+      .icon svg {
         fill: var(--secondary-text-color) !important;
       }
     }
@@ -1516,15 +1826,20 @@ export default {
       font-size: 24px;
       margin: 0;
     }
+    .bonus-item-number {
+      text-align: center;
+      font-size: 48px;
+      margin: 0;
+    }
 
-    .spell-icons-area {
+    .icons-area {
       width: 90%;
       position: absolute;
       top: 4px;
       display: flex;
       justify-content: flex-end;
 
-      .spell-icon svg {
+      .icon svg {
         fill: var(--primary-text-color);
       }
 
