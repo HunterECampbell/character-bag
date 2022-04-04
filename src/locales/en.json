@@ -218,7 +218,7 @@
           "name": "Rage",
           "description": {
             "value_1": "In battle, you fight with primal ferocity. On your turn, you can enter a rage as a bonus action.",
-            "value_2": "While raging, you gain the following benefits if you aren’t wearing heavy armor:"
+            "value_2": "While raging, you gain the following benefits if you aren't wearing heavy armor:"
           },
           "description_list": {
             "value_1": "You have advantage on Strength checks and Strength saving throws.",
@@ -226,8 +226,8 @@
             "value_3": "You have resistance to bludgeoning, piercing, and slashing damage."
           },
           "description_after": {
-            "value_1": "If you are able to cast spells, you can’t cast them or concentrate on them while raging.",
-            "value_2": "Your rage lasts for 1 minute (10 turns). It ends early if you are knocked unconscious or if your turn ends and you haven’t attacked a hostile creature since your last turn or taken damage since then. You can also end your rage on your turn as a bonus action.",
+            "value_1": "If you are able to cast spells, you can't cast them or concentrate on them while raging.",
+            "value_2": "Your rage lasts for 1 minute (10 turns). It ends early if you are knocked unconscious or if your turn ends and you haven't attacked a hostile creature since your last turn or taken damage since then. You can also end your rage on your turn as a bonus action.",
             "value_3": "Once you have raged the number of times shown for your barbarian level, you must finish a long rest before you can rage again."
           }
         },
@@ -248,9 +248,9 @@
         "danger_sense": {
           "name": "Danger Sense",
           "description": {
-            "value_1": "You gain an uncanny sense of when things nearby aren’t as they should be, giving you an edge when you dodge away from danger.",
+            "value_1": "You gain an uncanny sense of when things nearby aren't as they should be, giving you an edge when you dodge away from danger.",
             "value_2": "You have advantage on Dexterity saving throws against effects that you can see, such as traps and spells.",
-            "value_3": "To gain this benefit, you can’t be blinded, deafened, or incapacitated."
+            "value_3": "To gain this benefit, you can't be blinded, deafened, or incapacitated."
           }
         },
         "frenzy": {
@@ -273,14 +273,14 @@
           "name": "Mindless Rage",
           "immunity": "Charmed and Frightened during your Rage",
           "description": {
-            "value_1": "You can’t be charmed or frightened while raging. If you are charmed or frightened when you enter your rage, the effect is suspended for the duration of the rage."
+            "value_1": "You can't be charmed or frightened while raging. If you are charmed or frightened when you enter your rage, the effect is suspended for the duration of the rage."
           }
         },
         "feral_instinct": {
           "name": "Feral Instinct",
           "description": {
             "value_1": "Your instincts are so honed that you have advantage on initiative rolls.",
-            "value_2": "Additionally, if you are surprised at the beginning of combat and aren’t incapacitated, you can act normally on your first turn, but only if you enter your Rage before doing anything else on that turn."
+            "value_2": "Additionally, if you are surprised at the beginning of combat and aren't incapacitated, you can act normally on your first turn, but only if you enter your Rage before doing anything else on that turn."
           }
         },
         "brutal_critical": {
@@ -296,13 +296,13 @@
           "bonus": "Frighten 1 Creature",
           "description": {
             "value_1": "You can use your action to frighten someone with your menacing presence. When you do so, choose 1 creature that you can see within 6 squares of you. If the creature can see or hear you, it must succeed on a Wisdom saving throw (DC equal to 8 + your proficiency bonus + your Charisma modifier) or be frightened of you until the end of your next turn. On subsequent turns, you can use your action to extend the duration of this effect on the frightened creature until the end of your next turn. This effect ends if the creature ends its turn out of line of sight or more than 12 squares away from you.",
-            "value_2": "If the creature succeeds on its saving throw, you can’t use this feature on that creature again for 24 hours."
+            "value_2": "If the creature succeeds on its saving throw, you can't use this feature on that creature again for 24 hours."
           }
         },
         "relentless_rage": {
           "name": "Relentless Rage",
           "description": {
-            "value_1": "Your rage can keep you fighting despite grievous wounds. If you drop to 0 hit points while you’re raging and don’t die outright, you can make a DC 10 Constitution saving throw. If you succeed, you drop to 1 hit point instead.",
+            "value_1": "Your rage can keep you fighting despite grievous wounds. If you drop to 0 hit points while you're raging and don't die outright, you can make a DC 10 Constitution saving throw. If you succeed, you drop to 1 hit point instead.",
             "value_2": "Each time you use this feature after the first, the DC increases by 5. When you finish a short or long rest, the DC resets to 10."
           }
         },
@@ -374,7 +374,7 @@
         "jack_of_all_trades": {
           "name": "Jack of All Trades",
           "description": {
-            "value_1": "You can add 1/2 your proficiency bonus, rounded down, to any ability check you make that doesn’t already include your proficiency bonus."
+            "value_1": "You can add 1/2 your proficiency bonus, rounded down, to any ability check you make that doesn't already include your proficiency bonus."
           }
         },
         "song_of_rest": {
@@ -401,8 +401,8 @@
           "name": "Cutting Words",
           "bonus": "-1d6 from a creature's check",
           "description": {
-            "value_1": "You learn how to use your wit to distract, confuse, and otherwise sap the confidence and competence of others. When a creature that you can see within 12 squares of you makes an attack roll, an ability check, or a damage roll, you can use your reaction to expend 1 of your uses of Bardic Inspiration, rolling a Bardic Inspiration die and subtracting the number rolled from the creature’s roll. You can choose to use this feature after the creature makes its roll, but before the GM determines whether the attack roll or ability check succeeds or fails, or before the creature deals its damage.",
-            "value_2": "The creature is immune if it can’t hear you or if it’s immune to being charmed."
+            "value_1": "You learn how to use your wit to distract, confuse, and otherwise sap the confidence and competence of others. When a creature that you can see within 12 squares of you makes an attack roll, an ability check, or a damage roll, you can use your reaction to expend 1 of your uses of Bardic Inspiration, rolling a Bardic Inspiration die and subtracting the number rolled from the creature's roll. You can choose to use this feature after the creature makes its roll, but before the GM determines whether the attack roll or ability check succeeds or fails, or before the creature deals its damage.",
+            "value_2": "The creature is immune if it can't hear you or if it's immune to being charmed."
           }
         },
         "font_of_inspiration": {
@@ -439,7 +439,7 @@
             "value_1": "As a conduit for divine power, you can cast cleric spells.",
             "value_2": "You can use a holy symbol as a spellcasting focus for your cleric spells.",
             "value_3": "You prepare the list of cleric spells that are available for you to cast, choosing from the cleric spell list. When you do so, choose a number of cleric spells equal to your Wisdom modifier + your cleric level (minimum of 1 spell). The spells must be of a level for which you have spell slots.",
-            "value_4": "For example, if you are a 3rd level cleric, you have 4 1st level and 2 2nd level spell slots. With a Wisdom of 16, your list of prepared spells can include 6 spells of 1st or 2nd level, in any combination. If you prepare the 1st level spell cure wounds, you can cast it using a 1st level or 2nd level slot. Casting the spell doesn’t remove it from your list of prepared spells.",
+            "value_4": "For example, if you are a 3rd level cleric, you have 4 1st level and 2 2nd level spell slots. With a Wisdom of 16, your list of prepared spells can include 6 spells of 1st or 2nd level, in any combination. If you prepare the 1st level spell cure wounds, you can cast it using a 1st level or 2nd level slot. Casting the spell doesn't remove it from your list of prepared spells.",
             "value_5": "You can change your list of prepared spells when you finish a long rest. Preparing a new list of cleric spells requires time spent in prayer and meditation: at least 1 minute per spell level for each spell on your list.",
             "value_6": "Wisdom is your spellcasting ability for your cleric spells. The power of your spells comes from your devotion to your deity. You use your Wisdom whenever a cleric spell refers to your spellcasting ability. In addition, you use your Wisdom modifier when setting the saving throw DC for a cleric spell you cast and when making an attack roll with one."
           },
@@ -462,7 +462,7 @@
           "name": "Disciple of Life",
           "bonus": "Healing Spells do 2 + the spell's level",
           "description": {
-            "value_1": "Your healing spells are more effective. Whenever you use a spell of 1st level or higher to restore hit points to a creature, the creature regains additional hit points equal to 2 + the spell’s level."
+            "value_1": "Your healing spells are more effective. Whenever you use a spell of 1st level or higher to restore hit points to a creature, the creature regains additional hit points equal to 2 + the spell's level."
           }
         },
         "channel_divinity": {
@@ -482,7 +482,7 @@
           "name": "Turn Undead",
           "description": {
             "value_1": "As an action, you present your holy symbol and speak a prayer censuring the undead. Each undead that can see or hear you within 6 squares of you must make a Wisdom saving throw. If the creature fails its saving throw, it is turned for 1 minute (10 turns) or until it takes any damage.",
-            "value_2": "A turned creature must spend its turns trying to move as far away from you as it can, and it can’t willingly move to a space within 6 squares of you. It also can’t take reactions. For its action, it can use only the Dash action or try to escape from an effect that prevents it from moving. If there’s nowhere to move, the creature can use the Dodge action."
+            "value_2": "A turned creature must spend its turns trying to move as far away from you as it can, and it can't willingly move to a space within 6 squares of you. It also can't take reactions. For its action, it can use only the Dash action or try to escape from an effect that prevents it from moving. If there's nowhere to move, the creature can use the Dodge action."
           }
         },
         "preserve_life": {
@@ -492,7 +492,7 @@
             "value_1": "You can use your Channel Divinity to heal the badly injured.",
             "value_2": "As an action, you present your holy symbol and evoke healing energy that can restore a number of hit points equal to 5x your cleric level.",
             "value_3": "Choose any creatures within 6 squares of you, and divide those hit points among them. This feature can restore a creature to no more than 1/2 of its hit point maximum.",
-            "value_4": "You can’t use this feature on an undead or a construct."
+            "value_4": "You can't use this feature on an undead or a construct."
           }
         },
         "destroy_undead": {
@@ -514,7 +514,7 @@
           "name": "Blessed Healer",
           "bonus": "Healing others heals you 2 + the spell's level",
           "description": {
-            "value_1": "The healing spells you cast on others heal you as well. When you cast a spell of 1st level or higher that restores hit points to a creature other than you, you regain hit points equal to 2 + the spell’s level."
+            "value_1": "The healing spells you cast on others heal you as well. When you cast a spell of 1st level or higher that restores hit points to a creature other than you, you regain hit points equal to 2 + the spell's level."
           }
         },
         "divine_strike": {
@@ -533,8 +533,8 @@
           "bonus_2": "Call on your deity to help you without rolling your dice",
           "description": {
             "value_1": "You can call on your deity to intervene on your behalf when your need is great.",
-            "value_2": "Imploring your deity’s aid requires you to use your action. Describe the assistance you seek, and roll percentile dice. If you roll a number equal to or lower than your cleric level, your deity intervenes. The GM chooses the nature of the intervention; the effect of any cleric spell or cleric domain spell would be appropriate.",
-            "value_3": "If your deity intervenes, you can’t use this feature again for 7 days. Otherwise, you can use it again after you finish a long rest.",
+            "value_2": "Imploring your deity's aid requires you to use your action. Describe the assistance you seek, and roll percentile dice. If you roll a number equal to or lower than your cleric level, your deity intervenes. The GM chooses the nature of the intervention; the effect of any cleric spell or cleric domain spell would be appropriate.",
+            "value_3": "If your deity intervenes, you can't use this feature again for 7 days. Otherwise, you can use it again after you finish a long rest.",
             "value_4": "At 20th level, your call for intervention succeeds automatically, no roll required."
           }
         },
@@ -633,7 +633,7 @@
         "druidic": {
           "name": "Druidic",
           "description": {
-            "value_1": "You know Druidic, the secret language of druids. You can speak the language and use it to leave hidden messages. You and others who know this language automatically spot such a message. Others spot the message’s presence with a successful DC 15 Wisdom (Perception) check but can’t decipher it without magic."
+            "value_1": "You know Druidic, the secret language of druids. You can speak the language and use it to leave hidden messages. You and others who know this language automatically spot such a message. Others spot the message's presence with a successful DC 15 Wisdom (Perception) check but can't decipher it without magic."
           }
         },
         "spellcasting": {
@@ -642,7 +642,7 @@
             "value_1": "Drawing on the divine essence of nature itself, you can cast spells to shape that essence to your will.",
             "value_2": "You can use a druidic focus as a spellcasting focus for your druid spells.",
             "value_3": "You prepare the list of druid spells that are available for you to cast. When you do so, choose a number of druid spells equal to your Wisdom modifier + your druid level (minimum of 1 spell). The spells must be of a level for which you have spell slots.",
-            "value_4": "For example, if you are a 3rd level druid, you have 4 1st level and 2 2nd level spell slots. With a Wisdom of 16, your list of prepared spells can include 6 spells of 1st or 2nd level, in any combination. If you prepare the 1st level spell Cure Wounds, you can cast it using a 1st level or 2nd level slot. Casting the spell doesn’t remove it from your list of prepared spells.",
+            "value_4": "For example, if you are a 3rd level druid, you have 4 1st level and 2 2nd level spell slots. With a Wisdom of 16, your list of prepared spells can include 6 spells of 1st or 2nd level, in any combination. If you prepare the 1st level spell Cure Wounds, you can cast it using a 1st level or 2nd level slot. Casting the spell doesn't remove it from your list of prepared spells.",
             "value_5": "You can also change your list of prepared spells when you finish a long rest. Preparing a new list of druid spells requires time spent in prayer and meditation: at least 1 minute per spell level for each spell on your list.",
             "value_6": "Wisdom is your spellcasting ability for your druid spells, since your magic draws upon your devotion and attunement to nature. You use your Wisdom whenever a spell refers to your spellcasting ability. In addition, you use your Wisdom modifier when setting the saving throw DC for a druid spell you cast and when making an attack roll with one."
           },
@@ -671,23 +671,23 @@
           "uses": "2 per Rest",
           "description": {
             "value_1": "You can use your action to magically assume the shape of a beast that you have seen before. You can use this feature twice. You regain expended uses when you finish a short or long rest.",
-            "value_2": "Your druid level determines the beasts you can transform into, as shown above. At 2nd level, for example, you can transform into any beast that has a challenge rating of 1/4 or lower that doesn’t have a flying or swimming speed.",
+            "value_2": "Your druid level determines the beasts you can transform into, as shown above. At 2nd level, for example, you can transform into any beast that has a challenge rating of 1/4 or lower that doesn't have a flying or swimming speed.",
             "value_3": "You can stay in a beast shape for a number of hours equal to 1/2 your druid level (rounded down). You then revert to your normal form unless you expend another use of this feature. You can revert to your normal form earlier by using a bonus action on your turn. You automatically revert if you fall unconscious, drop to 0 hit points, or die.",
             "value_4": "While you are transformed, the following rules apply:"
           },
           "description_list": {
-            "value_1": "Your game statistics are replaced by the statistics of the beast, but you retain your alignment, personality, and Intelligence, Wisdom, and Charisma scores. You also retain all of your skill and saving throw proficiencies, in addition to gaining those of the creature. If the creature has the same proficiency as you and the bonus in its stat block is higher than yours, use the creature’s bonus instead of yours. If the creature has any legendary or lair actions, you can’t use them.",
-            "value_2": "When you transform, you assume the beast’s hit points and Hit Dice. When you revert to your normal form, you return to the number of hit points you had before you transformed. However, if you revert as a result of dropping to 0 hit points, any excess damage carries over to your normal form. For example, if you take 10 damage in animal form and have only 1 hit point left, you revert and take 9 damage. As long as the excess damage doesn’t reduce your normal form to 0 hit points, you aren’t knocked unconscious.",
-            "value_3": "You can’t cast spells, and your ability to speak or take any action that requires hands is limited to the capabilities of your beast form. Transforming doesn’t break your concentration on a spell you’ve already cast, however, or prevent you from taking actions that are part of a spell, such as the Call Lightning spell, that you’ve already cast.",
-            "value_4": "You retain the benefit of any features from your class, race, or other source and can use them if the new form is physically capable of doing so. However, you can’t use any of your special senses, such as darkvision, unless your new form also has that sense.",
-            "value_5": "You choose whether your equipment falls to the ground in your space, merges into your new form, or is worn by it. Worn equipment functions as normal, but the GM decides whether it is practical for the new form to wear a piece of equipment, based on the creature’s shape and size. Your equipment doesn’t change size or shape to match the new form, and any equipment that the new form can’t wear must either fall to the ground or merge with it. Equipment that merges with the form has no effect until you leave the form."
+            "value_1": "Your game statistics are replaced by the statistics of the beast, but you retain your alignment, personality, and Intelligence, Wisdom, and Charisma scores. You also retain all of your skill and saving throw proficiencies, in addition to gaining those of the creature. If the creature has the same proficiency as you and the bonus in its stat block is higher than yours, use the creature's bonus instead of yours. If the creature has any legendary or lair actions, you can't use them.",
+            "value_2": "When you transform, you assume the beast's hit points and Hit Dice. When you revert to your normal form, you return to the number of hit points you had before you transformed. However, if you revert as a result of dropping to 0 hit points, any excess damage carries over to your normal form. For example, if you take 10 damage in animal form and have only 1 hit point left, you revert and take 9 damage. As long as the excess damage doesn't reduce your normal form to 0 hit points, you aren't knocked unconscious.",
+            "value_3": "You can't cast spells, and your ability to speak or take any action that requires hands is limited to the capabilities of your beast form. Transforming doesn't break your concentration on a spell you've already cast, however, or prevent you from taking actions that are part of a spell, such as the Call Lightning spell, that you've already cast.",
+            "value_4": "You retain the benefit of any features from your class, race, or other source and can use them if the new form is physically capable of doing so. However, you can't use any of your special senses, such as darkvision, unless your new form also has that sense.",
+            "value_5": "You choose whether your equipment falls to the ground in your space, merges into your new form, or is worn by it. Worn equipment functions as normal, but the GM decides whether it is practical for the new form to wear a piece of equipment, based on the creature's shape and size. Your equipment doesn't change size or shape to match the new form, and any equipment that the new form can't wear must either fall to the ground or merge with it. Equipment that merges with the form has no effect until you leave the form."
           }
         },
         "natural_recovery": {
           "name": "Natural Recovery",
           "bonus": "Recover spell slots, equal to 1/2 your level (up to 5th level spell slots), during a short rest",
           "description": {
-            "value_1": "You can regain some of your magical energy by sitting in meditation and communing with nature. During a short rest, you choose expended spell slots to recover. The spell slots can have a combined level that is equal to or less than 1/2 your druid level (rounded up), and none of the slots can be 6th level or higher. You can’t use this feature again until you finish a long rest.",
+            "value_1": "You can regain some of your magical energy by sitting in meditation and communing with nature. During a short rest, you choose expended spell slots to recover. The spell slots can have a combined level that is equal to or less than 1/2 your druid level (rounded up), and none of the slots can be 6th level or higher. You can't use this feature again until you finish a long rest.",
             "value_2": "For example, when you are a 4th level druid, you can recover up to 2 levels worth of spell slots. You can recover either a 2nd level slot or 2 1st level slots."
           }
         },
@@ -723,7 +723,7 @@
           "name": "Beast Spells",
           "bonus": "You can cast spells that don't require Material components while in your beast shape",
           "description": {
-            "value_1": "You can cast many of your druid spells in any shape you assume using Wild Shape. You can perform the Hand Movement and Verbal components of a druid spell while in a beast shape, but you aren’t able to provide Material components."
+            "value_1": "You can cast many of your druid spells in any shape you assume using Wild Shape. You can perform the Hand Movement and Verbal components of a druid spell while in a beast shape, but you aren't able to provide Material components."
           }
         },
         "archdruid": {
@@ -732,7 +732,7 @@
           "bonus_2": "Spells no longer require a Mand Movement, Verbal component, or a Material Component that doesn't have a cost or isn't consumed by the spell",
           "description": {
             "value_1": "You can use your Wild Shape an unlimited number of times.",
-            "value_2": "Additionally, you can ignore the Hand Movement and Verbal components of your druid spells, as well as any Material components that lack a cost and aren’t consumed by a spell. You gain this benefit in both your normal shape and your beast shape from Wild Shape."
+            "value_2": "Additionally, you can ignore the Hand Movement and Verbal components of your druid spells, as well as any Material components that lack a cost and aren't consumed by a spell. You gain this benefit in both your normal shape and your beast shape from Wild Shape."
           }
         }
       },
@@ -740,7 +740,7 @@
         "longbow_with_20_arrows": "Longbow with 20 Arrows",
         "light_crossbow_with_20_bolts": "Light Crossbow with 20 Bolts",
         "handaxes": "2 Handaxes",
-        "fighting_style": "You adopt a particular style of fighting as your specialty. You can’t take a Fighting Style option more than once, even if you later get to choose again.",
+        "fighting_style": "You adopt a particular style of fighting as your specialty. You can't take a Fighting Style option more than once, even if you later get to choose again.",
         "fighting_styles": {
           "one_weapon_fighting": {
             "title": "1 Weapon Fighting",
@@ -800,7 +800,7 @@
         "remarkable_athlete": {
           "name": "Remarkable Athlete",
           "description": {
-            "value_1": "You can add 1/2 your proficiency bonus (round up) to any Strength, Dexterity, or Constitution check you make that doesn’t already use your proficiency bonus.",
+            "value_1": "You can add 1/2 your proficiency bonus (round up) to any Strength, Dexterity, or Constitution check you make that doesn't already use your proficiency bonus.",
             "value_2": "In addition, when you make a running long jump, the distance you can cover increases by a number of feet/meters (each square is 5 feet or 1.5 meters) equal to your Strength modifier."
           }
         },
@@ -812,7 +812,7 @@
           "bonus_2": "2x per long rest, reroll on a failed saving throw",
           "bonus_3": "3x per long rest, reroll on a failed saving throw",
           "description": {
-            "value_1": "You can reroll a saving throw that you fail. If you do so, you must use the new roll, and you can’t use this feature again until you finish a long rest.",
+            "value_1": "You can reroll a saving throw that you fail. If you do so, you must use the new roll, and you can't use this feature again until you finish a long rest.",
             "value_2": "You can use this feature 2x between long rests starting at 13th level and 3x times between long rests starting at 17th level."
           }
         },
@@ -829,7 +829,7 @@
           "bonus": "When you are below 1/2 health, you heal 5 + you Constitution modifier per turn",
           "description": {
             "value_1": "You attain the pinnacle of resilience in battle. At the start of each of your turns, you regain hit points equal to 5 + your Constitution modifier if you have no more than 1/2 of your hit points left.",
-            "value_2": "You don’t gain this benefit if you have 0 hit points."
+            "value_2": "You don't gain this benefit if you have 0 hit points."
           }
         }
       },
@@ -853,13 +853,13 @@
           "bonus_2_4": "Roll 1d10 for unarmed attacks",
           "bonus_3": "Use your Bonus Action to make another attack",
           "description": {
-            "value_1": "Your practice of martial arts gives you mastery of combat styles that use unarmed strikes and monk weapons, which are shortswords and any simple melee weapons that don’t have the 2-handed or heavy property.",
-            "value_2": "You gain the following benefits while you are unarmed or wielding only monk weapons and you aren’t wearing armor or wielding a shield:"
+            "value_1": "Your practice of martial arts gives you mastery of combat styles that use unarmed strikes and monk weapons, which are shortswords and any simple melee weapons that don't have the 2-handed or heavy property.",
+            "value_2": "You gain the following benefits while you are unarmed or wielding only monk weapons and you aren't wearing armor or wielding a shield:"
           },
           "description_list": {
             "value_1": "You can use Dexterity instead of Strength for the attack and damage rolls of your unarmed strikes and monk weapons.",
             "value_2": "You can roll 1d4 in place of the normal damage of your unarmed strike or monk weapon. This die changes as you gain monk levels.",
-            "value_3": "When you use the Attack action with an unarmed strike or a monk weapon on your turn, you can make 1 unarmed strike as a bonus action. For example, if you take the Attack action and attack with a quarterstaff, you can also make an unarmed strike as a bonus action, assuming you haven’t already taken a bonus action this turn."
+            "value_3": "When you use the Attack action with an unarmed strike or a monk weapon on your turn, you can make 1 unarmed strike as a bonus action. For example, if you take the Attack action and attack with a quarterstaff, you can also make an unarmed strike as a bonus action, assuming you haven't already taken a bonus action this turn."
           },
           "description_after": {
             "value_1": "Certain monasteries use specialized forms of the monk weapons. For example, you might use a club that is 2 lengths of wood connected by a short chain (called a nunchaku) or a sickle with a shorter, straighter blade (called a kama). Whatever name you use for a monk weapon, you can use the game statistics provided for the weapon."
@@ -872,7 +872,7 @@
             "value_1": "Your training allows you to harness the mystic energy of ki. Your access to this energy is represented by a number of ki points. Your monk level determines the number of points you have (starting at 2, then +1 per level).",
             "value_2": "You can spend these points to fuel various ki features. You start knowing 3 such features: Flurry of Blows, Patient Defense, and Step of the Wind. You learn more ki features as you gain levels in this class.",
             "value_3": "When you spend a ki point, it is unavailable until you finish a short or long rest, at the end of which you draw all of your expended ki back into yourself. You must spend at least 30 minutes of the rest meditating to regain your ki points.",
-            "value_4": "Some of your ki features require your target to make a saving throw to resist the feature’s effects. The saving throw DC is calculated as follows:"
+            "value_4": "Some of your ki features require your target to make a saving throw to resist the feature's effects. The saving throw DC is calculated as follows:"
           },
           "description_list": {
             "value_1": "8 + your proficiency bonus + your Wisdom modifier"
@@ -912,13 +912,13 @@
         "open_hand_technique": {
           "name": "Open Hand Technique",
           "description": {
-            "value_1": "You can manipulate your enemy’s ki when you harness your own.",
+            "value_1": "You can manipulate your enemy's ki when you harness your own.",
             "value_2": "Whenever you hit a creature with 1 of the attacks granted by your Flurry of Blows, you can impose 1 of the following effects on that target:"
           },
           "description_list": {
             "value_1": "It must succeed on a Dexterity saving throw or be knocked prone.",
             "value_2": "It must make a Strength saving throw. If it fails, you can push it up to 3 squares away from you.",
-            "value_3": "It can’t take reactions until the end of your next turn."
+            "value_3": "It can't take reactions until the end of your next turn."
           }
         },
         "deflect_missiles": {
@@ -941,7 +941,7 @@
           "name": "Stunning Strike",
           "bonus": "Stun an opponent with a melee weapon attack",
           "description": {
-            "value_1": "You can interfere with the flow of ki in an opponent’s body.",
+            "value_1": "You can interfere with the flow of ki in an opponent's body.",
             "value_2": "When you hit another creature with a melee weapon attack, you can spend 1 ki point to attempt a stunning strike. The target must succeed on a Constitution saving throw or be stunned until the end of your next turn."
           }
         },
@@ -956,7 +956,7 @@
         "evasion": {
           "name": "Evasion",
           "description": {
-            "value_1": "Your instinctive agility lets you dodge out of the way of certain area effects, such as a Blue Dragon’s Lightning Breath or a Fireball spell.",
+            "value_1": "Your instinctive agility lets you dodge out of the way of certain area effects, such as a Blue Dragon's Lightning Breath or a Fireball spell.",
             "value_2": "When you are subjected to an effect that allows you to make a Dexterity saving throw to take only 1/2 damage, you instead take no damage if you succeed on the saving throw, and only 1/2 damage if you fail."
           }
         },
@@ -1002,7 +1002,7 @@
           "name": "Quivering Palm",
           "damage": "Reduced to 0 HP or 10d10 Necrotic",
           "description": {
-            "value_1": "You gain the ability to set up lethal vibrations in someone’s body. When you hit a creature with an unarmed strike, you can spend 3 ki points to start these imperceptible vibrations, which last for a number of days equal to your monk level. The vibrations are harmless unless you use your action to end them. To do so, you and the target must be on the same plane of existence.",
+            "value_1": "You gain the ability to set up lethal vibrations in someone's body. When you hit a creature with an unarmed strike, you can spend 3 ki points to start these imperceptible vibrations, which last for a number of days equal to your monk level. The vibrations are harmless unless you use your action to end them. To do so, you and the target must be on the same plane of existence.",
             "value_2": "When you use this action, the creature must make a Constitution saving throw. If it fails, it is reduced to 0 hit points. If it succeeds, it takes 10d10 necrotic damage.",
             "value_3": "You can have only 1 creature under the effect of this feature at a time. You can choose to end the vibrations harmlessly without using an action."
           }
@@ -1012,7 +1012,7 @@
           "ki_points_needed": "4 for Invisibility, 8 for Astral Projection",
           "description": {
             "value_1": "You can use your action to spend 4 ki points to become invisible for 1 minute. During that time, you also have resistance to all damage but force damage.",
-            "value_2": "Additionally, you can spend 8 ki points to cast the Astral Projection spell, without needing material components. When you do so, you can’t take any other creatures with you.",
+            "value_2": "Additionally, you can spend 8 ki points to cast the Astral Projection spell, without needing material components. When you do so, you can't take any other creatures with you.",
             "value_3": "Astral Projection Effects:"
           },
           "description_list": {
@@ -1060,7 +1060,7 @@
           "name": "Fighting Style",
           "description": {
             "value_1": "You adopt a style of fighting as your specialty.",
-            "value_2": "You can’t take a Fighting Style option more than once, even if you later get to choose again.",
+            "value_2": "You can't take a Fighting Style option more than once, even if you later get to choose again.",
             "value_3": "Available Fighting Styles:"
           },
           "description_list": {
@@ -1078,7 +1078,7 @@
             "value_1": "You have learned to draw on divine magic through meditation and prayer to cast spells as a cleric does.",
             "value_2": "You can use a holy symbol as a spellcasting focus for your paladin spells.",
             "value_3": "You prepare the list of paladin spells that are available for you to cast, choosing from the paladin spell list. When you do so, choose a number of paladin spells equal to your Charisma modifier + 1/2 your paladin level, rounded down (minimum of 1 spell). The spells must be of a level for which you have spell slots.",
-            "value_4": "For example, if you are a 5th level paladin you have 4 1st level and 2 2nd level spell slots. With a Charisma of 14, your list of prepared spells can include 4 spells of 1st or 2nd level, in any combination. If you prepare the 1st level Cure Wounds spell, you can cast it using a 1st level or a 2nd level slot. Casting the spell doesn’t remove it from your list of prepared spells.",
+            "value_4": "For example, if you are a 5th level paladin you have 4 1st level and 2 2nd level spell slots. With a Charisma of 14, your list of prepared spells can include 4 spells of 1st or 2nd level, in any combination. If you prepare the 1st level Cure Wounds spell, you can cast it using a 1st level or a 2nd level slot. Casting the spell doesn't remove it from your list of prepared spells.",
             "value_5": "You can change your list of prepared spells when you finish a long rest. Preparing a new list of paladin spells requires time spent in prayer and meditation: at least 1 minute per spell level for each spell on your list.",
             "value_6": "Charisma is your spellcasting ability for your paladin spells, since their power derives from the strength of your convictions. You use your Charisma whenever a spell refers to your spellcasting ability. In addition, you use your Charisma modifier when setting the saving throw DC for a paladin spell you cast and when making an attack roll with one."
           },
@@ -1100,7 +1100,7 @@
         "divine_smite": {
           "name": "Divine Smite",
           "description": {
-            "value_1": "When you hit a creature with a melee weapon attack, you can expend 1 spell slot to deal Radiant damage to the target, in addition to the weapon’s damage.",
+            "value_1": "When you hit a creature with a melee weapon attack, you can expend 1 spell slot to deal Radiant damage to the target, in addition to the weapon's damage.",
             "value_2": "The extra damage is 2d8 for a 1st level spell slot, plus 1d8 for each spell level higher than 1st, to a maximum of 5d8.",
             "value_3": "The damage increases by 1d8 if the target is an undead or a fiend."
           }
@@ -1117,7 +1117,7 @@
             "value_1": {
               "bold": "Honesty",
               "values": {
-                "value_1": ": \"Don’t lie or cheat. Let your word be your promise.\""
+                "value_1": ": \"Don't lie or cheat. Let your word be your promise.\""
               }
             },
             "value_2": {
@@ -1151,7 +1151,7 @@
           "description": {
             "value_1": "A paladin tries to hold to the highest standards of conduct, but even the most virtuous paladin is fallible. Sometimes the right path proves too demanding, sometimes a situation calls for the lesser of two evils, and sometimes the heat of emotion causes a paladin to transgress his or her oath tenets.",
             "value_2": "A paladin who has broken a vow typically seeks absolution from a cleric who shares his or her faith or from another paladin of the same order. The paladin might spend an all-night vigil in prayer as a sign of penitence, or undertake a fast or similar act of self-denial. After a rite of confession and forgiveness, the paladin starts fresh.",
-            "value_3": "If a paladin willfully violates his or her oath tenets and shows no sign of repentance, the consequences can be more serious. At the GM’s discretion, an impenitent paladin might be forced to abandon this class and adopt another."
+            "value_3": "If a paladin willfully violates his or her oath tenets and shows no sign of repentance, the consequences can be more serious. At the GM's discretion, an impenitent paladin might be forced to abandon this class and adopt another."
           }
         },
         "sacred_weapon": {
@@ -1169,7 +1169,7 @@
           "uses": "1 per Rest",
           "description": {
             "value_1": "As an action, you present your holy symbol and speak a prayer censuring fiends and undead. Each fiend or undead that can see or hear you within 12 squares of you must make a Wisdom saving throw. If the creature fails its saving throw, it is turned for 1 minute or until it takes damage.",
-            "value_2": "A turned creature must spend its turns trying to move as far away from you as it can, and it can’t willingly move to a space within 6 squares of you. It also can’t take reactions. For its action, it can use only the Dash action or try to escape from an effect that prevents it from moving. If there’s nowhere to move, the creature can use the Dodge action."
+            "value_2": "A turned creature must spend its turns trying to move as far away from you as it can, and it can't willingly move to a space within 6 squares of you. It also can't take reactions. For its action, it can use only the Dash action or try to escape from an effect that prevents it from moving. If there's nowhere to move, the creature can use the Dodge action."
           }
         },
         "extra_attack": {
@@ -1190,7 +1190,7 @@
           "name_2": "Aura of Devotion 2",
           "immunity": "Charmed - You and friendly creatures",
           "description": {
-            "value_1": "You and friendly creatures within 2 squares of you can’t be charmed while you are conscious.",
+            "value_1": "You and friendly creatures within 2 squares of you can't be charmed while you are conscious.",
             "value_2": "At 18th level, the range of this aura increases to 6 squares."
           }
         },
@@ -1199,7 +1199,7 @@
           "name_2": "Aura of Courage 2",
           "immunity": "Frightened - You and friendly creatures",
           "description": {
-            "value_1": "You and friendly creatures within 2 squares of you can’t be frightened while you are conscious.",
+            "value_1": "You and friendly creatures within 2 squares of you can't be frightened while you are conscious.",
             "value_2": "At 18th level, the range of this aura increases to 6 squares."
           }
         },
@@ -1271,12 +1271,12 @@
           "advantage": "2x Skill Proficiency with checks related to your favored terrain",
           "description": {
             "value_1": "You are particularly familiar with 1 type of natural environment (Selected above) and are adept at traveling and surviving in such regions.",
-            "value_2": "When you make an Intelligence or Wisdom check related to your favored terrain, your proficiency bonus is doubled if you are using a skill that you’re proficient in.",
+            "value_2": "When you make an Intelligence or Wisdom check related to your favored terrain, your proficiency bonus is doubled if you are using a skill that you're proficient in.",
             "value_3": "While traveling for an hour or more in your favored terrain, you gain the following benefits:"
           },
           "description_list": {
-            "value_1": "Difficult terrain doesn’t slow your group’s travel.",
-            "value_2": "Your group can’t become lost except by magical means.",
+            "value_1": "Difficult terrain doesn't slow your group's travel.",
+            "value_2": "Your group can't become lost except by magical means.",
             "value_3": "Even when you are engaged in another activity while traveling (such as foraging, navigating, or tracking), you remain alert to danger.",
             "value_4": "If you are traveling alone, you can move stealthily at a normal pace.",
             "value_5": "When you forage, you find 2x as much food as you normally would.",
@@ -1290,7 +1290,7 @@
           "name": "Fighting Style",
           "description": {
             "value_1": "You adopt a style of fighting as your specialty.",
-            "value_2": "You can’t take a Fighting Style option more than once, even if you later get to choose again.",
+            "value_2": "You can't take a Fighting Style option more than once, even if you later get to choose again.",
             "value_3": "Available Fighting Styles:"
           },
           "description_list": {
@@ -1330,7 +1330,7 @@
             "value_1": {
               "bold": "Colossus Slayer",
               "values": {
-                "value_1": ": Your tenacity can wear down the most potent foes. When you hit a creature with a weapon attack, the creature takes an extra 1d8 damage if it’s below its hit point maximum. You can deal this extra damage only once per turn."
+                "value_1": ": Your tenacity can wear down the most potent foes. When you hit a creature with a weapon attack, the creature takes an extra 1d8 damage if it's below its hit point maximum. You can deal this extra damage only once per turn."
               }
             },
             "value_2": {
@@ -1353,7 +1353,7 @@
           "duration": "1 minute per spell slot",
           "description": {
             "value_1": "You can use your action and expend 1 ranger spell slot to focus your awareness on the region around you. For 1 minute per level of the spell slot you expend, you can sense whether the following types of creatures are present within 1 mile or 1.5 kilometers of you (or within up to 6 miles or 9.5 kilometers if you are in your favored terrain): aberrations, celestials, dragons, elementals, fey, fiends, and undead.",
-            "value_2": "This feature doesn’t reveal the creatures’ location or number."
+            "value_2": "This feature doesn't reveal the creatures' location or number."
           }
         },
         "extra_attack": {
@@ -1411,7 +1411,7 @@
             "value_1": {
               "bold": "Volley",
               "values": {
-                "value_1": ": You can use your action to make a ranged attack against any number of creatures within 2 squares of a point you can see within your weapon’s range. You must have ammunition for each target, as normal, and you make a separate attack roll for each target."
+                "value_1": ": You can use your action to make a ranged attack against any number of creatures within 2 squares of a point you can see within your weapon's range. You must have ammunition for each target, as normal, and you make a separate attack roll for each target."
               }
             },
             "value_2": {
@@ -1436,7 +1436,7 @@
             "value_1": {
               "bold": "Evasion",
               "values": {
-                "value_1": ": When you are subjected to an effect, such as a Red Dragon’s Fiery Breath or a Lightning Bolt spell, that allows you to make a Dexterity saving throw to take only 1/2 damage, you instead take no damage if you succeed on the saving throw, and only 1/2 damage if you fail."
+                "value_1": ": When you are subjected to an effect, such as a Red Dragon's Fiery Breath or a Lightning Bolt spell, that allows you to make a Dexterity saving throw to take only 1/2 damage, you instead take no damage if you succeed on the saving throw, and only 1/2 damage if you fail."
               }
             },
             "value_2": {
@@ -1448,7 +1448,7 @@
             "value_3": {
               "bold": "Uncanny Dodge",
               "values": {
-                "value_1": ": When an attacker that you can see hits you with an attack, you can use your reaction to 1/2 the attack’s damage against you."
+                "value_1": ": When an attacker that you can see hits you with an attack, you can use your reaction to 1/2 the attack's damage against you."
               }
             }
           }
@@ -1477,10 +1477,10 @@
           "name_2": "Expertise 2",
           "description_1": {
             "value_1": "Your proficiency bonus is doubled for any ability check you make that uses either of the chosen proficiencies (Chosen above).",
-            "value_2": "At 6th level, you can choose 2 more of your proficiencies (in skills or with thieves’ tools) to gain this benefit."
+            "value_2": "At 6th level, you can choose 2 more of your proficiencies (in skills or with thieves' tools) to gain this benefit."
           },
           "description_2": {
-            "value_1": "Choose 2 more of your proficiencies (in skills or with thieves’ tools) to gain a 2x proficiency bonus."
+            "value_1": "Choose 2 more of your proficiencies (in skills or with thieves' tools) to gain a 2x proficiency bonus."
           }
         },
         "sneak_attack": {
@@ -1505,17 +1505,17 @@
           "damage_9": "+9d6",
           "damage_10": "+10d6",
           "description": {
-            "value_1": "You know how to strike subtly and exploit a foe’s distraction. Once per turn, you can deal an extra 1d6 damage to 1 creature you hit with an attack if you have advantage on the attack roll.",
+            "value_1": "You know how to strike subtly and exploit a foe's distraction. Once per turn, you can deal an extra 1d6 damage to 1 creature you hit with an attack if you have advantage on the attack roll.",
             "value_2": "Your attack must use a finesse or a ranged weapon.",
-            "value_3": "You don’t need advantage on the attack roll if another enemy of the target is within 1 square of it, that enemy isn’t incapacitated, and you don’t have disadvantage on the attack roll.",
+            "value_3": "You don't need advantage on the attack roll if another enemy of the target is within 1 square of it, that enemy isn't incapacitated, and you don't have disadvantage on the attack roll.",
             "value_4": "The amount of the extra damage increases as you gain levels in this class."
           }
         },
         "thieves_cant": {
           "name": "Thieves' Cant",
           "description": {
-            "value_1": "During your rogue training you learned Thieves’ Cant, a secret mix of dialect, jargon, and code that allows you to hide messages in seemingly normal conversation. Only another creature that knows Thieves’ Cant understands such messages. It takes 4x longer to convey such a message than it does to speak the same idea plainly.",
-            "value_2": "In addition, you understand a set of secret signs and symbols used to convey short, simple messages, such as whether an area is dangerous or the territory of a thieves’ guild, whether loot is nearby, or whether the people in an area are easy marks or will provide a safe house for thieves on the run."
+            "value_1": "During your rogue training you learned Thieves' Cant, a secret mix of dialect, jargon, and code that allows you to hide messages in seemingly normal conversation. Only another creature that knows Thieves' Cant understands such messages. It takes 4x longer to convey such a message than it does to speak the same idea plainly.",
+            "value_2": "In addition, you understand a set of secret signs and symbols used to convey short, simple messages, such as whether an area is dangerous or the territory of a thieves' guild, whether loot is nearby, or whether the people in an area are easy marks or will provide a safe house for thieves on the run."
           }
         },
         "cunning_action": {
@@ -1524,7 +1524,7 @@
         "fast_hands": {
           "name": "Fast Hands",
           "description": {
-            "value_1": "You can use the bonus action granted by your Cunning Action to make a Dexterity (Sleight of Hand) check, use your thieves’ tools to disarm a trap or open a lock, or take the Use an Object action."
+            "value_1": "You can use the bonus action granted by your Cunning Action to make a Dexterity (Sleight of Hand) check, use your thieves' tools to disarm a trap or open a lock, or take the Use an Object action."
           }
         },
         "uncanny_dodge": {
@@ -1534,7 +1534,7 @@
         "evasion": {
           "name": "Evasion",
           "description": {
-            "value_1": "You can nimbly dodge out of the way of certain area effects, such as a Red Dragon’s Fiery Breath or an Ice Storm spell.",
+            "value_1": "You can nimbly dodge out of the way of certain area effects, such as a Red Dragon's Fiery Breath or an Ice Storm spell.",
             "value_2": "When you are subjected to an effect that allows you to make a Dexterity saving throw to take only 1/2 damage, you instead take no damage if you succeed on the saving throw, and only 1/2 damage if you fail."
           }
         },
@@ -1565,12 +1565,12 @@
           "name": "Thief's Reflexes",
           "description": {
             "value_1": "You have become adept at laying ambushes and quickly escaping danger. You can take 2 turns during the 1st round of any combat. You take your 1st turn at your normal initiative and your 2nd turn at your initiative minus 10.",
-            "value_2": "You can’t use this feature when you are surprised."
+            "value_2": "You can't use this feature when you are surprised."
           }
         },
         "elusive": {
           "name": "Elusive",
-          "bonus": "No attack roll has advantage against you while you aren’t incapacitated."
+          "bonus": "No attack roll has advantage against you while you aren't incapacitated."
         },
         "stroke_of_luck": {
           "name": "Stroke of Luck",
@@ -1664,7 +1664,7 @@
           "bonus": "+1 Max HP per level",
           "description": {
             "value_1": "As magic flows through your body, it causes physical traits of your dragon ancestors to emerge. Your hit point maximum increases by 1 and increases by 1 again whenever you gain a level in this class.",
-            "value_2": "Additionally, parts of your skin are covered by a thin sheen of dragon-like scales. When you aren’t wearing armor, your AC equals 13 + your Dexterity modifier."
+            "value_2": "Additionally, parts of your skin are covered by a thin sheen of dragon-like scales. When you aren't wearing armor, your AC equals 13 + your Dexterity modifier."
           }
         },
         "font_of_magic": {
@@ -1722,7 +1722,7 @@
             "value_1": {
               "bold": "Careful Spell",
               "values": {
-                "value_1": ": When you cast a spell that forces other creatures to make a saving throw, you can protect some of those creatures from the spell’s full force. To do so, you spend 1 Sorcery Point and choose a number of those creatures up to your Charisma modifier (minimum of 1 creature). A chosen creature automatically succeeds on its saving throw against the spell."
+                "value_1": ": When you cast a spell that forces other creatures to make a saving throw, you can protect some of those creatures from the spell's full force. To do so, you spend 1 Sorcery Point and choose a number of those creatures up to your Charisma modifier (minimum of 1 creature). A chosen creature automatically succeeds on its saving throw against the spell."
               }
             },
             "value_2": {
@@ -1764,7 +1764,7 @@
             "value_8": {
               "bold": "Twinned Spell",
               "values": {
-                "value_1": ": When you cast a spell that targets only 1 creature and doesn’t have a range of self, you can spend a number of Sorcery Points equal to the spell’s level to target a 2nd creature in range with the same spell (1 Sorcery Point if the spell is a Cantrip). To be eligible, a spell must be incapable of targeting more than 1 creature at the spell’s current level. For example, the spells Magic Missile and Scorching Ray aren’t eligible, but the spells Ray of Frost and Chromatic Orb are."
+                "value_1": ": When you cast a spell that targets only 1 creature and doesn't have a range of self, you can spend a number of Sorcery Points equal to the spell's level to target a 2nd creature in range with the same spell (1 Sorcery Point if the spell is a Cantrip). To be eligible, a spell must be incapable of targeting more than 1 creature at the spell's current level. For example, the spells Magic Missile and Scorching Ray aren't eligible, but the spells Ray of Frost and Chromatic Orb are."
               }
             }
           },
@@ -1783,7 +1783,7 @@
           "bonus": "Gain a flying speed equal to your current speed",
           "description": {
             "value_1": "You gain the ability to sprout a pair of dragon wings from your back, gaining a flying speed equal to your current speed. You can create these wings as a bonus action on your turn. They last until you dismiss them as a bonus action on your turn.",
-            "value_2": "You can’t manifest your wings while wearing armor unless the armor is made to accommodate them, and clothing not made to accommodate your wings might be destroyed when you manifest them."
+            "value_2": "You can't manifest your wings while wearing armor unless the armor is made to accommodate them, and clothing not made to accommodate your wings might be destroyed when you manifest them."
           }
         },
         "draconic_presence": {
@@ -1860,8 +1860,8 @@
           "name": "Dark One's Own Luck",
           "bonus": "+1d10 to any check or saving throw",
           "description": {
-            "value_1": "You can call on your patron to alter fate in your favor. When you make an ability check or a saving throw, you can use this feature to add 1d10 to your roll. You can do so after seeing the initial roll but before any of the roll’s effects occur.",
-            "value_2": "Once you use this feature, you can’t use it again until you finish a short or long rest."
+            "value_1": "You can call on your patron to alter fate in your favor. When you make an ability check or a saving throw, you can use this feature to add 1d10 to your roll. You can do so after seeing the initial roll but before any of the roll's effects occur.",
+            "value_2": "Once you use this feature, you can't use it again until you finish a short or long rest."
           }
         },
         "fiendish_resilience": {
@@ -1910,7 +1910,7 @@
           "description": {
             "value_1": "When you hit a creature with an attack, you can use this feature to instantly transport the target through the lower planes. The creature disappears and hurtles through a nightmare landscape.",
             "value_2": "At the end of your next turn, the target returns to the space it previously occupied, or the nearest unoccupied space. If the target is not a fiend, it takes 10d10 psychic damage as it reels from its horrific experience.",
-            "value_3": "Once you use this feature, you can’t use it again until you finish a long rest."
+            "value_3": "Once you use this feature, you can't use it again until you finish a long rest."
           }
         },
         "eldritch_master": {
@@ -1934,9 +1934,9 @@
           "description": {
             "value_1": "As a student of arcane magic, you have a spellbook containing spells that show the first glimmerings of your true power.",
             "value_2": "You can use an arcane focus as a spellcasting focus for your wizard spells.",
-            "value_3": "To cast a spell, you must expend a spell slot of the spell’s level or higher. You regain all expended spell slots when you finish a long rest.",
+            "value_3": "To cast a spell, you must expend a spell slot of the spell's level or higher. You regain all expended spell slots when you finish a long rest.",
             "value_4": "You prepare the list of wizard spells that are available for you to cast. To do so, choose a number of wizard spells from your spellbook equal to your Intelligence modifier + your wizard level (minimum of 1 spell). The spells must be of a level for which you have spell slots.",
-            "value_5": "For example, if you’re a 3rd level wizard, you have 4 1st level and 2 2nd level spell slots. With an Intelligence of 16, your list of prepared spells can include 6 spells of 1st or 2nd level, in any combination, chosen from your spellbook. If you prepare the 1st level spell Magic Missile, you can cast it using a 1st level or a 2nd level slot. Casting the spell doesn’t remove it from your list of prepared spells.",
+            "value_5": "For example, if you're a 3rd level wizard, you have 4 1st level and 2 2nd level spell slots. With an Intelligence of 16, your list of prepared spells can include 6 spells of 1st or 2nd level, in any combination, chosen from your spellbook. If you prepare the 1st level spell Magic Missile, you can cast it using a 1st level or a 2nd level slot. Casting the spell doesn't remove it from your list of prepared spells.",
             "value_6": "You can change your list of prepared spells when you finish a long rest. Preparing a new list of wizard spells requires time spent studying your spellbook and memorizing the incantations and gestures you must make to cast the spell: at least 1 minute per spell level for each spell on your list.",
             "value_7": "Each time you gain a wizard level, you can add 2 wizard spells of your choice to your spellbook for free. Each of these spells must be of a level for which you have spell slots. On your adventures, you might find other spells that you can add to your spellbook.",
             "value_8": "Intelligence is your spellcasting ability for your wizard spells, since you learn your spells through dedicated study and memorization. You use your Intelligence whenever a spell refers to your spellcasting ability. In addition, you use your Intelligence modifier when setting the saving throw DC for a wizard spell you cast and when making an attack roll with one."
@@ -1959,7 +1959,7 @@
         "your_spellbook": {
           "name": "Your Spellbook",
           "description": {
-            "value_1": "The spells that you add to your spellbook as you gain levels reflect the arcane research you conduct on your own, as well as intellectual breakthroughs you have had about the nature of the multiverse. You might find other spells during your adventures. You could discover a spell recorded on a scroll in an evil wizard’s chest, for example, or in a dusty tome in an ancient library.",
+            "value_1": "The spells that you add to your spellbook as you gain levels reflect the arcane research you conduct on your own, as well as intellectual breakthroughs you have had about the nature of the multiverse. You might find other spells during your adventures. You could discover a spell recorded on a scroll in an evil wizard's chest, for example, or in a dusty tome in an ancient library.",
             "value_2": "When you find a wizard spell of 1st level or higher, you can add it to your spellbook if it is of a spell level you can prepare and if you can spare the time to decipher and copy it.",
             "value_3": "Copying that spell into your spellbook involves reproducing the basic form of the spell, then deciphering the unique system of notation used by the wizard who wrote it. You must practice the spell until you understand the sounds or gestures required, then transcribe it into your spellbook using your own notation.",
             "value_4": "For each level of the spell, the process takes 2 hours and costs 50gp. The cost represents material components you expend as you experiment with the spell to master it, as well as the fine inks you need to record it. Once you have spent this time and money, you can prepare the spell just like your other spells.",
@@ -1974,7 +1974,7 @@
           "description": {
             "value_1": "You have learned to regain some of your magical energy by studying your spellbook.",
             "value_2": "Once per day when you finish a short rest, you can choose expended spell slots to recover. The spell slots can have a combined level that is equal to or less than 1/2 your wizard level (rounded up), and none of the slots can be 6th level or higher.",
-            "value_3": "For example, if you’re a 4th level wizard, you can recover up to 2 levels worth of spell slots. You can recover either a 2nd level spell slot or 2 1st level spell slots."
+            "value_3": "For example, if you're a 4th level wizard, you can recover up to 2 levels worth of spell slots. You can recover either a 2nd level spell slot or 2 1st level spell slots."
           }
         },
         "arcane_tradition": {
@@ -2061,7 +2061,7 @@
           "bonus": "No spell slots expended for your 2 chosen level 3 spells",
           "description": {
             "value_1": "You gain mastery over 2 powerful spells and can cast them with little effort.",
-            "value_2": "Choose 3 3rd level wizard spells in your spellbook as your signature spells. You always have these spells prepared, they don’t count against the number of spells you have prepared, and you can cast each of them once at 3rd level without expending a spell slot. When you do so, you can’t do so again until you finish a short or long rest.",
+            "value_2": "Choose 3 3rd level wizard spells in your spellbook as your signature spells. You always have these spells prepared, they don't count against the number of spells you have prepared, and you can cast each of them once at 3rd level without expending a spell slot. When you do so, you can't do so again until you finish a short or long rest.",
             "value_3": "If you want to cast either spell at a higher level, you must expend a spell slot as normal."
           }
         }
