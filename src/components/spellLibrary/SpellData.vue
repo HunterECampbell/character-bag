@@ -7,6 +7,13 @@
       </p>
     </div>
 
+    <div class="spell-data card" v-if="spellData.ritual">
+      <p class="spell-data-title">{{ $t("spells.ritual_spell.name") }}</p>
+      <p class="spell-data-value-number-string spell-data-description">
+        {{ $t("spells.ritual_spell.description") }}
+      </p>
+    </div>
+
     <div class="spell-data card">
       <p class="spell-data-title">{{ $t("spells.casting_time") }}</p>
       <p

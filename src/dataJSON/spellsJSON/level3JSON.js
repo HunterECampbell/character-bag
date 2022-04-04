@@ -418,6 +418,7 @@ const level3 = [
     id: "meld-into-stone",
     name: i18n.t("spells.level_3.meld_into_stone.name"),
     school: i18n.t("spells.schools.transmutation"),
+    ritual: true,
     components: [
       i18n.t("spells.components.verbal"),
       i18n.t("spells.components.hand_movement"),
@@ -447,6 +448,7 @@ const level3 = [
     id: "phantom-steed",
     name: i18n.t("spells.level_3.phantom_steed.name"),
     school: i18n.t("spells.schools.illusion"),
+    ritual: true,
     components: [
       i18n.t("spells.components.verbal"),
       i18n.t("spells.components.hand_movement"),
@@ -666,6 +668,7 @@ const level3 = [
     id: "tiny-hut",
     name: i18n.t("spells.level_3.tiny_hut.name"),
     school: i18n.t("spells.schools.evocation"),
+    ritual: true,
     components: [
       i18n.t("spells.components.verbal"),
       i18n.t("spells.components.hand_movement"),
@@ -724,6 +727,7 @@ const level3 = [
     id: "water-breathing",
     name: i18n.t("spells.level_3.water_breathing.name"),
     school: i18n.t("spells.schools.transmutation"),
+    ritual: true,
     components: [
       i18n.t("spells.components.verbal"),
       i18n.t("spells.components.hand_movement"),
@@ -739,6 +743,7 @@ const level3 = [
     id: "water-walk",
     name: i18n.t("spells.level_3.water_walk.name"),
     school: i18n.t("spells.schools.transmutation"),
+    ritual: true,
     components: [
       i18n.t("spells.components.verbal"),
       i18n.t("spells.components.hand_movement"),

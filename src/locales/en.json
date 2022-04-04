@@ -2886,6 +2886,10 @@
     "casting_time": "Casting Time",
     "range": "Range",
     "duration": "Duration",
+    "ritual_spell": {
+      "name": "Ritual Spell",
+      "description": "Does not use a Spell Slot"
+    },
     "components": {
       "title": "Components",
       "hand_movement": "Hand Movement",

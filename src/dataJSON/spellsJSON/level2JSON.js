@@ -71,6 +71,7 @@ const level2 = [
     id: "animal-messenger",
     name: i18n.t("spells.level_2.animal_messenger.name"),
     school: i18n.t("spells.schools.enchantment"),
+    ritual: true,
     components: [
       i18n.t("spells.components.verbal"),
       i18n.t("spells.components.hand_movement"),
@@ -119,6 +120,7 @@ const level2 = [
     id: "augury",
     name: i18n.t("spells.level_2.augury.name"),
     school: i18n.t("spells.schools.divination"),
+    ritual: true,
     components: [
       i18n.t("spells.components.verbal"),
       i18n.t("spells.components.hand_movement"),
@@ -395,6 +397,7 @@ const level2 = [
     id: "gentle-repose",
     name: i18n.t("spells.level_2.gentle_repose.name"),
     school: i18n.t("spells.schools.necromancy"),
+    ritual: true,
     components: [
       i18n.t("spells.components.verbal"),
       i18n.t("spells.components.hand_movement"),
@@ -536,6 +539,7 @@ const level2 = [
     id: "locate-animals-or-plants",
     name: i18n.t("spells.level_2.locate_animals_or_plants.name"),
     school: i18n.t("spells.schools.divination"),
+    ritual: true,
     components: [
       i18n.t("spells.components.verbal"),
       i18n.t("spells.components.hand_movement"),
@@ -570,6 +574,7 @@ const level2 = [
     id: "magic-mouth",
     name: i18n.t("spells.level_2.magic_mouth.name"),
     school: i18n.t("spells.schools.illusion"),
+    ritual: true,
     components: [
       i18n.t("spells.components.verbal"),
       i18n.t("spells.components.hand_movement"),
@@ -783,6 +788,7 @@ const level2 = [
     id: "silence",
     name: i18n.t("spells.level_2.silence.name"),
     school: i18n.t("spells.schools.illusion"),
+    ritual: true,
     components: [
       i18n.t("spells.components.verbal"),
       i18n.t("spells.components.hand_movement"),

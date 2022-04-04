@@ -182,6 +182,7 @@ const level6 = [
     id: "forbiddance",
     name: i18n.t("spells.level_6.forbiddance.name"),
     school: i18n.t("spells.schools.abjuration"),
+    ritual: true,
     damage: { description: i18n.t("spells.general_descriptions.forbiddance") },
     components: [
       i18n.t("spells.components.verbal"),
@@ -318,6 +319,7 @@ const level6 = [
     id: "instant-summons",
     name: i18n.t("spells.level_6.instant_summons.name"),
     school: i18n.t("spells.schools.conjuration"),
+    ritual: true,
     components: [
       i18n.t("spells.components.verbal"),
       i18n.t("spells.components.hand_movement"),

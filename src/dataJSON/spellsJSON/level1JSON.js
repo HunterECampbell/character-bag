@@ -7,6 +7,7 @@ const level1 = [
     id: "alarm",
     name: i18n.t("spells.level_1.alarm.name"),
     school: i18n.t("spells.schools.abjuration"),
+    ritual: true,
     components: [
       i18n.t("spells.components.verbal"),
       i18n.t("spells.components.hand_movement"),
@@ -157,6 +158,7 @@ const level1 = [
     id: "comprehend-languages",
     name: i18n.t("spells.level_1.comprehend_languages.name"),
     school: i18n.t("spells.schools.divination"),
+    ritual: true,
     components: [
       i18n.t("spells.components.verbal"),
       i18n.t("spells.components.hand_movement"),
@@ -231,6 +233,7 @@ const level1 = [
     id: "detect-magic",
     name: i18n.t("spells.level_1.detect_magic.name"),
     school: i18n.t("spells.schools.divination"),
+    ritual: true,
     components: [
       i18n.t("spells.components.verbal"),
       i18n.t("spells.components.hand_movement"),
@@ -249,6 +252,7 @@ const level1 = [
     id: "detect-poison-and-disease",
     name: i18n.t("spells.level_1.detect_poison_and_disease.name"),
     school: i18n.t("spells.schools.divination"),
+    ritual: true,
     components: [
       i18n.t("spells.components.verbal"),
       i18n.t("spells.components.hand_movement"),
@@ -392,6 +396,7 @@ const level1 = [
     id: "find-familiar",
     name: i18n.t("spells.level_1.find_familiar.name"),
     school: i18n.t("spells.schools.conjuration"),
+    ritual: true,
     components: [
       i18n.t("spells.components.verbal"),
       i18n.t("spells.components.hand_movement"),
@@ -408,6 +413,7 @@ const level1 = [
     id: "floating-disk",
     name: i18n.t("spells.level_1.floating_disk.name"),
     school: i18n.t("spells.schools.conjuration"),
+    ritual: true,
     components: [
       i18n.t("spells.components.verbal"),
       i18n.t("spells.components.hand_movement"),
@@ -578,6 +584,7 @@ const level1 = [
     id: "identify",
     name: i18n.t("spells.level_1.identify.name"),
     school: i18n.t("spells.schools.divination"),
+    ritual: true,
     components: [
       i18n.t("spells.components.verbal"),
       i18n.t("spells.components.hand_movement"),
@@ -594,6 +601,7 @@ const level1 = [
     id: "illusory-script",
     name: i18n.t("spells.level_1.illusory_script.name"),
     school: i18n.t("spells.schools.illusion"),
+    ritual: true,
     components: [
       i18n.t("spells.components.hand_movement"),
       i18n.t("spells.components.illusory_script"),
@@ -708,6 +716,7 @@ const level1 = [
     id: "purify-food-and-drink",
     name: i18n.t("spells.level_1.purify_food_and_drink.name"),
     school: i18n.t("spells.schools.transmutation"),
+    ritual: true,
     components: [
       i18n.t("spells.components.verbal"),
       i18n.t("spells.components.hand_movement"),
@@ -809,6 +818,7 @@ const level1 = [
     id: "speak-with-animals",
     name: i18n.t("spells.level_1.speak_with_animals.name"),
     school: i18n.t("spells.schools.divination"),
+    ritual: true,
     components: [
       i18n.t("spells.components.verbal"),
       i18n.t("spells.components.hand_movement"),
@@ -842,6 +852,7 @@ const level1 = [
     id: "unseen-servant",
     name: i18n.t("spells.level_1.unseen_servant.name"),
     school: i18n.t("spells.schools.conjuration"),
+    ritual: true,
     components: [
       i18n.t("spells.components.verbal"),
       i18n.t("spells.components.hand_movement"),

@@ -86,6 +86,7 @@ const level5 = [
     id: "commune",
     name: i18n.t("spells.level_5.commune.name"),
     school: i18n.t("spells.schools.divination"),
+    ritual: true,
     components: [
       i18n.t("spells.components.verbal"),
       i18n.t("spells.components.hand_movement"),
@@ -102,6 +103,7 @@ const level5 = [
     id: "commune-with-nature",
     name: i18n.t("spells.level_5.commune_with_nature.name"),
     school: i18n.t("spells.schools.divination"),
+    ritual: true,
     components: [
       i18n.t("spells.components.verbal"),
       i18n.t("spells.components.hand_movement"),
@@ -161,6 +163,7 @@ const level5 = [
     id: "contact-other-plane",
     name: i18n.t("spells.level_5.contact_other_plane.name"),
     school: i18n.t("spells.schools.divination"),
+    ritual: true,
     components: [i18n.t("spells.components.verbal")],
     castingTime: `1 ${i18n.t("spells.durations.minute")}`,
     range: i18n.t("general_labels.self"),
@@ -554,6 +557,7 @@ const level5 = [
     id: "telepathic-bond",
     name: i18n.t("spells.level_5.telepathic_bond.name"),
     school: i18n.t("spells.schools.divination"),
+    ritual: true,
     components: [
       i18n.t("spells.components.verbal"),
       i18n.t("spells.components.hand_movement"),

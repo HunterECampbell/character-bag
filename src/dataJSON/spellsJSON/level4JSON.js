@@ -223,6 +223,7 @@ const level4 = [
     id: "divination",
     name: i18n.t("spells.level_4.divination.name"),
     school: i18n.t("spells.schools.divination"),
+    ritual: true,
     components: [
       i18n.t("spells.components.verbal"),
       i18n.t("spells.components.hand_movement"),
