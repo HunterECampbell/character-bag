@@ -216,6 +216,7 @@ const classes = [
     id: "barbarian",
     name: i18n.t("classes.barbarian"),
     icon: "BarbarianIcon",
+    description: i18n.t("character_creation.classes.barbarian.description"),
     classFeatures: {
       hitDice: {
         description: `1d12 ${i18n.t("general_labels.per_level")}`,
@@ -667,6 +668,7 @@ const classes = [
     id: "bard",
     name: i18n.t("classes.bard"),
     icon: "BardIcon",
+    description: i18n.t("character_creation.classes.bard.description"),
     classFeatures: {
       hitDice: {
         description: `1d8 ${i18n.t("general_labels.per_level")}`,
@@ -1509,6 +1511,7 @@ const classes = [
     id: "cleric",
     name: i18n.t("classes.cleric"),
     icon: "ClericIcon",
+    description: i18n.t("character_creation.classes.cleric.description"),
     classFeatures: {
       hitDice: {
         description: `1d8 ${i18n.t("general_labels.per_level")}`,
@@ -2197,6 +2200,7 @@ const classes = [
     id: "druid",
     name: i18n.t("classes.druid"),
     icon: "DruidIcon",
+    description: i18n.t("character_creation.classes.druid.description"),
     classFeatures: {
       hitDice: {
         description: `1d8 ${i18n.t("general_labels.per_level")}`,
@@ -2881,6 +2885,7 @@ const classes = [
     id: "fighter",
     name: i18n.t("classes.fighter"),
     icon: "FighterIcon",
+    description: i18n.t("character_creation.classes.fighter.description"),
     classFeatures: {
       hitDice: {
         description: `1d10 ${i18n.t("general_labels.per_level")}`,
@@ -3268,6 +3273,7 @@ const classes = [
     id: "monk",
     name: i18n.t("classes.monk"),
     icon: "MonkIcon",
+    description: i18n.t("character_creation.classes.monk.description"),
     classFeatures: {
       hitDice: {
         description: `1d8 ${i18n.t("general_labels.per_level")}`,
@@ -3822,6 +3828,7 @@ const classes = [
     id: "paladin",
     name: i18n.t("classes.paladin"),
     icon: "PaladinIcon",
+    description: i18n.t("character_creation.classes.paladin.description"),
     classFeatures: {
       hitDice: {
         description: `1d10 ${i18n.t("general_labels.per_level")}`,
@@ -4463,6 +4470,7 @@ const classes = [
     id: "ranger",
     name: i18n.t("classes.ranger"),
     icon: "RangerIcon",
+    description: i18n.t("character_creation.classes.ranger.description"),
     classFeatures: {
       hitDice: {
         description: `1d10 ${i18n.t("general_labels.per_level")}`,
@@ -5120,6 +5128,7 @@ const classes = [
     id: "rogue",
     name: i18n.t("classes.rogue"),
     icon: "RogueIcon",
+    description: i18n.t("character_creation.classes.rogue.description"),
     classFeatures: {
       hitDice: {
         description: `1d8 ${i18n.t("general_labels.per_level")}`,
@@ -5588,6 +5597,7 @@ const classes = [
     id: "sorcerer",
     name: i18n.t("classes.sorcerer"),
     icon: "SorcererIcon",
+    description: i18n.t("character_creation.classes.sorcerer.description"),
     classFeatures: {
       hitDice: {
         description: `1d6 ${i18n.t("general_labels.per_level")}`,
@@ -6438,6 +6448,7 @@ const classes = [
     id: "warlock",
     name: i18n.t("classes.warlock"),
     icon: "WarlockIcon",
+    description: i18n.t("character_creation.classes.warlock.description"),
     classFeatures: {
       hitDice: {
         description: `1d8 ${i18n.t("general_labels.per_level")}`,
@@ -7072,6 +7083,7 @@ const classes = [
     id: "wizard",
     name: i18n.t("classes.wizard"),
     icon: "WizardIcon",
+    description: i18n.t("character_creation.classes.wizard.description"),
     classFeatures: {
       hitDice: {
         description: `1d6 ${i18n.t("general_labels.per_level")}`,

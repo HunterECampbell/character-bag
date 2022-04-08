@@ -1,5 +1,43 @@
 <template>
   <section class="class-features-area" v-if="classData.id !== 'custom'">
+    <div class="class-description-area" v-if="classData.description">
+      <p
+        class="class-description"
+        v-for="(value, index) in classData.description"
+        :key="`description-value-${index}`"
+      >
+        {{ value }}
+      </p>
+
+      <ul class="class-description-list" v-if="classData.descriptionList">
+        <li
+          class="class-description-list-value"
+          :class="{ 'class-description-list-empty-value': !value }"
+          v-for="(value, index) in classData.descriptionList"
+          :key="`description-list-value-${index}`"
+        >
+          {{ !value.values ? value : "" }}
+          <span v-if="value.values">
+            <b v-if="value.bold">{{ value.bold }}</b>
+            <span
+              v-for="(item, index) in value.values"
+              :key="`sub-value-${index}`"
+            >
+              <span>{{ item }}</span>
+            </span>
+          </span>
+        </li>
+      </ul>
+
+      <p
+        class="class-description"
+        v-for="(value, index) in classData.descriptionAfter"
+        :key="`description-value-after-${index}`"
+      >
+        {{ value }}
+      </p>
+    </div>
+
     <div id="hp-area" class="feature-section">
       <h2 class="card-subheader">
         {{ $t("character_creation.classes.subtitles.hit_points") }}
@@ -327,6 +365,37 @@ export default {
   justify-content: center;
   flex-wrap: wrap;
   margin-bottom: -24px;
+
+  .class-description-area {
+    height: 250px;
+    background: var(--primary-color);
+    border: solid 3px var(--primary-text-color);
+    border-radius: 8px;
+    margin: 16px 32px;
+    padding: 0 16px;
+    width: inherit;
+    overflow: auto;
+
+    .class-description {
+      font-size: 20px;
+      color: var(--primary-text-color);
+      white-space: pre-line;
+    }
+
+    .class-description-list {
+      font-size: 20px;
+      color: var(--primary-text-color);
+      margin-top: -12px;
+
+      .class-description-list-value {
+        margin-bottom: 8px;
+        clear: both;
+      }
+    }
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(white, 0.7);
+  }
 
   .class-features-subarea {
     display: flex;

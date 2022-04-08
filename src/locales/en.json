@@ -222,6 +222,11 @@
         "name_7": "Ability Score Improvement 7"
       },
       "barbarian": {
+        "description": {
+          "value_1": "For some, there is only rage. In the ways of their people, in the fury of their passion, in the howl of battle, conflict is all these brutal souls know. Savages, hired muscle, masters of vicious martial techniques, they are not soldiers or professional warriors — they are the battle possessed, creatures of slaughter and spirits of war.",
+          "value_2": "Known as barbarians, these warmongers know little of training, preparation, or the rules of warfare; for them, only the moment exists, with the foes that stand before them and the knowledge that the next moment might hold their death. They possess a sixth sense in regard to danger and the endurance to weather all that might entail.",
+          "value_3": "These brutal warriors might rise from all walks of life, both civilized and savage, though whole societies embracing such philosophies roam the wild places of the world. Within barbarians storms the primal spirit of battle, and woe to those who face their rage."
+        },
         "rage": {
           "name": "Rage",
           "description": {
@@ -337,6 +342,11 @@
         }
       },
       "bard": {
+        "description": {
+          "value_1": "Untold wonders and secrets exist for those skillful enough to discover them. Through cleverness, talent, and magic, these cunning few unravel the wiles of the world, becoming adept in the arts of persuasion, manipulation, and inspiration.",
+          "value_2": "Typically masters of one or many forms of artistry, bards possess an uncanny ability to know more than they should and use what they learn to keep themselves and their allies ever one step ahead of danger. Bards are quick-witted and captivating, and their skills might lead them down many paths, be they gamblers or jacks-of-all-trades, scholars or performers, leaders or scoundrels, or even all of the above.",
+          "value_3": "For bards, every day brings its own opportunities, adventures, and challenges, and only by bucking the odds, knowing the most, and being the best might they claim the treasures of each."
+        },
         "spell_save_dc": "your Charisma Modifier",
         "spell_attack_modifier": "your Charisma Modifier",
         "spellcasting": {
@@ -437,6 +447,11 @@
         }
       },
       "cleric": {
+        "description": {
+          "value_1": "In faith and the miracles of the divine, many find a greater purpose. Called to serve powers beyond most mortal understanding, all priests preach wonders and provide for the spiritual needs of their people.",
+          "value_2": "Clerics are more than mere priests, though; these emissaries of the divine work the will of their deities through strength of arms and the magic of their gods. Devoted to the tenets of the religions and philosophies that inspire them, these ecclesiastics quest to spread the knowledge and influence of their faith. Yet while they might share similar abilities, clerics prove as different from one another as the divinities they serve, with some offering healing and redemption, others judging law and truth, and still others spreading conflict and corruption.",
+          "value_3": "The ways of the cleric are varied, yet all who tread these paths walk with the mightiest of allies and bear the arms of the gods themselves."
+        },
         "spell_save_dc": "your Wisdom Modifier",
         "spell_attack_modifier": "your Wisdom Modifier",
         "light_crossbow_with_20_bolts": "Light Crossbow with 20 Bolts",
@@ -555,6 +570,10 @@
         }
       },
       "druid": {
+        "description": {
+          "value_1": "Within the purity of the elements and the order of the wilds lingers a power beyond the marvels of civilization. Furtive yet undeniable, these primal magics are guarded over by servants of philosophical balance known as druids.",
+          "value_2": "Allies to beasts and manipulators of nature, these often misunderstood protectors of the wild strive to shield their lands from all who would threaten them and prove the might of the wilds to those who lock themselves behind city walls. Rewarded for their devotion with incredible powers, druids gain unparalleled shape-shifting abilities, the companionship of mighty beasts, and the power to call upon nature’s wrath. The mightiest temper powers akin to storms, earthquakes, and volcanoes with primeval wisdom long abandoned and forgotten by civilization."
+        },
         "spell_save_dc": "your Wisdom Modifier",
         "spell_attack_modifier": "your Wisdom Modifier",
         "druidic_focus": "Druidic Focus",
@@ -745,6 +764,11 @@
         }
       },
       "fighter": {
+        "description": {
+          "value_1": "Some take up arms for glory, wealth, or revenge. Others do battle to prove themselves, to protect others, or because they know nothing else. Still others learn the ways of weaponcraft to hone their bodies in battle and prove their mettle in the forge of war.",
+          "value_2": "Lords of the battlefield, fighters are a disparate lot, training with many weapons or just one, perfecting the uses of armor, learning the fighting techniques of exotic masters, and studying the art of combat, all to shape themselves into living weapons. Far more than mere thugs, these skilled warriors reveal the true deadliness of their weapons, turning hunks of metal into arms capable of taming kingdoms, slaughtering monsters, and rousing the hearts of armies.",
+          "value_3": "Soldiers, knights, hunters, and artists of war, fighters are unparalleled champions, and woe to those who dare stand against them."
+        },
         "longbow_with_20_arrows": "Longbow with 20 Arrows",
         "light_crossbow_with_20_bolts": "Light Crossbow with 20 Bolts",
         "handaxes": "2 Handaxes",
@@ -842,6 +866,11 @@
         }
       },
       "monk": {
+        "description": {
+          "value_1": "For the truly exemplary, martial skill transcends the battlefield — it is a lifestyle, a doctrine, a state of mind. These warrior-artists search out methods of battle beyond swords and shields, finding weapons within themselves just as capable of crippling or killing as any blade.",
+          "value_2": "These monks (so called since they adhere to ancient philosophies and strict martial disciplines) elevate their bodies to become weapons of war, from battle-minded ascetics to self-taught brawlers.",
+          "value_3": "Monks tread the path of discipline, and those with the will to endure that path discover within themselves not what they are, but what they are meant to be."
+        },
         "ki_point": "Ki Point",
         "ki_points": "Ki Points",
         "ki_points_needed": "Ki Points Needed",
@@ -1038,6 +1067,11 @@
         }
       },
       "paladin": {
+        "description": {
+          "value_1": "Through a select, worthy few shines the power of the divine. Called paladins, these noble souls dedicate their swords and lives to the battle against evil.",
+          "value_2": "Knights, crusaders, and law-bringers, paladins seek not just to spread divine justice but to embody the teachings of the virtuous deities they serve. In pursuit of their lofty goals, they adhere to ironclad laws of morality and discipline. As reward for their righteousness, these holy champions are blessed with boons to aid them in their quests: powers to banish evil, heal the innocent, and inspire the faithful.",
+          "value_3": "Although their convictions might lead them into conflict with the very souls they would save, paladins weather endless challenges of faith and dark temptations, risking their lives to do right and fighting to bring about a brighter future."
+        },
         "spell_save_dc": "your Charisma Modifier",
         "spell_attack_modifier": "your Charisma Modifier",
         "holy_symbol": "A Holy Symbol",
@@ -1249,6 +1283,11 @@
         }
       },
       "ranger": {
+        "description": {
+          "value_1": "For those who relish the thrill of the hunt, there are only predators and prey. Be they scouts, trackers, or bounty hunters, rangers share much in common: unique mastery of specialized weapons, skill at stalking even the most elusive game, and the expertise to defeat a wide range of quarries.",
+          "value_2": "Knowledgeable, patient, and skilled hunters, these rangers hound man, beast, and monster alike, gaining insight into the way of the predator, skill in varied environments, and ever more lethal martial prowess.",
+          "value_3": "While some track man-eating creatures to protect the frontier, others pursue more cunning game — even fugitives among their own people."
+        },
         "spell_save_dc": "your Wisdom Modifier",
         "spell_attack_modifier": "your Wisdom Modifier",
         "longbow": "A longbow and a quiver of 20 arrows",
@@ -1476,6 +1515,11 @@
         }
       },
       "rogue": {
+        "description": {
+          "value_1": "Life is an endless adventure for those who live by their wits. Ever just one step ahead of danger, rogues bank on their cunning, skill, and charm to bend fate to their favor. Never knowing what to expect, they prepare for everything, becoming masters of a wide variety of skills, training themselves to be adept manipulators, agile acrobats, shadowy stalkers, or masters of any of dozens of other professions or talents.",
+          "value_2": "Thieves and gamblers, fast talkers and diplomats, bandits and bounty hunters, and explorers and investigators all might be considered rogues, as well as countless other professions that rely upon wits, prowess, or luck. Although many rogues favor cities and the innumerable opportunities of civilization, some embrace lives on the road, journeying far, meeting exotic people, and facing fantastic danger in pursuit of equally fantastic riches.",
+          "value_3": "In the end, any who desire to shape their fates and live life on their own terms might come to be called rogues."
+        },
         "daggers": "2 Daggers",
         "shortbow_and_arrows": "A shortbow and quiver of 20 arrows",
         "expertise": {
@@ -1588,6 +1632,11 @@
         }
       },
       "sorcerer": {
+        "description": {
+          "value_1": "Scions of innately magical bloodlines, the chosen of deities, the spawn of monsters, pawns of fate and destiny, or simply flukes of fickle magic, sorcerers look within themselves for arcane prowess and draw forth might few mortals can imagine.",
+          "value_2": "Emboldened by lives ever threatening to be consumed by their innate powers, these magic-touched souls endlessly indulge in and refine their mysterious abilities, gradually learning how to harness their birthright and coax forth ever greater arcane feats. Just as varied as these innately powerful spellcasters' abilities and inspirations are the ways in which they choose to utilize their gifts. While some seek to control their abilities through meditation and discipline, becoming masters of their fantastic birthright, others give in to their magic, letting it rule their lives with often explosive results.",
+          "value_3": "Regardless, sorcerers live and breathe that which other spellcasters devote their lives to mastering, and for them magic is more than a boon or a field of study; it is life itself."
+        },
         "sorcery_points_needed": "Sorcery Points Needed",
         "light_crossbow": "Light Crossbow with 20 Bolts",
         "component_pouch": "Component Pouch",
@@ -1807,6 +1856,10 @@
         }
       },
       "warlock": {
+        "description": {
+          "value_1": "Warlocks are seekers of the knowledge that lies hidden in the fabric of the multiverse.",
+          "value_2": "Through pacts made with mysterious beings of supernatural power, warlocks unlock magical effects both subtle and spectacular. Drawing on the ancient knowledge of beings such as fey nobles, demons, devils, hags, and alien entities of the Far Realm, warlocks piece together arcane secrets to bolster their own power."
+        },
         "spell_save_dc": "your Charisma Modifier",
         "spell_attack_modifier": "your Charisma Modifier",
         "light_crossbow": "Light Crossbow with 20 Bolts",
@@ -1932,6 +1985,10 @@
         }
       },
       "wizard": {
+        "description": {
+          "value_1": "Beyond the veil of the mundane hide the secrets of absolute power. The works of beings beyond mortals, the legends of realms where gods and spirits tread, the lore of creations both wondrous and terrible — such mysteries call to those with the ambition and the intellect to rise above the common folk to grasp true might — such is the path of the wizard.",
+          "value_2": "These shrewd magic-users seek, collect, and covet esoteric knowledge, drawing on cultic arts to work wonders beyond the abilities of mere mortals. While some might choose a particular field of magical study and become masters of such powers, others embrace versatility, reveling in the unbounded wonders of all magic. In either case, wizards prove a cunning and potent lot, capable of smiting their foes, empowering their allies, and shaping the world to their every desire."
+        },
         "spell_save_dc": "your Intelligence Modifier",
         "spell_attack_modifier": "your Intelligence Modifier",
         "component_pouch": "Component Pouch",
@@ -1971,7 +2028,7 @@
             "value_2": "When you find a wizard spell of 1st level or higher, you can add it to your spellbook if it is of a spell level you can prepare and if you can spare the time to decipher and copy it.",
             "value_3": "Copying that spell into your spellbook involves reproducing the basic form of the spell, then deciphering the unique system of notation used by the wizard who wrote it. You must practice the spell until you understand the sounds or gestures required, then transcribe it into your spellbook using your own notation.",
             "value_4": "For each level of the spell, the process takes 2 hours and costs 50gp. The cost represents material components you expend as you experiment with the spell to master it, as well as the fine inks you need to record it. Once you have spent this time and money, you can prepare the spell just like your other spells.",
-            "value_5": "You can copy a spell from your own spellbook into another book - for example, if you want to make a backup copy of your spellbook. This is just like copying a new spell into your spellbook, but faster and easier, since you understand your own notation and already know how to cast the spell. You need spend only 1 hour and 10gp for each level of the copied spell.",
+            "value_5": "You can copy a spell from your own spellbook into another book — for example, if you want to make a backup copy of your spellbook. This is just like copying a new spell into your spellbook, but faster and easier, since you understand your own notation and already know how to cast the spell. You need spend only 1 hour and 10gp for each level of the copied spell.",
             "value_6": "If you lose your spellbook, you can use the same procedure to transcribe the spells that you have prepared into a new spellbook. Filling out the remainder of your spellbook requires you to find new spells to do so, as normal. For this reason, many wizards keep backup spellbooks in a safe place.",
             "value_7": "Your spellbook is a unique compilation of spells, with its own decorative flourishes and margin notes. It might be a plain, functional leather volume that you received as a gift from your master, a finely bound gilt-edged tome you found in an ancient library, or even a loose collection of notes scrounged together after you lost your previous spellbook in a mishap."
           }
@@ -2044,7 +2101,7 @@
             "value_9": {
               "bold": "Ruin Warden",
               "values": {
-                "value_1": ": These wizards are unusual among their kind in that they value history and legacies and focus their magical studies with a singular goal - to protect the Site of Ruin from intrusions."
+                "value_1": ": These wizards are unusual among their kind in that they value history and legacies and focus their magical studies with a singular goal — to protect the Site of Ruin from intrusions."
               }
             },
             "value_10": {
