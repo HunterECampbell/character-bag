@@ -1,5 +1,43 @@
 <template>
   <section class="racial-traits-area" v-if="racialData.racialTraits">
+    <div class="racial-description-area" v-if="racialData.description">
+      <p
+        class="racial-description"
+        v-for="(value, index) in racialData.description"
+        :key="`description-value-${index}`"
+      >
+        {{ value }}
+      </p>
+
+      <ul class="racial-description-list" v-if="racialData.descriptionList">
+        <li
+          class="racial-description-list-value"
+          :class="{ 'racial-description-list-empty-value': !value }"
+          v-for="(value, index) in racialData.descriptionList"
+          :key="`description-list-value-${index}`"
+        >
+          {{ !value.values ? value : "" }}
+          <span v-if="value.values">
+            <b v-if="value.bold">{{ value.bold }}</b>
+            <span
+              v-for="(item, index) in value.values"
+              :key="`sub-value-${index}`"
+            >
+              <span>{{ item }}</span>
+            </span>
+          </span>
+        </li>
+      </ul>
+
+      <p
+        class="racial-description"
+        v-for="(value, index) in racialData.descriptionAfter"
+        :key="`description-value-after-${index}`"
+      >
+        {{ value }}
+      </p>
+    </div>
+
     <div class="racial-trait card">
       <p class="racial-trait-title">{{ $t("general_labels.size") }}</p>
       <p class="racial-trait-value-number-string">
@@ -194,6 +232,37 @@ export default {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
+
+  .racial-description-area {
+    height: 250px;
+    background: var(--primary-color);
+    border: solid 3px var(--primary-text-color);
+    border-radius: 8px;
+    margin: 16px 32px;
+    padding: 0 16px;
+    width: inherit;
+    overflow: auto;
+
+    .racial-description {
+      font-size: 20px;
+      color: var(--primary-text-color);
+      white-space: pre-line;
+    }
+
+    .racial-description-list {
+      font-size: 20px;
+      color: var(--primary-text-color);
+      margin-top: -12px;
+
+      .racial-description-list-value {
+        margin-bottom: 8px;
+        clear: both;
+      }
+    }
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(white, 0.7);
+  }
 
   .racial-trait {
     display: flex;

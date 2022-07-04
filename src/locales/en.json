@@ -2745,6 +2745,196 @@
   },
 
   "racial_traits": {
+    "descriptions": {
+      "aarakocra": {
+        "description": {
+          "value_1": "Sequestered in high mountains atop tall trees, the Aarakocra, sometimes called Birdfolk, evoke fear and wonder. Many Aarakocra aren’t even native to the Material Plane. They hail from a world beyond — from the boundless vistas of the Elemental Plane of Air.",
+          "value_2": "They are immigrants, refugees, scouts, and explorers, their outposts functioning as footholds in a world both strange and alien."
+        }
+      },
+      "aasimar": {
+        "description": {
+          "value_1": "From time to time fiends and celestials mate with mortals, their offspring treated with fear and reverence for the supernatural talents bestowed by their divine parentage.",
+          "value_2": "Those with ancestors from the benign Outer Planes are not as brazen as Tieflings, usually choosing to hide their angelic bloodline from those who would exploit them."
+        }
+      },
+      "bugbear": {
+        "description": {
+          "value_1": "Bugbears are muscular, hairy humanoids with long arms and a frightening mien.",
+          "value_2": "Folklore depicts bugbears as cruel thugs who form gangs to menace peaceful settlements. Indeed, some such gangs exist, but other bugbears walk a different path, despite the prejudice they often face from others."
+        }
+      },
+      "centaur": {
+        "description": {
+          "value_1": "A noble race that roams the great plains of the world, Centaurs are both feared and respected by other intelligent creatures.",
+          "value_2": "Centaur legends claim that they are the offspring of a powerful god of war that came down to the mortal plane in the form of a stallion. They are proud of this divine heritage and demand that the proper respect be shown to them."
+        }
+      },
+      "changeling": {
+        "description": {
+          "value_1": "Feared and misunderstood by nearly every nonchangeling, these shapeshifting humanoids are mistrusted for their natural ability to appear as others. Naturally, they awaken insecurities about identity, safety, and even accomplishment; what good is it to live a good life if some creature could kill you and take it for themselves? Changelings are not by nature bad, but the paranoia that fuels their discrimination is fierce and unyielding. That a handful of unscrupulous changelings may act out the fears of others is all the proof that others need to condemn an entire race for the actions of a few.",
+          "value_2": "Though a Changeling can appear as nearly any medium-sized humanoid, their natural appearance is that of a featureless humanoid, with pale skin and a face nearly bereft of characteristics. Their noses are short, their ears are small and flat against their skulls, and their head shapes tend towards smooth and ovoid. Their black eyes lack pupils, adding to their alien countenance.",
+          "value_3": "The same ability that makes Changelings reviled among most societies also allows them to adapt and thrive in secret, but it keeps the shapechangers similarly paranoid. Any Changeling that is found out is likely to be lynched without question or delay. Even storied heroes who are found to be Changelings are often thought to be imposters.",
+          "value_4": "Thus, a successful Changeling is one that must hold up the ruse of being anything but a Changeling.",
+          "value_5": "One must not forget that while horror can be a slathering fanged monster, so too can it be a disquieting meditation on the nature of identity and acceptance."
+        }
+      },
+      "dragonborn": {
+        "description": {
+          "value_1": "Born of dragons, as their name proclaims, the Dragonborn walk proudly through a world that greets them with fearful incomprehension.",
+          "value_2": "Shaped by draconic gods or the dragons themselves, Dragonborn originally hatched from dragon eggs as a unique race, combining the best attributes of dragons and humanoids.",
+          "value_3": "Some Dragonborn are faithful servants to true dragons, others form the ranks of soldiers in great wars, and still others find themselves adrift, with no clear calling in life."
+        }
+      },
+      "dwarf": {
+        "description": {
+          "value_1": "Kingdoms rich in ancient grandeur, halls carved into the roots of mountains, the echoing of picks and hammers in deep mines and blazing forges, a commitment to clan and tradition, and a burning hatred of goblins and orcs — these common threads unite all Dwarves.",
+          "value_2": "Bold and hardy, Dwarves are known as skilled warriors, miners, and workers of stone and metal. Though they stand well under 5 feet or 152 centimeters tall, dwarves are so broad and compact that they can weigh as much as a human standing nearly 2 feet or 61 centimeters taller. Their courage and endurance are also easily a match for any of the larger folk."
+        }
+      },
+      "elf": {
+        "description": {
+          "value_1": "Elves are a magical people of otherworldly grace, living in the world but not entirely part of it. They live in places of ethereal beauty, in the midst of ancient forests or in silvery spires glittering with faerie light, where soft music drifts through the air and gentle fragrances waft on the breeze.",
+          "value_2": "Elves love nature and magic, art and artistry, music and poetry, and the good things of the world."
+        }
+      },
+      "fairy": {
+        "description": {
+          "value_1": "Fairies are tiny beings that look like winged humans. They are only about 1 foot or 30.5 centimeters tall, though height can vary among the dozens of fairy species.",
+          "value_2": "Fairies love tricking the bigfolk, with some being playful while others are cruel.",
+          "value_3": "Their speech sounds like the tinkle of bells."
+        }
+      },
+      "genasi_air": {
+        "description": {
+          "value_1": "As an Air Genasi, you are descended from the Djinn.",
+          "value_2": "As changeable as the weather, your moods shift from calm to wild and violent with little warning, but these storms rarely last long.",
+          "value_3": "Air Genasi typically have light blue skin, hair, and eyes. A faint but constant breeze accompanies them, tousling the hair and stirring the clothing.",
+          "value_4": "Some Air Genasi speak with breathy voices, marked by a faint echo. A few display odd patterns in their flesh or grow crystals from their scalps."
+        }
+      },
+      "genasi_earth": {
+        "description": {
+          "value_1": "As an Earth Genasi, you are descended from the cruel and greedy Dao, though you aren’t necessarily evil.",
+          "value_2": "You have inherited some measure of control over earth, reveling in superior strength and solid power. You tend to avoid rash decisions, pausing long enough to consider your options before taking action.",
+          "value_3": "Elemental earth manifests differently from one individual to the next. Some Earth Genasi always have bits of dust falling from their bodies and mud clinging to their clothes, never getting clean no matter how often they bathe. Others are as shiny and polished as gemstones, with skin tones of deep brown or black, eyes sparkling like agates. Earth Genasi can also have smooth metallic flesh, dull iron skin spotted with rust, a pebbled and rough hide, or even a coating of tiny embedded crystals. The most arresting have fissures in their flesh, from which faint light shines."
+        }
+      },
+      "genasi_fire": {
+        "description": {
+          "value_1": "As a Fire Genasi, you have inherited the volatile mood and keen mind of the Efreet.",
+          "value_2": "You tend toward impatience and making snap judgments. Rather than hide your distinctive appearance, you exult in it.",
+          "value_3": "Nearly all Fire Genasi are feverishly hot as if burning inside, an impression reinforced by flaming red, coal-black, or ash-gray skin tones. The more human-looking have fiery red hair that writhes under extreme emotion, while more exotic specimens sport actual flames dancing on their heads. Fire Genasi voices might sound like crackling flames, and their eyes flare when angered. Some are accompanied by the faint scent of brimstone."
+        }
+      },
+      "genasi_water": {
+        "description": {
+          "value_1": "The lapping of waves, the spray of sea foam on the wind, the ocean depths — all of these things call to your heart. You wander freely and take pride in your independence, though others might consider you selfish.",
+          "value_2": "Most Water Genasi look as if they just finished bathing, with beads of moisture collecting on their skin and hair. They smell of fresh rain and clean water. Blue or green skin is common, and most have somewhat overlarge eyes, blue-black in color. A Water Genasi’s hair might float freely, swaying and waving as if underwater. Some have voices with undertones reminiscent of whale song or trickling streams."
+        }
+      },
+      "gnome": {
+        "description": {
+          "value_1": "A constant hum of busy activity pervades the warrens and neighborhoods where Gnomes form their close-knit communities. Louder sounds punctuate the hum: a crunch of grinding gears here, a minor explosion there, a yelp of surprise or triumph, and especially bursts of laughter. Gnomes take delight in life, enjoying every moment of invention, exploration, investigation, creation, and play."
+        }
+      },
+      "goblin": {
+        "description": {
+          "value_1": "Goblins are scatterbrained but highly social creatures, often considered pests due to their love of pranks and mischief-making. Despite their reputation, many are highly intelligent.",
+          "value_2": "Like Gnomes and Furbolds, Goblins invent unique devices that often malfunction or explode."
+        }
+      },
+      "half_elf": {
+        "description": {
+          "value_1": "Walking in two worlds but truly belonging to neither, Half-Elves combine what some say are the best qualities of their Elf and Human parents: Human curiosity, inventiveness, and ambition tempered by the refined senses, love of nature, and artistic tastes of the Elves.",
+          "value_2": "Some Half-Elves live among Humans, set apart by their emotional and physical differences, watching friends and loved ones age while time barely touches them. Others live with the Elves, growing restless as they reach adulthood in the timeless Elven realms, while their peers continue to live as children. Many Half-Elves, unable to fit into either society, choose lives of solitary wandering or join with other misfits and outcasts in the adventuring life."
+        }
+      },
+      "half_orc": {
+        "description": {
+          "value_1": "Whether united under the leadership of a mighty warlock or having fought to a standstill after years of conflict, Orc and Human communities, sometimes form alliances. When these alliances are sealed by marriages, Half-Orcs are born.",
+          "value_2": "Some Half-Orcs rise to become proud leaders of Orc communities. Some venture into the world to prove their worth. Many of these become adventurers, achieving greatness for their mighty deeds."
+        }
+      },
+      "halfling": {
+        "description": {
+          "value_1": "The comforts of home are the goals of most Halflings’ lives: a place to settle in peace and quiet, far from marauding monsters and clashing armies; a blazing fire and a generous meal; fine drink and fine conversation. Though some Halflings live out their days in remote agricultural communities, others form nomadic bands that travel constantly, lured by the open road and the wide horizon to discover the wonders of new lands and peoples. But even these wanderers love peace, food, hearth, and home, though home might be a wagon jostling along a dirt road or a raft floating downriver."
+        }
+      },
+      "hobgoblin": {
+        "description": {
+          "value_1": "Hobgoblins are humanoids related to Goblins and Bugbears and often found among them. Their origins are unknown, though their history has always been entwined with the other two goblinoid ancestries.",
+          "value_2": "Indeed, in many old Hobgoblin tales, Hobgoblins occupied positions of leadership in multicultural goblinoid communities. Whether these tales are self-serving or accurate is unknown."
+        }
+      },
+      "human": {
+        "description": {
+          "value_1": "In the reckonings of most worlds, Humans are the youngest of the common races, late to arrive on the world scene and short-lived in comparison to Dwarves, Elves, and Dragons. Perhaps it is because of their shorter lives that they strive to achieve as much as they can in the years they are given. Or maybe they feel they have something to prove to the elder races, and that’s why they build their mighty empires on the foundation of conquest and trade. Whatever drives them, Humans are the innovators, the achievers, and the pioneers of the worlds."
+        }
+      },
+      "kobold": {
+        "description": {
+          "value_1": "Kobolds are small, scaly lizard-like humanoids with long snouts and tails.",
+          "value_2": "Some say they descend from dragons, but others say that they are a branch of Lizardfolk who have grown smaller over many generations, due to their lives spent in narrow tunnels underground."
+        }
+      },
+      "leonin": {
+        "description": {
+          "value_1": "Leonins are humanoid lions hailing from regions of vast grasslands.",
+          "value_2": "Leonins claim to be descended from an ancient god named Maahes, himself appearing as an anthropomorphic lion as well. Maahes was a god of war with a strong connection to the sun and many lLeonin cultures follow those traditions."
+        }
+      },
+      "lizardfolk": {
+        "description": {
+          "value_1": "Lizardfolk are one of the most misunderstood races in the world, reviled by other humanoid societies for their practice of cannibalism, their frequent alliances with or subjugation by evil dragons, and their tendency to war over border encroachments and environmental exploitation.",
+          "value_2": "Despite the misunderstandings of outsiders about this race of people, Lizardfolk occupy and protect ecological niches which benefit the world at large. When treated fairly and given the means to peaceably integrate with other humanoid societies, they become valued allies and powerful members of standing multicultural armies."
+        }
+      },
+      "minotaur": {
+        "description": {
+          "value_1": "Minotaurs are imposing and powerful, with a reputation for ferocity that borders on monstrous.",
+          "value_2": "They display their achievements proudly by decorating their horns with engraved sigils and designs. If one is versed in Minotaur custom, one can tell at a glance the achievements and prowess of a Minotaur by examining the decoration on their horns.",
+          "value_3": "A Minotaur who loses part or all of a horn suffers considerable stigma and must strive to prove their worth. Sometimes a \"Brokehorn\" (a fighting insult to any Minotaur) who manages to achieve great deeds earns the gift of having the missing horn magically restored by a temple. Beware any Minotaur that willingly gives up or chooses not to restore a lost horn, for this is one of the world’s most driven and dangerous creatures."
+        }
+      },
+      "orc": {
+        "description": {
+          "value_1": "Orcs are warlike and eager to prove their strength, which often leads to conflict. Many regard them as brutes, though they are intensely loyal to their companions.",
+          "value_2": "They were created illegally by genetically engineering Goblins 1,000 years ago."
+        }
+      },
+      "owlfolk": {
+        "description": {
+          "value_1": "The Owlfolk are a race of peoples from the Elemental Plane of Air that are speculated to have migrated originally from Frostfell. Their polar cousins retain more of their arctic qualities and pristine feathers.",
+          "value_2": "They had clashed with Aarakocra over territory before, but this proved futile in their part due to Aarakocra having aerial advantages. Owlfolk are thus regarded as Kenku are in the eyes of those who can fly. In migrating to the Material Realm, Owlfolk looked for a more grounded life to escape their inferiority compared to beings of the air. It is not entirely clear what made them evolve to lose their wings. Some believe it a mistake of the deity which created them."
+        }
+      },
+      "rabbitfolk": {
+        "description": {
+          "value_1": "Bounding across the wilds, Rabbitfolk from the Feywild embody a spirit of freedom and travel. Rabbitfolk are bipedal, with the characteristic long feet of the animal they resemble and fur in a variety of colors. They share the keen senses and powerful legs of leporine creatures and are full of energy, like a wound-up spring.",
+          "value_2": "Rabbitfolk are blessed with a little fey luck, and they often find themselves a fortunate, small distance away from dangers during adventures."
+        }
+      },
+      "satyr": {
+        "description": {
+          "value_1": "Satyrs are a race of fey creatures with a strong link to the world of the fey and all of the creatures and races that come from that place.",
+          "value_2": "Satyrs resemble Humans with the furry lower bodies and cloven hooves of goats. They also have horns upon their heads, ranging in size from short spikes to spiraling ram’s horns.",
+          "value_3": "They prefer forested wilderness but are not afraid to enter towns and cities to enjoy the company and other benefits of civilization."
+        }
+      },
+      "tiefling": {
+        "description": {
+          "value_1": "To be greeted with stares and whispers, to suffer violence and insult on the street, to see mistrust and fear in every eye: this is the lot of the Tiefling. And to twist the knife, Tieflings know that this is because a pact struck generations ago infused the essence of Asmodeus — overlord of the Nine Hells — into their bloodline.",
+          "value_2": "Their appearance and their nature are not their fault but the result of an ancient sin, for which they and their children and their children’s children will always be held accountable."
+        }
+      },
+      "triton": {
+        "description": {
+          "value_1": "Tritons guard the ocean depths, building small settlements beside deep trenches, portals to the elemental planes, and other dangerous spots far from the eyes of land-bound folk.",
+          "value_2": "Long-established guardians of the deep ocean floor, the noble tritons have gradually become increasingly active in the world above."
+        }
+      }
+    },
     "amphibious": {
       "title": "Amphibious",
       "description": "Breathe air or water"
@@ -6119,7 +6309,7 @@
         "name": "Wall of Thorns",
         "description": {
           "value_1": "You create a wall of tough, pliable, tangled brush bristling with needle-sharp thorns. The wall appears within range on a solid surface and lasts for the duration. You choose to make the wall up to 12 squares long, 2 squares high, and 1 square thick or a circle that has a 4 square diameter and is up to 4 squares high and 1 square thick.",
-          "valus_2": "The wall blocks line of sight.",
+          "value_2": "The wall blocks line of sight.",
           "value_3": "When the wall appears, each creature within its area must make a Dexterity saving throw. On a failed save, a creature takes 7d8 piercing damage, or half as much damage on a successful save.",
           "value_4": "A creature can move through the wall, albeit slowly and painfully. For every 1 foot or 30.5 centimeters a creature moves through the wall, it must spend 4 feet or 1.2 meters of movement. Furthermore, the first time a creature enters the wall on a turn or ends its turn there, the creature must make a Dexterity saving throw. It takes 7d8 slashing damage on a failed save, or half as much damage on a successful one.",
           "value_5": "When you cast this spell using a spell slot of 7th level or higher, both types of damage increase by 1d8 for each slot level above 6th."
