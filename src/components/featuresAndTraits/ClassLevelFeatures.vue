@@ -1,24 +1,33 @@
 <template>
-  <section class="class-features-area" v-if="classData.id !== 'custom'">
+  <section
+    v-if="classData.id !== 'custom'"
+    class="class-features-area"
+  >
     <h1 class="class-features-level-title">
-      {{ $t('character_creation.classes.subtitles.class_features') }}
+      {{ $t("character_creation.classes.subtitles.class_features") }}
     </h1>
 
     <div class="feature-section">
       <div class="feature-subsection">
         <div class="feature-data-area">
-          <div class="feature-data card" v-if="classData.classFeatures.spellcastingAbility">
+          <div
+            v-if="classData.classFeatures.spellcastingAbility"
+            class="feature-data card"
+          >
             <p class="feature-data-title">
-              {{ $t('general_labels.spellcasting_ability') }}
+              {{ $t("general_labels.spellcasting_ability") }}
             </p>
             <p class="feature-data-value-number-string">
               {{ classData.classFeatures.spellcastingAbility }}
             </p>
           </div>
 
-          <div class="feature-data card" v-if="classData.classFeatures.spellSaveDC">
+          <div
+            v-if="classData.classFeatures.spellSaveDC"
+            class="feature-data card"
+          >
             <p class="feature-data-title">
-              {{ $t('general_labels.spell_save_dc') }}
+              {{ $t("general_labels.spell_save_dc") }}
             </p>
             <p class="feature-data-description">
               <!-- TODO: Get current level -->
@@ -27,9 +36,12 @@
             </p>
           </div>
 
-          <div class="feature-data card" v-if="classData.classFeatures.spellAttackModifier">
+          <div
+            v-if="classData.classFeatures.spellAttackModifier"
+            class="feature-data card"
+          >
             <p class="feature-data-title">
-              {{ $t('general_labels.spell_attack_modifier') }}
+              {{ $t("general_labels.spell_attack_modifier") }}
             </p>
             <p class="feature-data-description">
               <!-- TODO: Get current level -->
@@ -42,31 +54,39 @@
     </div>
 
     <div
-      class="feature-section"
       v-for="(level, levelIndex, index) in classData.classFeatures.levels"
       :key="`class-level-${index}`"
+      class="feature-section"
     >
       <div
+        v-for="(feature, featureIndex) in level.features"
+        :key="`class-feature-${featureIndex}`"
         class="feature-subsection"
-        v-for="(feature, index) in level.features"
-        :key="`class-feature-${index}`"
       >
         <h2 class="class-feature-title">
-          {{ $t('general_labels.level') }} {{ getLevel(levelIndex) }} -
+          {{ $t("general_labels.level") }} {{ getLevel(levelIndex) }} -
           {{ feature.name }}
         </h2>
 
         <div class="feature-data-area">
-          <div class="feature-data card" v-if="feature.abilityScore">
+          <div
+            v-if="feature.abilityScore"
+            class="feature-data card"
+          >
             <p class="feature-data-title">
-              {{ $t('general_labels.bonus') }}
+              {{ $t("general_labels.bonus") }}
             </p>
-            <p class="feature-data-value-number">+{{ feature.abilityScore }}</p>
+            <p class="feature-data-value-number">
+              +{{ feature.abilityScore }}
+            </p>
           </div>
 
-          <div class="feature-data card" v-if="feature.activationTime">
+          <div
+            v-if="feature.activationTime"
+            class="feature-data card"
+          >
             <p class="feature-data-title">
-              {{ $t('character_creation.classes.labels.activation_time') }}
+              {{ $t("character_creation.classes.labels.activation_time") }}
             </p>
             <p
               class="feature-data-value-number-string"
@@ -82,9 +102,12 @@
             </p>
           </div>
 
-          <div class="feature-data card" v-if="feature.range">
+          <div
+            v-if="feature.range"
+            class="feature-data card"
+          >
             <p class="feature-data-title">
-              {{ $t('character_creation.classes.labels.range') }}
+              {{ $t("character_creation.classes.labels.range") }}
             </p>
             <p
               class="feature-data-value-number-string"
@@ -92,13 +115,20 @@
                 'feature-data-description': feature.range.description,
               }"
             >
-              {{ feature.range.description ? feature.range.description : feature.range }}
+              {{
+                feature.range.description
+                  ? feature.range.description
+                  : feature.range
+              }}
             </p>
           </div>
 
-          <div class="feature-data card" v-if="feature.duration">
+          <div
+            v-if="feature.duration"
+            class="feature-data card"
+          >
             <p class="feature-data-title">
-              {{ $t('character_creation.classes.labels.duration') }}
+              {{ $t("character_creation.classes.labels.duration") }}
             </p>
             <p
               class="feature-data-value-number-string"
@@ -106,13 +136,20 @@
                 'feature-data-description': feature.duration.description,
               }"
             >
-              {{ feature.duration.description ? feature.duration.description : feature.duration }}
+              {{
+                feature.duration.description
+                  ? feature.duration.description
+                  : feature.duration
+              }}
             </p>
           </div>
 
-          <div class="feature-data card" v-if="feature.kiPointsNeeded">
+          <div
+            v-if="feature.kiPointsNeeded"
+            class="feature-data card"
+          >
             <p class="feature-data-title">
-              {{ $t('character_creation.classes.monk.ki_points_needed') }}
+              {{ $t("character_creation.classes.monk.ki_points_needed") }}
             </p>
             <p
               class="feature-data-value-number"
@@ -128,14 +165,20 @@
             </p>
           </div>
 
-          <div class="feature-data card" v-if="feature.sorceryPointsNeeded">
+          <div
+            v-if="feature.sorceryPointsNeeded"
+            class="feature-data card"
+          >
             <p class="feature-data-title">
-              {{ $t('character_creation.classes.sorcerer.sorcery_points_needed') }}
+              {{
+                $t("character_creation.classes.sorcerer.sorcery_points_needed")
+              }}
             </p>
             <p
               class="feature-data-value-number"
               :class="{
-                'feature-data-description': feature.sorceryPointsNeeded.description,
+                'feature-data-description':
+                  feature.sorceryPointsNeeded.description,
               }"
             >
               {{
@@ -146,9 +189,12 @@
             </p>
           </div>
 
-          <div class="feature-data card" v-if="feature.damage">
+          <div
+            v-if="feature.damage"
+            class="feature-data card"
+          >
             <p class="feature-data-title">
-              {{ $t('spells.damage') }}
+              {{ $t("spells.damage") }}
             </p>
             <p
               class="feature-data-value-number-string"
@@ -156,13 +202,20 @@
                 'feature-data-description': feature.damage.description,
               }"
             >
-              {{ feature.damage.description ? feature.damage.description : feature.damage }}
+              {{
+                feature.damage.description
+                  ? feature.damage.description
+                  : feature.damage
+              }}
             </p>
           </div>
 
-          <div class="feature-data card" v-if="feature.uses">
+          <div
+            v-if="feature.uses"
+            class="feature-data card"
+          >
             <p class="feature-data-title">
-              {{ $t('character_creation.classes.labels.uses') }}
+              {{ $t("character_creation.classes.labels.uses") }}
             </p>
             <p
               class="feature-data-value-number-string"
@@ -170,13 +223,20 @@
                 'feature-data-description': feature.uses.description,
               }"
             >
-              {{ feature.uses.description ? feature.uses.description : feature.uses }}
+              {{
+                feature.uses.description
+                  ? feature.uses.description
+                  : feature.uses
+              }}
             </p>
           </div>
 
-          <div class="feature-data card" v-if="feature.armorClass">
+          <div
+            v-if="feature.armorClass"
+            class="feature-data card"
+          >
             <p class="feature-data-title">
-              {{ $t('character_creation.classes.labels.armor_class') }}
+              {{ $t("character_creation.classes.labels.armor_class") }}
             </p>
             <p
               class="feature-data-value-number-string"
@@ -185,17 +245,22 @@
               }"
             >
               {{
-                feature.armorClass.description ? feature.armorClass.description : feature.armorClass
+                feature.armorClass.description
+                  ? feature.armorClass.description
+                  : feature.armorClass
               }}
             </p>
           </div>
 
-          <div class="feature-data card" v-if="feature.bonuses && feature.bonuses.length > 0">
+          <div
+            v-if="feature.bonuses && feature.bonuses.length > 0"
+            class="feature-data card"
+          >
             <p class="feature-data-title">
               {{
                 feature.bonuses.length === 1
-                  ? $t('character_creation.classes.labels.bonus')
-                  : $t('character_creation.classes.labels.bonuses')
+                  ? $t("character_creation.classes.labels.bonus")
+                  : $t("character_creation.classes.labels.bonuses")
               }}
             </p>
             <div
@@ -205,57 +270,67 @@
               }"
             >
               <li
+                v-for="(bonus, bonusesIndex) in feature.bonuses"
+                :key="bonusesIndex"
                 class="feature-data-value-list"
                 :class="{
-                  'feature-data-value-list-single-item': feature.bonuses.length === 1,
+                  'feature-data-value-list-single-item':
+                    feature.bonuses.length === 1,
                 }"
-                v-for="(bonus, index) in feature.bonuses"
-                :key="index"
               >
                 {{ bonus }}
               </li>
             </div>
           </div>
 
-          <div class="feature-data card" v-if="feature.penalties && feature.penalties.length > 0">
+          <div
+            v-if="feature.penalties && feature.penalties.length > 0"
+            class="feature-data card"
+          >
             <p class="feature-data-title">
-              {{ $t('character_creation.classes.labels.penalties') }}
+              {{ $t("character_creation.classes.labels.penalties") }}
             </p>
             <div class="list-area">
               <li
+                v-for="(penalty, penaltiesIndex) in feature.penalties"
+                :key="penaltiesIndex"
                 class="feature-data-value-list"
-                v-for="(penalty, index) in feature.penalties"
-                :key="index"
               >
                 {{ penalty }}
               </li>
             </div>
           </div>
 
-          <div class="feature-data card" v-if="feature.immunities && feature.immunities.length > 0">
+          <div
+            v-if="feature.immunities && feature.immunities.length > 0"
+            class="feature-data card"
+          >
             <p class="feature-data-title">
-              {{ $t('character_creation.classes.labels.immunities') }}
+              {{ $t("character_creation.classes.labels.immunities") }}
             </p>
             <div class="list-area">
               <li
+                v-for="(immunity, immunitiesIndex) in feature.immunities"
+                :key="immunitiesIndex"
                 class="feature-data-value-list"
-                v-for="(immunity, index) in feature.immunities"
-                :key="index"
               >
                 {{ immunity }}
               </li>
             </div>
           </div>
 
-          <div class="feature-data card" v-if="feature.advantages && feature.advantages.length > 0">
+          <div
+            v-if="feature.advantages && feature.advantages.length > 0"
+            class="feature-data card"
+          >
             <p class="feature-data-title">
-              {{ $t('character_creation.classes.labels.advantages') }}
+              {{ $t("character_creation.classes.labels.advantages") }}
             </p>
             <div class="list-area">
               <li
+                v-for="(advantage, advantagesIndex) in feature.advantages"
+                :key="advantagesIndex"
                 class="feature-data-value-list"
-                v-for="(advantage, index) in feature.advantages"
-                :key="index"
               >
                 {{ advantage }}
               </li>
@@ -263,17 +338,19 @@
           </div>
 
           <div
-            class="feature-data card"
             v-if="feature.disadvantages && feature.disadvantages.length > 0"
+            class="feature-data card"
           >
             <p class="feature-data-title">
-              {{ $t('character_creation.classes.labels.disadvantages') }}
+              {{ $t("character_creation.classes.labels.disadvantages") }}
             </p>
             <div class="list-area">
               <li
+                v-for="(
+                  disadvantage, disadvantagesIndex
+                ) in feature.disadvantages"
+                :key="disadvantagesIndex"
                 class="feature-data-value-list"
-                v-for="(disadvantage, index) in feature.disadvantages"
-                :key="index"
               >
                 {{ disadvantage }}
               </li>
@@ -281,43 +358,52 @@
           </div>
 
           <div
-            class="feature-data card"
             v-if="feature.resistances && feature.resistances.length > 0"
+            class="feature-data card"
           >
             <p class="feature-data-title">
-              {{ $t('character_creation.classes.labels.resistances') }}
+              {{ $t("character_creation.classes.labels.resistances") }}
             </p>
             <div class="list-area">
               <li
+                v-for="(resistance, resistancesIndex) in feature.resistances"
+                :key="resistancesIndex"
                 class="feature-data-value-list"
-                v-for="(resistance, index) in feature.resistances"
-                :key="index"
               >
                 {{ resistance }}
               </li>
             </div>
           </div>
 
-          <div class="feature-description-area" v-if="feature.description">
+          <div
+            v-if="feature.description"
+            class="feature-description-area"
+          >
             <p
+              v-for="(value, descriptionIndex) in feature.description"
+              :key="`description-value-${descriptionIndex}`"
               class="feature-description"
-              v-for="(value, index) in feature.description"
-              :key="`description-value-${index}`"
             >
               {{ value }}
             </p>
 
-            <ul class="feature-description-list" v-if="feature.descriptionList">
+            <ul
+              v-if="feature.descriptionList"
+              class="feature-description-list"
+            >
               <li
+                v-for="(value, descriptionListIndex) in feature.descriptionList"
+                :key="`description-list-value-${descriptionListIndex}`"
                 class="feature-description-list-value"
                 :class="{ 'feature-description-list-empty-value': !value }"
-                v-for="(value, index) in feature.descriptionList"
-                :key="`description-list-value-${index}`"
               >
-                {{ !value.values ? value : '' }}
+                {{ !value.values ? value : "" }}
                 <span v-if="value.values">
                   <b v-if="value.bold">{{ value.bold }}</b>
-                  <span v-for="(item, index) in value.values" :key="`sub-value-${index}`">
+                  <span
+                    v-for="(item, valueIndex) in value.valueIndex"
+                    :key="`sub-value-${valueIndex}`"
+                  >
                     <span>{{ item }}</span>
                   </span>
                 </span>
@@ -325,9 +411,9 @@
             </ul>
 
             <p
+              v-for="(value, descriptionAfterIndex) in feature.descriptionAfter"
+              :key="`description-value-after-${descriptionAfterIndex}`"
               class="feature-description"
-              v-for="(value, index) in feature.descriptionAfter"
-              :key="`description-value-after-${index}`"
             >
               {{ value }}
             </p>
@@ -335,19 +421,24 @@
         </div>
       </div>
 
-      <div v-if="!level.features" class="empty-feature-area">
+      <div
+        v-if="!level.features"
+        class="empty-feature-area"
+      >
         <h2 class="class-feature-title">
-          {{ $t('general_labels.level') }}
+          {{ $t("general_labels.level") }}
           {{ getLevel(levelIndex) }}
         </h2>
         <h2 class="class-feature-subtitle">
-          {{ $t('character_creation.classes.labels.no_new_features') }}
+          {{ $t("character_creation.classes.labels.no_new_features") }}
         </h2>
       </div>
 
       <div
+        v-if="
+          index !== Object.entries(classData.classFeatures.levels).length - 1
+        "
         class="divider"
-        v-if="index !== Object.entries(classData.classFeatures.levels).length - 1"
       />
     </div>
   </section>
@@ -355,7 +446,7 @@
 
 <script>
 export default {
-  name: 'ClassLevelFeatures',
+  name: "ClassLevelFeatures",
   props: {
     classData: {
       type: Object,
@@ -434,10 +525,6 @@ export default {
 
           .feature-data-description {
             font-size: 24px !important;
-          }
-          .feature-data-text {
-            font-size: 28px;
-            margin: auto;
           }
           .feature-data-value-number {
             font-size: 48px;

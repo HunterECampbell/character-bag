@@ -2,11 +2,22 @@
   <div>
     <Loader :isLoading="isLoading" />
 
-    <div v-show="!isLoading" id="login-page" class="view">
+    <div
+      v-show="!isLoading"
+      id="login-page"
+      class="view"
+    >
       <section id="login-area">
-        <div id="login-card" class="card">
-          <h1 class="card-header">{{ $t('login.header') }}</h1>
-          <p class="subheader">{{ $t('login.subheader') }}</p>
+        <div
+          id="login-card"
+          class="card"
+        >
+          <h1 class="card-header">
+            {{ $t('login.header') }}
+          </h1>
+          <p class="subheader">
+            {{ $t('login.subheader') }}
+          </p>
           <BagLoginIcon id="bag-login-icon" />
           <button
             id="google-sign-in-button"
@@ -22,7 +33,7 @@
               height="24px"
               width="24px"
               alt="Google Icon"
-            />
+            >
             <div class="button-span-text">
               {{ $t('login.buttons.sign_in') }}
             </div>
@@ -135,7 +146,7 @@ export default {
           margin-right: 24px;
         }
 
-        svg {
+        ::v-deep svg {
           margin-top: -2px;
         }
       }

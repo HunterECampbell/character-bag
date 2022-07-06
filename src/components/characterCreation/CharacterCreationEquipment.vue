@@ -1,5 +1,7 @@
 <template>
-  <div id="character-creation-Equipment-area">Equipment</div>
+  <div id="character-creation-Equipment-area">
+    Equipment
+  </div>
 </template>
 
 <script>

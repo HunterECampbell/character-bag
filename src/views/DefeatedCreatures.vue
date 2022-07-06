@@ -1,5 +1,10 @@
 <template>
-  <div id="defeated-creatures-page" class="view">Defeated Creatures</div>
+  <div
+    id="defeated-creatures-page"
+    class="view"
+  >
+    Defeated Creatures
+  </div>
 </template>
 
 <script>

@@ -1,0 +1,43 @@
+{
+  "root": true,
+  "env": {
+    "browser": true,
+    "node": true
+  },
+  "extends": [
+    "eslint:recommended",
+    "plugin:vue/recommended",
+    "plugin:vue-scoped-css/recommended",
+    "prettier"
+  ],
+  "rules": {
+    "vue/attribute-hyphenation": "off",
+    "vue-scoped-css/enforce-style-type": "warn"
+  },
+  "globals": {
+    "APP_NAME": "readonly",
+    "cy": true
+  },
+  "settings": {
+    "import/resolver": {
+      "alias": [["@", "./"]]
+    }
+  },
+  "parserOptions": {
+    "parser": "babel-eslint",
+    "sourceType": "module"
+  },
+  "plugins": ["vue"],
+  "overrides": [
+    {
+      "files": [
+        "**/__tests__/*.{j,t}s?(x)",
+        "**/tests/unit/**/*.spec.{j,t}s?(x)",
+        "**/tests/setup/*"
+      ],
+      "env": {
+        "jest": true
+      }
+    }
+  ]
+}

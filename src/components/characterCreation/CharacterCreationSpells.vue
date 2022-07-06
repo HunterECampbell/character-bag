@@ -1,5 +1,7 @@
 <template>
-  <div id="character-creation-spells-area">Spells</div>
+  <div id="character-creation-spells-area">
+    Spells
+  </div>
 </template>
 
 <script>

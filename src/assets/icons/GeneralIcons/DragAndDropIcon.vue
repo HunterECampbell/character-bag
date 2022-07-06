@@ -1,7 +1,24 @@
 <template>
-  <svg width="29" height="30" viewBox="0 0 29 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <rect x="16.6689" width="12.1555" height="12.1555" rx="2" />
-    <rect x="16.6689" y="17.1357" width="12.1555" height="12.1555" rx="2" />
+  <svg
+    width="29"
+    height="30"
+    viewBox="0 0 29 30"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <rect
+      x="16.6689"
+      width="12.1555"
+      height="12.1555"
+      rx="2"
+    />
+    <rect
+      x="16.6689"
+      y="17.1357"
+      width="12.1555"
+      height="12.1555"
+      rx="2"
+    />
     <path
       fill-rule="evenodd"
       clip-rule="evenodd"

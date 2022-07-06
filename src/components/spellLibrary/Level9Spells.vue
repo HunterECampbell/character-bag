@@ -1,23 +1,32 @@
 <template>
   <div id="spell-library-level-9-area">
-    <section id="spell-library-level-9" class="card">
-      <h1 id="library-level-9-header" class="card-header">
+    <section
+      id="spell-library-level-9"
+      class="card"
+    >
+      <h1
+        id="library-level-9-header"
+        class="card-header"
+      >
         {{ $t('spell_library.titles.level_9') }}
       </h1>
-      <p id="library-level-9-slots" class="card-subheader">
+      <p
+        id="library-level-9-slots"
+        class="card-subheader"
+      >
         {{ spellSlots.level9.total }} {{ $t('general_labels.spell_slots') }}
       </p>
 
       <section class="spells-cards-area">
         <button
+          v-for="(spell, index) in spells"
           :id="`${spell.id}-button`"
+          :key="spell.id"
           class="spells-card card"
           :class="{
             learned: learnedSpellIDs && learnedSpellIDs.includes(spell.id),
           }"
           :title="`${spell.name} ${$t('spell_library.buttons.titles.default')}`"
-          v-for="(spell, index) in spells"
-          :key="spell.id"
           @click="openModalWithSpellData(index)"
         >
           <div class="spell-icons-area">
@@ -26,8 +35,16 @@
               class="learned-icon spell-icon"
               name="check-bold"
             />
-            <mdicon v-if="spell.damage" class="attack-icon spell-icon" name="sword-cross" />
-            <mdicon v-if="spell.healing" class="heal-icon spell-icon" name="bottle-tonic-plus" />
+            <mdicon
+              v-if="spell.damage"
+              class="attack-icon spell-icon"
+              name="sword-cross"
+            />
+            <mdicon
+              v-if="spell.healing"
+              class="heal-icon spell-icon"
+              name="bottle-tonic-plus"
+            />
           </div>
           <p class="spell-name">
             {{ spell.name }}
@@ -36,10 +53,21 @@
       </section>
     </section>
 
-    <div v-if="showSpellData" id="spell-data-modal" class="modal">
-      <div id="spell-data-card" class="card" v-on-clickaway="closeModal">
+    <div
+      v-if="showSpellData"
+      id="spell-data-modal"
+      class="modal"
+    >
+      <div
+        id="spell-data-card"
+        v-on-clickaway="closeModal"
+        class="card"
+      >
         <div id="spell-data-header-area">
-          <h1 id="spell-data-header" class="card-header">
+          <h1
+            id="spell-data-header"
+            class="card-header"
+          >
             {{ displayedSpellData.name }}
           </h1>
 
@@ -56,7 +84,10 @@
           <SpellData :spellData="displayedSpellData" />
         </div>
 
-        <div id="spell-data-footer-area" class="card-footer">
+        <div
+          id="spell-data-footer-area"
+          class="card-footer"
+        >
           <button
             v-if="learnedSpells.level9 && !learnedSpells.level9.includes(displayedSpellData)"
             id="learn-level-9-button"
@@ -95,10 +126,10 @@ import { mapGetters, mapMutations } from 'vuex';
 
 export default {
   name: 'Level9Spells',
-  mixins: [clickaway],
   components: {
     SpellData,
   },
+  mixins: [clickaway],
   data() {
     return {
       displayedSpellData: {},
@@ -196,7 +227,7 @@ export default {
           display: flex;
           justify-content: flex-end;
 
-          .spell-icon svg {
+          .spell-icon ::v-deep svg {
             fill: var(--primary-text-color);
           }
 

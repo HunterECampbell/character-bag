@@ -1,15 +1,25 @@
 <template>
   <div class="bonus-selections">
-    <div v-if="racialData.id === 'custom'" class="input-area">
+    <div
+      v-if="racialData.id === 'custom'"
+      class="input-area"
+    >
       <label for="custom-race-input">{{ $t('character_creation.races.modal.inputs.race') }}</label>
-      <input id="custom-race-input" v-model="racialData.name" @input="checkIsValid" />
+      <input
+        id="custom-race-input"
+        v-model="racialData.name"
+        @input="checkIsValid"
+      >
     </div>
 
     <h1 class="bonus-header card-header">
       {{ $t('general_labels.select_bonus') }}
     </h1>
 
-    <div class="bonus-section" v-if="generalTraits && generalTraits.choices">
+    <div
+      v-if="generalTraits && generalTraits.choices"
+      class="bonus-section"
+    >
       <h1 class="card-subheader">
         {{ $t('general_labels.choose') }}
         {{ generalTraits.amount > 0 ? generalTraits.amount : $t('general_labels.your') }}
@@ -21,13 +31,13 @@
       </h1>
       <div class="bonus-item-area">
         <button
+          v-for="(generalTrait, index) in generalTraits.choices"
           :id="`general-trait-bonus-${index}`"
+          :key="`general-trait-bonus-${index}`"
           class="bonus-item bonus-item-large card"
           :class="{
             selected: bonuses.generalTraits.selected.includes(generalTrait),
           }"
-          v-for="(generalTrait, index) in generalTraits.choices"
-          :key="`general-trait-bonus-${index}`"
           :title="`${
             generalTrait.value
               ? $t(`racial_traits.${generalTrait.trait}`)
@@ -42,17 +52,26 @@
                 : $t(`racial_traits.${generalTrait.trait}.title`)
             }}
           </p>
-          <p v-if="generalTrait.value" class="general-trait-value">
+          <p
+            v-if="generalTrait.value"
+            class="general-trait-value"
+          >
             {{ generalTrait.value }}
           </p>
-          <p v-else class="general-trait-description">
+          <p
+            v-else
+            class="general-trait-description"
+          >
             {{ $t(`racial_traits.${generalTrait.trait}.description`) }}
           </p>
         </button>
       </div>
     </div>
 
-    <div class="bonus-section" v-if="sizes && sizes.choices">
+    <div
+      v-if="sizes && sizes.choices"
+      class="bonus-section"
+    >
       <h1 class="card-subheader">
         {{ $t('general_labels.choose') }}
         {{ sizes.amount }}
@@ -60,21 +79,26 @@
       </h1>
       <div class="bonus-item-area">
         <button
+          v-for="(size, index) in sizes.choices"
           :id="`size-bonus-${index}`"
+          :key="`size-bonus-${index}`"
           class="bonus-item card"
           :class="{ selected: bonuses.sizes.selected.includes(size) }"
-          v-for="(size, index) in sizes.choices"
-          :key="`size-bonus-${index}`"
           :title="`${size} ${$t('character_creation.races.modal.buttons.titles.size_bonus')}`"
           :disabled="!bonuses.sizes.selected.includes(size) && bonuses.sizes.amount === 0"
           @click="updateSizeSelections(size)"
         >
-          <p class="bonus-item-label">{{ size }}</p>
+          <p class="bonus-item-label">
+            {{ size }}
+          </p>
         </button>
       </div>
     </div>
 
-    <div class="bonus-section" v-if="speeds && speeds.choices">
+    <div
+      v-if="speeds && speeds.choices"
+      class="bonus-section"
+    >
       <h1 class="card-subheader">
         {{ $t('general_labels.choose') }}
         {{ speeds.amount }}
@@ -82,21 +106,26 @@
       </h1>
       <div class="bonus-item-area">
         <button
+          v-for="(speed, index) in speeds.choices"
           :id="`speed-bonus-${index}`"
+          :key="`speeds-bonus-${index}`"
           class="bonus-item card"
           :class="{ selected: bonuses.speeds.selected.includes(speed) }"
-          v-for="(speed, index) in speeds.choices"
-          :key="`speeds-bonus-${index}`"
           :title="`${speed} ${$t('character_creation.races.modal.buttons.titles.speed_bonus')}`"
           :disabled="!bonuses.speeds.selected.includes(speed) && bonuses.speeds.amount === 0"
           @click="updateSpeedSelections(speed)"
         >
-          <p class="bonus-item-label">{{ speed }}</p>
+          <p class="bonus-item-label">
+            {{ speed }}
+          </p>
         </button>
       </div>
     </div>
 
-    <div class="bonus-section" v-if="stats && stats.choices">
+    <div
+      v-if="stats && stats.choices"
+      class="bonus-section"
+    >
       <h1 class="card-subheader">
         {{ $t('general_labels.choose') }}
         {{
@@ -106,9 +135,14 @@
           stats.amount === 1 ? $t('general_labels.stat_bonus') : $t('general_labels.stat_bonuses')
         }}
       </h1>
-      <div class="bonus-item-area" :key="updateStats">
+      <div
+        :key="updateStats"
+        class="bonus-item-area"
+      >
         <div
+          v-for="(stat, index) in stats.choices"
           :id="`stat-bonus-${index}`"
+          :key="`stat-bonus-${index}`"
           class="bonus-item-counter card"
           :class="{
             selected: stats.selected[stat.toLowerCase()] > 0,
@@ -117,11 +151,14 @@
               statUpdateCount === stats.amount &&
               racialData.id !== 'custom',
           }"
-          v-for="(stat, index) in stats.choices"
-          :key="`stat-bonus-${index}`"
         >
-          <p class="bonus-item-label">{{ stat }}</p>
-          <p class="bonus-item-value" :key="stats.selected[stat.toLowerCase()]">
+          <p class="bonus-item-label">
+            {{ stat }}
+          </p>
+          <p
+            :key="stats.selected[stat.toLowerCase()]"
+            class="bonus-item-value"
+          >
             {{ stats.selected[stat.toLowerCase()] || 0 }}
           </p>
           <div class="counter-area">
@@ -130,7 +167,7 @@
               :title="`${stat} ${$t('character_creation.races.modal.buttons.titles.stat_minus')}`"
               :disabled="
                 (racialData.id === 'custom' && stats.selected[stat.toLowerCase()] === -10) ||
-                (racialData.id !== 'custom' && !stats.selected[stat.toLowerCase()])
+                  (racialData.id !== 'custom' && !stats.selected[stat.toLowerCase()])
               "
               @click="decreaseStatValue(stat.toLowerCase())"
             >
@@ -141,7 +178,7 @@
               :title="`${stat} ${$t('character_creation.races.modal.buttons.titles.stat_plus')}`"
               :disabled="
                 (racialData.id === 'custom' && stats.selected[stat.toLowerCase()] === 10) ||
-                (racialData.id !== 'custom' && statUpdateCount === stats.amount)
+                  (racialData.id !== 'custom' && statUpdateCount === stats.amount)
               "
               @click="increaseStatValue(stat.toLowerCase())"
             >
@@ -152,7 +189,10 @@
       </div>
     </div>
 
-    <div class="bonus-section" v-if="skills && skills.choices">
+    <div
+      v-if="skills && skills.choices"
+      class="bonus-section"
+    >
       <h1 class="card-subheader">
         {{ $t('general_labels.choose') }}
         {{
@@ -164,9 +204,14 @@
             : $t('general_labels.skill_bonuses')
         }}
       </h1>
-      <div class="bonus-item-area" :key="updateSkills">
+      <div
+        :key="updateSkills"
+        class="bonus-item-area"
+      >
         <div
+          v-for="(skill, index) in skills.choices"
           :id="`skill-bonus-${index}`"
+          :key="`skill-bonus-${index}`"
           class="bonus-item-counter card"
           :class="{
             selected: skills.selected[skill.toLowerCase()] > 0,
@@ -175,11 +220,14 @@
               skillUpdateCount === skills.amount &&
               racialData.id !== 'custom',
           }"
-          v-for="(skill, index) in skills.choices"
-          :key="`skill-bonus-${index}`"
         >
-          <p class="bonus-item-label">{{ skill }}</p>
-          <p class="bonus-item-value" :key="skills.selected[skill.toLowerCase()]">
+          <p class="bonus-item-label">
+            {{ skill }}
+          </p>
+          <p
+            :key="skills.selected[skill.toLowerCase()]"
+            class="bonus-item-value"
+          >
             {{ skills.selected[skill.toLowerCase()] || 0 }}
           </p>
           <div class="counter-area">
@@ -188,7 +236,7 @@
               :title="`${skill} ${$t('character_creation.races.modal.buttons.titles.skill_minus')}`"
               :disabled="
                 (racialData.id === 'custom' && skills.selected[skill.toLowerCase()] === -10) ||
-                (racialData.id !== 'custom' && !skills.selected[skill.toLowerCase()])
+                  (racialData.id !== 'custom' && !skills.selected[skill.toLowerCase()])
               "
               @click="decreaseSkillValue(skill.toLowerCase())"
             >
@@ -199,7 +247,7 @@
               :title="`${skills} ${$t('character_creation.races.modal.buttons.titles.skill_plus')}`"
               :disabled="
                 (racialData.id === 'custom' && skills.selected[skill.toLowerCase()] === 10) ||
-                (racialData.id !== 'custom' && skillUpdateCount === skills.amount)
+                  (racialData.id !== 'custom' && skillUpdateCount === skills.amount)
               "
               @click="increaseSkillValue(skill.toLowerCase())"
             >
@@ -210,7 +258,10 @@
       </div>
     </div>
 
-    <div class="bonus-section" v-if="proficiencies && proficiencies.choices">
+    <div
+      v-if="proficiencies && proficiencies.choices"
+      class="bonus-section"
+    >
       <h1 class="card-subheader">
         {{ $t('general_labels.choose') }}
         {{ racialData.id !== 'custom' ? proficiencies.amount : $t('general_labels.your') }}
@@ -222,29 +273,34 @@
       </h1>
       <div class="bonus-item-area">
         <button
+          v-for="(proficiency, index) in proficiencies.choices"
           :id="`proficiency-bonus-${index}`"
+          :key="`proficiency-bonus-${index}`"
           class="bonus-item card"
           :class="{
             selected: bonuses.proficiencies.selected.includes(proficiency),
           }"
-          v-for="(proficiency, index) in proficiencies.choices"
-          :key="`proficiency-bonus-${index}`"
           :title="`${proficiency} ${$t(
             'character_creation.races.modal.buttons.titles.proficiency_bonus',
           )}`"
           :disabled="
             racialData.id !== 'custom' &&
-            !bonuses.proficiencies.selected.includes(proficiency) &&
-            bonuses.proficiencies.amount === 0
+              !bonuses.proficiencies.selected.includes(proficiency) &&
+              bonuses.proficiencies.amount === 0
           "
           @click="updateProficiencySelections(proficiency)"
         >
-          <p class="bonus-item-label">{{ proficiency }}</p>
+          <p class="bonus-item-label">
+            {{ proficiency }}
+          </p>
         </button>
       </div>
     </div>
 
-    <div class="bonus-section" v-if="artisanTools && artisanTools.choices">
+    <div
+      v-if="artisanTools && artisanTools.choices"
+      class="bonus-section"
+    >
       <h1 class="card-subheader">
         {{ $t('general_labels.choose') }}
         {{ artisanTools.amount }}
@@ -256,28 +312,33 @@
       </h1>
       <div class="bonus-item-area">
         <button
+          v-for="(artisanTool, index) in artisanTools.choices"
           :id="`artisan-tool-bonus-${index}`"
+          :key="`artisan-tools-bonus-${index}`"
           class="bonus-item card"
           :class="{
             selected: bonuses.artisanTools.selected.includes(artisanTool),
           }"
-          v-for="(artisanTool, index) in artisanTools.choices"
-          :key="`artisan-tools-bonus-${index}`"
           :title="`${artisanTool} ${$t(
             'character_creation.races.modal.buttons.titles.artisan_tools_bonus',
           )}`"
           :disabled="
             !bonuses.artisanTools.selected.includes(artisanTool) &&
-            bonuses.artisanTools.amount === 0
+              bonuses.artisanTools.amount === 0
           "
           @click="updateArtisanToolsSelections(artisanTool)"
         >
-          <p class="bonus-item-label">{{ artisanTool }}</p>
+          <p class="bonus-item-label">
+            {{ artisanTool }}
+          </p>
         </button>
       </div>
     </div>
 
-    <div class="bonus-section" v-if="gamingSets && gamingSets.choices">
+    <div
+      v-if="gamingSets && gamingSets.choices"
+      class="bonus-section"
+    >
       <h1 class="card-subheader">
         {{ $t('general_labels.choose') }}
         {{ gamingSets.amount }}
@@ -289,13 +350,13 @@
       </h1>
       <div class="bonus-item-area">
         <button
+          v-for="(gamingSet, index) in gamingSets.choices"
           :id="`gaming-set-bonus-${index}`"
+          :key="`artisan-tools-bonus-${index}`"
           class="bonus-item card"
           :class="{
             selected: bonuses.gamingSets.selected.includes(gamingSet),
           }"
-          v-for="(gamingSet, index) in gamingSets.choices"
-          :key="`artisan-tools-bonus-${index}`"
           :title="`${gamingSet} ${$t(
             'character_creation.races.modal.buttons.titles.gaming_sets_bonus',
           )}`"
@@ -304,12 +365,17 @@
           "
           @click="updateGamingSetsSelections(gamingSet)"
         >
-          <p class="bonus-item-label">{{ gamingSet }}</p>
+          <p class="bonus-item-label">
+            {{ gamingSet }}
+          </p>
         </button>
       </div>
     </div>
 
-    <div class="bonus-section" v-if="resistances && resistances.choices">
+    <div
+      v-if="resistances && resistances.choices"
+      class="bonus-section"
+    >
       <h1 class="card-subheader">
         {{ $t('general_labels.choose') }}
         {{ racialData.id !== 'custom' ? resistances.amount : $t('general_labels.your') }}
@@ -321,29 +387,34 @@
       </h1>
       <div class="bonus-item-area">
         <button
+          v-for="(resistance, index) in resistances.choices"
           :id="`resistance-bonus-${index}`"
+          :key="`resistances-bonus-${index}`"
           class="bonus-item card"
           :class="{
             selected: bonuses.resistances.selected.includes(resistance),
           }"
-          v-for="(resistance, index) in resistances.choices"
-          :key="`resistances-bonus-${index}`"
           :title="`${resistance} ${$t(
             'character_creation.races.modal.buttons.titles.resistance_bonus',
           )}`"
           :disabled="
             racialData.id !== 'custom' &&
-            !bonuses.resistances.selected.includes(resistance) &&
-            bonuses.resistances.amount === 0
+              !bonuses.resistances.selected.includes(resistance) &&
+              bonuses.resistances.amount === 0
           "
           @click="updateResistanceSelections(resistance)"
         >
-          <p class="bonus-item-label">{{ resistance }}</p>
+          <p class="bonus-item-label">
+            {{ resistance }}
+          </p>
         </button>
       </div>
     </div>
 
-    <div class="bonus-section" v-if="languages && languages.choices">
+    <div
+      v-if="languages && languages.choices"
+      class="bonus-section"
+    >
       <h1 class="card-subheader">
         {{ $t('general_labels.choose') }}
         {{ racialData.id !== 'custom' ? languages.amount : $t('general_labels.your') }}
@@ -353,27 +424,32 @@
       </h1>
       <div class="bonus-item-area">
         <button
+          v-for="(language, index) in languages.choices"
           :id="`language-bonus-${index}`"
+          :key="`language-bonus-${index}`"
           class="bonus-item card"
           :class="{ selected: bonuses.languages.selected.includes(language) }"
-          v-for="(language, index) in languages.choices"
-          :key="`language-bonus-${index}`"
           :title="`${language} ${$t(
             'character_creation.races.modal.buttons.titles.languages_bonus',
           )}`"
           :disabled="
             racialData.id !== 'custom' &&
-            !bonuses.languages.selected.includes(language) &&
-            bonuses.languages.amount === 0
+              !bonuses.languages.selected.includes(language) &&
+              bonuses.languages.amount === 0
           "
           @click="updateLanguageSelections(language)"
         >
-          <p class="bonus-item-label">{{ language }}</p>
+          <p class="bonus-item-label">
+            {{ language }}
+          </p>
         </button>
       </div>
     </div>
 
-    <div class="bonus-section" v-if="general && general.choices">
+    <div
+      v-if="general && general.choices"
+      class="bonus-section"
+    >
       <h1 class="card-subheader">
         {{ $t('general_labels.choose') }}
         {{ general.amount }}
@@ -381,18 +457,24 @@
       </h1>
       <div class="bonus-item-area">
         <button
+          v-for="(choice, index) in general.choices"
           :id="`general-bonus-${index}`"
+          :key="`general-bonus-${index}`"
           class="general-bonus-item bonus-item card"
           :class="{ selected: bonuses.general.selected.includes(choice) }"
-          v-for="(choice, index) in general.choices"
-          :key="`general-bonus-${index}`"
           :title="`${choice.title} ${$t('character_creation.races.modal.buttons.titles.general')}`"
           :disabled="!bonuses.general.selected.includes(choice) && bonuses.general.amount === 0"
           @click="updateGeneralSelections(choice)"
         >
-          <p class="bonus-item-label-large">{{ choice.title }}</p>
+          <p class="bonus-item-label-large">
+            {{ choice.title }}
+          </p>
           <ul class="bonus-list">
-            <li class="bonus-item-list" v-for="(value, index) in choice.values" :key="index">
+            <li
+              v-for="(value, valueIndex) in choice.values"
+              :key="valueIndex"
+              class="bonus-item-list"
+            >
               {{ value }}
             </li>
           </ul>

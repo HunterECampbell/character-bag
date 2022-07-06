@@ -1,7 +1,13 @@
 <template>
   <div id="character-creation-races-area">
-    <section id="character-creation-races" class="card">
-      <h1 id="creation-races-header" class="card-header">
+    <section
+      id="character-creation-races"
+      class="card"
+    >
+      <h1
+        id="creation-races-header"
+        class="card-header"
+      >
         {{ $t('character_creation.races.title') }}
       </h1>
 
@@ -17,7 +23,9 @@
 
       <section id="race-cards-area">
         <button
+          v-for="(race, index) in races"
           :id="`${race.id}-button`"
+          :key="race.id"
           class="race-card card"
           :class="{
             'selected-race': selectedRace.id === race.id || selectedRace.id === 0,
@@ -25,24 +33,43 @@
           :title="`${
             race.name ? race.name : $t('character_creation.races.buttons.titles.custom')
           } ${$t('character_creation.races.buttons.titles.default')}`"
-          v-for="(race, index) in races"
-          :key="race.id"
           :disabled="selectedRace.id && selectedRace.id !== race.id"
           @click="openModalWithRaceData(index)"
         >
           <p class="race-name">
             {{ race.name ? race.name : $t('races.custom') }}
           </p>
-          <component v-if="race.icon" class="race-icon" :is="race.icon" />
-          <mdicon v-else class="custom-icon" name="help" width="187px" height="187px" />
+          <component
+            :is="race.icon"
+            v-if="race.icon"
+            class="race-icon"
+          />
+          <mdicon
+            v-else
+            class="custom-icon"
+            name="help"
+            width="187px"
+            height="187px"
+          />
         </button>
       </section>
     </section>
 
-    <div v-if="showRaceData" id="race-data-modal" class="modal">
-      <div id="race-data-card" class="card" v-on-clickaway="closeModal">
+    <div
+      v-if="showRaceData"
+      id="race-data-modal"
+      class="modal"
+    >
+      <div
+        id="race-data-card"
+        v-on-clickaway="closeModal"
+        class="card"
+      >
         <div id="race-data-header-area">
-          <h1 id="race-data-header" class="card-header">
+          <h1
+            id="race-data-header"
+            class="card-header"
+          >
             {{ displayedRaceData.name ? displayedRaceData.name : $t('races.custom') }}
           </h1>
 
@@ -59,8 +86,8 @@
           <RacialTraits :racialData="displayedRaceData" />
 
           <div
-            class="divider"
             v-if="displayedRaceData.id !== 'custom' && displayedRaceData.bonuses"
+            class="divider"
           />
 
           <RaceBonusSelections
@@ -70,7 +97,10 @@
           />
         </div>
 
-        <div id="race-data-footer-area" class="card-footer">
+        <div
+          id="race-data-footer-area"
+          class="card-footer"
+        >
           <button
             v-if="selectedRace.id !== displayedRaceData.id"
             id="select-character-button"
@@ -105,11 +135,11 @@ import RacialTraits from '@/components/featuresAndTraits/RacialTraits.vue';
 
 export default {
   name: 'CharacterCreationRaces',
-  mixins: [clickaway],
   components: {
     RaceBonusSelections,
     RacialTraits,
   },
+  mixins: [clickaway],
   data() {
     return {
       bonusesAreValid: false,

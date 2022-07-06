@@ -11,7 +11,11 @@
         @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'jasper' })"
         @click="setBackgroundColor({ testing: $event.testing, color: 'jasper' })"
       >
-        <div v-if="currentColor === 'jasper'" id="jasper-selected" class="selected" />
+        <div
+          v-if="currentColor === 'jasper'"
+          id="jasper-selected"
+          class="selected"
+        />
       </div>
     </div>
     <div class="color-div-area">
@@ -25,7 +29,11 @@
         @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'ruby' })"
         @click="setBackgroundColor({ testing: $event.testing, color: 'ruby' })"
       >
-        <div v-if="currentColor === 'ruby'" id="ruby-selected" class="selected" />
+        <div
+          v-if="currentColor === 'ruby'"
+          id="ruby-selected"
+          class="selected"
+        />
       </div>
     </div>
 
@@ -40,7 +48,11 @@
         @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'amber' })"
         @click="setBackgroundColor({ testing: $event.testing, color: 'amber' })"
       >
-        <div v-if="currentColor === 'amber'" id="amber-selected" class="selected" />
+        <div
+          v-if="currentColor === 'amber'"
+          id="amber-selected"
+          class="selected"
+        />
       </div>
     </div>
     <div class="color-div-area">
@@ -54,7 +66,11 @@
         @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'carnelian' })"
         @click="setBackgroundColor({ testing: $event.testing, color: 'carnelian' })"
       >
-        <div v-if="currentColor === 'carnelian'" id="carnelian-selected" class="selected" />
+        <div
+          v-if="currentColor === 'carnelian'"
+          id="carnelian-selected"
+          class="selected"
+        />
       </div>
     </div>
     <div class="color-div-area">
@@ -97,7 +113,11 @@
         @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'agate' })"
         @click="setBackgroundColor({ testing: $event.testing, color: 'agate' })"
       >
-        <div v-if="currentColor === 'agate'" id="agate-selected" class="selected" />
+        <div
+          v-if="currentColor === 'agate'"
+          id="agate-selected"
+          class="selected"
+        />
       </div>
     </div>
     <div class="color-div-area">
@@ -140,7 +160,11 @@
         @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'emerald' })"
         @click="setBackgroundColor({ testing: $event.testing, color: 'emerald' })"
       >
-        <div v-if="currentColor === 'emerald'" id="emerald-selected" class="selected" />
+        <div
+          v-if="currentColor === 'emerald'"
+          id="emerald-selected"
+          class="selected"
+        />
       </div>
     </div>
     <div class="color-div-area">
@@ -154,7 +178,11 @@
         @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'opal' })"
         @click="setBackgroundColor({ testing: $event.testing, color: 'opal' })"
       >
-        <div v-if="currentColor === 'opal'" id="opal-selected" class="selected" />
+        <div
+          v-if="currentColor === 'opal'"
+          id="opal-selected"
+          class="selected"
+        />
       </div>
     </div>
 
@@ -169,7 +197,11 @@
         @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'blueTopaz' })"
         @click="setBackgroundColor({ testing: $event.testing, color: 'blueTopaz' })"
       >
-        <div v-if="currentColor === 'blueTopaz'" id="blue-topaz-selected" class="selected" />
+        <div
+          v-if="currentColor === 'blueTopaz'"
+          id="blue-topaz-selected"
+          class="selected"
+        />
       </div>
     </div>
     <div class="color-div-area">
@@ -183,7 +215,11 @@
         @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'lapisLazuli' })"
         @click="setBackgroundColor({ testing: $event.testing, color: 'lapisLazuli' })"
       >
-        <div v-if="currentColor === 'lapisLazuli'" id="lapis-lazuli-selected" class="selected" />
+        <div
+          v-if="currentColor === 'lapisLazuli'"
+          id="lapis-lazuli-selected"
+          class="selected"
+        />
       </div>
     </div>
     <div class="color-div-area">
@@ -197,7 +233,11 @@
         @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'sapphire' })"
         @click="setBackgroundColor({ testing: $event.testing, color: 'sapphire' })"
       >
-        <div v-if="currentColor === 'sapphire'" id="sapphire-selected" class="selected" />
+        <div
+          v-if="currentColor === 'sapphire'"
+          id="sapphire-selected"
+          class="selected"
+        />
       </div>
     </div>
 
@@ -212,7 +252,11 @@
         @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'moonstone' })"
         @click="setBackgroundColor({ testing: $event.testing, color: 'moonstone' })"
       >
-        <div v-if="currentColor === 'moonstone'" id="moonstone-selected" class="selected" />
+        <div
+          v-if="currentColor === 'moonstone'"
+          id="moonstone-selected"
+          class="selected"
+        />
       </div>
     </div>
     <div class="color-div-area">
@@ -226,7 +270,11 @@
         @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'amethyst' })"
         @click="setBackgroundColor({ testing: $event.testing, color: 'amethyst' })"
       >
-        <div v-if="currentColor === 'amethyst'" id="amethyst-selected" class="selected" />
+        <div
+          v-if="currentColor === 'amethyst'"
+          id="amethyst-selected"
+          class="selected"
+        />
       </div>
     </div>
     <div class="color-div-area">
@@ -240,12 +288,18 @@
         @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'alexandrite' })"
         @click="setBackgroundColor({ testing: $event.testing, color: 'alexandrite' })"
       >
-        <div v-if="currentColor === 'alexandrite'" id="alexandrite-selected" class="selected" />
+        <div
+          v-if="currentColor === 'alexandrite'"
+          id="alexandrite-selected"
+          class="selected"
+        />
       </div>
     </div>
 
     <div class="color-div-area">
-      <p class="color-div-label">{{ $t('settings.colors.rose_quartz') }}</p>
+      <p class="color-div-label">
+        {{ $t('settings.colors.rose_quartz') }}
+      </p>
       <div
         id="rose-quartz"
         class="color-div"
@@ -253,7 +307,11 @@
         @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'roseQuartz' })"
         @click="setBackgroundColor({ testing: $event.testing, color: 'roseQuartz' })"
       >
-        <div v-if="currentColor === 'roseQuartz'" id="rose-quartz-selected" class="selected" />
+        <div
+          v-if="currentColor === 'roseQuartz'"
+          id="rose-quartz-selected"
+          class="selected"
+        />
       </div>
     </div>
     <div class="color-div-area">
@@ -267,7 +325,11 @@
         @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'tourmaline' })"
         @click="setBackgroundColor({ testing: $event.testing, color: 'tourmaline' })"
       >
-        <div v-if="currentColor === 'tourmaline'" id="tourmaline-selected" class="selected" />
+        <div
+          v-if="currentColor === 'tourmaline'"
+          id="tourmaline-selected"
+          class="selected"
+        />
       </div>
     </div>
 
@@ -310,7 +372,11 @@
         @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'tigersEye' })"
         @click="setBackgroundColor({ testing: $event.testing, color: 'tigersEye' })"
       >
-        <div v-if="currentColor === 'tigersEye'" id="tigers-eye-selected" class="selected" />
+        <div
+          v-if="currentColor === 'tigersEye'"
+          id="tigers-eye-selected"
+          class="selected"
+        />
       </div>
     </div>
     <div class="color-div-area">
@@ -324,7 +390,11 @@
         @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'bronzite' })"
         @click="setBackgroundColor({ testing: $event.testing, color: 'bronzite' })"
       >
-        <div v-if="currentColor === 'bronzite'" id="bronzite-selected" class="selected" />
+        <div
+          v-if="currentColor === 'bronzite'"
+          id="bronzite-selected"
+          class="selected"
+        />
       </div>
     </div>
 
@@ -339,7 +409,11 @@
         @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'cacholong' })"
         @click="setBackgroundColor({ testing: $event.testing, color: 'cacholong' })"
       >
-        <div v-if="currentColor === 'cacholong'" id="cacholong-selected" class="selected" />
+        <div
+          v-if="currentColor === 'cacholong'"
+          id="cacholong-selected"
+          class="selected"
+        />
       </div>
     </div>
     <div class="color-div-area">
@@ -353,7 +427,11 @@
         @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'cabochon' })"
         @click="setBackgroundColor({ testing: $event.testing, color: 'cabochon' })"
       >
-        <div v-if="currentColor === 'cabochon'" id="cabochon-selected" class="selected" />
+        <div
+          v-if="currentColor === 'cabochon'"
+          id="cabochon-selected"
+          class="selected"
+        />
       </div>
     </div>
 
@@ -368,7 +446,11 @@
         @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'onyx' })"
         @click="setBackgroundColor({ testing: $event.testing, color: 'onyx' })"
       >
-        <div v-if="currentColor === 'onyx'" id="onyx-selected" class="selected" />
+        <div
+          v-if="currentColor === 'onyx'"
+          id="onyx-selected"
+          class="selected"
+        />
       </div>
     </div>
     <div class="color-div-area">
@@ -382,7 +464,11 @@
         @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'obsidian' })"
         @click="setBackgroundColor({ testing: $event.testing, color: 'obsidian' })"
       >
-        <div v-if="currentColor === 'obsidian'" id="obsidian-selected" class="selected" />
+        <div
+          v-if="currentColor === 'obsidian'"
+          id="obsidian-selected"
+          class="selected"
+        />
       </div>
     </div>
   </section>

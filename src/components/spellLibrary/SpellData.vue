@@ -1,21 +1,30 @@
 <template>
   <section class="spell-data-area">
     <div class="spell-data card">
-      <p class="spell-data-title">{{ $t('spells.magic_school') }}</p>
+      <p class="spell-data-title">
+        {{ $t('spells.magic_school') }}
+      </p>
       <p class="spell-data-text">
         {{ spellData.school }}
       </p>
     </div>
 
-    <div class="spell-data card" v-if="spellData.ritual">
-      <p class="spell-data-title">{{ $t('spells.ritual_spell.name') }}</p>
+    <div
+      v-if="spellData.ritual"
+      class="spell-data card"
+    >
+      <p class="spell-data-title">
+        {{ $t('spells.ritual_spell.name') }}
+      </p>
       <p class="spell-data-value-number-string spell-data-description">
         {{ $t('spells.ritual_spell.description') }}
       </p>
     </div>
 
     <div class="spell-data card">
-      <p class="spell-data-title">{{ $t('spells.casting_time') }}</p>
+      <p class="spell-data-title">
+        {{ $t('spells.casting_time') }}
+      </p>
       <p
         class="spell-data-value-number-string"
         :class="{ 'spell-data-description': spellData.castingTime.description }"
@@ -28,8 +37,13 @@
       </p>
     </div>
 
-    <div class="spell-data card" v-if="spellData.damage">
-      <p class="spell-data-title">{{ $t('spells.damage') }}</p>
+    <div
+      v-if="spellData.damage"
+      class="spell-data card"
+    >
+      <p class="spell-data-title">
+        {{ $t('spells.damage') }}
+      </p>
       <p
         class="spell-data-value-number-string"
         :class="{ 'spell-data-description': spellData.damage.description }"
@@ -38,8 +52,13 @@
       </p>
     </div>
 
-    <div class="spell-data card" v-if="spellData.healing">
-      <p class="spell-data-title">{{ $t('spells.healing') }}</p>
+    <div
+      v-if="spellData.healing"
+      class="spell-data card"
+    >
+      <p class="spell-data-title">
+        {{ $t('spells.healing') }}
+      </p>
       <p
         class="spell-data-value-number-string"
         :class="{ 'spell-data-description': spellData.healing.description }"
@@ -48,13 +67,18 @@
       </p>
     </div>
 
-    <div class="spell-data card" v-if="spellData.components && spellData.components.length > 0">
-      <p class="spell-data-title">{{ $t('spells.components.title') }}</p>
+    <div
+      v-if="spellData.components && spellData.components.length > 0"
+      class="spell-data card"
+    >
+      <p class="spell-data-title">
+        {{ $t('spells.components.title') }}
+      </p>
       <div class="components-area">
         <li
+          v-for="(component, componentsIndex) in spellData.components"
+          :key="componentsIndex"
           class="spell-data-value-list"
-          v-for="(component, index) in spellData.components"
-          :key="index"
         >
           {{ component }}
         </li>
@@ -62,7 +86,9 @@
     </div>
 
     <div class="spell-data card">
-      <p class="spell-data-title">{{ $t('spells.range') }}</p>
+      <p class="spell-data-title">
+        {{ $t('spells.range') }}
+      </p>
       <p
         class="spell-data-value-number-string"
         :class="{ 'spell-data-description': spellData.range.description }"
@@ -72,7 +98,9 @@
     </div>
 
     <div class="spell-data card">
-      <p class="spell-data-title">{{ $t('spells.duration') }}</p>
+      <p class="spell-data-title">
+        {{ $t('spells.duration') }}
+      </p>
       <p
         class="spell-data-value-number-string"
         :class="{ 'spell-data-description': spellData.duration.description }"
@@ -83,52 +111,65 @@
 
     <div class="spell-description-area">
       <p
+        v-for="(value, descriptionIndex) in spellData.description"
+        :key="`description-value-${descriptionIndex}`"
         class="spell-description"
-        v-for="(value, index) in spellData.description"
-        :key="`description-value-${index}`"
       >
         {{ value }}
       </p>
 
       <table
-        class="spell-description-table"
         v-if="spellData.descriptionTableHeaders && spellData.descriptionTableValues"
+        class="spell-description-table"
       >
         <tr class="table-columns">
           <th
-            v-for="(header, index) in spellData.descriptionTableHeaders"
-            :key="`table-header-${index}`"
+            v-for="(header, descriptionTableHeadersIndex) in spellData.descriptionTableHeaders"
+            :key="`table-header-${descriptionTableHeadersIndex}`"
           >
             {{ header }}
           </th>
         </tr>
         <tr
+          v-for="(row, descriptionTableValuesIndex) in spellData.descriptionTableValues"
+          :key="`table-row-${descriptionTableValuesIndex}`"
           class="table-rows"
-          v-for="(row, index) in spellData.descriptionTableValues"
-          :key="`table-row-${index}`"
         >
-          <td class="table-data-item" v-for="(item, index) in row" :key="`table-data-${index}`">
+          <td
+            v-for="(item, descriptionTableValuesTDIndex) in row"
+            :key="`table-data-${descriptionTableValuesTDIndex}`"
+            class="table-data-item"
+          >
             {{ item }}
           </td>
         </tr>
       </table>
 
-      <ul class="spell-description-list" v-if="spellData.descriptionList">
+      <ul
+        v-if="spellData.descriptionList"
+        class="spell-description-list"
+      >
         <li
+          v-for="(value, descriptionListIndex) in spellData.descriptionList"
+          :key="`description-list-value-${descriptionListIndex}`"
           class="spell-description-list-value"
           :class="{ 'spell-description-list-empty-value': !value }"
-          v-for="(value, index) in spellData.descriptionList"
-          :key="`description-list-value-${index}`"
         >
           {{ !value.values ? value : '' }}
           <span v-if="value.values">
             <b v-if="value.bold">{{ value.bold }}</b>
-            <span v-for="(item, index) in value.values" :key="`sub-value-${index}`">
-              <ul class="spell-description-sublist" v-if="typeof item === 'object'">
+            <span
+              v-for="(item, descriptionListValueIndex) in value.values"
+              :key="`sub-value-${descriptionListValueIndex}`"
+            >
+              <ul
+                v-if="typeof item === 'object'"
+                class="spell-description-sublist"
+              >
                 <li
+                  v-for="(subValue, descriptionListValueItemIndex) in item"
+                  :key="`description-sub-list-value-${descriptionListValueItemIndex}`"
                   class="spell-description-list-value"
-                  v-for="(subValue, index) in item"
-                  :key="`description-sub-list-value-${index}`"
                 >
                   {{ subValue }}
                 </li>
@@ -140,9 +181,9 @@
       </ul>
 
       <p
+        v-for="(value, descriptionAfterIndex) in spellData.descriptionAfter"
+        :key="`description-value-after-${descriptionAfterIndex}`"
         class="spell-description"
-        v-for="(value, index) in spellData.descriptionAfter"
-        :key="`description-value-after-${index}`"
       >
         {{ value }}
       </p>

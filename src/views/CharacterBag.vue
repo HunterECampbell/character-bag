@@ -1,5 +1,8 @@
 <template>
-  <div id="character-bag-page" class="view">
+  <div
+    id="character-bag-page"
+    class="view"
+  >
     <CharacterBagHeader />
 
     <CharacterBagEmpty v-if="characters.length === 0" />

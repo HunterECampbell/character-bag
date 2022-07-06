@@ -1,5 +1,7 @@
 <template>
-  <div id="character-creation-gold-area">Gold</div>
+  <div id="character-creation-gold-area">
+    Gold
+  </div>
 </template>
 
 <script>

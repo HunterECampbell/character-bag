@@ -2,26 +2,30 @@
   <div id="character-bag-tile-view">
     <draggable
       id="characters-area"
-      class="card"
       v-model="charactersList"
+      class="card"
       :disabled="!dragging"
       :scroll-sensitivity="150"
       :scroll-speed="50"
       @start="setAllElementBackgroundColors('.sortable-fallback')"
     >
       <button
+        v-for="character in characters"
+        :key="character.uuid"
         class="character-card card"
         :class="[`${character.color}`, { dragging }]"
         tabindex="0"
-        v-for="character in characters"
-        :key="character.uuid"
         :title="`${$t('character_bag.buttons.titles.character_start')} ${character.name} ${$t(
           'character_bag.buttons.titles.character_end',
         )}`"
         @click="openCharacter(character.uuid)"
       >
-        <h2 class="character-header">{{ character.name }}</h2>
-        <p class="character-subheader">{{ character.race }} | {{ character.class }}</p>
+        <h2 class="character-header">
+          {{ character.name }}
+        </h2>
+        <p class="character-subheader">
+          {{ character.race }} | {{ character.class }}
+        </p>
         <component :is="character.icon" />
       </button>
     </draggable>

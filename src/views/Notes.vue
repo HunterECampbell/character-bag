@@ -1,5 +1,10 @@
 <template>
-  <div id="notes-page" class="view">Notes</div>
+  <div
+    id="notes-page"
+    class="view"
+  >
+    Notes
+  </div>
 </template>
 
 <script>
