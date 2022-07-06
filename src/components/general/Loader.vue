@@ -1,8 +1,5 @@
 <template>
-  <section
-    v-if="isLoading"
-    class="loader-component"
-  >
+  <section v-if="isLoading" class="loader-component">
     <BagLogoIcon class="logo-loader" />
     <p class="loading-text">
       {{ calculatedLoadingText }}
@@ -12,7 +9,7 @@
 
 <script>
 export default {
-  name: 'Loader',
+  name: "Loader",
   props: {
     isLoading: {
       type: Boolean,
@@ -22,12 +19,14 @@ export default {
     loadingText: {
       type: String,
       required: false,
-      default: '',
+      default: "",
     },
   },
   computed: {
     calculatedLoadingText() {
-      return this.loadingText ?? this.$t('loading.default');
+      return this.loadingText.trim().length > 0
+        ? this.loadingText
+        : this.$t("loading.default");
     },
   },
 };

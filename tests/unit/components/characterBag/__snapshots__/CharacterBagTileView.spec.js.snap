@@ -3,19 +3,25 @@
 exports[`Character Bag Tile View Component Snapshot - Character Bag Tile View 1`] = `
 <div id="character-bag-tile-view">
   <draggable-stub value="[object Object],[object Object],[object Object]" clone="[Function]" element="div" id="characters-area" disabled="true" scroll-sensitivity="150" scroll-speed="50" class="card"><button tabindex="0" title="character_bag.buttons.titles.character_start Ragnar the Wise character_bag.buttons.titles.character_end" class="character-card card jasper">
-      <h2 class="character-header">Ragnar the Wise</h2>
+      <h2 class="character-header">
+        Ragnar the Wise
+      </h2>
       <p class="character-subheader">
         Aarakocra | Barbarian
       </p>
       <aarakocraicon-stub></aarakocraicon-stub>
     </button><button tabindex="0" title="character_bag.buttons.titles.character_start Pickle Dragoo character_bag.buttons.titles.character_end" class="character-card card ruby">
-      <h2 class="character-header">Pickle Dragoo</h2>
+      <h2 class="character-header">
+        Pickle Dragoo
+      </h2>
       <p class="character-subheader">
         Dragonborn | Sorcerer
       </p>
       <dragonbornicon-stub></dragonbornicon-stub>
     </button><button tabindex="0" title="character_bag.buttons.titles.character_start Pickle Dragoo character_bag.buttons.titles.character_end" class="character-card card amber">
-      <h2 class="character-header">Pickle Dragoo</h2>
+      <h2 class="character-header">
+        Pickle Dragoo
+      </h2>
       <p class="character-subheader">
         Dwarf | Sorcerer
       </p>

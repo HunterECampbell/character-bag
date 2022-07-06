@@ -7,12 +7,7 @@ exports[`Character Creation Races Component Custom - Open Modal 1`] = `
       character_creation.races.title
     </h1>
     <!---->
-    <section id="race-cards-area"><button id="custom-button" title="character_creation.races.buttons.titles.custom character_creation.races.buttons.titles.default" class="race-card card">
-        <p class="race-name">
-          races.custom
-        </p>
-        <mdicon-stub name="help" width="187px" height="187px" class="custom-icon"></mdicon-stub>
-      </button><button id="aarakocra-button" title="races.aarakocra character_creation.races.buttons.titles.default" class="race-card card">
+    <section id="race-cards-area"><button id="aarakocra-button" title="races.aarakocra character_creation.races.buttons.titles.default" class="race-card card">
         <p class="race-name">
           races.aarakocra
         </p>
@@ -168,16 +163,17 @@ exports[`Character Creation Races Component Custom - Open Modal 1`] = `
     <div id="race-data-card" class="card">
       <div id="race-data-header-area">
         <h1 id="race-data-header" class="card-header">
-          races.custom
+          races.aarakocra
         </h1> <button title="character_creation.races.modal.buttons.titles.close" class="close-modal-button icon-button">
           <mdicon-stub name="close"></mdicon-stub>
         </button>
       </div>
       <div id="race-data-body-area">
         <racialtraits-stub racialdata="[object Object]"></racialtraits-stub>
-        <bonusselections-stub racialdata="[object Object]"></bonusselections-stub>
+        <!---->
+        <!---->
       </div>
-      <div id="race-data-footer-area" class="card-footer"><button id="select-character-button" title="character_creation.races.modal.buttons.titles.select_race" disabled="disabled" class="primary-button">
+      <div id="race-data-footer-area" class="card-footer"><button id="select-character-button" title="character_creation.races.modal.buttons.titles.select_race" class="primary-button">
           character_creation.races.modal.buttons.select_race
         </button></div>
     </div>
@@ -192,12 +188,7 @@ exports[`Character Creation Races Component Snapshot - Default 1`] = `
       character_creation.races.title
     </h1>
     <!---->
-    <section id="race-cards-area"><button id="custom-button" title="character_creation.races.buttons.titles.custom character_creation.races.buttons.titles.default" class="race-card card">
-        <p class="race-name">
-          races.custom
-        </p>
-        <mdicon-stub name="help" width="187px" height="187px" class="custom-icon"></mdicon-stub>
-      </button><button id="aarakocra-button" title="races.aarakocra character_creation.races.buttons.titles.default" class="race-card card">
+    <section id="race-cards-area"><button id="aarakocra-button" title="races.aarakocra character_creation.races.buttons.titles.default" class="race-card card">
         <p class="race-name">
           races.aarakocra
         </p>
