@@ -10,6 +10,8 @@
       }
     },
     "nav_accessibility": {
+      "close": "Close Button",
+      "character_apps": "Character Apps",
       "character_bag": "Navigate to Character Bag",
       "stats": "Navigate to Stats",
       "features_and_traits": "Navigate to Features and Traits",

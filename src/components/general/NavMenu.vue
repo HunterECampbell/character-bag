@@ -1,10 +1,20 @@
 <template>
   <div class="modal">
-    <section
-      id="nav-menu-component"
-      v-on-clickaway="closeModal"
-      class="card"
-    >
+    <section id="nav-menu-component" class="card" v-on-clickaway="closeMenu">
+      <div id="nav-header-area">
+        <h1 id="navigation-header" class="card-header">
+          {{ $t("header.nav_accessibility.character_apps") }}
+        </h1>
+
+        <button
+          class="close-modal-button icon-button"
+          :title="$t('header.nav_accessibility.close')"
+          @click="closeMenu"
+        >
+          <mdicon name="close" />
+        </button>
+      </div>
+
       <div id="nav-buttons-area">
         <nav
           id="character-bag-button"
@@ -182,10 +192,7 @@
           :title="$t('header.nav_accessibility.settings')"
           @click="routeTo('Settings')"
         >
-          <mdicon
-            name="cog-outline"
-            class="nav-icon"
-          />
+          <mdicon name="cog-outline" class="nav-icon" />
           <p class="icon-title">
             {{ $t("page_titles.settings") }}
           </p>
@@ -202,8 +209,11 @@ export default {
   name: "NavMenu",
   mixins: [clickaway],
   methods: {
+    closeMenu() {
+      this.$emit("closeMenu");
+    },
     routeTo(routeName) {
-      this.$emit("routeChange");
+      this.closeMenu();
       if (this.$route.name !== routeName)
         this.$router.push({ name: routeName });
       else window.location.reload();
@@ -222,14 +232,24 @@ export default {
   margin: auto;
   max-width: 80%;
   max-height: 60%;
-  overflow: auto;
   z-index: 10000;
+
+  #nav-header-area {
+    display: flex;
+    justify-content: center;
+
+    .close-modal-button {
+      position: absolute;
+      right: 16px;
+    }
+  }
 
   #nav-buttons-area {
     display: flex;
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
+    overflow: auto;
 
     .nav-button {
       height: 200px;

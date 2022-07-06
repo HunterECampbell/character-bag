@@ -1,9 +1,6 @@
 <template>
   <div class="bonus-selections">
-    <div
-      v-if="classData.id === 'custom'"
-      class="input-area"
-    >
+    <div v-if="classData.id === 'custom'" class="input-area">
       <label for="custom-class-input">{{
         $t("character_creation.classes.modal.inputs.class")
       }}</label>
@@ -11,17 +8,14 @@
         id="custom-class-input"
         v-model="classData.name"
         @input="checkIsValid"
-      >
+      />
     </div>
 
     <h1 class="bonus-header card-header">
       {{ $t("general_labels.select_bonus") }}
     </h1>
 
-    <div
-      v-if="lands && lands.choices"
-      class="bonus-section"
-    >
+    <div v-if="lands && lands.choices" class="bonus-section">
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
         {{ lands.amount }}
@@ -70,10 +64,7 @@
       </div>
     </div>
 
-    <div
-      v-if="fightingStyles && fightingStyles.choices"
-      class="bonus-section"
-    >
+    <div v-if="fightingStyles && fightingStyles.choices" class="bonus-section">
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
         {{ fightingStyles.amount }}
@@ -102,7 +93,7 @@
           )}`"
           :disabled="
             !bonuses.fightingStyles.selected.includes(fightingStyle) &&
-              bonuses.fightingStyles.amount === 0
+            bonuses.fightingStyles.amount === 0
           "
           @click="updateFightingStyleSelections(fightingStyle)"
         >
@@ -124,10 +115,7 @@
       </div>
     </div>
 
-    <div
-      v-if="favoredEnemies && favoredEnemies.choices"
-      class="bonus-section"
-    >
+    <div v-if="favoredEnemies && favoredEnemies.choices" class="bonus-section">
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
         {{ favoredEnemies.amount }}
@@ -154,7 +142,7 @@
           )}`"
           :disabled="
             !bonuses.favoredEnemies.selected.includes(favoredEnemy) &&
-              bonuses.favoredEnemies.amount === 0
+            bonuses.favoredEnemies.amount === 0
           "
           @click="updateFavoredEnemySelections(favoredEnemy)"
         >
@@ -165,10 +153,7 @@
       </div>
     </div>
 
-    <div
-      v-if="favoredEnemies && favoredEnemies.choices"
-      class="bonus-section"
-    >
+    <div v-if="favoredEnemies && favoredEnemies.choices" class="bonus-section">
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
         {{ enemyLanguages.amount }}
@@ -196,7 +181,7 @@
           :disabled="
             (!bonuses.enemyLanguages.selected.includes(enemyLanguage) &&
               bonuses.enemyLanguages.amount === 0) ||
-              !allowedEnemyLanguages.includes(enemyLanguage)
+            !allowedEnemyLanguages.includes(enemyLanguage)
           "
           @click="updateEnemyLanguageSelections(enemyLanguage)"
         >
@@ -239,7 +224,7 @@
           )}`"
           :disabled="
             !bonuses.favoredTerrains.selected.includes(favoredTerrain) &&
-              bonuses.favoredTerrains.amount === 0
+            bonuses.favoredTerrains.amount === 0
           "
           @click="updateFavoredTerrainSelections(favoredTerrain)"
         >
@@ -284,7 +269,7 @@
           )}`"
           :disabled="
             !bonuses.dragonAncestors.selected.includes(dragonAncestor) &&
-              bonuses.dragonAncestors.amount === 0
+            bonuses.dragonAncestors.amount === 0
           "
           @click="updateDragonAncestorSelections(dragonAncestor)"
         >
@@ -298,10 +283,7 @@
       </div>
     </div>
 
-    <div
-      v-if="hitPoints && hitPoints.choices"
-      class="bonus-section"
-    >
+    <div v-if="hitPoints && hitPoints.choices" class="bonus-section">
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
         {{ hitPoints.amount }}
@@ -322,7 +304,7 @@
           )}`"
           :disabled="
             !bonuses.hitPoints.selected.includes(hitPoint) &&
-              bonuses.hitPoints.amount === 0
+            bonuses.hitPoints.amount === 0
           "
           @click="updateHitPointSelections(hitPoint)"
         >
@@ -333,10 +315,7 @@
       </div>
     </div>
 
-    <div
-      v-if="stats && stats.choices"
-      class="bonus-section"
-    >
+    <div v-if="stats && stats.choices" class="bonus-section">
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
         {{ stats.amount }}
@@ -368,10 +347,7 @@
       </div>
     </div>
 
-    <div
-      v-if="skills && skills.choices"
-      class="bonus-section"
-    >
+    <div v-if="skills && skills.choices" class="bonus-section">
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
         {{ skills.amount }}
@@ -393,7 +369,7 @@
           )}`"
           :disabled="
             !bonuses.skills.selected.includes(skill) &&
-              bonuses.skills.amount === 0
+            bonuses.skills.amount === 0
           "
           @click="updateSkillSelections(skill)"
         >
@@ -404,10 +380,7 @@
       </div>
     </div>
 
-    <div
-      v-if="expertises && expertises.choices"
-      class="bonus-section"
-    >
+    <div v-if="expertises && expertises.choices" class="bonus-section">
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
         {{ expertises.amount }}
@@ -436,8 +409,8 @@
           :disabled="
             (!bonuses.expertises.selected.includes(expertise) &&
               bonuses.expertises.amount === 0) ||
-              (!bonuses.skills.selected.includes(expertise) &&
-                expertiseIndex !== 0)
+            (!bonuses.skills.selected.includes(expertise) &&
+              expertiseIndex !== 0)
           "
           @click="updateExpertiseSelections(expertise)"
         >
@@ -448,10 +421,7 @@
       </div>
     </div>
 
-    <div
-      v-if="spellModifiers && spellModifiers.choices"
-      class="bonus-section"
-    >
+    <div v-if="spellModifiers && spellModifiers.choices" class="bonus-section">
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
         {{ spellModifiers.amount }}
@@ -478,7 +448,7 @@
           )}`"
           :disabled="
             !bonuses.spellModifiers.selected.includes(spellModifier) &&
-              bonuses.spellModifiers.amount === 0
+            bonuses.spellModifiers.amount === 0
           "
           @click="updateSpellModifierSelections(spellModifier)"
         >
@@ -489,10 +459,7 @@
       </div>
     </div>
 
-    <div
-      v-if="cantrips && cantrips.choices"
-      class="bonus-section"
-    >
+    <div v-if="cantrips && cantrips.choices" class="bonus-section">
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
         {{ cantrips.amount }}
@@ -514,7 +481,7 @@
           )}`"
           :disabled="
             !bonuses.cantrips.selected.includes(cantrip) &&
-              bonuses.cantrips.amount === 0
+            bonuses.cantrips.amount === 0
           "
           @click="openModalWithSpellData(cantrip)"
         >
@@ -537,10 +504,7 @@
       </div>
     </div>
 
-    <div
-      v-if="level1Spells && level1Spells.choices"
-      class="bonus-section"
-    >
+    <div v-if="level1Spells && level1Spells.choices" class="bonus-section">
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
         {{ level1Spells.amount }}
@@ -564,7 +528,7 @@
           )}`"
           :disabled="
             !bonuses.level1Spells.selected.includes(level1Spell) &&
-              bonuses.level1Spells.amount === 0
+            bonuses.level1Spells.amount === 0
           "
           @click="openModalWithSpellData(level1Spell)"
         >
@@ -587,10 +551,7 @@
       </div>
     </div>
 
-    <div
-      v-if="tools && tools.choices"
-      class="bonus-section"
-    >
+    <div v-if="tools && tools.choices" class="bonus-section">
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
         {{ tools.amount }}
@@ -622,10 +583,7 @@
       </div>
     </div>
 
-    <div
-      v-if="armors && armors.choices"
-      class="bonus-section"
-    >
+    <div v-if="armors && armors.choices" class="bonus-section">
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
         {{ armors.amount }}
@@ -647,7 +605,7 @@
           )}`"
           :disabled="
             !bonuses.armors.selected.includes(armor) &&
-              bonuses.armors.amount === 0
+            bonuses.armors.amount === 0
           "
           @click="updateArmorSelections(armor)"
         >
@@ -658,10 +616,7 @@
       </div>
     </div>
 
-    <div
-      v-if="weapons && weapons.choices"
-      class="bonus-section"
-    >
+    <div v-if="weapons && weapons.choices" class="bonus-section">
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
         {{ weapons.amount }}
@@ -683,7 +638,7 @@
           )}`"
           :disabled="
             !bonuses.weapons.selected.includes(weapon) &&
-              bonuses.weapons.amount === 0
+            bonuses.weapons.amount === 0
           "
           @click="updateWeaponSelections(weapon)"
         >
@@ -694,10 +649,7 @@
       </div>
     </div>
 
-    <div
-      v-if="equipment && equipment.choices"
-      class="bonus-section"
-    >
+    <div v-if="equipment && equipment.choices" class="bonus-section">
       <div
         v-for="(choice, equipmentIndex) in equipment.choices"
         :key="`equipment-choice-${equipmentIndex}`"
@@ -746,10 +698,7 @@
                 )
               "
             >
-              <div
-                v-if="checkIsAPack(itemGroup)"
-                class="pack-div"
-              >
+              <div v-if="checkIsAPack(itemGroup)" class="pack-div">
                 <p class="class-feature-title">
                   {{ $t(`packs.${item.pack}.title`) }}
                 </p>
@@ -764,16 +713,13 @@
                   </ul>
                 </div>
               </div>
-              <p
-                v-else
-                class="bonus-item-label"
-              >
+              <p v-else class="bonus-item-label">
                 {{ item }}
               </p>
             </button>
           </div>
           <p
-            v-if="packIndex < choice.choices.length - 1"
+            v-if="choiceIndex < choice.choices.length - 1"
             class="equipment-or"
           >
             {{ $t("general_labels.or").toUpperCase() }}
@@ -782,21 +728,10 @@
       </div>
     </div>
 
-    <div
-      v-if="showSpellData"
-      id="spell-data-modal"
-      class="modal"
-    >
-      <div
-        id="spell-data-card"
-        v-on-clickaway="closeModal"
-        class="card"
-      >
+    <div v-if="showSpellData" id="spell-data-modal" class="modal">
+      <div id="spell-data-card" v-on-clickaway="closeModal" class="card">
         <div id="spell-data-header-area">
-          <h1
-            id="spell-data-header"
-            class="card-header"
-          >
+          <h1 id="spell-data-header" class="card-header">
             {{ displayedSpellData.name }}
           </h1>
 
@@ -813,10 +748,7 @@
           <SpellData :spellData="displayedSpellData" />
         </div>
 
-        <div
-          id="spell-data-footer-area"
-          class="card-footer"
-        >
+        <div id="spell-data-footer-area" class="card-footer">
           <button
             v-if="
               !bonuses[displayedSpellData.type].selected.includes(
