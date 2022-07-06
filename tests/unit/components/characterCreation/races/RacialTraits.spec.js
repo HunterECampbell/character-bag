@@ -1,11 +1,11 @@
-import { shallowMount, createLocalVue } from '@vue/test-utils';
+import { shallowMount, createLocalVue } from "@vue/test-utils";
 
-import RacialTraits from '@/components/featuresAndTraits/RacialTraits.vue';
-import racesJSON from '@/dataJSON/racesJSON';
+import RacialTraits from "@/components/featuresAndTraits/RacialTraits.vue";
+import racesJSON from "@/dataJSON/racesJSON";
 
 const localVue = createLocalVue();
 
-describe('Racial Traits Component', () => {
+describe("Racial Traits Component", () => {
   let wrapper;
 
   beforeEach(() => {
@@ -21,283 +21,274 @@ describe('Racial Traits Component', () => {
     });
   });
 
-  it('Snapshot - Default', () => {
+  it("Snapshot - Default", () => {
     expect(wrapper).toMatchSnapshot();
   });
 
-  it('Snapshot - Custom Race', async () => {
+  it("Snapshot - Aarakocra", async () => {
     wrapper.setProps({
-      racialData: racesJSON.find((race) => race.id === 'custom'),
+      racialData: racesJSON.find((race) => race.id === "aarakocra"),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it('Snapshot - Aarakocra', async () => {
+  it("Snapshot - Aasimar", async () => {
     wrapper.setProps({
-      racialData: racesJSON.find((race) => race.id === 'aarakocra'),
+      racialData: racesJSON.find((race) => race.id === "aasimar"),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it('Snapshot - Aasimar', async () => {
+  it("Snapshot - Bugbear", async () => {
     wrapper.setProps({
-      racialData: racesJSON.find((race) => race.id === 'aasimar'),
+      racialData: racesJSON.find((race) => race.id === "bugbear"),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it('Snapshot - Bugbear', async () => {
+  it("Snapshot - Centaur", async () => {
     wrapper.setProps({
-      racialData: racesJSON.find((race) => race.id === 'bugbear'),
+      racialData: racesJSON.find((race) => race.id === "centaur"),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it('Snapshot - Centaur', async () => {
+  it("Snapshot - Changeling", async () => {
     wrapper.setProps({
-      racialData: racesJSON.find((race) => race.id === 'centaur'),
+      racialData: racesJSON.find((race) => race.id === "changeling"),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it('Snapshot - Changeling', async () => {
+  it("Snapshot - Dragonborn", async () => {
     wrapper.setProps({
-      racialData: racesJSON.find((race) => race.id === 'changeling'),
+      racialData: racesJSON.find((race) => race.id === "dragonborn"),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it('Snapshot - Dragonborn', async () => {
+  it("Snapshot - Dwarf", async () => {
     wrapper.setProps({
-      racialData: racesJSON.find((race) => race.id === 'dragonborn'),
+      racialData: racesJSON.find((race) => race.id === "dwarf"),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it('Snapshot - Dwarf', async () => {
+  it("Snapshot - Elf", async () => {
     wrapper.setProps({
-      racialData: racesJSON.find((race) => race.id === 'dwarf'),
+      racialData: racesJSON.find((race) => race.id === "elf"),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it('Snapshot - Elf', async () => {
+  it("Snapshot - Fairy", async () => {
     wrapper.setProps({
-      racialData: racesJSON.find((race) => race.id === 'elf'),
+      racialData: racesJSON.find((race) => race.id === "fairy"),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it('Snapshot - Fairy', async () => {
+  it("Snapshot - Genasi Air", async () => {
     wrapper.setProps({
-      racialData: racesJSON.find((race) => race.id === 'fairy'),
+      racialData: racesJSON.find((race) => race.id === "genasi_air"),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it('Snapshot - Genasi Air', async () => {
+  it("Snapshot - Genasi Earth", async () => {
     wrapper.setProps({
-      racialData: racesJSON.find((race) => race.id === 'genasi_air'),
+      racialData: racesJSON.find((race) => race.id === "genasi_earth"),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it('Snapshot - Genasi Earth', async () => {
+  it("Snapshot - Genasi Fire", async () => {
     wrapper.setProps({
-      racialData: racesJSON.find((race) => race.id === 'genasi_earth'),
+      racialData: racesJSON.find((race) => race.id === "genasi_fire"),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it('Snapshot - Genasi Fire', async () => {
+  it("Snapshot - Genasi Water", async () => {
     wrapper.setProps({
-      racialData: racesJSON.find((race) => race.id === 'genasi_fire'),
+      racialData: racesJSON.find((race) => race.id === "genasi_water"),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it('Snapshot - Genasi Water', async () => {
+  it("Snapshot - Gnome", async () => {
     wrapper.setProps({
-      racialData: racesJSON.find((race) => race.id === 'genasi_water'),
+      racialData: racesJSON.find((race) => race.id === "gnome"),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it('Snapshot - Gnome', async () => {
+  it("Snapshot - Goblin", async () => {
     wrapper.setProps({
-      racialData: racesJSON.find((race) => race.id === 'gnome'),
+      racialData: racesJSON.find((race) => race.id === "goblin"),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it('Snapshot - Goblin', async () => {
+  it("Snapshot - Half-Elf", async () => {
     wrapper.setProps({
-      racialData: racesJSON.find((race) => race.id === 'goblin'),
+      racialData: racesJSON.find((race) => race.id === "half_elf"),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it('Snapshot - Half-Elf', async () => {
+  it("Snapshot - Half-Orc", async () => {
     wrapper.setProps({
-      racialData: racesJSON.find((race) => race.id === 'half_elf'),
+      racialData: racesJSON.find((race) => race.id === "half_orc"),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it('Snapshot - Half-Orc', async () => {
+  it("Snapshot - Halfling", async () => {
     wrapper.setProps({
-      racialData: racesJSON.find((race) => race.id === 'half_orc'),
+      racialData: racesJSON.find((race) => race.id === "halfling"),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it('Snapshot - Halfling', async () => {
+  it("Snapshot - Hobgoblin", async () => {
     wrapper.setProps({
-      racialData: racesJSON.find((race) => race.id === 'halfling'),
+      racialData: racesJSON.find((race) => race.id === "hobgoblin"),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it('Snapshot - Hobgoblin', async () => {
+  it("Snapshot - Human", async () => {
     wrapper.setProps({
-      racialData: racesJSON.find((race) => race.id === 'hobgoblin'),
+      racialData: racesJSON.find((race) => race.id === "human"),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it('Snapshot - Human', async () => {
+  it("Snapshot - Kobold", async () => {
     wrapper.setProps({
-      racialData: racesJSON.find((race) => race.id === 'human'),
+      racialData: racesJSON.find((race) => race.id === "kobold"),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it('Snapshot - Kobold', async () => {
+  it("Snapshot - Leonin", async () => {
     wrapper.setProps({
-      racialData: racesJSON.find((race) => race.id === 'kobold'),
+      racialData: racesJSON.find((race) => race.id === "leonin"),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it('Snapshot - Leonin', async () => {
+  it("Snapshot - Lizardfolk", async () => {
     wrapper.setProps({
-      racialData: racesJSON.find((race) => race.id === 'leonin'),
+      racialData: racesJSON.find((race) => race.id === "lizardfolk"),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it('Snapshot - Lizardfolk', async () => {
+  it("Snapshot - Minotaur", async () => {
     wrapper.setProps({
-      racialData: racesJSON.find((race) => race.id === 'lizardfolk'),
+      racialData: racesJSON.find((race) => race.id === "minotaur"),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it('Snapshot - Minotaur', async () => {
+  it("Snapshot - Orc", async () => {
     wrapper.setProps({
-      racialData: racesJSON.find((race) => race.id === 'minotaur'),
+      racialData: racesJSON.find((race) => race.id === "orc"),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it('Snapshot - Orc', async () => {
+  it("Snapshot - Owlfolk", async () => {
     wrapper.setProps({
-      racialData: racesJSON.find((race) => race.id === 'orc'),
+      racialData: racesJSON.find((race) => race.id === "owlfolk"),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it('Snapshot - Owlfolk', async () => {
+  it("Snapshot - Rabbitfolk", async () => {
     wrapper.setProps({
-      racialData: racesJSON.find((race) => race.id === 'owlfolk'),
+      racialData: racesJSON.find((race) => race.id === "rabbitfolk"),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it('Snapshot - Rabbitfolk', async () => {
+  it("Snapshot - Satyr", async () => {
     wrapper.setProps({
-      racialData: racesJSON.find((race) => race.id === 'rabbitfolk'),
+      racialData: racesJSON.find((race) => race.id === "satyr"),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it('Snapshot - Satyr', async () => {
+  it("Snapshot - Tiefling", async () => {
     wrapper.setProps({
-      racialData: racesJSON.find((race) => race.id === 'satyr'),
+      racialData: racesJSON.find((race) => race.id === "tiefling"),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it('Snapshot - Tiefling', async () => {
+  it("Snapshot - Triton", async () => {
     wrapper.setProps({
-      racialData: racesJSON.find((race) => race.id === 'tiefling'),
-    });
-    await wrapper.vm.$nextTick();
-
-    expect(wrapper).toMatchSnapshot();
-  });
-
-  it('Snapshot - Triton', async () => {
-    wrapper.setProps({
-      racialData: racesJSON.find((race) => race.id === 'triton'),
+      racialData: racesJSON.find((race) => race.id === "triton"),
     });
     await wrapper.vm.$nextTick();
 

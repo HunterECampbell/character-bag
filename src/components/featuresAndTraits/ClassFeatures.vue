@@ -1,12 +1,6 @@
 <template>
-  <section
-    v-if="classData.id !== 'custom'"
-    class="class-features-area"
-  >
-    <div
-      v-if="classData.description"
-      class="class-description-area"
-    >
+  <section v-if="classData.id !== 'custom'" class="class-features-area">
+    <div v-if="classData.description" class="class-description-area">
       <p
         v-for="(value, descriptionIndex) in classData.description"
         :key="`description-value-${descriptionIndex}`"
@@ -15,10 +9,7 @@
         {{ value }}
       </p>
 
-      <ul
-        v-if="classData.descriptionList"
-        class="class-description-list"
-      >
+      <ul v-if="classData.descriptionList" class="class-description-list">
         <li
           v-for="(value, descriptionListIndex) in classData.descriptionList"
           :key="`description-list-value-${descriptionListIndex}`"
@@ -47,16 +38,20 @@
       </p>
     </div>
 
-    <div
-      id="hp-area"
-      class="feature-section"
-    >
+    <div id="hp-area" class="feature-section">
       <h2 class="card-subheader">
         {{ $t("character_creation.classes.subtitles.hit_points") }}
       </h2>
 
       <section class="class-features-subarea">
-        <div class="class-feature card">
+        <div
+          v-if="
+            classData.classFeatures &&
+            classData.classFeatures.hitDice &&
+            classData.classFeatures.hitDice.description
+          "
+          class="class-feature card"
+        >
           <p class="class-feature-title">
             {{ $t("general_labels.hit_dice") }}
           </p>
@@ -67,15 +62,18 @@
                 classData.classFeatures.hitDice.description,
             }"
           >
-            {{
-              classData.classFeatures.hitDice.description
-                ? classData.classFeatures.hitDice.description
-                : classData.classFeatures.hitDice
-            }}
+            {{ classData.classFeatures.hitDice.description }}
           </p>
         </div>
 
-        <div class="class-feature card">
+        <div
+          v-if="
+            classData.classFeatures &&
+            classData.classFeatures.hitPointsAtFirstLevel &&
+            classData.classFeatures.hitPointsAtFirstLevel.description
+          "
+          class="class-feature card"
+        >
           <p class="class-feature-title">
             {{ $t("general_labels.hp_at_first_level") }}
           </p>
@@ -86,15 +84,18 @@
                 classData.classFeatures.hitPointsAtFirstLevel.description,
             }"
           >
-            {{
-              classData.classFeatures.hitPointsAtFirstLevel.description
-                ? classData.classFeatures.hitPointsAtFirstLevel.description
-                : classData.classFeatures.hitPointsAtFirstLevel
-            }}
+            {{ classData.classFeatures.hitPointsAtFirstLevel.description }}
           </p>
         </div>
 
-        <div class="class-feature card">
+        <div
+          v-if="
+            classData.classFeatures &&
+            classData.classFeatures.hitPointsAtHigherLevels &&
+            classData.classFeatures.hitPointsAtHigherLevels.description
+          "
+          class="class-feature card"
+        >
           <p class="class-feature-title">
             {{ $t("general_labels.hp_at_higher_levels") }}
           </p>
@@ -105,11 +106,7 @@
                 classData.classFeatures.hitPointsAtHigherLevels.description,
             }"
           >
-            {{
-              classData.classFeatures.hitPointsAtHigherLevels.description
-                ? classData.classFeatures.hitPointsAtHigherLevels.description
-                : classData.classFeatures.hitPointsAtHigherLevels
-            }}
+            {{ classData.classFeatures.hitPointsAtHigherLevels.description }}
           </p>
         </div>
       </section>
@@ -138,6 +135,12 @@
     </div>
 
     <div
+      v-if="
+        classData.classFeatures &&
+        classData.classFeatures.levels &&
+        classData.classFeatures.levels.level1 &&
+        classData.classFeatures.levels.level1.proficiencyBonus
+      "
       id="proficiency-bonus-area"
       class="feature-section"
     >
@@ -275,10 +278,7 @@
               </ul>
             </div>
           </div>
-          <p
-            v-else
-            class="class-feature-single-value"
-          >
+          <p v-else class="class-feature-single-value">
             {{ item }}
           </p>
         </div>
@@ -347,34 +347,35 @@ export default {
   },
   computed: {
     armorProficiencies() {
-      return this.classData.classFeatures.armor ?? [];
+      return this.classData?.classFeatures?.armor ?? [];
     },
     equipment() {
-      return this.classData.classFeatures.equipment ?? [];
+      return this.classData?.classFeatures?.equipment ?? [];
     },
     languages() {
-      return this.classData.classFeatures.languages ?? [];
+      return this.classData?.classFeatures?.languages ?? [];
     },
     savingThrowProficiencies() {
-      return this.classData.classFeatures.savingThrows ?? [];
+      return this.classData?.classFeatures?.savingThrows ?? [];
     },
     toolProficiencies() {
-      return this.classData.classFeatures.tools ?? [];
+      return this.classData?.classFeatures?.tools ?? [];
     },
     weaponProficiencies() {
       let weapons = [];
 
-      if (this.classData.classFeatures.weapons) {
-        this.classData.classFeatures.weapons.forEach((weapon) => {
+      if (this.classData?.classFeatures?.weapons) {
+        this.classData?.classFeatures?.weapons?.forEach((weapon) => {
           if (weapon === "martial_weapons")
             weapons.push(...this.availableMartialWeapons);
           else if (weapon === "simple_weapons")
             weapons.push(...this.availableSimpleWeapons);
           else weapons.push(weapon);
         });
+        weapons = weapons.sort();
       }
 
-      return weapons.sort();
+      return weapons;
     },
   },
 };
