@@ -55,6 +55,6 @@
 
 <script>
 export default {
-  name: "SpellLibraryIcon",
+  name: 'SpellLibraryIcon',
 };
 </script>

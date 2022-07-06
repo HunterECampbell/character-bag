@@ -8,20 +8,20 @@
 </template>
 
 <script>
-import { mapGetters } from "vuex";
-import CharacterBagHeader from "@/components/characterBag/CharacterBagHeader.vue";
-import CharacterBagEmpty from "@/components/characterBag/CharacterBagEmpty.vue";
-import CharacterBagTileView from "@/components/characterBag/CharacterBagTileView.vue";
+import { mapGetters } from 'vuex';
+import CharacterBagHeader from '@/components/characterBag/CharacterBagHeader.vue';
+import CharacterBagEmpty from '@/components/characterBag/CharacterBagEmpty.vue';
+import CharacterBagTileView from '@/components/characterBag/CharacterBagTileView.vue';
 
 export default {
-  name: "CharacterBag",
+  name: 'CharacterBag',
   components: {
     CharacterBagHeader,
     CharacterBagEmpty,
     CharacterBagTileView,
   },
   computed: {
-    ...mapGetters("characters", ["characters"]),
+    ...mapGetters('characters', ['characters']),
   },
 };
 </script>

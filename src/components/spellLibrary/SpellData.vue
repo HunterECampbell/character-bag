@@ -1,21 +1,21 @@
 <template>
   <section class="spell-data-area">
     <div class="spell-data card">
-      <p class="spell-data-title">{{ $t("spells.magic_school") }}</p>
+      <p class="spell-data-title">{{ $t('spells.magic_school') }}</p>
       <p class="spell-data-text">
         {{ spellData.school }}
       </p>
     </div>
 
     <div class="spell-data card" v-if="spellData.ritual">
-      <p class="spell-data-title">{{ $t("spells.ritual_spell.name") }}</p>
+      <p class="spell-data-title">{{ $t('spells.ritual_spell.name') }}</p>
       <p class="spell-data-value-number-string spell-data-description">
-        {{ $t("spells.ritual_spell.description") }}
+        {{ $t('spells.ritual_spell.description') }}
       </p>
     </div>
 
     <div class="spell-data card">
-      <p class="spell-data-title">{{ $t("spells.casting_time") }}</p>
+      <p class="spell-data-title">{{ $t('spells.casting_time') }}</p>
       <p
         class="spell-data-value-number-string"
         :class="{ 'spell-data-description': spellData.castingTime.description }"
@@ -29,38 +29,27 @@
     </div>
 
     <div class="spell-data card" v-if="spellData.damage">
-      <p class="spell-data-title">{{ $t("spells.damage") }}</p>
+      <p class="spell-data-title">{{ $t('spells.damage') }}</p>
       <p
         class="spell-data-value-number-string"
         :class="{ 'spell-data-description': spellData.damage.description }"
       >
-        {{
-          spellData.damage.description
-            ? spellData.damage.description
-            : spellData.damage
-        }}
+        {{ spellData.damage.description ? spellData.damage.description : spellData.damage }}
       </p>
     </div>
 
     <div class="spell-data card" v-if="spellData.healing">
-      <p class="spell-data-title">{{ $t("spells.healing") }}</p>
+      <p class="spell-data-title">{{ $t('spells.healing') }}</p>
       <p
         class="spell-data-value-number-string"
         :class="{ 'spell-data-description': spellData.healing.description }"
       >
-        {{
-          spellData.healing.description
-            ? spellData.healing.description
-            : spellData.healing
-        }}
+        {{ spellData.healing.description ? spellData.healing.description : spellData.healing }}
       </p>
     </div>
 
-    <div
-      class="spell-data card"
-      v-if="spellData.components && spellData.components.length > 0"
-    >
-      <p class="spell-data-title">{{ $t("spells.components.title") }}</p>
+    <div class="spell-data card" v-if="spellData.components && spellData.components.length > 0">
+      <p class="spell-data-title">{{ $t('spells.components.title') }}</p>
       <div class="components-area">
         <li
           class="spell-data-value-list"
@@ -73,30 +62,22 @@
     </div>
 
     <div class="spell-data card">
-      <p class="spell-data-title">{{ $t("spells.range") }}</p>
+      <p class="spell-data-title">{{ $t('spells.range') }}</p>
       <p
         class="spell-data-value-number-string"
         :class="{ 'spell-data-description': spellData.range.description }"
       >
-        {{
-          spellData.range.description
-            ? spellData.range.description
-            : spellData.range
-        }}
+        {{ spellData.range.description ? spellData.range.description : spellData.range }}
       </p>
     </div>
 
     <div class="spell-data card">
-      <p class="spell-data-title">{{ $t("spells.duration") }}</p>
+      <p class="spell-data-title">{{ $t('spells.duration') }}</p>
       <p
         class="spell-data-value-number-string"
         :class="{ 'spell-data-description': spellData.duration.description }"
       >
-        {{
-          spellData.duration.description
-            ? spellData.duration.description
-            : spellData.duration
-        }}
+        {{ spellData.duration.description ? spellData.duration.description : spellData.duration }}
       </p>
     </div>
 
@@ -111,9 +92,7 @@
 
       <table
         class="spell-description-table"
-        v-if="
-          spellData.descriptionTableHeaders && spellData.descriptionTableValues
-        "
+        v-if="spellData.descriptionTableHeaders && spellData.descriptionTableValues"
       >
         <tr class="table-columns">
           <th
@@ -128,11 +107,7 @@
           v-for="(row, index) in spellData.descriptionTableValues"
           :key="`table-row-${index}`"
         >
-          <td
-            class="table-data-item"
-            v-for="(item, index) in row"
-            :key="`table-data-${index}`"
-          >
+          <td class="table-data-item" v-for="(item, index) in row" :key="`table-data-${index}`">
             {{ item }}
           </td>
         </tr>
@@ -145,17 +120,11 @@
           v-for="(value, index) in spellData.descriptionList"
           :key="`description-list-value-${index}`"
         >
-          {{ !value.values ? value : "" }}
+          {{ !value.values ? value : '' }}
           <span v-if="value.values">
             <b v-if="value.bold">{{ value.bold }}</b>
-            <span
-              v-for="(item, index) in value.values"
-              :key="`sub-value-${index}`"
-            >
-              <ul
-                class="spell-description-sublist"
-                v-if="typeof item === 'object'"
-              >
+            <span v-for="(item, index) in value.values" :key="`sub-value-${index}`">
+              <ul class="spell-description-sublist" v-if="typeof item === 'object'">
                 <li
                   class="spell-description-list-value"
                   v-for="(subValue, index) in item"
@@ -183,7 +152,7 @@
 
 <script>
 export default {
-  name: "RacialTraits",
+  name: 'RacialTraits',
   props: {
     spellData: {
       type: Object,

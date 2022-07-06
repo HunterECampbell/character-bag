@@ -11,7 +11,7 @@
           @click="routeTo('CharacterBag')"
         >
           <BagLogoIcon class="nav-icon" />
-          <p class="icon-title">{{ $t("page_titles.character_bag") }}</p>
+          <p class="icon-title">{{ $t('page_titles.character_bag') }}</p>
         </nav>
 
         <nav
@@ -23,7 +23,7 @@
           @click="routeTo('Stats')"
         >
           <StatsIcon class="nav-icon" />
-          <p class="icon-title">{{ $t("page_titles.stats") }}</p>
+          <p class="icon-title">{{ $t('page_titles.stats') }}</p>
         </nav>
 
         <nav
@@ -35,7 +35,7 @@
           @click="routeTo('FeaturesAndTraits')"
         >
           <FeaturesAndTraitsIcon class="nav-icon" />
-          <p class="icon-title">{{ $t("page_titles.features_and_traits") }}</p>
+          <p class="icon-title">{{ $t('page_titles.features_and_traits') }}</p>
         </nav>
 
         <nav
@@ -47,7 +47,7 @@
           @click="routeTo('Treasure')"
         >
           <TreasureIcon class="nav-icon" />
-          <p class="icon-title">{{ $t("page_titles.treasure") }}</p>
+          <p class="icon-title">{{ $t('page_titles.treasure') }}</p>
         </nav>
 
         <nav
@@ -59,7 +59,7 @@
           @click="routeTo('Inventory')"
         >
           <InventoryIcon class="nav-icon" />
-          <p class="icon-title">{{ $t("page_titles.inventory") }}</p>
+          <p class="icon-title">{{ $t('page_titles.inventory') }}</p>
         </nav>
 
         <nav
@@ -71,7 +71,7 @@
           @click="routeTo('Weapons')"
         >
           <WeaponsIcon class="nav-icon" />
-          <p class="icon-title">{{ $t("page_titles.weapons") }}</p>
+          <p class="icon-title">{{ $t('page_titles.weapons') }}</p>
         </nav>
 
         <nav
@@ -83,7 +83,7 @@
           @click="routeTo('Armor')"
         >
           <ArmorIcon class="nav-icon" />
-          <p class="icon-title">{{ $t("page_titles.armor") }}</p>
+          <p class="icon-title">{{ $t('page_titles.armor') }}</p>
         </nav>
 
         <nav
@@ -95,7 +95,7 @@
           @click="routeTo('Spells')"
         >
           <SpellsIcon class="nav-icon" />
-          <p class="icon-title">{{ $t("page_titles.spells") }}</p>
+          <p class="icon-title">{{ $t('page_titles.spells') }}</p>
         </nav>
 
         <nav
@@ -107,7 +107,7 @@
           @click="routeTo('SpellLibrary')"
         >
           <SpellLibraryIcon class="nav-icon" />
-          <p class="icon-title">{{ $t("page_titles.spell_library") }}</p>
+          <p class="icon-title">{{ $t('page_titles.spell_library') }}</p>
         </nav>
 
         <nav
@@ -119,7 +119,7 @@
           @click="routeTo('DefeatedCreatures')"
         >
           <DefeatedCreaturesIcon class="nav-icon" />
-          <p class="icon-title">{{ $t("page_titles.defeated_creatures") }}</p>
+          <p class="icon-title">{{ $t('page_titles.defeated_creatures') }}</p>
         </nav>
 
         <nav
@@ -131,7 +131,7 @@
           @click="routeTo('Notes')"
         >
           <NotesIcon class="nav-icon" />
-          <p class="icon-title">{{ $t("page_titles.notes") }}</p>
+          <p class="icon-title">{{ $t('page_titles.notes') }}</p>
         </nav>
 
         <nav
@@ -143,7 +143,7 @@
           @click="routeTo('Journal')"
         >
           <JournalIcon class="nav-icon" />
-          <p class="icon-title">{{ $t("page_titles.journal") }}</p>
+          <p class="icon-title">{{ $t('page_titles.journal') }}</p>
         </nav>
 
         <nav
@@ -155,7 +155,7 @@
           @click="routeTo('Settings')"
         >
           <mdicon name="cog-outline" class="nav-icon" />
-          <p class="icon-title">{{ $t("page_titles.settings") }}</p>
+          <p class="icon-title">{{ $t('page_titles.settings') }}</p>
         </nav>
       </div>
     </section>
@@ -164,12 +164,11 @@
 
 <script>
 export default {
-  name: "NavMenu",
+  name: 'NavMenu',
   methods: {
     routeTo(routeName) {
-      this.$emit("routeChange");
-      if (this.$route.name !== routeName)
-        this.$router.push({ name: routeName });
+      this.$emit('routeChange');
+      if (this.$route.name !== routeName) this.$router.push({ name: routeName });
       else window.location.reload();
     },
   },

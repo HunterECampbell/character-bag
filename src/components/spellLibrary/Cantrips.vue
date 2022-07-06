@@ -2,7 +2,7 @@
   <div id="spell-library-cantrips-area">
     <section id="spell-library-cantrips" class="card">
       <h1 id="library-cantrips-header" class="card-header">
-        {{ $t("spell_library.titles.cantrips") }}
+        {{ $t('spell_library.titles.cantrips') }}
       </h1>
 
       <section class="spells-cards-area">
@@ -23,16 +23,8 @@
               class="learned-icon spell-icon"
               name="check-bold"
             />
-            <mdicon
-              v-if="spell.damage"
-              class="attack-icon spell-icon"
-              name="sword-cross"
-            />
-            <mdicon
-              v-if="spell.healing"
-              class="heal-icon spell-icon"
-              name="bottle-tonic-plus"
-            />
+            <mdicon v-if="spell.damage" class="attack-icon spell-icon" name="sword-cross" />
+            <mdicon v-if="spell.healing" class="heal-icon spell-icon" name="bottle-tonic-plus" />
           </div>
           <p class="spell-name">
             {{ spell.name }}
@@ -63,10 +55,7 @@
 
         <div id="spell-data-footer-area" class="card-footer">
           <button
-            v-if="
-              learnedSpells.cantrips &&
-              !learnedSpells.cantrips.includes(displayedSpellData)
-            "
+            v-if="learnedSpells.cantrips && !learnedSpells.cantrips.includes(displayedSpellData)"
             id="learn-cantrip-button"
             class="primary-button"
             :title="$t('spell_library.buttons.titles.learn_spell')"
@@ -75,7 +64,7 @@
               showSpellData = false;
             "
           >
-            {{ $t("spell_library.buttons.learn_spell") }}
+            {{ $t('spell_library.buttons.learn_spell') }}
           </button>
           <button
             v-else
@@ -87,7 +76,7 @@
               showSpellData = false;
             "
           >
-            {{ $t("spell_library.buttons.forget_spell") }}
+            {{ $t('spell_library.buttons.forget_spell') }}
           </button>
         </div>
       </div>
@@ -96,13 +85,13 @@
 </template>
 
 <script>
-import { mixin as clickaway } from "vue-clickaway";
-import cantripsJSON from "@/dataJSON/spellsJSON/cantripsJSON";
-import SpellData from "@/components/spellLibrary/SpellData.vue";
-import { mapGetters, mapMutations } from "vuex";
+import { mixin as clickaway } from 'vue-clickaway';
+import cantripsJSON from '@/dataJSON/spellsJSON/cantripsJSON';
+import SpellData from '@/components/spellLibrary/SpellData.vue';
+import { mapGetters, mapMutations } from 'vuex';
 
 export default {
-  name: "Cantrips",
+  name: 'Cantrips',
   mixins: [clickaway],
   components: {
     SpellData,
@@ -115,7 +104,7 @@ export default {
     };
   },
   computed: {
-    ...mapGetters("spells", ["learnedSpells"]),
+    ...mapGetters('spells', ['learnedSpells']),
     learnedSpellIDs() {
       const spellIDs = this.learnedSpells.cantrips.map((spell) => spell.id);
       return spellIDs;
@@ -132,7 +121,7 @@ export default {
     });
   },
   methods: {
-    ...mapMutations("spells", ["forgetSpell", "learnSpell"]),
+    ...mapMutations('spells', ['forgetSpell', 'learnSpell']),
     closeModal() {
       this.showSpellData = false;
       this.displayedSpellData = {};

@@ -227,6 +227,6 @@
 
 <script>
 export default {
-  name: "NavigatorTools",
+  name: 'NavigatorTools',
 };
 </script>

@@ -14,7 +14,7 @@ import {
   mdiPlus,
   mdiSwordCross,
   mdiWeight,
-} from "@mdi/js";
+} from '@mdi/js';
 
 const mdiUsedIcons = {
   mdiAlertCircleOutline,

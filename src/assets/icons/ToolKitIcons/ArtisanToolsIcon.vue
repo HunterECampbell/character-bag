@@ -131,6 +131,6 @@
 
 <script>
 export default {
-  name: "ArtisanTools",
+  name: 'ArtisanTools',
 };
 </script>

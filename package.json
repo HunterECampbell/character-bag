@@ -6,7 +6,10 @@
     "serve": "vue-cli-service serve --port 9000",
     "build": "vue-cli-service build",
     "test:unit": "vue-cli-service test:unit",
-    "lint": "vue-cli-service lint",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "lint": "vue-cli-service lint --fix",
+    "lint:check": "eslint . --ext .js,.vue",
     "i18n:report": "vue-cli-service i18n:report --src \"./src/**/*.?(js|vue)\" --locales \"./src/locales/**/*.json\"",
     "preinstall": "npx npm-force-resolutions",
     "build-report": "vue-cli-service build --report"

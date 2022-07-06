@@ -39,6 +39,6 @@
 
 <script>
 export default {
-  name: "NotesIcon",
+  name: 'NotesIcon',
 };
 </script>

@@ -5,8 +5,8 @@
     <div v-show="!isLoading" id="login-page" class="view">
       <section id="login-area">
         <div id="login-card" class="card">
-          <h1 class="card-header">{{ $t("login.header") }}</h1>
-          <p class="subheader">{{ $t("login.subheader") }}</p>
+          <h1 class="card-header">{{ $t('login.header') }}</h1>
+          <p class="subheader">{{ $t('login.subheader') }}</p>
           <BagLoginIcon id="bag-login-icon" />
           <button
             id="google-sign-in-button"
@@ -24,7 +24,7 @@
               alt="Google Icon"
             />
             <div class="button-span-text">
-              {{ $t("login.buttons.sign_in") }}
+              {{ $t('login.buttons.sign_in') }}
             </div>
           </button>
         </div>
@@ -34,11 +34,11 @@
 </template>
 
 <script>
-import { mapActions, mapGetters, mapMutations } from "vuex";
-import Loader from "@/components/general/Loader.vue";
+import { mapActions, mapGetters, mapMutations } from 'vuex';
+import Loader from '@/components/general/Loader.vue';
 
 export default {
-  name: "Login",
+  name: 'Login',
   components: {
     Loader,
   },
@@ -54,14 +54,14 @@ export default {
     };
   },
   computed: {
-    ...mapGetters("general", ["isLoading"]),
+    ...mapGetters('general', ['isLoading']),
   },
   methods: {
-    ...mapActions("users", ["submitUser"]),
-    ...mapMutations("users", ["setUserData"]),
-    ...mapMutations("general", ["setIsLoading", "showAlertError"]),
+    ...mapActions('users', ['submitUser']),
+    ...mapMutations('users', ['setUserData']),
+    ...mapMutations('general', ['setIsLoading', 'showAlertError']),
     onFailure() {
-      this.showAlertError(this.$t("login.login_error"));
+      this.showAlertError(this.$t('login.login_error'));
     },
     async signIn() {
       const loginData = await this.$gapi.login();
@@ -69,8 +69,8 @@ export default {
 
       this.setIsLoading(true);
 
-      localStorage.setItem("isSignedIn", loginData.currentUser.isSignedIn());
-      if (localStorage.getItem("isSignedIn")) {
+      localStorage.setItem('isSignedIn', loginData.currentUser.isSignedIn());
+      if (localStorage.getItem('isSignedIn')) {
         const user = await this.$gapi.getCurrentUser();
         const userInfo = await user.getBasicProfile();
 
@@ -86,7 +86,7 @@ export default {
           token,
         };
         this.setUserData(payload);
-        this.$router.push({ name: "CharacterBag" });
+        this.$router.push({ name: 'CharacterBag' });
       }
 
       this.setIsLoading(false);

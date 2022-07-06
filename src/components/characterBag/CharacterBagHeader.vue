@@ -13,7 +13,7 @@
       </button>
 
       <h1 v-else id="reordering-header">
-        {{ $t("character_bag.reordering") }}
+        {{ $t('character_bag.reordering') }}
       </h1>
     </div>
 
@@ -33,18 +33,17 @@
 </template>
 
 <script>
-import { mapGetters, mapMutations } from "vuex";
+import { mapGetters, mapMutations } from 'vuex';
 
 export default {
-  name: "CharacterBagHeader",
+  name: 'CharacterBagHeader',
   computed: {
-    ...mapGetters("characters", ["characters", "dragging"]),
+    ...mapGetters('characters', ['characters', 'dragging']),
   },
   methods: {
-    ...mapMutations("characters", ["setDragging"]),
+    ...mapMutations('characters', ['setDragging']),
     routeTo(routeName) {
-      if (this.$route.name !== routeName)
-        this.$router.push({ name: routeName });
+      if (this.$route.name !== routeName) this.$router.push({ name: routeName });
       else window.location.reload();
     },
   },

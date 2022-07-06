@@ -303,6 +303,6 @@
 
 <script>
 export default {
-  name: "ThievingTools",
+  name: 'ThievingTools',
 };
 </script>

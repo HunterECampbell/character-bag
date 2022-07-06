@@ -1,10 +1,10 @@
-import { shallowMount, createLocalVue } from "@vue/test-utils";
+import { shallowMount, createLocalVue } from '@vue/test-utils';
 
-import Alert from "@/components/general/Alert.vue";
+import Alert from '@/components/general/Alert.vue';
 
 const localVue = createLocalVue();
 
-describe("Alert Component", () => {
+describe('Alert Component', () => {
   let wrapper;
 
   beforeEach(() => {
@@ -14,22 +14,22 @@ describe("Alert Component", () => {
       },
       localVue,
       propsData: {
-        message: "Unit Test",
+        message: 'Unit Test',
         showError: false,
         showSuccess: false,
       },
-      stubs: ["mdicon"],
+      stubs: ['mdicon'],
     });
   });
 
-  it("Snapshot - Alert Success", async () => {
+  it('Snapshot - Alert Success', async () => {
     await wrapper.setProps({ showSuccess: true });
     expect(wrapper.vm.showError).toBe(false);
     expect(wrapper.vm.showSuccess).toBe(true);
     expect(wrapper).toMatchSnapshot();
   });
 
-  it("Snapshot - Alert Error", async () => {
+  it('Snapshot - Alert Error', async () => {
     await wrapper.setProps({ showError: true });
     expect(wrapper.vm.showError).toBe(true);
     expect(wrapper.vm.showSuccess).toBe(false);

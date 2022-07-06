@@ -1,12 +1,12 @@
-import { shallowMount, createLocalVue } from "@vue/test-utils";
-import Vuex from "vuex";
+import { shallowMount, createLocalVue } from '@vue/test-utils';
+import Vuex from 'vuex';
 
-import CharacterBagTileView from "@/components/characterBag/CharacterBagTileView.vue";
+import CharacterBagTileView from '@/components/characterBag/CharacterBagTileView.vue';
 
 const localVue = createLocalVue();
 localVue.use(Vuex);
 
-describe("Character Bag Tile View Component", () => {
+describe('Character Bag Tile View Component', () => {
   let wrapper;
   let store;
   let state;
@@ -17,28 +17,28 @@ describe("Character Bag Tile View Component", () => {
     state = {
       characters: [
         {
-          id: "aarakocra",
-          name: "Ragnar the Wise",
-          color: "jasper",
-          class: "Barbarian",
-          race: "Aarakocra",
-          icon: "AarakocraIcon",
+          id: 'aarakocra',
+          name: 'Ragnar the Wise',
+          color: 'jasper',
+          class: 'Barbarian',
+          race: 'Aarakocra',
+          icon: 'AarakocraIcon',
         },
         {
-          id: "dragonborn",
-          name: "Pickle Dragoo",
-          color: "ruby",
-          class: "Sorcerer",
-          race: "Dragonborn",
-          icon: "DragonbornIcon",
+          id: 'dragonborn',
+          name: 'Pickle Dragoo',
+          color: 'ruby',
+          class: 'Sorcerer',
+          race: 'Dragonborn',
+          icon: 'DragonbornIcon',
         },
         {
-          id: "dwarf",
-          name: "Pickle Dragoo",
-          color: "amber",
-          class: "Sorcerer",
-          race: "Dwarf",
-          icon: "DwarfIcon",
+          id: 'dwarf',
+          name: 'Pickle Dragoo',
+          color: 'amber',
+          class: 'Sorcerer',
+          race: 'Dwarf',
+          icon: 'DwarfIcon',
         },
       ],
       dragging: false,
@@ -78,18 +78,16 @@ describe("Character Bag Tile View Component", () => {
       },
       localVue,
       store,
-      stubs: ["AarakocraIcon", "DragonbornIcon", "DwarfIcon"],
+      stubs: ['AarakocraIcon', 'DragonbornIcon', 'DwarfIcon'],
     });
   });
 
-  it("Snapshot - Character Bag Tile View", () => {
+  it('Snapshot - Character Bag Tile View', () => {
     expect(wrapper).toMatchSnapshot();
   });
 
-  it("Characters - Displays all 3", () => {
-    expect(wrapper.findAll(".character-card").length).toBe(
-      wrapper.vm.characters.length
-    );
+  it('Characters - Displays all 3', () => {
+    expect(wrapper.findAll('.character-card').length).toBe(wrapper.vm.characters.length);
   });
 
   // TODO: Open Character Tests

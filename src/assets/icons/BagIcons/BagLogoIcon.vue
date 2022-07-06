@@ -1,11 +1,5 @@
 <template>
-  <svg
-    width="31"
-    height="33"
-    viewBox="0 0 31 33"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-  >
+  <svg width="31" height="33" viewBox="0 0 31 33" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path
       d="M29.9915 21.6068C29.9915 29.6126 23.5015 32 15.4957 32C7.48996 32 1 29.6126 1 21.6068C1 13.6011 1.82051 8.06838 15.6325 8.06837C29.4444 8.06837 29.9915 13.6011 29.9915 21.6068Z"
     />
@@ -17,6 +11,6 @@
 
 <script>
 export default {
-  name: "BagLogoIcon",
+  name: 'BagLogoIcon',
 };
 </script>

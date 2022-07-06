@@ -111,6 +111,6 @@
 
 <script>
 export default {
-  name: "ForgeryKit",
+  name: 'ForgeryKit',
 };
 </script>

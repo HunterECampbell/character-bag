@@ -10,7 +10,7 @@
           :title="$t('spell_library.buttons.titles.cantrips')"
           @click="updateTabIndexes(0)"
         >
-          {{ $t("spell_library.buttons.cantrips") }}
+          {{ $t('spell_library.buttons.cantrips') }}
         </button>
 
         <mdicon class="next-icon" name="chevron-right" />
@@ -23,7 +23,7 @@
           :title="$t('spell_library.buttons.titles.level_1')"
           @click="updateTabIndexes(1)"
         >
-          {{ $t("spell_library.buttons.level_1") }}
+          {{ $t('spell_library.buttons.level_1') }}
         </button>
 
         <mdicon class="next-icon" name="chevron-right" />
@@ -36,7 +36,7 @@
           :title="$t('spell_library.buttons.titles.level_2')"
           @click="updateTabIndexes(2)"
         >
-          {{ $t("spell_library.buttons.level_2") }}
+          {{ $t('spell_library.buttons.level_2') }}
         </button>
 
         <mdicon class="next-icon" name="chevron-right" />
@@ -49,7 +49,7 @@
           :title="$t('spell_library.buttons.titles.level_3')"
           @click="updateTabIndexes(3)"
         >
-          {{ $t("spell_library.buttons.level_3") }}
+          {{ $t('spell_library.buttons.level_3') }}
         </button>
 
         <mdicon class="next-icon" name="chevron-right" />
@@ -62,7 +62,7 @@
           :title="$t('spell_library.buttons.titles.level_4')"
           @click="updateTabIndexes(4)"
         >
-          {{ $t("spell_library.buttons.level_4") }}
+          {{ $t('spell_library.buttons.level_4') }}
         </button>
 
         <mdicon class="next-icon" name="chevron-right" />
@@ -75,7 +75,7 @@
           :title="$t('spell_library.buttons.titles.level_5')"
           @click="updateTabIndexes(5)"
         >
-          {{ $t("spell_library.buttons.level_5") }}
+          {{ $t('spell_library.buttons.level_5') }}
         </button>
 
         <mdicon class="next-icon" name="chevron-right" />
@@ -88,7 +88,7 @@
           :title="$t('spell_library.buttons.titles.level_6')"
           @click="updateTabIndexes(6)"
         >
-          {{ $t("spell_library.buttons.level_6") }}
+          {{ $t('spell_library.buttons.level_6') }}
         </button>
 
         <mdicon class="next-icon" name="chevron-right" />
@@ -101,7 +101,7 @@
           :title="$t('spell_library.buttons.titles.level_7')"
           @click="updateTabIndexes(7)"
         >
-          {{ $t("spell_library.buttons.level_7") }}
+          {{ $t('spell_library.buttons.level_7') }}
         </button>
 
         <mdicon class="next-icon" name="chevron-right" />
@@ -114,7 +114,7 @@
           :title="$t('spell_library.buttons.titles.level_8')"
           @click="updateTabIndexes(8)"
         >
-          {{ $t("spell_library.buttons.level_8") }}
+          {{ $t('spell_library.buttons.level_8') }}
         </button>
 
         <mdicon class="next-icon" name="chevron-right" />
@@ -127,7 +127,7 @@
           :title="$t('spell_library.buttons.titles.level_9')"
           @click="updateTabIndexes(9)"
         >
-          {{ $t("spell_library.buttons.level_9") }}
+          {{ $t('spell_library.buttons.level_9') }}
         </button>
       </section>
     </div>
@@ -135,9 +135,7 @@
     <div id="spell-library-body">
       <transition-group
         id="library-transition-area"
-        :name="
-          previousTabIndex < currentTabIndex ? 'slide-left' : 'slide-right'
-        "
+        :name="previousTabIndex < currentTabIndex ? 'slide-left' : 'slide-right'"
       >
         <Cantrips v-show="currentTabIndex === 0" key="0" />
         <Level1Spells v-show="currentTabIndex === 1" key="1" />
@@ -171,9 +169,7 @@
           id="cantrips-dot-button"
           class="dot-button"
           :class="{ 'active-dot-button': currentTabIndex === 0 }"
-          :title="`${$t('spell_library.buttons.races')} ${$t(
-            'spell_library.buttons.titles.dot'
-          )}`"
+          :title="`${$t('spell_library.buttons.races')} ${$t('spell_library.buttons.titles.dot')}`"
           tabindex="0"
           @click="updateTabIndexes(0)"
           @keydown.enter="updateTabIndexes(0)"
@@ -184,7 +180,7 @@
           class="dot-button"
           :class="{ 'active-dot-button': currentTabIndex === 1 }"
           :title="`${$t('spell_library.buttons.level_1')} ${$t(
-            'spell_library.buttons.titles.dot'
+            'spell_library.buttons.titles.dot',
           )}`"
           tabindex="0"
           @click="updateTabIndexes(1)"
@@ -196,7 +192,7 @@
           class="dot-button"
           :class="{ 'active-dot-button': currentTabIndex === 2 }"
           :title="`${$t('spell_library.buttons.level_2')} ${$t(
-            'spell_library.buttons.titles.dot'
+            'spell_library.buttons.titles.dot',
           )}`"
           tabindex="0"
           @click="updateTabIndexes(2)"
@@ -208,7 +204,7 @@
           class="dot-button"
           :class="{ 'active-dot-button': currentTabIndex === 3 }"
           :title="`${$t('spell_library.buttons.level_3')} ${$t(
-            'spell_library.buttons.titles.dot'
+            'spell_library.buttons.titles.dot',
           )}`"
           tabindex="0"
           @click="updateTabIndexes(3)"
@@ -220,7 +216,7 @@
           class="dot-button"
           :class="{ 'active-dot-button': currentTabIndex === 4 }"
           :title="`${$t('spell_library.buttons.level_4')} ${$t(
-            'spell_library.buttons.titles.dot'
+            'spell_library.buttons.titles.dot',
           )}`"
           tabindex="0"
           @click="updateTabIndexes(4)"
@@ -232,7 +228,7 @@
           class="dot-button"
           :class="{ 'active-dot-button': currentTabIndex === 5 }"
           :title="`${$t('spell_library.buttons.level_5')} ${$t(
-            'spell_library.buttons.titles.dot'
+            'spell_library.buttons.titles.dot',
           )}`"
           tabindex="0"
           @click="updateTabIndexes(5)"
@@ -244,7 +240,7 @@
           class="dot-button"
           :class="{ 'active-dot-button': currentTabIndex === 6 }"
           :title="`${$t('spell_library.buttons.level_6')} ${$t(
-            'spell_library.buttons.titles.dot'
+            'spell_library.buttons.titles.dot',
           )}`"
           tabindex="0"
           @click="updateTabIndexes(6)"
@@ -256,7 +252,7 @@
           class="dot-button"
           :class="{ 'active-dot-button': currentTabIndex === 7 }"
           :title="`${$t('spell_library.buttons.level_7')} ${$t(
-            'spell_library.buttons.titles.dot'
+            'spell_library.buttons.titles.dot',
           )}`"
           tabindex="0"
           @click="updateTabIndexes(7)"
@@ -268,7 +264,7 @@
           class="dot-button"
           :class="{ 'active-dot-button': currentTabIndex === 8 }"
           :title="`${$t('spell_library.buttons.level_8')} ${$t(
-            'spell_library.buttons.titles.dot'
+            'spell_library.buttons.titles.dot',
           )}`"
           tabindex="0"
           @click="updateTabIndexes(8)"
@@ -280,7 +276,7 @@
           class="dot-button"
           :class="{ 'active-dot-button': currentTabIndex === 9 }"
           :title="`${$t('spell_library.buttons.level_9')} ${$t(
-            'spell_library.buttons.titles.dot'
+            'spell_library.buttons.titles.dot',
           )}`"
           tabindex="0"
           @click="updateTabIndexes(9)"
@@ -305,19 +301,19 @@
 </template>
 
 <script>
-import Cantrips from "@/components/spellLibrary/Cantrips.vue";
-import Level1Spells from "@/components/spellLibrary/Level1Spells.vue";
-import Level2Spells from "@/components/spellLibrary/Level2Spells.vue";
-import Level3Spells from "@/components/spellLibrary/Level3Spells.vue";
-import Level4Spells from "@/components/spellLibrary/Level4Spells.vue";
-import Level5Spells from "@/components/spellLibrary/Level5Spells.vue";
-import Level6Spells from "@/components/spellLibrary/Level6Spells.vue";
-import Level7Spells from "@/components/spellLibrary/Level7Spells.vue";
-import Level8Spells from "@/components/spellLibrary/Level8Spells.vue";
-import Level9Spells from "@/components/spellLibrary/Level9Spells.vue";
+import Cantrips from '@/components/spellLibrary/Cantrips.vue';
+import Level1Spells from '@/components/spellLibrary/Level1Spells.vue';
+import Level2Spells from '@/components/spellLibrary/Level2Spells.vue';
+import Level3Spells from '@/components/spellLibrary/Level3Spells.vue';
+import Level4Spells from '@/components/spellLibrary/Level4Spells.vue';
+import Level5Spells from '@/components/spellLibrary/Level5Spells.vue';
+import Level6Spells from '@/components/spellLibrary/Level6Spells.vue';
+import Level7Spells from '@/components/spellLibrary/Level7Spells.vue';
+import Level8Spells from '@/components/spellLibrary/Level8Spells.vue';
+import Level9Spells from '@/components/spellLibrary/Level9Spells.vue';
 
 export default {
-  name: "SpellLibrary",
+  name: 'SpellLibrary',
   components: {
     Cantrips,
     Level1Spells,

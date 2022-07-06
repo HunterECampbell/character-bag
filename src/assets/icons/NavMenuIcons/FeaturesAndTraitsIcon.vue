@@ -91,6 +91,6 @@
 
 <script>
 export default {
-  name: "FeaturesAndTraitsIcon",
+  name: 'FeaturesAndTraitsIcon',
 };
 </script>

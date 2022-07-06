@@ -75,6 +75,6 @@
 
 <script>
 export default {
-  name: "LawfulEvil",
+  name: 'LawfulEvil',
 };
 </script>

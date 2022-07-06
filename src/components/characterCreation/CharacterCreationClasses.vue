@@ -2,19 +2,17 @@
   <div id="character-creation-classes-area">
     <section id="character-creation-classes" class="card">
       <h1 id="creation-classes-header" class="card-header">
-        {{ $t("character_creation.classes.title") }}
+        {{ $t('character_creation.classes.title') }}
       </h1>
 
       <button
         v-if="selectedClass.id || selectedClass.id === 0"
         id="deselect-character-button-top"
         class="red-button"
-        :title="
-          $t('character_creation.classes.modal.buttons.titles.deselect_class')
-        "
+        :title="$t('character_creation.classes.modal.buttons.titles.deselect_class')"
         @click="deselectClass"
       >
-        {{ $t("character_creation.classes.modal.buttons.deselect_class") }}
+        {{ $t('character_creation.classes.modal.buttons.deselect_class') }}
       </button>
 
       <section id="classes-cards-area">
@@ -22,8 +20,7 @@
           :id="`${characterClass.id}-button`"
           class="class-card card"
           :class="{
-            'selected-class':
-              selectedClass.id === characterClass.id || selectedClass.id === 0,
+            'selected-class': selectedClass.id === characterClass.id || selectedClass.id === 0,
           }"
           :title="`${
             characterClass.name
@@ -36,22 +33,10 @@
           @click="openModalWithClassData(index)"
         >
           <p class="class-name">
-            {{
-              characterClass.name ? characterClass.name : $t("classes.custom")
-            }}
+            {{ characterClass.name ? characterClass.name : $t('classes.custom') }}
           </p>
-          <component
-            v-if="characterClass.icon"
-            class="class-icon"
-            :is="characterClass.icon"
-          />
-          <mdicon
-            v-else
-            class="custom-icon"
-            name="help"
-            width="187px"
-            height="187px"
-          />
+          <component v-if="characterClass.icon" class="class-icon" :is="characterClass.icon" />
+          <mdicon v-else class="custom-icon" name="help" width="187px" height="187px" />
         </button>
       </section>
     </section>
@@ -65,11 +50,7 @@
       <div id="class-data-card" class="card" v-on-clickaway="closeModal">
         <div id="class-data-header-area">
           <h1 id="class-data-header" class="card-header">
-            {{
-              displayedClassData.name
-                ? displayedClassData.name
-                : $t("classes.custom")
-            }}
+            {{ displayedClassData.name ? displayedClassData.name : $t('classes.custom') }}
           </h1>
 
           <button
@@ -103,27 +84,21 @@
             v-if="selectedClass.id !== displayedClassData.id"
             id="select-character-button"
             class="primary-button"
-            :title="
-              $t('character_creation.classes.modal.buttons.titles.select_class')
-            "
+            :title="$t('character_creation.classes.modal.buttons.titles.select_class')"
             :disabled="displayedClassData.bonuses && !bonusesAreValid"
             @click="selectClass"
           >
-            {{ $t("character_creation.classes.modal.buttons.select_class") }}
+            {{ $t('character_creation.classes.modal.buttons.select_class') }}
           </button>
 
           <button
             v-else
             id="deselect-character-button"
             class="red-button"
-            :title="
-              $t(
-                'character_creation.classes.modal.buttons.titles.deselect_class'
-              )
-            "
+            :title="$t('character_creation.classes.modal.buttons.titles.deselect_class')"
             @click="deselectClass"
           >
-            {{ $t("character_creation.classes.modal.buttons.deselect_class") }}
+            {{ $t('character_creation.classes.modal.buttons.deselect_class') }}
           </button>
         </div>
       </div>
@@ -132,14 +107,14 @@
 </template>
 
 <script>
-import { mixin as clickaway } from "vue-clickaway";
-import classesJSON from "@/dataJSON/classesJSON";
-import ClassBonusSelections from "@/components/featuresAndTraits/ClassBonusSelections.vue";
-import ClassFeatures from "@/components/featuresAndTraits/ClassFeatures.vue";
-import ClassLevelFeatures from "@/components/featuresAndTraits/ClassLevelFeatures.vue";
+import { mixin as clickaway } from 'vue-clickaway';
+import classesJSON from '@/dataJSON/classesJSON';
+import ClassBonusSelections from '@/components/featuresAndTraits/ClassBonusSelections.vue';
+import ClassFeatures from '@/components/featuresAndTraits/ClassFeatures.vue';
+import ClassLevelFeatures from '@/components/featuresAndTraits/ClassLevelFeatures.vue';
 
 export default {
-  name: "CharacterCreationClasses",
+  name: 'CharacterCreationClasses',
   mixins: [clickaway],
   components: {
     ClassBonusSelections,
@@ -173,7 +148,7 @@ export default {
     deselectClass() {
       this.selectedClass = {};
       this.closeModal();
-      this.$emit("updateClass", false);
+      this.$emit('updateClass', false);
     },
     openModalWithClassData(index) {
       this.displayedClassData = classesJSON[index];
@@ -182,7 +157,7 @@ export default {
     selectClass() {
       this.selectedClass = this.displayedClassData;
       this.closeModal();
-      this.$emit("updateClass", true);
+      this.$emit('updateClass', true);
     },
     setBonusesAreValid(e) {
       this.bonusesAreValid = e;

@@ -4,7 +4,7 @@
 
 <script>
 export default {
-  name: "CharacterCreationThemes",
+  name: 'CharacterCreationThemes',
 };
 </script>
 

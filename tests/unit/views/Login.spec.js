@@ -1,12 +1,12 @@
-import { shallowMount, createLocalVue } from "@vue/test-utils";
-import Vuex from "vuex";
+import { shallowMount, createLocalVue } from '@vue/test-utils';
+import Vuex from 'vuex';
 
-import Login from "@/views/Login.vue";
+import Login from '@/views/Login.vue';
 
 const localVue = createLocalVue();
 localVue.use(Vuex);
 
-describe("Login Page", () => {
+describe('Login Page', () => {
   let wrapper;
   let store;
   let state;
@@ -50,11 +50,11 @@ describe("Login Page", () => {
       },
       localVue,
       store,
-      stubs: ["mdicon", "BagLoginIcon"],
+      stubs: ['mdicon', 'BagLoginIcon'],
     });
   });
 
-  it("Snapshot - Login Page", () => {
+  it('Snapshot - Login Page', () => {
     expect(wrapper).toMatchSnapshot();
   });
 });

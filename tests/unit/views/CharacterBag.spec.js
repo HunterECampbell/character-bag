@@ -1,12 +1,12 @@
-import { shallowMount, createLocalVue } from "@vue/test-utils";
-import Vuex from "vuex";
+import { shallowMount, createLocalVue } from '@vue/test-utils';
+import Vuex from 'vuex';
 
-import CharacterBag from "@/views/CharacterBag.vue";
+import CharacterBag from '@/views/CharacterBag.vue';
 
 const localVue = createLocalVue();
 localVue.use(Vuex);
 
-describe("Character Bag View", () => {
+describe('Character Bag View', () => {
   let wrapper;
   let store;
   let state;
@@ -44,17 +44,17 @@ describe("Character Bag View", () => {
     });
   });
 
-  it("Snapshot - Character Bag Empty", () => {
+  it('Snapshot - Character Bag Empty', () => {
     expect(wrapper).toMatchSnapshot();
   });
 
-  it("Snapshot - Character Bag With Characters", async () => {
+  it('Snapshot - Character Bag With Characters', async () => {
     state.characters.push({
-      uuid: "1",
-      name: "Ragnar the Wise",
-      color: "jasper",
-      class: "Barbarian",
-      race: "Goliath",
+      uuid: '1',
+      name: 'Ragnar the Wise',
+      color: 'jasper',
+      class: 'Barbarian',
+      race: 'Goliath',
     });
     await wrapper.vm.$nextTick();
     expect(wrapper).toMatchSnapshot();

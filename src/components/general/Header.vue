@@ -45,7 +45,7 @@
           :title="$t('header.buttons.titles.logout')"
           @click="logout"
         >
-          {{ $t("header.buttons.logout") }}
+          {{ $t('header.buttons.logout') }}
         </button>
       </div>
     </header>
@@ -60,12 +60,12 @@
 </template>
 
 <script>
-import { mapGetters, mapMutations } from "vuex";
-import { mixin as clickaway } from "vue-clickaway";
-import NavMenu from "@/components/general/NavMenu.vue";
+import { mapGetters, mapMutations } from 'vuex';
+import { mixin as clickaway } from 'vue-clickaway';
+import NavMenu from '@/components/general/NavMenu.vue';
 
 export default {
-  name: "Header",
+  name: 'Header',
   mixins: [clickaway],
   components: {
     NavMenu,
@@ -76,63 +76,51 @@ export default {
     };
   },
   computed: {
-    ...mapGetters("users", ["isSignedIn"]),
+    ...mapGetters('users', ['isSignedIn']),
     currentPageTitle() {
-      let pageTitle = "";
+      let pageTitle = '';
 
-      if (this.$route.name === "Armor")
-        pageTitle = this.$t("page_titles.armor");
-      if (this.$route.name === "CharacterBag")
-        pageTitle = this.$t("page_titles.character_bag");
-      if (this.$route.name === "CharacterCreation")
-        pageTitle = this.$t("page_titles.character_creation");
-      if (this.$route.name === "DefeatedCreatures")
-        pageTitle = this.$t("page_titles.defeated_creatures");
-      if (this.$route.name === "FeaturesAndTraits")
-        pageTitle = this.$t("page_titles.features_and_traits");
-      if (this.$route.name === "Inventory")
-        pageTitle = this.$t("page_titles.inventory");
-      if (this.$route.name === "Journal")
-        pageTitle = this.$t("page_titles.journal");
-      if (this.$route.name === "Notes")
-        pageTitle = this.$t("page_titles.notes");
-      if (this.$route.name === "Settings")
-        pageTitle = this.$t("page_titles.settings");
-      if (this.$route.name === "SpellLibrary")
-        pageTitle = this.$t("page_titles.spell_library");
-      if (this.$route.name === "Spells")
-        pageTitle = this.$t("page_titles.spells");
-      if (this.$route.name === "Stats")
-        pageTitle = this.$t("page_titles.stats");
-      if (this.$route.name === "Treasure")
-        pageTitle = this.$t("page_titles.treasure");
-      if (this.$route.name === "Weapons")
-        pageTitle = this.$t("page_titles.weapons");
+      if (this.$route.name === 'Armor') pageTitle = this.$t('page_titles.armor');
+      if (this.$route.name === 'CharacterBag') pageTitle = this.$t('page_titles.character_bag');
+      if (this.$route.name === 'CharacterCreation')
+        pageTitle = this.$t('page_titles.character_creation');
+      if (this.$route.name === 'DefeatedCreatures')
+        pageTitle = this.$t('page_titles.defeated_creatures');
+      if (this.$route.name === 'FeaturesAndTraits')
+        pageTitle = this.$t('page_titles.features_and_traits');
+      if (this.$route.name === 'Inventory') pageTitle = this.$t('page_titles.inventory');
+      if (this.$route.name === 'Journal') pageTitle = this.$t('page_titles.journal');
+      if (this.$route.name === 'Notes') pageTitle = this.$t('page_titles.notes');
+      if (this.$route.name === 'Settings') pageTitle = this.$t('page_titles.settings');
+      if (this.$route.name === 'SpellLibrary') pageTitle = this.$t('page_titles.spell_library');
+      if (this.$route.name === 'Spells') pageTitle = this.$t('page_titles.spells');
+      if (this.$route.name === 'Stats') pageTitle = this.$t('page_titles.stats');
+      if (this.$route.name === 'Treasure') pageTitle = this.$t('page_titles.treasure');
+      if (this.$route.name === 'Weapons') pageTitle = this.$t('page_titles.weapons');
 
       return pageTitle;
     },
   },
   methods: {
-    ...mapMutations("users", ["setUserData"]),
-    ...mapMutations("general", ["setBackgroundColor", "showAlertError"]),
+    ...mapMutations('users', ['setUserData']),
+    ...mapMutations('general', ['setBackgroundColor', 'showAlertError']),
     closeIfOpen() {
       if (this.showNavMenu) this.showNavMenu = false;
     },
     async logout() {
       await this.$gapi.logout();
 
-      localStorage.setItem("isSignedIn", await this.$gapi.isSignedIn());
+      localStorage.setItem('isSignedIn', await this.$gapi.isSignedIn());
 
-      if (localStorage.getItem("isSignedIn") === "false") {
+      if (localStorage.getItem('isSignedIn') === 'false') {
         this.setUserData({});
         this.setBackgroundColor();
 
-        this.routeTo("Login");
-      } else this.showAlertError(this.$t("header.logout_error"));
+        this.routeTo('Login');
+      } else this.showAlertError(this.$t('header.logout_error'));
     },
     routeTo(routeName) {
-      if (this.$route.name !== routeName)
-        this.$router.push({ name: routeName });
+      if (this.$route.name !== routeName) this.$router.push({ name: routeName });
       else window.location.reload();
     },
   },

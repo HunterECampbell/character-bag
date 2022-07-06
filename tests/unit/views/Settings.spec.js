@@ -1,10 +1,10 @@
-import { shallowMount, createLocalVue } from "@vue/test-utils";
+import { shallowMount, createLocalVue } from '@vue/test-utils';
 
-import Settings from "@/views/Settings.vue";
+import Settings from '@/views/Settings.vue';
 
 const localVue = createLocalVue();
 
-describe("Settings Page", () => {
+describe('Settings Page', () => {
   let wrapper;
 
   beforeEach(() => {
@@ -17,7 +17,7 @@ describe("Settings Page", () => {
     });
   });
 
-  it("Snapshot - Settings Page", () => {
+  it('Snapshot - Settings Page', () => {
     expect(wrapper).toMatchSnapshot();
   });
 });

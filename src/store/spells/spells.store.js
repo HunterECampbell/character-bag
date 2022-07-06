@@ -70,7 +70,7 @@ const auth = {
     forgetSpell(state, args) {
       state.learnedSpells[args.level].splice(
         state.learnedSpells[args.level].indexOf(args.payload),
-        1
+        1,
       );
     },
     learnSpell(state, args) {

@@ -18,7 +18,7 @@
 
 <script>
 export default {
-  name: "Alert",
+  name: 'Alert',
   props: {
     message: {
       type: String,

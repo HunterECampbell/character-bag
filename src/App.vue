@@ -4,37 +4,33 @@
 
     <router-view to="/" />
 
-    <Alert
-      :message="alertMessage"
-      :showError="showAlertError"
-      :showSuccess="showAlertSuccess"
-    />
+    <Alert :message="alertMessage" :showError="showAlertError" :showSuccess="showAlertSuccess" />
   </main>
 </template>
 
 <script>
-import { mapGetters, mapMutations } from "vuex";
-import Alert from "@/components/general/Alert.vue";
-import Header from "@/components/general/Header.vue";
+import { mapGetters, mapMutations } from 'vuex';
+import Alert from '@/components/general/Alert.vue';
+import Header from '@/components/general/Header.vue';
 
 export default {
-  name: "App",
+  name: 'App',
   components: {
     Alert,
     Header,
   },
   computed: {
-    ...mapGetters("general", [
-      "alertMessage",
-      "currentColor",
-      "showAlertError",
-      "showAlertSuccess",
+    ...mapGetters('general', [
+      'alertMessage',
+      'currentColor',
+      'showAlertError',
+      'showAlertSuccess',
     ]),
   },
   async created() {
     this.setIsLoading(true);
 
-    window.addEventListener("resize", this.updateBackground);
+    window.addEventListener('resize', this.updateBackground);
     this.setBackgroundColor();
 
     const user = await this.$gapi.getCurrentUser();
@@ -61,8 +57,8 @@ export default {
     this.setIsLoading(false);
   },
   methods: {
-    ...mapMutations("general", ["setBackgroundColor", "setIsLoading"]),
-    ...mapMutations("users", ["setUserData"]),
+    ...mapMutations('general', ['setBackgroundColor', 'setIsLoading']),
+    ...mapMutations('users', ['setUserData']),
     updateBackground() {
       this.setBackgroundColor({ color: this.currentColor });
     },

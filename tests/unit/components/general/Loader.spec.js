@@ -1,10 +1,10 @@
-import { shallowMount, createLocalVue } from "@vue/test-utils";
+import { shallowMount, createLocalVue } from '@vue/test-utils';
 
-import Loader from "@/components/general/Loader.vue";
+import Loader from '@/components/general/Loader.vue';
 
 const localVue = createLocalVue();
 
-describe("Loader Component", () => {
+describe('Loader Component', () => {
   let wrapper;
 
   beforeEach(() => {
@@ -16,15 +16,15 @@ describe("Loader Component", () => {
       propsData: {
         isLoading: false,
       },
-      stubs: ["BagLogoIcon"],
+      stubs: ['BagLogoIcon'],
     });
   });
 
-  it("Snapshot - Not Loading", () => {
+  it('Snapshot - Not Loading', () => {
     expect(wrapper).toMatchSnapshot();
   });
 
-  it("Snapshot - Is Loading", async () => {
+  it('Snapshot - Is Loading', async () => {
     await wrapper.setProps({ isLoading: true });
     expect(wrapper.vm.isLoading).toBe(true);
     expect(wrapper).toMatchSnapshot();
@@ -33,15 +33,15 @@ describe("Loader Component", () => {
   it("Loader Text - Default is 'Loading...'", async () => {
     await wrapper.setProps({ isLoading: true });
     expect(wrapper.vm.isLoading).toBe(true);
-    expect(wrapper.find(".loading-text").text()).toBe("loading.default");
+    expect(wrapper.find('.loading-text').text()).toBe('loading.default');
   });
 
-  it("Loader Text - Matches Prop Value", async () => {
+  it('Loader Text - Matches Prop Value', async () => {
     await Promise.all([
       wrapper.setProps({ isLoading: true }),
-      wrapper.setProps({ loadingText: "Unit Test" }),
+      wrapper.setProps({ loadingText: 'Unit Test' }),
     ]);
     expect(wrapper.vm.isLoading).toBe(true);
-    expect(wrapper.find(".loading-text").text()).toBe("Unit Test");
+    expect(wrapper.find('.loading-text').text()).toBe('Unit Test');
   });
 });

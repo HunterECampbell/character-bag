@@ -1,9 +1,5 @@
 <template>
-  <svg
-    data-name="Layer 1"
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 381.6561 381.5288"
-  >
+  <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 381.6561 381.5288">
     <path
       class="cls-1"
       d="M385.6667,200a199.9376,199.9376,0,0,1-2.3926,29.584"
@@ -644,7 +640,7 @@
 
 <script>
 export default {
-  name: "Sorcerer",
+  name: 'Sorcerer',
 };
 </script>
 

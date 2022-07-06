@@ -2,10 +2,10 @@
   <div id="spell-library-level-2-area">
     <section id="spell-library-level-2" class="card">
       <h1 id="library-level-2-header" class="card-header">
-        {{ $t("spell_library.titles.level_2") }}
+        {{ $t('spell_library.titles.level_2') }}
       </h1>
       <p id="library-level-2-slots" class="card-subheader">
-        {{ spellSlots.level2.total }} {{ $t("general_labels.spell_slots") }}
+        {{ spellSlots.level2.total }} {{ $t('general_labels.spell_slots') }}
       </p>
 
       <section class="spells-cards-area">
@@ -26,16 +26,8 @@
               class="learned-icon spell-icon"
               name="check-bold"
             />
-            <mdicon
-              v-if="spell.damage"
-              class="attack-icon spell-icon"
-              name="sword-cross"
-            />
-            <mdicon
-              v-if="spell.healing"
-              class="heal-icon spell-icon"
-              name="bottle-tonic-plus"
-            />
+            <mdicon v-if="spell.damage" class="attack-icon spell-icon" name="sword-cross" />
+            <mdicon v-if="spell.healing" class="heal-icon spell-icon" name="bottle-tonic-plus" />
           </div>
           <p class="spell-name">
             {{ spell.name }}
@@ -66,10 +58,7 @@
 
         <div id="spell-data-footer-area" class="card-footer">
           <button
-            v-if="
-              learnedSpells.level2 &&
-              !learnedSpells.level2.includes(displayedSpellData)
-            "
+            v-if="learnedSpells.level2 && !learnedSpells.level2.includes(displayedSpellData)"
             id="learn-level-2-button"
             class="primary-button"
             :title="$t('spell_library.buttons.titles.learn_spell')"
@@ -78,7 +67,7 @@
               showSpellData = false;
             "
           >
-            {{ $t("spell_library.buttons.learn_spell") }}
+            {{ $t('spell_library.buttons.learn_spell') }}
           </button>
           <button
             v-else
@@ -90,7 +79,7 @@
               showSpellData = false;
             "
           >
-            {{ $t("spell_library.buttons.forget_spell") }}
+            {{ $t('spell_library.buttons.forget_spell') }}
           </button>
         </div>
       </div>
@@ -99,13 +88,13 @@
 </template>
 
 <script>
-import { mixin as clickaway } from "vue-clickaway";
-import level2JSON from "@/dataJSON/spellsJSON/level2JSON";
-import SpellData from "@/components/spellLibrary/SpellData.vue";
-import { mapGetters, mapMutations } from "vuex";
+import { mixin as clickaway } from 'vue-clickaway';
+import level2JSON from '@/dataJSON/spellsJSON/level2JSON';
+import SpellData from '@/components/spellLibrary/SpellData.vue';
+import { mapGetters, mapMutations } from 'vuex';
 
 export default {
-  name: "Level2Spells",
+  name: 'Level2Spells',
   mixins: [clickaway],
   components: {
     SpellData,
@@ -118,7 +107,7 @@ export default {
     };
   },
   computed: {
-    ...mapGetters("spells", ["learnedSpells", "spellSlots"]),
+    ...mapGetters('spells', ['learnedSpells', 'spellSlots']),
     learnedSpellIDs() {
       const spellIDs = this.learnedSpells.level2.map((spell) => spell.id);
       return spellIDs;
@@ -135,7 +124,7 @@ export default {
     });
   },
   methods: {
-    ...mapMutations("spells", ["forgetSpell", "learnSpell"]),
+    ...mapMutations('spells', ['forgetSpell', 'learnSpell']),
     closeModal() {
       this.showSpellData = false;
       this.displayedSpellData = {};

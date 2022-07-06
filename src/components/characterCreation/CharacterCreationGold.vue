@@ -4,7 +4,7 @@
 
 <script>
 export default {
-  name: "CharacterCreationGold",
+  name: 'CharacterCreationGold',
 };
 </script>
 

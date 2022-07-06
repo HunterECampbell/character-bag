@@ -7,7 +7,7 @@
 
 <script>
 export default {
-  name: "Loader",
+  name: 'Loader',
   props: {
     isLoading: {
       type: Boolean,
@@ -21,7 +21,7 @@ export default {
   },
   computed: {
     calculatedLoadingText() {
-      return this.loadingText ?? this.$t("loading.default");
+      return this.loadingText ?? this.$t('loading.default');
     },
   },
 };

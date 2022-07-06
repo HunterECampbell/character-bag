@@ -111,6 +111,6 @@
 
 <script>
 export default {
-  name: "HerbalismSet",
+  name: 'HerbalismSet',
 };
 </script>

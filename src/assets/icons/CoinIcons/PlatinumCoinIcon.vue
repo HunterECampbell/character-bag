@@ -246,7 +246,7 @@
 
 <script>
 export default {
-  name: "PlatinumCoin",
+  name: 'PlatinumCoin',
 };
 </script>
 

@@ -1,4 +1,4 @@
-import usersApi from "@/store/users/users.api";
+import usersApi from '@/store/users/users.api';
 
 function initialState() {
   return {
@@ -31,7 +31,7 @@ const auth = {
         const response = await usersApi.submitUser(payload);
         return response.uuid;
       } catch (err) {
-        console.error("Error Submitting User.", err);
+        console.error('Error Submitting User.', err);
       }
     },
   },
