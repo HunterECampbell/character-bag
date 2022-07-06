@@ -1,0 +1,1200 @@
+import { shallowMount, createLocalVue } from "@vue/test-utils";
+
+import ClassBonusSelections from "@/components/featuresAndTraits/ClassBonusSelections.vue";
+import classesJSON from "@/dataJSON/classesJSON";
+
+const localVue = createLocalVue();
+
+describe("Class Bonus Selections Component", () => {
+  let wrapper;
+
+  beforeEach(() => {
+    wrapper = shallowMount(ClassBonusSelections, {
+      mocks: {
+        $t: (msg) => msg,
+      },
+      localVue,
+      propsData: {
+        classData: {},
+      },
+      stubs: ["mdicon"],
+    });
+  });
+
+  it("Snapshot - Default", () => {
+    expect(wrapper).toMatchSnapshot();
+  });
+
+  it("Snapshot - Barbarian", async () => {
+    wrapper.setProps({
+      classData: classesJSON.find(
+        (individualClass) => individualClass.id === "barbarian"
+      ),
+    });
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper).toMatchSnapshot();
+  });
+
+  it("Snapshot - Bard", async () => {
+    wrapper.setProps({
+      classData: classesJSON.find(
+        (individualClass) => individualClass.id === "bard"
+      ),
+    });
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper).toMatchSnapshot();
+  });
+
+  it("Snapshot - Cleric", async () => {
+    wrapper.setProps({
+      classData: classesJSON.find(
+        (individualClass) => individualClass.id === "cleric"
+      ),
+    });
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper).toMatchSnapshot();
+  });
+
+  it("Snapshot - Druid", async () => {
+    wrapper.setProps({
+      classData: classesJSON.find(
+        (individualClass) => individualClass.id === "druid"
+      ),
+    });
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper).toMatchSnapshot();
+  });
+
+  it("Snapshot - Fighter", async () => {
+    wrapper.setProps({
+      classData: classesJSON.find(
+        (individualClass) => individualClass.id === "fighter"
+      ),
+    });
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper).toMatchSnapshot();
+  });
+
+  it("Snapshot - Monk", async () => {
+    wrapper.setProps({
+      classData: classesJSON.find(
+        (individualClass) => individualClass.id === "monk"
+      ),
+    });
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper).toMatchSnapshot();
+  });
+
+  it("Snapshot - Paladin", async () => {
+    wrapper.setProps({
+      classData: classesJSON.find(
+        (individualClass) => individualClass.id === "paladin"
+      ),
+    });
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper).toMatchSnapshot();
+  });
+
+  it("Snapshot - Ranger", async () => {
+    wrapper.setProps({
+      classData: classesJSON.find(
+        (individualClass) => individualClass.id === "ranger"
+      ),
+    });
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper).toMatchSnapshot();
+  });
+
+  it("Snapshot - Rogue", async () => {
+    wrapper.setProps({
+      classData: classesJSON.find(
+        (individualClass) => individualClass.id === "rogue"
+      ),
+    });
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper).toMatchSnapshot();
+  });
+
+  it("Snapshot - Sorcerer", async () => {
+    wrapper.setProps({
+      classData: classesJSON.find(
+        (individualClass) => individualClass.id === "sorcerer"
+      ),
+    });
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper).toMatchSnapshot();
+  });
+
+  it("Snapshot - Warlock", async () => {
+    wrapper.setProps({
+      classData: classesJSON.find(
+        (individualClass) => individualClass.id === "warlock"
+      ),
+    });
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper).toMatchSnapshot();
+  });
+
+  it("Snapshot - Wizard", async () => {
+    wrapper.setProps({
+      classData: classesJSON.find(
+        (individualClass) => individualClass.id === "wizard"
+      ),
+    });
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper).toMatchSnapshot();
+  });
+
+  it("Classes - Bonus Validation", async () => {
+    wrapper.setProps({
+      classData: {
+        bonuses: {
+          lands: {
+            amount: 1,
+          },
+          fightingStyles: {
+            amount: 1,
+          },
+          favoredEnemies: {
+            amount: 1,
+          },
+          enemyLanguages: {
+            amount: 1,
+          },
+          favoredTerrains: {
+            amount: 1,
+          },
+          dragonAncestors: {
+            amount: 1,
+          },
+          hitPoints: {
+            amount: 1,
+          },
+          stats: {
+            amount: 1,
+          },
+          skills: {
+            amount: 1,
+          },
+          expertises: {
+            amount: 1,
+          },
+          spellModifiers: {
+            amount: 1,
+          },
+          cantrips: {
+            amount: 1,
+          },
+          level1Spells: {
+            amount: 1,
+          },
+          tools: {
+            amount: 1,
+          },
+          armors: {
+            amount: 1,
+          },
+          weapons: {
+            amount: 1,
+          },
+          equipment: {
+            choices: [
+              {
+                amount: 1,
+              },
+              {
+                amount: 1,
+              },
+            ],
+          },
+        },
+      },
+    });
+    await wrapper.vm.$nextTick();
+    wrapper.vm.checkIsValid();
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper.vm.lands.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.fightingStyles.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.favoredEnemies.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.enemyLanguages.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.favoredTerrains.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.dragonAncestors.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.hitPoints.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.stats.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.skills.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.expertises.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.spellModifiers.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.cantrips.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.level1Spells.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.tools.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.armors.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.weapons.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.equipment.choices[0].amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.equipment.choices[1].amount).toBeGreaterThan(0);
+    expect(
+      wrapper.emitted("allBonusesSelected")[
+        wrapper.emitted("allBonusesSelected").length - 1
+      ]
+    ).toEqual([false]);
+
+    wrapper.vm.lands.amount = 0;
+    wrapper.vm.checkIsValid();
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper.vm.lands.amount).toBe(0);
+    expect(wrapper.vm.fightingStyles.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.favoredEnemies.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.enemyLanguages.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.favoredTerrains.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.dragonAncestors.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.hitPoints.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.stats.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.skills.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.expertises.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.spellModifiers.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.cantrips.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.level1Spells.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.tools.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.armors.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.weapons.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.equipment.choices[0].amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.equipment.choices[1].amount).toBeGreaterThan(0);
+    expect(
+      wrapper.emitted("allBonusesSelected")[
+        wrapper.emitted("allBonusesSelected").length - 1
+      ]
+    ).toEqual([false]);
+
+    wrapper.vm.lands.amount = 0;
+    wrapper.vm.fightingStyles.amount = 0;
+    wrapper.vm.checkIsValid();
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper.vm.lands.amount).toBe(0);
+    expect(wrapper.vm.fightingStyles.amount).toBe(0);
+    expect(wrapper.vm.favoredEnemies.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.enemyLanguages.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.favoredTerrains.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.dragonAncestors.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.hitPoints.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.stats.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.skills.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.expertises.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.spellModifiers.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.cantrips.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.level1Spells.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.tools.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.armors.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.weapons.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.equipment.choices[0].amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.equipment.choices[1].amount).toBeGreaterThan(0);
+    expect(
+      wrapper.emitted("allBonusesSelected")[
+        wrapper.emitted("allBonusesSelected").length - 1
+      ]
+    ).toEqual([false]);
+
+    wrapper.vm.lands.amount = 0;
+    wrapper.vm.fightingStyles.amount = 0;
+    wrapper.vm.favoredEnemies.amount = 0;
+    wrapper.vm.checkIsValid();
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper.vm.lands.amount).toBe(0);
+    expect(wrapper.vm.fightingStyles.amount).toBe(0);
+    expect(wrapper.vm.favoredEnemies.amount).toBe(0);
+    expect(wrapper.vm.enemyLanguages.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.favoredTerrains.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.dragonAncestors.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.hitPoints.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.stats.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.skills.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.expertises.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.spellModifiers.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.cantrips.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.level1Spells.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.tools.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.armors.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.weapons.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.equipment.choices[0].amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.equipment.choices[1].amount).toBeGreaterThan(0);
+    expect(
+      wrapper.emitted("allBonusesSelected")[
+        wrapper.emitted("allBonusesSelected").length - 1
+      ]
+    ).toEqual([false]);
+
+    wrapper.vm.lands.amount = 0;
+    wrapper.vm.fightingStyles.amount = 0;
+    wrapper.vm.favoredEnemies.amount = 0;
+    wrapper.vm.enemyLanguages.amount = 0;
+    wrapper.vm.checkIsValid();
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper.vm.lands.amount).toBe(0);
+    expect(wrapper.vm.fightingStyles.amount).toBe(0);
+    expect(wrapper.vm.favoredEnemies.amount).toBe(0);
+    expect(wrapper.vm.enemyLanguages.amount).toBe(0);
+    expect(wrapper.vm.favoredTerrains.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.dragonAncestors.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.hitPoints.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.stats.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.skills.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.expertises.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.spellModifiers.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.cantrips.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.level1Spells.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.tools.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.armors.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.weapons.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.equipment.choices[0].amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.equipment.choices[1].amount).toBeGreaterThan(0);
+    expect(
+      wrapper.emitted("allBonusesSelected")[
+        wrapper.emitted("allBonusesSelected").length - 1
+      ]
+    ).toEqual([false]);
+
+    wrapper.vm.lands.amount = 0;
+    wrapper.vm.fightingStyles.amount = 0;
+    wrapper.vm.favoredEnemies.amount = 0;
+    wrapper.vm.enemyLanguages.amount = 0;
+    wrapper.vm.favoredTerrains.amount = 0;
+    wrapper.vm.checkIsValid();
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper.vm.lands.amount).toBe(0);
+    expect(wrapper.vm.fightingStyles.amount).toBe(0);
+    expect(wrapper.vm.favoredEnemies.amount).toBe(0);
+    expect(wrapper.vm.enemyLanguages.amount).toBe(0);
+    expect(wrapper.vm.favoredTerrains.amount).toBe(0);
+    expect(wrapper.vm.dragonAncestors.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.hitPoints.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.stats.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.skills.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.expertises.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.spellModifiers.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.cantrips.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.level1Spells.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.tools.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.armors.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.weapons.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.equipment.choices[0].amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.equipment.choices[1].amount).toBeGreaterThan(0);
+    expect(
+      wrapper.emitted("allBonusesSelected")[
+        wrapper.emitted("allBonusesSelected").length - 1
+      ]
+    ).toEqual([false]);
+
+    wrapper.vm.lands.amount = 0;
+    wrapper.vm.fightingStyles.amount = 0;
+    wrapper.vm.favoredEnemies.amount = 0;
+    wrapper.vm.enemyLanguages.amount = 0;
+    wrapper.vm.favoredTerrains.amount = 0;
+    wrapper.vm.dragonAncestors.amount = 0;
+    wrapper.vm.checkIsValid();
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper.vm.lands.amount).toBe(0);
+    expect(wrapper.vm.fightingStyles.amount).toBe(0);
+    expect(wrapper.vm.favoredEnemies.amount).toBe(0);
+    expect(wrapper.vm.enemyLanguages.amount).toBe(0);
+    expect(wrapper.vm.favoredTerrains.amount).toBe(0);
+    expect(wrapper.vm.dragonAncestors.amount).toBe(0);
+    expect(wrapper.vm.hitPoints.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.stats.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.skills.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.expertises.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.spellModifiers.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.cantrips.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.level1Spells.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.tools.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.armors.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.weapons.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.equipment.choices[0].amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.equipment.choices[1].amount).toBeGreaterThan(0);
+    expect(
+      wrapper.emitted("allBonusesSelected")[
+        wrapper.emitted("allBonusesSelected").length - 1
+      ]
+    ).toEqual([false]);
+
+    wrapper.vm.lands.amount = 0;
+    wrapper.vm.fightingStyles.amount = 0;
+    wrapper.vm.favoredEnemies.amount = 0;
+    wrapper.vm.enemyLanguages.amount = 0;
+    wrapper.vm.favoredTerrains.amount = 0;
+    wrapper.vm.dragonAncestors.amount = 0;
+    wrapper.vm.hitPoints.amount = 0;
+    wrapper.vm.checkIsValid();
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper.vm.lands.amount).toBe(0);
+    expect(wrapper.vm.fightingStyles.amount).toBe(0);
+    expect(wrapper.vm.favoredEnemies.amount).toBe(0);
+    expect(wrapper.vm.enemyLanguages.amount).toBe(0);
+    expect(wrapper.vm.favoredTerrains.amount).toBe(0);
+    expect(wrapper.vm.dragonAncestors.amount).toBe(0);
+    expect(wrapper.vm.hitPoints.amount).toBe(0);
+    expect(wrapper.vm.stats.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.skills.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.expertises.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.spellModifiers.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.cantrips.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.level1Spells.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.tools.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.armors.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.weapons.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.equipment.choices[0].amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.equipment.choices[1].amount).toBeGreaterThan(0);
+    expect(
+      wrapper.emitted("allBonusesSelected")[
+        wrapper.emitted("allBonusesSelected").length - 1
+      ]
+    ).toEqual([false]);
+
+    wrapper.vm.lands.amount = 0;
+    wrapper.vm.fightingStyles.amount = 0;
+    wrapper.vm.favoredEnemies.amount = 0;
+    wrapper.vm.enemyLanguages.amount = 0;
+    wrapper.vm.favoredTerrains.amount = 0;
+    wrapper.vm.dragonAncestors.amount = 0;
+    wrapper.vm.hitPoints.amount = 0;
+    wrapper.vm.stats.amount = 0;
+    wrapper.vm.checkIsValid();
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper.vm.lands.amount).toBe(0);
+    expect(wrapper.vm.fightingStyles.amount).toBe(0);
+    expect(wrapper.vm.favoredEnemies.amount).toBe(0);
+    expect(wrapper.vm.enemyLanguages.amount).toBe(0);
+    expect(wrapper.vm.favoredTerrains.amount).toBe(0);
+    expect(wrapper.vm.dragonAncestors.amount).toBe(0);
+    expect(wrapper.vm.hitPoints.amount).toBe(0);
+    expect(wrapper.vm.stats.amount).toBe(0);
+    expect(wrapper.vm.skills.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.expertises.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.spellModifiers.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.cantrips.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.level1Spells.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.tools.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.armors.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.weapons.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.equipment.choices[0].amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.equipment.choices[1].amount).toBeGreaterThan(0);
+    expect(
+      wrapper.emitted("allBonusesSelected")[
+        wrapper.emitted("allBonusesSelected").length - 1
+      ]
+    ).toEqual([false]);
+
+    wrapper.vm.lands.amount = 0;
+    wrapper.vm.fightingStyles.amount = 0;
+    wrapper.vm.favoredEnemies.amount = 0;
+    wrapper.vm.enemyLanguages.amount = 0;
+    wrapper.vm.favoredTerrains.amount = 0;
+    wrapper.vm.dragonAncestors.amount = 0;
+    wrapper.vm.hitPoints.amount = 0;
+    wrapper.vm.stats.amount = 0;
+    wrapper.vm.skills.amount = 0;
+    wrapper.vm.checkIsValid();
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper.vm.lands.amount).toBe(0);
+    expect(wrapper.vm.fightingStyles.amount).toBe(0);
+    expect(wrapper.vm.favoredEnemies.amount).toBe(0);
+    expect(wrapper.vm.enemyLanguages.amount).toBe(0);
+    expect(wrapper.vm.favoredTerrains.amount).toBe(0);
+    expect(wrapper.vm.dragonAncestors.amount).toBe(0);
+    expect(wrapper.vm.hitPoints.amount).toBe(0);
+    expect(wrapper.vm.stats.amount).toBe(0);
+    expect(wrapper.vm.skills.amount).toBe(0);
+    expect(wrapper.vm.expertises.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.spellModifiers.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.cantrips.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.level1Spells.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.tools.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.armors.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.weapons.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.equipment.choices[0].amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.equipment.choices[1].amount).toBeGreaterThan(0);
+    expect(
+      wrapper.emitted("allBonusesSelected")[
+        wrapper.emitted("allBonusesSelected").length - 1
+      ]
+    ).toEqual([false]);
+
+    wrapper.vm.lands.amount = 0;
+    wrapper.vm.fightingStyles.amount = 0;
+    wrapper.vm.favoredEnemies.amount = 0;
+    wrapper.vm.enemyLanguages.amount = 0;
+    wrapper.vm.favoredTerrains.amount = 0;
+    wrapper.vm.dragonAncestors.amount = 0;
+    wrapper.vm.hitPoints.amount = 0;
+    wrapper.vm.stats.amount = 0;
+    wrapper.vm.skills.amount = 0;
+    wrapper.vm.expertises.amount = 0;
+    wrapper.vm.checkIsValid();
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper.vm.lands.amount).toBe(0);
+    expect(wrapper.vm.fightingStyles.amount).toBe(0);
+    expect(wrapper.vm.favoredEnemies.amount).toBe(0);
+    expect(wrapper.vm.enemyLanguages.amount).toBe(0);
+    expect(wrapper.vm.favoredTerrains.amount).toBe(0);
+    expect(wrapper.vm.dragonAncestors.amount).toBe(0);
+    expect(wrapper.vm.hitPoints.amount).toBe(0);
+    expect(wrapper.vm.stats.amount).toBe(0);
+    expect(wrapper.vm.skills.amount).toBe(0);
+    expect(wrapper.vm.expertises.amount).toBe(0);
+    expect(wrapper.vm.spellModifiers.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.cantrips.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.level1Spells.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.tools.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.armors.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.weapons.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.equipment.choices[0].amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.equipment.choices[1].amount).toBeGreaterThan(0);
+    expect(
+      wrapper.emitted("allBonusesSelected")[
+        wrapper.emitted("allBonusesSelected").length - 1
+      ]
+    ).toEqual([false]);
+
+    wrapper.vm.lands.amount = 0;
+    wrapper.vm.fightingStyles.amount = 0;
+    wrapper.vm.favoredEnemies.amount = 0;
+    wrapper.vm.enemyLanguages.amount = 0;
+    wrapper.vm.favoredTerrains.amount = 0;
+    wrapper.vm.dragonAncestors.amount = 0;
+    wrapper.vm.hitPoints.amount = 0;
+    wrapper.vm.stats.amount = 0;
+    wrapper.vm.skills.amount = 0;
+    wrapper.vm.expertises.amount = 0;
+    wrapper.vm.spellModifiers.amount = 0;
+    wrapper.vm.checkIsValid();
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper.vm.lands.amount).toBe(0);
+    expect(wrapper.vm.fightingStyles.amount).toBe(0);
+    expect(wrapper.vm.favoredEnemies.amount).toBe(0);
+    expect(wrapper.vm.enemyLanguages.amount).toBe(0);
+    expect(wrapper.vm.favoredTerrains.amount).toBe(0);
+    expect(wrapper.vm.dragonAncestors.amount).toBe(0);
+    expect(wrapper.vm.hitPoints.amount).toBe(0);
+    expect(wrapper.vm.stats.amount).toBe(0);
+    expect(wrapper.vm.skills.amount).toBe(0);
+    expect(wrapper.vm.expertises.amount).toBe(0);
+    expect(wrapper.vm.spellModifiers.amount).toBe(0);
+    expect(wrapper.vm.bonuses.cantrips.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.level1Spells.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.tools.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.armors.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.weapons.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.equipment.choices[0].amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.equipment.choices[1].amount).toBeGreaterThan(0);
+    expect(
+      wrapper.emitted("allBonusesSelected")[
+        wrapper.emitted("allBonusesSelected").length - 1
+      ]
+    ).toEqual([false]);
+
+    wrapper.vm.lands.amount = 0;
+    wrapper.vm.fightingStyles.amount = 0;
+    wrapper.vm.favoredEnemies.amount = 0;
+    wrapper.vm.enemyLanguages.amount = 0;
+    wrapper.vm.favoredTerrains.amount = 0;
+    wrapper.vm.dragonAncestors.amount = 0;
+    wrapper.vm.hitPoints.amount = 0;
+    wrapper.vm.stats.amount = 0;
+    wrapper.vm.skills.amount = 0;
+    wrapper.vm.expertises.amount = 0;
+    wrapper.vm.spellModifiers.amount = 0;
+    wrapper.vm.bonuses.cantrips.amount = 0;
+    wrapper.vm.checkIsValid();
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper.vm.lands.amount).toBe(0);
+    expect(wrapper.vm.fightingStyles.amount).toBe(0);
+    expect(wrapper.vm.favoredEnemies.amount).toBe(0);
+    expect(wrapper.vm.enemyLanguages.amount).toBe(0);
+    expect(wrapper.vm.favoredTerrains.amount).toBe(0);
+    expect(wrapper.vm.dragonAncestors.amount).toBe(0);
+    expect(wrapper.vm.hitPoints.amount).toBe(0);
+    expect(wrapper.vm.stats.amount).toBe(0);
+    expect(wrapper.vm.skills.amount).toBe(0);
+    expect(wrapper.vm.expertises.amount).toBe(0);
+    expect(wrapper.vm.spellModifiers.amount).toBe(0);
+    expect(wrapper.vm.bonuses.cantrips.amount).toBe(0);
+    expect(wrapper.vm.bonuses.level1Spells.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.tools.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.armors.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.weapons.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.equipment.choices[0].amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.equipment.choices[1].amount).toBeGreaterThan(0);
+    expect(
+      wrapper.emitted("allBonusesSelected")[
+        wrapper.emitted("allBonusesSelected").length - 1
+      ]
+    ).toEqual([false]);
+
+    wrapper.vm.lands.amount = 0;
+    wrapper.vm.fightingStyles.amount = 0;
+    wrapper.vm.favoredEnemies.amount = 0;
+    wrapper.vm.enemyLanguages.amount = 0;
+    wrapper.vm.favoredTerrains.amount = 0;
+    wrapper.vm.dragonAncestors.amount = 0;
+    wrapper.vm.hitPoints.amount = 0;
+    wrapper.vm.stats.amount = 0;
+    wrapper.vm.skills.amount = 0;
+    wrapper.vm.expertises.amount = 0;
+    wrapper.vm.spellModifiers.amount = 0;
+    wrapper.vm.bonuses.cantrips.amount = 0;
+    wrapper.vm.bonuses.level1Spells.amount = 0;
+    wrapper.vm.checkIsValid();
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper.vm.lands.amount).toBe(0);
+    expect(wrapper.vm.fightingStyles.amount).toBe(0);
+    expect(wrapper.vm.favoredEnemies.amount).toBe(0);
+    expect(wrapper.vm.enemyLanguages.amount).toBe(0);
+    expect(wrapper.vm.favoredTerrains.amount).toBe(0);
+    expect(wrapper.vm.dragonAncestors.amount).toBe(0);
+    expect(wrapper.vm.hitPoints.amount).toBe(0);
+    expect(wrapper.vm.stats.amount).toBe(0);
+    expect(wrapper.vm.skills.amount).toBe(0);
+    expect(wrapper.vm.expertises.amount).toBe(0);
+    expect(wrapper.vm.spellModifiers.amount).toBe(0);
+    expect(wrapper.vm.bonuses.cantrips.amount).toBe(0);
+    expect(wrapper.vm.bonuses.level1Spells.amount).toBe(0);
+    expect(wrapper.vm.bonuses.tools.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.armors.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.weapons.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.equipment.choices[0].amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.equipment.choices[1].amount).toBeGreaterThan(0);
+    expect(
+      wrapper.emitted("allBonusesSelected")[
+        wrapper.emitted("allBonusesSelected").length - 1
+      ]
+    ).toEqual([false]);
+
+    wrapper.vm.lands.amount = 0;
+    wrapper.vm.fightingStyles.amount = 0;
+    wrapper.vm.favoredEnemies.amount = 0;
+    wrapper.vm.enemyLanguages.amount = 0;
+    wrapper.vm.favoredTerrains.amount = 0;
+    wrapper.vm.dragonAncestors.amount = 0;
+    wrapper.vm.hitPoints.amount = 0;
+    wrapper.vm.stats.amount = 0;
+    wrapper.vm.skills.amount = 0;
+    wrapper.vm.expertises.amount = 0;
+    wrapper.vm.spellModifiers.amount = 0;
+    wrapper.vm.bonuses.cantrips.amount = 0;
+    wrapper.vm.bonuses.level1Spells.amount = 0;
+    wrapper.vm.bonuses.tools.amount = 0;
+    wrapper.vm.checkIsValid();
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper.vm.lands.amount).toBe(0);
+    expect(wrapper.vm.fightingStyles.amount).toBe(0);
+    expect(wrapper.vm.favoredEnemies.amount).toBe(0);
+    expect(wrapper.vm.enemyLanguages.amount).toBe(0);
+    expect(wrapper.vm.favoredTerrains.amount).toBe(0);
+    expect(wrapper.vm.dragonAncestors.amount).toBe(0);
+    expect(wrapper.vm.hitPoints.amount).toBe(0);
+    expect(wrapper.vm.stats.amount).toBe(0);
+    expect(wrapper.vm.skills.amount).toBe(0);
+    expect(wrapper.vm.expertises.amount).toBe(0);
+    expect(wrapper.vm.spellModifiers.amount).toBe(0);
+    expect(wrapper.vm.bonuses.cantrips.amount).toBe(0);
+    expect(wrapper.vm.bonuses.level1Spells.amount).toBe(0);
+    expect(wrapper.vm.bonuses.tools.amount).toBe(0);
+    expect(wrapper.vm.armors.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.weapons.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.equipment.choices[0].amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.equipment.choices[1].amount).toBeGreaterThan(0);
+    expect(
+      wrapper.emitted("allBonusesSelected")[
+        wrapper.emitted("allBonusesSelected").length - 1
+      ]
+    ).toEqual([false]);
+
+    wrapper.vm.lands.amount = 0;
+    wrapper.vm.fightingStyles.amount = 0;
+    wrapper.vm.favoredEnemies.amount = 0;
+    wrapper.vm.enemyLanguages.amount = 0;
+    wrapper.vm.favoredTerrains.amount = 0;
+    wrapper.vm.dragonAncestors.amount = 0;
+    wrapper.vm.hitPoints.amount = 0;
+    wrapper.vm.stats.amount = 0;
+    wrapper.vm.skills.amount = 0;
+    wrapper.vm.expertises.amount = 0;
+    wrapper.vm.spellModifiers.amount = 0;
+    wrapper.vm.bonuses.cantrips.amount = 0;
+    wrapper.vm.bonuses.level1Spells.amount = 0;
+    wrapper.vm.bonuses.tools.amount = 0;
+    wrapper.vm.armors.amount = 0;
+    wrapper.vm.checkIsValid();
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper.vm.lands.amount).toBe(0);
+    expect(wrapper.vm.fightingStyles.amount).toBe(0);
+    expect(wrapper.vm.favoredEnemies.amount).toBe(0);
+    expect(wrapper.vm.enemyLanguages.amount).toBe(0);
+    expect(wrapper.vm.favoredTerrains.amount).toBe(0);
+    expect(wrapper.vm.dragonAncestors.amount).toBe(0);
+    expect(wrapper.vm.hitPoints.amount).toBe(0);
+    expect(wrapper.vm.stats.amount).toBe(0);
+    expect(wrapper.vm.skills.amount).toBe(0);
+    expect(wrapper.vm.expertises.amount).toBe(0);
+    expect(wrapper.vm.spellModifiers.amount).toBe(0);
+    expect(wrapper.vm.bonuses.cantrips.amount).toBe(0);
+    expect(wrapper.vm.bonuses.level1Spells.amount).toBe(0);
+    expect(wrapper.vm.bonuses.tools.amount).toBe(0);
+    expect(wrapper.vm.armors.amount).toBe(0);
+    expect(wrapper.vm.weapons.amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.equipment.choices[0].amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.equipment.choices[1].amount).toBeGreaterThan(0);
+    expect(
+      wrapper.emitted("allBonusesSelected")[
+        wrapper.emitted("allBonusesSelected").length - 1
+      ]
+    ).toEqual([false]);
+
+    wrapper.vm.lands.amount = 0;
+    wrapper.vm.fightingStyles.amount = 0;
+    wrapper.vm.favoredEnemies.amount = 0;
+    wrapper.vm.enemyLanguages.amount = 0;
+    wrapper.vm.favoredTerrains.amount = 0;
+    wrapper.vm.dragonAncestors.amount = 0;
+    wrapper.vm.hitPoints.amount = 0;
+    wrapper.vm.stats.amount = 0;
+    wrapper.vm.skills.amount = 0;
+    wrapper.vm.expertises.amount = 0;
+    wrapper.vm.spellModifiers.amount = 0;
+    wrapper.vm.bonuses.cantrips.amount = 0;
+    wrapper.vm.bonuses.level1Spells.amount = 0;
+    wrapper.vm.bonuses.tools.amount = 0;
+    wrapper.vm.armors.amount = 0;
+    wrapper.vm.weapons.amount = 0;
+    wrapper.vm.checkIsValid();
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper.vm.lands.amount).toBe(0);
+    expect(wrapper.vm.fightingStyles.amount).toBe(0);
+    expect(wrapper.vm.favoredEnemies.amount).toBe(0);
+    expect(wrapper.vm.enemyLanguages.amount).toBe(0);
+    expect(wrapper.vm.favoredTerrains.amount).toBe(0);
+    expect(wrapper.vm.dragonAncestors.amount).toBe(0);
+    expect(wrapper.vm.hitPoints.amount).toBe(0);
+    expect(wrapper.vm.stats.amount).toBe(0);
+    expect(wrapper.vm.skills.amount).toBe(0);
+    expect(wrapper.vm.expertises.amount).toBe(0);
+    expect(wrapper.vm.spellModifiers.amount).toBe(0);
+    expect(wrapper.vm.bonuses.cantrips.amount).toBe(0);
+    expect(wrapper.vm.bonuses.level1Spells.amount).toBe(0);
+    expect(wrapper.vm.bonuses.tools.amount).toBe(0);
+    expect(wrapper.vm.armors.amount).toBe(0);
+    expect(wrapper.vm.weapons.amount).toBe(0);
+    expect(wrapper.vm.bonuses.equipment.choices[0].amount).toBeGreaterThan(0);
+    expect(wrapper.vm.bonuses.equipment.choices[1].amount).toBeGreaterThan(0);
+    expect(
+      wrapper.emitted("allBonusesSelected")[
+        wrapper.emitted("allBonusesSelected").length - 1
+      ]
+    ).toEqual([false]);
+
+    wrapper.vm.lands.amount = 0;
+    wrapper.vm.fightingStyles.amount = 0;
+    wrapper.vm.favoredEnemies.amount = 0;
+    wrapper.vm.enemyLanguages.amount = 0;
+    wrapper.vm.favoredTerrains.amount = 0;
+    wrapper.vm.dragonAncestors.amount = 0;
+    wrapper.vm.hitPoints.amount = 0;
+    wrapper.vm.stats.amount = 0;
+    wrapper.vm.skills.amount = 0;
+    wrapper.vm.expertises.amount = 0;
+    wrapper.vm.spellModifiers.amount = 0;
+    wrapper.vm.bonuses.cantrips.amount = 0;
+    wrapper.vm.bonuses.level1Spells.amount = 0;
+    wrapper.vm.bonuses.tools.amount = 0;
+    wrapper.vm.armors.amount = 0;
+    wrapper.vm.weapons.amount = 0;
+    wrapper.vm.bonuses.equipment.choices[0].amount = 0;
+    wrapper.vm.checkIsValid();
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper.vm.lands.amount).toBe(0);
+    expect(wrapper.vm.fightingStyles.amount).toBe(0);
+    expect(wrapper.vm.favoredEnemies.amount).toBe(0);
+    expect(wrapper.vm.enemyLanguages.amount).toBe(0);
+    expect(wrapper.vm.favoredTerrains.amount).toBe(0);
+    expect(wrapper.vm.dragonAncestors.amount).toBe(0);
+    expect(wrapper.vm.hitPoints.amount).toBe(0);
+    expect(wrapper.vm.stats.amount).toBe(0);
+    expect(wrapper.vm.skills.amount).toBe(0);
+    expect(wrapper.vm.expertises.amount).toBe(0);
+    expect(wrapper.vm.spellModifiers.amount).toBe(0);
+    expect(wrapper.vm.bonuses.cantrips.amount).toBe(0);
+    expect(wrapper.vm.bonuses.level1Spells.amount).toBe(0);
+    expect(wrapper.vm.bonuses.tools.amount).toBe(0);
+    expect(wrapper.vm.armors.amount).toBe(0);
+    expect(wrapper.vm.weapons.amount).toBe(0);
+    expect(wrapper.vm.bonuses.equipment.choices[0].amount).toBe(0);
+    expect(wrapper.vm.bonuses.equipment.choices[1].amount).toBeGreaterThan(0);
+    expect(
+      wrapper.emitted("allBonusesSelected")[
+        wrapper.emitted("allBonusesSelected").length - 1
+      ]
+    ).toEqual([false]);
+
+    wrapper.vm.lands.amount = 0;
+    wrapper.vm.fightingStyles.amount = 0;
+    wrapper.vm.favoredEnemies.amount = 0;
+    wrapper.vm.enemyLanguages.amount = 0;
+    wrapper.vm.favoredTerrains.amount = 0;
+    wrapper.vm.dragonAncestors.amount = 0;
+    wrapper.vm.hitPoints.amount = 0;
+    wrapper.vm.stats.amount = 0;
+    wrapper.vm.skills.amount = 0;
+    wrapper.vm.expertises.amount = 0;
+    wrapper.vm.spellModifiers.amount = 0;
+    wrapper.vm.bonuses.cantrips.amount = 0;
+    wrapper.vm.bonuses.level1Spells.amount = 0;
+    wrapper.vm.bonuses.tools.amount = 0;
+    wrapper.vm.armors.amount = 0;
+    wrapper.vm.weapons.amount = 0;
+    wrapper.vm.bonuses.equipment.choices[0].amount = 0;
+    wrapper.vm.bonuses.equipment.choices[1].amount = 0;
+    wrapper.vm.checkIsValid();
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper.vm.lands.amount).toBe(0);
+    expect(wrapper.vm.fightingStyles.amount).toBe(0);
+    expect(wrapper.vm.favoredEnemies.amount).toBe(0);
+    expect(wrapper.vm.enemyLanguages.amount).toBe(0);
+    expect(wrapper.vm.favoredTerrains.amount).toBe(0);
+    expect(wrapper.vm.dragonAncestors.amount).toBe(0);
+    expect(wrapper.vm.hitPoints.amount).toBe(0);
+    expect(wrapper.vm.stats.amount).toBe(0);
+    expect(wrapper.vm.skills.amount).toBe(0);
+    expect(wrapper.vm.expertises.amount).toBe(0);
+    expect(wrapper.vm.spellModifiers.amount).toBe(0);
+    expect(wrapper.vm.bonuses.cantrips.amount).toBe(0);
+    expect(wrapper.vm.bonuses.level1Spells.amount).toBe(0);
+    expect(wrapper.vm.bonuses.tools.amount).toBe(0);
+    expect(wrapper.vm.armors.amount).toBe(0);
+    expect(wrapper.vm.weapons.amount).toBe(0);
+    expect(wrapper.vm.bonuses.equipment.choices[0].amount).toBe(0);
+    expect(wrapper.vm.bonuses.equipment.choices[1].amount).toBe(0);
+    expect(
+      wrapper.emitted("allBonusesSelected")[
+        wrapper.emitted("allBonusesSelected").length - 1
+      ]
+    ).toEqual([true]);
+  });
+
+  it("Classes - Disable Bonus Buttons", async () => {
+    wrapper.setProps({
+      classData: {
+        id: "test",
+        classFeatures: {
+          availableSpells: {
+            cantrips: ["acid-splash", "chill-touch"],
+            level1Spells: ["burning-hands", "charm-person"],
+          },
+        },
+        bonuses: {
+          lands: {
+            choices: [1, 2],
+            amount: 1,
+            selected: [],
+          },
+          fightingStyles: {
+            choices: [1, 2],
+            amount: 1,
+            selected: [],
+          },
+          favoredEnemies: {
+            choices: ["beasts", "test"],
+            amount: 1,
+            selected: [],
+          },
+          enemyLanguages: {
+            choices: [1, 2],
+            amount: 1,
+            selected: [],
+          },
+          favoredTerrains: {
+            choices: [1, 2],
+            amount: 1,
+            selected: [],
+          },
+          dragonAncestors: {
+            choices: [1, 2],
+            amount: 1,
+            selected: [],
+          },
+          hitPoints: {
+            choices: [1, 2],
+            amount: 1,
+            selected: [],
+          },
+          stats: {
+            choices: [1, 2],
+            amount: 1,
+            selected: [],
+          },
+          skills: {
+            choices: ["acrobatics", 2],
+            amount: 1,
+            selected: [],
+          },
+          expertises: {
+            choices: ["acrobatics", "test"],
+            amount: 1,
+            selected: [],
+          },
+          spellModifiers: {
+            choices: [1, 2],
+            amount: 1,
+            selected: [],
+          },
+          cantrips: {
+            amount: 1,
+            selected: [],
+          },
+          level1Spells: {
+            amount: 1,
+            selected: [],
+          },
+          tools: {
+            choices: [1, 2],
+            amount: 1,
+            selected: [],
+          },
+          armors: {
+            choices: [1, 2],
+            amount: 1,
+            selected: [],
+          },
+          weapons: {
+            choices: [1, 2],
+            amount: 1,
+            selected: [],
+          },
+          equipment: {
+            choices: [
+              {
+                choices: [[1, 2]],
+                amount: 1,
+                selected: [],
+              },
+              {
+                choices: [[1, 2]],
+                amount: 1,
+                selected: [],
+              },
+            ],
+          },
+        },
+      },
+    });
+    await wrapper.vm.$nextTick();
+    wrapper.vm.checkIsValid();
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper.find("#land-bonus-0").attributes("disabled")).toBeFalsy();
+    expect(wrapper.find("#land-bonus-1").attributes("disabled")).toBeFalsy();
+    expect(
+      wrapper.find("#fighting-style-bonus-0").attributes("disabled")
+    ).toBeFalsy();
+    expect(
+      wrapper.find("#fighting-style-bonus-1").attributes("disabled")
+    ).toBeFalsy();
+    expect(
+      wrapper.find("#favored-enemy-bonus-0").attributes("disabled")
+    ).toBeFalsy();
+    expect(
+      wrapper.find("#favored-enemy-bonus-1").attributes("disabled")
+    ).toBeFalsy();
+    expect(
+      wrapper.find("#enemy-languages-bonus-0").attributes("disabled")
+    ).toBeTruthy();
+    expect(
+      wrapper.find("#enemy-languages-bonus-1").attributes("disabled")
+    ).toBeTruthy();
+    expect(
+      wrapper.find("#favored-terrain-bonus-0").attributes("disabled")
+    ).toBeFalsy();
+    expect(
+      wrapper.find("#favored-terrain-bonus-1").attributes("disabled")
+    ).toBeFalsy();
+    expect(
+      wrapper.find("#hit-point-bonus-0").attributes("disabled")
+    ).toBeFalsy();
+    expect(
+      wrapper.find("#hit-point-bonus-1").attributes("disabled")
+    ).toBeFalsy();
+    expect(wrapper.find("#stat-bonus-0").attributes("disabled")).toBeFalsy();
+    expect(wrapper.find("#stat-bonus-1").attributes("disabled")).toBeFalsy();
+    expect(wrapper.find("#skill-bonus-0").attributes("disabled")).toBeFalsy();
+    expect(wrapper.find("#skill-bonus-1").attributes("disabled")).toBeFalsy();
+    expect(
+      wrapper.find("#expertise-bonus-0").attributes("disabled")
+    ).toBeFalsy();
+    expect(
+      wrapper.find("#expertise-bonus-1").attributes("disabled")
+    ).toBeTruthy();
+    expect(
+      wrapper.find("#spell-modifier-bonus-0").attributes("disabled")
+    ).toBeFalsy();
+    expect(
+      wrapper.find("#spell-modifier-bonus-1").attributes("disabled")
+    ).toBeFalsy();
+    expect(wrapper.find("#cantrip-bonus-0").attributes("disabled")).toBeFalsy();
+    expect(wrapper.find("#cantrip-bonus-1").attributes("disabled")).toBeFalsy();
+    expect(
+      wrapper.find("#level-1-spell-bonus-0").attributes("disabled")
+    ).toBeFalsy();
+    expect(
+      wrapper.find("#level-1-spell-bonus-1").attributes("disabled")
+    ).toBeFalsy();
+    expect(wrapper.find("#tool-bonus-0").attributes("disabled")).toBeFalsy();
+    expect(wrapper.find("#tool-bonus-1").attributes("disabled")).toBeFalsy();
+    expect(wrapper.find("#armor-bonus-0").attributes("disabled")).toBeFalsy();
+    expect(wrapper.find("#armor-bonus-1").attributes("disabled")).toBeFalsy();
+    expect(wrapper.find("#weapon-bonus-0").attributes("disabled")).toBeFalsy();
+    expect(wrapper.find("#weapon-bonus-1").attributes("disabled")).toBeFalsy();
+    expect(
+      wrapper.find("#equipment-bonus-0").attributes("disabled")
+    ).toBeFalsy();
+    expect(
+      wrapper.find("#equipment-bonus-1").attributes("disabled")
+    ).toBeFalsy();
+
+    wrapper.find("#land-bonus-0").trigger("click");
+    await wrapper.vm.$nextTick();
+    wrapper.find("#fighting-style-bonus-0").trigger("click");
+    await wrapper.vm.$nextTick();
+    wrapper.find("#favored-enemy-bonus-0").trigger("click");
+    await wrapper.vm.$nextTick();
+    wrapper.find("#favored-terrain-bonus-0").trigger("click");
+    await wrapper.vm.$nextTick();
+    wrapper.find("#hit-point-bonus-0").trigger("click");
+    await wrapper.vm.$nextTick();
+    wrapper.find("#stat-bonus-0").trigger("click");
+    await wrapper.vm.$nextTick();
+    wrapper.find("#skill-bonus-0").trigger("click");
+    await wrapper.vm.$nextTick();
+    wrapper.find("#expertise-bonus-0").trigger("click");
+    await wrapper.vm.$nextTick();
+    wrapper.find("#spell-modifier-bonus-0").trigger("click");
+    await wrapper.vm.$nextTick();
+    wrapper.find("#cantrip-bonus-0").trigger("click");
+    await wrapper.vm.$nextTick();
+    wrapper.find("#learn-spell-button").trigger("click");
+    await wrapper.vm.$nextTick();
+    wrapper.find("#level-1-spell-bonus-0").trigger("click");
+    await wrapper.vm.$nextTick();
+    wrapper.find("#learn-spell-button").trigger("click");
+    await wrapper.vm.$nextTick();
+    wrapper.find("#tool-bonus-0").trigger("click");
+    await wrapper.vm.$nextTick();
+    wrapper.find("#armor-bonus-0").trigger("click");
+    await wrapper.vm.$nextTick();
+    wrapper.find("#weapon-bonus-0").trigger("click");
+    await wrapper.vm.$nextTick();
+    wrapper.find("#equipment-bonus-0").trigger("click");
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper.find("#land-bonus-0").attributes("disabled")).toBeFalsy();
+    expect(wrapper.find("#land-bonus-1").attributes("disabled")).toBeTruthy();
+    expect(
+      wrapper.find("#fighting-style-bonus-0").attributes("disabled")
+    ).toBeFalsy();
+    expect(
+      wrapper.find("#fighting-style-bonus-1").attributes("disabled")
+    ).toBeTruthy();
+    expect(
+      wrapper.find("#favored-enemy-bonus-0").attributes("disabled")
+    ).toBeFalsy();
+    expect(
+      wrapper.find("#favored-enemy-bonus-1").attributes("disabled")
+    ).toBeTruthy();
+    expect(
+      wrapper.find("#enemy-languages-bonus-0").attributes("disabled")
+    ).toBeTruthy();
+    expect(
+      wrapper.find("#enemy-languages-bonus-1").attributes("disabled")
+    ).toBeTruthy();
+    expect(
+      wrapper.find("#favored-terrain-bonus-0").attributes("disabled")
+    ).toBeFalsy();
+    expect(
+      wrapper.find("#favored-terrain-bonus-1").attributes("disabled")
+    ).toBeTruthy();
+    expect(
+      wrapper.find("#hit-point-bonus-0").attributes("disabled")
+    ).toBeFalsy();
+    expect(
+      wrapper.find("#hit-point-bonus-1").attributes("disabled")
+    ).toBeTruthy();
+    expect(wrapper.find("#stat-bonus-0").attributes("disabled")).toBeFalsy();
+    expect(wrapper.find("#stat-bonus-1").attributes("disabled")).toBeTruthy();
+    expect(wrapper.find("#skill-bonus-0").attributes("disabled")).toBeFalsy();
+    expect(wrapper.find("#skill-bonus-1").attributes("disabled")).toBeTruthy();
+    expect(
+      wrapper.find("#expertise-bonus-0").attributes("disabled")
+    ).toBeFalsy();
+    expect(
+      wrapper.find("#expertise-bonus-1").attributes("disabled")
+    ).toBeTruthy();
+    expect(
+      wrapper.find("#spell-modifier-bonus-0").attributes("disabled")
+    ).toBeFalsy();
+    expect(
+      wrapper.find("#spell-modifier-bonus-1").attributes("disabled")
+    ).toBeTruthy();
+    expect(wrapper.find("#cantrip-bonus-0").attributes("disabled")).toBeFalsy();
+    expect(
+      wrapper.find("#cantrip-bonus-1").attributes("disabled")
+    ).toBeTruthy();
+    expect(
+      wrapper.find("#level-1-spell-bonus-0").attributes("disabled")
+    ).toBeFalsy();
+    expect(
+      wrapper.find("#level-1-spell-bonus-1").attributes("disabled")
+    ).toBeTruthy();
+    expect(wrapper.find("#tool-bonus-0").attributes("disabled")).toBeFalsy();
+    expect(wrapper.find("#tool-bonus-1").attributes("disabled")).toBeTruthy();
+    expect(wrapper.find("#armor-bonus-0").attributes("disabled")).toBeFalsy();
+    expect(wrapper.find("#armor-bonus-1").attributes("disabled")).toBeTruthy();
+    expect(wrapper.find("#weapon-bonus-0").attributes("disabled")).toBeFalsy();
+    expect(wrapper.find("#weapon-bonus-1").attributes("disabled")).toBeTruthy();
+    expect(
+      wrapper.find("#equipment-bonus-0").attributes("disabled")
+    ).toBeFalsy();
+    expect(
+      wrapper.find("#equipment-bonus-1").attributes("disabled")
+    ).toBeTruthy();
+  });
+
+  // TODO: Write favored enemy languages test
+
+  // TODO: Write expertises test
+});

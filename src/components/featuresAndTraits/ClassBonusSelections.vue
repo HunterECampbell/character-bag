@@ -755,7 +755,7 @@
                 displayedSpellData
               )
             "
-            id="learn-cantrip-button"
+            id="learn-spell-button"
             class="primary-button"
             :title="$t('spell_library.buttons.titles.learn_spell')"
             @click="updateSpellSelections(displayedSpellData.type)"
@@ -764,7 +764,7 @@
           </button>
           <button
             v-else
-            id="unlearn-cantrip-button"
+            id="unlearn-spell-button"
             class="red-button"
             :title="$t('spell_library.buttons.titles.forget_spell')"
             @click="updateSpellSelections(displayedSpellData.type)"
@@ -1189,18 +1189,20 @@ export default {
   },
   computed: {
     armors() {
-      return this.bonuses.armors ?? [];
+      return this.bonuses?.armors ?? [];
     },
     bonuses() {
-      return this.classData.bonuses;
+      return this.classData?.bonuses;
     },
     cantrips() {
       let allowedCantrips = [];
       let filteredCantrips = {};
 
-      if (this.classData.classFeatures?.availableSpells?.cantrips.length > 0) {
+      if (
+        this.classData?.classFeatures?.availableSpells?.cantrips?.length > 0
+      ) {
         cantripsJSON.forEach((cantrip) => {
-          this.classData.classFeatures?.availableSpells.cantrips.forEach(
+          this.classData?.classFeatures?.availableSpells?.cantrips.forEach(
             (choice) => {
               if (choice === cantrip.id) {
                 cantrip.type = "cantrips";
@@ -1220,12 +1222,12 @@ export default {
       return filteredCantrips;
     },
     dragonAncestors() {
-      return this.bonuses.dragonAncestors ?? [];
+      return this.bonuses?.dragonAncestors ?? [];
     },
     enemyLanguages() {
       let choices = [];
       if (this.bonuses?.enemyLanguages) {
-        if (this.bonuses.enemyLanguages?.choices?.[0] === "all") {
+        if (this.bonuses?.enemyLanguages?.choices?.[0] === "all") {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
           this.bonuses.enemyLanguages.choices = this.availableLanguages;
         }
@@ -1234,15 +1236,15 @@ export default {
       return choices;
     },
     equipment() {
-      return this.bonuses.equipment ?? [];
+      return this.bonuses?.equipment ?? [];
     },
     expertises() {
-      return this.bonuses.expertises ?? [];
+      return this.bonuses?.expertises ?? [];
     },
     favoredEnemies() {
       let choices = [];
       if (this.bonuses?.favoredEnemies) {
-        if (this.bonuses.favoredEnemies?.choices?.[0] === "all") {
+        if (this.bonuses?.favoredEnemies?.choices?.[0] === "all") {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
           this.bonuses.favoredEnemies.choices = this.availableFavoredEnemies;
         }
@@ -1253,7 +1255,7 @@ export default {
     favoredTerrains() {
       let choices = [];
       if (this.bonuses?.favoredTerrains) {
-        if (this.bonuses.favoredTerrains?.choices?.[0] === "all") {
+        if (this.bonuses?.favoredTerrains?.choices?.[0] === "all") {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
           this.bonuses.favoredTerrains.choices = this.availableFavoredTerrains;
         }
@@ -1262,25 +1264,25 @@ export default {
       return choices;
     },
     fightingStyles() {
-      return this.bonuses.fightingStyles ?? [];
+      return this.bonuses?.fightingStyles ?? [];
     },
     hitPoints() {
-      return this.bonuses.hitPoints ?? [];
+      return this.bonuses?.hitPoints ?? [];
     },
     lands() {
-      return this.bonuses.lands ?? [];
+      return this.bonuses?.lands ?? [];
     },
     level1Spells() {
       let allowedLevel1Spells = [];
       let filteredLevel1Spells = {};
 
       if (
-        this.classData.classFeatures?.availableSpells?.level1Spells.length >
+        this.classData?.classFeatures?.availableSpells?.level1Spells?.length >
           0 &&
-        this.classData.bonuses.level1Spells
+        this.classData?.bonuses?.level1Spells
       ) {
         level1JSON.forEach((level1Spell) => {
-          this.classData.classFeatures?.availableSpells.level1Spells.forEach(
+          this.classData?.classFeatures?.availableSpells?.level1Spells.forEach(
             (choice) => {
               if (choice === level1Spell.id) {
                 level1Spell.type = "level1Spells";
@@ -1302,7 +1304,7 @@ export default {
     skills() {
       let choices = [];
       if (this.bonuses?.skills) {
-        if (this.bonuses.skills?.choices?.[0] === "all") {
+        if (this.bonuses?.skills?.choices?.[0] === "all") {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
           this.bonuses.skills.choices = this.availableSkills;
         }
@@ -1313,7 +1315,7 @@ export default {
     spellModifiers() {
       let choices = [];
       if (this.bonuses?.spellModifiers) {
-        if (this.bonuses.spellModifiers?.choices?.[0] === "all") {
+        if (this.bonuses?.spellModifiers?.choices?.[0] === "all") {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
           this.bonuses.spellModifiers.choices = this.availableStats;
         }
@@ -1324,7 +1326,7 @@ export default {
     stats() {
       let choices = [];
       if (this.bonuses?.stats) {
-        if (this.bonuses.stats?.choices?.[0] === "all") {
+        if (this.bonuses?.stats?.choices?.[0] === "all") {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
           this.bonuses.stats.choices = this.availableStats;
         }
@@ -1334,8 +1336,8 @@ export default {
     },
     tools() {
       let choices = [];
-      if (this.bonuses?.tools?.choices.length > 0) {
-        this.bonuses.tools.choices.forEach((choice) => {
+      if (this.bonuses?.tools?.choices?.length > 0) {
+        this.bonuses?.tools?.choices?.forEach((choice) => {
           if (choice === "musical_instruments")
             choices.push(this.availableMusicalInstruments);
           else choices.push(choice);
@@ -1347,7 +1349,7 @@ export default {
       return choices;
     },
     weapons() {
-      return this.bonuses.weapons ?? [];
+      return this.bonuses?.weapons ?? [];
     },
   },
   created() {
@@ -1377,91 +1379,91 @@ export default {
       let weaponsAreValid = false;
       let equipmentSelectionsAreValid = true;
 
-      if (this.lands && Object.entries(this.lands).length > 0) {
+      if (this.lands && Object.entries(this.lands)?.length > 0) {
         if (this.lands.amount === 0) landsAreValid = true;
       } else landsAreValid = true;
 
       if (
         this.fightingStyles &&
-        Object.entries(this.fightingStyles).length > 0
+        Object.entries(this.fightingStyles)?.length > 0
       ) {
         if (this.fightingStyles.amount === 0) fightingStylesAreValid = true;
       } else fightingStylesAreValid = true;
 
       if (
         this.favoredEnemies &&
-        Object.entries(this.favoredEnemies).length > 0
+        Object.entries(this.favoredEnemies)?.length > 0
       ) {
         if (this.favoredEnemies.amount === 0) favoredEnemiesAreValid = true;
       } else favoredEnemiesAreValid = true;
 
       if (
         this.enemyLanguages &&
-        Object.entries(this.enemyLanguages).length > 0
+        Object.entries(this.enemyLanguages)?.length > 0
       ) {
         if (this.enemyLanguages.amount === 0) enemyLanguagesAreValid = true;
       } else enemyLanguagesAreValid = true;
 
       if (
         this.favoredTerrains &&
-        Object.entries(this.favoredTerrains).length > 0
+        Object.entries(this.favoredTerrains)?.length > 0
       ) {
         if (this.favoredTerrains.amount === 0) favoredTerrainsAreValid = true;
       } else favoredTerrainsAreValid = true;
 
       if (
         this.dragonAncestors &&
-        Object.entries(this.dragonAncestors).length > 0
+        Object.entries(this.dragonAncestors)?.length > 0
       ) {
         if (this.dragonAncestors.amount === 0) dragonAncestorsAreValid = true;
       } else dragonAncestorsAreValid = true;
 
-      if (this.hitPoints && Object.entries(this.hitPoints).length > 0) {
+      if (this.hitPoints && Object.entries(this.hitPoints)?.length > 0) {
         if (this.hitPoints.amount === 0) hitPointsAreValid = true;
       } else hitPointsAreValid = true;
 
-      if (this.stats && Object.entries(this.stats).length > 0) {
+      if (this.stats && Object.entries(this.stats)?.length > 0) {
         if (this.stats.amount === 0) statsAreValid = true;
       } else statsAreValid = true;
 
-      if (this.skills && Object.entries(this.skills).length > 0) {
+      if (this.skills && Object.entries(this.skills)?.length > 0) {
         if (this.skills.amount === 0) skillsAreValid = true;
       } else skillsAreValid = true;
 
-      if (this.expertises && Object.entries(this.expertises).length > 0) {
+      if (this.expertises && Object.entries(this.expertises)?.length > 0) {
         if (this.expertises.amount === 0) expertisesAreValid = true;
       } else expertisesAreValid = true;
 
       if (
         this.spellModifiers &&
-        Object.entries(this.spellModifiers).length > 0
+        Object.entries(this.spellModifiers)?.length > 0
       ) {
         if (this.spellModifiers.amount === 0) spellModifiersAreValid = true;
       } else spellModifiersAreValid = true;
 
-      if (this.cantrips && Object.entries(this.cantrips).length > 0) {
+      if (this.cantrips && Object.entries(this.cantrips)?.length > 0) {
         if (this.cantrips.amount === 0) cantripsAreValid = true;
       } else cantripsAreValid = true;
 
-      if (this.level1Spells && Object.entries(this.level1Spells).length > 0) {
+      if (this.level1Spells && Object.entries(this.level1Spells)?.length > 0) {
         if (this.level1Spells.amount === 0) level1SpellsAreValid = true;
       } else level1SpellsAreValid = true;
 
-      if (this.tools && Object.entries(this.tools).length > 0) {
+      if (this.tools && Object.entries(this.tools)?.length > 0) {
         if (this.tools.amount === 0) toolsAreValid = true;
       } else toolsAreValid = true;
 
-      if (this.armors && Object.entries(this.armors).length > 0) {
+      if (this.armors && Object.entries(this.armors)?.length > 0) {
         if (this.armors.amount === 0) armorsAreValid = true;
       } else armorsAreValid = true;
 
-      if (this.weapons && Object.entries(this.weapons).length > 0) {
+      if (this.weapons && Object.entries(this.weapons)?.length > 0) {
         if (this.weapons.amount === 0) weaponsAreValid = true;
       } else weaponsAreValid = true;
 
       let equipmentListsValidity = [];
-      this.bonuses.equipment.choices.forEach((choiceGroup) => {
-        equipmentListsValidity.push(choiceGroup.amount === 0);
+      this.bonuses?.equipment?.choices.forEach((choiceGroup) => {
+        equipmentListsValidity.push(choiceGroup?.amount === 0);
       });
       equipmentListsValidity.forEach((validList) => {
         if (!validList) equipmentSelectionsAreValid = false;
@@ -1494,7 +1496,7 @@ export default {
       this.$emit("updateSpellModalIsOpen", false);
     },
     filterEnemyLanguages() {
-      if (this.bonuses?.favoredEnemies?.selected.length > 0) {
+      if (this.bonuses?.favoredEnemies?.selected?.length > 0) {
         const selectedEnemy =
           this.bonuses.favoredEnemies.selected[0].toLowerCase();
         this.allowedEnemyLanguages = this.enemyLanguagesSpoken[selectedEnemy];
@@ -1545,13 +1547,13 @@ export default {
 
       // Filter the item choices so there are no duplicates from other choices arrays
       let fullItemList = [];
-      if (itemList.length > 1) {
+      if (itemList?.length > 1) {
         itemList.forEach((itemValue) => {
           if (itemLists[itemValue]) {
             choiceGroups.forEach((group) => {
               if (!isEqual(itemValue, group)) {
                 group.forEach((item) => {
-                  if (itemLists[itemValue].includes(item))
+                  if (itemLists?.[itemValue]?.includes(item))
                     itemLists[itemValue].splice(item, 1);
                 });
               }
@@ -1564,7 +1566,7 @@ export default {
           choiceGroups.forEach((group) => {
             if (!isEqual(itemList, group)) {
               group.forEach((item) => {
-                if (itemLists[itemList].includes(item))
+                if (itemLists?.[itemList]?.includes(item))
                   itemLists[itemList].splice(item, 1);
               });
             }
@@ -1586,7 +1588,7 @@ export default {
       this.$emit("updateSpellModalIsOpen", true);
     },
     updateArmorSelections(armor) {
-      if (this.bonuses.armors.selected.includes(armor)) {
+      if (this.bonuses?.armors?.selected?.includes(armor)) {
         this.bonuses.armors.selected.splice(
           this.bonuses.armors.selected.indexOf(armor),
           1
@@ -1599,7 +1601,7 @@ export default {
       this.checkIsValid();
     },
     updateDragonAncestorSelections(dragonAncestor) {
-      if (this.bonuses.dragonAncestors.selected.includes(dragonAncestor)) {
+      if (this.bonuses?.dragonAncestors?.selected?.includes(dragonAncestor)) {
         this.bonuses.dragonAncestors.selected.splice(
           this.bonuses.dragonAncestors.selected.indexOf(dragonAncestor),
           1
@@ -1612,7 +1614,7 @@ export default {
       this.checkIsValid();
     },
     updateEnemyLanguageSelections(enemyLanguage) {
-      if (this.bonuses.enemyLanguages.selected.includes(enemyLanguage)) {
+      if (this.bonuses?.enemyLanguages?.selected?.includes(enemyLanguage)) {
         this.bonuses.enemyLanguages.selected.splice(
           this.bonuses.enemyLanguages.selected.indexOf(enemyLanguage),
           1
@@ -1626,9 +1628,9 @@ export default {
     },
     updateEquipmentSelections(choice, choicesGroupIndex) {
       if (
-        this.bonuses.equipment.choices[choicesGroupIndex].selected.includes(
-          choice
-        )
+        this.bonuses?.equipment?.choices?.[
+          choicesGroupIndex
+        ]?.selected?.includes(choice)
       ) {
         this.bonuses.equipment.choices[choicesGroupIndex].selected.splice(
           this.bonuses.equipment.choices[choicesGroupIndex].selected.indexOf(
@@ -1644,7 +1646,7 @@ export default {
       this.checkIsValid();
     },
     updateExpertiseSelections(expertise) {
-      if (this.bonuses.expertises.selected.includes(expertise)) {
+      if (this.bonuses?.expertises?.selected?.includes(expertise)) {
         this.bonuses.expertises.selected.splice(
           this.bonuses.expertises.selected.indexOf(expertise),
           1
@@ -1657,7 +1659,7 @@ export default {
       this.checkIsValid();
     },
     updateFavoredEnemySelections(favoredEnemy) {
-      if (this.bonuses.favoredEnemies.selected.includes(favoredEnemy)) {
+      if (this.bonuses?.favoredEnemies?.selected?.includes(favoredEnemy)) {
         this.bonuses.favoredEnemies.selected.splice(
           this.bonuses.favoredEnemies.selected.indexOf(favoredEnemy),
           1
@@ -1671,7 +1673,7 @@ export default {
       this.checkIsValid();
     },
     updateFavoredTerrainSelections(favoredTerrain) {
-      if (this.bonuses.favoredTerrains.selected.includes(favoredTerrain)) {
+      if (this.bonuses?.favoredTerrains?.selected?.includes(favoredTerrain)) {
         this.bonuses.favoredTerrains.selected.splice(
           this.bonuses.favoredTerrains.selected.indexOf(favoredTerrain),
           1
@@ -1684,7 +1686,7 @@ export default {
       this.checkIsValid();
     },
     updateFightingStyleSelections(fightingStyle) {
-      if (this.bonuses.fightingStyles.selected.includes(fightingStyle)) {
+      if (this.bonuses?.fightingStyles?.selected?.includes(fightingStyle)) {
         this.bonuses.fightingStyles.selected.splice(
           this.bonuses.fightingStyles.selected.indexOf(fightingStyle),
           1
@@ -1697,7 +1699,7 @@ export default {
       this.checkIsValid();
     },
     updateHitPointSelections(hitPoint) {
-      if (this.bonuses.hitPoints.selected.includes(hitPoint)) {
+      if (this.bonuses?.hitPoints?.selected?.includes(hitPoint)) {
         this.bonuses.hitPoints.selected.splice(
           this.bonuses.hitPoints.selected.indexOf(hitPoint),
           1
@@ -1710,7 +1712,7 @@ export default {
       this.checkIsValid();
     },
     updateLandSelections(land) {
-      if (this.bonuses.lands.selected.includes(land)) {
+      if (this.bonuses?.lands?.selected?.includes(land)) {
         this.bonuses.lands.selected.splice(
           this.bonuses.lands.selected.indexOf(land),
           1
@@ -1723,7 +1725,7 @@ export default {
       this.checkIsValid();
     },
     updateSpellModifierSelections(spellModifier) {
-      if (this.bonuses.spellModifiers.selected.includes(spellModifier)) {
+      if (this.bonuses?.spellModifiers?.selected?.includes(spellModifier)) {
         this.bonuses.spellModifiers.selected.splice(
           this.bonuses.spellModifiers.selected.indexOf(spellModifier),
           1
@@ -1736,7 +1738,7 @@ export default {
       this.checkIsValid();
     },
     updateStatSelections(stat) {
-      if (this.bonuses.stats.selected.includes(stat)) {
+      if (this.bonuses?.stats?.selected?.includes(stat)) {
         this.bonuses.stats.selected.splice(
           this.bonuses.stats.selected.indexOf(stat),
           1
@@ -1749,14 +1751,14 @@ export default {
       this.checkIsValid();
     },
     updateSkillSelections(skill) {
-      if (this.bonuses.skills.selected.includes(skill)) {
+      if (this.bonuses?.skills?.selected?.includes(skill)) {
         this.bonuses.skills.selected.splice(
           this.bonuses.skills.selected.indexOf(skill),
           1
         );
         this.bonuses.skills.amount++;
 
-        if (this.bonuses.expertises?.selected.includes(skill)) {
+        if (this.bonuses?.expertises?.selected?.includes(skill)) {
           this.bonuses.expertises.selected.splice(
             this.bonuses.expertises.selected.indexOf(skill),
             1
@@ -1770,7 +1772,7 @@ export default {
       this.checkIsValid();
     },
     updateSpellSelections(type) {
-      if (this.bonuses[type].selected.includes(this.displayedSpellData)) {
+      if (this.bonuses?.[type]?.selected?.includes(this.displayedSpellData)) {
         this.bonuses[type].selected.splice(
           this.bonuses[type].selected.indexOf(this.displayedSpellData),
           1
@@ -1785,7 +1787,7 @@ export default {
       this.checkIsValid();
     },
     updateToolSelections(tool) {
-      if (this.bonuses.tools.selected.includes(tool)) {
+      if (this.bonuses?.tools?.selected?.includes(tool)) {
         this.bonuses.tools.selected.splice(
           this.bonuses.tools.selected.indexOf(tool),
           1
@@ -1798,7 +1800,7 @@ export default {
       this.checkIsValid();
     },
     updateWeaponSelections(weapon) {
-      if (this.bonuses.weapons.selected.includes(weapon)) {
+      if (this.bonuses?.weapons?.selected?.includes(weapon)) {
         this.bonuses.weapons.selected.splice(
           this.bonuses.weapons.selected.indexOf(weapon),
           1
