@@ -2450,5 +2450,883 @@ describe("Class Bonus Selections Component", () => {
     }, 5000);
   });
 
-  // TODO: Write expertises test
+  it("Expertises - Acrobatics", async () => {
+    wrapper.setProps({
+      classData: {
+        id: "test",
+        bonuses: {
+          skills: {
+            choices: [
+              "skills.acrobatics",
+              "skills.athletics",
+              "skills.deception",
+              "skills.insight",
+              "skills.intimidation",
+              "skills.investigation",
+              "skills.perception",
+              "skills.performance",
+              "skills.persuasion",
+              "skills.sleight_of_hand",
+              "skills.stealth",
+            ],
+            amount: 1,
+            selected: [],
+          },
+          expertises: {
+            choices: [
+              "tool_kits.thieves_tools",
+              "skills.acrobatics",
+              "skills.athletics",
+              "skills.deception",
+              "skills.insight",
+              "skills.intimidation",
+              "skills.investigation",
+              "skills.perception",
+              "skills.performance",
+              "skills.persuasion",
+              "skills.sleight_of_hand",
+              "skills.stealth",
+            ],
+            amount: 1,
+            selected: [],
+          },
+        },
+      },
+    });
+
+    // Next tick wasn't waiting long enough, so waiting with setTimeout
+    setTimeout(async () => {
+      let selectedSkill = wrapper.findAll(".skill-bonus-item-label").at(0);
+      let expertises = wrapper.findAll(".expertise-bonus-item-label");
+
+      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
+      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+
+      selectedSkill.trigger("click");
+      await wrapper.vm.$nextTick();
+
+      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
+      expect(expertises.at(1).attributes("disabled")).toBeFalsy(); // Acrobatics Enabled
+      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+    }, 5000);
+  });
+
+  it("Expertises - Athletics", async () => {
+    wrapper.setProps({
+      classData: {
+        id: "test",
+        bonuses: {
+          skills: {
+            choices: [
+              "skills.acrobatics",
+              "skills.athletics",
+              "skills.deception",
+              "skills.insight",
+              "skills.intimidation",
+              "skills.investigation",
+              "skills.perception",
+              "skills.performance",
+              "skills.persuasion",
+              "skills.sleight_of_hand",
+              "skills.stealth",
+            ],
+            amount: 1,
+            selected: [],
+          },
+          expertises: {
+            choices: [
+              "tool_kits.thieves_tools",
+              "skills.acrobatics",
+              "skills.athletics",
+              "skills.deception",
+              "skills.insight",
+              "skills.intimidation",
+              "skills.investigation",
+              "skills.perception",
+              "skills.performance",
+              "skills.persuasion",
+              "skills.sleight_of_hand",
+              "skills.stealth",
+            ],
+            amount: 1,
+            selected: [],
+          },
+        },
+      },
+    });
+
+    // Next tick wasn't waiting long enough, so waiting with setTimeout
+    setTimeout(async () => {
+      let selectedSkill = wrapper.findAll(".skill-bonus-item-label").at(1);
+      let expertises = wrapper.findAll(".expertise-bonus-item-label");
+
+      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
+      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+
+      selectedSkill.trigger("click");
+      await wrapper.vm.$nextTick();
+
+      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
+      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(2).attributes("disabled")).toBeFalsy(); // Athletics Enabled
+      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+    }, 5000);
+  });
+
+  it("Expertises - Deception", async () => {
+    wrapper.setProps({
+      classData: {
+        id: "test",
+        bonuses: {
+          skills: {
+            choices: [
+              "skills.acrobatics",
+              "skills.athletics",
+              "skills.deception",
+              "skills.insight",
+              "skills.intimidation",
+              "skills.investigation",
+              "skills.perception",
+              "skills.performance",
+              "skills.persuasion",
+              "skills.sleight_of_hand",
+              "skills.stealth",
+            ],
+            amount: 1,
+            selected: [],
+          },
+          expertises: {
+            choices: [
+              "tool_kits.thieves_tools",
+              "skills.acrobatics",
+              "skills.athletics",
+              "skills.deception",
+              "skills.insight",
+              "skills.intimidation",
+              "skills.investigation",
+              "skills.perception",
+              "skills.performance",
+              "skills.persuasion",
+              "skills.sleight_of_hand",
+              "skills.stealth",
+            ],
+            amount: 1,
+            selected: [],
+          },
+        },
+      },
+    });
+
+    // Next tick wasn't waiting long enough, so waiting with setTimeout
+    setTimeout(async () => {
+      let selectedSkill = wrapper.findAll(".skill-bonus-item-label").at(2);
+      let expertises = wrapper.findAll(".expertise-bonus-item-label");
+
+      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
+      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+
+      selectedSkill.trigger("click");
+      await wrapper.vm.$nextTick();
+
+      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
+      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(3).attributes("disabled")).toBeFalsy(); // Deception Enabled
+      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+    }, 5000);
+  });
+
+  it("Expertises - Insight", async () => {
+    wrapper.setProps({
+      classData: {
+        id: "test",
+        bonuses: {
+          skills: {
+            choices: [
+              "skills.acrobatics",
+              "skills.athletics",
+              "skills.deception",
+              "skills.insight",
+              "skills.intimidation",
+              "skills.investigation",
+              "skills.perception",
+              "skills.performance",
+              "skills.persuasion",
+              "skills.sleight_of_hand",
+              "skills.stealth",
+            ],
+            amount: 1,
+            selected: [],
+          },
+          expertises: {
+            choices: [
+              "tool_kits.thieves_tools",
+              "skills.acrobatics",
+              "skills.athletics",
+              "skills.deception",
+              "skills.insight",
+              "skills.intimidation",
+              "skills.investigation",
+              "skills.perception",
+              "skills.performance",
+              "skills.persuasion",
+              "skills.sleight_of_hand",
+              "skills.stealth",
+            ],
+            amount: 1,
+            selected: [],
+          },
+        },
+      },
+    });
+
+    // Next tick wasn't waiting long enough, so waiting with setTimeout
+    setTimeout(async () => {
+      let selectedSkill = wrapper.findAll(".skill-bonus-item-label").at(3);
+      let expertises = wrapper.findAll(".expertise-bonus-item-label");
+
+      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
+      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+
+      selectedSkill.trigger("click");
+      await wrapper.vm.$nextTick();
+
+      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
+      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(4).attributes("disabled")).toBeFalsy(); // Insight Enabled
+      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+    }, 5000);
+  });
+
+  it("Expertises - Intimidation", async () => {
+    wrapper.setProps({
+      classData: {
+        id: "test",
+        bonuses: {
+          skills: {
+            choices: [
+              "skills.acrobatics",
+              "skills.athletics",
+              "skills.deception",
+              "skills.insight",
+              "skills.intimidation",
+              "skills.investigation",
+              "skills.perception",
+              "skills.performance",
+              "skills.persuasion",
+              "skills.sleight_of_hand",
+              "skills.stealth",
+            ],
+            amount: 1,
+            selected: [],
+          },
+          expertises: {
+            choices: [
+              "tool_kits.thieves_tools",
+              "skills.acrobatics",
+              "skills.athletics",
+              "skills.deception",
+              "skills.insight",
+              "skills.intimidation",
+              "skills.investigation",
+              "skills.perception",
+              "skills.performance",
+              "skills.persuasion",
+              "skills.sleight_of_hand",
+              "skills.stealth",
+            ],
+            amount: 1,
+            selected: [],
+          },
+        },
+      },
+    });
+
+    // Next tick wasn't waiting long enough, so waiting with setTimeout
+    setTimeout(async () => {
+      let selectedSkill = wrapper.findAll(".skill-bonus-item-label").at(4);
+      let expertises = wrapper.findAll(".expertise-bonus-item-label");
+
+      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
+      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+
+      selectedSkill.trigger("click");
+      await wrapper.vm.$nextTick();
+
+      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
+      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(5).attributes("disabled")).toBeFalsy(); // Intimidation Enabled
+      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+    }, 5000);
+  });
+
+  it("Expertises - Investigation", async () => {
+    wrapper.setProps({
+      classData: {
+        id: "test",
+        bonuses: {
+          skills: {
+            choices: [
+              "skills.acrobatics",
+              "skills.athletics",
+              "skills.deception",
+              "skills.insight",
+              "skills.intimidation",
+              "skills.investigation",
+              "skills.perception",
+              "skills.performance",
+              "skills.persuasion",
+              "skills.sleight_of_hand",
+              "skills.stealth",
+            ],
+            amount: 1,
+            selected: [],
+          },
+          expertises: {
+            choices: [
+              "tool_kits.thieves_tools",
+              "skills.acrobatics",
+              "skills.athletics",
+              "skills.deception",
+              "skills.insight",
+              "skills.intimidation",
+              "skills.investigation",
+              "skills.perception",
+              "skills.performance",
+              "skills.persuasion",
+              "skills.sleight_of_hand",
+              "skills.stealth",
+            ],
+            amount: 1,
+            selected: [],
+          },
+        },
+      },
+    });
+
+    // Next tick wasn't waiting long enough, so waiting with setTimeout
+    setTimeout(async () => {
+      let selectedSkill = wrapper.findAll(".skill-bonus-item-label").at(5);
+      let expertises = wrapper.findAll(".expertise-bonus-item-label");
+
+      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
+      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+
+      selectedSkill.trigger("click");
+      await wrapper.vm.$nextTick();
+
+      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
+      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(6).attributes("disabled")).toBeFalsy(); // Investigation Enabled
+      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+    }, 5000);
+  });
+
+  it("Expertises - Perception", async () => {
+    wrapper.setProps({
+      classData: {
+        id: "test",
+        bonuses: {
+          skills: {
+            choices: [
+              "skills.acrobatics",
+              "skills.athletics",
+              "skills.deception",
+              "skills.insight",
+              "skills.intimidation",
+              "skills.investigation",
+              "skills.perception",
+              "skills.performance",
+              "skills.persuasion",
+              "skills.sleight_of_hand",
+              "skills.stealth",
+            ],
+            amount: 1,
+            selected: [],
+          },
+          expertises: {
+            choices: [
+              "tool_kits.thieves_tools",
+              "skills.acrobatics",
+              "skills.athletics",
+              "skills.deception",
+              "skills.insight",
+              "skills.intimidation",
+              "skills.investigation",
+              "skills.perception",
+              "skills.performance",
+              "skills.persuasion",
+              "skills.sleight_of_hand",
+              "skills.stealth",
+            ],
+            amount: 1,
+            selected: [],
+          },
+        },
+      },
+    });
+
+    // Next tick wasn't waiting long enough, so waiting with setTimeout
+    setTimeout(async () => {
+      let selectedSkill = wrapper.findAll(".skill-bonus-item-label").at(6);
+      let expertises = wrapper.findAll(".expertise-bonus-item-label");
+
+      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
+      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+
+      selectedSkill.trigger("click");
+      await wrapper.vm.$nextTick();
+
+      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
+      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(7).attributes("disabled")).toBeFalsy(); // Perception Enabled
+      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+    }, 5000);
+  });
+
+  it("Expertises - Performance", async () => {
+    wrapper.setProps({
+      classData: {
+        id: "test",
+        bonuses: {
+          skills: {
+            choices: [
+              "skills.acrobatics",
+              "skills.athletics",
+              "skills.deception",
+              "skills.insight",
+              "skills.intimidation",
+              "skills.investigation",
+              "skills.perception",
+              "skills.performance",
+              "skills.persuasion",
+              "skills.sleight_of_hand",
+              "skills.stealth",
+            ],
+            amount: 1,
+            selected: [],
+          },
+          expertises: {
+            choices: [
+              "tool_kits.thieves_tools",
+              "skills.acrobatics",
+              "skills.athletics",
+              "skills.deception",
+              "skills.insight",
+              "skills.intimidation",
+              "skills.investigation",
+              "skills.perception",
+              "skills.performance",
+              "skills.persuasion",
+              "skills.sleight_of_hand",
+              "skills.stealth",
+            ],
+            amount: 1,
+            selected: [],
+          },
+        },
+      },
+    });
+
+    // Next tick wasn't waiting long enough, so waiting with setTimeout
+    setTimeout(async () => {
+      let selectedSkill = wrapper.findAll(".skill-bonus-item-label").at(7);
+      let expertises = wrapper.findAll(".expertise-bonus-item-label");
+
+      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
+      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+
+      selectedSkill.trigger("click");
+      await wrapper.vm.$nextTick();
+
+      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
+      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(8).attributes("disabled")).toBeFalsy(); // Performance Enabled
+      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+    }, 5000);
+  });
+
+  it("Expertises - Persuasion", async () => {
+    wrapper.setProps({
+      classData: {
+        id: "test",
+        bonuses: {
+          skills: {
+            choices: [
+              "skills.acrobatics",
+              "skills.athletics",
+              "skills.deception",
+              "skills.insight",
+              "skills.intimidation",
+              "skills.investigation",
+              "skills.perception",
+              "skills.performance",
+              "skills.persuasion",
+              "skills.sleight_of_hand",
+              "skills.stealth",
+            ],
+            amount: 1,
+            selected: [],
+          },
+          expertises: {
+            choices: [
+              "tool_kits.thieves_tools",
+              "skills.acrobatics",
+              "skills.athletics",
+              "skills.deception",
+              "skills.insight",
+              "skills.intimidation",
+              "skills.investigation",
+              "skills.perception",
+              "skills.performance",
+              "skills.persuasion",
+              "skills.sleight_of_hand",
+              "skills.stealth",
+            ],
+            amount: 1,
+            selected: [],
+          },
+        },
+      },
+    });
+
+    // Next tick wasn't waiting long enough, so waiting with setTimeout
+    setTimeout(async () => {
+      let selectedSkill = wrapper.findAll(".skill-bonus-item-label").at(8);
+      let expertises = wrapper.findAll(".expertise-bonus-item-label");
+
+      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
+      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+
+      selectedSkill.trigger("click");
+      await wrapper.vm.$nextTick();
+
+      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
+      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(9).attributes("disabled")).toBeFalsy(); // Persuasion Enabled
+      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+    }, 5000);
+  });
+
+  it("Expertises - Sleight of Hand", async () => {
+    wrapper.setProps({
+      classData: {
+        id: "test",
+        bonuses: {
+          skills: {
+            choices: [
+              "skills.acrobatics",
+              "skills.athletics",
+              "skills.deception",
+              "skills.insight",
+              "skills.intimidation",
+              "skills.investigation",
+              "skills.perception",
+              "skills.performance",
+              "skills.persuasion",
+              "skills.sleight_of_hand",
+              "skills.stealth",
+            ],
+            amount: 1,
+            selected: [],
+          },
+          expertises: {
+            choices: [
+              "tool_kits.thieves_tools",
+              "skills.acrobatics",
+              "skills.athletics",
+              "skills.deception",
+              "skills.insight",
+              "skills.intimidation",
+              "skills.investigation",
+              "skills.perception",
+              "skills.performance",
+              "skills.persuasion",
+              "skills.sleight_of_hand",
+              "skills.stealth",
+            ],
+            amount: 1,
+            selected: [],
+          },
+        },
+      },
+    });
+
+    // Next tick wasn't waiting long enough, so waiting with setTimeout
+    setTimeout(async () => {
+      let selectedSkill = wrapper.findAll(".skill-bonus-item-label").at(9);
+      let expertises = wrapper.findAll(".expertise-bonus-item-label");
+
+      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
+      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+
+      selectedSkill.trigger("click");
+      await wrapper.vm.$nextTick();
+
+      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
+      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(10).attributes("disabled")).toBeFalsy(); // Sleight of Hand Enabled
+      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+    }, 5000);
+  });
+
+  it("Expertises - Stealth", async () => {
+    wrapper.setProps({
+      classData: {
+        id: "test",
+        bonuses: {
+          skills: {
+            choices: [
+              "skills.acrobatics",
+              "skills.athletics",
+              "skills.deception",
+              "skills.insight",
+              "skills.intimidation",
+              "skills.investigation",
+              "skills.perception",
+              "skills.performance",
+              "skills.persuasion",
+              "skills.sleight_of_hand",
+              "skills.stealth",
+            ],
+            amount: 1,
+            selected: [],
+          },
+          expertises: {
+            choices: [
+              "tool_kits.thieves_tools",
+              "skills.acrobatics",
+              "skills.athletics",
+              "skills.deception",
+              "skills.insight",
+              "skills.intimidation",
+              "skills.investigation",
+              "skills.perception",
+              "skills.performance",
+              "skills.persuasion",
+              "skills.sleight_of_hand",
+              "skills.stealth",
+            ],
+            amount: 1,
+            selected: [],
+          },
+        },
+      },
+    });
+
+    // Next tick wasn't waiting long enough, so waiting with setTimeout
+    setTimeout(async () => {
+      let selectedSkill = wrapper.findAll(".skill-bonus-item-label").at(10);
+      let expertises = wrapper.findAll(".expertise-bonus-item-label");
+
+      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
+      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+
+      selectedSkill.trigger("click");
+      await wrapper.vm.$nextTick();
+
+      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
+      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(11).attributes("disabled")).toBeFalsy(); // Stealth Enabled
+    }, 5000);
+  });
 });

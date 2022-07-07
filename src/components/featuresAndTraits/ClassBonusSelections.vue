@@ -373,7 +373,7 @@
           "
           @click="updateSkillSelections(skill)"
         >
-          <p class="bonus-item-label">
+          <p class="bonus-item-label skill-bonus-item-label">
             {{ skill }}
           </p>
         </button>
@@ -414,7 +414,7 @@
           "
           @click="updateExpertiseSelections(expertise)"
         >
-          <p class="bonus-item-label">
+          <p class="bonus-item-label expertise-bonus-item-label">
             {{ expertise }}
           </p>
         </button>

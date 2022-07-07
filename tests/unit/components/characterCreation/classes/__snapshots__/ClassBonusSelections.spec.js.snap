@@ -21,27 +21,27 @@ exports[`Class Bonus Selections Component Snapshot - Barbarian 1`] = `
       general_labels.skill_proficiencies
     </h1>
     <div class="bonus-item-area"><button id="skill-bonus-0" title="skills.animal_handling character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.animal_handling
         </p>
       </button><button id="skill-bonus-1" title="skills.athletics character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.athletics
         </p>
       </button><button id="skill-bonus-2" title="skills.intimidation character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.intimidation
         </p>
       </button><button id="skill-bonus-3" title="skills.nature character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.nature
         </p>
       </button><button id="skill-bonus-4" title="skills.perception character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.perception
         </p>
       </button><button id="skill-bonus-5" title="skills.survival character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.survival
         </p>
       </button></div>
@@ -250,75 +250,75 @@ exports[`Class Bonus Selections Component Snapshot - Bard 1`] = `
       general_labels.skill_proficiencies
     </h1>
     <div class="bonus-item-area"><button id="skill-bonus-0" title="skills.acrobatics character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.acrobatics
         </p>
       </button><button id="skill-bonus-1" title="skills.animal_handling character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.animal_handling
         </p>
       </button><button id="skill-bonus-2" title="skills.arcana character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.arcana
         </p>
       </button><button id="skill-bonus-3" title="skills.athletics character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.athletics
         </p>
       </button><button id="skill-bonus-4" title="skills.deception character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.deception
         </p>
       </button><button id="skill-bonus-5" title="skills.history character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.history
         </p>
       </button><button id="skill-bonus-6" title="skills.insight character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.insight
         </p>
       </button><button id="skill-bonus-7" title="skills.intimidation character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.intimidation
         </p>
       </button><button id="skill-bonus-8" title="skills.investigation character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.investigation
         </p>
       </button><button id="skill-bonus-9" title="skills.medicine character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.medicine
         </p>
       </button><button id="skill-bonus-10" title="skills.nature character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.nature
         </p>
       </button><button id="skill-bonus-11" title="skills.perception character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.perception
         </p>
       </button><button id="skill-bonus-12" title="skills.performance character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.performance
         </p>
       </button><button id="skill-bonus-13" title="skills.persuasion character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.persuasion
         </p>
       </button><button id="skill-bonus-14" title="skills.religion character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.religion
         </p>
       </button><button id="skill-bonus-15" title="skills.sleight_of_hand character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.sleight_of_hand
         </p>
       </button><button id="skill-bonus-16" title="skills.stealth character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.stealth
         </p>
       </button><button id="skill-bonus-17" title="skills.survival character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.survival
         </p>
       </button></div>
@@ -800,23 +800,23 @@ exports[`Class Bonus Selections Component Snapshot - Cleric 1`] = `
       general_labels.skill_proficiencies
     </h1>
     <div class="bonus-item-area"><button id="skill-bonus-0" title="skills.history character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.history
         </p>
       </button><button id="skill-bonus-1" title="skills.insight character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.insight
         </p>
       </button><button id="skill-bonus-2" title="skills.medicine character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.medicine
         </p>
       </button><button id="skill-bonus-3" title="skills.persuasion character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.persuasion
         </p>
       </button><button id="skill-bonus-4" title="skills.religion character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.religion
         </p>
       </button></div>
@@ -1389,35 +1389,35 @@ exports[`Class Bonus Selections Component Snapshot - Druid 1`] = `
       general_labels.skill_proficiencies
     </h1>
     <div class="bonus-item-area"><button id="skill-bonus-0" title="skills.arcana character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.arcana
         </p>
       </button><button id="skill-bonus-1" title="skills.animal_handling character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.animal_handling
         </p>
       </button><button id="skill-bonus-2" title="skills.insight character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.insight
         </p>
       </button><button id="skill-bonus-3" title="skills.medicine character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.medicine
         </p>
       </button><button id="skill-bonus-4" title="skills.nature character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.nature
         </p>
       </button><button id="skill-bonus-5" title="skills.perception character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.perception
         </p>
       </button><button id="skill-bonus-6" title="skills.religion character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.religion
         </p>
       </button><button id="skill-bonus-7" title="skills.survival character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.survival
         </p>
       </button></div>
@@ -1693,35 +1693,35 @@ exports[`Class Bonus Selections Component Snapshot - Fighter 1`] = `
       general_labels.skill_proficiencies
     </h1>
     <div class="bonus-item-area"><button id="skill-bonus-0" title="skills.acrobatics character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.acrobatics
         </p>
       </button><button id="skill-bonus-1" title="skills.animal_handling character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.animal_handling
         </p>
       </button><button id="skill-bonus-2" title="skills.athletics character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.athletics
         </p>
       </button><button id="skill-bonus-3" title="skills.history character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.history
         </p>
       </button><button id="skill-bonus-4" title="skills.insight character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.insight
         </p>
       </button><button id="skill-bonus-5" title="skills.intimidation character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.intimidation
         </p>
       </button><button id="skill-bonus-6" title="skills.perception character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.perception
         </p>
       </button><button id="skill-bonus-7" title="skills.survival character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.survival
         </p>
       </button></div>
@@ -1991,27 +1991,27 @@ exports[`Class Bonus Selections Component Snapshot - Monk 1`] = `
       general_labels.skill_proficiencies
     </h1>
     <div class="bonus-item-area"><button id="skill-bonus-0" title="skills.acrobatics character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.acrobatics
         </p>
       </button><button id="skill-bonus-1" title="skills.athletics character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.athletics
         </p>
       </button><button id="skill-bonus-2" title="skills.history character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.history
         </p>
       </button><button id="skill-bonus-3" title="skills.insight character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.insight
         </p>
       </button><button id="skill-bonus-4" title="skills.religion character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.religion
         </p>
       </button><button id="skill-bonus-5" title="skills.stealth character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.stealth
         </p>
       </button></div>
@@ -2260,27 +2260,27 @@ exports[`Class Bonus Selections Component Snapshot - Paladin 1`] = `
       general_labels.skill_proficiencies
     </h1>
     <div class="bonus-item-area"><button id="skill-bonus-0" title="skills.athletics character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.athletics
         </p>
       </button><button id="skill-bonus-1" title="skills.insight character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.insight
         </p>
       </button><button id="skill-bonus-2" title="skills.intimidation character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.intimidation
         </p>
       </button><button id="skill-bonus-3" title="skills.medicine character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.medicine
         </p>
       </button><button id="skill-bonus-4" title="skills.persuasion character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.persuasion
         </p>
       </button><button id="skill-bonus-5" title="skills.religion character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.religion
         </p>
       </button></div>
@@ -2746,35 +2746,35 @@ exports[`Class Bonus Selections Component Snapshot - Ranger 1`] = `
       general_labels.skill_proficiencies
     </h1>
     <div class="bonus-item-area"><button id="skill-bonus-0" title="skills.animal_handling character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.animal_handling
         </p>
       </button><button id="skill-bonus-1" title="skills.athletics character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.athletics
         </p>
       </button><button id="skill-bonus-2" title="skills.insight character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.insight
         </p>
       </button><button id="skill-bonus-3" title="skills.investigation character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.investigation
         </p>
       </button><button id="skill-bonus-4" title="skills.nature character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.nature
         </p>
       </button><button id="skill-bonus-5" title="skills.perception character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.perception
         </p>
       </button><button id="skill-bonus-6" title="skills.stealth character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.stealth
         </p>
       </button><button id="skill-bonus-7" title="skills.survival character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.survival
         </p>
       </button></div>
@@ -2973,47 +2973,47 @@ exports[`Class Bonus Selections Component Snapshot - Rogue 1`] = `
       general_labels.skill_proficiencies
     </h1>
     <div class="bonus-item-area"><button id="skill-bonus-0" title="skills.acrobatics character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.acrobatics
         </p>
       </button><button id="skill-bonus-1" title="skills.athletics character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.athletics
         </p>
       </button><button id="skill-bonus-2" title="skills.deception character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.deception
         </p>
       </button><button id="skill-bonus-3" title="skills.insight character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.insight
         </p>
       </button><button id="skill-bonus-4" title="skills.intimidation character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.intimidation
         </p>
       </button><button id="skill-bonus-5" title="skills.investigation character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.investigation
         </p>
       </button><button id="skill-bonus-6" title="skills.perception character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.perception
         </p>
       </button><button id="skill-bonus-7" title="skills.performance character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.performance
         </p>
       </button><button id="skill-bonus-8" title="skills.persuasion character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.persuasion
         </p>
       </button><button id="skill-bonus-9" title="skills.sleight_of_hand character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.sleight_of_hand
         </p>
       </button><button id="skill-bonus-10" title="skills.stealth character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.stealth
         </p>
       </button></div>
@@ -3031,51 +3031,51 @@ exports[`Class Bonus Selections Component Snapshot - Rogue 1`] = `
       character_creation.classes.rogue.expertise.subheader_2
     </h2>
     <div class="bonus-item-area"><button id="expertise-bonus-0" title="tool_kits.thieves_tools character_creation.classes.modal.buttons.titles.expertise_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label expertise-bonus-item-label">
           tool_kits.thieves_tools
         </p>
       </button><button id="expertise-bonus-1" title="skills.acrobatics character_creation.classes.modal.buttons.titles.expertise_bonus" disabled="disabled" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label expertise-bonus-item-label">
           skills.acrobatics
         </p>
       </button><button id="expertise-bonus-2" title="skills.athletics character_creation.classes.modal.buttons.titles.expertise_bonus" disabled="disabled" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label expertise-bonus-item-label">
           skills.athletics
         </p>
       </button><button id="expertise-bonus-3" title="skills.deception character_creation.classes.modal.buttons.titles.expertise_bonus" disabled="disabled" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label expertise-bonus-item-label">
           skills.deception
         </p>
       </button><button id="expertise-bonus-4" title="skills.insight character_creation.classes.modal.buttons.titles.expertise_bonus" disabled="disabled" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label expertise-bonus-item-label">
           skills.insight
         </p>
       </button><button id="expertise-bonus-5" title="skills.intimidation character_creation.classes.modal.buttons.titles.expertise_bonus" disabled="disabled" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label expertise-bonus-item-label">
           skills.intimidation
         </p>
       </button><button id="expertise-bonus-6" title="skills.investigation character_creation.classes.modal.buttons.titles.expertise_bonus" disabled="disabled" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label expertise-bonus-item-label">
           skills.investigation
         </p>
       </button><button id="expertise-bonus-7" title="skills.perception character_creation.classes.modal.buttons.titles.expertise_bonus" disabled="disabled" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label expertise-bonus-item-label">
           skills.perception
         </p>
       </button><button id="expertise-bonus-8" title="skills.performance character_creation.classes.modal.buttons.titles.expertise_bonus" disabled="disabled" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label expertise-bonus-item-label">
           skills.performance
         </p>
       </button><button id="expertise-bonus-9" title="skills.persuasion character_creation.classes.modal.buttons.titles.expertise_bonus" disabled="disabled" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label expertise-bonus-item-label">
           skills.persuasion
         </p>
       </button><button id="expertise-bonus-10" title="skills.sleight_of_hand character_creation.classes.modal.buttons.titles.expertise_bonus" disabled="disabled" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label expertise-bonus-item-label">
           skills.sleight_of_hand
         </p>
       </button><button id="expertise-bonus-11" title="skills.stealth character_creation.classes.modal.buttons.titles.expertise_bonus" disabled="disabled" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label expertise-bonus-item-label">
           skills.stealth
         </p>
       </button></div>
@@ -3358,27 +3358,27 @@ exports[`Class Bonus Selections Component Snapshot - Sorcerer 1`] = `
       general_labels.skill_proficiencies
     </h1>
     <div class="bonus-item-area"><button id="skill-bonus-0" title="skills.arcana character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.arcana
         </p>
       </button><button id="skill-bonus-1" title="skills.deception character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.deception
         </p>
       </button><button id="skill-bonus-2" title="skills.insight character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.insight
         </p>
       </button><button id="skill-bonus-3" title="skills.intimidation character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.intimidation
         </p>
       </button><button id="skill-bonus-4" title="skills.persuasion character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.persuasion
         </p>
       </button><button id="skill-bonus-5" title="skills.religion character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.religion
         </p>
       </button></div>
@@ -3849,31 +3849,31 @@ exports[`Class Bonus Selections Component Snapshot - Warlock 1`] = `
       general_labels.skill_proficiencies
     </h1>
     <div class="bonus-item-area"><button id="skill-bonus-0" title="skills.arcana character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.arcana
         </p>
       </button><button id="skill-bonus-1" title="skills.deception character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.deception
         </p>
       </button><button id="skill-bonus-2" title="skills.history character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.history
         </p>
       </button><button id="skill-bonus-3" title="skills.intimidation character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.intimidation
         </p>
       </button><button id="skill-bonus-4" title="skills.investigation character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.investigation
         </p>
       </button><button id="skill-bonus-5" title="skills.nature character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.nature
         </p>
       </button><button id="skill-bonus-6" title="skills.religion character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.religion
         </p>
       </button></div>
@@ -4272,27 +4272,27 @@ exports[`Class Bonus Selections Component Snapshot - Wizard 1`] = `
       general_labels.skill_proficiencies
     </h1>
     <div class="bonus-item-area"><button id="skill-bonus-0" title="skills.arcana character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.arcana
         </p>
       </button><button id="skill-bonus-1" title="skills.history character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.history
         </p>
       </button><button id="skill-bonus-2" title="skills.insight character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.insight
         </p>
       </button><button id="skill-bonus-3" title="skills.investigation character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.investigation
         </p>
       </button><button id="skill-bonus-4" title="skills.medicine character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.medicine
         </p>
       </button><button id="skill-bonus-5" title="skills.religion character_creation.classes.modal.buttons.titles.skill_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label skill-bonus-item-label">
           skills.religion
         </p>
       </button></div>
