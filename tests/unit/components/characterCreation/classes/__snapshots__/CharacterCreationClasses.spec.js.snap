@@ -1,0 +1,74 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Character Creation Classes Component Snapshot - Default 1`] = `
+<div id="character-creation-classes-area">
+  <section id="character-creation-classes" class="card">
+    <h1 id="creation-classes-header" class="card-header">
+      character_creation.classes.title
+    </h1>
+    <!---->
+    <section id="classes-cards-area"><button id="barbarian-button" title="classes.barbarian character_creation.classes.buttons.titles.default" class="class-card card">
+        <p class="class-name">
+          classes.barbarian
+        </p>
+        <barbarianicon-stub class="class-icon"></barbarianicon-stub>
+      </button><button id="bard-button" title="classes.bard character_creation.classes.buttons.titles.default" class="class-card card">
+        <p class="class-name">
+          classes.bard
+        </p>
+        <bardicon-stub class="class-icon"></bardicon-stub>
+      </button><button id="cleric-button" title="classes.cleric character_creation.classes.buttons.titles.default" class="class-card card">
+        <p class="class-name">
+          classes.cleric
+        </p>
+        <clericicon-stub class="class-icon"></clericicon-stub>
+      </button><button id="druid-button" title="classes.druid character_creation.classes.buttons.titles.default" class="class-card card">
+        <p class="class-name">
+          classes.druid
+        </p>
+        <druidicon-stub class="class-icon"></druidicon-stub>
+      </button><button id="fighter-button" title="classes.fighter character_creation.classes.buttons.titles.default" class="class-card card">
+        <p class="class-name">
+          classes.fighter
+        </p>
+        <fightericon-stub class="class-icon"></fightericon-stub>
+      </button><button id="monk-button" title="classes.monk character_creation.classes.buttons.titles.default" class="class-card card">
+        <p class="class-name">
+          classes.monk
+        </p>
+        <monkicon-stub class="class-icon"></monkicon-stub>
+      </button><button id="paladin-button" title="classes.paladin character_creation.classes.buttons.titles.default" class="class-card card">
+        <p class="class-name">
+          classes.paladin
+        </p>
+        <paladinicon-stub class="class-icon"></paladinicon-stub>
+      </button><button id="ranger-button" title="classes.ranger character_creation.classes.buttons.titles.default" class="class-card card">
+        <p class="class-name">
+          classes.ranger
+        </p>
+        <rangericon-stub class="class-icon"></rangericon-stub>
+      </button><button id="rogue-button" title="classes.rogue character_creation.classes.buttons.titles.default" class="class-card card">
+        <p class="class-name">
+          classes.rogue
+        </p>
+        <rogueicon-stub class="class-icon"></rogueicon-stub>
+      </button><button id="sorcerer-button" title="classes.sorcerer character_creation.classes.buttons.titles.default" class="class-card card">
+        <p class="class-name">
+          classes.sorcerer
+        </p>
+        <sorcerericon-stub class="class-icon"></sorcerericon-stub>
+      </button><button id="warlock-button" title="classes.warlock character_creation.classes.buttons.titles.default" class="class-card card">
+        <p class="class-name">
+          classes.warlock
+        </p>
+        <warlockicon-stub class="class-icon"></warlockicon-stub>
+      </button><button id="wizard-button" title="classes.wizard character_creation.classes.buttons.titles.default" class="class-card card">
+        <p class="class-name">
+          classes.wizard
+        </p>
+        <wizardicon-stub class="class-icon"></wizardicon-stub>
+      </button></section>
+  </section>
+  <!---->
+</div>
+`;

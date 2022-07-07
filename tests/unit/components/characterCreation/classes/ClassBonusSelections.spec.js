@@ -1239,22 +1239,13 @@ describe("Class Bonus Selections Component", () => {
       expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
       expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
 
-      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+      for (
+        let i = 0;
+        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
+        i++
+      ) {
+        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      }
 
       favoredEnemy.trigger("click");
       await wrapper.vm.$nextTick();
@@ -1326,42 +1317,24 @@ describe("Class Bonus Selections Component", () => {
       expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
       expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
 
-      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+      for (
+        let i = 0;
+        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
+        i++
+      ) {
+        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      }
 
       favoredEnemy.trigger("click");
       await wrapper.vm.$nextTick();
 
-      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+      for (
+        let i = 0;
+        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
+        i++
+      ) {
+        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      }
 
       // Auto Selection
       expect(wrapper.bonuses.enemyLanguages.selected).toEqual([]);
@@ -1413,22 +1386,13 @@ describe("Class Bonus Selections Component", () => {
       expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
       expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
 
-      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+      for (
+        let i = 0;
+        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
+        i++
+      ) {
+        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      }
 
       favoredEnemy.trigger("click");
       await wrapper.vm.$nextTick();
@@ -1459,22 +1423,13 @@ describe("Class Bonus Selections Component", () => {
       favoredEnemy.trigger("click");
       await wrapper.vm.$nextTick();
 
-      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+      for (
+        let i = 0;
+        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
+        i++
+      ) {
+        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      }
 
       expect(wrapper.bonuses.enemyLanguages.selected).toEqual([]);
     }, 5000);
@@ -1525,42 +1480,24 @@ describe("Class Bonus Selections Component", () => {
       expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
       expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
 
-      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+      for (
+        let i = 0;
+        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
+        i++
+      ) {
+        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      }
 
       favoredEnemy.trigger("click");
       await wrapper.vm.$nextTick();
 
-      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+      for (
+        let i = 0;
+        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
+        i++
+      ) {
+        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      }
 
       // Auto Selection
       expect(wrapper.bonuses.enemyLanguages.selected).toEqual([]);
@@ -1612,22 +1549,13 @@ describe("Class Bonus Selections Component", () => {
       expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
       expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
 
-      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+      for (
+        let i = 0;
+        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
+        i++
+      ) {
+        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      }
 
       favoredEnemy.trigger("click");
       await wrapper.vm.$nextTick();
@@ -1658,22 +1586,13 @@ describe("Class Bonus Selections Component", () => {
       favoredEnemy.trigger("click");
       await wrapper.vm.$nextTick();
 
-      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+      for (
+        let i = 0;
+        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
+        i++
+      ) {
+        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      }
 
       expect(wrapper.bonuses.enemyLanguages.selected).toEqual([]);
     }, 5000);
@@ -1724,22 +1643,13 @@ describe("Class Bonus Selections Component", () => {
       expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
       expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
 
-      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+      for (
+        let i = 0;
+        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
+        i++
+      ) {
+        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      }
 
       favoredEnemy.trigger("click");
       await wrapper.vm.$nextTick();
@@ -1770,22 +1680,13 @@ describe("Class Bonus Selections Component", () => {
       favoredEnemy.trigger("click");
       await wrapper.vm.$nextTick();
 
-      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+      for (
+        let i = 0;
+        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
+        i++
+      ) {
+        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      }
 
       expect(wrapper.bonuses.enemyLanguages.selected).toEqual([]);
     }, 5000);
@@ -1836,22 +1737,13 @@ describe("Class Bonus Selections Component", () => {
       expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
       expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
 
-      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+      for (
+        let i = 0;
+        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
+        i++
+      ) {
+        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      }
 
       favoredEnemy.trigger("click");
       await wrapper.vm.$nextTick();
@@ -1882,22 +1774,13 @@ describe("Class Bonus Selections Component", () => {
       favoredEnemy.trigger("click");
       await wrapper.vm.$nextTick();
 
-      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+      for (
+        let i = 0;
+        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
+        i++
+      ) {
+        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      }
 
       expect(wrapper.bonuses.enemyLanguages.selected).toEqual([]);
     }, 5000);
@@ -1948,22 +1831,13 @@ describe("Class Bonus Selections Component", () => {
       expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
       expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
 
-      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+      for (
+        let i = 0;
+        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
+        i++
+      ) {
+        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      }
 
       favoredEnemy.trigger("click");
       await wrapper.vm.$nextTick();
@@ -2035,22 +1909,13 @@ describe("Class Bonus Selections Component", () => {
       expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
       expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
 
-      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+      for (
+        let i = 0;
+        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
+        i++
+      ) {
+        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      }
 
       favoredEnemy.trigger("click");
       await wrapper.vm.$nextTick();
@@ -2081,22 +1946,13 @@ describe("Class Bonus Selections Component", () => {
       favoredEnemy.trigger("click");
       await wrapper.vm.$nextTick();
 
-      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+      for (
+        let i = 0;
+        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
+        i++
+      ) {
+        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      }
 
       expect(wrapper.bonuses.enemyLanguages.selected).toEqual([]);
     }, 5000);
@@ -2147,22 +2003,13 @@ describe("Class Bonus Selections Component", () => {
       expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
       expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
 
-      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+      for (
+        let i = 0;
+        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
+        i++
+      ) {
+        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      }
 
       favoredEnemy.trigger("click");
       await wrapper.vm.$nextTick();
@@ -2234,42 +2081,24 @@ describe("Class Bonus Selections Component", () => {
       expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
       expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
 
-      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+      for (
+        let i = 0;
+        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
+        i++
+      ) {
+        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      }
 
       favoredEnemy.trigger("click");
       await wrapper.vm.$nextTick();
 
-      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+      for (
+        let i = 0;
+        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
+        i++
+      ) {
+        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      }
 
       // Auto Selection
       expect(wrapper.bonuses.enemyLanguages.selected).toEqual([]);
@@ -2321,42 +2150,24 @@ describe("Class Bonus Selections Component", () => {
       expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
       expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
 
-      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+      for (
+        let i = 0;
+        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
+        i++
+      ) {
+        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      }
 
       favoredEnemy.trigger("click");
       await wrapper.vm.$nextTick();
 
-      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+      for (
+        let i = 0;
+        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
+        i++
+      ) {
+        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      }
 
       // Auto Selection
       expect(wrapper.bonuses.enemyLanguages.selected).toEqual([]);
@@ -2408,42 +2219,24 @@ describe("Class Bonus Selections Component", () => {
       expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
       expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
 
-      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+      for (
+        let i = 0;
+        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
+        i++
+      ) {
+        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      }
 
       favoredEnemy.trigger("click");
       await wrapper.vm.$nextTick();
 
-      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+      for (
+        let i = 0;
+        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
+        i++
+      ) {
+        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      }
 
       // Auto Selection
       expect(wrapper.bonuses.enemyLanguages.selected).toEqual([]);
@@ -2500,17 +2293,13 @@ describe("Class Bonus Selections Component", () => {
       let expertises = wrapper.findAll(".expertise-bonus-item-label");
 
       expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
-      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+      for (
+        let i = 1;
+        i < wrapper.vm.classData.bonuses.expertises.choices.length;
+        i++
+      ) {
+        expect(expertises.at(i).attributes("disabled")).toBeTruthy();
+      }
 
       selectedSkill.trigger("click");
       await wrapper.vm.$nextTick();
@@ -2580,17 +2369,13 @@ describe("Class Bonus Selections Component", () => {
       let expertises = wrapper.findAll(".expertise-bonus-item-label");
 
       expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
-      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+      for (
+        let i = 1;
+        i < wrapper.vm.classData.bonuses.expertises.choices.length;
+        i++
+      ) {
+        expect(expertises.at(i).attributes("disabled")).toBeTruthy();
+      }
 
       selectedSkill.trigger("click");
       await wrapper.vm.$nextTick();
@@ -2660,17 +2445,13 @@ describe("Class Bonus Selections Component", () => {
       let expertises = wrapper.findAll(".expertise-bonus-item-label");
 
       expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
-      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+      for (
+        let i = 1;
+        i < wrapper.vm.classData.bonuses.expertises.choices.length;
+        i++
+      ) {
+        expect(expertises.at(i).attributes("disabled")).toBeTruthy();
+      }
 
       selectedSkill.trigger("click");
       await wrapper.vm.$nextTick();
@@ -2740,17 +2521,13 @@ describe("Class Bonus Selections Component", () => {
       let expertises = wrapper.findAll(".expertise-bonus-item-label");
 
       expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
-      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+      for (
+        let i = 1;
+        i < wrapper.vm.classData.bonuses.expertises.choices.length;
+        i++
+      ) {
+        expect(expertises.at(i).attributes("disabled")).toBeTruthy();
+      }
 
       selectedSkill.trigger("click");
       await wrapper.vm.$nextTick();
@@ -2820,17 +2597,13 @@ describe("Class Bonus Selections Component", () => {
       let expertises = wrapper.findAll(".expertise-bonus-item-label");
 
       expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
-      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+      for (
+        let i = 1;
+        i < wrapper.vm.classData.bonuses.expertises.choices.length;
+        i++
+      ) {
+        expect(expertises.at(i).attributes("disabled")).toBeTruthy();
+      }
 
       selectedSkill.trigger("click");
       await wrapper.vm.$nextTick();
@@ -2900,17 +2673,13 @@ describe("Class Bonus Selections Component", () => {
       let expertises = wrapper.findAll(".expertise-bonus-item-label");
 
       expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
-      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+      for (
+        let i = 1;
+        i < wrapper.vm.classData.bonuses.expertises.choices.length;
+        i++
+      ) {
+        expect(expertises.at(i).attributes("disabled")).toBeTruthy();
+      }
 
       selectedSkill.trigger("click");
       await wrapper.vm.$nextTick();
@@ -2980,17 +2749,13 @@ describe("Class Bonus Selections Component", () => {
       let expertises = wrapper.findAll(".expertise-bonus-item-label");
 
       expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
-      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+      for (
+        let i = 1;
+        i < wrapper.vm.classData.bonuses.expertises.choices.length;
+        i++
+      ) {
+        expect(expertises.at(i).attributes("disabled")).toBeTruthy();
+      }
 
       selectedSkill.trigger("click");
       await wrapper.vm.$nextTick();
@@ -3060,17 +2825,13 @@ describe("Class Bonus Selections Component", () => {
       let expertises = wrapper.findAll(".expertise-bonus-item-label");
 
       expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
-      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+      for (
+        let i = 1;
+        i < wrapper.vm.classData.bonuses.expertises.choices.length;
+        i++
+      ) {
+        expect(expertises.at(i).attributes("disabled")).toBeTruthy();
+      }
 
       selectedSkill.trigger("click");
       await wrapper.vm.$nextTick();
@@ -3140,17 +2901,13 @@ describe("Class Bonus Selections Component", () => {
       let expertises = wrapper.findAll(".expertise-bonus-item-label");
 
       expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
-      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+      for (
+        let i = 1;
+        i < wrapper.vm.classData.bonuses.expertises.choices.length;
+        i++
+      ) {
+        expect(expertises.at(i).attributes("disabled")).toBeTruthy();
+      }
 
       selectedSkill.trigger("click");
       await wrapper.vm.$nextTick();
@@ -3220,17 +2977,13 @@ describe("Class Bonus Selections Component", () => {
       let expertises = wrapper.findAll(".expertise-bonus-item-label");
 
       expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
-      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+      for (
+        let i = 1;
+        i < wrapper.vm.classData.bonuses.expertises.choices.length;
+        i++
+      ) {
+        expect(expertises.at(i).attributes("disabled")).toBeTruthy();
+      }
 
       selectedSkill.trigger("click");
       await wrapper.vm.$nextTick();
