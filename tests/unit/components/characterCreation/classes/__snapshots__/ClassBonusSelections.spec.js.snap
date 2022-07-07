@@ -2569,55 +2569,55 @@ exports[`Class Bonus Selections Component Snapshot - Ranger 1`] = `
       character_creation.classes.ranger.favored_enemy.subheader
     </h2>
     <div class="bonus-item-area"><button id="favored-enemy-bonus-0" title="enemy_types.aberrations character_creation.classes.modal.buttons.titles.favored_enemy" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label favored-enemy-bonus-item-label">
           enemy_types.aberrations
         </p>
       </button><button id="favored-enemy-bonus-1" title="enemy_types.beasts character_creation.classes.modal.buttons.titles.favored_enemy" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label favored-enemy-bonus-item-label">
           enemy_types.beasts
         </p>
       </button><button id="favored-enemy-bonus-2" title="enemy_types.celestials character_creation.classes.modal.buttons.titles.favored_enemy" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label favored-enemy-bonus-item-label">
           enemy_types.celestials
         </p>
       </button><button id="favored-enemy-bonus-3" title="enemy_types.constructs character_creation.classes.modal.buttons.titles.favored_enemy" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label favored-enemy-bonus-item-label">
           enemy_types.constructs
         </p>
       </button><button id="favored-enemy-bonus-4" title="enemy_types.dragons character_creation.classes.modal.buttons.titles.favored_enemy" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label favored-enemy-bonus-item-label">
           enemy_types.dragons
         </p>
       </button><button id="favored-enemy-bonus-5" title="enemy_types.elementals character_creation.classes.modal.buttons.titles.favored_enemy" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label favored-enemy-bonus-item-label">
           enemy_types.elementals
         </p>
       </button><button id="favored-enemy-bonus-6" title="enemy_types.fey character_creation.classes.modal.buttons.titles.favored_enemy" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label favored-enemy-bonus-item-label">
           enemy_types.fey
         </p>
       </button><button id="favored-enemy-bonus-7" title="enemy_types.fiends character_creation.classes.modal.buttons.titles.favored_enemy" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label favored-enemy-bonus-item-label">
           enemy_types.fiends
         </p>
       </button><button id="favored-enemy-bonus-8" title="enemy_types.giants character_creation.classes.modal.buttons.titles.favored_enemy" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label favored-enemy-bonus-item-label">
           enemy_types.giants
         </p>
       </button><button id="favored-enemy-bonus-9" title="enemy_types.monstrosities character_creation.classes.modal.buttons.titles.favored_enemy" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label favored-enemy-bonus-item-label">
           enemy_types.monstrosities
         </p>
       </button><button id="favored-enemy-bonus-10" title="enemy_types.oozes character_creation.classes.modal.buttons.titles.favored_enemy" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label favored-enemy-bonus-item-label">
           enemy_types.oozes
         </p>
       </button><button id="favored-enemy-bonus-11" title="enemy_types.plants character_creation.classes.modal.buttons.titles.favored_enemy" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label favored-enemy-bonus-item-label">
           enemy_types.plants
         </p>
       </button><button id="favored-enemy-bonus-12" title="enemy_types.undead character_creation.classes.modal.buttons.titles.favored_enemy" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label favored-enemy-bonus-item-label">
           enemy_types.undead
         </p>
       </button></div>
@@ -2632,67 +2632,67 @@ exports[`Class Bonus Selections Component Snapshot - Ranger 1`] = `
       character_creation.classes.ranger.enemy_languages
     </h2>
     <div class="bonus-item-area"><button id="enemy-languages-bonus-0" title="languages.abyssal character_creation.classes.modal.buttons.titles.enemy_languages" disabled="disabled" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label enemy-language-bonus-item-label">
           languages.abyssal
         </p>
       </button><button id="enemy-languages-bonus-1" title="languages.celestial character_creation.classes.modal.buttons.titles.enemy_languages" disabled="disabled" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label enemy-language-bonus-item-label">
           languages.celestial
         </p>
       </button><button id="enemy-languages-bonus-2" title="languages.common character_creation.classes.modal.buttons.titles.enemy_languages" disabled="disabled" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label enemy-language-bonus-item-label">
           languages.common
         </p>
       </button><button id="enemy-languages-bonus-3" title="languages.deep_speech character_creation.classes.modal.buttons.titles.enemy_languages" disabled="disabled" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label enemy-language-bonus-item-label">
           languages.deep_speech
         </p>
       </button><button id="enemy-languages-bonus-4" title="languages.draconic character_creation.classes.modal.buttons.titles.enemy_languages" disabled="disabled" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label enemy-language-bonus-item-label">
           languages.draconic
         </p>
       </button><button id="enemy-languages-bonus-5" title="languages.dwarvish character_creation.classes.modal.buttons.titles.enemy_languages" disabled="disabled" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label enemy-language-bonus-item-label">
           languages.dwarvish
         </p>
       </button><button id="enemy-languages-bonus-6" title="languages.elvish character_creation.classes.modal.buttons.titles.enemy_languages" disabled="disabled" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label enemy-language-bonus-item-label">
           languages.elvish
         </p>
       </button><button id="enemy-languages-bonus-7" title="languages.giant character_creation.classes.modal.buttons.titles.enemy_languages" disabled="disabled" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label enemy-language-bonus-item-label">
           languages.giant
         </p>
       </button><button id="enemy-languages-bonus-8" title="languages.gnomish character_creation.classes.modal.buttons.titles.enemy_languages" disabled="disabled" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label enemy-language-bonus-item-label">
           languages.gnomish
         </p>
       </button><button id="enemy-languages-bonus-9" title="languages.goblin character_creation.classes.modal.buttons.titles.enemy_languages" disabled="disabled" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label enemy-language-bonus-item-label">
           languages.goblin
         </p>
       </button><button id="enemy-languages-bonus-10" title="languages.halfling character_creation.classes.modal.buttons.titles.enemy_languages" disabled="disabled" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label enemy-language-bonus-item-label">
           languages.halfling
         </p>
       </button><button id="enemy-languages-bonus-11" title="languages.infernal character_creation.classes.modal.buttons.titles.enemy_languages" disabled="disabled" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label enemy-language-bonus-item-label">
           languages.infernal
         </p>
       </button><button id="enemy-languages-bonus-12" title="languages.orc character_creation.classes.modal.buttons.titles.enemy_languages" disabled="disabled" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label enemy-language-bonus-item-label">
           languages.orc
         </p>
       </button><button id="enemy-languages-bonus-13" title="languages.primordial character_creation.classes.modal.buttons.titles.enemy_languages" disabled="disabled" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label enemy-language-bonus-item-label">
           languages.primordial
         </p>
       </button><button id="enemy-languages-bonus-14" title="languages.sylvan character_creation.classes.modal.buttons.titles.enemy_languages" disabled="disabled" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label enemy-language-bonus-item-label">
           languages.sylvan
         </p>
       </button><button id="enemy-languages-bonus-15" title="languages.undercommon character_creation.classes.modal.buttons.titles.enemy_languages" disabled="disabled" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="bonus-item-label enemy-language-bonus-item-label">
           languages.undercommon
         </p>
       </button></div>

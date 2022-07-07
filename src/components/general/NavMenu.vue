@@ -1,8 +1,15 @@
 <template>
   <div class="modal">
-    <section id="nav-menu-component" class="card" v-on-clickaway="closeMenu">
+    <section
+      id="nav-menu-component"
+      v-on-clickaway="closeMenu"
+      class="card"
+    >
       <div id="nav-header-area">
-        <h1 id="navigation-header" class="card-header">
+        <h1
+          id="navigation-header"
+          class="card-header"
+        >
           {{ $t("header.nav_accessibility.character_apps") }}
         </h1>
 
@@ -192,7 +199,10 @@
           :title="$t('header.nav_accessibility.settings')"
           @click="routeTo('Settings')"
         >
-          <mdicon name="cog-outline" class="nav-icon" />
+          <mdicon
+            name="cog-outline"
+            class="nav-icon"
+          />
           <p class="icon-title">
             {{ $t("page_titles.settings") }}
           </p>

@@ -1194,7 +1194,1261 @@ describe("Class Bonus Selections Component", () => {
     ).toBeTruthy();
   });
 
-  // TODO: Write favored enemy languages test
+  it("Enemy Languages - Aberrations", async () => {
+    wrapper.setProps({
+      classData: {
+        id: "test",
+        bonuses: {
+          favoredEnemies: {
+            choices: ["all"],
+            amount: 1,
+            selected: [],
+          },
+          enemyLanguages: {
+            choices: ["all"],
+            amount: 1,
+            selected: [],
+          },
+        },
+      },
+    });
+
+    // Next tick wasn't waiting long enough, so waiting with setTimeout
+    setTimeout(async () => {
+      let favoredEnemy = wrapper
+        .findAll(".favored-enemy-bonus-item-label")
+        .at(0);
+      let enemyLanguages = wrapper.findAll(".enemy-language-bonus-item-label");
+
+      expect(favoredEnemy.text()).toBe("enemy_types.aberrations");
+
+      expect(enemyLanguages.at(0).text()).toBe("languages.abyssal");
+      expect(enemyLanguages.at(1).text()).toBe("languages.celestial");
+      expect(enemyLanguages.at(2).text()).toBe("languages.common");
+      expect(enemyLanguages.at(3).text()).toBe("languages.deep_speech");
+      expect(enemyLanguages.at(4).text()).toBe("languages.draconic");
+      expect(enemyLanguages.at(5).text()).toBe("languages.dwarvish");
+      expect(enemyLanguages.at(6).text()).toBe("languages.elvish");
+      expect(enemyLanguages.at(7).text()).toBe("languages.giant");
+      expect(enemyLanguages.at(8).text()).toBe("languages.gnomish");
+      expect(enemyLanguages.at(9).text()).toBe("languages.goblin");
+      expect(enemyLanguages.at(10).text()).toBe("languages.halfling");
+      expect(enemyLanguages.at(11).text()).toBe("languages.infernal");
+      expect(enemyLanguages.at(12).text()).toBe("languages.orc");
+      expect(enemyLanguages.at(13).text()).toBe("languages.primordial");
+      expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
+      expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
+
+      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+
+      favoredEnemy.trigger("click");
+      await wrapper.vm.$nextTick();
+
+      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes("disabled")).toBeFalsy(); // Deep Speech Enabled
+      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(15).attributes("disabled")).toBeFalsy(); // Undercommon Enabled
+
+      // Auto Selection
+      expect(wrapper.bonuses.enemyLanguages.selected).toEqual([]);
+    }, 5000);
+  });
+
+  it("Enemy Languages - Beasts", async () => {
+    wrapper.setProps({
+      classData: {
+        id: "test",
+        bonuses: {
+          favoredEnemies: {
+            choices: ["all"],
+            amount: 1,
+            selected: [],
+          },
+          enemyLanguages: {
+            choices: ["all"],
+            amount: 1,
+            selected: [],
+          },
+        },
+      },
+    });
+
+    // Next tick wasn't waiting long enough, so waiting with setTimeout
+    setTimeout(async () => {
+      let favoredEnemy = wrapper
+        .findAll(".favored-enemy-bonus-item-label")
+        .at(1);
+      let enemyLanguages = wrapper.findAll(".enemy-language-bonus-item-label");
+
+      expect(favoredEnemy.text()).toBe("enemy_types.beasts");
+
+      expect(enemyLanguages.at(0).text()).toBe("languages.abyssal");
+      expect(enemyLanguages.at(1).text()).toBe("languages.celestial");
+      expect(enemyLanguages.at(2).text()).toBe("languages.common");
+      expect(enemyLanguages.at(3).text()).toBe("languages.deep_speech");
+      expect(enemyLanguages.at(4).text()).toBe("languages.draconic");
+      expect(enemyLanguages.at(5).text()).toBe("languages.dwarvish");
+      expect(enemyLanguages.at(6).text()).toBe("languages.elvish");
+      expect(enemyLanguages.at(7).text()).toBe("languages.giant");
+      expect(enemyLanguages.at(8).text()).toBe("languages.gnomish");
+      expect(enemyLanguages.at(9).text()).toBe("languages.goblin");
+      expect(enemyLanguages.at(10).text()).toBe("languages.halfling");
+      expect(enemyLanguages.at(11).text()).toBe("languages.infernal");
+      expect(enemyLanguages.at(12).text()).toBe("languages.orc");
+      expect(enemyLanguages.at(13).text()).toBe("languages.primordial");
+      expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
+      expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
+
+      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+
+      favoredEnemy.trigger("click");
+      await wrapper.vm.$nextTick();
+
+      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+
+      // Auto Selection
+      expect(wrapper.bonuses.enemyLanguages.selected).toEqual([]);
+    }, 5000);
+  });
+
+  it("Enemy Languages - Celestials", async () => {
+    wrapper.setProps({
+      classData: {
+        id: "test",
+        bonuses: {
+          favoredEnemies: {
+            choices: ["all"],
+            amount: 1,
+            selected: [],
+          },
+          enemyLanguages: {
+            choices: ["all"],
+            amount: 1,
+            selected: [],
+          },
+        },
+      },
+    });
+
+    // Next tick wasn't waiting long enough, so waiting with setTimeout
+    setTimeout(async () => {
+      let favoredEnemy = wrapper
+        .findAll(".favored-enemy-bonus-item-label")
+        .at(2);
+      let enemyLanguages = wrapper.findAll(".enemy-language-bonus-item-label");
+
+      expect(favoredEnemy.text()).toBe("enemy_types.beasts");
+
+      expect(enemyLanguages.at(0).text()).toBe("languages.abyssal");
+      expect(enemyLanguages.at(1).text()).toBe("languages.celestial");
+      expect(enemyLanguages.at(2).text()).toBe("languages.common");
+      expect(enemyLanguages.at(3).text()).toBe("languages.deep_speech");
+      expect(enemyLanguages.at(4).text()).toBe("languages.draconic");
+      expect(enemyLanguages.at(5).text()).toBe("languages.dwarvish");
+      expect(enemyLanguages.at(6).text()).toBe("languages.elvish");
+      expect(enemyLanguages.at(7).text()).toBe("languages.giant");
+      expect(enemyLanguages.at(8).text()).toBe("languages.gnomish");
+      expect(enemyLanguages.at(9).text()).toBe("languages.goblin");
+      expect(enemyLanguages.at(10).text()).toBe("languages.halfling");
+      expect(enemyLanguages.at(11).text()).toBe("languages.infernal");
+      expect(enemyLanguages.at(12).text()).toBe("languages.orc");
+      expect(enemyLanguages.at(13).text()).toBe("languages.primordial");
+      expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
+      expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
+
+      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+
+      favoredEnemy.trigger("click");
+      await wrapper.vm.$nextTick();
+
+      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(1).attributes("disabled")).toBeFalsy(); // Celestial Enabled
+      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+
+      // Auto Selection
+      expect(wrapper.bonuses.enemyLanguages.selected).toEqual([
+        "languages.celestial",
+      ]);
+
+      // Clears auto selection if we deselect the favored enemy
+      favoredEnemy.trigger("click");
+      await wrapper.vm.$nextTick();
+
+      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+
+      expect(wrapper.bonuses.enemyLanguages.selected).toEqual([]);
+    }, 5000);
+  });
+
+  it("Enemy Languages - Constructs", async () => {
+    wrapper.setProps({
+      classData: {
+        id: "test",
+        bonuses: {
+          favoredEnemies: {
+            choices: ["all"],
+            amount: 1,
+            selected: [],
+          },
+          enemyLanguages: {
+            choices: ["all"],
+            amount: 1,
+            selected: [],
+          },
+        },
+      },
+    });
+
+    // Next tick wasn't waiting long enough, so waiting with setTimeout
+    setTimeout(async () => {
+      let favoredEnemy = wrapper
+        .findAll(".favored-enemy-bonus-item-label")
+        .at(3);
+      let enemyLanguages = wrapper.findAll(".enemy-language-bonus-item-label");
+
+      expect(favoredEnemy.text()).toBe("enemy_types.beasts");
+
+      expect(enemyLanguages.at(0).text()).toBe("languages.abyssal");
+      expect(enemyLanguages.at(1).text()).toBe("languages.celestial");
+      expect(enemyLanguages.at(2).text()).toBe("languages.common");
+      expect(enemyLanguages.at(3).text()).toBe("languages.deep_speech");
+      expect(enemyLanguages.at(4).text()).toBe("languages.draconic");
+      expect(enemyLanguages.at(5).text()).toBe("languages.dwarvish");
+      expect(enemyLanguages.at(6).text()).toBe("languages.elvish");
+      expect(enemyLanguages.at(7).text()).toBe("languages.giant");
+      expect(enemyLanguages.at(8).text()).toBe("languages.gnomish");
+      expect(enemyLanguages.at(9).text()).toBe("languages.goblin");
+      expect(enemyLanguages.at(10).text()).toBe("languages.halfling");
+      expect(enemyLanguages.at(11).text()).toBe("languages.infernal");
+      expect(enemyLanguages.at(12).text()).toBe("languages.orc");
+      expect(enemyLanguages.at(13).text()).toBe("languages.primordial");
+      expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
+      expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
+
+      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+
+      favoredEnemy.trigger("click");
+      await wrapper.vm.$nextTick();
+
+      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+
+      // Auto Selection
+      expect(wrapper.bonuses.enemyLanguages.selected).toEqual([]);
+    }, 5000);
+  });
+
+  it("Enemy Languages - Dragons", async () => {
+    wrapper.setProps({
+      classData: {
+        id: "test",
+        bonuses: {
+          favoredEnemies: {
+            choices: ["all"],
+            amount: 1,
+            selected: [],
+          },
+          enemyLanguages: {
+            choices: ["all"],
+            amount: 1,
+            selected: [],
+          },
+        },
+      },
+    });
+
+    // Next tick wasn't waiting long enough, so waiting with setTimeout
+    setTimeout(async () => {
+      let favoredEnemy = wrapper
+        .findAll(".favored-enemy-bonus-item-label")
+        .at(4);
+      let enemyLanguages = wrapper.findAll(".enemy-language-bonus-item-label");
+
+      expect(favoredEnemy.text()).toBe("enemy_types.beasts");
+
+      expect(enemyLanguages.at(0).text()).toBe("languages.abyssal");
+      expect(enemyLanguages.at(1).text()).toBe("languages.celestial");
+      expect(enemyLanguages.at(2).text()).toBe("languages.common");
+      expect(enemyLanguages.at(3).text()).toBe("languages.deep_speech");
+      expect(enemyLanguages.at(4).text()).toBe("languages.draconic");
+      expect(enemyLanguages.at(5).text()).toBe("languages.dwarvish");
+      expect(enemyLanguages.at(6).text()).toBe("languages.elvish");
+      expect(enemyLanguages.at(7).text()).toBe("languages.giant");
+      expect(enemyLanguages.at(8).text()).toBe("languages.gnomish");
+      expect(enemyLanguages.at(9).text()).toBe("languages.goblin");
+      expect(enemyLanguages.at(10).text()).toBe("languages.halfling");
+      expect(enemyLanguages.at(11).text()).toBe("languages.infernal");
+      expect(enemyLanguages.at(12).text()).toBe("languages.orc");
+      expect(enemyLanguages.at(13).text()).toBe("languages.primordial");
+      expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
+      expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
+
+      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+
+      favoredEnemy.trigger("click");
+      await wrapper.vm.$nextTick();
+
+      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(4).attributes("disabled")).toBeFalsy(); // Draconic Enabled
+      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+
+      // Auto Selection
+      expect(wrapper.bonuses.enemyLanguages.selected).toEqual([
+        "languages.draconic",
+      ]);
+
+      // Clears auto selection if we deselect the favored enemy
+      favoredEnemy.trigger("click");
+      await wrapper.vm.$nextTick();
+
+      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+
+      expect(wrapper.bonuses.enemyLanguages.selected).toEqual([]);
+    }, 5000);
+  });
+
+  it("Enemy Languages - Elementals", async () => {
+    wrapper.setProps({
+      classData: {
+        id: "test",
+        bonuses: {
+          favoredEnemies: {
+            choices: ["all"],
+            amount: 1,
+            selected: [],
+          },
+          enemyLanguages: {
+            choices: ["all"],
+            amount: 1,
+            selected: [],
+          },
+        },
+      },
+    });
+
+    // Next tick wasn't waiting long enough, so waiting with setTimeout
+    setTimeout(async () => {
+      let favoredEnemy = wrapper
+        .findAll(".favored-enemy-bonus-item-label")
+        .at(5);
+      let enemyLanguages = wrapper.findAll(".enemy-language-bonus-item-label");
+
+      expect(favoredEnemy.text()).toBe("enemy_types.beasts");
+
+      expect(enemyLanguages.at(0).text()).toBe("languages.abyssal");
+      expect(enemyLanguages.at(1).text()).toBe("languages.celestial");
+      expect(enemyLanguages.at(2).text()).toBe("languages.common");
+      expect(enemyLanguages.at(3).text()).toBe("languages.deep_speech");
+      expect(enemyLanguages.at(4).text()).toBe("languages.draconic");
+      expect(enemyLanguages.at(5).text()).toBe("languages.dwarvish");
+      expect(enemyLanguages.at(6).text()).toBe("languages.elvish");
+      expect(enemyLanguages.at(7).text()).toBe("languages.giant");
+      expect(enemyLanguages.at(8).text()).toBe("languages.gnomish");
+      expect(enemyLanguages.at(9).text()).toBe("languages.goblin");
+      expect(enemyLanguages.at(10).text()).toBe("languages.halfling");
+      expect(enemyLanguages.at(11).text()).toBe("languages.infernal");
+      expect(enemyLanguages.at(12).text()).toBe("languages.orc");
+      expect(enemyLanguages.at(13).text()).toBe("languages.primordial");
+      expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
+      expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
+
+      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+
+      favoredEnemy.trigger("click");
+      await wrapper.vm.$nextTick();
+
+      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes("disabled")).toBeFalsy(); // Primordial Enabled
+      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+
+      // Auto Selection
+      expect(wrapper.bonuses.enemyLanguages.selected).toEqual([
+        "languages.primordial",
+      ]);
+
+      // Clears auto selection if we deselect the favored enemy
+      favoredEnemy.trigger("click");
+      await wrapper.vm.$nextTick();
+
+      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+
+      expect(wrapper.bonuses.enemyLanguages.selected).toEqual([]);
+    }, 5000);
+  });
+
+  it("Enemy Languages - Fey", async () => {
+    wrapper.setProps({
+      classData: {
+        id: "test",
+        bonuses: {
+          favoredEnemies: {
+            choices: ["all"],
+            amount: 1,
+            selected: [],
+          },
+          enemyLanguages: {
+            choices: ["all"],
+            amount: 1,
+            selected: [],
+          },
+        },
+      },
+    });
+
+    // Next tick wasn't waiting long enough, so waiting with setTimeout
+    setTimeout(async () => {
+      let favoredEnemy = wrapper
+        .findAll(".favored-enemy-bonus-item-label")
+        .at(6);
+      let enemyLanguages = wrapper.findAll(".enemy-language-bonus-item-label");
+
+      expect(favoredEnemy.text()).toBe("enemy_types.beasts");
+
+      expect(enemyLanguages.at(0).text()).toBe("languages.abyssal");
+      expect(enemyLanguages.at(1).text()).toBe("languages.celestial");
+      expect(enemyLanguages.at(2).text()).toBe("languages.common");
+      expect(enemyLanguages.at(3).text()).toBe("languages.deep_speech");
+      expect(enemyLanguages.at(4).text()).toBe("languages.draconic");
+      expect(enemyLanguages.at(5).text()).toBe("languages.dwarvish");
+      expect(enemyLanguages.at(6).text()).toBe("languages.elvish");
+      expect(enemyLanguages.at(7).text()).toBe("languages.giant");
+      expect(enemyLanguages.at(8).text()).toBe("languages.gnomish");
+      expect(enemyLanguages.at(9).text()).toBe("languages.goblin");
+      expect(enemyLanguages.at(10).text()).toBe("languages.halfling");
+      expect(enemyLanguages.at(11).text()).toBe("languages.infernal");
+      expect(enemyLanguages.at(12).text()).toBe("languages.orc");
+      expect(enemyLanguages.at(13).text()).toBe("languages.primordial");
+      expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
+      expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
+
+      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+
+      favoredEnemy.trigger("click");
+      await wrapper.vm.$nextTick();
+
+      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(14).attributes("disabled")).toBeFalsy(); // Sylvan Enabled
+      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+
+      // Auto Selection
+      expect(wrapper.bonuses.enemyLanguages.selected).toEqual([
+        "languages.sylvan",
+      ]);
+
+      // Clears auto selection if we deselect the favored enemy
+      favoredEnemy.trigger("click");
+      await wrapper.vm.$nextTick();
+
+      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+
+      expect(wrapper.bonuses.enemyLanguages.selected).toEqual([]);
+    }, 5000);
+  });
+
+  it("Enemy Languages - Fiends", async () => {
+    wrapper.setProps({
+      classData: {
+        id: "test",
+        bonuses: {
+          favoredEnemies: {
+            choices: ["all"],
+            amount: 1,
+            selected: [],
+          },
+          enemyLanguages: {
+            choices: ["all"],
+            amount: 1,
+            selected: [],
+          },
+        },
+      },
+    });
+
+    // Next tick wasn't waiting long enough, so waiting with setTimeout
+    setTimeout(async () => {
+      let favoredEnemy = wrapper
+        .findAll(".favored-enemy-bonus-item-label")
+        .at(7);
+      let enemyLanguages = wrapper.findAll(".enemy-language-bonus-item-label");
+
+      expect(favoredEnemy.text()).toBe("enemy_types.beasts");
+
+      expect(enemyLanguages.at(0).text()).toBe("languages.abyssal");
+      expect(enemyLanguages.at(1).text()).toBe("languages.celestial");
+      expect(enemyLanguages.at(2).text()).toBe("languages.common");
+      expect(enemyLanguages.at(3).text()).toBe("languages.deep_speech");
+      expect(enemyLanguages.at(4).text()).toBe("languages.draconic");
+      expect(enemyLanguages.at(5).text()).toBe("languages.dwarvish");
+      expect(enemyLanguages.at(6).text()).toBe("languages.elvish");
+      expect(enemyLanguages.at(7).text()).toBe("languages.giant");
+      expect(enemyLanguages.at(8).text()).toBe("languages.gnomish");
+      expect(enemyLanguages.at(9).text()).toBe("languages.goblin");
+      expect(enemyLanguages.at(10).text()).toBe("languages.halfling");
+      expect(enemyLanguages.at(11).text()).toBe("languages.infernal");
+      expect(enemyLanguages.at(12).text()).toBe("languages.orc");
+      expect(enemyLanguages.at(13).text()).toBe("languages.primordial");
+      expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
+      expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
+
+      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+
+      favoredEnemy.trigger("click");
+      await wrapper.vm.$nextTick();
+
+      expect(enemyLanguages.at(0).attributes("disabled")).toBeFalsy(); // Abyssal Enabled
+      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes("disabled")).toBeFalsy(); // Infernal Enabled
+      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+
+      // Auto Selection
+      expect(wrapper.bonuses.enemyLanguages.selected).toEqual([]);
+    }, 5000);
+  });
+
+  it("Enemy Languages - Giants", async () => {
+    wrapper.setProps({
+      classData: {
+        id: "test",
+        bonuses: {
+          favoredEnemies: {
+            choices: ["all"],
+            amount: 1,
+            selected: [],
+          },
+          enemyLanguages: {
+            choices: ["all"],
+            amount: 1,
+            selected: [],
+          },
+        },
+      },
+    });
+
+    // Next tick wasn't waiting long enough, so waiting with setTimeout
+    setTimeout(async () => {
+      let favoredEnemy = wrapper
+        .findAll(".favored-enemy-bonus-item-label")
+        .at(8);
+      let enemyLanguages = wrapper.findAll(".enemy-language-bonus-item-label");
+
+      expect(favoredEnemy.text()).toBe("enemy_types.beasts");
+
+      expect(enemyLanguages.at(0).text()).toBe("languages.abyssal");
+      expect(enemyLanguages.at(1).text()).toBe("languages.celestial");
+      expect(enemyLanguages.at(2).text()).toBe("languages.common");
+      expect(enemyLanguages.at(3).text()).toBe("languages.deep_speech");
+      expect(enemyLanguages.at(4).text()).toBe("languages.draconic");
+      expect(enemyLanguages.at(5).text()).toBe("languages.dwarvish");
+      expect(enemyLanguages.at(6).text()).toBe("languages.elvish");
+      expect(enemyLanguages.at(7).text()).toBe("languages.giant");
+      expect(enemyLanguages.at(8).text()).toBe("languages.gnomish");
+      expect(enemyLanguages.at(9).text()).toBe("languages.goblin");
+      expect(enemyLanguages.at(10).text()).toBe("languages.halfling");
+      expect(enemyLanguages.at(11).text()).toBe("languages.infernal");
+      expect(enemyLanguages.at(12).text()).toBe("languages.orc");
+      expect(enemyLanguages.at(13).text()).toBe("languages.primordial");
+      expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
+      expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
+
+      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+
+      favoredEnemy.trigger("click");
+      await wrapper.vm.$nextTick();
+
+      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes("disabled")).toBeFalsy(); // Giant Enabled
+      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+
+      // Auto Selection
+      expect(wrapper.bonuses.enemyLanguages.selected).toEqual([
+        "languages.giant",
+      ]);
+
+      // Clears auto selection if we deselect the favored enemy
+      favoredEnemy.trigger("click");
+      await wrapper.vm.$nextTick();
+
+      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+
+      expect(wrapper.bonuses.enemyLanguages.selected).toEqual([]);
+    }, 5000);
+  });
+
+  it("Enemy Languages - Monstrosities", async () => {
+    wrapper.setProps({
+      classData: {
+        id: "test",
+        bonuses: {
+          favoredEnemies: {
+            choices: ["all"],
+            amount: 1,
+            selected: [],
+          },
+          enemyLanguages: {
+            choices: ["all"],
+            amount: 1,
+            selected: [],
+          },
+        },
+      },
+    });
+
+    // Next tick wasn't waiting long enough, so waiting with setTimeout
+    setTimeout(async () => {
+      let favoredEnemy = wrapper
+        .findAll(".favored-enemy-bonus-item-label")
+        .at(9);
+      let enemyLanguages = wrapper.findAll(".enemy-language-bonus-item-label");
+
+      expect(favoredEnemy.text()).toBe("enemy_types.beasts");
+
+      expect(enemyLanguages.at(0).text()).toBe("languages.abyssal");
+      expect(enemyLanguages.at(1).text()).toBe("languages.celestial");
+      expect(enemyLanguages.at(2).text()).toBe("languages.common");
+      expect(enemyLanguages.at(3).text()).toBe("languages.deep_speech");
+      expect(enemyLanguages.at(4).text()).toBe("languages.draconic");
+      expect(enemyLanguages.at(5).text()).toBe("languages.dwarvish");
+      expect(enemyLanguages.at(6).text()).toBe("languages.elvish");
+      expect(enemyLanguages.at(7).text()).toBe("languages.giant");
+      expect(enemyLanguages.at(8).text()).toBe("languages.gnomish");
+      expect(enemyLanguages.at(9).text()).toBe("languages.goblin");
+      expect(enemyLanguages.at(10).text()).toBe("languages.halfling");
+      expect(enemyLanguages.at(11).text()).toBe("languages.infernal");
+      expect(enemyLanguages.at(12).text()).toBe("languages.orc");
+      expect(enemyLanguages.at(13).text()).toBe("languages.primordial");
+      expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
+      expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
+
+      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+
+      favoredEnemy.trigger("click");
+      await wrapper.vm.$nextTick();
+
+      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes("disabled")).toBeFalsy(); // Primordial Enabled
+      expect(enemyLanguages.at(14).attributes("disabled")).toBeFalsy(); // Sylvan Enabled
+      expect(enemyLanguages.at(15).attributes("disabled")).toBeFalsy(); // Undercommon Enabled
+
+      // Auto Selection
+      expect(wrapper.bonuses.enemyLanguages.selected).toEqual([]);
+    }, 5000);
+  });
+
+  it("Enemy Languages - Oozes", async () => {
+    wrapper.setProps({
+      classData: {
+        id: "test",
+        bonuses: {
+          favoredEnemies: {
+            choices: ["all"],
+            amount: 1,
+            selected: [],
+          },
+          enemyLanguages: {
+            choices: ["all"],
+            amount: 1,
+            selected: [],
+          },
+        },
+      },
+    });
+
+    // Next tick wasn't waiting long enough, so waiting with setTimeout
+    setTimeout(async () => {
+      let favoredEnemy = wrapper
+        .findAll(".favored-enemy-bonus-item-label")
+        .at(10);
+      let enemyLanguages = wrapper.findAll(".enemy-language-bonus-item-label");
+
+      expect(favoredEnemy.text()).toBe("enemy_types.beasts");
+
+      expect(enemyLanguages.at(0).text()).toBe("languages.abyssal");
+      expect(enemyLanguages.at(1).text()).toBe("languages.celestial");
+      expect(enemyLanguages.at(2).text()).toBe("languages.common");
+      expect(enemyLanguages.at(3).text()).toBe("languages.deep_speech");
+      expect(enemyLanguages.at(4).text()).toBe("languages.draconic");
+      expect(enemyLanguages.at(5).text()).toBe("languages.dwarvish");
+      expect(enemyLanguages.at(6).text()).toBe("languages.elvish");
+      expect(enemyLanguages.at(7).text()).toBe("languages.giant");
+      expect(enemyLanguages.at(8).text()).toBe("languages.gnomish");
+      expect(enemyLanguages.at(9).text()).toBe("languages.goblin");
+      expect(enemyLanguages.at(10).text()).toBe("languages.halfling");
+      expect(enemyLanguages.at(11).text()).toBe("languages.infernal");
+      expect(enemyLanguages.at(12).text()).toBe("languages.orc");
+      expect(enemyLanguages.at(13).text()).toBe("languages.primordial");
+      expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
+      expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
+
+      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+
+      favoredEnemy.trigger("click");
+      await wrapper.vm.$nextTick();
+
+      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+
+      // Auto Selection
+      expect(wrapper.bonuses.enemyLanguages.selected).toEqual([]);
+    }, 5000);
+  });
+
+  it("Enemy Languages - Plants", async () => {
+    wrapper.setProps({
+      classData: {
+        id: "test",
+        bonuses: {
+          favoredEnemies: {
+            choices: ["all"],
+            amount: 1,
+            selected: [],
+          },
+          enemyLanguages: {
+            choices: ["all"],
+            amount: 1,
+            selected: [],
+          },
+        },
+      },
+    });
+
+    // Next tick wasn't waiting long enough, so waiting with setTimeout
+    setTimeout(async () => {
+      let favoredEnemy = wrapper
+        .findAll(".favored-enemy-bonus-item-label")
+        .at(11);
+      let enemyLanguages = wrapper.findAll(".enemy-language-bonus-item-label");
+
+      expect(favoredEnemy.text()).toBe("enemy_types.beasts");
+
+      expect(enemyLanguages.at(0).text()).toBe("languages.abyssal");
+      expect(enemyLanguages.at(1).text()).toBe("languages.celestial");
+      expect(enemyLanguages.at(2).text()).toBe("languages.common");
+      expect(enemyLanguages.at(3).text()).toBe("languages.deep_speech");
+      expect(enemyLanguages.at(4).text()).toBe("languages.draconic");
+      expect(enemyLanguages.at(5).text()).toBe("languages.dwarvish");
+      expect(enemyLanguages.at(6).text()).toBe("languages.elvish");
+      expect(enemyLanguages.at(7).text()).toBe("languages.giant");
+      expect(enemyLanguages.at(8).text()).toBe("languages.gnomish");
+      expect(enemyLanguages.at(9).text()).toBe("languages.goblin");
+      expect(enemyLanguages.at(10).text()).toBe("languages.halfling");
+      expect(enemyLanguages.at(11).text()).toBe("languages.infernal");
+      expect(enemyLanguages.at(12).text()).toBe("languages.orc");
+      expect(enemyLanguages.at(13).text()).toBe("languages.primordial");
+      expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
+      expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
+
+      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+
+      favoredEnemy.trigger("click");
+      await wrapper.vm.$nextTick();
+
+      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+
+      // Auto Selection
+      expect(wrapper.bonuses.enemyLanguages.selected).toEqual([]);
+    }, 5000);
+  });
+
+  it("Enemy Languages - Undead", async () => {
+    wrapper.setProps({
+      classData: {
+        id: "test",
+        bonuses: {
+          favoredEnemies: {
+            choices: ["all"],
+            amount: 1,
+            selected: [],
+          },
+          enemyLanguages: {
+            choices: ["all"],
+            amount: 1,
+            selected: [],
+          },
+        },
+      },
+    });
+
+    // Next tick wasn't waiting long enough, so waiting with setTimeout
+    setTimeout(async () => {
+      let favoredEnemy = wrapper
+        .findAll(".favored-enemy-bonus-item-label")
+        .at(12);
+      let enemyLanguages = wrapper.findAll(".enemy-language-bonus-item-label");
+
+      expect(favoredEnemy.text()).toBe("enemy_types.beasts");
+
+      expect(enemyLanguages.at(0).text()).toBe("languages.abyssal");
+      expect(enemyLanguages.at(1).text()).toBe("languages.celestial");
+      expect(enemyLanguages.at(2).text()).toBe("languages.common");
+      expect(enemyLanguages.at(3).text()).toBe("languages.deep_speech");
+      expect(enemyLanguages.at(4).text()).toBe("languages.draconic");
+      expect(enemyLanguages.at(5).text()).toBe("languages.dwarvish");
+      expect(enemyLanguages.at(6).text()).toBe("languages.elvish");
+      expect(enemyLanguages.at(7).text()).toBe("languages.giant");
+      expect(enemyLanguages.at(8).text()).toBe("languages.gnomish");
+      expect(enemyLanguages.at(9).text()).toBe("languages.goblin");
+      expect(enemyLanguages.at(10).text()).toBe("languages.halfling");
+      expect(enemyLanguages.at(11).text()).toBe("languages.infernal");
+      expect(enemyLanguages.at(12).text()).toBe("languages.orc");
+      expect(enemyLanguages.at(13).text()).toBe("languages.primordial");
+      expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
+      expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
+
+      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+
+      favoredEnemy.trigger("click");
+      await wrapper.vm.$nextTick();
+
+      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+
+      // Auto Selection
+      expect(wrapper.bonuses.enemyLanguages.selected).toEqual([]);
+    }, 5000);
+  });
 
   // TODO: Write expertises test
 });

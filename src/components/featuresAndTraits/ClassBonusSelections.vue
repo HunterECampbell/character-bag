@@ -146,7 +146,7 @@
           "
           @click="updateFavoredEnemySelections(favoredEnemy)"
         >
-          <p class="bonus-item-label">
+          <p class="bonus-item-label favored-enemy-bonus-item-label">
             {{ favoredEnemy }}
           </p>
         </button>
@@ -185,7 +185,7 @@
           "
           @click="updateEnemyLanguageSelections(enemyLanguage)"
         >
-          <p class="bonus-item-label">
+          <p class="bonus-item-label enemy-language-bonus-item-label">
             {{ enemyLanguage }}
           </p>
         </button>

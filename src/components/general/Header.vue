@@ -1,7 +1,10 @@
 <template>
   <div id="header-area">
     <header id="header">
-      <div v-if="$route.name !== 'Login'" id="header-left">
+      <div
+        v-if="$route.name !== 'Login'"
+        id="header-left"
+      >
         <button
           v-if="$route.name !== 'CharacterCreation'"
           id="nav-menu-button"
@@ -39,7 +42,10 @@
         </button>
       </div>
 
-      <div v-if="$route.name !== 'Login'" id="header-right">
+      <div
+        v-if="$route.name !== 'Login'"
+        id="header-right"
+      >
         <button
           id="header-logout-button"
           class="primary-button"

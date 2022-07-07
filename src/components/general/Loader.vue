@@ -1,5 +1,8 @@
 <template>
-  <section v-if="isLoading" class="loader-component">
+  <section
+    v-if="isLoading"
+    class="loader-component"
+  >
     <BagLogoIcon class="logo-loader" />
     <p class="loading-text">
       {{ calculatedLoadingText }}

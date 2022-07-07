@@ -1,6 +1,9 @@
 <template>
   <div class="bonus-selections">
-    <div v-if="racialData.id === 'custom'" class="input-area">
+    <div
+      v-if="racialData.id === 'custom'"
+      class="input-area"
+    >
       <label for="custom-race-input">{{
         $t("character_creation.races.modal.inputs.race")
       }}</label>
@@ -8,14 +11,17 @@
         id="custom-race-input"
         v-model="racialData.name"
         @input="checkIsValid"
-      />
+      >
     </div>
 
     <h1 class="bonus-header card-header">
       {{ $t("general_labels.select_bonus") }}
     </h1>
 
-    <div v-if="generalTraits && generalTraits.choices" class="bonus-section">
+    <div
+      v-if="generalTraits && generalTraits.choices"
+      class="bonus-section"
+    >
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
         {{
@@ -54,17 +60,26 @@
                 : $t(`racial_traits.${generalTrait.trait}.title`)
             }}
           </p>
-          <p v-if="generalTrait.value" class="general-trait-value">
+          <p
+            v-if="generalTrait.value"
+            class="general-trait-value"
+          >
             {{ generalTrait.value }}
           </p>
-          <p v-else class="general-trait-description">
+          <p
+            v-else
+            class="general-trait-description"
+          >
             {{ $t(`racial_traits.${generalTrait.trait}.description`) }}
           </p>
         </button>
       </div>
     </div>
 
-    <div v-if="sizes && sizes.choices" class="bonus-section">
+    <div
+      v-if="sizes && sizes.choices"
+      class="bonus-section"
+    >
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
         {{ sizes.amount }}
@@ -96,7 +111,10 @@
       </div>
     </div>
 
-    <div v-if="speeds && speeds.choices" class="bonus-section">
+    <div
+      v-if="speeds && speeds.choices"
+      class="bonus-section"
+    >
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
         {{ speeds.amount }}
@@ -118,7 +136,7 @@
           )}`"
           :disabled="
             !bonuses.speeds.selected.includes(speed) &&
-            bonuses.speeds.amount === 0
+              bonuses.speeds.amount === 0
           "
           @click="updateSpeedSelections(speed)"
         >
@@ -129,7 +147,10 @@
       </div>
     </div>
 
-    <div v-if="stats && stats.choices" class="bonus-section">
+    <div
+      v-if="stats && stats.choices"
+      class="bonus-section"
+    >
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
         {{
@@ -143,7 +164,10 @@
             : $t("general_labels.stat_bonuses")
         }}
       </h1>
-      <div :key="updateStats" class="bonus-item-area">
+      <div
+        :key="updateStats"
+        class="bonus-item-area"
+      >
         <div
           v-for="(stat, index) in stats.choices"
           :id="`stat-bonus-${index}`"
@@ -160,7 +184,10 @@
           <p class="bonus-item-label">
             {{ stat }}
           </p>
-          <p :key="stats.selected[stat.toLowerCase()]" class="bonus-item-value">
+          <p
+            :key="stats.selected[stat.toLowerCase()]"
+            class="bonus-item-value"
+          >
             {{ stats.selected[stat.toLowerCase()] || 0 }}
           </p>
           <div class="counter-area">
@@ -172,8 +199,8 @@
               :disabled="
                 (racialData.id === 'custom' &&
                   stats.selected[stat.toLowerCase()] === -10) ||
-                (racialData.id !== 'custom' &&
-                  !stats.selected[stat.toLowerCase()])
+                  (racialData.id !== 'custom' &&
+                    !stats.selected[stat.toLowerCase()])
               "
               @click="decreaseStatValue(stat.toLowerCase())"
             >
@@ -187,7 +214,7 @@
               :disabled="
                 (racialData.id === 'custom' &&
                   stats.selected[stat.toLowerCase()] === 10) ||
-                (racialData.id !== 'custom' && statUpdateCount === stats.amount)
+                  (racialData.id !== 'custom' && statUpdateCount === stats.amount)
               "
               @click="increaseStatValue(stat.toLowerCase())"
             >
@@ -198,7 +225,10 @@
       </div>
     </div>
 
-    <div v-if="skills && skills.choices" class="bonus-section">
+    <div
+      v-if="skills && skills.choices"
+      class="bonus-section"
+    >
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
         {{
@@ -212,7 +242,10 @@
             : $t("general_labels.skill_bonuses")
         }}
       </h1>
-      <div :key="updateSkills" class="bonus-item-area">
+      <div
+        :key="updateSkills"
+        class="bonus-item-area"
+      >
         <div
           v-for="(skill, index) in skills.choices"
           :id="`skill-bonus-${index}`"
@@ -244,8 +277,8 @@
               :disabled="
                 (racialData.id === 'custom' &&
                   skills.selected[skill.toLowerCase()] === -10) ||
-                (racialData.id !== 'custom' &&
-                  !skills.selected[skill.toLowerCase()])
+                  (racialData.id !== 'custom' &&
+                    !skills.selected[skill.toLowerCase()])
               "
               @click="decreaseSkillValue(skill.toLowerCase())"
             >
@@ -259,8 +292,8 @@
               :disabled="
                 (racialData.id === 'custom' &&
                   skills.selected[skill.toLowerCase()] === 10) ||
-                (racialData.id !== 'custom' &&
-                  skillUpdateCount === skills.amount)
+                  (racialData.id !== 'custom' &&
+                    skillUpdateCount === skills.amount)
               "
               @click="increaseSkillValue(skill.toLowerCase())"
             >
@@ -271,7 +304,10 @@
       </div>
     </div>
 
-    <div v-if="proficiencies && proficiencies.choices" class="bonus-section">
+    <div
+      v-if="proficiencies && proficiencies.choices"
+      class="bonus-section"
+    >
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
         {{
@@ -299,8 +335,8 @@
           )}`"
           :disabled="
             racialData.id !== 'custom' &&
-            !bonuses.proficiencies.selected.includes(proficiency) &&
-            bonuses.proficiencies.amount === 0
+              !bonuses.proficiencies.selected.includes(proficiency) &&
+              bonuses.proficiencies.amount === 0
           "
           @click="updateProficiencySelections(proficiency)"
         >
@@ -311,7 +347,10 @@
       </div>
     </div>
 
-    <div v-if="artisanTools && artisanTools.choices" class="bonus-section">
+    <div
+      v-if="artisanTools && artisanTools.choices"
+      class="bonus-section"
+    >
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
         {{ artisanTools.amount }}
@@ -335,7 +374,7 @@
           )}`"
           :disabled="
             !bonuses.artisanTools.selected.includes(artisanTool) &&
-            bonuses.artisanTools.amount === 0
+              bonuses.artisanTools.amount === 0
           "
           @click="updateArtisanToolsSelections(artisanTool)"
         >
@@ -346,7 +385,10 @@
       </div>
     </div>
 
-    <div v-if="gamingSets && gamingSets.choices" class="bonus-section">
+    <div
+      v-if="gamingSets && gamingSets.choices"
+      class="bonus-section"
+    >
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
         {{ gamingSets.amount }}
@@ -370,7 +412,7 @@
           )}`"
           :disabled="
             !bonuses.gamingSets.selected.includes(gamingSet) &&
-            bonuses.gamingSets.amount === 0
+              bonuses.gamingSets.amount === 0
           "
           @click="updateGamingSetsSelections(gamingSet)"
         >
@@ -381,7 +423,10 @@
       </div>
     </div>
 
-    <div v-if="resistances && resistances.choices" class="bonus-section">
+    <div
+      v-if="resistances && resistances.choices"
+      class="bonus-section"
+    >
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
         {{
@@ -409,8 +454,8 @@
           )}`"
           :disabled="
             racialData.id !== 'custom' &&
-            !bonuses.resistances.selected.includes(resistance) &&
-            bonuses.resistances.amount === 0
+              !bonuses.resistances.selected.includes(resistance) &&
+              bonuses.resistances.amount === 0
           "
           @click="updateResistanceSelections(resistance)"
         >
@@ -421,7 +466,10 @@
       </div>
     </div>
 
-    <div v-if="languages && languages.choices" class="bonus-section">
+    <div
+      v-if="languages && languages.choices"
+      class="bonus-section"
+    >
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
         {{
@@ -447,8 +495,8 @@
           )}`"
           :disabled="
             racialData.id !== 'custom' &&
-            !bonuses.languages.selected.includes(language) &&
-            bonuses.languages.amount === 0
+              !bonuses.languages.selected.includes(language) &&
+              bonuses.languages.amount === 0
           "
           @click="updateLanguageSelections(language)"
         >
@@ -459,7 +507,10 @@
       </div>
     </div>
 
-    <div v-if="general && general.choices" class="bonus-section">
+    <div
+      v-if="general && general.choices"
+      class="bonus-section"
+    >
       <h1 class="card-subheader">
         {{ $t("general_labels.choose") }}
         {{ general.amount }}
@@ -477,7 +528,7 @@
           )}`"
           :disabled="
             !bonuses.general.selected.includes(choice) &&
-            bonuses.general.amount === 0
+              bonuses.general.amount === 0
           "
           @click="updateGeneralSelections(choice)"
         >
