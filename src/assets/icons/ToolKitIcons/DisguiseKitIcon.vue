@@ -103,6 +103,6 @@
 
 <script>
 export default {
-  name: "DisguiseKit",
+  name: 'DisguiseKit',
 };
 </script>

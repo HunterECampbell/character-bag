@@ -83,6 +83,6 @@
 
 <script>
 export default {
-  name: "WeaponsIcon",
+  name: 'WeaponsIcon',
 };
 </script>

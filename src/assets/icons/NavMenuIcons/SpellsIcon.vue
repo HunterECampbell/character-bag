@@ -76,7 +76,7 @@
 
 <script>
 export default {
-  name: "SpellsIcon",
+  name: 'SpellsIcon',
 };
 </script>
 

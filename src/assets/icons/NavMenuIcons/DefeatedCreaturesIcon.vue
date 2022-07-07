@@ -67,6 +67,6 @@
 
 <script>
 export default {
-  name: "DefeatedCreaturesIcon",
+  name: 'DefeatedCreaturesIcon',
 };
 </script>

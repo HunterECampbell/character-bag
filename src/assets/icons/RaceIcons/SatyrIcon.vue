@@ -244,7 +244,7 @@
 
 <script>
 export default {
-  name: "Satyr",
+  name: 'Satyr',
 };
 </script>
 

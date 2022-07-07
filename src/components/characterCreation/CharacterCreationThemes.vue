@@ -1,10 +1,12 @@
 <template>
-  <div id="character-creation-themes-area">Themes</div>
+  <div id="character-creation-themes-area">
+    Themes
+  </div>
 </template>
 
 <script>
 export default {
-  name: "CharacterCreationThemes",
+  name: 'CharacterCreationThemes',
 };
 </script>
 

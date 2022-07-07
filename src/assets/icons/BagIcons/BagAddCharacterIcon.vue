@@ -32,6 +32,6 @@
 
 <script>
 export default {
-  name: "BagAddCharacterIcon",
+  name: 'BagAddCharacterIcon',
 };
 </script>

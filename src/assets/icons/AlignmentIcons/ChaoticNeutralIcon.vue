@@ -91,6 +91,6 @@
 
 <script>
 export default {
-  name: "ChaoticNeutral",
+  name: 'ChaoticNeutral',
 };
 </script>

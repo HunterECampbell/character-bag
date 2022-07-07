@@ -305,6 +305,6 @@
 
 <script>
 export default {
-  name: "Bugbear",
+  name: 'Bugbear',
 };
 </script>

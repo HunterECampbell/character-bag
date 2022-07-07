@@ -1,6 +1,12 @@
 <template>
-  <div id="character-creation-page" class="view">
-    <div id="character-creation-header" v-if="screenSize > 450">
+  <div
+    id="character-creation-page"
+    class="view"
+  >
+    <div
+      v-if="screenSize > 450"
+      id="character-creation-header"
+    >
       <section id="tabs-area">
         <button
           id="races-section-button"
@@ -10,10 +16,13 @@
           :title="$t('character_creation.buttons.titles.races')"
           @click="updateTabIndexes(0)"
         >
-          {{ $t("character_creation.buttons.races") }}
+          {{ $t('character_creation.buttons.races') }}
         </button>
 
-        <mdicon class="next-icon" name="chevron-right" />
+        <mdicon
+          class="next-icon"
+          name="chevron-right"
+        />
 
         <button
           id="classes-section-button"
@@ -23,10 +32,13 @@
           :title="$t('character_creation.buttons.titles.classes')"
           @click="updateTabIndexes(1)"
         >
-          {{ $t("character_creation.buttons.classes") }}
+          {{ $t('character_creation.buttons.classes') }}
         </button>
 
-        <mdicon class="next-icon" name="chevron-right" />
+        <mdicon
+          class="next-icon"
+          name="chevron-right"
+        />
 
         <button
           id="abilities-section-button"
@@ -36,10 +48,13 @@
           :title="$t('character_creation.buttons.titles.abilities')"
           @click="updateTabIndexes(2)"
         >
-          {{ $t("character_creation.buttons.abilities") }}
+          {{ $t('character_creation.buttons.abilities') }}
         </button>
 
-        <mdicon class="next-icon" name="chevron-right" />
+        <mdicon
+          class="next-icon"
+          name="chevron-right"
+        />
 
         <button
           id="description-section-button"
@@ -49,10 +64,13 @@
           :title="$t('character_creation.buttons.titles.description')"
           @click="updateTabIndexes(3)"
         >
-          {{ $t("character_creation.buttons.description") }}
+          {{ $t('character_creation.buttons.description') }}
         </button>
 
-        <mdicon class="next-icon" name="chevron-right" />
+        <mdicon
+          class="next-icon"
+          name="chevron-right"
+        />
 
         <button
           id="spells-section-button"
@@ -62,10 +80,13 @@
           :title="$t('character_creation.buttons.titles.spells')"
           @click="updateTabIndexes(4)"
         >
-          {{ $t("character_creation.buttons.spells") }}
+          {{ $t('character_creation.buttons.spells') }}
         </button>
 
-        <mdicon class="next-icon" name="chevron-right" />
+        <mdicon
+          class="next-icon"
+          name="chevron-right"
+        />
 
         <button
           id="equipment-section-button"
@@ -75,10 +96,13 @@
           :title="$t('character_creation.buttons.titles.equipment')"
           @click="updateTabIndexes(5)"
         >
-          {{ $t("character_creation.buttons.equipment") }}
+          {{ $t('character_creation.buttons.equipment') }}
         </button>
 
-        <mdicon class="next-icon" name="chevron-right" />
+        <mdicon
+          class="next-icon"
+          name="chevron-right"
+        />
 
         <button
           id="gold-section-button"
@@ -88,10 +112,13 @@
           :title="$t('character_creation.buttons.titles.gold')"
           @click="updateTabIndexes(6)"
         >
-          {{ $t("character_creation.buttons.gold") }}
+          {{ $t('character_creation.buttons.gold') }}
         </button>
 
-        <mdicon class="next-icon" name="chevron-right" />
+        <mdicon
+          class="next-icon"
+          name="chevron-right"
+        />
 
         <button
           id="themes-section-button"
@@ -101,7 +128,7 @@
           :title="$t('character_creation.buttons.titles.themes')"
           @click="updateTabIndexes(7)"
         >
-          {{ $t("character_creation.buttons.themes") }}
+          {{ $t('character_creation.buttons.themes') }}
         </button>
       </section>
     </div>
@@ -109,22 +136,42 @@
     <div id="character-creation-body">
       <transition-group
         id="creation-transition-area"
-        :name="
-          previousTabIndex < currentTabIndex ? 'slide-left' : 'slide-right'
-        "
+        :name="previousTabIndex < currentTabIndex ? 'slide-left' : 'slide-right'"
       >
         <CharacterCreationRaces
           v-show="currentTabIndex === 0"
           key="0"
           @updateRace="racesAreValid = $event"
         />
-        <CharacterCreationClasses v-show="currentTabIndex === 1" key="1" />
-        <CharacterCreationAbilities v-show="currentTabIndex === 2" key="2" />
-        <CharacterCreationDescription v-show="currentTabIndex === 3" key="3" />
-        <CharacterCreationSpells v-show="currentTabIndex === 4" key="4" />
-        <CharacterCreationEquipment v-show="currentTabIndex === 5" key="5" />
-        <CharacterCreationGold v-show="currentTabIndex === 6" key="6" />
-        <CharacterCreationThemes v-show="currentTabIndex === 7" key="7" />
+        <CharacterCreationClasses
+          v-show="currentTabIndex === 1"
+          key="1"
+          @updateClass="classesAreValid = $event"
+        />
+        <CharacterCreationAbilities
+          v-show="currentTabIndex === 2"
+          key="2"
+        />
+        <CharacterCreationDescription
+          v-show="currentTabIndex === 3"
+          key="3"
+        />
+        <CharacterCreationSpells
+          v-show="currentTabIndex === 4"
+          key="4"
+        />
+        <CharacterCreationEquipment
+          v-show="currentTabIndex === 5"
+          key="5"
+        />
+        <CharacterCreationGold
+          v-show="currentTabIndex === 6"
+          key="6"
+        />
+        <CharacterCreationThemes
+          v-show="currentTabIndex === 7"
+          key="7"
+        />
       </transition-group>
     </div>
 
@@ -149,7 +196,7 @@
           class="dot-button"
           :class="{ 'active-dot-button': currentTabIndex === 0 }"
           :title="`${$t('character_creation.buttons.races')} ${$t(
-            'character_creation.buttons.titles.dot'
+            'character_creation.buttons.titles.dot',
           )}`"
           tabindex="0"
           @click="updateTabIndexes(0)"
@@ -160,7 +207,7 @@
           id="races-check-button"
           class="check-icon-area"
           :title="`${$t('character_creation.buttons.races')} ${$t(
-            'character_creation.buttons.titles.complete'
+            'character_creation.buttons.titles.complete',
           )}`"
           tabindex="0"
           @click="updateTabIndexes(0)"
@@ -179,7 +226,7 @@
           class="dot-button"
           :class="{ 'active-dot-button': currentTabIndex === 1 }"
           :title="`${$t('character_creation.buttons.classes')} ${$t(
-            'character_creation.buttons.titles.dot'
+            'character_creation.buttons.titles.dot',
           )}`"
           tabindex="0"
           @click="updateTabIndexes(1)"
@@ -190,7 +237,7 @@
           id="classes-check-button"
           class="check-icon-area"
           :title="`${$t('character_creation.buttons.classes')} ${$t(
-            'character_creation.buttons.titles.complete'
+            'character_creation.buttons.titles.complete',
           )}`"
           tabindex="0"
           @click="updateTabIndexes(1)"
@@ -209,7 +256,7 @@
           class="dot-button"
           :class="{ 'active-dot-button': currentTabIndex === 2 }"
           :title="`${$t('character_creation.buttons.abilities')} ${$t(
-            'character_creation.buttons.titles.dot'
+            'character_creation.buttons.titles.dot',
           )}`"
           tabindex="0"
           @click="updateTabIndexes(2)"
@@ -220,7 +267,7 @@
           id="abilities-check-button"
           class="check-icon-area"
           :title="`${$t('character_creation.buttons.abilities')} ${$t(
-            'character_creation.buttons.titles.complete'
+            'character_creation.buttons.titles.complete',
           )}`"
           tabindex="0"
           @click="updateTabIndexes(2)"
@@ -239,7 +286,7 @@
           class="dot-button"
           :class="{ 'active-dot-button': currentTabIndex === 3 }"
           :title="`${$t('character_creation.buttons.description')} ${$t(
-            'character_creation.buttons.titles.dot'
+            'character_creation.buttons.titles.dot',
           )}`"
           tabindex="0"
           @click="updateTabIndexes(3)"
@@ -250,7 +297,7 @@
           id="description-check-button"
           class="check-icon-area"
           :title="`${$t('character_creation.buttons.description')} ${$t(
-            'character_creation.buttons.titles.complete'
+            'character_creation.buttons.titles.complete',
           )}`"
           tabindex="0"
           @click="updateTabIndexes(3)"
@@ -269,7 +316,7 @@
           class="dot-button"
           :class="{ 'active-dot-button': currentTabIndex === 4 }"
           :title="`${$t('character_creation.buttons.spells')} ${$t(
-            'character_creation.buttons.titles.dot'
+            'character_creation.buttons.titles.dot',
           )}`"
           tabindex="0"
           @click="updateTabIndexes(4)"
@@ -280,7 +327,7 @@
           id="spells-check-button"
           class="check-icon-area"
           :title="`${$t('character_creation.buttons.spells')} ${$t(
-            'character_creation.buttons.titles.complete'
+            'character_creation.buttons.titles.complete',
           )}`"
           tabindex="0"
           @click="updateTabIndexes(4)"
@@ -299,7 +346,7 @@
           class="dot-button"
           :class="{ 'active-dot-button': currentTabIndex === 5 }"
           :title="`${$t('character_creation.buttons.equipment')} ${$t(
-            'character_creation.buttons.titles.dot'
+            'character_creation.buttons.titles.dot',
           )}`"
           tabindex="0"
           @click="updateTabIndexes(5)"
@@ -310,7 +357,7 @@
           id="equipment-check-button"
           class="check-icon-area"
           :title="`${$t('character_creation.buttons.equipment')} ${$t(
-            'character_creation.buttons.titles.complete'
+            'character_creation.buttons.titles.complete',
           )}`"
           tabindex="0"
           @click="updateTabIndexes(5)"
@@ -329,7 +376,7 @@
           class="dot-button"
           :class="{ 'active-dot-button': currentTabIndex === 6 }"
           :title="`${$t('character_creation.buttons.gold')} ${$t(
-            'character_creation.buttons.titles.dot'
+            'character_creation.buttons.titles.dot',
           )}`"
           tabindex="0"
           @click="updateTabIndexes(6)"
@@ -340,7 +387,7 @@
           id="gold-check-button"
           class="check-icon-area"
           :title="`${$t('character_creation.buttons.gold')} ${$t(
-            'character_creation.buttons.titles.complete'
+            'character_creation.buttons.titles.complete',
           )}`"
           tabindex="0"
           @click="updateTabIndexes(6)"
@@ -359,7 +406,7 @@
           class="dot-button"
           :class="{ 'active-dot-button': currentTabIndex === 7 }"
           :title="`${$t('character_creation.buttons.themes')} ${$t(
-            'character_creation.buttons.titles.dot'
+            'character_creation.buttons.titles.dot',
           )}`"
           tabindex="0"
           @click="updateTabIndexes(7)"
@@ -370,7 +417,7 @@
           id="themes-check-button"
           class="check-icon-area"
           :title="`${$t('character_creation.buttons.themes')} ${$t(
-            'character_creation.buttons.titles.complete'
+            'character_creation.buttons.titles.complete',
           )}`"
           tabindex="0"
           @click="updateTabIndexes(7)"
@@ -405,17 +452,17 @@
           :title="$t('character_creation.buttons.titles.finish')"
           :disabled="
             !racesAreValid ||
-            !classesAreValid ||
-            !abilitiesAreValid ||
-            !descriptionIsValid ||
-            !spellsAreValid ||
-            !equipmentIsValid ||
-            !goldIsValid ||
-            !themesAreValid
+              !classesAreValid ||
+              !abilitiesAreValid ||
+              !descriptionIsValid ||
+              !spellsAreValid ||
+              !equipmentIsValid ||
+              !goldIsValid ||
+              !themesAreValid
           "
           @click="createCharacter"
         >
-          {{ $t("character_creation.buttons.finish") }}
+          {{ $t('character_creation.buttons.finish') }}
         </button>
       </div>
     </div>
@@ -423,17 +470,17 @@
 </template>
 
 <script>
-import CharacterCreationRaces from "@/components/characterCreation/CharacterCreationRaces.vue";
-import CharacterCreationClasses from "@/components/characterCreation/CharacterCreationClasses.vue";
-import CharacterCreationAbilities from "@/components/characterCreation/CharacterCreationAbilities.vue";
-import CharacterCreationDescription from "@/components/characterCreation/CharacterCreationDescription.vue";
-import CharacterCreationSpells from "@/components/characterCreation/CharacterCreationSpells.vue";
-import CharacterCreationEquipment from "@/components/characterCreation/CharacterCreationEquipment.vue";
-import CharacterCreationGold from "@/components/characterCreation/CharacterCreationGold.vue";
-import CharacterCreationThemes from "@/components/characterCreation/CharacterCreationThemes.vue";
+import CharacterCreationRaces from '@/components/characterCreation/CharacterCreationRaces.vue';
+import CharacterCreationClasses from '@/components/characterCreation/CharacterCreationClasses.vue';
+import CharacterCreationAbilities from '@/components/characterCreation/CharacterCreationAbilities.vue';
+import CharacterCreationDescription from '@/components/characterCreation/CharacterCreationDescription.vue';
+import CharacterCreationSpells from '@/components/characterCreation/CharacterCreationSpells.vue';
+import CharacterCreationEquipment from '@/components/characterCreation/CharacterCreationEquipment.vue';
+import CharacterCreationGold from '@/components/characterCreation/CharacterCreationGold.vue';
+import CharacterCreationThemes from '@/components/characterCreation/CharacterCreationThemes.vue';
 
 export default {
-  name: "CharacterCreation",
+  name: 'CharacterCreation',
   components: {
     CharacterCreationRaces,
     CharacterCreationClasses,
@@ -464,7 +511,7 @@ export default {
   },
   methods: {
     createCharacter() {
-      console.log("Create Character Click");
+      console.log('Create Character Click');
     },
     decrementTabIndex() {
       this.previousTabIndex = this.currentTabIndex;
@@ -517,7 +564,7 @@ export default {
         box-shadow: $box-shadow;
       }
 
-      .next-icon svg {
+      .next-icon ::v-deep svg {
         height: 36px;
         width: 36px;
         margin-top: -6px;

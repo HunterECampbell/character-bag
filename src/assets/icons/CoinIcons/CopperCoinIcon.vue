@@ -331,7 +331,7 @@
 
 <script>
 export default {
-  name: "CopperCoin",
+  name: 'CopperCoin',
 };
 </script>
 

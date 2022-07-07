@@ -67,6 +67,6 @@
 
 <script>
 export default {
-  name: "JournalIcon",
+  name: 'JournalIcon',
 };
 </script>

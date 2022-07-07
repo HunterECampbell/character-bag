@@ -10,6 +10,8 @@
       }
     },
     "nav_accessibility": {
+      "close": "Close Button",
+      "character_apps": "Character Apps",
       "character_bag": "Navigate to Character Bag",
       "stats": "Navigate to Stats",
       "features_and_traits": "Navigate to Features and Traits",
@@ -109,7 +111,7 @@
       "buttons": {
         "titles": {
           "default": "Button",
-          "custom": "Custom Race Button"
+          "custom": "Custom Race"
         }
       },
       "modal": {
@@ -138,6 +140,1996 @@
             "speed_bonus": "Speed Bonus Button",
             "resistance_bonus": "Resistance Bonus Button",
             "general_traits_bonus": "Racial Trait Bonus Button"
+          }
+        }
+      }
+    },
+    "classes": {
+      "title": "Choose a Class",
+      "subtitles": {
+        "hit_points": "Hit Points",
+        "languages": "Languages",
+        "proficiency_bonus": "Proficiency Bonus",
+        "armor_proficiencies": "Armor Proficiencies",
+        "weapon_proficiencies": "Weapon Proficiencies",
+        "tool_proficiencies": "Tool Proficiencies",
+        "starting_equipment": "Starting Equipment",
+        "class_features": "Class Features"
+      },
+      "labels": {
+        "ability_score": "Ability Score",
+        "activation_time": "Activation Time",
+        "range": "Range",
+        "duration": "Duration",
+        "uses": "Uses",
+        "armor_class": "Armor Class",
+        "bonus": "Bonus",
+        "bonuses": "Bonuses",
+        "penalties": "Penalties",
+        "immunities": "Immunities",
+        "advantages": "Advantages",
+        "disadvantages": "Disadvantages",
+        "resistances": "Resistances",
+        "no_new_features": "No New Class Features for this Level",
+        "hit_points_value": "Hit Points Value",
+        "hit_points_value_subheader": "This will determine the HP you gain per level",
+        "spell_modifier": "This will determine the stat you use when casting spells"
+      },
+      "buttons": {
+        "titles": {
+          "default": "Button",
+          "custom": "Custom Class"
+        }
+      },
+      "modal": {
+        "inputs": {
+          "class": "Class"
+        },
+        "buttons": {
+          "select_class": "Select Class",
+          "deselect_class": "Deselect Class",
+          "save_bonuses": "Save Bonuses",
+          "titles": {
+            "general": "Button",
+            "close": "Close Modal Button",
+            "select_class": "Select Class Button",
+            "deselect_class": "Deselect Class Button",
+            "save_bonuses": "Save Bonuses Button",
+            "land_bonus": "Land Button",
+            "fighting_style_bonus": "Fighting Style Button",
+            "favored_enemy": "Favored Enemy Button",
+            "enemy_languages": "Favored Enemy Language Button",
+            "favored_terrain": "Favored Terrain Button",
+            "dragon_ancestor": "Ancestor Button",
+            "hit_point_bonus": "Hit Point Button",
+            "stat_bonus": "Stat Bonus Button",
+            "skill_bonus": "Skill Bonus Button",
+            "expertise_bonus": "Expertise Button",
+            "cantrip_bonus": "Cantrip Button",
+            "level_1_spell_bonus": "Level 1 Spell Button",
+            "tool_bonus": "Tool Proficiency Button",
+            "armor_bonus": "Armor Proficiency Button",
+            "weapon_bonus": "Weapon Proficiency Button",
+            "spell_modifier_bonus": "Spell Modifier Button"
+          }
+        }
+      },
+      "ability_score_improvement": {
+        "name_1": "Ability Score Improvement 1",
+        "name_2": "Ability Score Improvement 2",
+        "name_3": "Ability Score Improvement 3",
+        "name_4": "Ability Score Improvement 4",
+        "name_5": "Ability Score Improvement 5",
+        "name_6": "Ability Score Improvement 6",
+        "name_7": "Ability Score Improvement 7"
+      },
+      "barbarian": {
+        "description": {
+          "value_1": "For some, there is only rage. In the ways of their people, in the fury of their passion, in the howl of battle, conflict is all these brutal souls know. Savages, hired muscle, masters of vicious martial techniques, they are not soldiers or professional warriors — they are the battle possessed, creatures of slaughter and spirits of war.",
+          "value_2": "Known as barbarians, these warmongers know little of training, preparation, or the rules of warfare; for them, only the moment exists, with the foes that stand before them and the knowledge that the next moment might hold their death. They possess a sixth sense in regard to danger and the endurance to weather all that might entail.",
+          "value_3": "These brutal warriors might rise from all walks of life, both civilized and savage, though whole societies embracing such philosophies roam the wild places of the world. Within barbarians storms the primal spirit of battle, and woe to those who face their rage."
+        },
+        "rage": {
+          "name": "Rage",
+          "description": {
+            "value_1": "In battle, you fight with primal ferocity. On your turn, you can enter a rage as a bonus action.",
+            "value_2": "While raging, you gain the following benefits if you aren't wearing heavy armor:"
+          },
+          "description_list": {
+            "value_1": "You have advantage on Strength checks and Strength saving throws.",
+            "value_2": "When you make a melee weapon attack using Strength, you gain a bonus to the damage roll that increases as you gain levels as a barbarian, as shown in your Rage Damage.",
+            "value_3": "You have resistance to bludgeoning, piercing, and slashing damage."
+          },
+          "description_after": {
+            "value_1": "If you are able to cast spells, you can't cast them or concentrate on them while raging.",
+            "value_2": "Your rage lasts for 1 minute (10 turns). It ends early if you are knocked unconscious or if your turn ends and you haven't attacked a hostile creature since your last turn or taken damage since then. You can also end your rage on your turn as a bonus action.",
+            "value_3": "Once you have raged the number of times shown for your barbarian level, you must finish a long rest before you can rage again."
+          }
+        },
+        "unarmored_defense": {
+          "name": "Unarmored Defense",
+          "armor_class": "10 + your Dexterity Modifier + your Constitution Modifier",
+          "description": {
+            "value_1": "While you are not wearing any armor, your Armor Class equals 10 + your Dexterity modifier + your Constitution modifier.",
+            "value_2": "You can use a shield and still gain this benefit."
+          }
+        },
+        "reckless_attack": {
+          "name": "Reckless Attack",
+          "description": {
+            "value_1": "You can throw aside all concern for defense to attack with fierce desperation. When you make your first attack on your turn, you can decide to attack recklessly. Doing so gives you advantage on melee weapon attack rolls using Strength during this turn, but attack rolls against you have advantage until your next turn."
+          }
+        },
+        "danger_sense": {
+          "name": "Danger Sense",
+          "description": {
+            "value_1": "You gain an uncanny sense of when things nearby aren't as they should be, giving you an edge when you dodge away from danger.",
+            "value_2": "You have advantage on Dexterity saving throws against effects that you can see, such as traps and spells.",
+            "value_3": "To gain this benefit, you can't be blinded, deafened, or incapacitated."
+          }
+        },
+        "frenzy": {
+          "name": "Frenzy",
+          "advantage": "+1 Weapon Attack as a Bonus Action during your Rage",
+          "description": {
+            "value_1": "You can go into a frenzy when you rage. If you do so, for the duration of your rage you can make a single melee weapon attack as a bonus action on each of your turns after this one.",
+            "value_2": "When your rage ends, you suffer 1 level of exhaustion."
+          }
+        },
+        "extra_attack": {
+          "name": "Extra Attack",
+          "bonus": "Attack 2x per turn"
+        },
+        "fast_movement": {
+          "name": "Fast Movement",
+          "bonus": "2 Square Speed Boost without Heavy Armor equipped"
+        },
+        "mindless_rage": {
+          "name": "Mindless Rage",
+          "immunity": "Charmed and Frightened during your Rage",
+          "description": {
+            "value_1": "You can't be charmed or frightened while raging. If you are charmed or frightened when you enter your rage, the effect is suspended for the duration of the rage."
+          }
+        },
+        "feral_instinct": {
+          "name": "Feral Instinct",
+          "description": {
+            "value_1": "Your instincts are so honed that you have advantage on initiative rolls.",
+            "value_2": "Additionally, if you are surprised at the beginning of combat and aren't incapacitated, you can act normally on your first turn, but only if you enter your Rage before doing anything else on that turn."
+          }
+        },
+        "brutal_critical": {
+          "name_1": "Brutal Critical 1",
+          "name_2": "Brutal Critical 2",
+          "name_3": "Brutal Critical 3",
+          "bonus_1": "+1 Dice Roll on Critical Damage",
+          "bonus_2": "+2 Dice Rolls on Critical Damage",
+          "bonus_3": "+3 Dice Rolls on Critical Damage"
+        },
+        "intimidating_presence": {
+          "name": "Intimidating Presence",
+          "bonus": "Frighten 1 Creature",
+          "description": {
+            "value_1": "You can use your action to frighten someone with your menacing presence. When you do so, choose 1 creature that you can see within 6 squares of you. If the creature can see or hear you, it must succeed on a Wisdom saving throw (DC equal to 8 + your proficiency bonus + your Charisma modifier) or be frightened of you until the end of your next turn. On subsequent turns, you can use your action to extend the duration of this effect on the frightened creature until the end of your next turn. This effect ends if the creature ends its turn out of line of sight or more than 12 squares away from you.",
+            "value_2": "If the creature succeeds on its saving throw, you can't use this feature on that creature again for 24 hours."
+          }
+        },
+        "relentless_rage": {
+          "name": "Relentless Rage",
+          "description": {
+            "value_1": "Your rage can keep you fighting despite grievous wounds. If you drop to 0 hit points while you're raging and don't die outright, you can make a DC 10 Constitution saving throw. If you succeed, you drop to 1 hit point instead.",
+            "value_2": "Each time you use this feature after the first, the DC increases by 5. When you finish a short or long rest, the DC resets to 10."
+          }
+        },
+        "retaliation": {
+          "name": "Retaliation",
+          "bonus": "Make an Attack as a Reaction"
+        },
+        "persistent_rage": {
+          "name": "Persistent Rage",
+          "bonus": "Your rage only ends if you fall unconscious or if you choose to end it."
+        },
+        "indomitable_might": {
+          "name": "Indomitable Might",
+          "bonus": "If your total for a Strength check is less than your Strength score, you can use that score in place of the total."
+        },
+        "primal_champion": {
+          "name": "Primal Champion",
+          "bonus_1": "+4 Constitution",
+          "bonus_2": "+4 Strength",
+          "description": {
+            "value_1": "You embody the power of the wilds.",
+            "value_2": "Your Strength and Constitution scores increase by 4. Your maximum for those scores is now 24."
+          }
+        }
+      },
+      "bard": {
+        "description": {
+          "value_1": "Untold wonders and secrets exist for those skillful enough to discover them. Through cleverness, talent, and magic, these cunning few unravel the wiles of the world, becoming adept in the arts of persuasion, manipulation, and inspiration.",
+          "value_2": "Typically masters of one or many forms of artistry, bards possess an uncanny ability to know more than they should and use what they learn to keep themselves and their allies ever one step ahead of danger. Bards are quick-witted and captivating, and their skills might lead them down many paths, be they gamblers or jacks-of-all-trades, scholars or performers, leaders or scoundrels, or even all of the above.",
+          "value_3": "For bards, every day brings its own opportunities, adventures, and challenges, and only by bucking the odds, knowing the most, and being the best might they claim the treasures of each."
+        },
+        "spell_save_dc": "your Charisma Modifier",
+        "spell_attack_modifier": "your Charisma Modifier",
+        "spellcasting": {
+          "name": "Spellcasting",
+          "description": {
+            "value_1": "You have learned to untangle and reshape the fabric of reality in harmony with your wishes and music.",
+            "value_2": "Your spells are part of your vast repertoire, magic that you can tune to different situations.",
+            "value_3": "You can use a musical instrument as a spellcasting focus for your bard spells.",
+            "value_4": "Charisma is your spellcasting ability for your bard spells. Your magic comes from the heart and soul you pour into the performance of your music or oration. You use your Charisma whenever a spell refers to your spellcasting ability. In addition, you use your Charisma modifier when setting the saving throw DC for a bard spell you cast and when making an attack roll with one."
+          },
+          "description_list": {
+            "value_1": {
+              "bold": "Spell Save DC",
+              "values": {
+                "value_1": ": 8 + your Proficiency Bonus + your Charisma Modifier"
+              }
+            },
+            "value_2": {
+              "bold": "Spell Attack Modifier",
+              "values": {
+                "value_1": ": Your Proficiency Bonus + your Charisma Modifier"
+              }
+            }
+          }
+        },
+        "bardic_inspiration": {
+          "name_1": "Bardic Inspiration 1",
+          "name_2": "Bardic Inspiration 2",
+          "name_3": "Bardic Inspiration 3",
+          "name_4": "Bardic Inspiration 4",
+          "bonus_1": "1 time use 1d6, added to any check for 1 creature",
+          "bonus_2": "1 time use 1d8, added to any check for 1 creature",
+          "bonus_3": "1 time use 1d10, added to any check for 1 creature",
+          "bonus_4": "1 time use 1d12, added to any check for 1 creature",
+          "description": {
+            "value_1": "You can inspire others through stirring words or music. To do so, you use a bonus action on your turn to choose 1 creature other than yourself within 12 squares of you who can hear you. That creature gains 1 Bardic Inspiration die, a d6.",
+            "value_2": "Once within the next 10 minutes, the creature can roll the die and add the number rolled to 1 ability check, attack roll, or saving throw it makes. The creature can wait until after it rolls the d20 before deciding to use the Bardic Inspiration die, but must decide before the GM says whether the roll succeeds or fails.",
+            "value_3": "Once the Bardic Inspiration die is rolled, it is lost. A creature can have only 1 Bardic Inspiration die at a time.",
+            "value_4": "You can use this feature a number of times equal to your Charisma modifier (a minimum of once). You regain any expended uses when you finish a long rest.",
+            "value_5": "Your Bardic Inspiration die changes when you reach certain levels in this class. The die becomes a d8 at 5th level, a d10 at 10th level, and a d12 at 15th level."
+          }
+        },
+        "jack_of_all_trades": {
+          "name": "Jack of All Trades",
+          "description": {
+            "value_1": "You can add 1/2 your proficiency bonus, rounded down, to any ability check you make that doesn't already include your proficiency bonus."
+          }
+        },
+        "song_of_rest": {
+          "name_1": "Song of Rest 1",
+          "name_2": "Song of Rest 2",
+          "name_3": "Song of Rest 3",
+          "name_4": "Song of Rest 4",
+          "bonus_1": "+1d6 while healing during a short rest",
+          "bonus_2": "+1d8 while healing during a short rest",
+          "bonus_3": "+1d10 while healing during a short rest",
+          "bonus_4": "+1d12 while healing during a short rest",
+          "description": {
+            "value_1": "You can use soothing music or oration to help revitalize your wounded allies during a short rest. If you or any friendly creatures who can hear your performance regain hit points at the end of the short rest by spending 1 or more Hit Dice, each of those creatures regains an extra 1d6 hit points.",
+            "value_2": "The extra hit points increase when you reach certain levels in this class, to 1d8 at 9th level, 1d10 at 13th level, and 1d12 at 17th level."
+          }
+        },
+        "college_of_lore": {
+          "name": "College of Lore",
+          "description": {
+            "value_1": "You join the College of Lore and gain proficiency with 3 skills of your choice."
+          }
+        },
+        "cutting_words": {
+          "name": "Cutting Words",
+          "bonus": "-1d6 from a creature's check",
+          "description": {
+            "value_1": "You learn how to use your wit to distract, confuse, and otherwise sap the confidence and competence of others. When a creature that you can see within 12 squares of you makes an attack roll, an ability check, or a damage roll, you can use your reaction to expend 1 of your uses of Bardic Inspiration, rolling a Bardic Inspiration die and subtracting the number rolled from the creature's roll. You can choose to use this feature after the creature makes its roll, but before the GM determines whether the attack roll or ability check succeeds or fails, or before the creature deals its damage.",
+            "value_2": "The creature is immune if it can't hear you or if it's immune to being charmed."
+          }
+        },
+        "font_of_inspiration": {
+          "name": "Font of Inspiration",
+          "description": {
+            "value_1": "You regain all of your expended uses of Bardic Inspiration when you finish a short or long rest."
+          }
+        },
+        "countercharm": {
+          "name": "Countercharm",
+          "description": {
+            "value_1": "You gain the ability to use musical notes or words of power to disrupt mind-influencing effects. As an action, you can start a performance that lasts until the end of your next turn. During that time, you and any friendly creatures within 6 squares of you have advantage on saving throws against being frightened or charmed. A creature must be able to hear you to gain this benefit. The performance ends early if you are incapacitated or silenced or if you voluntarily end it (no action required)."
+          }
+        },
+        "peerless_skill": {
+          "name": "Peerless Skill",
+          "description": {
+            "value_1": "When you make an ability check, you can expend 1 use of Bardic Inspiration. Roll a Bardic Inspiration die and add the number rolled to your ability check. You can choose to do so after you roll the die for the ability check, but before the GM tells you whether you succeed or fail."
+          }
+        },
+        "superior_inspiration": {
+          "name": "Superior Inspiration",
+          "bonus": "When you roll initiative and have no uses of Bardic Inspiration left, you regain 1 use."
+        }
+      },
+      "cleric": {
+        "description": {
+          "value_1": "In faith and the miracles of the divine, many find a greater purpose. Called to serve powers beyond most mortal understanding, all priests preach wonders and provide for the spiritual needs of their people.",
+          "value_2": "Clerics are more than mere priests, though; these emissaries of the divine work the will of their deities through strength of arms and the magic of their gods. Devoted to the tenets of the religions and philosophies that inspire them, these ecclesiastics quest to spread the knowledge and influence of their faith. Yet while they might share similar abilities, clerics prove as different from one another as the divinities they serve, with some offering healing and redemption, others judging law and truth, and still others spreading conflict and corruption.",
+          "value_3": "The ways of the cleric are varied, yet all who tread these paths walk with the mightiest of allies and bear the arms of the gods themselves."
+        },
+        "spell_save_dc": "your Wisdom Modifier",
+        "spell_attack_modifier": "your Wisdom Modifier",
+        "light_crossbow_with_20_bolts": "Light Crossbow with 20 Bolts",
+        "holy_symbol": "A Holy Symbol",
+        "spellcasting": {
+          "name": "Spellcasting",
+          "description": {
+            "value_1": "As a conduit for divine power, you can cast cleric spells.",
+            "value_2": "You can use a holy symbol as a spellcasting focus for your cleric spells.",
+            "value_3": "You prepare the list of cleric spells that are available for you to cast, choosing from the cleric spell list. When you do so, choose a number of cleric spells equal to your Wisdom modifier + your cleric level (minimum of 1 spell). The spells must be of a level for which you have spell slots.",
+            "value_4": "For example, if you are a 3rd level cleric, you have 4 1st level and 2 2nd level spell slots. With a Wisdom of 16, your list of prepared spells can include 6 spells of 1st or 2nd level, in any combination. If you prepare the 1st level spell cure wounds, you can cast it using a 1st level or 2nd level slot. Casting the spell doesn't remove it from your list of prepared spells.",
+            "value_5": "You can change your list of prepared spells when you finish a long rest. Preparing a new list of cleric spells requires time spent in prayer and meditation: at least 1 minute per spell level for each spell on your list.",
+            "value_6": "Wisdom is your spellcasting ability for your cleric spells. The power of your spells comes from your devotion to your deity. You use your Wisdom whenever a cleric spell refers to your spellcasting ability. In addition, you use your Wisdom modifier when setting the saving throw DC for a cleric spell you cast and when making an attack roll with one."
+          },
+          "description_list": {
+            "value_1": {
+              "bold": "Spell Save DC",
+              "values": {
+                "value_1": ": 8 + your Proficiency Bonus + your Wisdom Modifier"
+              }
+            },
+            "value_2": {
+              "bold": "Spell Attack Modifier",
+              "values": {
+                "value_1": ": Your Proficiency Bonus + your Wisdom Modifier"
+              }
+            }
+          }
+        },
+        "disciple_of_life": {
+          "name": "Disciple of Life",
+          "bonus": "Healing Spells do 2 + the spell's level",
+          "description": {
+            "value_1": "Your healing spells are more effective. Whenever you use a spell of 1st level or higher to restore hit points to a creature, the creature regains additional hit points equal to 2 + the spell's level."
+          }
+        },
+        "channel_divinity": {
+          "name_1": "Channel Divinity 1",
+          "name_2": "Channel Divinity 2",
+          "name_3": "Channel Divinity 3",
+          "uses_1": "1 per Rest",
+          "uses_2": "2 per Rest",
+          "uses_3": "3 per Rest",
+          "description": {
+            "value_1": "You gain the ability to channel divine energy directly from your deity, using that energy to fuel magical effects. You start with 2 such effects: Turn Undead and Preserve Life.",
+            "value_2": "When you use your Channel Divinity, you choose which effect to create. You must then finish a short or long rest to use your Channel Divinity again.",
+            "value_3": "Beginning at 6th level, you can use your Channel Divinity 2 times between rests, and beginning at 18th level, you can use it 3 times between rests. When you finish a short or long rest, you regain your expended uses."
+          }
+        },
+        "turn_undead": {
+          "name": "Turn Undead",
+          "description": {
+            "value_1": "As an action, you present your holy symbol and speak a prayer censuring the undead. Each undead that can see or hear you within 6 squares of you must make a Wisdom saving throw. If the creature fails its saving throw, it is turned for 1 minute (10 turns) or until it takes any damage.",
+            "value_2": "A turned creature must spend its turns trying to move as far away from you as it can, and it can't willingly move to a space within 6 squares of you. It also can't take reactions. For its action, it can use only the Dash action or try to escape from an effect that prevents it from moving. If there's nowhere to move, the creature can use the Dodge action."
+          }
+        },
+        "preserve_life": {
+          "name": "Preserve Life",
+          "bonus": "Heal other's HP equal to 5x your level",
+          "description": {
+            "value_1": "You can use your Channel Divinity to heal the badly injured.",
+            "value_2": "As an action, you present your holy symbol and evoke healing energy that can restore a number of hit points equal to 5x your cleric level.",
+            "value_3": "Choose any creatures within 6 squares of you, and divide those hit points among them. This feature can restore a creature to no more than 1/2 of its hit point maximum.",
+            "value_4": "You can't use this feature on an undead or a construct."
+          }
+        },
+        "destroy_undead": {
+          "name_1": "Destroy Undead 1",
+          "name_2": "Destroy Undead 2",
+          "name_3": "Destroy Undead 3",
+          "name_4": "Destroy Undead 4",
+          "name_5": "Destroy Undead 5",
+          "bonus_1": "CR 1/2 Undead are instantly destroyed",
+          "bonus_2": "CR 1 Undead are instantly destroyed",
+          "bonus_3": "CR 2 Undead are instantly destroyed",
+          "bonus_4": "CR 3 Undead are instantly destroyed",
+          "bonus_5": "CR 4 Undead are instantly destroyed",
+          "description": {
+            "value_1": "When an undead fails its saving throw against your Turn Undead, the creature is instantly destroyed if its challenge rating is at or below a certain threshold."
+          }
+        },
+        "blessed_healer": {
+          "name": "Blessed Healer",
+          "bonus": "Healing others heals you 2 + the spell's level",
+          "description": {
+            "value_1": "The healing spells you cast on others heal you as well. When you cast a spell of 1st level or higher that restores hit points to a creature other than you, you regain hit points equal to 2 + the spell's level."
+          }
+        },
+        "divine_strike": {
+          "name": "Divine Strike",
+          "bonus": "+1d8 Radiant per weapon attack",
+          "description": {
+            "value_1": "You gain the ability to infuse your weapon strikes with divine energy.",
+            "value_2": "Once on each of your turns when you hit a creature with a weapon attack, you can cause the attack to deal an extra 1d8 radiant damage to the target.",
+            "value_3": "When you reach 14th level, the extra damage increases to 2d8."
+          }
+        },
+        "divine_intervention": {
+          "name_1": "Divine Intervention 1",
+          "name_2": "Divine Intervention 2",
+          "bonus_1": "Call on your deity to help you by rolling 1d%",
+          "bonus_2": "Call on your deity to help you without rolling your dice",
+          "description": {
+            "value_1": "You can call on your deity to intervene on your behalf when your need is great.",
+            "value_2": "Imploring your deity's aid requires you to use your action. Describe the assistance you seek, and roll percentile dice. If you roll a number equal to or lower than your cleric level, your deity intervenes. The GM chooses the nature of the intervention; the effect of any cleric spell or cleric domain spell would be appropriate.",
+            "value_3": "If your deity intervenes, you can't use this feature again for 7 days. Otherwise, you can use it again after you finish a long rest.",
+            "value_4": "At 20th level, your call for intervention succeeds automatically, no roll required."
+          }
+        },
+        "supreme_healing": {
+          "name": "Supreme Healing",
+          "bonus": "Healing spells automatically use the highest dice number",
+          "description": {
+            "value_1": "When you would normally roll one or more dice to restore hit points with a spell, you instead use the highest number possible for each die. For example, instead of restoring 2d6 hit points to a creature, you restore 12."
+          }
+        }
+      },
+      "druid": {
+        "description": {
+          "value_1": "Within the purity of the elements and the order of the wilds lingers a power beyond the marvels of civilization. Furtive yet undeniable, these primal magics are guarded over by servants of philosophical balance known as druids.",
+          "value_2": "Allies to beasts and manipulators of nature, these often misunderstood protectors of the wild strive to shield their lands from all who would threaten them and prove the might of the wilds to those who lock themselves behind city walls. Rewarded for their devotion with incredible powers, druids gain unparalleled shape-shifting abilities, the companionship of mighty beasts, and the power to call upon nature’s wrath. The mightiest temper powers akin to storms, earthquakes, and volcanoes with primeval wisdom long abandoned and forgotten by civilization."
+        },
+        "spell_save_dc": "your Wisdom Modifier",
+        "spell_attack_modifier": "your Wisdom Modifier",
+        "druidic_focus": "Druidic Focus",
+        "land": "The land you choose is where you became a druid.  This will determine spells that you automatically learn as you level up.",
+        "lands": {
+          "arctic": {
+            "title": "Arctic",
+            "hold_person": "Hold Person",
+            "spike_growth": "Spike Growth",
+            "sleet_storm": "Sleet Storm",
+            "slow": "Slow",
+            "freedom_of_movement": "Freedom of Movement",
+            "ice_storm": "Ice Storm",
+            "commune_with_nature": "Commune with Nature",
+            "cone_of_cold": "Cone of Cold"
+          },
+          "coastal": {
+            "title": "Coastal",
+            "mirror_image": "Mirror Image",
+            "misty_step": "Misty Step",
+            "water_breathing": "Water Breathing",
+            "water_walk": "Water Walk",
+            "control_water": "Control Water",
+            "freedom_of_movement": "Freedom of Movement",
+            "conjure_elemental": "Conjure Elemental",
+            "scrying": "Scrying"
+          },
+          "desert": {
+            "title": "Desert",
+            "blur": "Blur",
+            "silence": "Silence",
+            "create_food_and_water": "Create Food and Water",
+            "protection_from_energy": "Protection from Energy",
+            "blight": "Blight",
+            "hallucinatory_terrain": "Hallucinatory Terrain",
+            "insect_plague": "Insect Plague",
+            "wall_of_stone": "Wall of Stone"
+          },
+          "forest": {
+            "title": "Forest",
+            "barkskin": "Barksin",
+            "spider_climb": "Spider Climb",
+            "call_lightning": "Call Lightning",
+            "plant_growth": "Plant Growth",
+            "divination": "Divination",
+            "freedom_of_movement": "Freedom of Movement",
+            "commune_with_nature": "Commune with Nature",
+            "tree_stride": "Tree Stride"
+          },
+          "grassland": {
+            "title": "Grassland",
+            "invisibility": "Invisibility",
+            "pass_without_trace": "Pass Without Trace",
+            "daylight": "Daylight",
+            "haste": "Haste",
+            "divination": "Divination",
+            "freedom_of_movement": "Freedom of Movement",
+            "dream": "Dream",
+            "insect_plague": "Insect Plague"
+          },
+          "mountain": {
+            "title": "Mountain",
+            "spider_climb": "Spider Climb",
+            "spike_growth": "Spike Growth",
+            "lightning_bolt": "Lightning Bolt",
+            "meld_into_stone": "Meld Into Stone",
+            "stone_shape": "Stone Shape",
+            "stoneskin": "Stoneskin",
+            "passwall": "Passwall",
+            "wall_of_stone": "Wall of Stone"
+          },
+          "swamp": {
+            "title": "Swamp",
+            "acid_arrow": "Acid Arrow",
+            "darkness": "Darkness",
+            "water_walk": "Water Walk",
+            "stinking_cloud": "Stinking Cloud",
+            "freedom_of_movement": "Freedom of Movement",
+            "locate_creature": "Locate Creature",
+            "insect_plague": "Insect Plague",
+            "scrying": "Scrying"
+          }
+        },
+        "druidic": {
+          "name": "Druidic",
+          "description": {
+            "value_1": "You know Druidic, the secret language of druids. You can speak the language and use it to leave hidden messages. You and others who know this language automatically spot such a message. Others spot the message's presence with a successful DC 15 Wisdom (Perception) check but can't decipher it without magic."
+          }
+        },
+        "spellcasting": {
+          "name": "Spellcasting",
+          "description": {
+            "value_1": "Drawing on the divine essence of nature itself, you can cast spells to shape that essence to your will.",
+            "value_2": "You can use a druidic focus as a spellcasting focus for your druid spells.",
+            "value_3": "You prepare the list of druid spells that are available for you to cast. When you do so, choose a number of druid spells equal to your Wisdom modifier + your druid level (minimum of 1 spell). The spells must be of a level for which you have spell slots.",
+            "value_4": "For example, if you are a 3rd level druid, you have 4 1st level and 2 2nd level spell slots. With a Wisdom of 16, your list of prepared spells can include 6 spells of 1st or 2nd level, in any combination. If you prepare the 1st level spell Cure Wounds, you can cast it using a 1st level or 2nd level slot. Casting the spell doesn't remove it from your list of prepared spells.",
+            "value_5": "You can also change your list of prepared spells when you finish a long rest. Preparing a new list of druid spells requires time spent in prayer and meditation: at least 1 minute per spell level for each spell on your list.",
+            "value_6": "Wisdom is your spellcasting ability for your druid spells, since your magic draws upon your devotion and attunement to nature. You use your Wisdom whenever a spell refers to your spellcasting ability. In addition, you use your Wisdom modifier when setting the saving throw DC for a druid spell you cast and when making an attack roll with one."
+          },
+          "description_list": {
+            "value_1": {
+              "bold": "Spell Save DC",
+              "values": {
+                "value_1": ": 8 + your Proficiency Bonus + your Wisdom Modifier"
+              }
+            },
+            "value_2": {
+              "bold": "Spell Attack Modifier",
+              "values": {
+                "value_1": ": Your Proficiency Bonus + your Wisdom Modifier"
+              }
+            }
+          }
+        },
+        "wild_shape": {
+          "name_1": "Wild Shape 1",
+          "name_2": "Wild Shape 2",
+          "name_3": "Wild Shape 3",
+          "bonus_1": "CR 1/4 Beast - No flying or swimming speed",
+          "bonus_2": "CR 1/2 Beast - No flying speed",
+          "bonus_3": "CR 1 Beast - Can fly or swim",
+          "uses": "2 per Rest",
+          "description": {
+            "value_1": "You can use your action to magically assume the shape of a beast that you have seen before. You can use this feature twice. You regain expended uses when you finish a short or long rest.",
+            "value_2": "Your druid level determines the beasts you can transform into, as shown above. At 2nd level, for example, you can transform into any beast that has a challenge rating of 1/4 or lower that doesn't have a flying or swimming speed.",
+            "value_3": "You can stay in a beast shape for a number of hours equal to 1/2 your druid level (rounded down). You then revert to your normal form unless you expend another use of this feature. You can revert to your normal form earlier by using a bonus action on your turn. You automatically revert if you fall unconscious, drop to 0 hit points, or die.",
+            "value_4": "While you are transformed, the following rules apply:"
+          },
+          "description_list": {
+            "value_1": "Your game statistics are replaced by the statistics of the beast, but you retain your alignment, personality, and Intelligence, Wisdom, and Charisma scores. You also retain all of your skill and saving throw proficiencies, in addition to gaining those of the creature. If the creature has the same proficiency as you and the bonus in its stat block is higher than yours, use the creature's bonus instead of yours. If the creature has any legendary or lair actions, you can't use them.",
+            "value_2": "When you transform, you assume the beast's hit points and Hit Dice. When you revert to your normal form, you return to the number of hit points you had before you transformed. However, if you revert as a result of dropping to 0 hit points, any excess damage carries over to your normal form. For example, if you take 10 damage in animal form and have only 1 hit point left, you revert and take 9 damage. As long as the excess damage doesn't reduce your normal form to 0 hit points, you aren't knocked unconscious.",
+            "value_3": "You can't cast spells, and your ability to speak or take any action that requires hands is limited to the capabilities of your beast form. Transforming doesn't break your concentration on a spell you've already cast, however, or prevent you from taking actions that are part of a spell, such as the Call Lightning spell, that you've already cast.",
+            "value_4": "You retain the benefit of any features from your class, race, or other source and can use them if the new form is physically capable of doing so. However, you can't use any of your special senses, such as darkvision, unless your new form also has that sense.",
+            "value_5": "You choose whether your equipment falls to the ground in your space, merges into your new form, or is worn by it. Worn equipment functions as normal, but the GM decides whether it is practical for the new form to wear a piece of equipment, based on the creature's shape and size. Your equipment doesn't change size or shape to match the new form, and any equipment that the new form can't wear must either fall to the ground or merge with it. Equipment that merges with the form has no effect until you leave the form."
+          }
+        },
+        "natural_recovery": {
+          "name": "Natural Recovery",
+          "bonus": "Recover spell slots, equal to 1/2 your level (up to 5th level spell slots), during a short rest",
+          "description": {
+            "value_1": "You can regain some of your magical energy by sitting in meditation and communing with nature. During a short rest, you choose expended spell slots to recover. The spell slots can have a combined level that is equal to or less than 1/2 your druid level (rounded up), and none of the slots can be 6th level or higher. You can't use this feature again until you finish a long rest.",
+            "value_2": "For example, when you are a 4th level druid, you can recover up to 2 levels worth of spell slots. You can recover either a 2nd level slot or 2 1st level slots."
+          }
+        },
+        "lands_stride": {
+          "name": "Land's Stride",
+          "bonus_1": "Nonmagical difficult terrain doesn't impede you",
+          "bonus_2": "Nonmagical terrain that normal hurts others doesn't hurt you",
+          "advantage": "Magically created plant-like terrain",
+          "description": {
+            "value_1": "Moving through nonmagical difficult terrain costs you no extra movement. You can also pass through nonmagical plants without being slowed by them and without taking damage from them if they have thorns, spines, or a similar hazard.",
+            "value_2": "In addition, you have advantage on saving throws against plants that are magically created or manipulated to impede movement, such as those created by the Entangle spell."
+          }
+        },
+        "natures_ward": {
+          "name": "Nature's Ward",
+          "immunity": "Charmed or Frightened by Elementals or Fey"
+        },
+        "natures_sanctuary": {
+          "name": "Nature's Sanctuary",
+          "bonus": "Beasts and Plants must roll to choose to attack you",
+          "description": {
+            "value_1": "Creatures of the natural world sense your connection to nature and become hesitant to attack you. When a beast or plant creature attacks you, that creature must make a Wisdom saving throw against your druid spell save DC. On a failed save, the creature must choose a different target, or the attack automatically misses. On a successful save, the creature is immune to this effect for 24 hours."
+          }
+        },
+        "timeless_body": {
+          "name": "Timeless Body",
+          "bonus": "You age 10x slower",
+          "description": {
+            "value_1": "The primal magic that you wield causes you to age more slowly. For every 10 years that pass, your body ages only 1 year."
+          }
+        },
+        "beast_spells": {
+          "name": "Beast Spells",
+          "bonus": "You can cast spells that don't require Material components while in your beast shape",
+          "description": {
+            "value_1": "You can cast many of your druid spells in any shape you assume using Wild Shape. You can perform the Hand Movement and Verbal components of a druid spell while in a beast shape, but you aren't able to provide Material components."
+          }
+        },
+        "archdruid": {
+          "name": "Archdruid",
+          "bonus_1": "Use Wild Shape an Unlimited number of times",
+          "bonus_2": "Spells no longer require a Mand Movement, Verbal component, or a Material Component that doesn't have a cost or isn't consumed by the spell",
+          "description": {
+            "value_1": "You can use your Wild Shape an unlimited number of times.",
+            "value_2": "Additionally, you can ignore the Hand Movement and Verbal components of your druid spells, as well as any Material components that lack a cost and aren't consumed by a spell. You gain this benefit in both your normal shape and your beast shape from Wild Shape."
+          }
+        }
+      },
+      "fighter": {
+        "description": {
+          "value_1": "Some take up arms for glory, wealth, or revenge. Others do battle to prove themselves, to protect others, or because they know nothing else. Still others learn the ways of weaponcraft to hone their bodies in battle and prove their mettle in the forge of war.",
+          "value_2": "Lords of the battlefield, fighters are a disparate lot, training with many weapons or just one, perfecting the uses of armor, learning the fighting techniques of exotic masters, and studying the art of combat, all to shape themselves into living weapons. Far more than mere thugs, these skilled warriors reveal the true deadliness of their weapons, turning hunks of metal into arms capable of taming kingdoms, slaughtering monsters, and rousing the hearts of armies.",
+          "value_3": "Soldiers, knights, hunters, and artists of war, fighters are unparalleled champions, and woe to those who dare stand against them."
+        },
+        "longbow_with_20_arrows": "Longbow with 20 Arrows",
+        "light_crossbow_with_20_bolts": "Light Crossbow with 20 Bolts",
+        "handaxes": "2 Handaxes",
+        "fighting_style": "You adopt a particular style of fighting as your specialty. You can't take a Fighting Style option more than once, even if you later get to choose again.",
+        "fighting_styles": {
+          "one_weapon_fighting": {
+            "title": "1 Weapon Fighting",
+            "description": "+2 Damage when using 1 Handed Weapons"
+          },
+          "two_weapon_fighting": {
+            "title": "2 Weapon Fighting",
+            "description": "You can add your ability modifier to the damage of your second weapon"
+          },
+          "archery": {
+            "title": "Archery",
+            "description": "+2 Attack for Ranged Weapons"
+          },
+          "defense": {
+            "title": "Defense",
+            "description": "+1 AC when wearing Armor"
+          },
+          "great_weapon_fighting": {
+            "title": "Great Weapon Fighting",
+            "description": "You can reroll your damage if you attack with a 2 Handed Weapon and cause 2 or less damage"
+          },
+          "protection": {
+            "title": "Protection",
+            "description": "When you are wielding a shield and are 1 square away from an ally, you can cause their attacker to roll with disadvantage"
+          }
+        },
+        "second_wind": {
+          "name": "Second Wind",
+          "bonus": "Once per rest, heal yourself 1d10 + your level",
+          "description": {
+            "value_1": "You have a limited well of stamina that you can draw on to protect yourself from harm. On your turn, you can use a bonus action to regain hit points equal to 1d10 + your fighter level. Once you use this feature, you must finish a short or long rest before you can use it again."
+          }
+        },
+        "action_surge": {
+          "name_1": "Action Surge 1",
+          "name_2": "Action Surge 2",
+          "bonus_1": "Once per rest, take an additional action",
+          "bonus_2": "2x per rest, take an additional action",
+          "description": {
+            "value_1": "You can push yourself beyond your normal limits for a moment. On your turn, you can take 1 additional action on top of your regular action and a possible bonus action.",
+            "value_2": "Once you use this feature, you must finish a short or long rest before you can use it again.",
+            "value_3": "Starting at 17th level, you can use it 2x before a rest, but only once on the same turn."
+          }
+        },
+        "improved_critical": {
+          "name": "Improved Critical",
+          "bonus": "Rolling 19-20 counts as a critical hit"
+        },
+        "extra_attack": {
+          "name_1": "Extra Attack 1",
+          "name_2": "Extra Attack 2",
+          "name_3": "Extra Attack 3",
+          "bonus_1": "Attack 2x per turn",
+          "bonus_2": "Attack 3x per turn",
+          "bonus_3": "Attack 4x per turn"
+        },
+        "remarkable_athlete": {
+          "name": "Remarkable Athlete",
+          "description": {
+            "value_1": "You can add 1/2 your proficiency bonus (round up) to any Strength, Dexterity, or Constitution check you make that doesn't already use your proficiency bonus.",
+            "value_2": "In addition, when you make a running long jump, the distance you can cover increases by a number of feet/meters (each square is 5 feet or 1.5 meters) equal to your Strength modifier."
+          }
+        },
+        "indomitable": {
+          "name_1": "Indomitable 1",
+          "name_2": "Indomitable 2",
+          "name_3": "Indomitable 3",
+          "bonus_1": "Once per long rest, reroll on a failed saving throw",
+          "bonus_2": "2x per long rest, reroll on a failed saving throw",
+          "bonus_3": "3x per long rest, reroll on a failed saving throw",
+          "description": {
+            "value_1": "You can reroll a saving throw that you fail. If you do so, you must use the new roll, and you can't use this feature again until you finish a long rest.",
+            "value_2": "You can use this feature 2x between long rests starting at 13th level and 3x times between long rests starting at 17th level."
+          }
+        },
+        "additional_fighting_style": {
+          "name": "Additional Fighting Style",
+          "bonus": "You can choose a 2nd Fighting Style"
+        },
+        "superior_critical": {
+          "name": "Superior Critical",
+          "bonus": "Rolling 18-20 counts as a critical hit"
+        },
+        "survivor": {
+          "name": "Survivor",
+          "bonus": "When you are below 1/2 health, you heal 5 + you Constitution modifier per turn",
+          "description": {
+            "value_1": "You attain the pinnacle of resilience in battle. At the start of each of your turns, you regain hit points equal to 5 + your Constitution modifier if you have no more than 1/2 of your hit points left.",
+            "value_2": "You don't gain this benefit if you have 0 hit points."
+          }
+        }
+      },
+      "monk": {
+        "description": {
+          "value_1": "For the truly exemplary, martial skill transcends the battlefield — it is a lifestyle, a doctrine, a state of mind. These warrior-artists search out methods of battle beyond swords and shields, finding weapons within themselves just as capable of crippling or killing as any blade.",
+          "value_2": "These monks (so called since they adhere to ancient philosophies and strict martial disciplines) elevate their bodies to become weapons of war, from battle-minded ascetics to self-taught brawlers.",
+          "value_3": "Monks tread the path of discipline, and those with the will to endure that path discover within themselves not what they are, but what they are meant to be."
+        },
+        "ki_point": "Ki Point",
+        "ki_points": "Ki Points",
+        "ki_points_needed": "Ki Points Needed",
+        "unarmored_defense": {
+          "name": "Unarmored Defense",
+          "bonus": "While you are wearing no armor and not wielding a shield, your AC equals 10 + your Dexterity modifier + your Wisdom modifier."
+        },
+        "martial_arts": {
+          "name_1": "Martial Arts 1",
+          "name_2": "Martial Arts 2",
+          "name_3": "Martial Arts 3",
+          "name_4": "Martial Arts 4",
+          "bonus_1": "Use Dexterity for attack and damage rolls",
+          "bonus_2_1": "Roll 1d4 for unarmed attacks",
+          "bonus_2_2": "Roll 1d6 for unarmed attacks",
+          "bonus_2_3": "Roll 1d8 for unarmed attacks",
+          "bonus_2_4": "Roll 1d10 for unarmed attacks",
+          "bonus_3": "Use your Bonus Action to make another attack",
+          "description": {
+            "value_1": "Your practice of martial arts gives you mastery of combat styles that use unarmed strikes and monk weapons, which are shortswords and any simple melee weapons that don't have the 2-handed or heavy property.",
+            "value_2": "You gain the following benefits while you are unarmed or wielding only monk weapons and you aren't wearing armor or wielding a shield:"
+          },
+          "description_list": {
+            "value_1": "You can use Dexterity instead of Strength for the attack and damage rolls of your unarmed strikes and monk weapons.",
+            "value_2": "You can roll 1d4 in place of the normal damage of your unarmed strike or monk weapon. This die changes as you gain monk levels.",
+            "value_3": "When you use the Attack action with an unarmed strike or a monk weapon on your turn, you can make 1 unarmed strike as a bonus action. For example, if you take the Attack action and attack with a quarterstaff, you can also make an unarmed strike as a bonus action, assuming you haven't already taken a bonus action this turn."
+          },
+          "description_after": {
+            "value_1": "Certain monasteries use specialized forms of the monk weapons. For example, you might use a club that is 2 lengths of wood connected by a short chain (called a nunchaku) or a sickle with a shorter, straighter blade (called a kama). Whatever name you use for a monk weapon, you can use the game statistics provided for the weapon."
+          }
+        },
+        "ki": {
+          "name": "Ki",
+          "bonus": "Start at 2 Ki Points, then +1 per level",
+          "description": {
+            "value_1": "Your training allows you to harness the mystic energy of ki. Your access to this energy is represented by a number of ki points. Your monk level determines the number of points you have (starting at 2, then +1 per level).",
+            "value_2": "You can spend these points to fuel various ki features. You start knowing 3 such features: Flurry of Blows, Patient Defense, and Step of the Wind. You learn more ki features as you gain levels in this class.",
+            "value_3": "When you spend a ki point, it is unavailable until you finish a short or long rest, at the end of which you draw all of your expended ki back into yourself. You must spend at least 30 minutes of the rest meditating to regain your ki points.",
+            "value_4": "Some of your ki features require your target to make a saving throw to resist the feature's effects. The saving throw DC is calculated as follows:"
+          },
+          "description_list": {
+            "value_1": "8 + your proficiency bonus + your Wisdom modifier"
+          }
+        },
+        "flurry_of_blows": {
+          "name": "Flurry of Blows",
+          "bonus": "Make 2 Unarmed Strikes"
+        },
+        "patient_defense": {
+          "name": "Patient Defense",
+          "bonus": "Dodge as a bonus action on your turn"
+        },
+        "step_of_the_wind": {
+          "name": "Step of the Wind",
+          "bonus_1": "Disengage or Dash as a bonus action on your turn",
+          "bonus_2": "2x Jump distance"
+        },
+        "unarmored_movement": {
+          "name_1": "Unarmored Movement 1",
+          "name_2": "Unarmored Movement 2",
+          "name_3": "Unarmored Movement 3",
+          "name_4": "Unarmored Movement 4",
+          "name_5": "Unarmored Movement 5",
+          "name_6": "Unarmored Movement 6",
+          "bonus_1": "+2 Speed",
+          "bonus_2": "+3 Speed",
+          "bonus_3": "Move along vertical surfaces and liquids without falling",
+          "bonus_4": "+4 Speed",
+          "bonus_5": "+5 Speed",
+          "bonus_6": "+6 Speed",
+          "description": {
+            "value_1": "Your speed increases by 2 squares while you are not wearing armor or wielding a shield. This bonus increases when you reach certain monk levels.",
+            "value_2": "At 9th level, you gain the ability to move along vertical surfaces and across liquids on your turn without falling during the move."
+          }
+        },
+        "open_hand_technique": {
+          "name": "Open Hand Technique",
+          "description": {
+            "value_1": "You can manipulate your enemy's ki when you harness your own.",
+            "value_2": "Whenever you hit a creature with 1 of the attacks granted by your Flurry of Blows, you can impose 1 of the following effects on that target:"
+          },
+          "description_list": {
+            "value_1": "It must succeed on a Dexterity saving throw or be knocked prone.",
+            "value_2": "It must make a Strength saving throw. If it fails, you can push it up to 3 squares away from you.",
+            "value_3": "It can't take reactions until the end of your next turn."
+          }
+        },
+        "deflect_missiles": {
+          "name": "Deflect Missiles",
+          "bonus": "Reduce ranged attack damage against you by 1d10 + your Dexterity modifier + your monk level",
+          "description": {
+            "value_1": "You can use your reaction to deflect or catch the missile when you are hit by a ranged weapon attack. When you do so, the damage you take from the attack is reduced by 1d10 + your Dexterity modifier + your monk level.",
+            "value_2": "If you reduce the damage to 0, you can catch the missile if it is small enough for you to hold in 1 hand and you have at least 1 hand free. If you catch a missile in this way, you can spend 1 ki point to make a ranged attack with the weapon or piece of ammunition you just caught, as part of the same reaction. You make this attack with proficiency, regardless of your weapon proficiencies, and the missile counts as a monk weapon for the attack, which has a normal range of 4 squares and a long range of 12 squares."
+          }
+        },
+        "slow_fall": {
+          "name": "Slow Fall",
+          "bonus": "Reduce fall damage by 5x your monk level"
+        },
+        "extra_attack": {
+          "name": "Extra Attack",
+          "bonus": "Attack 2x per turn"
+        },
+        "stunning_strike": {
+          "name": "Stunning Strike",
+          "bonus": "Stun an opponent with a melee weapon attack",
+          "description": {
+            "value_1": "You can interfere with the flow of ki in an opponent's body.",
+            "value_2": "When you hit another creature with a melee weapon attack, you can spend 1 ki point to attempt a stunning strike. The target must succeed on a Constitution saving throw or be stunned until the end of your next turn."
+          }
+        },
+        "ki_empowered_strikes": {
+          "name": "Ki-Empowered Strikes",
+          "bonus": "Unarmed strikes count as Magical"
+        },
+        "wholeness_of_body": {
+          "name": "Wholeness of Body",
+          "bonus": "Once per long rest, heal yourself 3x your monk level"
+        },
+        "evasion": {
+          "name": "Evasion",
+          "description": {
+            "value_1": "Your instinctive agility lets you dodge out of the way of certain area effects, such as a Blue Dragon's Lightning Breath or a Fireball spell.",
+            "value_2": "When you are subjected to an effect that allows you to make a Dexterity saving throw to take only 1/2 damage, you instead take no damage if you succeed on the saving throw, and only 1/2 damage if you fail."
+          }
+        },
+        "stillness_of_mind": {
+          "name": "Stillness of Mind",
+          "bonus": "Break out of charmed or frightened effects"
+        },
+        "purity_of_body": {
+          "name": "Purity of Body"
+        },
+        "tranquility": {
+          "name": "Tranquility",
+          "duration": "Dispelled or Take a Long Rest",
+          "description": {
+            "value_1": "You can enter a special meditation that surrounds you with an aura of peace.",
+            "value_2": "At the end of a long rest, you gain the effect of a Sanctuary spell that lasts until the start of your next long rest (the spell can end early as normal).",
+            "value_3": "Sanctuary Spell Effects:"
+          },
+          "description_list": {
+            "value_1": "You ward yourself against attack. Until the spell ends, any creature who targets you with an attack or a harmful spell must first make a Wisdom saving throw. On a failed save, the creature must choose a new target or lose the attack or spell. This spell doesn't protect you from area effects, such as the explosion of a Fireball spell.",
+            "value_2": "If you make an attack or cast a spell that affects an enemy creature, this effect ends."
+          },
+          "description_after": {
+            "value_1": "The saving throw DC for the spell equals 8 + your Wisdom modifier + your proficiency bonus."
+          }
+        },
+        "tongue_of_the_sun_and_moon": {
+          "name": "Tongue of the Sun and Moon",
+          "bonus_1": "You can understand all spoken languages",
+          "bonus_2": "Any creature that can understand a language can understand what you say"
+        },
+        "diamond_soul": {
+          "name": "Diamond Soul",
+          "bonus_1": "You have proficiency in all saving throws",
+          "bonus_2": "Use 1 ki point to reroll a failed saving throw"
+        },
+        "timeless_body": {
+          "name": "Timeless Body",
+          "bonus_1": "You no longer need food or water",
+          "bonus_2": "You no longer suffer from old age and can't be aged magically (you can still die of old age, though)"
+        },
+        "quivering_palm": {
+          "name": "Quivering Palm",
+          "damage": "Reduced to 0 HP or 10d10 Necrotic",
+          "description": {
+            "value_1": "You gain the ability to set up lethal vibrations in someone's body. When you hit a creature with an unarmed strike, you can spend 3 ki points to start these imperceptible vibrations, which last for a number of days equal to your monk level. The vibrations are harmless unless you use your action to end them. To do so, you and the target must be on the same plane of existence.",
+            "value_2": "When you use this action, the creature must make a Constitution saving throw. If it fails, it is reduced to 0 hit points. If it succeeds, it takes 10d10 necrotic damage.",
+            "value_3": "You can have only 1 creature under the effect of this feature at a time. You can choose to end the vibrations harmlessly without using an action."
+          }
+        },
+        "empty_body": {
+          "name": "Empty Body",
+          "ki_points_needed": "4 for Invisibility, 8 for Astral Projection",
+          "description": {
+            "value_1": "You can use your action to spend 4 ki points to become invisible for 1 minute. During that time, you also have resistance to all damage but force damage.",
+            "value_2": "Additionally, you can spend 8 ki points to cast the Astral Projection spell, without needing material components. When you do so, you can't take any other creatures with you.",
+            "value_3": "Astral Projection Effects:"
+          },
+          "description_list": {
+            "value_1": "You project your astral body into the Astral Plane (the spell fails and the casting is wasted if you are already on that plane). The material body you leave behind is unconscious and in a state of suspended animation; it doesn't need food or air and doesn't age.",
+            "value_2": "Your astral body resembles your mortal form in almost every way, replicating your game statistics and possessions. The principal difference is the addition of a silvery cord that extends from between your shoulder blades and trails behind you, fading to invisibility after 1 foot or 30.5 centimeters. This cord is your tether to your material body. As long as the tether remains intact, you can find your way home. If the cord is cut, something that can happen only when an effect specifically states that it does, your soul and body are separated, killing you instantly.",
+            "value_3": "Your astral form can freely travel through the Astral Plane and can pass through portals there leading to any other plane. If you enter a new plane or return to the plane you were on when casting this spell, your body and possessions are transported along the silver cord, allowing you to re-enter your body as you enter the new plane.",
+            "value_4": "Your astral form is a separate incarnation. Any damage or other effects that apply to it have no effect on your physical body, nor do they persist when you return to it.",
+            "value_5": "The spell ends for you when you use your action to dismiss it. When the spell ends, you return to your physical body and awaken.",
+            "value_6": "A successful Dispel Magic spell used against an astral or physical body ends the spell. If your original body or your astral form drops to 0 hit points, the spell ends. If the spell ends and the silver cord is intact, the cord pulls your astral form back to your body, ending your state of suspended animation."
+          }
+        },
+        "perfect_body": {
+          "name": "Perfect Body",
+          "bonus": "When you roll for initiative and have no ki points remaining, you regain 4 ki points."
+        }
+      },
+      "paladin": {
+        "description": {
+          "value_1": "Through a select, worthy few shines the power of the divine. Called paladins, these noble souls dedicate their swords and lives to the battle against evil.",
+          "value_2": "Knights, crusaders, and law-bringers, paladins seek not just to spread divine justice but to embody the teachings of the virtuous deities they serve. In pursuit of their lofty goals, they adhere to ironclad laws of morality and discipline. As reward for their righteousness, these holy champions are blessed with boons to aid them in their quests: powers to banish evil, heal the innocent, and inspire the faithful.",
+          "value_3": "Although their convictions might lead them into conflict with the very souls they would save, paladins weather endless challenges of faith and dark temptations, risking their lives to do right and fighting to bring about a brighter future."
+        },
+        "spell_save_dc": "your Charisma Modifier",
+        "spell_attack_modifier": "your Charisma Modifier",
+        "holy_symbol": "A Holy Symbol",
+        "javelins": "5 Javelins",
+        "divine_sense": {
+          "name": "Divine Sense",
+          "uses": "1 + your Charisma modifier, per long rest",
+          "bonus_1": "Sense a Celestial, Fiend, or Undead",
+          "bonus_2": "Sense if a place has been Consecrated or Desecrated",
+          "description": {
+            "value_1": "The presence of strong evil registers on your senses like a noxious odor, and powerful good rings like heavenly music in your ears. As an action, you can open your awareness to detect such forces. Until the end of your next turn, you know the location of any celestial, fiend, or undead within 12 squares of you that is not behind total cover. You know the type (celestial, fiend, or undead) of any being whose presence you sense, but not its identity. Within the same radius, you also detect the presence of any place or object that has been consecrated or desecrated, as with the Hallow spell.",
+            "value_2": "You can use this feature a number of times equal to 1 + your Charisma modifier. When you finish a long rest, you regain all expended uses."
+          }
+        },
+        "lay_on_hands": {
+          "name": "Lay on Hands",
+          "uses": "5x your paladin level",
+          "bonus_1": "Spend 1 use to heal 1 HP, up to your remaining total of uses",
+          "bonus_2": "Spend 5 uses to heal a disease or poison",
+          "description": {
+            "value_1": "Your blessed touch can heal wounds. You have a pool of healing power that replenishes when you take a long rest. With that pool, you can restore a total number of hit points equal to your 5x your paladin level.",
+            "value_2": "As an action, you can touch a creature and draw power from the pool to restore a number of hit points to that creature, up to the maximum amount remaining in your pool.",
+            "value_3": "Alternatively, you can expend 5 hit points from your pool of healing to cure the target of 1 disease or neutralize 1 poison affecting it. You can cure multiple diseases and neutralize multiple poisons with a single use of Lay on Hands, expending hit points separately for each one.",
+            "value_4": "This feature has no effect on undead and constructs."
+          }
+        },
+        "fighting_style": {
+          "name": "Fighting Style",
+          "description": {
+            "value_1": "You adopt a style of fighting as your specialty.",
+            "value_2": "You can't take a Fighting Style option more than once, even if you later get to choose again.",
+            "value_3": "Available Fighting Styles:"
+          },
+          "description_list": {
+            "one_weapon_fighting": "1 Weapon Fighting",
+            "two_weapon_fighting": "2 Weapon Fighting",
+            "archery": "Archery",
+            "defense": "Defense",
+            "great_weapon_fighting": "Great Weapon Fighting",
+            "protection": "Protection"
+          }
+        },
+        "spellcasting": {
+          "name": "Spellcasting",
+          "description": {
+            "value_1": "You have learned to draw on divine magic through meditation and prayer to cast spells as a cleric does.",
+            "value_2": "You can use a holy symbol as a spellcasting focus for your paladin spells.",
+            "value_3": "You prepare the list of paladin spells that are available for you to cast, choosing from the paladin spell list. When you do so, choose a number of paladin spells equal to your Charisma modifier + 1/2 your paladin level, rounded down (minimum of 1 spell). The spells must be of a level for which you have spell slots.",
+            "value_4": "For example, if you are a 5th level paladin you have 4 1st level and 2 2nd level spell slots. With a Charisma of 14, your list of prepared spells can include 4 spells of 1st or 2nd level, in any combination. If you prepare the 1st level Cure Wounds spell, you can cast it using a 1st level or a 2nd level slot. Casting the spell doesn't remove it from your list of prepared spells.",
+            "value_5": "You can change your list of prepared spells when you finish a long rest. Preparing a new list of paladin spells requires time spent in prayer and meditation: at least 1 minute per spell level for each spell on your list.",
+            "value_6": "Charisma is your spellcasting ability for your paladin spells, since their power derives from the strength of your convictions. You use your Charisma whenever a spell refers to your spellcasting ability. In addition, you use your Charisma modifier when setting the saving throw DC for a paladin spell you cast and when making an attack roll with one."
+          },
+          "description_list": {
+            "value_1": {
+              "bold": "Spell Save DC",
+              "values": {
+                "value_1": ": 8 + your Proficiency Bonus + your Charisma Modifier"
+              }
+            },
+            "value_2": {
+              "bold": "Spell Attack Modifier",
+              "values": {
+                "value_1": ": Your Proficiency Bonus + your Charisma Modifier"
+              }
+            }
+          }
+        },
+        "divine_smite": {
+          "name": "Divine Smite",
+          "description": {
+            "value_1": "When you hit a creature with a melee weapon attack, you can expend 1 spell slot to deal Radiant damage to the target, in addition to the weapon's damage.",
+            "value_2": "The extra damage is 2d8 for a 1st level spell slot, plus 1d8 for each spell level higher than 1st, to a maximum of 5d8.",
+            "value_3": "The damage increases by 1d8 if the target is an undead or a fiend."
+          }
+        },
+        "divine_health": {
+          "name": "Divine Health"
+        },
+        "tenets_of_devotion": {
+          "name": "Tenets of Devotion",
+          "description": {
+            "value_1": "Though the exact words and strictures vary, paladins share these oath tenets."
+          },
+          "description_list": {
+            "value_1": {
+              "bold": "Honesty",
+              "values": {
+                "value_1": ": \"Don't lie or cheat. Let your word be your promise.\""
+              }
+            },
+            "value_2": {
+              "bold": "Courage",
+              "values": {
+                "value_1": ": \"Never fear to act, though caution is wise.\""
+              }
+            },
+            "value_3": {
+              "bold": "Compassion",
+              "values": {
+                "value_1": ": \"Aid others, protect the weak, and punish those who threaten them. Show mercy to your foes, but temper it with wisdom.\""
+              }
+            },
+            "value_4": {
+              "bold": "Honor",
+              "values": {
+                "value_1": ": \"Treat others with fairness, and let your honorable deeds be an example to them. Do as much good as possible while causing the least amount of harm.\""
+              }
+            },
+            "value_5": {
+              "bold": "Duty",
+              "values": {
+                "value_1": ": \"Be responsible for your actions and their consequences, protect those entrusted to your care, and obey those who have just authority over you.\""
+              }
+            }
+          }
+        },
+        "breaking_your_oath": {
+          "name": "Breaking Your Oath Tenets",
+          "description": {
+            "value_1": "A paladin tries to hold to the highest standards of conduct, but even the most virtuous paladin is fallible. Sometimes the right path proves too demanding, sometimes a situation calls for the lesser of two evils, and sometimes the heat of emotion causes a paladin to transgress his or her oath tenets.",
+            "value_2": "A paladin who has broken a vow typically seeks absolution from a cleric who shares his or her faith or from another paladin of the same order. The paladin might spend an all-night vigil in prayer as a sign of penitence, or undertake a fast or similar act of self-denial. After a rite of confession and forgiveness, the paladin starts fresh.",
+            "value_3": "If a paladin willfully violates his or her oath tenets and shows no sign of repentance, the consequences can be more serious. At the GM's discretion, an impenitent paladin might be forced to abandon this class and adopt another."
+          }
+        },
+        "sacred_weapon": {
+          "name": "Sacred Weapon",
+          "uses": "1 per Rest",
+          "bonus": "Add your Charisma modifier to attack rolls with your imbued weapon",
+          "description": {
+            "value_1": "As an action, you can imbue 1 weapon that you are holding with positive energy. For 1 minute, you add your Charisma modifier to attack rolls made with that weapon (with a minimum bonus of +1). The weapon also emits bright light in a 4 square radius and dim light 4 squares beyond that.",
+            "value_2": "If the weapon is not already magical, it becomes magical for the duration.",
+            "value_3": "You can end this effect on your turn as part of any other action. If you are no longer holding or carrying this weapon, or if you fall unconscious, this effect ends."
+          }
+        },
+        "turn_the_unholy": {
+          "name": "Turn the Unholy",
+          "uses": "1 per Rest",
+          "description": {
+            "value_1": "As an action, you present your holy symbol and speak a prayer censuring fiends and undead. Each fiend or undead that can see or hear you within 12 squares of you must make a Wisdom saving throw. If the creature fails its saving throw, it is turned for 1 minute or until it takes damage.",
+            "value_2": "A turned creature must spend its turns trying to move as far away from you as it can, and it can't willingly move to a space within 6 squares of you. It also can't take reactions. For its action, it can use only the Dash action or try to escape from an effect that prevents it from moving. If there's nowhere to move, the creature can use the Dodge action."
+          }
+        },
+        "extra_attack": {
+          "name": "Extra Attack",
+          "bonus": "Attack 2x per turn"
+        },
+        "aura_of_protection": {
+          "name_1": "Aura of Protection 1",
+          "name_2": "Aura of Protection 2",
+          "bonus": "Add your Charisma modifier to you and your allies' saving throws",
+          "description": {
+            "value_1": "Whenever you or a friendly creature within 2 squares of you must make a saving throw, the creature gains a bonus to the saving throw equal to your Charisma modifier (with a minimum bonus of +1). You must be conscious to grant this bonus.",
+            "value_2": "At 18th level, the range of this aura increases to 6 squares."
+          }
+        },
+        "aura_of_devotion": {
+          "name_1": "Aura of Devotion 1",
+          "name_2": "Aura of Devotion 2",
+          "immunity": "Charmed - You and friendly creatures",
+          "description": {
+            "value_1": "You and friendly creatures within 2 squares of you can't be charmed while you are conscious.",
+            "value_2": "At 18th level, the range of this aura increases to 6 squares."
+          }
+        },
+        "aura_of_courage": {
+          "name_1": "Aura of Courage 1",
+          "name_2": "Aura of Courage 2",
+          "immunity": "Frightened - You and friendly creatures",
+          "description": {
+            "value_1": "You and friendly creatures within 2 squares of you can't be frightened while you are conscious.",
+            "value_2": "At 18th level, the range of this aura increases to 6 squares."
+          }
+        },
+        "improved_divine_smite": {
+          "name": "Improved Divine Smite",
+          "bonus": "Can be added to your Divine Smite damage",
+          "description": {
+            "value_1": "You are so suffused with righteous might that all your melee weapon strikes carry divine power with them. Whenever you hit a creature with a melee weapon, the creature takes an extra 1d8 radiant damage. If you also use your Divine Smite with an attack, you add this damage to the extra damage of your Divine Smite."
+          }
+        },
+        "cleansing_touch": {
+          "name": "Cleansing Touch",
+          "uses": "Equal to your Charisma modifier",
+          "bonus": "End a spell on yourself or a willing creature",
+          "description": {
+            "value_1": "You can use your action to end 1 spell on yourself or on 1 willing creature that you touch.",
+            "value_2": "You can use this feature a number of times equal to your Charisma modifier (a minimum of once). You regain expended uses when you finish a long rest."
+          }
+        },
+        "purity_of_spirit": {
+          "name": "Purity of Spirit",
+          "bonus": "You are always under the effects of a Protection from Evil and Good spell.",
+          "description": {
+            "value_1": "Protection from Evil and Good Effects:"
+          },
+          "description_list": {
+            "value_1": "You are protected against certain types of creatures: aberrations, celestials, elementals, fey, fiends, and undead.",
+            "value_2": "The protection grants several benefits. Creatures of those types have disadvantage on attack rolls against you. You also can't be charmed, frightened, or possessed by them."
+          }
+        },
+        "holy_nimbus": {
+          "name": "Holy Nimbus",
+          "advantage": "Saving throws from fiend or undead spells",
+          "description": {
+            "value_1": "As an action, you can emanate an aura of sunlight. For 1 minute, bright light shines from you in a 6 square radius, and dim light shines 6 squares beyond that.",
+            "value_2": "Whenever an enemy creature starts its turn in the bright light, the creature takes 10 radiant damage.",
+            "value_3": "In addition, for the duration, you have advantage on saving throws against spells cast by fiends or undead."
+          }
+        }
+      },
+      "ranger": {
+        "description": {
+          "value_1": "For those who relish the thrill of the hunt, there are only predators and prey. Be they scouts, trackers, or bounty hunters, rangers share much in common: unique mastery of specialized weapons, skill at stalking even the most elusive game, and the expertise to defeat a wide range of quarries.",
+          "value_2": "Knowledgeable, patient, and skilled hunters, these rangers hound man, beast, and monster alike, gaining insight into the way of the predator, skill in varied environments, and ever more lethal martial prowess.",
+          "value_3": "While some track man-eating creatures to protect the frontier, others pursue more cunning game — even fugitives among their own people."
+        },
+        "spell_save_dc": "your Wisdom Modifier",
+        "spell_attack_modifier": "your Wisdom Modifier",
+        "longbow": "A longbow and a quiver of 20 arrows",
+        "enemy_languages": "The available languages will be active.",
+        "favored_enemy": {
+          "subheader": "You will have significant experience studying, tracking, hunting, and even talking to your favored enemy selection.",
+          "name_1": "Favored Enemy 1",
+          "name_2": "Favored Enemy 2",
+          "name_3": "Favored Enemy 3",
+          "bonus_1": "Choose a 2nd Favored Enemy",
+          "bonus_2": "Choose a 3rd Favored Enemy",
+          "advantage_1": "Wisdom (Survival), when tracking your favored enemy",
+          "advantage_2": "Intelligence, when recalling information about your favored enemy",
+          "description": {
+            "value_1": "You have significant experience studying, tracking, hunting, and even talking to a certain type of enemy (Selected above).",
+            "value_2": "You have advantage on Wisdom (Survival) checks to track your favored enemies, as well as on Intelligence checks to recall information about them.",
+            "value_3": "When you gain this feature, you also learn 1 language of your choice (Selected above) that is spoken by your favored enemies, if they speak one at all.",
+            "value_4": "You choose 1 additional favored enemy, as well as an associated language, at 6th and 14th level. As you gain levels, your choices should reflect the types of monsters you have encountered on your adventures."
+          }
+        },
+        "favored_terrain": {
+          "subheader": "You will be particularly familiar with your selected natural environment and will be adept at traveling and surviving in such regions.",
+          "name_1": "Natural Explorer 1",
+          "name_2": "Natural Explorer 2",
+          "name_3": "Natural Explorer 3",
+          "bonus_1": "Choose a 2nd Favored Terrain",
+          "bonus_2": "Choose a 3rd Favored Terrain",
+          "advantage": "2x Skill Proficiency with checks related to your favored terrain",
+          "description": {
+            "value_1": "You are particularly familiar with 1 type of natural environment (Selected above) and are adept at traveling and surviving in such regions.",
+            "value_2": "When you make an Intelligence or Wisdom check related to your favored terrain, your proficiency bonus is doubled if you are using a skill that you're proficient in.",
+            "value_3": "While traveling for an hour or more in your favored terrain, you gain the following benefits:"
+          },
+          "description_list": {
+            "value_1": "Difficult terrain doesn't slow your group's travel.",
+            "value_2": "Your group can't become lost except by magical means.",
+            "value_3": "Even when you are engaged in another activity while traveling (such as foraging, navigating, or tracking), you remain alert to danger.",
+            "value_4": "If you are traveling alone, you can move stealthily at a normal pace.",
+            "value_5": "When you forage, you find 2x as much food as you normally would.",
+            "value_6": "While tracking other creatures, you also learn their exact number, their sizes, and how long ago they passed through the area."
+          },
+          "description_after": {
+            "value_1": "You choose additional favored terrain types at 6th and 10th level."
+          }
+        },
+        "fighting_style": {
+          "name": "Fighting Style",
+          "description": {
+            "value_1": "You adopt a style of fighting as your specialty.",
+            "value_2": "You can't take a Fighting Style option more than once, even if you later get to choose again.",
+            "value_3": "Available Fighting Styles:"
+          },
+          "description_list": {
+            "one_weapon_fighting": "1 Weapon Fighting",
+            "two_weapon_fighting": "2 Weapon Fighting",
+            "archery": "Archery",
+            "defense": "Defense"
+          }
+        },
+        "spellcasting": {
+          "name": "Spellcasting",
+          "description": {
+            "value_1": "You have learned to use the magical essence of nature to cast spells, much as a druid does.",
+            "value_2": "Wisdom is your spellcasting ability for your ranger spells, since your magic draws on your attunement to nature. You use your Wisdom whenever a spell refers to your spellcasting ability. In addition, you use your Wisdom modifier when setting the saving throw DC for a ranger spell you cast and when making an attack roll with one."
+          },
+          "description_list": {
+            "value_1": {
+              "bold": "Spell Save DC",
+              "values": {
+                "value_1": ": 8 + your Proficiency Bonus + your Wisdom Modifier"
+              }
+            },
+            "value_2": {
+              "bold": "Spell Attack Modifier",
+              "values": {
+                "value_1": ": Your Proficiency Bonus + your Wisdom Modifier"
+              }
+            }
+          }
+        },
+        "hunters_prey": {
+          "name": "Hunter's Prey",
+          "description": {
+            "value_1": "You gain 1 of the following features of your choice:"
+          },
+          "description_list": {
+            "value_1": {
+              "bold": "Colossus Slayer",
+              "values": {
+                "value_1": ": Your tenacity can wear down the most potent foes. When you hit a creature with a weapon attack, the creature takes an extra 1d8 damage if it's below its hit point maximum. You can deal this extra damage only once per turn."
+              }
+            },
+            "value_2": {
+              "bold": "Giant Killer",
+              "values": {
+                "value_1": ": When a Large or larger creature within 1 square of you hits or misses you with an attack, you can use your reaction to attack that creature immediately after its attack, provided that you can see the creature."
+              }
+            },
+            "value_3": {
+              "bold": "Horde Breaker",
+              "values": {
+                "value_1": ": Once on each of your turns when you make a weapon attack, you can make another attack with the same weapon against a different creature that is within 1 square of the original target and within range of your weapon."
+              }
+            }
+          }
+        },
+        "primeval_awareness": {
+          "name": "Primeval Awareness",
+          "range": "1 mile or 1.5 kilometers (or 6 miles or 9.5 kilometers if you are in your favored terrain)",
+          "duration": "1 minute per spell slot",
+          "description": {
+            "value_1": "You can use your action and expend 1 ranger spell slot to focus your awareness on the region around you. For 1 minute per level of the spell slot you expend, you can sense whether the following types of creatures are present within 1 mile or 1.5 kilometers of you (or within up to 6 miles or 9.5 kilometers if you are in your favored terrain): aberrations, celestials, dragons, elementals, fey, fiends, and undead.",
+            "value_2": "This feature doesn't reveal the creatures' location or number."
+          }
+        },
+        "extra_attack": {
+          "name": "Extra Attack",
+          "bonus": "Attack 2x per turn"
+        },
+        "defensive_tactics": {
+          "name": "Defensive Tactics",
+          "description": {
+            "value_1": "You gain 1 of the following features of your choice:"
+          },
+          "description_list": {
+            "value_1": {
+              "bold": "Escape the Horde",
+              "values": {
+                "value_1": ": Opportunity attacks against you are made with disadvantage."
+              }
+            },
+            "value_2": {
+              "bold": "Multiattack Defense",
+              "values": {
+                "value_1": ": When a creature hits you with an attack, you gain a +4 bonus to AC against all subsequent attacks made by that creature for the rest of the turn."
+              }
+            },
+            "value_3": {
+              "bold": "Steel Will",
+              "values": {
+                "value_1": ": You have advantage on saving throws against being frightened."
+              }
+            }
+          }
+        },
+        "lands_stride": {
+          "name": "Land's Stride",
+          "description": {
+            "value_1": "Moving through nonmagical difficult terrain costs you no extra movement.",
+            "value_2": "You can also pass through nonmagical plants without being slowed by them and without taking damage from them if they have thorns, spines, or a similar hazard.",
+            "value_3": "In addition, you have advantage on saving throws against plants that are magically created or manipulated to impede movement, such those created by the Entangle spell."
+          }
+        },
+        "hide_in_plain_sight": {
+          "name": "Hide in Plain Sight",
+          "bonus": "+10 bonus to Dexterity (Stealth) checks",
+          "description": {
+            "value_1": "You can spend 1 minute creating camouflage for yourself. You must have access to fresh mud, dirt, plants, soot, and other naturally occurring materials with which to create your camouflage.",
+            "value_2": "Once you are camouflaged in this way, you can try to hide by pressing yourself up against a solid surface, such as a tree or wall, that is at least as tall and wide as you are. You gain a +10 bonus to Dexterity (Stealth) checks as long as you remain there without moving or taking actions. Once you move or take an action or a reaction, you must camouflage yourself again to gain this benefit."
+          }
+        },
+        "multiattack": {
+          "name": "Multiattack",
+          "description": {
+            "value_1": "You gain 1 of the following features of your choice:"
+          },
+          "description_list": {
+            "value_1": {
+              "bold": "Volley",
+              "values": {
+                "value_1": ": You can use your action to make a ranged attack against any number of creatures within 2 squares of a point you can see within your weapon's range. You must have ammunition for each target, as normal, and you make a separate attack roll for each target."
+              }
+            },
+            "value_2": {
+              "bold": "Whirlwind Attack",
+              "values": {
+                "value_1": ": You can use your action to make a melee attack against any number of creatures within 1 square of you, with a separate attack roll for each target."
+              }
+            }
+          }
+        },
+        "vanish": {
+          "name": "Vanish",
+          "bonus_1": "Hide as a bonus action",
+          "bonus_2": "You can't be tracked by nonmagical means, unless you leave a trail"
+        },
+        "superior_hunters_defense": {
+          "name": "Superior Hunter's Defense",
+          "description": {
+            "value_1": "You gain 1 of the following features of your choice:"
+          },
+          "description_list": {
+            "value_1": {
+              "bold": "Evasion",
+              "values": {
+                "value_1": ": When you are subjected to an effect, such as a Red Dragon's Fiery Breath or a Lightning Bolt spell, that allows you to make a Dexterity saving throw to take only 1/2 damage, you instead take no damage if you succeed on the saving throw, and only 1/2 damage if you fail."
+              }
+            },
+            "value_2": {
+              "bold": "Stand Against the Tide",
+              "values": {
+                "value_1": ": When a hostile creature misses you with a melee attack, you can use your reaction to force that creature to repeat the same attack against another creature (other than itself) of your choice."
+              }
+            },
+            "value_3": {
+              "bold": "Uncanny Dodge",
+              "values": {
+                "value_1": ": When an attacker that you can see hits you with an attack, you can use your reaction to 1/2 the attack's damage against you."
+              }
+            }
+          }
+        },
+        "feral_senses": {
+          "name": "Feral Senses",
+          "bonus_1": "You no longer have disadvantage when attacking a creature you can't see",
+          "bonus_2": "You can sense invisible creatures if you are not blind or deaf"
+        },
+        "foe_slayer": {
+          "name": "Foe Slayer",
+          "bonus": "Add your Wisdom modifier to your attack or damage rolls",
+          "description": {
+            "value_1": "You become an unparalleled hunter of your enemies.",
+            "value_2": "Once on each of your turns, you can add your Wisdom modifier to the attack roll or the damage roll of an attack you make against 1 of your favored enemies. You can choose to use this feature before or after the roll, but before any effects of the roll are applied."
+          }
+        }
+      },
+      "rogue": {
+        "description": {
+          "value_1": "Life is an endless adventure for those who live by their wits. Ever just one step ahead of danger, rogues bank on their cunning, skill, and charm to bend fate to their favor. Never knowing what to expect, they prepare for everything, becoming masters of a wide variety of skills, training themselves to be adept manipulators, agile acrobats, shadowy stalkers, or masters of any of dozens of other professions or talents.",
+          "value_2": "Thieves and gamblers, fast talkers and diplomats, bandits and bounty hunters, and explorers and investigators all might be considered rogues, as well as countless other professions that rely upon wits, prowess, or luck. Although many rogues favor cities and the innumerable opportunities of civilization, some embrace lives on the road, journeying far, meeting exotic people, and facing fantastic danger in pursuit of equally fantastic riches.",
+          "value_3": "In the end, any who desire to shape their fates and live life on their own terms might come to be called rogues."
+        },
+        "daggers": "2 Daggers",
+        "shortbow_and_arrows": "A shortbow and quiver of 20 arrows",
+        "expertise": {
+          "subheader_1": "Your proficiency bonus is doubled for your selected expertises.",
+          "subheader_2": "Only those items you have proficiency in and haven't selected will be active.",
+          "name_1": "Expertise 1",
+          "name_2": "Expertise 2",
+          "description_1": {
+            "value_1": "Your proficiency bonus is doubled for any ability check you make that uses either of the chosen proficiencies (Chosen above).",
+            "value_2": "At 6th level, you can choose 2 more of your proficiencies (in skills or with thieves' tools) to gain this benefit."
+          },
+          "description_2": {
+            "value_1": "Choose 2 more of your proficiencies (in skills or with thieves' tools) to gain a 2x proficiency bonus."
+          }
+        },
+        "sneak_attack": {
+          "name_1": "Sneak Attack 1",
+          "name_2": "Sneak Attack 2",
+          "name_3": "Sneak Attack 3",
+          "name_4": "Sneak Attack 4",
+          "name_5": "Sneak Attack 5",
+          "name_6": "Sneak Attack 6",
+          "name_7": "Sneak Attack 7",
+          "name_8": "Sneak Attack 8",
+          "name_9": "Sneak Attack 9",
+          "name_10": "Sneak Attack 10",
+          "damage_1": "+1d6",
+          "damage_2": "+2d6",
+          "damage_3": "+3d6",
+          "damage_4": "+4d6",
+          "damage_5": "+5d6",
+          "damage_6": "+6d6",
+          "damage_7": "+7d6",
+          "damage_8": "+8d6",
+          "damage_9": "+9d6",
+          "damage_10": "+10d6",
+          "description": {
+            "value_1": "You know how to strike subtly and exploit a foe's distraction. Once per turn, you can deal an extra 1d6 damage to 1 creature you hit with an attack if you have advantage on the attack roll.",
+            "value_2": "Your attack must use a finesse or a ranged weapon.",
+            "value_3": "You don't need advantage on the attack roll if another enemy of the target is within 1 square of it, that enemy isn't incapacitated, and you don't have disadvantage on the attack roll.",
+            "value_4": "The amount of the extra damage increases as you gain levels in this class."
+          }
+        },
+        "thieves_cant": {
+          "name": "Thieves' Cant",
+          "description": {
+            "value_1": "During your rogue training you learned Thieves' Cant, a secret mix of dialect, jargon, and code that allows you to hide messages in seemingly normal conversation. Only another creature that knows Thieves' Cant understands such messages. It takes 4x longer to convey such a message than it does to speak the same idea plainly.",
+            "value_2": "In addition, you understand a set of secret signs and symbols used to convey short, simple messages, such as whether an area is dangerous or the territory of a thieves' guild, whether loot is nearby, or whether the people in an area are easy marks or will provide a safe house for thieves on the run."
+          }
+        },
+        "cunning_action": {
+          "name": "Cunning Action"
+        },
+        "fast_hands": {
+          "name": "Fast Hands",
+          "description": {
+            "value_1": "You can use the bonus action granted by your Cunning Action to make a Dexterity (Sleight of Hand) check, use your thieves' tools to disarm a trap or open a lock, or take the Use an Object action."
+          }
+        },
+        "uncanny_dodge": {
+          "name": "Uncanny Dodge",
+          "bonus": "Take 1/2 Damage"
+        },
+        "evasion": {
+          "name": "Evasion",
+          "description": {
+            "value_1": "You can nimbly dodge out of the way of certain area effects, such as a Red Dragon's Fiery Breath or an Ice Storm spell.",
+            "value_2": "When you are subjected to an effect that allows you to make a Dexterity saving throw to take only 1/2 damage, you instead take no damage if you succeed on the saving throw, and only 1/2 damage if you fail."
+          }
+        },
+        "supreme_sneak": {
+          "name": "Supreme Sneak",
+          "advantage": "Dexterity (Stealth) checks if you move no more than 1/2 your speed on the same turn."
+        },
+        "reliable_talent": {
+          "name": "Reliable Talent",
+          "bonus": "Proficiency ability checks of 9 or lower act as a 10 instead",
+          "description": {
+            "value_1": "You have refined your chosen skills until they approach perfection. Whenever you make an ability check that lets you add your proficiency bonus, you can treat a d20 roll of 9 or lower as a 10."
+          }
+        },
+        "use_magic_device": {
+          "name": "Use Magic Device",
+          "bonus": "You ignore all class, race, and level requirements on the use of magic items."
+        },
+        "blindsense": {
+          "name": "Blindsense",
+          "bonus": "If you are able to hear, you are aware of the location of any hidden or invisible creature within 2 squares of you."
+        },
+        "slippery_mind": {
+          "name": "Slippery Mind",
+          "bonus": "You gain proficiency in Wisdom saving throws."
+        },
+        "thiefs_reflexes": {
+          "name": "Thief's Reflexes",
+          "description": {
+            "value_1": "You have become adept at laying ambushes and quickly escaping danger. You can take 2 turns during the 1st round of any combat. You take your 1st turn at your normal initiative and your 2nd turn at your initiative minus 10.",
+            "value_2": "You can't use this feature when you are surprised."
+          }
+        },
+        "elusive": {
+          "name": "Elusive",
+          "bonus": "No attack roll has advantage against you while you aren't incapacitated."
+        },
+        "stroke_of_luck": {
+          "name": "Stroke of Luck",
+          "uses": "Once per rest",
+          "bonus_1": "If your attack misses a target within range, you can turn the miss into a hit",
+          "bonus_2": "If you fail an ability check, you can treat the roll as a 20"
+        }
+      },
+      "sorcerer": {
+        "description": {
+          "value_1": "Scions of innately magical bloodlines, the chosen of deities, the spawn of monsters, pawns of fate and destiny, or simply flukes of fickle magic, sorcerers look within themselves for arcane prowess and draw forth might few mortals can imagine.",
+          "value_2": "Emboldened by lives ever threatening to be consumed by their innate powers, these magic-touched souls endlessly indulge in and refine their mysterious abilities, gradually learning how to harness their birthright and coax forth ever greater arcane feats. Just as varied as these innately powerful spellcasters' abilities and inspirations are the ways in which they choose to utilize their gifts. While some seek to control their abilities through meditation and discipline, becoming masters of their fantastic birthright, others give in to their magic, letting it rule their lives with often explosive results.",
+          "value_3": "Regardless, sorcerers live and breathe that which other spellcasters devote their lives to mastering, and for them magic is more than a boon or a field of study; it is life itself."
+        },
+        "sorcery_points_needed": "Sorcery Points Needed",
+        "light_crossbow": "Light Crossbow with 20 Bolts",
+        "component_pouch": "Component Pouch",
+        "arcane_focus": "Arcane Focus",
+        "spell_save_dc": "your Charisma Modifier",
+        "spell_attack_modifier": "your Charisma Modifier",
+        "spellcasting": {
+          "name": "Spellcasting",
+          "description": {
+            "value_1": "An event in your past, or in the life of a parent or ancestor, left an indelible mark on you, infusing you with arcane magic. This font of magic, whatever its origin, fuels your spells.",
+            "value_2": "Charisma is your spellcasting ability for your sorcerer spells, since the power of your magic relies on your ability to project your will into the world. You use your Charisma whenever a spell refers to your spellcasting ability. In addition, you use your Charisma modifier when setting the saving throw DC for a sorcerer spell you cast and when making an attack roll with one."
+          },
+          "description_list": {
+            "value_1": {
+              "bold": "Spell Save DC",
+              "values": {
+                "value_1": ": 8 + your Proficiency Bonus + your Charisma Modifier"
+              }
+            },
+            "value_2": {
+              "bold": "Spell Attack Modifier",
+              "values": {
+                "value_1": ": Your Proficiency Bonus + your Charisma Modifier"
+              }
+            }
+          }
+        },
+        "dragon_ancestor": {
+          "subheader": "The damage type associated with the dragon ancestor you choose is used by features you gain later.",
+          "name": "Dragon Ancestor",
+          "advantage": "2x Charisma checks when interacting with dragons",
+          "description": {
+            "value_1": "You choose 1 type of dragon as your ancestor (Chosen above). The damage type associated with each dragon is used by features you gain later.",
+            "value_2": "You can speak, read, and write Draconic. Additionally, whenever you make a Charisma check when interacting with dragons, your proficiency bonus is doubled if it applies to the check."
+          },
+          "dragons": {
+            "black": {
+              "name": "Black Dragon",
+              "damage_type": "Acid Damage"
+            },
+            "blue": {
+              "name": "Blue Dragon",
+              "damage_type": "Lightning Damage"
+            },
+            "brass": {
+              "name": "Brass Dragon",
+              "damage_type": "Fire Damage"
+            },
+            "bronze": {
+              "name": "Bronze Dragon",
+              "damage_type": "Lightning Damage"
+            },
+            "copper": {
+              "name": "Copper Dragon",
+              "damage_type": "Acid Damage"
+            },
+            "gold": {
+              "name": "Gold Dragon",
+              "damage_type": "Fire Damage"
+            },
+            "green": {
+              "name": "Green Dragon",
+              "damage_type": "Poison Damage"
+            },
+            "red": {
+              "name": "Red Dragon",
+              "damage_type": "Fire Damage"
+            },
+            "silver": {
+              "name": "Silver Dragon",
+              "damage_type": "Cold Damage"
+            },
+            "white": {
+              "name": "White Dragon",
+              "damage_type": "Cold Damage"
+            }
+          }
+        },
+        "draconic_resilience": {
+          "name": "Draconic Resilience",
+          "armor_class": "13 + your Dexterity modifier",
+          "bonus": "+1 Max HP per level",
+          "description": {
+            "value_1": "As magic flows through your body, it causes physical traits of your dragon ancestors to emerge. Your hit point maximum increases by 1 and increases by 1 again whenever you gain a level in this class.",
+            "value_2": "Additionally, parts of your skin are covered by a thin sheen of dragon-like scales. When you aren't wearing armor, your AC equals 13 + your Dexterity modifier."
+          }
+        },
+        "font_of_magic": {
+          "name": "Font of Magic",
+          "description": {
+            "value_1": "You tap into a deep wellspring of magic within yourself. This wellspring is represented by Sorcery Points, which allow you to create a variety of magical effects.",
+            "value_2": "You have 2 Sorcery Points, and you gain 1 per level. You can never have more sorcery points than shown for your level. You regain all spent sorcery points when you finish a long rest.",
+            "value_3": "You can use your sorcery points to gain additional spell slots, or sacrifice spell slots to gain additional sorcery points. You learn other ways to use your sorcery points as you reach higher levels.",
+            "value_4": "You can transform unexpended sorcery points into 1 spell slot as a bonus action on your turn. The Creating Spell Slots list shows the cost of creating a spell slot of a given level. You can create spell slots no higher than 5th level spell slots. Any spell slot you create with this feature vanishes when you finish a long rest.",
+            "value_5": "Creating Spell Slots:"
+          },
+          "description_list": {
+            "value_1": {
+              "bold": "1st Level Spell Slot",
+              "values": {
+                "value_1": ": 2 Sorcery Points"
+              }
+            },
+            "value_2": {
+              "bold": "2nd Level Spell Slot",
+              "values": {
+                "value_1": ": 3 Sorcery Points"
+              }
+            },
+            "value_3": {
+              "bold": "3rd Level Spell Slot",
+              "values": {
+                "value_1": ": 5 Sorcery Points"
+              }
+            },
+            "value_4": {
+              "bold": "4th Level Spell Slot",
+              "values": {
+                "value_1": ": 6 Sorcery Points"
+              }
+            },
+            "value_5": {
+              "bold": "5th Level Spell Slot",
+              "values": {
+                "value_1": ": 7 Sorcery Points"
+              }
+            }
+          }
+        },
+        "metamagic": {
+          "name_1": "Metamagic 1",
+          "name_2": "Metamagic 2",
+          "name_3": "Metamagic 3",
+          "bonus": "Choose 1 additional Metamagic option",
+          "description": {
+            "value_1": "You gain the ability to twist your spells to suit your needs.",
+            "value_2": "You gain 2 of the following Metamagic options of your choice:"
+          },
+          "description_list": {
+            "value_1": {
+              "bold": "Careful Spell",
+              "values": {
+                "value_1": ": When you cast a spell that forces other creatures to make a saving throw, you can protect some of those creatures from the spell's full force. To do so, you spend 1 Sorcery Point and choose a number of those creatures up to your Charisma modifier (minimum of 1 creature). A chosen creature automatically succeeds on its saving throw against the spell."
+              }
+            },
+            "value_2": {
+              "bold": "Distant Spell",
+              "values": {
+                "value_1": ": When you cast a spell that has a range of 1 square or greater, you can spend 1 Sorcery Point to double the range of the spell. When you cast a spell that has a range of touch, you can spend 1 Sorcery Point to make the range of the spell 6 squares."
+              }
+            },
+            "value_3": {
+              "bold": "Empowered Spell",
+              "values": {
+                "value_1": ": When you roll damage for a spell, you can spend 1 Sorcery Point to reroll a number of the damage dice up to your Charisma modifier (minimum of 1). You must use the new rolls. You can use Empowered Spell even if you have already used a different Metamagic option during the casting of the spell."
+              }
+            },
+            "value_4": {
+              "bold": "Extended Spell",
+              "values": {
+                "value_1": ": When you cast a spell that has a duration of 1 minute or longer, you can spend 1 Sorcery Point to double its duration, to a maximum duration of 24 hours."
+              }
+            },
+            "value_5": {
+              "bold": "Heightened Spell",
+              "values": {
+                "value_1": ": When you cast a spell that forces a creature to make a saving throw to resist its effects, you can spend 3 Sorcery Points to give 1 target of the spell disadvantage on its first saving throw made against the spell."
+              }
+            },
+            "value_6": {
+              "bold": "Quickened Spell",
+              "values": {
+                "value_1": ": When you cast a spell that has a casting time of 1 action, you can spend 2 Sorcery Points to change the casting time to 1 bonus action for this casting."
+              }
+            },
+            "value_7": {
+              "bold": "Subtle Spell",
+              "values": {
+                "value_1": ": When you cast a spell, you can spend 1 Sorcery Point to cast it without any hand movement or verbal components."
+              }
+            },
+            "value_8": {
+              "bold": "Twinned Spell",
+              "values": {
+                "value_1": ": When you cast a spell that targets only 1 creature and doesn't have a range of self, you can spend a number of Sorcery Points equal to the spell's level to target a 2nd creature in range with the same spell (1 Sorcery Point if the spell is a Cantrip). To be eligible, a spell must be incapable of targeting more than 1 creature at the spell's current level. For example, the spells Magic Missile and Scorching Ray aren't eligible, but the spells Ray of Frost and Chromatic Orb are."
+              }
+            }
+          },
+          "description_after": {
+            "value_1": "You gain another 1 additional Metamagic option at 10th and 17th level."
+          }
+        },
+        "elemental_affinity": {
+          "name": "Elemental Affinity",
+          "description": {
+            "value_1": "When you cast a spell that deals damage of the type associated with your draconic ancestry, you can add your Charisma modifier to 1 damage roll of that spell. At the same time, you can spend 1 Sorcery Point to gain resistance to that damage type for 1 hour."
+          }
+        },
+        "dragon_wings": {
+          "name": "Dragon Wings",
+          "bonus": "Gain a flying speed equal to your current speed",
+          "description": {
+            "value_1": "You gain the ability to sprout a pair of dragon wings from your back, gaining a flying speed equal to your current speed. You can create these wings as a bonus action on your turn. They last until you dismiss them as a bonus action on your turn.",
+            "value_2": "You can't manifest your wings while wearing armor unless the armor is made to accommodate them, and clothing not made to accommodate your wings might be destroyed when you manifest them."
+          }
+        },
+        "draconic_presence": {
+          "name": "Draconic Presence",
+          "description": {
+            "value_1": "You can channel the dread presence of your dragon ancestor, causing those around you to become awestruck or frightened.",
+            "value_2": "As an action, you can spend 5 Sorcery Points to draw on this power and exude an aura of awe or fear (your choice) to a distance of 12 squares. For 1 minute or until you lose your concentration (as if you were casting a concentration spell), each hostile creature that starts its turn in this aura must succeed on a Wisdom saving throw or be charmed (if you chose awe) or frightened (if you chose fear) until the aura ends. A creature that succeeds on this saving throw is immune to your aura for 24 hours."
+          }
+        },
+        "sorcerous_restoration": {
+          "name": "Sorcerous Restoration",
+          "bonus": "You regain 4 expended Sorcery Points whenever you finish a short rest."
+        }
+      },
+      "warlock": {
+        "description": {
+          "value_1": "Warlocks are seekers of the knowledge that lies hidden in the fabric of the multiverse.",
+          "value_2": "Through pacts made with mysterious beings of supernatural power, warlocks unlock magical effects both subtle and spectacular. Drawing on the ancient knowledge of beings such as fey nobles, demons, devils, hags, and alien entities of the Far Realm, warlocks piece together arcane secrets to bolster their own power."
+        },
+        "spell_save_dc": "your Charisma Modifier",
+        "spell_attack_modifier": "your Charisma Modifier",
+        "light_crossbow": "Light Crossbow with 20 Bolts",
+        "component_pouch": "Component Pouch",
+        "arcane_focus": "Arcane Focus",
+        "pact_magic": {
+          "name": "Pact Magic",
+          "description": {
+            "value_1": "Your arcane research and the magic bestowed on you by your The Fiend have given you facility with spells.",
+            "value_2": "You can use an arcane focus as a spellcasting focus for your warlock spells.",
+            "value_3": "To cast 1 of your warlock spells of 1st level or higher, you must expend a spell slot. You regain all expended spell slots when you finish a short or long rest. For example, when you are 5th level, you have 2 3rd level spell slots. To cast the 1st level spell Thunderwave, you must spend 1 of those 3rd level slots, and you cast it as a 3rd level spell.",
+            "value_4": "Charisma is your spellcasting ability for your warlock spells, so you use your Charisma whenever a spell refers to your spellcasting ability. In addition, you use your Charisma modifier when setting the saving throw DC for a warlock spell you cast and when making an attack roll with one."
+          },
+          "description_list": {
+            "value_1": {
+              "bold": "Spell Save DC",
+              "values": {
+                "value_1": ": 8 + your Proficiency Bonus + your Charisma Modifier"
+              }
+            },
+            "value_2": {
+              "bold": "Spell Attack Modifier",
+              "values": {
+                "value_1": ": Your Proficiency Bonus + your Charisma Modifier"
+              }
+            }
+          }
+        },
+        "dark_ones_blessing": {
+          "name": "Dark One's Blessing",
+          "description": {
+            "value_1": "When you reduce a hostile creature to 0 hit points, you gain temporary hit points equal to your Charisma modifier + your warlock level (minimum of 1)"
+          }
+        },
+        "eldritch_invocations": {
+          "name": "Eldritch Invocations",
+          "description": {
+            "value_1": "In your study of occult lore, you have unearthed Eldritch Invocations, fragments of forbidden knowledge that imbue you with an abiding magical ability.",
+            "value_2": "You gain 2 Eldritch Invocations of your choice. When you gain certain warlock levels, you gain additional invocations of your choice.",
+            "value_3": "Additionally, when you gain a level in this class, you can choose 1 of the invocations you know and replace it with another invocation that you could learn at that level."
+          }
+        },
+        "pact_boon": {
+          "name": "Pact Boon",
+          "description": {
+            "value_1": "The Fiend bestows a gift upon you for your loyal service.",
+            "value_2": "You gain 1 of the following features:"
+          },
+          "description_list": {
+            "value_1": "Pact of the Arrow",
+            "value_2": "Pact of the Blade",
+            "value_3": "Pact of the Chain",
+            "value_4": "Pact of Stolen Power",
+            "value_5": "Pact of the Skull",
+            "value_6": "Pact of the Tome"
+          }
+        },
+        "dark_ones_own_luck": {
+          "name": "Dark One's Own Luck",
+          "bonus": "+1d10 to any check or saving throw",
+          "description": {
+            "value_1": "You can call on your patron to alter fate in your favor. When you make an ability check or a saving throw, you can use this feature to add 1d10 to your roll. You can do so after seeing the initial roll but before any of the roll's effects occur.",
+            "value_2": "Once you use this feature, you can't use it again until you finish a short or long rest."
+          }
+        },
+        "fiendish_resilience": {
+          "name": "Fiendish Resilience",
+          "description": {
+            "value_1": "You can choose 1 damage type when you finish a short or long rest. You gain resistance to that damage type until you choose a different one with this feature.",
+            "value_2": "Damage from magical weapons or silver weapons ignores this resistance.",
+            "value_3": "Available Damage Types:"
+          },
+          "description_list": {
+            "value_1": "Acid",
+            "value_2": "Bludgeoning",
+            "value_3": "Cold",
+            "value_4": "Disease",
+            "value_5": "Fire",
+            "value_6": "Force",
+            "value_7": "Lightning",
+            "value_8": "Necrotic",
+            "value_9": "Piercing",
+            "value_10": "Poison",
+            "value_11": "Psychic",
+            "value_12": "Radiant",
+            "value_13": "Slashing",
+            "value_14": "Thunder"
+          }
+        },
+        "mystic_arcanum": {
+          "name_1": "Mystic Arcanum 1",
+          "name_2": "Mystic Arcanum 2",
+          "name_3": "Mystic Arcanum 3",
+          "name_4": "Mystic Arcanum 4",
+          "bonus_1": "Choose 1 Level 6 Spell to learn",
+          "bonus_2": "Choose 1 Level 7 Spell to learn",
+          "bonus_3": "Choose 1 Level 8 Spell to learn",
+          "bonus_4": "Choose 1 Level 9 Spell to learn",
+          "description": {
+            "value_1": "The Fiend bestows upon you a magical secret called an Arcanum. Choose 1 6th level spell from the warlock spell list as this arcanum.",
+            "value_2": "You can cast your arcanum spell once without expending a spell slot.",
+            "value_3": "You regain all uses of your Mystic Arcanum when you finish a long rest.",
+            "value_4": "At higher levels, you gain more warlock spells of your choice that can be cast in this way: 1 level 7 spell at 13th level, 1 level 8 spell at 15th level, and 1 level 9 spell at 17th level."
+          }
+        },
+        "hurl_through_hell": {
+          "name": "Hurl Through Hell",
+          "damage": "10d10 Psychic, if not a fiend",
+          "description": {
+            "value_1": "When you hit a creature with an attack, you can use this feature to instantly transport the target through the lower planes. The creature disappears and hurtles through a nightmare landscape.",
+            "value_2": "At the end of your next turn, the target returns to the space it previously occupied, or the nearest unoccupied space. If the target is not a fiend, it takes 10d10 psychic damage as it reels from its horrific experience.",
+            "value_3": "Once you use this feature, you can't use it again until you finish a long rest."
+          }
+        },
+        "eldritch_master": {
+          "name": "Eldritch Master",
+          "bonus": "Regain all spell slots",
+          "description": {
+            "value_1": "You can draw on your inner reserve of mystical power while entreating The Fiend to regain expended spell slots.",
+            "value_2": "You can spend 1 minute entreating The Fiend for aid to regain all your expended spell slots from your Pact Magic feature.",
+            "value_3": "Once you regain spell slots with this feature, you must finish a long rest before you can do so again."
+          }
+        }
+      },
+      "wizard": {
+        "description": {
+          "value_1": "Beyond the veil of the mundane hide the secrets of absolute power. The works of beings beyond mortals, the legends of realms where gods and spirits tread, the lore of creations both wondrous and terrible — such mysteries call to those with the ambition and the intellect to rise above the common folk to grasp true might — such is the path of the wizard.",
+          "value_2": "These shrewd magic-users seek, collect, and covet esoteric knowledge, drawing on cultic arts to work wonders beyond the abilities of mere mortals. While some might choose a particular field of magical study and become masters of such powers, others embrace versatility, reveling in the unbounded wonders of all magic. In either case, wizards prove a cunning and potent lot, capable of smiting their foes, empowering their allies, and shaping the world to their every desire."
+        },
+        "spell_save_dc": "your Intelligence Modifier",
+        "spell_attack_modifier": "your Intelligence Modifier",
+        "component_pouch": "Component Pouch",
+        "arcane_focus": "Arcane Focus",
+        "spellbook": "A Spellbook",
+        "spellcasting": {
+          "name": "Spellcasting",
+          "description": {
+            "value_1": "As a student of arcane magic, you have a spellbook containing spells that show the first glimmerings of your true power.",
+            "value_2": "You can use an arcane focus as a spellcasting focus for your wizard spells.",
+            "value_3": "To cast a spell, you must expend a spell slot of the spell's level or higher. You regain all expended spell slots when you finish a long rest.",
+            "value_4": "You prepare the list of wizard spells that are available for you to cast. To do so, choose a number of wizard spells from your spellbook equal to your Intelligence modifier + your wizard level (minimum of 1 spell). The spells must be of a level for which you have spell slots.",
+            "value_5": "For example, if you're a 3rd level wizard, you have 4 1st level and 2 2nd level spell slots. With an Intelligence of 16, your list of prepared spells can include 6 spells of 1st or 2nd level, in any combination, chosen from your spellbook. If you prepare the 1st level spell Magic Missile, you can cast it using a 1st level or a 2nd level slot. Casting the spell doesn't remove it from your list of prepared spells.",
+            "value_6": "You can change your list of prepared spells when you finish a long rest. Preparing a new list of wizard spells requires time spent studying your spellbook and memorizing the incantations and gestures you must make to cast the spell: at least 1 minute per spell level for each spell on your list.",
+            "value_7": "Each time you gain a wizard level, you can add 2 wizard spells of your choice to your spellbook for free. Each of these spells must be of a level for which you have spell slots. On your adventures, you might find other spells that you can add to your spellbook.",
+            "value_8": "Intelligence is your spellcasting ability for your wizard spells, since you learn your spells through dedicated study and memorization. You use your Intelligence whenever a spell refers to your spellcasting ability. In addition, you use your Intelligence modifier when setting the saving throw DC for a wizard spell you cast and when making an attack roll with one."
+          },
+          "description_list": {
+            "value_1": {
+              "bold": "Spell Save DC",
+              "values": {
+                "value_1": ": 8 + your Proficiency Bonus + your Intelligence Modifier"
+              }
+            },
+            "value_2": {
+              "bold": "Spell Attack Modifier",
+              "values": {
+                "value_1": ": Your Proficiency Bonus + your Intelligence Modifier"
+              }
+            }
+          }
+        },
+        "your_spellbook": {
+          "name": "Your Spellbook",
+          "description": {
+            "value_1": "The spells that you add to your spellbook as you gain levels reflect the arcane research you conduct on your own, as well as intellectual breakthroughs you have had about the nature of the multiverse. You might find other spells during your adventures. You could discover a spell recorded on a scroll in an evil wizard's chest, for example, or in a dusty tome in an ancient library.",
+            "value_2": "When you find a wizard spell of 1st level or higher, you can add it to your spellbook if it is of a spell level you can prepare and if you can spare the time to decipher and copy it.",
+            "value_3": "Copying that spell into your spellbook involves reproducing the basic form of the spell, then deciphering the unique system of notation used by the wizard who wrote it. You must practice the spell until you understand the sounds or gestures required, then transcribe it into your spellbook using your own notation.",
+            "value_4": "For each level of the spell, the process takes 2 hours and costs 50gp. The cost represents material components you expend as you experiment with the spell to master it, as well as the fine inks you need to record it. Once you have spent this time and money, you can prepare the spell just like your other spells.",
+            "value_5": "You can copy a spell from your own spellbook into another book — for example, if you want to make a backup copy of your spellbook. This is just like copying a new spell into your spellbook, but faster and easier, since you understand your own notation and already know how to cast the spell. You need spend only 1 hour and 10gp for each level of the copied spell.",
+            "value_6": "If you lose your spellbook, you can use the same procedure to transcribe the spells that you have prepared into a new spellbook. Filling out the remainder of your spellbook requires you to find new spells to do so, as normal. For this reason, many wizards keep backup spellbooks in a safe place.",
+            "value_7": "Your spellbook is a unique compilation of spells, with its own decorative flourishes and margin notes. It might be a plain, functional leather volume that you received as a gift from your master, a finely bound gilt-edged tome you found in an ancient library, or even a loose collection of notes scrounged together after you lost your previous spellbook in a mishap."
+          }
+        },
+        "arcane_recovery": {
+          "name": "Arcane Recovery",
+          "bonus": "Once per day, recover some spell slots during a short rest",
+          "description": {
+            "value_1": "You have learned to regain some of your magical energy by studying your spellbook.",
+            "value_2": "Once per day when you finish a short rest, you can choose expended spell slots to recover. The spell slots can have a combined level that is equal to or less than 1/2 your wizard level (rounded up), and none of the slots can be 6th level or higher.",
+            "value_3": "For example, if you're a 4th level wizard, you can recover up to 2 levels worth of spell slots. You can recover either a 2nd level spell slot or 2 1st level spell slots."
+          }
+        },
+        "arcane_tradition": {
+          "name": "Arcane Tradition",
+          "description": {
+            "value_1": "Choose an Arcane Tradition, shaping your practice of magic through 1 of several schools.",
+            "value_2": "Your choice grants you features at 2nd level and again at 6th, 10th, and 14th level.",
+            "value_3": "Arcane Traditions:"
+          },
+          "description_list": {
+            "value_1": {
+              "bold": "Abjuration",
+              "values": {
+                "value_1": ": Emphasizes magic that blocks, banishes, or protects."
+              }
+            },
+            "value_2": {
+              "bold": "Conjuration",
+              "values": {
+                "value_1": ": Emphasizes magic that produce objects and creatures out of thin air."
+              }
+            },
+            "value_3": {
+              "bold": "Divination",
+              "values": {
+                "value_1": ": Emphasizes magic that parts the veils of space, time, and consciousness so that they can see clearly."
+              }
+            },
+            "value_4": {
+              "bold": "Enchantment",
+              "values": {
+                "value_1": ": Emphasizes magic that entrances and beguiles other people and monsters."
+              }
+            },
+            "value_5": {
+              "bold": "Evocation",
+              "values": {
+                "value_1": ": Emphasizes magic that creates powerful elemental effects such as bitter cold, searing flame, rolling thunder, crackling lightning, and burning acid."
+              }
+            },
+            "value_6": {
+              "bold": "Illusion",
+              "values": {
+                "value_1": ": Emphasizes magic that dazzles the senses, befuddles the mind, and tricks even the wisest folk."
+              }
+            },
+            "value_7": {
+              "bold": "Necromancy",
+              "values": {
+                "value_1": ": Emphasizes magic that influences the cosmic forces of life, death, and undeath."
+              }
+            },
+            "value_8": {
+              "bold": "Ritualism",
+              "values": {
+                "value_1": ": Emphasizes the occult science and alien mathematics taught by creatures of the Mythos."
+              }
+            },
+            "value_9": {
+              "bold": "Ruin Warden",
+              "values": {
+                "value_1": ": These wizards are unusual among their kind in that they value history and legacies and focus their magical studies with a singular goal — to protect the Site of Ruin from intrusions."
+              }
+            },
+            "value_10": {
+              "bold": "Transmutation",
+              "values": {
+                "value_1": ": Emphasizes magic that modifies energy and matter."
+              }
+            }
+          }
+        },
+        "spell_mastery": {
+          "name": "Spell Mastery",
+          "bonus": "No spell slots expended for your 2 chosen spells",
+          "description": {
+            "value_1": "You have achieved such mastery over certain spells that you can cast them at will.",
+            "value_2": "Choose a 1st level wizard spell and a 2nd level wizard spell that are in your spellbook. You can cast those spells at their lowest level without expending a spell slot when you have them prepared. If you want to cast either spell at a higher level, you must expend a spell slot as normal.",
+            "value_3": "By spending 8 hours in study, you can exchange one or both of the spells you chose for different spells of the same levels."
+          }
+        },
+        "signature_spells": {
+          "name": "Signature Spells",
+          "bonus": "No spell slots expended for your 2 chosen level 3 spells",
+          "description": {
+            "value_1": "You gain mastery over 2 powerful spells and can cast them with little effort.",
+            "value_2": "Choose 3 3rd level wizard spells in your spellbook as your signature spells. You always have these spells prepared, they don't count against the number of spells you have prepared, and you can cast each of them once at 3rd level without expending a spell slot. When you do so, you can't do so again until you finish a short or long rest.",
+            "value_3": "If you want to cast either spell at a higher level, you must expend a spell slot as normal."
           }
         }
       }
@@ -224,6 +2216,42 @@
     }
   },
 
+  "actions": {
+    "attack": "Attack",
+    "cast_a_spell": "Cast a Spell",
+    "dash": "Dash",
+    "disengage": "Disengage",
+    "dodge": "Dodge",
+    "escape": "Escape",
+    "grapple": "Grapple",
+    "help": "Help",
+    "hide": "Hide",
+    "improvise": "Improvise",
+    "ready": "Ready",
+    "search": "Search",
+    "shove": "Shove",
+    "use_class_feature": "Use Class Feature",
+    "use_object": "Use Object",
+    "use_shield": "Use Shield"
+  },
+
+  "armors": {
+    "breastplate": "Breastplate",
+    "chain_mail": "Chain Mail",
+    "chain_shirt": "Chain Shirt",
+    "half_plate": "Half Plate",
+    "hide": "Hide Armor",
+    "leather": "Leather Armor",
+    "padded": "Padded Armor",
+    "plate": "Plate Armor",
+    "ring_mail": "Ring Mail",
+    "scale_mail": "Scale Mail",
+    "shield": "Shield",
+    "splint": "Splint Armor",
+    "studded_leather": "Studded Leather Armor",
+    "wooden_shield": "Wooden Shield"
+  },
+
   "artisan_tools": {
     "alchemists_supplies": "Alchemist's Supplies",
     "brewers_supplies": "Brewer's Supplies",
@@ -244,10 +2272,27 @@
     "woodcarvers_tools": "Woodcarver's Tools"
   },
 
+  "classes": {
+    "custom": "Custom",
+    "barbarian": "Barbarian",
+    "bard": "Bard",
+    "cleric": "Cleric",
+    "druid": "Druid",
+    "fighter": "Fighter",
+    "monk": "Monk",
+    "paladin": "Paladin",
+    "ranger": "Ranger",
+    "rogue": "Rogue",
+    "sorcerer": "Sorcerer",
+    "warlock": "Warlock",
+    "wizard": "Wizard"
+  },
+
   "damage_types": {
     "acid": "Acid",
     "bludgeoning": "Bludgeoning",
     "cold": "Cold",
+    "disease": "Disease",
     "fire": "Fire",
     "force": "Force",
     "lightning": "Lightning",
@@ -263,6 +2308,25 @@
     "cube": "Square Cube",
     "line": "Square Line",
     "sphere": "Square Sphere"
+  },
+
+  "durations": {
+    "concentration": "Concentration, up to",
+    "day": "Day",
+    "days": "Days",
+    "end_of_next_turn": "End of Next Turn",
+    "instantaneous": "Instantaneous",
+    "hour": "Hour",
+    "hours": "Hours",
+    "minute": "Minute",
+    "minutes": "Minutes",
+    "round": "Round",
+    "rounds": "Rounds",
+    "triggered": "Triggered",
+    "turn": "Turn",
+    "turns": "Turns",
+    "until_dispelled": "Until Dispelled",
+    "up_to": "Up to"
   },
 
   "effects": {
@@ -282,39 +2346,105 @@
     "unconscious": "Unconscious"
   },
 
+  "enemy_types": {
+    "aberration": "Aberration",
+    "aberrations": "Aberrations",
+    "beast": "Beast",
+    "beasts": "Beasts",
+    "celestial": "Celestial",
+    "celestials": "Celestials",
+    "construct": "Construct",
+    "constructs": "Constructs",
+    "dragon": "Dragon",
+    "dragons": "Dragons",
+    "elemental": "Elemental",
+    "elementals": "Elementals",
+    "fey": "Fey",
+    "fiend": "Fiend",
+    "fiends": "Fiends",
+    "giant": "Giant",
+    "giants": "Giants",
+    "monstrosity": "Monstrosity",
+    "monstrosities": "Monstrosities",
+    "ooze": "Ooze",
+    "oozes": "Oozes",
+    "plant": "Plant",
+    "plants": "Plants",
+    "undead": "Undead"
+  },
+
   "gaming_sets": {
     "dice_set": "Dice Set",
     "playing_card_set": "Playing Card Set"
   },
 
   "general_labels": {
+    "a": "A",
     "action": "Action",
     "advantages": "Advantages",
+    "against_you": "Against You",
     "and": "and",
+    "arcane_tradition_feature": "Arcane Tradition Feature",
+    "arcane_tradition_features": "Arcane Tradition Features",
     "artisan_tool_proficiency": "Artisan Tool Proficiency",
     "artisan_tool_proficiencies": "Artisan Tool Proficiencies",
+    "armor_proficiency": "Armor Proficiency",
+    "armor_proficiencies": "Armor Proficiencies",
+    "bonus": "Bonus",
     "bonus_action": "Bonus Action",
+    "cantrip": "Cantrip",
+    "cantrips": "Cantrips",
     "choose": "Choose",
     "current_hp": "Current HP",
     "disadvantages": "Disadvantages",
+    "dragon_ancestor": "Dragon Ancestor",
+    "dragon_ancestors": "Dragon Ancestors",
     "each_target": "Each target",
+    "effects_you_can_see": "For effects you can see",
+    "end_of_your_next_turn": "End of your next turn",
     "end_its_next_turn": "at the end of its next turn",
+    "enemy_language": "Favored Enemy Language to Learn",
+    "enemy_languages": "Favored Enemy Languages to Learn",
+    "equipment_item": "Equipment Item",
+    "equipment_items": "Equipment Items",
+    "exhaustion_level": "Exhaustion Level",
+    "expertise": "Expertise",
+    "expertises": "Expertises",
+    "favored_enemy": "Favored Enemy",
+    "favored_enemies": "Favored Enemies",
+    "favored_terrain": "Favored Terrain",
+    "favored_terrains": "Favored Terrains",
+    "fighting_style": "Fighting Style",
+    "fighting_styles": "Fighting Styles",
     "gain": "Gain",
     "gains": "gains",
     "gaming_set_proficiency": "Gaming Set Proficiency",
     "gaming_set_proficiencies": "Gaming Set Proficiencies",
     "hemisphere": "Hemisphere",
+    "hit_dice": "Hit Dice",
     "hp": "HP",
+    "hp_at_first_level": "HP at 1st Level",
+    "hp_at_higher_levels": "HP at Higher Levels",
     "immediately": "immediately",
+    "initiative": "Initiative",
+    "land": "Land",
+    "lands": "Lands",
     "language": "Language",
     "languages": "Languages",
+    "left_handed": "Left Handed",
+    "level": "Level",
+    "level_1_spell": "Spell - Level 1",
+    "level_1_spells": "Spells - Level 1",
     "kilometer": "Kilometer",
     "kilometers": "Kilometers",
+    "martial_melee_weapons": "Martial Melee Weapons",
+    "martial_ranged_weapons": "Martial Ranged Weapons",
     "max_hp": "Max HP",
     "mile": "Mile",
     "miles": "Miles",
     "na": "N/A",
     "or": "or",
+    "per_level": "per level",
     "proficiency": "Proficiency",
     "proficiencies": "Proficiencies",
     "racial_trait": "Racial Trait",
@@ -323,38 +2453,57 @@
     "reaction": "Reaction",
     "resistance": "Resistance",
     "resistances": "Resistances",
+    "right_handed": "Right Handed",
     "round": "Round",
     "rounds": "Rounds",
     "select_bonus": "Select Your Bonuses",
     "select_traits": "Select Your Traits",
     "self": "Self",
     "sight": "Sight",
+    "simple_melee_weapons": "Simple Melee Weapons",
+    "simple_ranged_weapons": "Simple Ranged Weapons",
     "size": "Size",
     "sizes": "Sizes",
     "skill": "Skill",
     "skills": "Skills",
     "skill_bonus": "Skill Bonus",
     "skill_bonuses": "Skill Bonuses",
+    "skill_proficiency": "Skill Proficiency",
+    "skill_proficiencies": "Skill Proficiencies",
     "speed": "Speed",
     "speeds": "Speeds",
+    "spell_attack_modifier": "Spell Attack Modifier",
+    "spellcasting_ability": "Spellcasting Ability",
     "spellcasting_ability_modifier": "your spellcasting ability modifier",
+    "spell_modifier": "Spell Modifier",
+    "spell_modifiers": "Spell Modifiers",
     "spells": "Spells",
+    "spell_save_dc": "Spell Save DC",
+    "spell_slot": "Spell Slot",
     "spell_slots": "Spell Slots",
     "square": "Square",
     "squares": "Squares",
     "stat": "Stat",
     "stats": "Stats",
+    "stat_proficiency": "Stat Proficiency",
+    "stat_proficiencies": "Stat Proficiencies",
     "stat_bonus": "Stat Bonus",
     "stat_bonuses": "Stat Bonuses",
     "swimming_speed": "Swimming Speed",
     "temporary_hp": "Temporary HP",
+    "tool_proficiency": "Tool Proficiency",
+    "tool_proficiencies": "Tool Proficiencies",
     "touch": "Touch",
     "unlimited": "Unlimited",
+    "weapon_attacks": "Weapon Attacks",
+    "weapon_proficiency": "Weapon Proficiency",
+    "weapon_proficiencies": "Weapon Proficiencies",
     "your": "Your"
   },
 
   "languages": {
     "common": "Common",
+    "druidic": "Druidic",
     "dwarvish": "Dwarvish",
     "elvish": "Elvish",
     "giant": "Giant",
@@ -369,6 +2518,7 @@
     "infernal": "Infernal",
     "primordial": "Primordial",
     "sylvan": "Sylvan",
+    "thieves_cant": "Thieves' Cant",
     "undercommon": "Undercommon"
   },
 
@@ -385,48 +2535,179 @@
     "viol": "Viol"
   },
 
+  "packs": {
+    "burglars_pack": {
+      "title": "Burglar's Pack",
+      "backpack": "A Backpack",
+      "ball_bearings": "A Bag of 1,000 Ball Bearings",
+      "string": "10 feet or 3 meters of string",
+      "bell": "A Bell",
+      "candles": "5 Candles",
+      "crowbar": "A Crowbar",
+      "hammer": "A Hammer",
+      "pitons": "10 Pitons",
+      "hooded_lantern": "A Hooded Lantern",
+      "oil_flasks": "2 Flasks of Oil",
+      "rations": "5 Days of Rations",
+      "tinderbox": "A Tinderbox",
+      "waterskin": "A Waterskin",
+      "hempen_rope": "10 Squares of Hempen Rope"
+    },
+    "diplomats_pack": {
+      "title": "Diplomat's Pack",
+      "chest": "A Chest",
+      "maps_and_scrolls": "2 Cases for Maps and Scrolls",
+      "fine_clothes": "A set of Fine Clothes",
+      "bottle_of_ink": "A Bottle of Ink",
+      "ink_pen": "An Ink Pen",
+      "lamp": "A Lamp",
+      "oil_flasks": "2 Flasks of Oil",
+      "paper": "5 Sheets of Paper",
+      "perfume": "A Vial of Perfume",
+      "sealing_wax": "Sealing Wax",
+      "soap": "Soap"
+    },
+    "dungeoneers_pack": {
+      "title": "Dungeoneer's Pack",
+      "backpack": "A Backpack",
+      "crowbar": "A Crowbar",
+      "hammer": "A Hammer",
+      "pitons": "10 Pitons",
+      "torches": "10 Torches",
+      "tinderbox": "A Tinderbox",
+      "rations": "10 Days of Rations",
+      "waterskin": "A Waterskin",
+      "hempen_rope": "10 Squares of Hempen Rope"
+    },
+    "entertainers_pack": {
+      "title": "Entertainer's Pack",
+      "backpack": "A Backpack",
+      "bedroll": "A Bedroll",
+      "costumes": "2 Costumes",
+      "candles": "5 Candles",
+      "rations": "5 Days of Rations",
+      "waterskin": "A Waterskin",
+      "disguise_kit": "A Disguise Kit"
+    },
+    "explorers_pack": {
+      "title": "Explorer's Pack",
+      "backpack": "A Backpack",
+      "bedroll": "A Bedroll",
+      "mess_kit": "A Mess Kit",
+      "tinderbox": "A Tinderbox",
+      "torches": "10 Torches",
+      "rations": "10 Days of Rations",
+      "waterskin": "A Waterskin",
+      "hempen_rope": "10 Squares of Hempen Rope"
+    },
+    "priests_pack": {
+      "title": "Priest's Pack",
+      "backpack": "A Backpack",
+      "blanket": "A Blanket",
+      "candles": "10 Candles",
+      "tinderbox": "A Tinderbox",
+      "alms_box": "An Alms Box",
+      "incense_blocks": "2 Blocks of Incense",
+      "censer": "A Censer",
+      "vestments": "Vestments",
+      "rations": "2 Days of Rations",
+      "waterskin": "A Waterskin"
+    },
+    "scholars_pack": {
+      "title": "Scholar's Pack",
+      "backpack": "A Backpack",
+      "book_of_lore": "A Book of Lore",
+      "bottle_of_ink": "A Bottle of Ink",
+      "ink_pen": "An Ink Pen",
+      "parchment": "10 Sheets of Parchment",
+      "bag_of_sand": "A Little Bag of Sand",
+      "knife": "A Small Knife"
+    }
+  },
+
   "proficiencies": {
     "battleaxe": "Battleaxe",
+    "battleaxes": "Battleaxes",
     "blowgun": "Blowgun",
+    "blowguns": "Blowguns",
     "club": "Club",
+    "clubs": "Clubs",
     "dagger": "Dagger",
+    "daggers": "Daggers",
     "dart": "Dart",
+    "darts": "Darts",
     "flail": "Flail",
+    "flails": "Flails",
     "glaive": "Glaive",
+    "glaives": "Glaives",
     "greataxe": "Greataxe",
+    "greataxes": "Greataxes",
     "greatclub": "Greatclub",
+    "greatclubs": "Greatclubs",
     "greatsword": "Greatsword",
+    "greatswords": "Greatswords",
     "halberd": "Halberd",
+    "halberds": "Halberds",
     "handaxe": "Handaxe",
+    "handaxes": "Handaxes",
     "hand_crossbow": "Hand Crossbow",
+    "hand_crossbows": "Hand Crossbows",
     "heavy_armor": "Heavy Armor",
     "heavy_crossbow": "Heavy Crossbow",
+    "heavy_crossbows": "Heavy Crossbows",
     "javelin": "Javelin",
+    "javelins": "Javelins",
     "lance": "Lance",
+    "lances": "Lances",
     "light_armor": "Light Armor",
     "light_crossbow": "Light Crossbow",
+    "light_crossbows": "Light Crossbows",
     "light_hammer": "Light Hammer",
+    "light_hammers": "Light Hammers",
     "longbow": "Longbow",
+    "longbows": "Longbows",
     "longsword": "Longsword",
+    "longswords": "Longswords",
     "mace": "Mace",
+    "maces": "Maces",
     "maul": "Maul",
+    "mauls": "Mauls",
     "medium_armor": "Medium Armor",
     "morningstar": "Morningstar",
+    "morningstars": "Morningstars",
     "net": "Net",
+    "nonmetal_light_armor": "Nonmetal Light Armor",
+    "nonmetal_medium_armor": "Nonmetal Medium Armor",
+    "nonmetal_shields": "Nonmetal Shields",
+    "nets": "Nets",
     "pike": "Pike",
+    "pikes": "Pikes",
     "quarterstaff": "Quarterstaff",
+    "quarterstaffs": "Quarterstaffs",
     "rapier": "Rapier",
+    "rapiers": "Rapiers",
     "scimitar": "Scimitar",
+    "scimitars": "Scimitars",
+    "shield": "Shield",
     "shields": "Shields",
     "shortbow": "Shortbow",
+    "shortbows": "Shortbows",
     "shortsword": "Shortsword",
+    "shortswords": "Shortswords",
     "sickle": "Sickle",
+    "sickles": "Sickles",
     "sling": "Sling",
+    "slings": "Slings",
     "spear": "Spear",
+    "spears": "Spears",
     "trident": "Trident",
+    "tridents": "Tridents",
     "warhammer": "Warhammer",
+    "warhammers": "Warhammers",
     "war_pick": "War Pick",
-    "whip": "Whip"
+    "war_picks": "War Picks",
+    "whip": "Whip",
+    "whips": "Whips"
   },
 
   "races": {
@@ -466,6 +2747,196 @@
   },
 
   "racial_traits": {
+    "descriptions": {
+      "aarakocra": {
+        "description": {
+          "value_1": "Sequestered in high mountains atop tall trees, the Aarakocra, sometimes called Birdfolk, evoke fear and wonder. Many Aarakocra aren’t even native to the Material Plane. They hail from a world beyond — from the boundless vistas of the Elemental Plane of Air.",
+          "value_2": "They are immigrants, refugees, scouts, and explorers, their outposts functioning as footholds in a world both strange and alien."
+        }
+      },
+      "aasimar": {
+        "description": {
+          "value_1": "From time to time fiends and celestials mate with mortals, their offspring treated with fear and reverence for the supernatural talents bestowed by their divine parentage.",
+          "value_2": "Those with ancestors from the benign Outer Planes are not as brazen as Tieflings, usually choosing to hide their angelic bloodline from those who would exploit them."
+        }
+      },
+      "bugbear": {
+        "description": {
+          "value_1": "Bugbears are muscular, hairy humanoids with long arms and a frightening mien.",
+          "value_2": "Folklore depicts bugbears as cruel thugs who form gangs to menace peaceful settlements. Indeed, some such gangs exist, but other bugbears walk a different path, despite the prejudice they often face from others."
+        }
+      },
+      "centaur": {
+        "description": {
+          "value_1": "A noble race that roams the great plains of the world, Centaurs are both feared and respected by other intelligent creatures.",
+          "value_2": "Centaur legends claim that they are the offspring of a powerful god of war that came down to the mortal plane in the form of a stallion. They are proud of this divine heritage and demand that the proper respect be shown to them."
+        }
+      },
+      "changeling": {
+        "description": {
+          "value_1": "Feared and misunderstood by nearly every nonchangeling, these shapeshifting humanoids are mistrusted for their natural ability to appear as others. Naturally, they awaken insecurities about identity, safety, and even accomplishment; what good is it to live a good life if some creature could kill you and take it for themselves? Changelings are not by nature bad, but the paranoia that fuels their discrimination is fierce and unyielding. That a handful of unscrupulous changelings may act out the fears of others is all the proof that others need to condemn an entire race for the actions of a few.",
+          "value_2": "Though a Changeling can appear as nearly any medium-sized humanoid, their natural appearance is that of a featureless humanoid, with pale skin and a face nearly bereft of characteristics. Their noses are short, their ears are small and flat against their skulls, and their head shapes tend towards smooth and ovoid. Their black eyes lack pupils, adding to their alien countenance.",
+          "value_3": "The same ability that makes Changelings reviled among most societies also allows them to adapt and thrive in secret, but it keeps the shapechangers similarly paranoid. Any Changeling that is found out is likely to be lynched without question or delay. Even storied heroes who are found to be Changelings are often thought to be imposters.",
+          "value_4": "Thus, a successful Changeling is one that must hold up the ruse of being anything but a Changeling.",
+          "value_5": "One must not forget that while horror can be a slathering fanged monster, so too can it be a disquieting meditation on the nature of identity and acceptance."
+        }
+      },
+      "dragonborn": {
+        "description": {
+          "value_1": "Born of dragons, as their name proclaims, the Dragonborn walk proudly through a world that greets them with fearful incomprehension.",
+          "value_2": "Shaped by draconic gods or the dragons themselves, Dragonborn originally hatched from dragon eggs as a unique race, combining the best attributes of dragons and humanoids.",
+          "value_3": "Some Dragonborn are faithful servants to true dragons, others form the ranks of soldiers in great wars, and still others find themselves adrift, with no clear calling in life."
+        }
+      },
+      "dwarf": {
+        "description": {
+          "value_1": "Kingdoms rich in ancient grandeur, halls carved into the roots of mountains, the echoing of picks and hammers in deep mines and blazing forges, a commitment to clan and tradition, and a burning hatred of goblins and orcs — these common threads unite all Dwarves.",
+          "value_2": "Bold and hardy, Dwarves are known as skilled warriors, miners, and workers of stone and metal. Though they stand well under 5 feet or 152 centimeters tall, dwarves are so broad and compact that they can weigh as much as a human standing nearly 2 feet or 61 centimeters taller. Their courage and endurance are also easily a match for any of the larger folk."
+        }
+      },
+      "elf": {
+        "description": {
+          "value_1": "Elves are a magical people of otherworldly grace, living in the world but not entirely part of it. They live in places of ethereal beauty, in the midst of ancient forests or in silvery spires glittering with faerie light, where soft music drifts through the air and gentle fragrances waft on the breeze.",
+          "value_2": "Elves love nature and magic, art and artistry, music and poetry, and the good things of the world."
+        }
+      },
+      "fairy": {
+        "description": {
+          "value_1": "Fairies are tiny beings that look like winged humans. They are only about 1 foot or 30.5 centimeters tall, though height can vary among the dozens of fairy species.",
+          "value_2": "Fairies love tricking the bigfolk, with some being playful while others are cruel.",
+          "value_3": "Their speech sounds like the tinkle of bells."
+        }
+      },
+      "genasi_air": {
+        "description": {
+          "value_1": "As an Air Genasi, you are descended from the Djinn.",
+          "value_2": "As changeable as the weather, your moods shift from calm to wild and violent with little warning, but these storms rarely last long.",
+          "value_3": "Air Genasi typically have light blue skin, hair, and eyes. A faint but constant breeze accompanies them, tousling the hair and stirring the clothing.",
+          "value_4": "Some Air Genasi speak with breathy voices, marked by a faint echo. A few display odd patterns in their flesh or grow crystals from their scalps."
+        }
+      },
+      "genasi_earth": {
+        "description": {
+          "value_1": "As an Earth Genasi, you are descended from the cruel and greedy Dao, though you aren’t necessarily evil.",
+          "value_2": "You have inherited some measure of control over earth, reveling in superior strength and solid power. You tend to avoid rash decisions, pausing long enough to consider your options before taking action.",
+          "value_3": "Elemental earth manifests differently from one individual to the next. Some Earth Genasi always have bits of dust falling from their bodies and mud clinging to their clothes, never getting clean no matter how often they bathe. Others are as shiny and polished as gemstones, with skin tones of deep brown or black, eyes sparkling like agates. Earth Genasi can also have smooth metallic flesh, dull iron skin spotted with rust, a pebbled and rough hide, or even a coating of tiny embedded crystals. The most arresting have fissures in their flesh, from which faint light shines."
+        }
+      },
+      "genasi_fire": {
+        "description": {
+          "value_1": "As a Fire Genasi, you have inherited the volatile mood and keen mind of the Efreet.",
+          "value_2": "You tend toward impatience and making snap judgments. Rather than hide your distinctive appearance, you exult in it.",
+          "value_3": "Nearly all Fire Genasi are feverishly hot as if burning inside, an impression reinforced by flaming red, coal-black, or ash-gray skin tones. The more human-looking have fiery red hair that writhes under extreme emotion, while more exotic specimens sport actual flames dancing on their heads. Fire Genasi voices might sound like crackling flames, and their eyes flare when angered. Some are accompanied by the faint scent of brimstone."
+        }
+      },
+      "genasi_water": {
+        "description": {
+          "value_1": "The lapping of waves, the spray of sea foam on the wind, the ocean depths — all of these things call to your heart. You wander freely and take pride in your independence, though others might consider you selfish.",
+          "value_2": "Most Water Genasi look as if they just finished bathing, with beads of moisture collecting on their skin and hair. They smell of fresh rain and clean water. Blue or green skin is common, and most have somewhat overlarge eyes, blue-black in color. A Water Genasi’s hair might float freely, swaying and waving as if underwater. Some have voices with undertones reminiscent of whale song or trickling streams."
+        }
+      },
+      "gnome": {
+        "description": {
+          "value_1": "A constant hum of busy activity pervades the warrens and neighborhoods where Gnomes form their close-knit communities. Louder sounds punctuate the hum: a crunch of grinding gears here, a minor explosion there, a yelp of surprise or triumph, and especially bursts of laughter. Gnomes take delight in life, enjoying every moment of invention, exploration, investigation, creation, and play."
+        }
+      },
+      "goblin": {
+        "description": {
+          "value_1": "Goblins are scatterbrained but highly social creatures, often considered pests due to their love of pranks and mischief-making. Despite their reputation, many are highly intelligent.",
+          "value_2": "Like Gnomes and Furbolds, Goblins invent unique devices that often malfunction or explode."
+        }
+      },
+      "half_elf": {
+        "description": {
+          "value_1": "Walking in two worlds but truly belonging to neither, Half-Elves combine what some say are the best qualities of their Elf and Human parents: Human curiosity, inventiveness, and ambition tempered by the refined senses, love of nature, and artistic tastes of the Elves.",
+          "value_2": "Some Half-Elves live among Humans, set apart by their emotional and physical differences, watching friends and loved ones age while time barely touches them. Others live with the Elves, growing restless as they reach adulthood in the timeless Elven realms, while their peers continue to live as children. Many Half-Elves, unable to fit into either society, choose lives of solitary wandering or join with other misfits and outcasts in the adventuring life."
+        }
+      },
+      "half_orc": {
+        "description": {
+          "value_1": "Whether united under the leadership of a mighty warlock or having fought to a standstill after years of conflict, Orc and Human communities, sometimes form alliances. When these alliances are sealed by marriages, Half-Orcs are born.",
+          "value_2": "Some Half-Orcs rise to become proud leaders of Orc communities. Some venture into the world to prove their worth. Many of these become adventurers, achieving greatness for their mighty deeds."
+        }
+      },
+      "halfling": {
+        "description": {
+          "value_1": "The comforts of home are the goals of most Halflings’ lives: a place to settle in peace and quiet, far from marauding monsters and clashing armies; a blazing fire and a generous meal; fine drink and fine conversation. Though some Halflings live out their days in remote agricultural communities, others form nomadic bands that travel constantly, lured by the open road and the wide horizon to discover the wonders of new lands and peoples. But even these wanderers love peace, food, hearth, and home, though home might be a wagon jostling along a dirt road or a raft floating downriver."
+        }
+      },
+      "hobgoblin": {
+        "description": {
+          "value_1": "Hobgoblins are humanoids related to Goblins and Bugbears and often found among them. Their origins are unknown, though their history has always been entwined with the other two goblinoid ancestries.",
+          "value_2": "Indeed, in many old Hobgoblin tales, Hobgoblins occupied positions of leadership in multicultural goblinoid communities. Whether these tales are self-serving or accurate is unknown."
+        }
+      },
+      "human": {
+        "description": {
+          "value_1": "In the reckonings of most worlds, Humans are the youngest of the common races, late to arrive on the world scene and short-lived in comparison to Dwarves, Elves, and Dragons. Perhaps it is because of their shorter lives that they strive to achieve as much as they can in the years they are given. Or maybe they feel they have something to prove to the elder races, and that’s why they build their mighty empires on the foundation of conquest and trade. Whatever drives them, Humans are the innovators, the achievers, and the pioneers of the worlds."
+        }
+      },
+      "kobold": {
+        "description": {
+          "value_1": "Kobolds are small, scaly lizard-like humanoids with long snouts and tails.",
+          "value_2": "Some say they descend from dragons, but others say that they are a branch of Lizardfolk who have grown smaller over many generations, due to their lives spent in narrow tunnels underground."
+        }
+      },
+      "leonin": {
+        "description": {
+          "value_1": "Leonins are humanoid lions hailing from regions of vast grasslands.",
+          "value_2": "Leonins claim to be descended from an ancient god named Maahes, himself appearing as an anthropomorphic lion as well. Maahes was a god of war with a strong connection to the sun and many lLeonin cultures follow those traditions."
+        }
+      },
+      "lizardfolk": {
+        "description": {
+          "value_1": "Lizardfolk are one of the most misunderstood races in the world, reviled by other humanoid societies for their practice of cannibalism, their frequent alliances with or subjugation by evil dragons, and their tendency to war over border encroachments and environmental exploitation.",
+          "value_2": "Despite the misunderstandings of outsiders about this race of people, Lizardfolk occupy and protect ecological niches which benefit the world at large. When treated fairly and given the means to peaceably integrate with other humanoid societies, they become valued allies and powerful members of standing multicultural armies."
+        }
+      },
+      "minotaur": {
+        "description": {
+          "value_1": "Minotaurs are imposing and powerful, with a reputation for ferocity that borders on monstrous.",
+          "value_2": "They display their achievements proudly by decorating their horns with engraved sigils and designs. If one is versed in Minotaur custom, one can tell at a glance the achievements and prowess of a Minotaur by examining the decoration on their horns.",
+          "value_3": "A Minotaur who loses part or all of a horn suffers considerable stigma and must strive to prove their worth. Sometimes a \"Brokehorn\" (a fighting insult to any Minotaur) who manages to achieve great deeds earns the gift of having the missing horn magically restored by a temple. Beware any Minotaur that willingly gives up or chooses not to restore a lost horn, for this is one of the world’s most driven and dangerous creatures."
+        }
+      },
+      "orc": {
+        "description": {
+          "value_1": "Orcs are warlike and eager to prove their strength, which often leads to conflict. Many regard them as brutes, though they are intensely loyal to their companions.",
+          "value_2": "They were created illegally by genetically engineering Goblins 1,000 years ago."
+        }
+      },
+      "owlfolk": {
+        "description": {
+          "value_1": "The Owlfolk are a race of peoples from the Elemental Plane of Air that are speculated to have migrated originally from Frostfell. Their polar cousins retain more of their arctic qualities and pristine feathers.",
+          "value_2": "They had clashed with Aarakocra over territory before, but this proved futile in their part due to Aarakocra having aerial advantages. Owlfolk are thus regarded as Kenku are in the eyes of those who can fly. In migrating to the Material Realm, Owlfolk looked for a more grounded life to escape their inferiority compared to beings of the air. It is not entirely clear what made them evolve to lose their wings. Some believe it a mistake of the deity which created them."
+        }
+      },
+      "rabbitfolk": {
+        "description": {
+          "value_1": "Bounding across the wilds, Rabbitfolk from the Feywild embody a spirit of freedom and travel. Rabbitfolk are bipedal, with the characteristic long feet of the animal they resemble and fur in a variety of colors. They share the keen senses and powerful legs of leporine creatures and are full of energy, like a wound-up spring.",
+          "value_2": "Rabbitfolk are blessed with a little fey luck, and they often find themselves a fortunate, small distance away from dangers during adventures."
+        }
+      },
+      "satyr": {
+        "description": {
+          "value_1": "Satyrs are a race of fey creatures with a strong link to the world of the fey and all of the creatures and races that come from that place.",
+          "value_2": "Satyrs resemble Humans with the furry lower bodies and cloven hooves of goats. They also have horns upon their heads, ranging in size from short spikes to spiraling ram’s horns.",
+          "value_3": "They prefer forested wilderness but are not afraid to enter towns and cities to enjoy the company and other benefits of civilization."
+        }
+      },
+      "tiefling": {
+        "description": {
+          "value_1": "To be greeted with stares and whispers, to suffer violence and insult on the street, to see mistrust and fear in every eye: this is the lot of the Tiefling. And to twist the knife, Tieflings know that this is because a pact struck generations ago infused the essence of Asmodeus — overlord of the Nine Hells — into their bloodline.",
+          "value_2": "Their appearance and their nature are not their fault but the result of an ancient sin, for which they and their children and their children’s children will always be held accountable."
+        }
+      },
+      "triton": {
+        "description": {
+          "value_1": "Tritons guard the ocean depths, building small settlements beside deep trenches, portals to the elemental planes, and other dangerous spots far from the eyes of land-bound folk.",
+          "value_2": "Long-established guardians of the deep ocean floor, the noble tritons have gradually become increasingly active in the world above."
+        }
+      }
+    },
     "amphibious": {
       "title": "Amphibious",
       "description": "Breathe air or water"
@@ -712,6 +3183,10 @@
     "casting_time": "Casting Time",
     "range": "Range",
     "duration": "Duration",
+    "ritual_spell": {
+      "name": "Ritual Spell",
+      "description": "Does not use a Spell Slot"
+    },
     "components": {
       "title": "Components",
       "hand_movement": "Hand Movement",
@@ -972,23 +3447,6 @@
       "wind_walk_2": "Holy Water",
       "wind_wall_1": "A tiny fan",
       "wind_wall_2": "A feather of exotic origin"
-    },
-    "durations": {
-      "concentration": "Concentration, up to",
-      "day": "Day",
-      "days": "Days",
-      "instantaneous": "Instantaneous",
-      "hour": "Hour",
-      "hours": "Hours",
-      "minute": "Minute",
-      "minutes": "Minutes",
-      "round": "Round",
-      "rounds": "Rounds",
-      "triggered": "Triggered",
-      "turn": "Turn",
-      "turns": "Turns",
-      "until_dispelled": "Until Dispelled",
-      "up_to": "Up to"
     },
     "general_descriptions": {
       "arcane_hand": "Clenched Fist deals 4d8 Force. Grasping Hand deals 2d6 Bludgeoning + spellcasting ability modifier",
@@ -1649,7 +4107,7 @@
       "sanctuary": {
         "name": "Sanctuary",
         "description": {
-          "value_1": "You ward a creature within range against attack. Until the spell ends, any creature who targets the warded creature with an attack or a harmful spell must first make a Wisdom saving throw. On a failed save, the creature must choose a new target or lose the attack or spell. This spell doesn't protect the warded creature from area effects, such as the explosion of a fireball.",
+          "value_1": "You ward a creature within range against attack. Until the spell ends, any creature who targets the warded creature with an attack or a harmful spell must first make a Wisdom saving throw. On a failed save, the creature must choose a new target or lose the attack or spell. This spell doesn't protect the warded creature from area effects, such as the explosion of a Fireball spell.",
           "value_2": "If the warded creature makes an attack or casts a spell that affects an enemy creature, this spell ends."
         }
       },
@@ -3853,7 +6311,7 @@
         "name": "Wall of Thorns",
         "description": {
           "value_1": "You create a wall of tough, pliable, tangled brush bristling with needle-sharp thorns. The wall appears within range on a solid surface and lasts for the duration. You choose to make the wall up to 12 squares long, 2 squares high, and 1 square thick or a circle that has a 4 square diameter and is up to 4 squares high and 1 square thick.",
-          "valus_2": "The wall blocks line of sight.",
+          "value_2": "The wall blocks line of sight.",
           "value_3": "When the wall appears, each creature within its area must make a Dexterity saving throw. On a failed save, a creature takes 7d8 piercing damage, or half as much damage on a successful save.",
           "value_4": "A creature can move through the wall, albeit slowly and painfully. For every 1 foot or 30.5 centimeters a creature moves through the wall, it must spend 4 feet or 1.2 meters of movement. Furthermore, the first time a creature enters the wall on a turn or ends its turn there, the creature must make a Dexterity saving throw. It takes 7d8 slashing damage on a failed save, or half as much damage on a successful one.",
           "value_5": "When you cast this spell using a spell slot of 7th level or higher, both types of damage increase by 1d8 for each slot level above 6th."
@@ -4874,7 +7332,20 @@
       "intelligence": "INT",
       "strength": "STR",
       "wisdom": "WIS"
+    },
+    "labels": {
+      "constitution_modifier": "your Constitution Modifier"
     }
+  },
+
+  "terrains": {
+    "arctic": "Arctic",
+    "coast": "Coast",
+    "desert": "Desert",
+    "forest": "Forest",
+    "grassland": "Grassland",
+    "mountain": "Mountain",
+    "swamp": "Swamp"
   },
 
   "tool_kits": {
@@ -4886,6 +7357,6 @@
     "musical_instrument": "Musical Instrument",
     "navigator_tools": "Navigator Tools",
     "poisoners_kit": "Poisoners Kit",
-    "thieving_tools": "Thieving Tools"
+    "thieves_tools": "Thieves' Tools"
   }
 }

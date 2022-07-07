@@ -25,6 +25,6 @@
 
 <script>
 export default {
-  name: "BagLoginIcon",
+  name: 'BagLoginIcon',
 };
 </script>

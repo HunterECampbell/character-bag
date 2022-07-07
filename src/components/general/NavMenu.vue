@@ -1,6 +1,27 @@
 <template>
-  <div>
-    <section id="nav-menu-component" class="card">
+  <div class="modal">
+    <section
+      id="nav-menu-component"
+      v-on-clickaway="closeMenu"
+      class="card"
+    >
+      <div id="nav-header-area">
+        <h1
+          id="navigation-header"
+          class="card-header"
+        >
+          {{ $t("header.nav_accessibility.character_apps") }}
+        </h1>
+
+        <button
+          class="close-modal-button icon-button"
+          :title="$t('header.nav_accessibility.close')"
+          @click="closeMenu"
+        >
+          <mdicon name="close" />
+        </button>
+      </div>
+
       <div id="nav-buttons-area">
         <nav
           id="character-bag-button"
@@ -11,7 +32,9 @@
           @click="routeTo('CharacterBag')"
         >
           <BagLogoIcon class="nav-icon" />
-          <p class="icon-title">{{ $t("page_titles.character_bag") }}</p>
+          <p class="icon-title">
+            {{ $t("page_titles.character_bag") }}
+          </p>
         </nav>
 
         <nav
@@ -23,7 +46,9 @@
           @click="routeTo('Stats')"
         >
           <StatsIcon class="nav-icon" />
-          <p class="icon-title">{{ $t("page_titles.stats") }}</p>
+          <p class="icon-title">
+            {{ $t("page_titles.stats") }}
+          </p>
         </nav>
 
         <nav
@@ -35,7 +60,9 @@
           @click="routeTo('FeaturesAndTraits')"
         >
           <FeaturesAndTraitsIcon class="nav-icon" />
-          <p class="icon-title">{{ $t("page_titles.features_and_traits") }}</p>
+          <p class="icon-title">
+            {{ $t("page_titles.features_and_traits") }}
+          </p>
         </nav>
 
         <nav
@@ -47,7 +74,9 @@
           @click="routeTo('Treasure')"
         >
           <TreasureIcon class="nav-icon" />
-          <p class="icon-title">{{ $t("page_titles.treasure") }}</p>
+          <p class="icon-title">
+            {{ $t("page_titles.treasure") }}
+          </p>
         </nav>
 
         <nav
@@ -59,7 +88,9 @@
           @click="routeTo('Inventory')"
         >
           <InventoryIcon class="nav-icon" />
-          <p class="icon-title">{{ $t("page_titles.inventory") }}</p>
+          <p class="icon-title">
+            {{ $t("page_titles.inventory") }}
+          </p>
         </nav>
 
         <nav
@@ -71,7 +102,9 @@
           @click="routeTo('Weapons')"
         >
           <WeaponsIcon class="nav-icon" />
-          <p class="icon-title">{{ $t("page_titles.weapons") }}</p>
+          <p class="icon-title">
+            {{ $t("page_titles.weapons") }}
+          </p>
         </nav>
 
         <nav
@@ -83,7 +116,9 @@
           @click="routeTo('Armor')"
         >
           <ArmorIcon class="nav-icon" />
-          <p class="icon-title">{{ $t("page_titles.armor") }}</p>
+          <p class="icon-title">
+            {{ $t("page_titles.armor") }}
+          </p>
         </nav>
 
         <nav
@@ -95,7 +130,9 @@
           @click="routeTo('Spells')"
         >
           <SpellsIcon class="nav-icon" />
-          <p class="icon-title">{{ $t("page_titles.spells") }}</p>
+          <p class="icon-title">
+            {{ $t("page_titles.spells") }}
+          </p>
         </nav>
 
         <nav
@@ -107,7 +144,9 @@
           @click="routeTo('SpellLibrary')"
         >
           <SpellLibraryIcon class="nav-icon" />
-          <p class="icon-title">{{ $t("page_titles.spell_library") }}</p>
+          <p class="icon-title">
+            {{ $t("page_titles.spell_library") }}
+          </p>
         </nav>
 
         <nav
@@ -119,7 +158,9 @@
           @click="routeTo('DefeatedCreatures')"
         >
           <DefeatedCreaturesIcon class="nav-icon" />
-          <p class="icon-title">{{ $t("page_titles.defeated_creatures") }}</p>
+          <p class="icon-title">
+            {{ $t("page_titles.defeated_creatures") }}
+          </p>
         </nav>
 
         <nav
@@ -131,7 +172,9 @@
           @click="routeTo('Notes')"
         >
           <NotesIcon class="nav-icon" />
-          <p class="icon-title">{{ $t("page_titles.notes") }}</p>
+          <p class="icon-title">
+            {{ $t("page_titles.notes") }}
+          </p>
         </nav>
 
         <nav
@@ -143,7 +186,9 @@
           @click="routeTo('Journal')"
         >
           <JournalIcon class="nav-icon" />
-          <p class="icon-title">{{ $t("page_titles.journal") }}</p>
+          <p class="icon-title">
+            {{ $t("page_titles.journal") }}
+          </p>
         </nav>
 
         <nav
@@ -154,8 +199,13 @@
           :title="$t('header.nav_accessibility.settings')"
           @click="routeTo('Settings')"
         >
-          <mdicon name="cog-outline" class="nav-icon" />
-          <p class="icon-title">{{ $t("page_titles.settings") }}</p>
+          <mdicon
+            name="cog-outline"
+            class="nav-icon"
+          />
+          <p class="icon-title">
+            {{ $t("page_titles.settings") }}
+          </p>
         </nav>
       </div>
     </section>
@@ -163,11 +213,17 @@
 </template>
 
 <script>
+import { mixin as clickaway } from "vue-clickaway";
+
 export default {
   name: "NavMenu",
+  mixins: [clickaway],
   methods: {
+    closeMenu() {
+      this.$emit("closeMenu");
+    },
     routeTo(routeName) {
-      this.$emit("routeChange");
+      this.closeMenu();
       if (this.$route.name !== routeName)
         this.$router.push({ name: routeName });
       else window.location.reload();
@@ -186,14 +242,24 @@ export default {
   margin: auto;
   max-width: 80%;
   max-height: 60%;
-  overflow: auto;
   z-index: 10000;
+
+  #nav-header-area {
+    display: flex;
+    justify-content: center;
+
+    .close-modal-button {
+      position: absolute;
+      right: 16px;
+    }
+  }
 
   #nav-buttons-area {
     display: flex;
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
+    overflow: auto;
 
     .nav-button {
       height: 200px;
@@ -244,7 +310,7 @@ export default {
     #settings-button .nav-icon {
       padding-left: 0;
 
-      svg {
+      ::v-deep svg {
         height: 150px;
         width: 150px;
       }

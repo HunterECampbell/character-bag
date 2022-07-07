@@ -133,6 +133,6 @@
 
 <script>
 export default {
-  name: "Orc",
+  name: 'Orc',
 };
 </script>

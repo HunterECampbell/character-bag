@@ -63,6 +63,6 @@
 
 <script>
 export default {
-  name: "InventoryIcon",
+  name: 'InventoryIcon',
 };
 </script>

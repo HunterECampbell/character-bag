@@ -156,7 +156,7 @@
 
 <script>
 export default {
-  name: "Genasi",
+  name: 'Genasi',
 };
 </script>
 

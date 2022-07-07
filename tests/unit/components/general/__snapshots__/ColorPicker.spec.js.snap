@@ -123,7 +123,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Agate Selection 1`] = `
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label">settings.colors.rose_quartz</p>
+    <p class="color-div-label">
+      settings.colors.rose_quartz
+    </p>
     <div id="rose-quartz" tabindex="0" class="color-div">
       <!---->
     </div>
@@ -318,7 +320,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Alexandrite Selection 1`] =
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label">settings.colors.rose_quartz</p>
+    <p class="color-div-label">
+      settings.colors.rose_quartz
+    </p>
     <div id="rose-quartz" tabindex="0" class="color-div">
       <!---->
     </div>
@@ -513,7 +517,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Amber Selection 1`] = `
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label">settings.colors.rose_quartz</p>
+    <p class="color-div-label">
+      settings.colors.rose_quartz
+    </p>
     <div id="rose-quartz" tabindex="0" class="color-div">
       <!---->
     </div>
@@ -708,7 +714,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Amethyst Selection 1`] = `
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label">settings.colors.rose_quartz</p>
+    <p class="color-div-label">
+      settings.colors.rose_quartz
+    </p>
     <div id="rose-quartz" tabindex="0" class="color-div">
       <!---->
     </div>
@@ -903,7 +911,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Blue Topaz Selection 1`] = 
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label">settings.colors.rose_quartz</p>
+    <p class="color-div-label">
+      settings.colors.rose_quartz
+    </p>
     <div id="rose-quartz" tabindex="0" class="color-div">
       <!---->
     </div>
@@ -1098,7 +1108,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Bronzite Selection 1`] = `
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label">settings.colors.rose_quartz</p>
+    <p class="color-div-label">
+      settings.colors.rose_quartz
+    </p>
     <div id="rose-quartz" tabindex="0" class="color-div">
       <!---->
     </div>
@@ -1293,7 +1305,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Cabochon Selection 1`] = `
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label">settings.colors.rose_quartz</p>
+    <p class="color-div-label">
+      settings.colors.rose_quartz
+    </p>
     <div id="rose-quartz" tabindex="0" class="color-div">
       <!---->
     </div>
@@ -1488,7 +1502,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Cacholong Selection 1`] = `
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label">settings.colors.rose_quartz</p>
+    <p class="color-div-label">
+      settings.colors.rose_quartz
+    </p>
     <div id="rose-quartz" tabindex="0" class="color-div">
       <!---->
     </div>
@@ -1683,7 +1699,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Carnelian Selection 1`] = `
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label">settings.colors.rose_quartz</p>
+    <p class="color-div-label">
+      settings.colors.rose_quartz
+    </p>
     <div id="rose-quartz" tabindex="0" class="color-div">
       <!---->
     </div>
@@ -1878,7 +1896,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Citrine Amethyst Selection 
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label">settings.colors.rose_quartz</p>
+    <p class="color-div-label">
+      settings.colors.rose_quartz
+    </p>
     <div id="rose-quartz" tabindex="0" class="color-div">
       <!---->
     </div>
@@ -2073,7 +2093,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Crystallized Lava Rock Sele
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label">settings.colors.rose_quartz</p>
+    <p class="color-div-label">
+      settings.colors.rose_quartz
+    </p>
     <div id="rose-quartz" tabindex="0" class="color-div">
       <!---->
     </div>
@@ -2268,7 +2290,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Default Selection 1`] = `
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label">settings.colors.rose_quartz</p>
+    <p class="color-div-label">
+      settings.colors.rose_quartz
+    </p>
     <div id="rose-quartz" tabindex="0" class="color-div">
       <!---->
     </div>
@@ -2463,7 +2487,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Dissonant Diamond Selection
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label">settings.colors.rose_quartz</p>
+    <p class="color-div-label">
+      settings.colors.rose_quartz
+    </p>
     <div id="rose-quartz" tabindex="0" class="color-div">
       <!---->
     </div>
@@ -2658,7 +2684,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Emerald Selection 1`] = `
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label">settings.colors.rose_quartz</p>
+    <p class="color-div-label">
+      settings.colors.rose_quartz
+    </p>
     <div id="rose-quartz" tabindex="0" class="color-div">
       <!---->
     </div>
@@ -2853,7 +2881,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Jasper Selection 1`] = `
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label">settings.colors.rose_quartz</p>
+    <p class="color-div-label">
+      settings.colors.rose_quartz
+    </p>
     <div id="rose-quartz" tabindex="0" class="color-div">
       <!---->
     </div>
@@ -3048,7 +3078,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Lapis Lazuli Selection 1`] 
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label">settings.colors.rose_quartz</p>
+    <p class="color-div-label">
+      settings.colors.rose_quartz
+    </p>
     <div id="rose-quartz" tabindex="0" class="color-div">
       <!---->
     </div>
@@ -3243,7 +3275,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Moonstone Selection 1`] = `
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label">settings.colors.rose_quartz</p>
+    <p class="color-div-label">
+      settings.colors.rose_quartz
+    </p>
     <div id="rose-quartz" tabindex="0" class="color-div">
       <!---->
     </div>
@@ -3438,7 +3472,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Obsidian Selection 1`] = `
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label">settings.colors.rose_quartz</p>
+    <p class="color-div-label">
+      settings.colors.rose_quartz
+    </p>
     <div id="rose-quartz" tabindex="0" class="color-div">
       <!---->
     </div>
@@ -3633,7 +3669,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Onyx Selection 1`] = `
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label">settings.colors.rose_quartz</p>
+    <p class="color-div-label">
+      settings.colors.rose_quartz
+    </p>
     <div id="rose-quartz" tabindex="0" class="color-div">
       <!---->
     </div>
@@ -3828,7 +3866,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Opal Selection 1`] = `
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label">settings.colors.rose_quartz</p>
+    <p class="color-div-label">
+      settings.colors.rose_quartz
+    </p>
     <div id="rose-quartz" tabindex="0" class="color-div">
       <!---->
     </div>
@@ -4023,7 +4063,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Rose Quartz Selection 1`] =
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label">settings.colors.rose_quartz</p>
+    <p class="color-div-label">
+      settings.colors.rose_quartz
+    </p>
     <div id="rose-quartz" tabindex="0" class="color-div">
       <div id="rose-quartz-selected" class="selected"></div>
     </div>
@@ -4218,7 +4260,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Ruby Selection 1`] = `
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label">settings.colors.rose_quartz</p>
+    <p class="color-div-label">
+      settings.colors.rose_quartz
+    </p>
     <div id="rose-quartz" tabindex="0" class="color-div">
       <!---->
     </div>
@@ -4413,7 +4457,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Sapphire Selection 1`] = `
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label">settings.colors.rose_quartz</p>
+    <p class="color-div-label">
+      settings.colors.rose_quartz
+    </p>
     <div id="rose-quartz" tabindex="0" class="color-div">
       <!---->
     </div>
@@ -4608,7 +4654,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Tiger's Eye Selection 1`] =
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label">settings.colors.rose_quartz</p>
+    <p class="color-div-label">
+      settings.colors.rose_quartz
+    </p>
     <div id="rose-quartz" tabindex="0" class="color-div">
       <!---->
     </div>
@@ -4803,7 +4851,9 @@ exports[`Color Picker Page Snapshot - Color Picker - Tourmaline Selection 1`] = 
     </div>
   </div>
   <div class="color-div-area">
-    <p class="color-div-label">settings.colors.rose_quartz</p>
+    <p class="color-div-label">
+      settings.colors.rose_quartz
+    </p>
     <div id="rose-quartz" tabindex="0" class="color-div">
       <!---->
     </div>

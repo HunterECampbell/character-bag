@@ -130,7 +130,7 @@
 
 <script>
 export default {
-  name: "Half-Orc",
+  name: 'HalfOrc',
 };
 </script>
 

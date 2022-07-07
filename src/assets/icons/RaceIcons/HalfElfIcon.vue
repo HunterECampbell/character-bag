@@ -117,6 +117,6 @@
 
 <script>
 export default {
-  name: "Half-Elf",
+  name: 'HalfElf',
 };
 </script>

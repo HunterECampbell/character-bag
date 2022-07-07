@@ -2,8 +2,6 @@
   <svg
     data-name="Layer 1"
     xmlns="http://www.w3.org/2000/svg"
-    width="382.6211"
-    height="383.0433"
     viewBox="0 0 382.6211 383.0433"
   >
     <path
@@ -463,7 +461,7 @@
 
 <script>
 export default {
-  name: "Paladin",
+  name: 'Paladin',
 };
 </script>
 

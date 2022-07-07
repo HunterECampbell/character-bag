@@ -1,0 +1,10 @@
+node_modules
+dist/*
+config/*
+.github/*
+.vscode/*
+public/*
+package.json
+
+**/__tests__/*.{j,t}s?(x)
+**/tests/unit/**/*.spec.{j,t}s?(x)

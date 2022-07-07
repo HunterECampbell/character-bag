@@ -1,579 +1,509 @@
-import i18n from "@/i18n";
+import i18n from '@/i18n';
 
 i18n.silentTranslationWarn = true;
 
 const level4 = [
   {
-    id: "arcane-eye",
-    name: i18n.t("spells.level_4.arcane_eye.name"),
-    school: i18n.t("spells.schools.divination"),
+    id: 'arcane-eye',
+    name: i18n.t('spells.level_4.arcane_eye.name'),
+    school: i18n.t('spells.schools.divination'),
     components: [
-      i18n.t("spells.components.verbal"),
-      i18n.t("spells.components.hand_movement"),
-      i18n.t("spells.components.arcane_eye"),
+      i18n.t('spells.components.verbal'),
+      i18n.t('spells.components.hand_movement'),
+      i18n.t('spells.components.arcane_eye'),
     ],
-    castingTime: `1 ${i18n.t("general_labels.action")}`,
-    range: `6 ${i18n.t("general_labels.squares")}`,
+    castingTime: `1 ${i18n.t('general_labels.action')}`,
+    range: `6 ${i18n.t('general_labels.squares')}`,
     duration: {
-      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
-        "spells.durations.hour"
-      )}`,
+      description: `${i18n.t('durations.concentration')} 1 ${i18n.t('durations.hour')}`,
     },
-    description: i18n.t("spells.level_4.arcane_eye.description"),
+    description: i18n.t('spells.level_4.arcane_eye.description'),
   },
 
   {
-    id: "banishment",
-    name: i18n.t("spells.level_4.banishment.name"),
-    school: i18n.t("spells.schools.abjuration"),
+    id: 'banishment',
+    name: i18n.t('spells.level_4.banishment.name'),
+    school: i18n.t('spells.schools.abjuration'),
     components: [
-      i18n.t("spells.components.verbal"),
-      i18n.t("spells.components.hand_movement"),
-      i18n.t("spells.components.banishment"),
+      i18n.t('spells.components.verbal'),
+      i18n.t('spells.components.hand_movement'),
+      i18n.t('spells.components.banishment'),
     ],
-    castingTime: `1 ${i18n.t("general_labels.action")}`,
-    range: `12 ${i18n.t("general_labels.squares")}`,
+    castingTime: `1 ${i18n.t('general_labels.action')}`,
+    range: `12 ${i18n.t('general_labels.squares')}`,
     duration: {
-      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
-        "spells.durations.minute"
-      )}`,
+      description: `${i18n.t('durations.concentration')} 1 ${i18n.t('durations.minute')}`,
     },
-    description: i18n.t("spells.level_4.banishment.description"),
+    description: i18n.t('spells.level_4.banishment.description'),
   },
 
   {
-    id: "black-tentacles",
-    name: i18n.t("spells.level_4.black_tentacles.name"),
-    school: i18n.t("spells.schools.conjuration"),
+    id: 'black-tentacles',
+    name: i18n.t('spells.level_4.black_tentacles.name'),
+    school: i18n.t('spells.schools.conjuration'),
     damage: {
-      description: `3d6 ${i18n.t("damage_types.bludgeoning")} ${i18n.t(
-        "spells.general_descriptions.black_tentacles"
+      description: `3d6 ${i18n.t('damage_types.bludgeoning')} ${i18n.t(
+        'spells.general_descriptions.black_tentacles',
       )}`,
     },
     components: [
-      i18n.t("spells.components.verbal"),
-      i18n.t("spells.components.hand_movement"),
-      i18n.t("spells.components.black_tentacles"),
+      i18n.t('spells.components.verbal'),
+      i18n.t('spells.components.hand_movement'),
+      i18n.t('spells.components.black_tentacles'),
     ],
-    castingTime: `1 ${i18n.t("general_labels.action")}`,
-    range: `18 ${i18n.t("general_labels.squares")}`,
+    castingTime: `1 ${i18n.t('general_labels.action')}`,
+    range: `18 ${i18n.t('general_labels.squares')}`,
     duration: {
-      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
-        "spells.durations.minute"
-      )}`,
+      description: `${i18n.t('durations.concentration')} 1 ${i18n.t('durations.minute')}`,
     },
-    description: i18n.t("spells.level_4.black_tentacles.description"),
+    description: i18n.t('spells.level_4.black_tentacles.description'),
   },
 
   {
-    id: "blight",
-    name: i18n.t("spells.level_4.blight.name"),
-    school: i18n.t("spells.schools.necromancy"),
-    damage: `8d8 ${i18n.t("damage_types.necrotic")}`,
-    components: [
-      i18n.t("spells.components.verbal"),
-      i18n.t("spells.components.hand_movement"),
-    ],
-    castingTime: `1 ${i18n.t("general_labels.action")}`,
-    range: `6 ${i18n.t("general_labels.squares")}`,
-    duration: { description: i18n.t("spells.durations.instantaneous") },
-    description: i18n.t("spells.level_4.blight.description"),
+    id: 'blight',
+    name: i18n.t('spells.level_4.blight.name'),
+    school: i18n.t('spells.schools.necromancy'),
+    damage: `8d8 ${i18n.t('damage_types.necrotic')}`,
+    components: [i18n.t('spells.components.verbal'), i18n.t('spells.components.hand_movement')],
+    castingTime: `1 ${i18n.t('general_labels.action')}`,
+    range: `6 ${i18n.t('general_labels.squares')}`,
+    duration: { description: i18n.t('durations.instantaneous') },
+    description: i18n.t('spells.level_4.blight.description'),
   },
 
   {
-    id: "compulsion",
-    name: i18n.t("spells.level_4.compulsion.name"),
-    school: i18n.t("spells.schools.enchantment"),
-    components: [
-      i18n.t("spells.components.verbal"),
-      i18n.t("spells.components.hand_movement"),
-    ],
-    castingTime: `1 ${i18n.t("general_labels.action")}`,
-    range: `6 ${i18n.t("general_labels.squares")}`,
+    id: 'compulsion',
+    name: i18n.t('spells.level_4.compulsion.name'),
+    school: i18n.t('spells.schools.enchantment'),
+    components: [i18n.t('spells.components.verbal'), i18n.t('spells.components.hand_movement')],
+    castingTime: `1 ${i18n.t('general_labels.action')}`,
+    range: `6 ${i18n.t('general_labels.squares')}`,
     duration: {
-      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
-        "spells.durations.minute"
-      )}`,
+      description: `${i18n.t('durations.concentration')} 1 ${i18n.t('durations.minute')}`,
     },
-    description: i18n.t("spells.level_4.compulsion.description"),
+    description: i18n.t('spells.level_4.compulsion.description'),
   },
 
   {
-    id: "confusion",
-    name: i18n.t("spells.level_4.confusion.name"),
-    school: i18n.t("spells.schools.enchantment"),
+    id: 'confusion',
+    name: i18n.t('spells.level_4.confusion.name'),
+    school: i18n.t('spells.schools.enchantment'),
     components: [
-      i18n.t("spells.components.verbal"),
-      i18n.t("spells.components.hand_movement"),
-      i18n.t("spells.components.confusion"),
+      i18n.t('spells.components.verbal'),
+      i18n.t('spells.components.hand_movement'),
+      i18n.t('spells.components.confusion'),
     ],
-    castingTime: `1 ${i18n.t("general_labels.action")}`,
-    range: `18 ${i18n.t("general_labels.squares")}`,
+    castingTime: `1 ${i18n.t('general_labels.action')}`,
+    range: `18 ${i18n.t('general_labels.squares')}`,
     duration: {
-      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
-        "spells.durations.minute"
-      )}`,
+      description: `${i18n.t('durations.concentration')} 1 ${i18n.t('durations.minute')}`,
     },
-    description: i18n.t("spells.level_4.confusion.description"),
-    descriptionList: i18n.t("spells.level_4.confusion.description_list"),
-    descriptionAfter: i18n.t("spells.level_4.confusion.description_after"),
+    description: i18n.t('spells.level_4.confusion.description'),
+    descriptionList: i18n.t('spells.level_4.confusion.description_list'),
+    descriptionAfter: i18n.t('spells.level_4.confusion.description_after'),
   },
 
   {
-    id: "conjure-minor-elementals",
-    name: i18n.t("spells.level_4.conjure_minor_elementals.name"),
-    school: i18n.t("spells.schools.conjuration"),
+    id: 'conjure-minor-elementals',
+    name: i18n.t('spells.level_4.conjure_minor_elementals.name'),
+    school: i18n.t('spells.schools.conjuration'),
+    components: [i18n.t('spells.components.verbal'), i18n.t('spells.components.hand_movement')],
+    castingTime: `1 ${i18n.t('durations.minute')}`,
+    range: `18 ${i18n.t('general_labels.squares')}`,
+    duration: {
+      description: `${i18n.t('durations.concentration')} 1 ${i18n.t('durations.hour')}`,
+    },
+    description: i18n.t('spells.level_4.conjure_minor_elementals.description'),
+    descriptionList: i18n.t('spells.level_4.conjure_minor_elementals.description_list'),
+    descriptionAfter: i18n.t('spells.level_4.conjure_minor_elementals.description_after'),
+  },
+
+  {
+    id: 'conjure-woodland-beings',
+    name: i18n.t('spells.level_4.conjure_woodland_beings.name'),
+    school: i18n.t('spells.schools.conjuration'),
     components: [
-      i18n.t("spells.components.verbal"),
-      i18n.t("spells.components.hand_movement"),
+      i18n.t('spells.components.verbal'),
+      i18n.t('spells.components.hand_movement'),
+      i18n.t('spells.components.conjure_woodland_beings'),
     ],
-    castingTime: `1 ${i18n.t("spells.durations.minute")}`,
-    range: `18 ${i18n.t("general_labels.squares")}`,
+    castingTime: `1 ${i18n.t('general_labels.action')}`,
+    range: `12 ${i18n.t('general_labels.squares')}`,
     duration: {
-      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
-        "spells.durations.hour"
-      )}`,
+      description: `${i18n.t('durations.concentration')} 1 ${i18n.t('durations.hour')}`,
     },
-    description: i18n.t("spells.level_4.conjure_minor_elementals.description"),
-    descriptionList: i18n.t(
-      "spells.level_4.conjure_minor_elementals.description_list"
-    ),
-    descriptionAfter: i18n.t(
-      "spells.level_4.conjure_minor_elementals.description_after"
-    ),
+    description: i18n.t('spells.level_4.conjure_woodland_beings.description'),
+    descriptionList: i18n.t('spells.level_4.conjure_woodland_beings.description_list'),
+    descriptionAfter: i18n.t('spells.level_4.conjure_woodland_beings.description_after'),
   },
 
   {
-    id: "conjure-woodland-beings",
-    name: i18n.t("spells.level_4.conjure_woodland_beings.name"),
-    school: i18n.t("spells.schools.conjuration"),
-    components: [
-      i18n.t("spells.components.verbal"),
-      i18n.t("spells.components.hand_movement"),
-      i18n.t("spells.components.conjure_woodland_beings"),
-    ],
-    castingTime: `1 ${i18n.t("general_labels.action")}`,
-    range: `12 ${i18n.t("general_labels.squares")}`,
-    duration: {
-      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
-        "spells.durations.hour"
-      )}`,
-    },
-    description: i18n.t("spells.level_4.conjure_woodland_beings.description"),
-    descriptionList: i18n.t(
-      "spells.level_4.conjure_woodland_beings.description_list"
-    ),
-    descriptionAfter: i18n.t(
-      "spells.level_4.conjure_woodland_beings.description_after"
-    ),
-  },
-
-  {
-    id: "control-water",
-    name: i18n.t("spells.level_4.control_water.name"),
-    school: i18n.t("spells.schools.transmutation"),
+    id: 'control-water',
+    name: i18n.t('spells.level_4.control_water.name'),
+    school: i18n.t('spells.schools.transmutation'),
     damage: {
-      description: `2d8 ${i18n.t("damage_types.bludgeoning")} ${i18n.t(
-        "spells.general_descriptions.control_water"
+      description: `2d8 ${i18n.t('damage_types.bludgeoning')} ${i18n.t(
+        'spells.general_descriptions.control_water',
       )}`,
     },
     components: [
-      i18n.t("spells.components.verbal"),
-      i18n.t("spells.components.hand_movement"),
-      i18n.t("spells.components.control_water_1"),
-      i18n.t("spells.components.control_water_2"),
+      i18n.t('spells.components.verbal'),
+      i18n.t('spells.components.hand_movement'),
+      i18n.t('spells.components.control_water_1'),
+      i18n.t('spells.components.control_water_2'),
     ],
-    castingTime: `1 ${i18n.t("general_labels.action")}`,
-    range: `60 ${i18n.t("general_labels.squares")}`,
+    castingTime: `1 ${i18n.t('general_labels.action')}`,
+    range: `60 ${i18n.t('general_labels.squares')}`,
     duration: {
-      description: `${i18n.t("spells.durations.concentration")} 10 ${i18n.t(
-        "spells.durations.minutes"
-      )}`,
+      description: `${i18n.t('durations.concentration')} 10 ${i18n.t('durations.minutes')}`,
     },
-    description: i18n.t("spells.level_4.control_water.description"),
-    descriptionList: i18n.t("spells.level_4.control_water.description_list"),
+    description: i18n.t('spells.level_4.control_water.description'),
+    descriptionList: i18n.t('spells.level_4.control_water.description_list'),
   },
 
   {
-    id: "death-ward",
-    name: i18n.t("spells.level_4.death_ward.name"),
-    school: i18n.t("spells.schools.abjuration"),
+    id: 'death-ward',
+    name: i18n.t('spells.level_4.death_ward.name'),
+    school: i18n.t('spells.schools.abjuration'),
+    components: [i18n.t('spells.components.verbal'), i18n.t('spells.components.hand_movement')],
+    castingTime: `1 ${i18n.t('general_labels.action')}`,
+    range: i18n.t('general_labels.touch'),
+    duration: `8 ${i18n.t('durations.hours')}`,
+    description: i18n.t('spells.level_4.death_ward.description'),
+  },
+
+  {
+    id: 'dimension-door',
+    name: i18n.t('spells.level_4.dimension_door.name'),
+    school: i18n.t('spells.schools.conjuration'),
+    components: [i18n.t('spells.components.verbal')],
+    castingTime: `1 ${i18n.t('general_labels.action')}`,
+    range: `100 ${i18n.t('general_labels.squares')}`,
+    duration: { description: i18n.t('durations.instantaneous') },
+    description: i18n.t('spells.level_4.dimension_door.description'),
+  },
+
+  {
+    id: 'divination',
+    name: i18n.t('spells.level_4.divination.name'),
+    school: i18n.t('spells.schools.divination'),
+    ritual: true,
     components: [
-      i18n.t("spells.components.verbal"),
-      i18n.t("spells.components.hand_movement"),
+      i18n.t('spells.components.verbal'),
+      i18n.t('spells.components.hand_movement'),
+      i18n.t('spells.components.divination'),
     ],
-    castingTime: `1 ${i18n.t("general_labels.action")}`,
-    range: i18n.t("general_labels.touch"),
-    duration: `8 ${i18n.t("spells.durations.hours")}`,
-    description: i18n.t("spells.level_4.death_ward.description"),
+    castingTime: `1 ${i18n.t('general_labels.action')}`,
+    range: i18n.t('general_labels.self'),
+    duration: { description: i18n.t('durations.instantaneous') },
+    description: i18n.t('spells.level_4.divination.description'),
   },
 
   {
-    id: "dimension-door",
-    name: i18n.t("spells.level_4.dimension_door.name"),
-    school: i18n.t("spells.schools.conjuration"),
-    components: [i18n.t("spells.components.verbal")],
-    castingTime: `1 ${i18n.t("general_labels.action")}`,
-    range: `100 ${i18n.t("general_labels.squares")}`,
-    duration: { description: i18n.t("spells.durations.instantaneous") },
-    description: i18n.t("spells.level_4.dimension_door.description"),
-  },
-
-  {
-    id: "divination",
-    name: i18n.t("spells.level_4.divination.name"),
-    school: i18n.t("spells.schools.divination"),
-    components: [
-      i18n.t("spells.components.verbal"),
-      i18n.t("spells.components.hand_movement"),
-      i18n.t("spells.components.divination"),
-    ],
-    castingTime: `1 ${i18n.t("general_labels.action")}`,
-    range: i18n.t("general_labels.self"),
-    duration: { description: i18n.t("spells.durations.instantaneous") },
-    description: i18n.t("spells.level_4.divination.description"),
-  },
-
-  {
-    id: "dominate-beast",
-    name: i18n.t("spells.level_4.dominate_beast.name"),
-    school: i18n.t("spells.schools.enchantment"),
-    components: [
-      i18n.t("spells.components.verbal"),
-      i18n.t("spells.components.hand_movement"),
-    ],
-    castingTime: `1 ${i18n.t("general_labels.action")}`,
-    range: `12 ${i18n.t("general_labels.squares")}`,
+    id: 'dominate-beast',
+    name: i18n.t('spells.level_4.dominate_beast.name'),
+    school: i18n.t('spells.schools.enchantment'),
+    components: [i18n.t('spells.components.verbal'), i18n.t('spells.components.hand_movement')],
+    castingTime: `1 ${i18n.t('general_labels.action')}`,
+    range: `12 ${i18n.t('general_labels.squares')}`,
     duration: {
-      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
-        "spells.durations.minute"
-      )}`,
+      description: `${i18n.t('durations.concentration')} 1 ${i18n.t('durations.minute')}`,
     },
-    description: i18n.t("spells.level_4.dominate_beast.description"),
+    description: i18n.t('spells.level_4.dominate_beast.description'),
   },
 
   {
-    id: "fabricate",
-    name: i18n.t("spells.level_4.fabricate.name"),
-    school: i18n.t("spells.schools.transmutation"),
+    id: 'fabricate',
+    name: i18n.t('spells.level_4.fabricate.name'),
+    school: i18n.t('spells.schools.transmutation'),
+    components: [i18n.t('spells.components.verbal'), i18n.t('spells.components.hand_movement')],
+    castingTime: `10 ${i18n.t('durations.minutes')}`,
+    range: `24 ${i18n.t('general_labels.squares')}`,
+    duration: { description: i18n.t('durations.instantaneous') },
+    description: i18n.t('spells.level_4.fabricate.description'),
+  },
+
+  {
+    id: 'faithful-hound',
+    name: i18n.t('spells.level_4.faithful_hound.name'),
+    school: i18n.t('spells.schools.conjuration'),
+    damage: `4d8 ${i18n.t('damage_types.piercing')}`,
     components: [
-      i18n.t("spells.components.verbal"),
-      i18n.t("spells.components.hand_movement"),
+      i18n.t('spells.components.verbal'),
+      i18n.t('spells.components.hand_movement'),
+      i18n.t('spells.components.faithful_hound_1'),
+      i18n.t('spells.components.faithful_hound_2'),
+      i18n.t('spells.components.faithful_hound_3'),
     ],
-    castingTime: `10 ${i18n.t("spells.durations.minutes")}`,
-    range: `24 ${i18n.t("general_labels.squares")}`,
-    duration: { description: i18n.t("spells.durations.instantaneous") },
-    description: i18n.t("spells.level_4.fabricate.description"),
+    castingTime: `1 ${i18n.t('general_labels.action')}`,
+    range: `6 ${i18n.t('general_labels.squares')}`,
+    duration: `8 ${i18n.t('durations.hours')}`,
+    description: i18n.t('spells.level_4.faithful_hound.description'),
   },
 
   {
-    id: "faithful-hound",
-    name: i18n.t("spells.level_4.faithful_hound.name"),
-    school: i18n.t("spells.schools.conjuration"),
-    damage: `4d8 ${i18n.t("damage_types.piercing")}`,
-    components: [
-      i18n.t("spells.components.verbal"),
-      i18n.t("spells.components.hand_movement"),
-      i18n.t("spells.components.faithful_hound_1"),
-      i18n.t("spells.components.faithful_hound_2"),
-      i18n.t("spells.components.faithful_hound_3"),
-    ],
-    castingTime: `1 ${i18n.t("general_labels.action")}`,
-    range: `6 ${i18n.t("general_labels.squares")}`,
-    duration: `8 ${i18n.t("spells.durations.hours")}`,
-    description: i18n.t("spells.level_4.faithful_hound.description"),
-  },
-
-  {
-    id: "fire-shield",
-    name: i18n.t("spells.level_4.fire_shield.name"),
-    school: i18n.t("spells.schools.evocation"),
+    id: 'fire-shield',
+    name: i18n.t('spells.level_4.fire_shield.name'),
+    school: i18n.t('spells.schools.evocation'),
     damage: {
-      description: `2d8 ${i18n.t("spells.general_descriptions.fire_shield")}`,
+      description: `2d8 ${i18n.t('spells.general_descriptions.fire_shield')}`,
     },
     components: [
-      i18n.t("spells.components.verbal"),
-      i18n.t("spells.components.hand_movement"),
-      i18n.t("spells.components.fire_shield"),
+      i18n.t('spells.components.verbal'),
+      i18n.t('spells.components.hand_movement'),
+      i18n.t('spells.components.fire_shield'),
     ],
-    castingTime: `1 ${i18n.t("general_labels.action")}`,
-    range: i18n.t("general_labels.self"),
-    duration: `10 ${i18n.t("spells.durations.minutes")}`,
-    description: i18n.t("spells.level_4.fire_shield.description"),
+    castingTime: `1 ${i18n.t('general_labels.action')}`,
+    range: i18n.t('general_labels.self'),
+    duration: `10 ${i18n.t('durations.minutes')}`,
+    description: i18n.t('spells.level_4.fire_shield.description'),
   },
 
   {
-    id: "freedom-of-movement",
-    name: i18n.t("spells.level_4.freedom_of_movement.name"),
-    school: i18n.t("spells.schools.abjuration"),
+    id: 'freedom-of-movement',
+    name: i18n.t('spells.level_4.freedom_of_movement.name'),
+    school: i18n.t('spells.schools.abjuration'),
     components: [
-      i18n.t("spells.components.verbal"),
-      i18n.t("spells.components.hand_movement"),
-      i18n.t("spells.components.freedom_of_movement"),
+      i18n.t('spells.components.verbal'),
+      i18n.t('spells.components.hand_movement'),
+      i18n.t('spells.components.freedom_of_movement'),
     ],
-    castingTime: `1 ${i18n.t("general_labels.action")}`,
-    range: i18n.t("general_labels.touch"),
-    duration: `1 ${i18n.t("spells.durations.hour")}`,
-    description: i18n.t("spells.level_4.freedom_of_movement.description"),
+    castingTime: `1 ${i18n.t('general_labels.action')}`,
+    range: i18n.t('general_labels.touch'),
+    duration: `1 ${i18n.t('durations.hour')}`,
+    description: i18n.t('spells.level_4.freedom_of_movement.description'),
   },
 
   {
-    id: "giant-insect",
-    name: i18n.t("spells.level_4.giant_insect.name"),
-    school: i18n.t("spells.schools.transmutation"),
-    components: [
-      i18n.t("spells.components.verbal"),
-      i18n.t("spells.components.hand_movement"),
-    ],
-    castingTime: `1 ${i18n.t("general_labels.action")}`,
-    range: `6 ${i18n.t("general_labels.squares")}`,
+    id: 'giant-insect',
+    name: i18n.t('spells.level_4.giant_insect.name'),
+    school: i18n.t('spells.schools.transmutation'),
+    components: [i18n.t('spells.components.verbal'), i18n.t('spells.components.hand_movement')],
+    castingTime: `1 ${i18n.t('general_labels.action')}`,
+    range: `6 ${i18n.t('general_labels.squares')}`,
     duration: {
-      description: `${i18n.t("spells.durations.concentration")} 10 ${i18n.t(
-        "spells.durations.minutes"
-      )}`,
+      description: `${i18n.t('durations.concentration')} 10 ${i18n.t('durations.minutes')}`,
     },
-    description: i18n.t("spells.level_4.giant_insect.description"),
+    description: i18n.t('spells.level_4.giant_insect.description'),
   },
 
   {
-    id: "greater-invisibility",
-    name: i18n.t("spells.level_4.greater_invisibility.name"),
-    school: i18n.t("spells.schools.illusion"),
-    components: [
-      i18n.t("spells.components.verbal"),
-      i18n.t("spells.components.hand_movement"),
-    ],
-    castingTime: `1 ${i18n.t("general_labels.action")}`,
-    range: i18n.t("general_labels.touch"),
+    id: 'greater-invisibility',
+    name: i18n.t('spells.level_4.greater_invisibility.name'),
+    school: i18n.t('spells.schools.illusion'),
+    components: [i18n.t('spells.components.verbal'), i18n.t('spells.components.hand_movement')],
+    castingTime: `1 ${i18n.t('general_labels.action')}`,
+    range: i18n.t('general_labels.touch'),
     duration: {
-      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
-        "spells.durations.minute"
-      )}`,
+      description: `${i18n.t('durations.concentration')} 1 ${i18n.t('durations.minute')}`,
     },
-    description: i18n.t("spells.level_4.greater_invisibility.description"),
+    description: i18n.t('spells.level_4.greater_invisibility.description'),
   },
 
   {
-    id: "guardian-of-faith",
-    name: i18n.t("spells.level_4.guardian_of_faith.name"),
-    school: i18n.t("spells.schools.conjuration"),
+    id: 'guardian-of-faith',
+    name: i18n.t('spells.level_4.guardian_of_faith.name'),
+    school: i18n.t('spells.schools.conjuration'),
     damage: {
-      description: i18n.t("spells.general_descriptions.guardian_of_faith"),
+      description: i18n.t('spells.general_descriptions.guardian_of_faith'),
     },
-    components: [i18n.t("spells.components.verbal")],
-    castingTime: `1 ${i18n.t("general_labels.action")}`,
-    range: `6 ${i18n.t("general_labels.squares")}`,
-    duration: `8 ${i18n.t("spells.durations.hours")}`,
-    description: i18n.t("spells.level_4.guardian_of_faith.description"),
+    components: [i18n.t('spells.components.verbal')],
+    castingTime: `1 ${i18n.t('general_labels.action')}`,
+    range: `6 ${i18n.t('general_labels.squares')}`,
+    duration: `8 ${i18n.t('durations.hours')}`,
+    description: i18n.t('spells.level_4.guardian_of_faith.description'),
   },
 
   {
-    id: "hallucinatory-terrain",
-    name: i18n.t("spells.level_4.hallucinatory_terrain.name"),
-    school: i18n.t("spells.schools.illusion"),
+    id: 'hallucinatory-terrain',
+    name: i18n.t('spells.level_4.hallucinatory_terrain.name'),
+    school: i18n.t('spells.schools.illusion'),
     components: [
-      i18n.t("spells.components.verbal"),
-      i18n.t("spells.components.hand_movement"),
-      i18n.t("spells.components.hallucinatory_terrain_1"),
-      i18n.t("spells.components.hallucinatory_terrain_2"),
-      i18n.t("spells.components.hallucinatory_terrain_3"),
+      i18n.t('spells.components.verbal'),
+      i18n.t('spells.components.hand_movement'),
+      i18n.t('spells.components.hallucinatory_terrain_1'),
+      i18n.t('spells.components.hallucinatory_terrain_2'),
+      i18n.t('spells.components.hallucinatory_terrain_3'),
     ],
-    castingTime: `10 ${i18n.t("spells.durations.minutes")}`,
-    range: `60 ${i18n.t("general_labels.squares")}`,
-    duration: `24 ${i18n.t("spells.durations.hours")}`,
-    description: i18n.t("spells.level_4.hallucinatory_terrain.description"),
+    castingTime: `10 ${i18n.t('durations.minutes')}`,
+    range: `60 ${i18n.t('general_labels.squares')}`,
+    duration: `24 ${i18n.t('durations.hours')}`,
+    description: i18n.t('spells.level_4.hallucinatory_terrain.description'),
   },
 
   {
-    id: "ice-storm",
-    name: i18n.t("spells.level_4.ice_storm.name"),
-    school: i18n.t("spells.schools.evocation"),
+    id: 'ice-storm',
+    name: i18n.t('spells.level_4.ice_storm.name'),
+    school: i18n.t('spells.schools.evocation'),
     damage: {
-      description: i18n.t("spells.general_descriptions.ice_storm"),
+      description: i18n.t('spells.general_descriptions.ice_storm'),
     },
     components: [
-      i18n.t("spells.components.verbal"),
-      i18n.t("spells.components.hand_movement"),
-      i18n.t("spells.components.ice_storm_1"),
-      i18n.t("spells.components.ice_storm_2"),
+      i18n.t('spells.components.verbal'),
+      i18n.t('spells.components.hand_movement'),
+      i18n.t('spells.components.ice_storm_1'),
+      i18n.t('spells.components.ice_storm_2'),
     ],
-    castingTime: `1 ${i18n.t("general_labels.action")}`,
-    range: `60 ${i18n.t("general_labels.squares")}`,
-    duration: { description: i18n.t("spells.durations.instantaneous") },
-    description: i18n.t("spells.level_4.ice_storm.description"),
+    castingTime: `1 ${i18n.t('general_labels.action')}`,
+    range: `60 ${i18n.t('general_labels.squares')}`,
+    duration: { description: i18n.t('durations.instantaneous') },
+    description: i18n.t('spells.level_4.ice_storm.description'),
   },
 
   {
-    id: "locate-creature",
-    name: i18n.t("spells.level_4.locate_creature.name"),
-    school: i18n.t("spells.schools.divination"),
+    id: 'locate-creature',
+    name: i18n.t('spells.level_4.locate_creature.name'),
+    school: i18n.t('spells.schools.divination'),
     components: [
-      i18n.t("spells.components.verbal"),
-      i18n.t("spells.components.hand_movement"),
-      i18n.t("spells.components.locate_creature"),
+      i18n.t('spells.components.verbal'),
+      i18n.t('spells.components.hand_movement'),
+      i18n.t('spells.components.locate_creature'),
     ],
-    castingTime: `1 ${i18n.t("general_labels.action")}`,
-    range: i18n.t("general_labels.self"),
+    castingTime: `1 ${i18n.t('general_labels.action')}`,
+    range: i18n.t('general_labels.self'),
     duration: {
-      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
-        "spells.durations.hour"
-      )}`,
+      description: `${i18n.t('durations.concentration')} 1 ${i18n.t('durations.hour')}`,
     },
-    description: i18n.t("spells.level_4.locate_creature.description"),
+    description: i18n.t('spells.level_4.locate_creature.description'),
   },
 
   {
-    id: "phantasmal-killer",
-    name: i18n.t("spells.level_4.phantasmal_killer.name"),
-    school: i18n.t("spells.schools.illusion"),
+    id: 'phantasmal-killer',
+    name: i18n.t('spells.level_4.phantasmal_killer.name'),
+    school: i18n.t('spells.schools.illusion'),
     damage: {
-      description: i18n.t("spells.general_descriptions.phantasmal_killer"),
+      description: i18n.t('spells.general_descriptions.phantasmal_killer'),
     },
-    components: [
-      i18n.t("spells.components.verbal"),
-      i18n.t("spells.components.hand_movement"),
-    ],
-    castingTime: `1 ${i18n.t("general_labels.action")}`,
-    range: `24 ${i18n.t("general_labels.squares")}`,
+    components: [i18n.t('spells.components.verbal'), i18n.t('spells.components.hand_movement')],
+    castingTime: `1 ${i18n.t('general_labels.action')}`,
+    range: `24 ${i18n.t('general_labels.squares')}`,
     duration: {
-      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
-        "spells.durations.minute"
-      )}`,
+      description: `${i18n.t('durations.concentration')} 1 ${i18n.t('durations.minute')}`,
     },
-    description: i18n.t("spells.level_4.phantasmal_killer.description"),
+    description: i18n.t('spells.level_4.phantasmal_killer.description'),
   },
 
   {
-    id: "polymorph",
-    name: i18n.t("spells.level_4.polymorph.name"),
-    school: i18n.t("spells.schools.transmutation"),
+    id: 'polymorph',
+    name: i18n.t('spells.level_4.polymorph.name'),
+    school: i18n.t('spells.schools.transmutation'),
     components: [
-      i18n.t("spells.components.verbal"),
-      i18n.t("spells.components.hand_movement"),
-      i18n.t("spells.components.polymorph"),
+      i18n.t('spells.components.verbal'),
+      i18n.t('spells.components.hand_movement'),
+      i18n.t('spells.components.polymorph'),
     ],
-    castingTime: `1 ${i18n.t("general_labels.action")}`,
-    range: `12 ${i18n.t("general_labels.squares")}`,
+    castingTime: `1 ${i18n.t('general_labels.action')}`,
+    range: `12 ${i18n.t('general_labels.squares')}`,
     duration: {
-      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
-        "spells.durations.hour"
-      )}`,
+      description: `${i18n.t('durations.concentration')} 1 ${i18n.t('durations.hour')}`,
     },
-    description: i18n.t("spells.level_4.polymorph.description"),
+    description: i18n.t('spells.level_4.polymorph.description'),
   },
 
   {
-    id: "private-sanctum",
-    name: i18n.t("spells.level_4.private_sanctum.name"),
-    school: i18n.t("spells.schools.abjuration"),
+    id: 'private-sanctum',
+    name: i18n.t('spells.level_4.private_sanctum.name'),
+    school: i18n.t('spells.schools.abjuration'),
     components: [
-      i18n.t("spells.components.verbal"),
-      i18n.t("spells.components.hand_movement"),
-      i18n.t("spells.components.private_sanctum_1"),
-      i18n.t("spells.components.private_sanctum_2"),
-      i18n.t("spells.components.private_sanctum_3"),
-      i18n.t("spells.components.private_sanctum_4"),
+      i18n.t('spells.components.verbal'),
+      i18n.t('spells.components.hand_movement'),
+      i18n.t('spells.components.private_sanctum_1'),
+      i18n.t('spells.components.private_sanctum_2'),
+      i18n.t('spells.components.private_sanctum_3'),
+      i18n.t('spells.components.private_sanctum_4'),
     ],
-    castingTime: `10 ${i18n.t("spells.durations.minutes")}`,
-    range: `24 ${i18n.t("general_labels.squares")}`,
-    duration: `24 ${i18n.t("spells.durations.hours")}`,
-    description: i18n.t("spells.level_4.private_sanctum.description"),
-    descriptionList: i18n.t("spells.level_4.private_sanctum.description_list"),
-    descriptionAfter: i18n.t(
-      "spells.level_4.private_sanctum.description_after"
-    ),
+    castingTime: `10 ${i18n.t('durations.minutes')}`,
+    range: `24 ${i18n.t('general_labels.squares')}`,
+    duration: `24 ${i18n.t('durations.hours')}`,
+    description: i18n.t('spells.level_4.private_sanctum.description'),
+    descriptionList: i18n.t('spells.level_4.private_sanctum.description_list'),
+    descriptionAfter: i18n.t('spells.level_4.private_sanctum.description_after'),
   },
 
   {
-    id: "resilient-sphere",
-    name: i18n.t("spells.level_4.resilient_sphere.name"),
-    school: i18n.t("spells.schools.evocation"),
+    id: 'resilient-sphere',
+    name: i18n.t('spells.level_4.resilient_sphere.name'),
+    school: i18n.t('spells.schools.evocation'),
     components: [
-      i18n.t("spells.components.verbal"),
-      i18n.t("spells.components.hand_movement"),
-      i18n.t("spells.components.resilient_sphere"),
+      i18n.t('spells.components.verbal'),
+      i18n.t('spells.components.hand_movement'),
+      i18n.t('spells.components.resilient_sphere'),
     ],
-    castingTime: `1 ${i18n.t("general_labels.action")}`,
-    range: `6 ${i18n.t("general_labels.squares")}`,
+    castingTime: `1 ${i18n.t('general_labels.action')}`,
+    range: `6 ${i18n.t('general_labels.squares')}`,
     duration: {
-      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
-        "spells.durations.minute"
-      )}`,
+      description: `${i18n.t('durations.concentration')} 1 ${i18n.t('durations.minute')}`,
     },
-    description: i18n.t("spells.level_4.resilient_sphere.description"),
+    description: i18n.t('spells.level_4.resilient_sphere.description'),
   },
 
   {
-    id: "secret-chest",
-    name: i18n.t("spells.level_4.secret_chest.name"),
-    school: i18n.t("spells.schools.conjuration"),
+    id: 'secret-chest',
+    name: i18n.t('spells.level_4.secret_chest.name'),
+    school: i18n.t('spells.schools.conjuration'),
     components: [
-      i18n.t("spells.components.verbal"),
-      i18n.t("spells.components.hand_movement"),
-      i18n.t("spells.components.secret_chest"),
+      i18n.t('spells.components.verbal'),
+      i18n.t('spells.components.hand_movement'),
+      i18n.t('spells.components.secret_chest'),
     ],
-    castingTime: `1 ${i18n.t("general_labels.action")}`,
-    range: i18n.t("general_labels.touch"),
-    duration: { description: i18n.t("spells.durations.instantaneous") },
-    description: i18n.t("spells.level_4.secret_chest.description"),
+    castingTime: `1 ${i18n.t('general_labels.action')}`,
+    range: i18n.t('general_labels.touch'),
+    duration: { description: i18n.t('durations.instantaneous') },
+    description: i18n.t('spells.level_4.secret_chest.description'),
   },
 
   {
-    id: "stone-shape",
-    name: i18n.t("spells.level_4.stone_shape.name"),
-    school: i18n.t("spells.schools.transmutation"),
+    id: 'stone-shape',
+    name: i18n.t('spells.level_4.stone_shape.name'),
+    school: i18n.t('spells.schools.transmutation'),
     components: [
-      i18n.t("spells.components.verbal"),
-      i18n.t("spells.components.hand_movement"),
-      i18n.t("spells.components.stone_shape"),
+      i18n.t('spells.components.verbal'),
+      i18n.t('spells.components.hand_movement'),
+      i18n.t('spells.components.stone_shape'),
     ],
-    castingTime: `1 ${i18n.t("general_labels.action")}`,
-    range: i18n.t("general_labels.touch"),
-    duration: { description: i18n.t("spells.durations.instantaneous") },
-    description: i18n.t("spells.level_4.stone_shape.description"),
+    castingTime: `1 ${i18n.t('general_labels.action')}`,
+    range: i18n.t('general_labels.touch'),
+    duration: { description: i18n.t('durations.instantaneous') },
+    description: i18n.t('spells.level_4.stone_shape.description'),
   },
 
   {
-    id: "stoneskin",
-    name: i18n.t("spells.level_4.stoneskin.name"),
-    school: i18n.t("spells.schools.abjuration"),
+    id: 'stoneskin',
+    name: i18n.t('spells.level_4.stoneskin.name'),
+    school: i18n.t('spells.schools.abjuration'),
     components: [
-      i18n.t("spells.components.verbal"),
-      i18n.t("spells.components.hand_movement"),
-      i18n.t("spells.components.stoneskin"),
+      i18n.t('spells.components.verbal'),
+      i18n.t('spells.components.hand_movement'),
+      i18n.t('spells.components.stoneskin'),
     ],
-    castingTime: `1 ${i18n.t("general_labels.action")}`,
-    range: i18n.t("general_labels.touch"),
+    castingTime: `1 ${i18n.t('general_labels.action')}`,
+    range: i18n.t('general_labels.touch'),
     duration: {
-      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
-        "spells.durations.hour"
-      )}`,
+      description: `${i18n.t('durations.concentration')} 1 ${i18n.t('durations.hour')}`,
     },
-    description: i18n.t("spells.level_4.stoneskin.description"),
+    description: i18n.t('spells.level_4.stoneskin.description'),
   },
 
   {
-    id: "wall-of-fire",
-    name: i18n.t("spells.level_4.wall_of_fire.name"),
-    school: i18n.t("spells.schools.evocation"),
+    id: 'wall-of-fire',
+    name: i18n.t('spells.level_4.wall_of_fire.name'),
+    school: i18n.t('spells.schools.evocation'),
     damage: {
-      description: `5d8 ${i18n.t("damage_types.fire")} ${i18n.t(
-        "spells.general_descriptions.per_turn"
+      description: `5d8 ${i18n.t('damage_types.fire')} ${i18n.t(
+        'spells.general_descriptions.per_turn',
       )}`,
     },
     components: [
-      i18n.t("spells.components.verbal"),
-      i18n.t("spells.components.hand_movement"),
-      i18n.t("spells.components.wall_of_fire"),
+      i18n.t('spells.components.verbal'),
+      i18n.t('spells.components.hand_movement'),
+      i18n.t('spells.components.wall_of_fire'),
     ],
-    castingTime: `1 ${i18n.t("general_labels.action")}`,
-    range: `24 ${i18n.t("general_labels.squares")}`,
+    castingTime: `1 ${i18n.t('general_labels.action')}`,
+    range: `24 ${i18n.t('general_labels.squares')}`,
     duration: {
-      description: `${i18n.t("spells.durations.concentration")} 1 ${i18n.t(
-        "spells.durations.minute"
-      )}`,
+      description: `${i18n.t('durations.concentration')} 1 ${i18n.t('durations.minute')}`,
     },
-    description: i18n.t("spells.level_4.wall_of_fire.description"),
+    description: i18n.t('spells.level_4.wall_of_fire.description'),
   },
 ];
 

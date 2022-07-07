@@ -388,7 +388,7 @@
 
 <script>
 export default {
-  name: "MusicalInstrument",
+  name: 'MusicalInstrument',
 };
 </script>
 

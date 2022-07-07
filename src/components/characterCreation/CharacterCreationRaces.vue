@@ -1,44 +1,49 @@
 <template>
   <div id="character-creation-races-area">
-    <section id="character-creation-races" class="card">
-      <h1 id="creation-races-header" class="card-header">
-        {{ $t("character_creation.races.title") }}
+    <section
+      id="character-creation-races"
+      class="card"
+    >
+      <h1
+        id="creation-races-header"
+        class="card-header"
+      >
+        {{ $t('character_creation.races.title') }}
       </h1>
 
       <button
         v-if="selectedRace.id || selectedRace.id === 0"
         id="deselect-character-button-top"
         class="red-button"
-        :title="
-          $t('character_creation.races.modal.buttons.titles.deselect_race')
-        "
+        :title="$t('character_creation.races.modal.buttons.titles.deselect_race')"
         @click="deselectRace"
       >
-        {{ $t("character_creation.races.modal.buttons.deselect_race") }}
+        {{ $t('character_creation.races.modal.buttons.deselect_race') }}
       </button>
 
       <section id="race-cards-area">
         <button
+          v-for="(race, index) in races"
           :id="`${race.id}-button`"
+          :key="race.id"
           class="race-card card"
           :class="{
-            'selected-race':
-              selectedRace.id === race.id || selectedRace.id === 0,
+            'selected-race': selectedRace.id === race.id || selectedRace.id === 0,
           }"
           :title="`${
-            race.name
-              ? race.name
-              : $t('character_creation.races.buttons.titles.custom')
+            race.name ? race.name : $t('character_creation.races.buttons.titles.custom')
           } ${$t('character_creation.races.buttons.titles.default')}`"
-          v-for="(race, index) in races"
-          :key="race.id"
           :disabled="selectedRace.id && selectedRace.id !== race.id"
           @click="openModalWithRaceData(index)"
         >
           <p class="race-name">
-            {{ race.name ? race.name : $t("races.custom") }}
+            {{ race.name ? race.name : $t('races.custom') }}
           </p>
-          <component v-if="race.icon" class="race-icon" :is="race.icon" />
+          <component
+            :is="race.icon"
+            v-if="race.icon"
+            class="race-icon"
+          />
           <mdicon
             v-else
             class="custom-icon"
@@ -50,15 +55,22 @@
       </section>
     </section>
 
-    <div v-if="showRaceData" id="race-data-modal" class="modal">
-      <div id="race-data-card" class="card" v-on-clickaway="closeModal">
+    <div
+      v-if="showRaceData"
+      id="race-data-modal"
+      class="modal"
+    >
+      <div
+        id="race-data-card"
+        v-on-clickaway="closeModal"
+        class="card"
+      >
         <div id="race-data-header-area">
-          <h1 id="race-data-header" class="card-header">
-            {{
-              displayedRaceData.name
-                ? displayedRaceData.name
-                : $t("races.custom")
-            }}
+          <h1
+            id="race-data-header"
+            class="card-header"
+          >
+            {{ displayedRaceData.name ? displayedRaceData.name : $t('races.custom') }}
           </h1>
 
           <button
@@ -72,37 +84,42 @@
 
         <div id="race-data-body-area">
           <RacialTraits :racialData="displayedRaceData" />
-          <BonusSelections
+
+          <div
+            v-if="displayedRaceData.id !== 'custom' && displayedRaceData.bonuses"
+            class="divider"
+          />
+
+          <RaceBonusSelections
             v-if="displayedRaceData.bonuses"
             :racialData="displayedRaceData"
             @allBonusesSelected="setBonusesAreValid"
           />
         </div>
 
-        <div id="race-data-footer-area" class="card-footer">
+        <div
+          id="race-data-footer-area"
+          class="card-footer"
+        >
           <button
             v-if="selectedRace.id !== displayedRaceData.id"
             id="select-character-button"
             class="primary-button"
-            :title="
-              $t('character_creation.races.modal.buttons.titles.select_race')
-            "
+            :title="$t('character_creation.races.modal.buttons.titles.select_race')"
             :disabled="displayedRaceData.bonuses && !bonusesAreValid"
             @click="selectRace"
           >
-            {{ $t("character_creation.races.modal.buttons.select_race") }}
+            {{ $t('character_creation.races.modal.buttons.select_race') }}
           </button>
 
           <button
             v-else
             id="deselect-character-button"
             class="red-button"
-            :title="
-              $t('character_creation.races.modal.buttons.titles.deselect_race')
-            "
+            :title="$t('character_creation.races.modal.buttons.titles.deselect_race')"
             @click="deselectRace"
           >
-            {{ $t("character_creation.races.modal.buttons.deselect_race") }}
+            {{ $t('character_creation.races.modal.buttons.deselect_race') }}
           </button>
         </div>
       </div>
@@ -111,18 +128,18 @@
 </template>
 
 <script>
-import { mixin as clickaway } from "vue-clickaway";
-import racesJSON from "@/dataJSON/racesJSON";
-import BonusSelections from "@/components/general/BonusSelections.vue";
-import RacialTraits from "@/components/featuresAndTraits/RacialTraits.vue";
+import { mixin as clickaway } from 'vue-clickaway';
+import racesJSON from '@/dataJSON/racesJSON';
+import RaceBonusSelections from '@/components/featuresAndTraits/RaceBonusSelections.vue';
+import RacialTraits from '@/components/featuresAndTraits/RacialTraits.vue';
 
 export default {
-  name: "CharacterCreationRaces",
-  mixins: [clickaway],
+  name: 'CharacterCreationRaces',
   components: {
-    BonusSelections,
+    RaceBonusSelections,
     RacialTraits,
   },
+  mixins: [clickaway],
   data() {
     return {
       bonusesAreValid: false,
@@ -145,7 +162,7 @@ export default {
     deselectRace() {
       this.selectedRace = {};
       this.closeModal();
-      this.$emit("updateRace", false);
+      this.$emit('updateRace', false);
     },
     openModalWithRaceData(index) {
       this.displayedRaceData = racesJSON[index];
@@ -154,7 +171,7 @@ export default {
     selectRace() {
       this.selectedRace = this.displayedRaceData;
       this.closeModal();
-      this.$emit("updateRace", true);
+      this.$emit('updateRace', true);
     },
     setBonusesAreValid(e) {
       this.bonusesAreValid = e;

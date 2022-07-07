@@ -51,6 +51,6 @@
 
 <script>
 export default {
-  name: "StatsIcon",
+  name: 'StatsIcon',
 };
 </script>

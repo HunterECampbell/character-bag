@@ -1,15 +1,15 @@
-import { shallowMount, createLocalVue } from "@vue/test-utils";
-import Vuex from "vuex";
-import { cloneDeep } from "lodash";
+import { shallowMount, createLocalVue } from '@vue/test-utils';
+import Vuex from 'vuex';
+import { cloneDeep } from 'lodash';
 
-import Cantrips from "@/components/spellLibrary/Cantrips.vue";
-import cantripsJSON from "@/dataJSON/spellsJSON/cantripsJSON";
-import spells from "@/store/spells/spells.store";
+import Cantrips from '@/components/spellLibrary/Cantrips.vue';
+import cantripsJSON from '@/dataJSON/spellsJSON/cantripsJSON';
+import spells from '@/store/spells/spells.store';
 
 const localVue = createLocalVue();
 localVue.use(Vuex);
 
-describe("Spell Library - Cantrips Component", () => {
+describe('Spell Library - Cantrips Component', () => {
   let wrapper;
   let store;
   let state;
@@ -37,71 +37,71 @@ describe("Spell Library - Cantrips Component", () => {
       },
       localVue,
       store,
-      stubs: ["mdicon"],
+      stubs: ['mdicon'],
     });
   });
 
-  it("Snapshot - Default", () => {
+  it('Snapshot - Default', () => {
     expect(wrapper).toMatchSnapshot();
   });
 
-  it("Snapshot - Show Spell Data", async () => {
-    wrapper.find("#acid-splash-button").trigger("click");
+  it('Snapshot - Show Spell Data', async () => {
+    wrapper.find('#acid-splash-button').trigger('click');
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it("Snapshot - Learn Spell", async () => {
-    wrapper.find("#acid-splash-button").trigger("click");
+  it('Snapshot - Learn Spell', async () => {
+    wrapper.find('#acid-splash-button').trigger('click');
     await wrapper.vm.$nextTick();
 
-    expect(wrapper.find("#learn-cantrip-button").exists()).toBeTruthy();
-    expect(wrapper.find("#unlearn-cantrip-button").exists()).toBeFalsy();
+    expect(wrapper.find('#learn-cantrip-button').exists()).toBeTruthy();
+    expect(wrapper.find('#unlearn-cantrip-button').exists()).toBeFalsy();
 
-    wrapper.find("#learn-cantrip-button").trigger("click");
+    wrapper.find('#learn-cantrip-button').trigger('click');
     await wrapper.vm.$nextTick();
 
     expect(state.learnedSpells.cantrips).toEqual([cantripsJSON[0]]);
     expect(wrapper).toMatchSnapshot();
   });
 
-  it("Snapshot - Unlearn Spell", async () => {
-    wrapper.find("#acid-splash-button").trigger("click");
+  it('Snapshot - Unlearn Spell', async () => {
+    wrapper.find('#acid-splash-button').trigger('click');
     await wrapper.vm.$nextTick();
 
-    expect(wrapper.find("#learn-cantrip-button").exists()).toBeTruthy();
-    expect(wrapper.find("#unlearn-cantrip-button").exists()).toBeFalsy();
+    expect(wrapper.find('#learn-cantrip-button').exists()).toBeTruthy();
+    expect(wrapper.find('#unlearn-cantrip-button').exists()).toBeFalsy();
 
-    wrapper.find("#learn-cantrip-button").trigger("click");
+    wrapper.find('#learn-cantrip-button').trigger('click');
     await wrapper.vm.$nextTick();
 
     expect(state.learnedSpells.cantrips).toEqual([cantripsJSON[0]]);
 
-    wrapper.find("#acid-splash-button").trigger("click");
+    wrapper.find('#acid-splash-button').trigger('click');
     await wrapper.vm.$nextTick();
 
-    expect(wrapper.find("#learn-cantrip-button").exists()).toBeFalsy();
-    expect(wrapper.find("#unlearn-cantrip-button").exists()).toBeTruthy();
+    expect(wrapper.find('#learn-cantrip-button').exists()).toBeFalsy();
+    expect(wrapper.find('#unlearn-cantrip-button').exists()).toBeTruthy();
 
-    wrapper.find("#unlearn-cantrip-button").trigger("click");
+    wrapper.find('#unlearn-cantrip-button').trigger('click');
     await wrapper.vm.$nextTick();
 
     expect(state.learnedSpells.cantrips).toEqual([]);
     expect(wrapper).toMatchSnapshot();
   });
 
-  it("Spell Data Modal - Closes", async () => {
-    expect(wrapper.find("#spell-data-modal").exists()).toBeFalsy();
+  it('Spell Data Modal - Closes', async () => {
+    expect(wrapper.find('#spell-data-modal').exists()).toBeFalsy();
 
-    wrapper.find("#acid-splash-button").trigger("click");
+    wrapper.find('#acid-splash-button').trigger('click');
     await wrapper.vm.$nextTick();
 
-    expect(wrapper.find("#spell-data-modal").exists()).toBeTruthy();
+    expect(wrapper.find('#spell-data-modal').exists()).toBeTruthy();
 
-    wrapper.find(".close-modal-button").trigger("click");
+    wrapper.find('.close-modal-button').trigger('click');
     await wrapper.vm.$nextTick();
 
-    expect(wrapper.find("#spell-data-modal").exists()).toBeFalsy();
+    expect(wrapper.find('#spell-data-modal').exists()).toBeFalsy();
   });
 });

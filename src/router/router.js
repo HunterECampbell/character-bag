@@ -1,116 +1,114 @@
-import Vue from "vue";
-import VueRouter from "vue-router";
+import Vue from 'vue';
+import VueRouter from 'vue-router';
 
-import Login from "@/views/Login.vue";
+import Login from '@/views/Login.vue';
 
-import Armor from "@/views/Armor.vue";
-import CharacterBag from "@/views/CharacterBag.vue";
-import CharacterCreation from "@/views/CharacterCreation.vue";
-import DefeatedCreatures from "@/views/DefeatedCreatures.vue";
-import FeaturesAndTraits from "@/views/FeaturesAndTraits.vue";
-import Inventory from "@/views/Inventory.vue";
-import Journal from "@/views/Journal.vue";
-import Notes from "@/views/Notes.vue";
-import Settings from "@/views/Settings.vue";
-import SpellLibrary from "@/views/SpellLibrary.vue";
-import Spells from "@/views/Spells.vue";
-import Stats from "@/views/Stats.vue";
-import Treasure from "@/views/Treasure.vue";
-import Weapons from "@/views/Weapons.vue";
+import Armor from '@/views/Armor.vue';
+import CharacterBag from '@/views/CharacterBag.vue';
+import CharacterCreation from '@/views/CharacterCreation.vue';
+import DefeatedCreatures from '@/views/DefeatedCreatures.vue';
+import FeaturesAndTraits from '@/views/FeaturesAndTraits.vue';
+import Inventory from '@/views/Inventory.vue';
+import Journal from '@/views/Journal.vue';
+import Notes from '@/views/Notes.vue';
+import Settings from '@/views/Settings.vue';
+import SpellLibrary from '@/views/SpellLibrary.vue';
+import Spells from '@/views/Spells.vue';
+import Stats from '@/views/Stats.vue';
+import Treasure from '@/views/Treasure.vue';
+import Weapons from '@/views/Weapons.vue';
 
 Vue.use(VueRouter);
 
 const routes = [
   {
-    path: "/",
-    name: "Login",
+    path: '/',
+    name: 'Login',
     component: Login,
   },
   {
-    path: "/Armor",
-    name: "Armor",
+    path: '/Armor',
+    name: 'Armor',
     component: Armor,
   },
   {
-    path: "/CharacterBag",
-    name: "CharacterBag",
+    path: '/CharacterBag',
+    name: 'CharacterBag',
     component: CharacterBag,
   },
   {
-    path: "/CharacterCreation",
-    name: "CharacterCreation",
+    path: '/CharacterCreation',
+    name: 'CharacterCreation',
     component: CharacterCreation,
   },
   {
-    path: "/DefeatedCreatures",
-    name: "DefeatedCreatures",
+    path: '/DefeatedCreatures',
+    name: 'DefeatedCreatures',
     component: DefeatedCreatures,
   },
   {
-    path: "/FeaturesAndTraits",
-    name: "FeaturesAndTraits",
+    path: '/FeaturesAndTraits',
+    name: 'FeaturesAndTraits',
     component: FeaturesAndTraits,
   },
   {
-    path: "/Inventory",
-    name: "Inventory",
+    path: '/Inventory',
+    name: 'Inventory',
     component: Inventory,
   },
   {
-    path: "/Journal",
-    name: "Journal",
+    path: '/Journal',
+    name: 'Journal',
     component: Journal,
   },
   {
-    path: "/Notes",
-    name: "Notes",
+    path: '/Notes',
+    name: 'Notes',
     component: Notes,
   },
   {
-    path: "/Settings",
-    name: "Settings",
+    path: '/Settings',
+    name: 'Settings',
     component: Settings,
   },
   {
-    path: "/SpellLibrary",
-    name: "SpellLibrary",
+    path: '/SpellLibrary',
+    name: 'SpellLibrary',
     component: SpellLibrary,
   },
   {
-    path: "/Spells",
-    name: "Spells",
+    path: '/Spells',
+    name: 'Spells',
     component: Spells,
   },
   {
-    path: "/Stats",
-    name: "Stats",
+    path: '/Stats',
+    name: 'Stats',
     component: Stats,
   },
   {
-    path: "/Treasure",
-    name: "Treasure",
+    path: '/Treasure',
+    name: 'Treasure',
     component: Treasure,
   },
   {
-    path: "/Weapons",
-    name: "Weapons",
+    path: '/Weapons',
+    name: 'Weapons',
     component: Weapons,
   },
 ];
 
 const router = new VueRouter({
-  mode: "history",
+  mode: 'history',
   base: process.env.BASE_URL,
   routes,
 });
 
 router.beforeEach((to, from, next) => {
-  let loggedIn = localStorage.getItem("isSignedIn") === "true";
+  let loggedIn = localStorage.getItem('isSignedIn') === 'true';
 
-  if ((!to.name || to.name === "Login") && loggedIn)
-    next({ name: "CharacterBag" });
-  else if ((!to.name || to.name !== "Login") && !loggedIn)
-    next({ name: "Login" });
+  if ((!to.name || to.name === 'Login') && loggedIn) next({ name: 'CharacterBag' });
+  else if ((!to.name || to.name !== 'Login') && !loggedIn) next({ name: 'Login' });
   else next();
 });
 

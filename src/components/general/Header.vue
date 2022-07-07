@@ -1,7 +1,10 @@
 <template>
   <div id="header-area">
     <header id="header">
-      <div v-if="$route.name !== 'Login'" id="header-left">
+      <div
+        v-if="$route.name !== 'Login'"
+        id="header-left"
+      >
         <button
           v-if="$route.name !== 'CharacterCreation'"
           id="nav-menu-button"
@@ -22,7 +25,9 @@
           <mdicon name="close" />
         </button>
 
-        <p id="page-header">{{ currentPageTitle }}</p>
+        <p id="page-header">
+          {{ currentPageTitle }}
+        </p>
       </div>
 
       <div id="header-center">
@@ -37,7 +42,10 @@
         </button>
       </div>
 
-      <div v-if="$route.name !== 'Login'" id="header-right">
+      <div
+        v-if="$route.name !== 'Login'"
+        id="header-right"
+      >
         <button
           id="header-logout-button"
           class="primary-button"
@@ -51,10 +59,11 @@
     </header>
 
     <NavMenu
-      id="nav-menu-modal"
       v-if="showNavMenu"
-      @routeChange="showNavMenu = false"
+      id="nav-menu-modal"
       v-on-clickaway="closeIfOpen"
+      @closeMenu="showNavMenu = false"
+      @routeChange="showNavMenu = false"
     />
   </div>
 </template>
@@ -66,10 +75,10 @@ import NavMenu from "@/components/general/NavMenu.vue";
 
 export default {
   name: "Header",
-  mixins: [clickaway],
   components: {
     NavMenu,
   },
+  mixins: [clickaway],
   data() {
     return {
       showNavMenu: false,
@@ -159,7 +168,7 @@ export default {
     display: flex;
     align-items: center;
 
-    .icon-button svg {
+    .icon-button ::v-deep svg {
       fill: var(--primary-text-color);
     }
 

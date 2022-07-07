@@ -243,6 +243,6 @@
 
 <script>
 export default {
-  name: "PoisonersKit",
+  name: 'PoisonersKit',
 };
 </script>

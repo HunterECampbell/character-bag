@@ -1,23 +1,32 @@
 <template>
   <div id="spell-library-level-9-area">
-    <section id="spell-library-level-9" class="card">
-      <h1 id="library-level-9-header" class="card-header">
-        {{ $t("spell_library.titles.level_9") }}
+    <section
+      id="spell-library-level-9"
+      class="card"
+    >
+      <h1
+        id="library-level-9-header"
+        class="card-header"
+      >
+        {{ $t('spell_library.titles.level_9') }}
       </h1>
-      <p id="library-level-9-slots" class="card-subheader">
-        {{ spellSlots.level9.total }} {{ $t("general_labels.spell_slots") }}
+      <p
+        id="library-level-9-slots"
+        class="card-subheader"
+      >
+        {{ spellSlots.level9.total }} {{ $t('general_labels.spell_slots') }}
       </p>
 
       <section class="spells-cards-area">
         <button
+          v-for="(spell, index) in spells"
           :id="`${spell.id}-button`"
+          :key="spell.id"
           class="spells-card card"
           :class="{
             learned: learnedSpellIDs && learnedSpellIDs.includes(spell.id),
           }"
           :title="`${spell.name} ${$t('spell_library.buttons.titles.default')}`"
-          v-for="(spell, index) in spells"
-          :key="spell.id"
           @click="openModalWithSpellData(index)"
         >
           <div class="spell-icons-area">
@@ -44,10 +53,21 @@
       </section>
     </section>
 
-    <div v-if="showSpellData" id="spell-data-modal" class="modal">
-      <div id="spell-data-card" class="card" v-on-clickaway="closeModal">
+    <div
+      v-if="showSpellData"
+      id="spell-data-modal"
+      class="modal"
+    >
+      <div
+        id="spell-data-card"
+        v-on-clickaway="closeModal"
+        class="card"
+      >
         <div id="spell-data-header-area">
-          <h1 id="spell-data-header" class="card-header">
+          <h1
+            id="spell-data-header"
+            class="card-header"
+          >
             {{ displayedSpellData.name }}
           </h1>
 
@@ -64,12 +84,12 @@
           <SpellData :spellData="displayedSpellData" />
         </div>
 
-        <div id="spell-data-footer-area" class="card-footer">
+        <div
+          id="spell-data-footer-area"
+          class="card-footer"
+        >
           <button
-            v-if="
-              learnedSpells.level9 &&
-              !learnedSpells.level9.includes(displayedSpellData)
-            "
+            v-if="learnedSpells.level9 && !learnedSpells.level9.includes(displayedSpellData)"
             id="learn-level-9-button"
             class="primary-button"
             :title="$t('spell_library.buttons.titles.learn_spell')"
@@ -78,7 +98,7 @@
               showSpellData = false;
             "
           >
-            {{ $t("spell_library.buttons.learn_spell") }}
+            {{ $t('spell_library.buttons.learn_spell') }}
           </button>
           <button
             v-else
@@ -90,7 +110,7 @@
               showSpellData = false;
             "
           >
-            {{ $t("spell_library.buttons.forget_spell") }}
+            {{ $t('spell_library.buttons.forget_spell') }}
           </button>
         </div>
       </div>
@@ -99,17 +119,17 @@
 </template>
 
 <script>
-import { mixin as clickaway } from "vue-clickaway";
-import level9JSON from "@/dataJSON/spellsJSON/level9JSON";
-import SpellData from "@/components/spellLibrary/SpellData.vue";
-import { mapGetters, mapMutations } from "vuex";
+import { mixin as clickaway } from 'vue-clickaway';
+import level9JSON from '@/dataJSON/spellsJSON/level9JSON';
+import SpellData from '@/components/spellLibrary/SpellData.vue';
+import { mapGetters, mapMutations } from 'vuex';
 
 export default {
-  name: "Level9Spells",
-  mixins: [clickaway],
+  name: 'Level9Spells',
   components: {
     SpellData,
   },
+  mixins: [clickaway],
   data() {
     return {
       displayedSpellData: {},
@@ -118,7 +138,7 @@ export default {
     };
   },
   computed: {
-    ...mapGetters("spells", ["learnedSpells", "spellSlots"]),
+    ...mapGetters('spells', ['learnedSpells', 'spellSlots']),
     learnedSpellIDs() {
       const spellIDs = this.learnedSpells.level9.map((spell) => spell.id);
       return spellIDs;
@@ -135,7 +155,7 @@ export default {
     });
   },
   methods: {
-    ...mapMutations("spells", ["forgetSpell", "learnSpell"]),
+    ...mapMutations('spells', ['forgetSpell', 'learnSpell']),
     closeModal() {
       this.showSpellData = false;
       this.displayedSpellData = {};
@@ -207,7 +227,7 @@ export default {
           display: flex;
           justify-content: flex-end;
 
-          .spell-icon svg {
+          .spell-icon ::v-deep svg {
             fill: var(--primary-text-color);
           }
 

@@ -1,10 +1,12 @@
 <template>
-  <div id="character-creation-gold-area">Gold</div>
+  <div id="character-creation-gold-area">
+    Gold
+  </div>
 </template>
 
 <script>
 export default {
-  name: "CharacterCreationGold",
+  name: 'CharacterCreationGold',
 };
 </script>
 

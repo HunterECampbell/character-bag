@@ -117,6 +117,6 @@
 
 <script>
 export default {
-  name: "Elf",
+  name: 'Elf',
 };
 </script>

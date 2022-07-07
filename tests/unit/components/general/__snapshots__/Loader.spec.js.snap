@@ -3,7 +3,9 @@
 exports[`Loader Component Snapshot - Is Loading 1`] = `
 <section class="loader-component">
   <baglogoicon-stub class="logo-loader"></baglogoicon-stub>
-  <p class="loading-text">loading.default</p>
+  <p class="loading-text">
+    loading.default
+  </p>
 </section>
 `;
 

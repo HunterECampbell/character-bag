@@ -1,20 +1,26 @@
 <template>
   <div id="spell-library-cantrips-area">
-    <section id="spell-library-cantrips" class="card">
-      <h1 id="library-cantrips-header" class="card-header">
+    <section
+      id="spell-library-cantrips"
+      class="card"
+    >
+      <h1
+        id="library-cantrips-header"
+        class="card-header"
+      >
         {{ $t("spell_library.titles.cantrips") }}
       </h1>
 
       <section class="spells-cards-area">
         <button
+          v-for="(spell, index) in spells"
           :id="`${spell.id}-button`"
+          :key="spell.id"
           class="spells-card card"
           :class="{
             learned: learnedSpellIDs && learnedSpellIDs.includes(spell.id),
           }"
           :title="`${spell.name} ${$t('spell_library.buttons.titles.default')}`"
-          v-for="(spell, index) in spells"
-          :key="spell.id"
           @click="openModalWithSpellData(index)"
         >
           <div class="spell-icons-area">
@@ -41,10 +47,21 @@
       </section>
     </section>
 
-    <div v-if="showSpellData" id="spell-data-modal" class="modal">
-      <div id="spell-data-card" class="card" v-on-clickaway="closeModal">
+    <div
+      v-if="showSpellData"
+      id="spell-data-modal"
+      class="modal"
+    >
+      <div
+        id="spell-data-card"
+        v-on-clickaway="closeModal"
+        class="card"
+      >
         <div id="spell-data-header-area">
-          <h1 id="spell-data-header" class="card-header">
+          <h1
+            id="spell-data-header"
+            class="card-header"
+          >
             {{ displayedSpellData.name }}
           </h1>
 
@@ -61,11 +78,14 @@
           <SpellData :spellData="displayedSpellData" />
         </div>
 
-        <div id="spell-data-footer-area" class="card-footer">
+        <div
+          id="spell-data-footer-area"
+          class="card-footer"
+        >
           <button
             v-if="
               learnedSpells.cantrips &&
-              !learnedSpells.cantrips.includes(displayedSpellData)
+                !learnedSpells.cantrips.includes(displayedSpellData)
             "
             id="learn-cantrip-button"
             class="primary-button"
@@ -103,10 +123,10 @@ import { mapGetters, mapMutations } from "vuex";
 
 export default {
   name: "Cantrips",
-  mixins: [clickaway],
   components: {
     SpellData,
   },
+  mixins: [clickaway],
   data() {
     return {
       displayedSpellData: {},
@@ -200,7 +220,7 @@ export default {
           display: flex;
           justify-content: flex-end;
 
-          .spell-icon svg {
+          .spell-icon ::v-deep svg {
             fill: var(--primary-text-color);
           }
 

@@ -153,6 +153,6 @@
 
 <script>
 export default {
-  name: "Dragonborn",
+  name: 'Dragonborn',
 };
 </script>

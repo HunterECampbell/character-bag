@@ -2,25 +2,27 @@
   <div id="character-bag-tile-view">
     <draggable
       id="characters-area"
-      class="card"
       v-model="charactersList"
+      class="card"
       :disabled="!dragging"
       :scroll-sensitivity="150"
       :scroll-speed="50"
       @start="setAllElementBackgroundColors('.sortable-fallback')"
     >
       <button
+        v-for="character in characters"
+        :key="character.uuid"
         class="character-card card"
         :class="[`${character.color}`, { dragging }]"
         tabindex="0"
-        v-for="character in characters"
-        :key="character.uuid"
-        :title="`${$t('character_bag.buttons.titles.character_start')} ${
-          character.name
-        } ${$t('character_bag.buttons.titles.character_end')}`"
+        :title="`${$t('character_bag.buttons.titles.character_start')} ${character.name} ${$t(
+          'character_bag.buttons.titles.character_end',
+        )}`"
         @click="openCharacter(character.uuid)"
       >
-        <h2 class="character-header">{{ character.name }}</h2>
+        <h2 class="character-header">
+          {{ character.name }}
+        </h2>
         <p class="character-subheader">
           {{ character.race }} | {{ character.class }}
         </p>
@@ -31,16 +33,16 @@
 </template>
 
 <script>
-import { mapGetters, mapMutations } from "vuex";
-import draggable from "vuedraggable";
+import { mapGetters, mapMutations } from 'vuex';
+import draggable from 'vuedraggable';
 
 export default {
-  name: "CharacterBagTileView",
+  name: 'CharacterBagTileView',
   components: {
     draggable,
   },
   computed: {
-    ...mapGetters("characters", ["characters", "dragging"]),
+    ...mapGetters('characters', ['characters', 'dragging']),
     charactersList: {
       get() {
         return this.characters;
@@ -51,15 +53,15 @@ export default {
     },
   },
   mounted() {
-    this.setAllElementBackgroundColors(".character-card");
+    this.setAllElementBackgroundColors('.character-card');
   },
   methods: {
-    ...mapMutations("characters", ["setCharacters"]),
-    ...mapMutations("general", ["setElementBackgroundColor"]),
+    ...mapMutations('characters', ['setCharacters']),
+    ...mapMutations('general', ['setElementBackgroundColor']),
     openCharacter(uuid) {
       // TODO: Open character
       if (!this.dragging) {
-        console.log("UUID:", uuid);
+        console.log('UUID:', uuid);
       }
     },
     setAllElementBackgroundColors(element) {

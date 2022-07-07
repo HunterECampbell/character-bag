@@ -73,6 +73,6 @@
 
 <script>
 export default {
-  name: "Aarakocra",
+  name: 'Aarakocra',
 };
 </script>

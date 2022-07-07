@@ -59,6 +59,6 @@
 
 <script>
 export default {
-  name: "ChaoticEvil",
+  name: 'ChaoticEvil',
 };
 </script>

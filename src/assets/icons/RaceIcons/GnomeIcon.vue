@@ -121,6 +121,6 @@
 
 <script>
 export default {
-  name: "Gnome",
+  name: 'Gnome',
 };
 </script>

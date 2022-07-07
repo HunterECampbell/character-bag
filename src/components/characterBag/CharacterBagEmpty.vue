@@ -1,22 +1,22 @@
 <template>
   <div id="empty-character-bag">
     <h1 id="empty-header-welcome">
-      {{ $t("character_bag.empty.welcome_start") }} {{ username
-      }}{{ $t("character_bag.empty.welcome_end") }}
+      {{ $t('character_bag.empty.welcome_start') }} {{ username
+      }}{{ $t('character_bag.empty.welcome_end') }}
     </h1>
     <h1 id="empty-header-click">
-      {{ $t("character_bag.empty.press_button") }}
+      {{ $t('character_bag.empty.press_button') }}
     </h1>
   </div>
 </template>
 
 <script>
-import { mapGetters } from "vuex";
+import { mapGetters } from 'vuex';
 
 export default {
-  name: "CharacterBagEmpty",
+  name: 'CharacterBagEmpty',
   computed: {
-    ...mapGetters("users", ["username"]),
+    ...mapGetters('users', ['username']),
   },
 };
 </script>

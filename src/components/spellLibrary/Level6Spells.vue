@@ -1,23 +1,32 @@
 <template>
   <div id="spell-library-level-6-area">
-    <section id="spell-library-level-6" class="card">
-      <h1 id="library-level-6-header" class="card-header">
+    <section
+      id="spell-library-level-6"
+      class="card"
+    >
+      <h1
+        id="library-level-6-header"
+        class="card-header"
+      >
         {{ $t("spell_library.titles.level_6") }}
       </h1>
-      <p id="library-level-6-slots" class="card-subheader">
+      <p
+        id="library-level-6-slots"
+        class="card-subheader"
+      >
         {{ spellSlots.level6.total }} {{ $t("general_labels.spell_slots") }}
       </p>
 
       <section class="spells-cards-area">
         <button
+          v-for="(spell, index) in spells"
           :id="`${spell.id}-button`"
+          :key="spell.id"
           class="spells-card card"
           :class="{
             learned: learnedSpellIDs && learnedSpellIDs.includes(spell.id),
           }"
           :title="`${spell.name} ${$t('spell_library.buttons.titles.default')}`"
-          v-for="(spell, index) in spells"
-          :key="spell.id"
           @click="openModalWithSpellData(index)"
         >
           <div class="spell-icons-area">
@@ -44,10 +53,21 @@
       </section>
     </section>
 
-    <div v-if="showSpellData" id="spell-data-modal" class="modal">
-      <div id="spell-data-card" class="card" v-on-clickaway="closeModal">
+    <div
+      v-if="showSpellData"
+      id="spell-data-modal"
+      class="modal"
+    >
+      <div
+        id="spell-data-card"
+        v-on-clickaway="closeModal"
+        class="card"
+      >
         <div id="spell-data-header-area">
-          <h1 id="spell-data-header" class="card-header">
+          <h1
+            id="spell-data-header"
+            class="card-header"
+          >
             {{ displayedSpellData.name }}
           </h1>
 
@@ -64,11 +84,14 @@
           <SpellData :spellData="displayedSpellData" />
         </div>
 
-        <div id="spell-data-footer-area" class="card-footer">
+        <div
+          id="spell-data-footer-area"
+          class="card-footer"
+        >
           <button
             v-if="
               learnedSpells.level6 &&
-              !learnedSpells.level6.includes(displayedSpellData)
+                !learnedSpells.level6.includes(displayedSpellData)
             "
             id="learn-level-6-button"
             class="primary-button"
@@ -106,10 +129,10 @@ import { mapGetters, mapMutations } from "vuex";
 
 export default {
   name: "Level6Spells",
-  mixins: [clickaway],
   components: {
     SpellData,
   },
+  mixins: [clickaway],
   data() {
     return {
       displayedSpellData: {},
@@ -207,7 +230,7 @@ export default {
           display: flex;
           justify-content: flex-end;
 
-          .spell-icon svg {
+          .spell-icon ::v-deep svg {
             fill: var(--primary-text-color);
           }
 

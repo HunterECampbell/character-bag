@@ -39,6 +39,6 @@
 
 <script>
 export default {
-  name: "Constitution",
+  name: 'Constitution',
 };
 </script>

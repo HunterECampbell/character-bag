@@ -149,6 +149,6 @@
 
 <script>
 export default {
-  name: "Triton",
+  name: 'Triton',
 };
 </script>

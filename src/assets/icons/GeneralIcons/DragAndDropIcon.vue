@@ -6,8 +6,19 @@
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
   >
-    <rect x="16.6689" width="12.1555" height="12.1555" rx="2" />
-    <rect x="16.6689" y="17.1357" width="12.1555" height="12.1555" rx="2" />
+    <rect
+      x="16.6689"
+      width="12.1555"
+      height="12.1555"
+      rx="2"
+    />
+    <rect
+      x="16.6689"
+      y="17.1357"
+      width="12.1555"
+      height="12.1555"
+      rx="2"
+    />
     <path
       fill-rule="evenodd"
       clip-rule="evenodd"
@@ -18,6 +29,6 @@
 
 <script>
 export default {
-  name: "DragAndDropIcon",
+  name: 'DragAndDropIcon',
 };
 </script>

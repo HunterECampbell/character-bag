@@ -1,10 +1,15 @@
 <template>
-  <div id="journal-page" class="view">Journal</div>
+  <div
+    id="journal-page"
+    class="view"
+  >
+    Journal
+  </div>
 </template>
 
 <script>
 export default {
-  name: "Journal",
+  name: 'Journal',
 };
 </script>
 

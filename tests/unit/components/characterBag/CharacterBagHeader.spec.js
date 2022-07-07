@@ -1,12 +1,12 @@
-import { shallowMount, createLocalVue } from "@vue/test-utils";
-import VueRouter from "vue-router";
-import Vuex from "vuex";
-import { cloneDeep } from "lodash";
+import { shallowMount, createLocalVue } from '@vue/test-utils';
+import VueRouter from 'vue-router';
+import Vuex from 'vuex';
+import { cloneDeep } from 'lodash';
 
-import CharacterBagHeader from "@/components/characterBag/CharacterBagHeader.vue";
-import characters from "@/store/characters/characters.store";
+import CharacterBagHeader from '@/components/characterBag/CharacterBagHeader.vue';
+import characters from '@/store/characters/characters.store';
 
-import CharacterCreation from "@/views/CharacterCreation.vue";
+import CharacterCreation from '@/views/CharacterCreation.vue';
 
 const localVue = createLocalVue();
 localVue.use(VueRouter);
@@ -15,14 +15,14 @@ localVue.use(Vuex);
 const router = new VueRouter({
   routes: [
     {
-      path: "/CharacterCreation",
-      name: "CharacterCreation",
+      path: '/CharacterCreation',
+      name: 'CharacterCreation',
       component: CharacterCreation,
     },
   ],
 });
 
-describe("Character Bag Header Component", () => {
+describe('Character Bag Header Component', () => {
   let wrapper;
   let store;
   let state;
@@ -51,69 +51,69 @@ describe("Character Bag Header Component", () => {
       router,
       store,
       propsData: {},
-      stubs: ["BagAddCharacterIcon", "DragAndDropIcon"],
+      stubs: ['BagAddCharacterIcon', 'DragAndDropIcon'],
     });
   });
 
-  it("Snapshot - Character Bag Header", () => {
+  it('Snapshot - Character Bag Header', () => {
     expect(wrapper).toMatchSnapshot();
   });
 
-  it("Snapshot - Dragging", async () => {
+  it('Snapshot - Dragging', async () => {
     state.dragging = true;
     state.characters.push({
-      id: "leonin",
-      name: "Ragnar the Wise",
-      color: "jasper",
-      class: "Barbarian",
-      race: "Leonin",
-      icon: "LeoninIcon",
+      id: 'leonin',
+      name: 'Ragnar the Wise',
+      color: 'jasper',
+      class: 'Barbarian',
+      race: 'Leonin',
+      icon: 'LeoninIcon',
     });
     state.characters.push({
-      id: "leonin",
-      name: "Ragnar the Wise",
-      color: "jasper",
-      class: "Barbarian",
-      race: "Leonin",
-      icon: "LeoninIcon",
+      id: 'leonin',
+      name: 'Ragnar the Wise',
+      color: 'jasper',
+      class: 'Barbarian',
+      race: 'Leonin',
+      icon: 'LeoninIcon',
     });
     await wrapper.vm.$nextTick();
     expect(wrapper).toMatchSnapshot();
   });
 
-  it("Add Button - Navigates to Character Creation", async () => {
-    wrapper.find("#add-character-button").trigger("click");
+  it('Add Button - Navigates to Character Creation', async () => {
+    wrapper.find('#add-character-button').trigger('click');
     await wrapper.vm.$nextTick();
 
-    expect(router.history.current.name).toBe("CharacterCreation");
+    expect(router.history.current.name).toBe('CharacterCreation');
   });
 
-  it("Dragging - Toggles Dragging", async () => {
+  it('Dragging - Toggles Dragging', async () => {
     state.characters.push({
-      id: "leonin",
-      name: "Ragnar the Wise",
-      color: "jasper",
-      class: "Barbarian",
-      race: "Leonin",
-      icon: "LeoninIcon",
+      id: 'leonin',
+      name: 'Ragnar the Wise',
+      color: 'jasper',
+      class: 'Barbarian',
+      race: 'Leonin',
+      icon: 'LeoninIcon',
     });
     state.characters.push({
-      id: "leonin",
-      name: "Ragnar the Wise",
-      color: "jasper",
-      class: "Barbarian",
-      race: "Leonin",
-      icon: "LeoninIcon",
+      id: 'leonin',
+      name: 'Ragnar the Wise',
+      color: 'jasper',
+      class: 'Barbarian',
+      race: 'Leonin',
+      icon: 'LeoninIcon',
     });
     await wrapper.vm.$nextTick();
 
     expect(state.dragging).toBe(false);
 
-    wrapper.find("#drag-and-drop-button").trigger("click");
+    wrapper.find('#drag-and-drop-button').trigger('click');
     await wrapper.vm.$nextTick();
     expect(state.dragging).toBe(true);
 
-    wrapper.find("#drag-and-drop-button").trigger("click");
+    wrapper.find('#drag-and-drop-button').trigger('click');
     await wrapper.vm.$nextTick();
     expect(state.dragging).toBe(false);
   });

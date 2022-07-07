@@ -41,7 +41,7 @@
 
 <script>
 export default {
-  name: "Wisdom",
+  name: 'Wisdom',
 };
 </script>
 

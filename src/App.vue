@@ -70,6 +70,8 @@ export default {
 };
 </script>
 
+<!-- The trianglify background won't work if this is scoped -->
+<!-- eslint-disable-next-line vue-scoped-css/enforce-style-type -->
 <style lang="scss">
 #app {
   font-family: Avenir, Helvetica, Arial, sans-serif;

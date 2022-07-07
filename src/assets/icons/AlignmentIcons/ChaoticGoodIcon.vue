@@ -100,7 +100,7 @@
 
 <script>
 export default {
-  name: "ChaoticGood",
+  name: 'ChaoticGood',
 };
 </script>
 

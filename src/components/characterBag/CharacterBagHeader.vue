@@ -1,8 +1,14 @@
 <template>
   <div id="character-bag-header">
-    <div id="character-bag-left-area" class="header-section" />
+    <div
+      id="character-bag-left-area"
+      class="header-section"
+    />
 
-    <div id="character-bag-center-area" class="header-section">
+    <div
+      id="character-bag-center-area"
+      class="header-section"
+    >
       <button
         v-if="!dragging"
         id="add-character-button"
@@ -12,12 +18,18 @@
         <BagAddCharacterIcon id="add-character-icon-button" />
       </button>
 
-      <h1 v-else id="reordering-header">
-        {{ $t("character_bag.reordering") }}
+      <h1
+        v-else
+        id="reordering-header"
+      >
+        {{ $t('character_bag.reordering') }}
       </h1>
     </div>
 
-    <div id="character-bag-right-area" class="header-section">
+    <div
+      id="character-bag-right-area"
+      class="header-section"
+    >
       <button
         v-if="characters.length > 1"
         id="drag-and-drop-button"
@@ -33,18 +45,17 @@
 </template>
 
 <script>
-import { mapGetters, mapMutations } from "vuex";
+import { mapGetters, mapMutations } from 'vuex';
 
 export default {
-  name: "CharacterBagHeader",
+  name: 'CharacterBagHeader',
   computed: {
-    ...mapGetters("characters", ["characters", "dragging"]),
+    ...mapGetters('characters', ['characters', 'dragging']),
   },
   methods: {
-    ...mapMutations("characters", ["setDragging"]),
+    ...mapMutations('characters', ['setDragging']),
     routeTo(routeName) {
-      if (this.$route.name !== routeName)
-        this.$router.push({ name: routeName });
+      if (this.$route.name !== routeName) this.$router.push({ name: routeName });
       else window.location.reload();
     },
   },

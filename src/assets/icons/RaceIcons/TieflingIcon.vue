@@ -178,7 +178,7 @@
 
 <script>
 export default {
-  name: "Tiefling",
+  name: 'Tiefling',
 };
 </script>
 

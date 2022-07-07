@@ -25,15 +25,6 @@ describe("Racial Traits Component", () => {
     expect(wrapper).toMatchSnapshot();
   });
 
-  it("Snapshot - Custom Race", async () => {
-    wrapper.setProps({
-      racialData: racesJSON.find((race) => race.id === "custom"),
-    });
-    await wrapper.vm.$nextTick();
-
-    expect(wrapper).toMatchSnapshot();
-  });
-
   it("Snapshot - Aarakocra", async () => {
     wrapper.setProps({
       racialData: racesJSON.find((race) => race.id === "aarakocra"),

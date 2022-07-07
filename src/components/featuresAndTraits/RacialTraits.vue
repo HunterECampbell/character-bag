@@ -1,43 +1,102 @@
 <template>
-  <section class="racial-traits-area" v-if="racialData.racialTraits">
+  <section
+    v-if="racialData.racialTraits"
+    class="racial-traits-area"
+  >
+    <div
+      v-if="racialData.description"
+      class="racial-description-area"
+    >
+      <p
+        v-for="(descriptionValue, descriptionIndex) in racialData.description"
+        :key="`description-value-${descriptionIndex}`"
+        class="racial-description"
+      >
+        {{ descriptionValue }}
+      </p>
+
+      <ul
+        v-if="racialData.descriptionList"
+        class="racial-description-list"
+      >
+        <li
+          v-for="(descriptionListValue, index) in racialData.descriptionList"
+          :key="`description-list-value-${index}`"
+          class="racial-description-list-value"
+          :class="{
+            'racial-description-list-empty-value': !descriptionListValue,
+          }"
+        >
+          {{ !descriptionListValue.values ? descriptionListValue : "" }}
+          <span v-if="descriptionListValue.values">
+            <b v-if="descriptionListValue.bold">{{ value.bold }}</b>
+            <span
+              v-for="(item, valueIndex) in value.values"
+              :key="`sub-value-${valueIndex}`"
+            >
+              <span>{{ item }}</span>
+            </span>
+          </span>
+        </li>
+      </ul>
+
+      <p
+        v-for="(descriptionAfterValue, index) in racialData.descriptionAfter"
+        :key="`description-value-after-${index}`"
+        class="racial-description"
+      >
+        {{ descriptionAfterValue }}
+      </p>
+    </div>
+
     <div class="racial-trait card">
-      <p class="racial-trait-title">{{ $t("general_labels.size") }}</p>
+      <p class="racial-trait-title">
+        {{ $t("general_labels.size") }}
+      </p>
       <p class="racial-trait-value-number-string">
         {{ racialData.racialTraits.size }}
       </p>
     </div>
 
     <div
-      class="racial-trait card"
       v-for="(stat, index) in stats"
       :key="`stats-${index}`"
+      class="racial-trait card"
     >
-      <p class="racial-trait-title">{{ $t(`stats.${stat[0]}`) }}</p>
+      <p class="racial-trait-title">
+        {{ $t(`stats.${stat[0]}`) }}
+      </p>
       <p class="racial-trait-value-number">
         {{ stat[1] > 0 ? "+" : "" }}{{ stat[1] }}
       </p>
     </div>
 
     <div
-      class="racial-trait card"
       v-for="(skill, index) in skills"
       :key="`skills-${index}`"
+      class="racial-trait card"
     >
-      <p class="racial-trait-title">{{ $t(`skills.${skill[0]}`) }}</p>
-      <p class="racial-trait-value-number">+{{ skill[1] }}</p>
+      <p class="racial-trait-title">
+        {{ $t(`skills.${skill[0]}`) }}
+      </p>
+      <p class="racial-trait-value-number">
+        +{{ skill[1] }}
+      </p>
     </div>
 
     <div class="racial-trait card">
-      <p class="racial-trait-title">{{ $t("general_labels.speed") }}</p>
+      <p class="racial-trait-title">
+        {{ $t("general_labels.speed") }}
+      </p>
       <p class="racial-trait-value-number-string">
         {{ racialData.racialTraits.speed }}
       </p>
     </div>
 
     <div
-      class="racial-trait card"
       v-for="(item, index) in generalTraits"
       :key="`general-items-${index}`"
+      class="racial-trait card"
     >
       <p class="racial-trait-title">
         {{ item[1].title }}
@@ -51,7 +110,9 @@
     </div>
 
     <div class="racial-trait card">
-      <p class="racial-trait-title">{{ $t("general_labels.proficiencies") }}</p>
+      <p class="racial-trait-title">
+        {{ $t("general_labels.proficiencies") }}
+      </p>
       <div v-if="proficiencies.length > 0">
         <li
           v-for="(proficiency, index) in proficiencies"
@@ -61,13 +122,18 @@
           {{ proficiency }}
         </li>
       </div>
-      <li v-else class="racial-trait-value-list">
+      <li
+        v-else
+        class="racial-trait-value-list"
+      >
         {{ $t("general_labels.na") }}
       </li>
     </div>
 
     <div class="racial-trait card">
-      <p class="racial-trait-title">{{ $t("general_labels.advantages") }}</p>
+      <p class="racial-trait-title">
+        {{ $t("general_labels.advantages") }}
+      </p>
       <div v-if="advantages.length > 0">
         <li
           v-for="(advantage, index) in advantages"
@@ -77,7 +143,10 @@
           {{ advantage }}
         </li>
       </div>
-      <li v-else class="racial-trait-value-list">
+      <li
+        v-else
+        class="racial-trait-value-list"
+      >
         {{ $t("general_labels.na") }}
       </li>
     </div>
@@ -95,13 +164,18 @@
           {{ disadvantage }}
         </li>
       </div>
-      <li v-else class="racial-trait-value-list">
+      <li
+        v-else
+        class="racial-trait-value-list"
+      >
         {{ $t("general_labels.na") }}
       </li>
     </div>
 
     <div class="racial-trait card">
-      <p class="racial-trait-title">{{ $t("general_labels.resistances") }}</p>
+      <p class="racial-trait-title">
+        {{ $t("general_labels.resistances") }}
+      </p>
       <div v-if="resistances.length > 0">
         <li
           v-for="(resistance, index) in resistances"
@@ -111,13 +185,21 @@
           {{ resistance }}
         </li>
       </div>
-      <li v-else class="racial-trait-value-list">
+      <li
+        v-else
+        class="racial-trait-value-list"
+      >
         {{ $t("general_labels.na") }}
       </li>
     </div>
 
-    <div class="racial-trait card" v-if="languages.length > 0">
-      <p class="racial-trait-title">{{ $t("general_labels.languages") }}</p>
+    <div
+      v-if="languages.length > 0"
+      class="racial-trait card"
+    >
+      <p class="racial-trait-title">
+        {{ $t("general_labels.languages") }}
+      </p>
       <li
         v-for="(language, index) in languages"
         :key="`language-${index}`"
@@ -127,8 +209,13 @@
       </li>
     </div>
 
-    <div class="racial-trait card" v-if="spells.length > 0">
-      <p class="racial-trait-title">{{ $t("general_labels.spells") }}</p>
+    <div
+      v-if="spells.length > 0"
+      class="racial-trait card"
+    >
+      <p class="racial-trait-title">
+        {{ $t("general_labels.spells") }}
+      </p>
       <li
         v-for="(spell, index) in spells"
         :key="`spell-${index}`"
@@ -194,6 +281,37 @@ export default {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
+
+  .racial-description-area {
+    height: 250px;
+    background: var(--primary-color);
+    border: solid 3px var(--primary-text-color);
+    border-radius: 8px;
+    margin: 16px 32px;
+    padding: 0 16px;
+    width: inherit;
+    overflow: auto;
+
+    .racial-description {
+      font-size: 20px;
+      color: var(--primary-text-color);
+      white-space: pre-line;
+    }
+
+    .racial-description-list {
+      font-size: 20px;
+      color: var(--primary-text-color);
+      margin-top: -12px;
+
+      .racial-description-list-value {
+        margin-bottom: 8px;
+        clear: both;
+      }
+    }
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(white, 0.7);
+  }
 
   .racial-trait {
     display: flex;

@@ -79,6 +79,6 @@
 
 <script>
 export default {
-  name: "LawfulNeutral",
+  name: 'LawfulNeutral',
 };
 </script>

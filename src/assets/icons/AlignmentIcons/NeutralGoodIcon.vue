@@ -27,6 +27,6 @@
 
 <script>
 export default {
-  name: "NeutralGood",
+  name: 'NeutralGood',
 };
 </script>

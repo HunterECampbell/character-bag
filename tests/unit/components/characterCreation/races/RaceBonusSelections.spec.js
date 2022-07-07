@@ -1,15 +1,15 @@
 import { shallowMount, createLocalVue } from "@vue/test-utils";
 
-import BonusSelections from "@/components/general/BonusSelections.vue";
+import RaceBonusSelections from "@/components/featuresAndTraits/RaceBonusSelections.vue";
 import racesJSON from "@/dataJSON/racesJSON";
 
 const localVue = createLocalVue();
 
-describe("Bonus Selections Component", () => {
+describe("Race Bonus Selections Component", () => {
   let wrapper;
 
   beforeEach(() => {
-    wrapper = shallowMount(BonusSelections, {
+    wrapper = shallowMount(RaceBonusSelections, {
       mocks: {
         $t: (msg) => msg,
       },
@@ -22,15 +22,6 @@ describe("Bonus Selections Component", () => {
   });
 
   it("Snapshot - Default", () => {
-    expect(wrapper).toMatchSnapshot();
-  });
-
-  it("Snapshot - Custom Race", async () => {
-    wrapper.setProps({
-      racialData: racesJSON.find((race) => race.id === "custom"),
-    });
-    await wrapper.vm.$nextTick();
-
     expect(wrapper).toMatchSnapshot();
   });
 
@@ -304,108 +295,7 @@ describe("Bonus Selections Component", () => {
     expect(wrapper).toMatchSnapshot();
   });
 
-  it("Custom - Bonus Validation", async () => {
-    wrapper.setProps({
-      racialData: racesJSON.find((race) => race.id === "custom"),
-    });
-    await wrapper.vm.$nextTick();
-    wrapper.vm.checkIsValid();
-    await wrapper.vm.$nextTick();
-
-    expect(wrapper.vm.racialData.name).toBe("");
-    expect(wrapper.vm.sizes.amount).toBeGreaterThan(0);
-    expect(wrapper.vm.speeds.amount).toBeGreaterThan(0);
-    expect(
-      wrapper.emitted("allBonusesSelected")[
-        wrapper.emitted("allBonusesSelected").length - 1
-      ]
-    ).toEqual([false]);
-
-    wrapper.vm.racialData.name = "Test";
-    wrapper.vm.checkIsValid();
-    await wrapper.vm.$nextTick();
-
-    expect(wrapper.vm.racialData.name).toBe("Test");
-    expect(wrapper.vm.sizes.amount).toBeGreaterThan(0);
-    expect(wrapper.vm.speeds.amount).toBeGreaterThan(0);
-    expect(
-      wrapper.emitted("allBonusesSelected")[
-        wrapper.emitted("allBonusesSelected").length - 1
-      ]
-    ).toEqual([false]);
-
-    wrapper.vm.racialData.name = "Test";
-    wrapper.vm.sizes.amount = 0;
-    wrapper.vm.checkIsValid();
-    await wrapper.vm.$nextTick();
-
-    expect(wrapper.vm.racialData.name).toBe("Test");
-    expect(wrapper.vm.sizes.amount).toBe(0);
-    expect(wrapper.vm.speeds.amount).toBeGreaterThan(0);
-    expect(
-      wrapper.emitted("allBonusesSelected")[
-        wrapper.emitted("allBonusesSelected").length - 1
-      ]
-    ).toEqual([false]);
-
-    wrapper.vm.racialData.name = "Test";
-    wrapper.vm.sizes.amount = 0;
-    wrapper.vm.speeds.amount = 0;
-    wrapper.vm.checkIsValid();
-    await wrapper.vm.$nextTick();
-
-    expect(wrapper.vm.racialData.name).toBe("Test");
-    expect(wrapper.vm.sizes.amount).toBe(0);
-    expect(wrapper.vm.speeds.amount).toBe(0);
-    expect(
-      wrapper.emitted("allBonusesSelected")[
-        wrapper.emitted("allBonusesSelected").length - 1
-      ]
-    ).toEqual([true]);
-  });
-
-  it("Custom - Disable Bonus Buttons", async () => {
-    wrapper.setProps({
-      racialData: {
-        id: "custom",
-        name: "",
-        bonuses: {
-          sizes: {
-            choices: [1, 2],
-            amount: 1,
-            selected: [],
-          },
-          speeds: {
-            choices: [1, 2],
-            amount: 1,
-            selected: [],
-          },
-        },
-      },
-    });
-    await wrapper.vm.$nextTick();
-    wrapper.vm.checkIsValid();
-    await wrapper.vm.$nextTick();
-
-    expect(wrapper.find("#size-bonus-0").attributes("disabled")).toBeFalsy();
-    expect(wrapper.find("#size-bonus-1").attributes("disabled")).toBeFalsy();
-    expect(wrapper.find("#speed-bonus-0").attributes("disabled")).toBeFalsy();
-    expect(wrapper.find("#speed-bonus-1").attributes("disabled")).toBeFalsy();
-
-    wrapper.find("#size-bonus-0").trigger("click");
-    await wrapper.vm.$nextTick();
-    wrapper.find("#speed-bonus-0").trigger("click");
-    await wrapper.vm.$nextTick();
-    wrapper.vm.checkIsValid();
-    await wrapper.vm.$nextTick();
-
-    expect(wrapper.find("#size-bonus-0").attributes("disabled")).toBeFalsy();
-    expect(wrapper.find("#size-bonus-1").attributes("disabled")).toBeTruthy();
-    expect(wrapper.find("#speed-bonus-0").attributes("disabled")).toBeFalsy();
-    expect(wrapper.find("#speed-bonus-1").attributes("disabled")).toBeTruthy();
-  });
-
-  it("Non-Custom Races - Bonus Validation", async () => {
+  it("Races - Bonus Validation", async () => {
     wrapper.setProps({
       racialData: {
         bonuses: {
@@ -627,7 +517,7 @@ describe("Bonus Selections Component", () => {
     ).toEqual([true]);
   });
 
-  it("Non-Custom Races - Disable Bonus Buttons", async () => {
+  it("Races - Disable Bonus Buttons", async () => {
     wrapper.setProps({
       racialData: {
         id: "test",

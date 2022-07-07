@@ -67,6 +67,6 @@
 
 <script>
 export default {
-  name: "Strength",
+  name: 'Strength',
 };
 </script>

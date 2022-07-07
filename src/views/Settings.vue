@@ -1,9 +1,18 @@
 <template>
-  <div id="settings-page" class="view">
-    <div id="settings-area" class="card">
+  <div
+    id="settings-page"
+    class="view"
+  >
+    <div
+      id="settings-area"
+      class="card"
+    >
       <section id="color-picker-area">
-        <h1 class="card-header" id="color-picker-header">
-          {{ $t("settings.headers.color_picker") }}
+        <h1
+          id="color-picker-header"
+          class="card-header"
+        >
+          {{ $t('settings.headers.color_picker') }}
         </h1>
         <ColorPicker id="settings-color-picker" />
       </section>
@@ -12,10 +21,10 @@
 </template>
 
 <script>
-import ColorPicker from "@/components/general/ColorPicker.vue";
+import ColorPicker from '@/components/general/ColorPicker.vue';
 
 export default {
-  name: "Settings",
+  name: 'Settings',
   components: {
     ColorPicker,
   },

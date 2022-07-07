@@ -158,7 +158,7 @@
 
 <script>
 export default {
-  name: "Centaur",
+  name: 'Centaur',
 };
 </script>
 
