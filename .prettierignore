@@ -1,0 +1,7 @@
+node_modules
+dist/*
+config/*
+.github/*
+.vscode/*
+public/*
+package.json

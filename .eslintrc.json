@@ -12,11 +12,19 @@
   ],
   "rules": {
     "vue/attribute-hyphenation": "off",
-    "vue-scoped-css/enforce-style-type": "warn"
-  },
-  "globals": {
-    "APP_NAME": "readonly",
-    "cy": true
+    "vue-scoped-css/enforce-style-type": "warn",
+    "vue/max-attributes-per-line": [
+      "warn",
+      {
+        "singleline": {
+          "max": 7
+        },
+        "multiline": {
+          "max": 1
+        }
+      }
+    ],
+    "vue/html-indent": "off"
   },
   "settings": {
     "import/resolver": {

@@ -1,12 +1,6 @@
 <template>
-  <div
-    id="character-creation-page"
-    class="view"
-  >
-    <div
-      v-if="screenSize > 450"
-      id="character-creation-header"
-    >
+  <div id="character-creation-page" class="view">
+    <div v-if="screenSize > 450" id="character-creation-header">
       <section id="tabs-area">
         <button
           id="races-section-button"
@@ -19,10 +13,7 @@
           {{ $t('character_creation.buttons.races') }}
         </button>
 
-        <mdicon
-          class="next-icon"
-          name="chevron-right"
-        />
+        <mdicon class="next-icon" name="chevron-right" />
 
         <button
           id="classes-section-button"
@@ -35,10 +26,7 @@
           {{ $t('character_creation.buttons.classes') }}
         </button>
 
-        <mdicon
-          class="next-icon"
-          name="chevron-right"
-        />
+        <mdicon class="next-icon" name="chevron-right" />
 
         <button
           id="abilities-section-button"
@@ -51,10 +39,7 @@
           {{ $t('character_creation.buttons.abilities') }}
         </button>
 
-        <mdicon
-          class="next-icon"
-          name="chevron-right"
-        />
+        <mdicon class="next-icon" name="chevron-right" />
 
         <button
           id="description-section-button"
@@ -67,10 +52,7 @@
           {{ $t('character_creation.buttons.description') }}
         </button>
 
-        <mdicon
-          class="next-icon"
-          name="chevron-right"
-        />
+        <mdicon class="next-icon" name="chevron-right" />
 
         <button
           id="spells-section-button"
@@ -83,10 +65,7 @@
           {{ $t('character_creation.buttons.spells') }}
         </button>
 
-        <mdicon
-          class="next-icon"
-          name="chevron-right"
-        />
+        <mdicon class="next-icon" name="chevron-right" />
 
         <button
           id="equipment-section-button"
@@ -99,10 +78,7 @@
           {{ $t('character_creation.buttons.equipment') }}
         </button>
 
-        <mdicon
-          class="next-icon"
-          name="chevron-right"
-        />
+        <mdicon class="next-icon" name="chevron-right" />
 
         <button
           id="gold-section-button"
@@ -115,10 +91,7 @@
           {{ $t('character_creation.buttons.gold') }}
         </button>
 
-        <mdicon
-          class="next-icon"
-          name="chevron-right"
-        />
+        <mdicon class="next-icon" name="chevron-right" />
 
         <button
           id="themes-section-button"
@@ -148,30 +121,12 @@
           key="1"
           @updateClass="classesAreValid = $event"
         />
-        <CharacterCreationAbilities
-          v-show="currentTabIndex === 2"
-          key="2"
-        />
-        <CharacterCreationDescription
-          v-show="currentTabIndex === 3"
-          key="3"
-        />
-        <CharacterCreationSpells
-          v-show="currentTabIndex === 4"
-          key="4"
-        />
-        <CharacterCreationEquipment
-          v-show="currentTabIndex === 5"
-          key="5"
-        />
-        <CharacterCreationGold
-          v-show="currentTabIndex === 6"
-          key="6"
-        />
-        <CharacterCreationThemes
-          v-show="currentTabIndex === 7"
-          key="7"
-        />
+        <CharacterCreationAbilities v-show="currentTabIndex === 2" key="2" />
+        <CharacterCreationDescription v-show="currentTabIndex === 3" key="3" />
+        <CharacterCreationSpells v-show="currentTabIndex === 4" key="4" />
+        <CharacterCreationEquipment v-show="currentTabIndex === 5" key="5" />
+        <CharacterCreationGold v-show="currentTabIndex === 6" key="6" />
+        <CharacterCreationThemes v-show="currentTabIndex === 7" key="7" />
       </transition-group>
     </div>
 
@@ -452,13 +407,13 @@
           :title="$t('character_creation.buttons.titles.finish')"
           :disabled="
             !racesAreValid ||
-              !classesAreValid ||
-              !abilitiesAreValid ||
-              !descriptionIsValid ||
-              !spellsAreValid ||
-              !equipmentIsValid ||
-              !goldIsValid ||
-              !themesAreValid
+            !classesAreValid ||
+            !abilitiesAreValid ||
+            !descriptionIsValid ||
+            !spellsAreValid ||
+            !equipmentIsValid ||
+            !goldIsValid ||
+            !themesAreValid
           "
           @click="createCharacter"
         >
