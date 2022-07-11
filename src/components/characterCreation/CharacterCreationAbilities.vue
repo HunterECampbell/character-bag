@@ -96,21 +96,44 @@ export default {
       return {
         charisma:
           (this.selectedRace?.racialTraits?.stats?.charisma || 0) +
+          (this.selectedClass?.classFeatures?.savingThrows?.includes(
+            `${this.$t('stats.charisma')}`,
+          ) || 0) +
           (parseInt(this.abilities.charisma) || 0),
+
         constitution:
           (this.selectedRace?.racialTraits?.stats?.constitution || 0) +
+          (this.selectedClass?.classFeatures?.savingThrows?.includes(
+            `${this.$t('stats.constitution')}`,
+          ) || 0) +
           (parseInt(this.abilities.constitution) || 0),
+
         dexterity:
           (this.selectedRace?.racialTraits?.stats?.dexterity || 0) +
+          (this.selectedClass?.classFeatures?.savingThrows?.includes(
+            `${this.$t('stats.dexterity')}`,
+          ) || 0) +
           (parseInt(this.abilities.dexterity) || 0),
+
         intelligence:
           (this.selectedRace?.racialTraits?.stats?.intelligence || 0) +
+          (this.selectedClass?.classFeatures?.savingThrows?.includes(
+            `${this.$t('stats.intelligence')}`,
+          ) || 0) +
           (parseInt(this.abilities.intelligence) || 0),
+
         strength:
           (this.selectedRace?.racialTraits?.stats?.strength || 0) +
+          (this.selectedClass?.classFeatures?.savingThrows?.includes(
+            `${this.$t('stats.strength')}`,
+          ) || 0) +
           (parseInt(this.abilities.strength) || 0),
+
         wisdom:
           (this.selectedRace?.racialTraits?.stats?.wisdom || 0) +
+          (this.selectedClass?.classFeatures?.savingThrows?.includes(
+            `${this.$t('stats.wisdom')}`,
+          ) || 0) +
           (parseInt(this.abilities.wisdom) || 0),
       };
     },
