@@ -2133,6 +2133,18 @@
           }
         }
       }
+    },
+    "abilities": {
+      "header": "Set Ability Scores",
+      "subheader_1": "Roll 4d6 and add the 3 highest rolls.",
+      "subheader_2": "Repeat 5 times until you have a total of 6 numbers.",
+      "subheader_3": "Assign all 6 numbers to 1 Ability each.",
+      "buttons": {
+        "generate": "Auto Generate Numbers",
+        "titles": {
+          "generate": "Auto Generate Numbers Button"
+        }
+      }
     }
   },
 
