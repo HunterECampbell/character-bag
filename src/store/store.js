@@ -1,6 +1,7 @@
 import Vue from 'vue';
 import Vuex from 'vuex';
 
+import characterCreation from '@/store/characterCreation/characterCreation.store';
 import characters from '@/store/characters/characters.store';
 import general from '@/store/general/general.store';
 import spells from '@/store/spells/spells.store';
@@ -11,6 +12,7 @@ Vue.use(Vuex);
 /* eslint-disable no-new */
 const store = new Vuex.Store({
   modules: {
+    characterCreation,
     characters,
     general,
     spells,
