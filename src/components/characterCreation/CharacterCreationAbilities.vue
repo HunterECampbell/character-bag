@@ -48,7 +48,17 @@
             </p>
             <p class="ability-subheader">
               ({{ $t('stats.abbreviated.strength') }})
-              <span class="proficient-ability"> - ({{ $t('general_labels.proficient') }})</span>
+              <span
+                v-if="
+                  selectedClass &&
+                  selectedClass.classFeatures &&
+                  selectedClass.classFeatures.savingThrows &&
+                  selectedClass.classFeatures.savingThrows.includes(`${this.$t('stats.strength')}`)
+                "
+                class="proficient-ability"
+              >
+                - ({{ $t('general_labels.proficient') }})
+              </span>
             </p>
           </div>
           <div class="ability-body-area">
