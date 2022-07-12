@@ -219,8 +219,13 @@ export default {
     overflow: auto;
     height: 100%;
 
-    .card-subheader {
-      margin: 0;
+    #subheader-area {
+      margin-top: -16px;
+
+      .card-subheader {
+        font-size: 24px;
+        margin: 0;
+      }
     }
 
     #auto-generate-button-area {
