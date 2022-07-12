@@ -2,6 +2,15 @@ import i18n from '@/i18n';
 
 i18n.silentTranslationWarn = true;
 
+const STATS = {
+  charisma: 'charisma',
+  constitution: 'constitution',
+  dexterity: 'dexterity',
+  intelligence: 'intelligence',
+  strength: 'strength',
+  wisdom: 'wisdom',
+};
+
 // TODO:
 // ! Updated attacks that use "stats.abbreviated" (Import from class/stats?)  Have it say something like: "stats.abbreviated" || importedValue
 // ! Remember to use doubleProficiencies
@@ -229,7 +238,7 @@ const classes = [
           'general_labels.per_level',
         )}`,
       },
-      savingThrows: [i18n.t('stats.constitution'), i18n.t('stats.strength')],
+      savingThrows: [STATS.constitution, STATS.strength],
       armor: [
         i18n.t('proficiencies.light_armor'),
         i18n.t('proficiencies.medium_armor'),
@@ -571,7 +580,7 @@ const classes = [
           'general_labels.per_level',
         )}`,
       },
-      savingThrows: [i18n.t('stats.charisma'), i18n.t('stats.dexterity')],
+      savingThrows: [STATS.charisma, STATS.dexterity],
       armor: [i18n.t('proficiencies.light_armor')],
       weapons: [
         'simple_weapons',
@@ -1293,7 +1302,7 @@ const classes = [
           'general_labels.per_level',
         )}`,
       },
-      savingThrows: [i18n.t('stats.charisma'), i18n.t('stats.wisdom')],
+      savingThrows: [STATS.charisma, STATS.wisdom],
       armor: [
         i18n.t('proficiencies.light_armor'),
         i18n.t('proficiencies.medium_armor'),
@@ -1840,7 +1849,7 @@ const classes = [
           'general_labels.per_level',
         )}`,
       },
-      savingThrows: [i18n.t('stats.intelligence'), i18n.t('stats.wisdom')],
+      savingThrows: [STATS.intelligence, STATS.wisdom],
       armor: [
         i18n.t('proficiencies.nonmetal_light_armor'),
         i18n.t('proficiencies.nonmetal_medium_armor'),
@@ -2424,7 +2433,7 @@ const classes = [
           'general_labels.per_level',
         )}`,
       },
-      savingThrows: [i18n.t('stats.constitution'), i18n.t('stats.strength')],
+      savingThrows: [STATS.constitution, STATS.strength],
       armor: [
         i18n.t('proficiencies.light_armor'),
         i18n.t('proficiencies.medium_armor'),
@@ -2712,7 +2721,7 @@ const classes = [
           'general_labels.per_level',
         )}`,
       },
-      savingThrows: [i18n.t('stats.dexterity'), i18n.t('stats.strength')],
+      savingThrows: [STATS.dexterity, STATS.strength],
       weapons: [i18n.t('proficiencies.shortswords'), 'simple_weapons'],
       equipment: [`10 ${i18n.t('proficiencies.darts')}`],
       levels: {
@@ -3100,7 +3109,7 @@ const classes = [
           'general_labels.per_level',
         )}`,
       },
-      savingThrows: [i18n.t('stats.charisma'), i18n.t('stats.wisdom')],
+      savingThrows: [STATS.charisma, STATS.wisdom],
       armor: [
         i18n.t('proficiencies.light_armor'),
         i18n.t('proficiencies.medium_armor'),
@@ -3600,7 +3609,7 @@ const classes = [
           'general_labels.per_level',
         )}`,
       },
-      savingThrows: [i18n.t('stats.dexterity'), i18n.t('stats.strength')],
+      savingThrows: [STATS.dexterity, STATS.strength],
       armor: [
         i18n.t('proficiencies.light_armor'),
         i18n.t('proficiencies.medium_armor'),
@@ -4152,7 +4161,7 @@ const classes = [
           'general_labels.per_level',
         )}`,
       },
-      savingThrows: [i18n.t('stats.dexterity'), i18n.t('stats.intelligence')],
+      savingThrows: [STATS.dexterity, STATS.intelligence],
       armor: [i18n.t('proficiencies.light_armor')],
       weapons: [
         'simple_weapons',
@@ -4500,7 +4509,7 @@ const classes = [
           'general_labels.per_level',
         )}`,
       },
-      savingThrows: [i18n.t('stats.charisma'), i18n.t('stats.constitution')],
+      savingThrows: [STATS.charisma, STATS.constitution],
       weapons: [
         i18n.t('proficiencies.daggers'),
         i18n.t('proficiencies.darts'),
@@ -5262,7 +5271,7 @@ const classes = [
           'general_labels.per_level',
         )}`,
       },
-      savingThrows: [i18n.t('stats.charisma'), i18n.t('stats.wisdom')],
+      savingThrows: [STATS.charisma, STATS.wisdom],
       weapons: ['simple_weapons'],
       armor: [i18n.t('proficiencies.light_armor')],
       equipment: [`2 ${i18n.t('proficiencies.daggers')}`, i18n.t('armors.leather')],
@@ -5813,7 +5822,7 @@ const classes = [
           'general_labels.per_level',
         )}`,
       },
-      savingThrows: [i18n.t('stats.intelligence'), i18n.t('stats.wisdom')],
+      savingThrows: [STATS.intelligence, STATS.wisdom],
       weapons: [
         i18n.t('proficiencies.daggers'),
         i18n.t('proficiencies.darts'),

@@ -1,12 +1,6 @@
 <template>
-  <section
-    v-if="classData.id !== 'custom'"
-    class="class-features-area"
-  >
-    <div
-      v-if="classData.description"
-      class="class-description-area"
-    >
+  <section v-if="classData.id !== 'custom'" class="class-features-area">
+    <div v-if="classData.description" class="class-description-area">
       <p
         v-for="(value, descriptionIndex) in classData.description"
         :key="`description-value-${descriptionIndex}`"
@@ -15,23 +9,17 @@
         {{ value }}
       </p>
 
-      <ul
-        v-if="classData.descriptionList"
-        class="class-description-list"
-      >
+      <ul v-if="classData.descriptionList" class="class-description-list">
         <li
           v-for="(value, descriptionListIndex) in classData.descriptionList"
           :key="`description-list-value-${descriptionListIndex}`"
           class="class-description-list-value"
           :class="{ 'class-description-list-empty-value': !value }"
         >
-          {{ !value.values ? value : "" }}
+          {{ !value.values ? value : '' }}
           <span v-if="value.values">
             <b v-if="value.bold">{{ value.bold }}</b>
-            <span
-              v-for="(item, valueIndex) in value.values"
-              :key="`sub-value-${valueIndex}`"
-            >
+            <span v-for="(item, valueIndex) in value.values" :key="`sub-value-${valueIndex}`">
               <span>{{ item }}</span>
             </span>
           </span>
@@ -47,31 +35,27 @@
       </p>
     </div>
 
-    <div
-      id="hp-area"
-      class="feature-section"
-    >
+    <div id="hp-area" class="feature-section">
       <h2 class="card-subheader">
-        {{ $t("character_creation.classes.subtitles.hit_points") }}
+        {{ $t('character_creation.classes.subtitles.hit_points') }}
       </h2>
 
       <section class="class-features-subarea">
         <div
           v-if="
             classData.classFeatures &&
-              classData.classFeatures.hitDice &&
-              classData.classFeatures.hitDice.description
+            classData.classFeatures.hitDice &&
+            classData.classFeatures.hitDice.description
           "
           class="class-feature card"
         >
           <p class="class-feature-title">
-            {{ $t("general_labels.hit_dice") }}
+            {{ $t('general_labels.hit_dice') }}
           </p>
           <p
             class="class-feature-value-number-string"
             :class="{
-              'class-feature-description':
-                classData.classFeatures.hitDice.description,
+              'class-feature-description': classData.classFeatures.hitDice.description,
             }"
           >
             {{ classData.classFeatures.hitDice.description }}
@@ -81,13 +65,13 @@
         <div
           v-if="
             classData.classFeatures &&
-              classData.classFeatures.hitPointsAtFirstLevel &&
-              classData.classFeatures.hitPointsAtFirstLevel.description
+            classData.classFeatures.hitPointsAtFirstLevel &&
+            classData.classFeatures.hitPointsAtFirstLevel.description
           "
           class="class-feature card"
         >
           <p class="class-feature-title">
-            {{ $t("general_labels.hp_at_first_level") }}
+            {{ $t('general_labels.hp_at_first_level') }}
           </p>
           <p
             class="class-feature-value-number-string"
@@ -103,13 +87,13 @@
         <div
           v-if="
             classData.classFeatures &&
-              classData.classFeatures.hitPointsAtHigherLevels &&
-              classData.classFeatures.hitPointsAtHigherLevels.description
+            classData.classFeatures.hitPointsAtHigherLevels &&
+            classData.classFeatures.hitPointsAtHigherLevels.description
           "
           class="class-feature card"
         >
           <p class="class-feature-title">
-            {{ $t("general_labels.hp_at_higher_levels") }}
+            {{ $t('general_labels.hp_at_higher_levels') }}
           </p>
           <p
             class="class-feature-value-number-string"
@@ -124,13 +108,9 @@
       </section>
     </div>
 
-    <div
-      v-if="languages.length > 0"
-      id="languages-area"
-      class="feature-section"
-    >
+    <div v-if="languages.length > 0" id="languages-area" class="feature-section">
       <h2 class="card-subheader">
-        {{ $t("character_creation.classes.subtitles.languages") }}
+        {{ $t('character_creation.classes.subtitles.languages') }}
       </h2>
 
       <section class="class-features-subarea">
@@ -149,15 +129,15 @@
     <div
       v-if="
         classData.classFeatures &&
-          classData.classFeatures.levels &&
-          classData.classFeatures.levels.level1 &&
-          classData.classFeatures.levels.level1.proficiencyBonus
+        classData.classFeatures.levels &&
+        classData.classFeatures.levels.level1 &&
+        classData.classFeatures.levels.level1.proficiencyBonus
       "
       id="proficiency-bonus-area"
       class="feature-section"
     >
       <h2 class="card-subheader">
-        {{ $t("character_creation.classes.subtitles.proficiency_bonus") }}
+        {{ $t('character_creation.classes.subtitles.proficiency_bonus') }}
       </h2>
 
       <section class="class-features-subarea">
@@ -175,31 +155,25 @@
       class="feature-section"
     >
       <h2 class="card-subheader">
-        {{ $t("general_labels.stat_proficiencies") }}
+        {{ $t('general_labels.stat_proficiencies') }}
       </h2>
 
       <section class="class-features-subarea">
         <div
-          v-for="(
-            item, savingThrowProficienciesIndex
-          ) in savingThrowProficiencies"
+          v-for="(item, savingThrowProficienciesIndex) in savingThrowProficiencies"
           :key="`armor-proficiency-${savingThrowProficienciesIndex}`"
           class="class-feature small-feature card"
         >
           <p class="class-feature-single-value">
-            {{ item }}
+            {{ $t(`stats.${item}`) }}
           </p>
         </div>
       </section>
     </div>
 
-    <div
-      v-if="armorProficiencies.length > 0"
-      id="armor-proficiencies-area"
-      class="feature-section"
-    >
+    <div v-if="armorProficiencies.length > 0" id="armor-proficiencies-area" class="feature-section">
       <h2 class="card-subheader">
-        {{ $t("character_creation.classes.subtitles.armor_proficiencies") }}
+        {{ $t('character_creation.classes.subtitles.armor_proficiencies') }}
       </h2>
 
       <section class="class-features-subarea">
@@ -221,7 +195,7 @@
       class="feature-section"
     >
       <h2 class="card-subheader">
-        {{ $t("character_creation.classes.subtitles.weapon_proficiencies") }}
+        {{ $t('character_creation.classes.subtitles.weapon_proficiencies') }}
       </h2>
 
       <section class="class-features-subarea">
@@ -237,13 +211,9 @@
       </section>
     </div>
 
-    <div
-      v-if="toolProficiencies.length > 0"
-      id="tool-proficiencies-area"
-      class="feature-section"
-    >
+    <div v-if="toolProficiencies.length > 0" id="tool-proficiencies-area" class="feature-section">
       <h2 class="card-subheader">
-        {{ $t("character_creation.classes.subtitles.tool_proficiencies") }}
+        {{ $t('character_creation.classes.subtitles.tool_proficiencies') }}
       </h2>
 
       <section class="class-features-subarea">
@@ -259,13 +229,9 @@
       </section>
     </div>
 
-    <div
-      v-if="equipment.length > 0"
-      id="equipment-area"
-      class="feature-section"
-    >
+    <div v-if="equipment.length > 0" id="equipment-area" class="feature-section">
       <h2 class="card-subheader">
-        {{ $t("character_creation.classes.subtitles.starting_equipment") }}
+        {{ $t('character_creation.classes.subtitles.starting_equipment') }}
       </h2>
 
       <section class="class-features-subarea">
@@ -290,10 +256,7 @@
               </ul>
             </div>
           </div>
-          <p
-            v-else
-            class="class-feature-single-value"
-          >
+          <p v-else class="class-feature-single-value">
             {{ item }}
           </p>
         </div>
@@ -304,7 +267,7 @@
 
 <script>
 export default {
-  name: "ClassFeatures",
+  name: 'ClassFeatures',
   props: {
     classData: {
       type: Object,
@@ -314,48 +277,48 @@ export default {
   data() {
     return {
       availableMartialWeapons: [
-        this.$t("proficiencies.battleaxes"),
-        this.$t("proficiencies.flails"),
-        this.$t("proficiencies.glaives"),
-        this.$t("proficiencies.greataxes"),
-        this.$t("proficiencies.greatswords"),
-        this.$t("proficiencies.halberds"),
-        this.$t("proficiencies.lances"),
-        this.$t("proficiencies.longswords"),
-        this.$t("proficiencies.mauls"),
-        this.$t("proficiencies.morningstars"),
-        this.$t("proficiencies.pikes"),
-        this.$t("proficiencies.rapiers"),
-        this.$t("proficiencies.scimitars"),
-        this.$t("proficiencies.shortswords"),
-        this.$t("proficiencies.tridents"),
-        this.$t("proficiencies.war_picks"),
-        this.$t("proficiencies.warhammers"),
-        this.$t("proficiencies.whips"),
+        this.$t('proficiencies.battleaxes'),
+        this.$t('proficiencies.flails'),
+        this.$t('proficiencies.glaives'),
+        this.$t('proficiencies.greataxes'),
+        this.$t('proficiencies.greatswords'),
+        this.$t('proficiencies.halberds'),
+        this.$t('proficiencies.lances'),
+        this.$t('proficiencies.longswords'),
+        this.$t('proficiencies.mauls'),
+        this.$t('proficiencies.morningstars'),
+        this.$t('proficiencies.pikes'),
+        this.$t('proficiencies.rapiers'),
+        this.$t('proficiencies.scimitars'),
+        this.$t('proficiencies.shortswords'),
+        this.$t('proficiencies.tridents'),
+        this.$t('proficiencies.war_picks'),
+        this.$t('proficiencies.warhammers'),
+        this.$t('proficiencies.whips'),
       ],
       availableSimpleWeapons: [
-        this.$t("proficiencies.clubs"),
-        this.$t("proficiencies.daggers"),
-        this.$t("proficiencies.greatclubs"),
-        this.$t("proficiencies.handaxes"),
-        this.$t("proficiencies.javelins"),
-        this.$t("proficiencies.light_hammers"),
-        this.$t("proficiencies.maces"),
-        this.$t("proficiencies.quarterstaffs"),
-        this.$t("proficiencies.sickles"),
-        this.$t("proficiencies.spears"),
+        this.$t('proficiencies.clubs'),
+        this.$t('proficiencies.daggers'),
+        this.$t('proficiencies.greatclubs'),
+        this.$t('proficiencies.handaxes'),
+        this.$t('proficiencies.javelins'),
+        this.$t('proficiencies.light_hammers'),
+        this.$t('proficiencies.maces'),
+        this.$t('proficiencies.quarterstaffs'),
+        this.$t('proficiencies.sickles'),
+        this.$t('proficiencies.spears'),
       ],
       musicalInstruments: {},
       packs: {
         explorers_pack: [
-          this.$t("packs.explorers_pack.backpack"),
-          this.$t("packs.explorers_pack.bedroll"),
-          this.$t("packs.explorers_pack.mess_kit"),
-          this.$t("packs.explorers_pack.tinderbox"),
-          this.$t("packs.explorers_pack.torches"),
-          this.$t("packs.explorers_pack.rations"),
-          this.$t("packs.explorers_pack.waterskin"),
-          this.$t("packs.explorers_pack.hempen_rope"),
+          this.$t('packs.explorers_pack.backpack'),
+          this.$t('packs.explorers_pack.bedroll'),
+          this.$t('packs.explorers_pack.mess_kit'),
+          this.$t('packs.explorers_pack.tinderbox'),
+          this.$t('packs.explorers_pack.torches'),
+          this.$t('packs.explorers_pack.rations'),
+          this.$t('packs.explorers_pack.waterskin'),
+          this.$t('packs.explorers_pack.hempen_rope'),
         ],
       },
     };
@@ -381,10 +344,8 @@ export default {
 
       if (this.classData?.classFeatures?.weapons) {
         this.classData?.classFeatures?.weapons?.forEach((weapon) => {
-          if (weapon === "martial_weapons")
-            weapons.push(...this.availableMartialWeapons);
-          else if (weapon === "simple_weapons")
-            weapons.push(...this.availableSimpleWeapons);
+          if (weapon === 'martial_weapons') weapons.push(...this.availableMartialWeapons);
+          else if (weapon === 'simple_weapons') weapons.push(...this.availableSimpleWeapons);
           else weapons.push(weapon);
         });
         weapons = weapons.sort();
