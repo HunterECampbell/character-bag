@@ -96,6 +96,7 @@
               v-model="abilities[ability]"
               class="ability-value"
               type="number"
+              @input="checkValidity"
             />
           </div>
         </div>
@@ -171,6 +172,15 @@ export default {
     },
   },
   methods: {
+    checkValidity() {
+      let valid = true;
+
+      Object.values(this.abilities).forEach((val) => {
+        if (!val) valid = false;
+      });
+
+      this.$emit('abilitiesAreValid', valid);
+    },
     generateNumbers() {
       for (let i = 0; i < 6; i++) {
         let currentNums = [];

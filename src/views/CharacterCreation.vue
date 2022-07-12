@@ -121,7 +121,11 @@
           key="1"
           @updateClass="classesAreValid = $event"
         />
-        <CharacterCreationAbilities v-show="currentTabIndex === 2" key="2" />
+        <CharacterCreationAbilities
+          v-show="currentTabIndex === 2"
+          key="2"
+          @abilitiesAreValid="abilitiesAreValid = $event"
+        />
         <CharacterCreationDescription v-show="currentTabIndex === 3" key="3" />
         <CharacterCreationSpells v-show="currentTabIndex === 4" key="4" />
         <CharacterCreationEquipment v-show="currentTabIndex === 5" key="5" />
