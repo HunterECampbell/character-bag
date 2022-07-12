@@ -336,5 +336,9 @@ export default {
     font-size: 16px;
     font-weight: bold;
   }
+
+  #abilities-area {
+    margin-top: 16px !important;
+  }
 }
 </style>
