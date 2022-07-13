@@ -100,7 +100,11 @@
           key="2"
           @abilitiesAreValid="abilitiesAreValid = $event"
         />
-        <CharacterCreationDescription v-show="currentTabIndex === 3" key="3" />
+        <CharacterCreationDescription
+          v-show="currentTabIndex === 3"
+          key="3"
+          @descriptionIsValid="descriptionIsValid = $event"
+        />
         <CharacterCreationGold v-show="currentTabIndex === 4" key="4" />
         <CharacterCreationThemes v-show="currentTabIndex === 5" key="5" />
       </transition-group>

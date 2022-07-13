@@ -2,7 +2,7 @@ function initialState() {
   return {
     selectedAbilities: {},
     selectedClass: {},
-    selectedDescriptions: {},
+    selectedDescription: {},
     selectedRace: {},
   };
 }
@@ -12,9 +12,6 @@ const characterCreation = {
   state: initialState,
 
   getters: {
-    selectedAbilities(state) {
-      return state.selectedAbilities;
-    },
     selectedClass(state) {
       return state.selectedClass;
     },
@@ -26,10 +23,13 @@ const characterCreation = {
   mutations: {
     setSelectedAbilities(state, payload) {
       state.selectedAbilities = payload;
-      console.log('ab', state.selectedAbilities);
     },
     setSelectedClass(state, payload) {
       state.selectedClass = payload;
+    },
+    setSelectedDescription(state, payload) {
+      state.selectedDescription = payload;
+      console.log('here', state.selectedDescription);
     },
     setSelectedRace(state, payload) {
       state.selectedRace = payload;

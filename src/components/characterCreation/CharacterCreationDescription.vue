@@ -7,17 +7,154 @@
 
       <div id="description-character-name-area">
         <label for="description-character-name">
-          {{ $t('character_creation.description.labels.name') }}
+          {{ $t('character_creation.description.labels.name') }}*
         </label>
-        <input id="description-character-name" />
+        <input
+          id="description-character-name"
+          v-model="characterName"
+          @input="updateStoreAndCheckIsValid"
+        />
+      </div>
+
+      <div id="description-alignment-area">
+        <h2 class="card-subheader">
+          {{ $t('character_creation.description.subheaders.alignment') }}
+        </h2>
+
+        <div id="alignments-area">
+          <button
+            class="description-alignment card"
+            :class="{ 'selected-alignment': selectedAlignment === ALIGNMENTS.lawfulGood }"
+            @click="selectedAlignment = ALIGNMENTS.lawfulGood"
+          >
+            <p class="alignment-header">
+              {{ $t('character_creation.description.labels.lawful_good') }}
+            </p>
+            <LawfulGoodIcon class="alignment-icon" />
+          </button>
+          <button
+            class="description-alignment card"
+            :class="{ 'selected-alignment': selectedAlignment === ALIGNMENTS.neutralGood }"
+            @click="selectedAlignment = ALIGNMENTS.neutralGood"
+          >
+            <p class="alignment-header">
+              {{ $t('character_creation.description.labels.neutral_good') }}
+            </p>
+            <NeutralGoodIcon class="alignment-icon" />
+          </button>
+          <button
+            class="description-alignment card"
+            :class="{ 'selected-alignment': selectedAlignment === ALIGNMENTS.chaoticGood }"
+            @click="selectedAlignment = ALIGNMENTS.chaoticGood"
+          >
+            <p class="alignment-header">
+              {{ $t('character_creation.description.labels.chaotic_good') }}
+            </p>
+            <ChaoticGoodIcon class="alignment-icon" />
+          </button>
+
+          <button
+            class="description-alignment card"
+            :class="{ 'selected-alignment': selectedAlignment === ALIGNMENTS.lawfulNeutral }"
+            @click="selectedAlignment = ALIGNMENTS.lawfulNeutral"
+          >
+            <p class="alignment-header">
+              {{ $t('character_creation.description.labels.lawful_neutral') }}
+            </p>
+            <LawfulNeutralIcon class="alignment-icon" />
+          </button>
+          <button
+            class="description-alignment card"
+            :class="{ 'selected-alignment': selectedAlignment === ALIGNMENTS.neutral }"
+            @click="selectedAlignment = ALIGNMENTS.neutral"
+          >
+            <p class="alignment-header">
+              {{ $t('character_creation.description.labels.neutral') }}
+            </p>
+            <NeutralIcon class="alignment-icon" />
+          </button>
+          <button
+            class="description-alignment card"
+            :class="{ 'selected-alignment': selectedAlignment === ALIGNMENTS.chaoticNeutral }"
+            @click="selectedAlignment = ALIGNMENTS.chaoticNeutral"
+          >
+            <p class="alignment-header">
+              {{ $t('character_creation.description.labels.chaotic_neutral') }}
+            </p>
+            <ChaoticNeutralIcon class="alignment-icon" />
+          </button>
+
+          <button
+            class="description-alignment card"
+            :class="{ 'selected-alignment': selectedAlignment === ALIGNMENTS.lawfulEvil }"
+            @click="selectedAlignment = ALIGNMENTS.lawfulEvil"
+          >
+            <p class="alignment-header">
+              {{ $t('character_creation.description.labels.lawful_evil') }}
+            </p>
+            <LawfulEvilIcon class="alignment-icon" />
+          </button>
+          <button
+            class="description-alignment card"
+            :class="{ 'selected-alignment': selectedAlignment === ALIGNMENTS.neutralEvil }"
+            @click="selectedAlignment = ALIGNMENTS.neutralEvil"
+          >
+            <p class="alignment-header">
+              {{ $t('character_creation.description.labels.neutral_evil') }}
+            </p>
+            <NeutralEvilIcon class="alignment-icon" />
+          </button>
+          <button
+            class="description-alignment card"
+            :class="{ 'selected-alignment': selectedAlignment === ALIGNMENTS.chaoticEvil }"
+            @click="selectedAlignment = ALIGNMENTS.chaoticEvil"
+          >
+            <p class="alignment-header">
+              {{ $t('character_creation.description.labels.chaotic_evil') }}
+            </p>
+            <ChaoticEvilIcon class="alignment-icon" />
+          </button>
+        </div>
       </div>
     </section>
   </div>
 </template>
 
 <script>
+import { mapMutations } from 'vuex';
+
 export default {
   name: 'CharacterCreationDescription',
+  data() {
+    return {
+      ALIGNMENTS: {
+        lawfulGood: 1,
+        neutralGood: 2,
+        chaoticGood: 3,
+        lawfulNeutral: 4,
+        neutral: 5,
+        chaoticNeutral: 6,
+        lawfulEvil: 7,
+        neutralEvil: 8,
+        chaoticEvil: 9,
+      },
+      characterName: '',
+      selectedAlignment: '',
+    };
+  },
+  methods: {
+    ...mapMutations('characterCreation', ['setSelectedDescription']),
+    updateStoreAndCheckIsValid() {
+      const payload = {
+        characterName: this.characterName,
+        alignment: this.selectedAlignment,
+      };
+
+      this.setSelectedDescription(payload);
+
+      this.$emit('descriptionIsValid', this.characterName && this.selectedAlignment);
+    },
+  },
 };
 </script>
 
@@ -37,6 +174,58 @@ export default {
 
       #description-character-name {
         width: inherit;
+      }
+    }
+
+    #alignments-area {
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      width: calc(250px * 3 + 16px * 6);
+
+      .description-alignment {
+        display: flex;
+        align-items: center;
+        width: 250px;
+        height: 250px;
+        margin: 16px;
+        border-radius: 8px;
+        background: var(--primary-color);
+        border: solid 4px transparent;
+
+        &:hover {
+          border: solid 4px var(--primary-text-color);
+        }
+
+        &:disabled {
+          background: $disabled;
+          cursor: default !important;
+          border: solid 4px transparent !important;
+          box-shadow: none !important;
+
+          .alignment-header {
+            color: var(--secondary-text-color);
+          }
+
+          .alignment-icon {
+            fill: var(--secondary-text-color);
+          }
+        }
+
+        .alignment-header {
+          margin-top: 0;
+          margin-bottom: 16px;
+          font-size: 32px;
+        }
+
+        .alignment-icon {
+          margin: 0 auto;
+          padding: 8px;
+          fill: var(--primary-text-color);
+        }
+      }
+      .selected-alignment {
+        border: solid 4px var(--primary-text-color) !important;
       }
     }
   }

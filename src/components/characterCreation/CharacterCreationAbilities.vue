@@ -180,7 +180,7 @@ export default {
       let valid = true;
 
       Object.values(this.abilities).forEach((val) => {
-        if (!val) valid = false;
+        if (val === '') valid = false;
       });
 
       this.$emit('abilitiesAreValid', valid);
