@@ -186,18 +186,20 @@ export default {
       margin-bottom: 0;
     }
 
+    $alignment-size: 250px;
+    $alignment-margin: 16px;
     #alignments-area {
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
-      width: calc(250px * 3 + 16px * 6);
+      width: calc($alignment-size * 3 + $alignment-margin * 6);
 
       .description-alignment {
         display: flex;
         align-items: center;
-        width: 250px;
-        height: 250px;
-        margin: 16px;
+        width: $alignment-size;
+        height: $alignment-size;
+        margin: $alignment-margin;
         border-radius: 8px;
         background: var(--primary-color);
         border: solid 4px transparent;
@@ -236,6 +238,16 @@ export default {
       .selected-alignment {
         border: solid 4px var(--primary-text-color) !important;
       }
+    }
+  }
+}
+
+@media (max-width: $phone) {
+  #alignments-area {
+    width: 250px !important;
+
+    .description-alignment {
+      margin: 8px 0 !important;
     }
   }
 }
