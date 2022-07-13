@@ -1,13 +1,7 @@
 <template>
   <div id="character-creation-classes-area">
-    <section
-      id="character-creation-classes"
-      class="card"
-    >
-      <h1
-        id="creation-classes-header"
-        class="card-header"
-      >
+    <section id="character-creation-classes" class="card">
+      <h1 id="creation-classes-header" class="card-header">
         {{ $t('character_creation.classes.title') }}
       </h1>
 
@@ -41,18 +35,8 @@
           <p class="class-name">
             {{ characterClass.name ? characterClass.name : $t('classes.custom') }}
           </p>
-          <component
-            :is="characterClass.icon"
-            v-if="characterClass.icon"
-            class="class-icon"
-          />
-          <mdicon
-            v-else
-            class="custom-icon"
-            name="help"
-            width="187px"
-            height="187px"
-          />
+          <component :is="characterClass.icon" v-if="characterClass.icon" class="class-icon" />
+          <mdicon v-else class="custom-icon" name="help" width="187px" height="187px" />
         </button>
       </section>
     </section>
@@ -63,16 +47,9 @@
       class="modal"
       :class="{ 'spell-modal-open': spellModalOpen }"
     >
-      <div
-        id="class-data-card"
-        v-on-clickaway="closeModal"
-        class="card"
-      >
+      <div id="class-data-card" v-on-clickaway="closeModal" class="card">
         <div id="class-data-header-area">
-          <h1
-            id="class-data-header"
-            class="card-header"
-          >
+          <h1 id="class-data-header" class="card-header">
             {{ displayedClassData.name ? displayedClassData.name : $t('classes.custom') }}
           </h1>
 
@@ -88,10 +65,7 @@
         <div id="class-data-body-area">
           <ClassFeatures :classData="displayedClassData" />
 
-          <div
-            v-if="displayedClassData.id !== 'custom'"
-            class="divider"
-          />
+          <div v-if="displayedClassData.id !== 'custom'" class="divider" />
 
           <ClassBonusSelections
             v-if="displayedClassData.bonuses"
@@ -100,18 +74,12 @@
             @updateSpellModalIsOpen="spellModalOpen = $event"
           />
 
-          <div
-            v-if="displayedClassData.id !== 'custom'"
-            class="divider"
-          />
+          <div v-if="displayedClassData.id !== 'custom'" class="divider" />
 
           <ClassLevelFeatures :classData="displayedClassData" />
         </div>
 
-        <div
-          id="class-data-footer-area"
-          class="card-footer"
-        >
+        <div id="class-data-footer-area" class="card-footer">
           <button
             v-if="selectedClass.id !== displayedClassData.id"
             id="select-character-button"
@@ -139,6 +107,7 @@
 </template>
 
 <script>
+import { mapGetters, mapMutations } from 'vuex';
 import { mixin as clickaway } from 'vue-clickaway';
 import classesJSON from '@/dataJSON/classesJSON';
 import ClassBonusSelections from '@/components/featuresAndTraits/ClassBonusSelections.vue';
@@ -158,10 +127,12 @@ export default {
       bonusesAreValid: false,
       displayedClassData: {},
       classes: [],
-      selectedClass: {},
       showClassData: false,
       spellModalOpen: false,
     };
+  },
+  computed: {
+    ...mapGetters('characterCreation', ['selectedClass']),
   },
   created() {
     this.classes = classesJSON.map((characterClass) => {
@@ -173,12 +144,13 @@ export default {
     });
   },
   methods: {
+    ...mapMutations('characterCreation', ['setSelectedClass']),
     closeModal() {
       this.showClassData = false;
       this.displayedClassData = {};
     },
     deselectClass() {
-      this.selectedClass = {};
+      this.setSelectedClass({});
       this.closeModal();
       this.$emit('updateClass', false);
     },
@@ -187,7 +159,7 @@ export default {
       this.showClassData = true;
     },
     selectClass() {
-      this.selectedClass = this.displayedClassData;
+      this.setSelectedClass(this.displayedClassData);
       this.closeModal();
       this.$emit('updateClass', true);
     },

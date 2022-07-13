@@ -1,13 +1,7 @@
 <template>
   <div id="character-creation-races-area">
-    <section
-      id="character-creation-races"
-      class="card"
-    >
-      <h1
-        id="creation-races-header"
-        class="card-header"
-      >
+    <section id="character-creation-races" class="card">
+      <h1 id="creation-races-header" class="card-header">
         {{ $t('character_creation.races.title') }}
       </h1>
 
@@ -39,37 +33,16 @@
           <p class="race-name">
             {{ race.name ? race.name : $t('races.custom') }}
           </p>
-          <component
-            :is="race.icon"
-            v-if="race.icon"
-            class="race-icon"
-          />
-          <mdicon
-            v-else
-            class="custom-icon"
-            name="help"
-            width="187px"
-            height="187px"
-          />
+          <component :is="race.icon" v-if="race.icon" class="race-icon" />
+          <mdicon v-else class="custom-icon" name="help" width="187px" height="187px" />
         </button>
       </section>
     </section>
 
-    <div
-      v-if="showRaceData"
-      id="race-data-modal"
-      class="modal"
-    >
-      <div
-        id="race-data-card"
-        v-on-clickaway="closeModal"
-        class="card"
-      >
+    <div v-if="showRaceData" id="race-data-modal" class="modal">
+      <div id="race-data-card" v-on-clickaway="closeModal" class="card">
         <div id="race-data-header-area">
-          <h1
-            id="race-data-header"
-            class="card-header"
-          >
+          <h1 id="race-data-header" class="card-header">
             {{ displayedRaceData.name ? displayedRaceData.name : $t('races.custom') }}
           </h1>
 
@@ -97,10 +70,7 @@
           />
         </div>
 
-        <div
-          id="race-data-footer-area"
-          class="card-footer"
-        >
+        <div id="race-data-footer-area" class="card-footer">
           <button
             v-if="selectedRace.id !== displayedRaceData.id"
             id="select-character-button"
@@ -128,6 +98,7 @@
 </template>
 
 <script>
+import { mapGetters, mapMutations } from 'vuex';
 import { mixin as clickaway } from 'vue-clickaway';
 import racesJSON from '@/dataJSON/racesJSON';
 import RaceBonusSelections from '@/components/featuresAndTraits/RaceBonusSelections.vue';
@@ -145,9 +116,11 @@ export default {
       bonusesAreValid: false,
       displayedRaceData: {},
       races: [],
-      selectedRace: {},
       showRaceData: false,
     };
+  },
+  computed: {
+    ...mapGetters('characterCreation', ['selectedRace']),
   },
   created() {
     this.races = racesJSON.map((race) => {
@@ -155,12 +128,13 @@ export default {
     });
   },
   methods: {
+    ...mapMutations('characterCreation', ['setSelectedRace']),
     closeModal() {
       this.showRaceData = false;
       this.displayedRaceData = {};
     },
     deselectRace() {
-      this.selectedRace = {};
+      this.setSelectedRace({});
       this.closeModal();
       this.$emit('updateRace', false);
     },
@@ -169,7 +143,7 @@ export default {
       this.showRaceData = true;
     },
     selectRace() {
-      this.selectedRace = this.displayedRaceData;
+      this.setSelectedRace(this.displayedRaceData);
       this.closeModal();
       this.$emit('updateRace', true);
     },

@@ -2133,6 +2133,18 @@
           }
         }
       }
+    },
+    "abilities": {
+      "header": "Set Ability Scores",
+      "subheader_1": "Roll 4d6 and add the 3 highest rolls.",
+      "subheader_2": "Repeat 5 times until you have a total of 6 numbers.",
+      "subheader_3": "Assign all 6 numbers to 1 Ability each.",
+      "buttons": {
+        "generate": "Auto Generate Numbers",
+        "titles": {
+          "generate": "Auto Generate Numbers Button"
+        }
+      }
     }
   },
 
@@ -2445,6 +2457,7 @@
     "na": "N/A",
     "or": "or",
     "per_level": "per level",
+    "proficient": "Proficient",
     "proficiency": "Proficiency",
     "proficiencies": "Proficiencies",
     "racial_trait": "Racial Trait",
@@ -2702,8 +2715,8 @@
     "spears": "Spears",
     "trident": "Trident",
     "tridents": "Tridents",
-    "warhammer": "Warhammer",
-    "warhammers": "Warhammers",
+    "warhammer": "War Hammer",
+    "warhammers": "War Hammers",
     "war_pick": "War Pick",
     "war_picks": "War Picks",
     "whip": "Whip",
