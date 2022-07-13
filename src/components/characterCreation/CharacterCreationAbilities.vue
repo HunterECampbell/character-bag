@@ -106,7 +106,7 @@
 </template>
 
 <script>
-import { mapGetters } from 'vuex';
+import { mapGetters, mapMutations } from 'vuex';
 
 export default {
   name: 'CharacterCreationAbilities',
@@ -137,7 +137,7 @@ export default {
     ...mapGetters('characterCreation', ['selectedClass', 'selectedRace']),
 
     totals() {
-      return {
+      const payload = {
         charisma:
           (this.selectedRace?.racialTraits?.stats?.charisma || 0) +
           (this.selectedClass?.classFeatures?.savingThrows?.includes(this.STATS.charisma) ? 2 : 0) +
@@ -169,9 +169,13 @@ export default {
           (this.selectedClass?.classFeatures?.savingThrows?.includes(this.STATS.wisdom) ? 2 : 0) +
           (parseInt(this.abilities.wisdom) || 0),
       };
+      this.setSelectedAbilities(payload);
+
+      return payload;
     },
   },
   methods: {
+    ...mapMutations('characterCreation', ['setSelectedAbilities']),
     checkValidity() {
       let valid = true;
 

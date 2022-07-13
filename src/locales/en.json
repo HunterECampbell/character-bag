@@ -2145,6 +2145,29 @@
           "generate": "Auto Generate Numbers Button"
         }
       }
+    },
+    "description": {
+      "header": "Describe Your Character",
+      "subheaders": {
+        "alignment": "Alignment"
+      },
+      "labels": {
+        "name": "Name",
+        "lawful_good": "Lawful Good",
+        "lawful_neutral": "Lawful Neutral",
+        "lawful_evil": "Lawful Evil",
+        "neutral_good": "Neutral Good",
+        "neutral": "Neutral",
+        "neutral_evil": "Neutral Evil",
+        "chaotic_good": "Chaotic Good",
+        "chaotic_neutral": "Chaotic Neutral",
+        "chaotic_evil": "Chaotic Evil",
+        "ideals": "Ideals",
+        "bonds": "Bonds",
+        "flaws": "Flaws",
+        "physical_appearance": "Physical Appearance",
+        "backstory": "Backstory"
+      }
     }
   },
 

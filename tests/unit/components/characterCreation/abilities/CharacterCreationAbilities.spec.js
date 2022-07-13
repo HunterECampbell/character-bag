@@ -15,14 +15,6 @@ describe('Character Creation Abilities Component', () => {
 
   beforeEach(async () => {
     state = {
-      selectedAbilities: {
-        charisma: '',
-        constitution: '',
-        dexterity: '',
-        intelligence: '',
-        strength: '',
-        wisdom: '',
-      },
       selectedClass: {},
       selectedRace: {},
     };
@@ -121,7 +113,7 @@ describe('Character Creation Abilities Component', () => {
   });
 
   it('Auto Generates Numbers - Always in Valid Range', async () => {
-    for (let i = 0; i <= 1000; i++) {
+    for (let i = 0; i < 1000; i++) {
       wrapper.find('#auto-generate-numbers-button').trigger('click');
       await wrapper.vm.$nextTick();
 

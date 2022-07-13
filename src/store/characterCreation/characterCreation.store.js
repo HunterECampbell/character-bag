@@ -1,14 +1,8 @@
 function initialState() {
   return {
-    selectedAbilities: {
-      charisma: '',
-      constitution: '',
-      dexterity: '',
-      intelligence: '',
-      strength: '',
-      wisdom: '',
-    },
+    selectedAbilities: {},
     selectedClass: {},
+    selectedDescriptions: {},
     selectedRace: {},
   };
 }
@@ -32,6 +26,7 @@ const characterCreation = {
   mutations: {
     setSelectedAbilities(state, payload) {
       state.selectedAbilities = payload;
+      console.log('ab', state.selectedAbilities);
     },
     setSelectedClass(state, payload) {
       state.selectedClass = payload;
