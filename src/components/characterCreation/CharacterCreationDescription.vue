@@ -17,7 +17,7 @@
       </div>
 
       <div id="description-alignment-area">
-        <h2 class="card-subheader">
+        <h2 id="alignment-subheader" class="card-subheader">
           {{ $t('character_creation.description.subheaders.alignment') }}
         </h2>
 
@@ -128,19 +128,24 @@ export default {
   data() {
     return {
       ALIGNMENTS: {
-        lawfulGood: 1,
-        neutralGood: 2,
-        chaoticGood: 3,
-        lawfulNeutral: 4,
-        neutral: 5,
-        chaoticNeutral: 6,
-        lawfulEvil: 7,
-        neutralEvil: 8,
-        chaoticEvil: 9,
+        lawfulGood: 'lawful_good',
+        neutralGood: 'neutral_good',
+        chaoticGood: 'chaotic_good',
+        lawfulNeutral: 'lawful_neutral',
+        neutral: 'neutral',
+        chaoticNeutral: 'chaotic_neutral',
+        lawfulEvil: 'lawful_evil',
+        neutralEvil: 'neutral_evil',
+        chaoticEvil: 'chaotic_evil',
       },
       characterName: '',
       selectedAlignment: '',
     };
+  },
+  watch: {
+    selectedAlignment() {
+      this.updateStoreAndCheckIsValid();
+    },
   },
   methods: {
     ...mapMutations('characterCreation', ['setSelectedDescription']),
@@ -175,6 +180,10 @@ export default {
       #description-character-name {
         width: inherit;
       }
+    }
+
+    #alignment-subheader {
+      margin-bottom: 0;
     }
 
     #alignments-area {
