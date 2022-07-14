@@ -2145,6 +2145,29 @@
           "generate": "Auto Generate Numbers Button"
         }
       }
+    },
+    "description": {
+      "header": "Describe Your Character",
+      "subheaders": {
+        "alignment": "Alignment"
+      },
+      "labels": {
+        "name": "Character Name",
+        "lawful_good": "Lawful Good",
+        "lawful_neutral": "Lawful Neutral",
+        "lawful_evil": "Lawful Evil",
+        "neutral_good": "Neutral Good",
+        "neutral": "Neutral",
+        "neutral_evil": "Neutral Evil",
+        "chaotic_good": "Chaotic Good",
+        "chaotic_neutral": "Chaotic Neutral",
+        "chaotic_evil": "Chaotic Evil",
+        "ideals": "Ideals",
+        "bonds": "Bonds",
+        "flaws": "Flaws",
+        "physical_appearance": "Physical Appearance",
+        "backstory": "Backstory"
+      }
     }
   },
 
@@ -2193,6 +2216,11 @@
         "learn_spell": "Learn Spell Button",
         "forget_spell": "Forget Spell Button"
       }
+    },
+    "tooltips": {
+      "learned_spell": "Learned",
+      "attack_spell": "Attack Spell",
+      "healing_spell": "Healing Spell"
     }
   },
 

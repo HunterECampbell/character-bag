@@ -1,0 +1,84 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Character Creation Description Component Snapshot - Default 1`] = `
+<div id="character-creation-description-area">
+  <div id="character-creation-description" class="card">
+    <h1 id="creation-description-header" class="card-header">
+      character_creation.description.header
+    </h1>
+    <section id="description-character-name-area"><label for="description-character-name">
+        character_creation.description.labels.name*
+      </label> <input id="description-character-name"></section>
+    <section id="description-alignment-area">
+      <h2 id="alignment-subheader" class="card-subheader">
+        character_creation.description.subheaders.alignment*
+      </h2>
+      <div id="alignments-area"><button id="lawful-good-alignment" class="description-alignment card">
+          <p class="alignment-header">
+            character_creation.description.labels.lawful_good
+          </p>
+          <lawfulgoodicon-stub class="alignment-icon"></lawfulgoodicon-stub>
+        </button> <button id="neutral-good-alignment" class="description-alignment card">
+          <p class="alignment-header">
+            character_creation.description.labels.neutral_good
+          </p>
+          <neutralgoodicon-stub class="alignment-icon"></neutralgoodicon-stub>
+        </button> <button id="chaotic-good-alignment" class="description-alignment card">
+          <p class="alignment-header">
+            character_creation.description.labels.chaotic_good
+          </p>
+          <chaoticgoodicon-stub class="alignment-icon"></chaoticgoodicon-stub>
+        </button> <button id="lawful-neutral-alignment" class="description-alignment card">
+          <p class="alignment-header">
+            character_creation.description.labels.lawful_neutral
+          </p>
+          <lawfulneutralicon-stub class="alignment-icon"></lawfulneutralicon-stub>
+        </button> <button id="neutral-alignment" class="description-alignment card">
+          <p class="alignment-header">
+            character_creation.description.labels.neutral
+          </p>
+          <neutralicon-stub class="alignment-icon"></neutralicon-stub>
+        </button> <button id="chaotic-neutral-alignment" class="description-alignment card">
+          <p class="alignment-header">
+            character_creation.description.labels.chaotic_neutral
+          </p>
+          <chaoticneutralicon-stub class="alignment-icon"></chaoticneutralicon-stub>
+        </button> <button id="lawful-evil-alignment" class="description-alignment card">
+          <p class="alignment-header">
+            character_creation.description.labels.lawful_evil
+          </p>
+          <lawfulevilicon-stub class="alignment-icon"></lawfulevilicon-stub>
+        </button> <button id="neutral-evil-alignment" class="description-alignment card">
+          <p class="alignment-header">
+            character_creation.description.labels.neutral_evil
+          </p>
+          <neutralevilicon-stub class="alignment-icon"></neutralevilicon-stub>
+        </button> <button id="chaotic-evil-alignment" class="description-alignment card">
+          <p class="alignment-header">
+            character_creation.description.labels.chaotic_evil
+          </p>
+          <chaoticevilicon-stub class="alignment-icon"></chaoticevilicon-stub>
+        </button></div>
+    </section>
+    <section id="description-textareas-area">
+      <section id="three-textareas">
+        <div class="textarea-area"><label for="ideals-textarea">
+            character_creation.description.labels.ideals
+          </label> <textarea id="ideals-textarea"></textarea></div>
+        <div id="bonds-area" class="textarea-area"><label for="bonds-textarea">
+            character_creation.description.labels.bonds
+          </label> <textarea id="bonds-textarea"></textarea></div>
+        <div class="textarea-area"><label for="flaws-textarea">
+            character_creation.description.labels.flaws
+          </label> <textarea id="flaws-textarea"></textarea></div>
+      </section>
+      <div class="textarea-area"><label for="physical-appearance-textarea">
+          character_creation.description.labels.physical_appearance
+        </label> <textarea id="physical-appearance-textarea"></textarea></div>
+      <div class="textarea-area"><label for="backstory-textarea">
+          character_creation.description.labels.backstory
+        </label> <textarea id="backstory-textarea"></textarea></div>
+    </section>
+  </div>
+</div>
+`;

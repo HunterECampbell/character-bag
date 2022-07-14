@@ -55,38 +55,12 @@
         <mdicon class="next-icon" name="chevron-right" />
 
         <button
-          id="spells-section-button"
+          id="gold-section-button"
           class="tab-button"
           :class="{ 'active-tab': currentTabIndex === 4 }"
           type="button"
-          :title="$t('character_creation.buttons.titles.spells')"
-          @click="updateTabIndexes(4)"
-        >
-          {{ $t('character_creation.buttons.spells') }}
-        </button>
-
-        <mdicon class="next-icon" name="chevron-right" />
-
-        <button
-          id="equipment-section-button"
-          class="tab-button"
-          :class="{ 'active-tab': currentTabIndex === 5 }"
-          type="button"
-          :title="$t('character_creation.buttons.titles.equipment')"
-          @click="updateTabIndexes(5)"
-        >
-          {{ $t('character_creation.buttons.equipment') }}
-        </button>
-
-        <mdicon class="next-icon" name="chevron-right" />
-
-        <button
-          id="gold-section-button"
-          class="tab-button"
-          :class="{ 'active-tab': currentTabIndex === 6 }"
-          type="button"
           :title="$t('character_creation.buttons.titles.gold')"
-          @click="updateTabIndexes(6)"
+          @click="updateTabIndexes(4)"
         >
           {{ $t('character_creation.buttons.gold') }}
         </button>
@@ -96,10 +70,10 @@
         <button
           id="themes-section-button"
           class="tab-button"
-          :class="{ 'active-tab': currentTabIndex === 7 }"
+          :class="{ 'active-tab': currentTabIndex === 5 }"
           type="button"
           :title="$t('character_creation.buttons.titles.themes')"
-          @click="updateTabIndexes(7)"
+          @click="updateTabIndexes(5)"
         >
           {{ $t('character_creation.buttons.themes') }}
         </button>
@@ -126,11 +100,13 @@
           key="2"
           @abilitiesAreValid="abilitiesAreValid = $event"
         />
-        <CharacterCreationDescription v-show="currentTabIndex === 3" key="3" />
-        <CharacterCreationSpells v-show="currentTabIndex === 4" key="4" />
-        <CharacterCreationEquipment v-show="currentTabIndex === 5" key="5" />
-        <CharacterCreationGold v-show="currentTabIndex === 6" key="6" />
-        <CharacterCreationThemes v-show="currentTabIndex === 7" key="7" />
+        <CharacterCreationDescription
+          v-show="currentTabIndex === 3"
+          key="3"
+          @descriptionIsValid="descriptionIsValid = $event"
+        />
+        <CharacterCreationGold v-show="currentTabIndex === 4" key="4" />
+        <CharacterCreationThemes v-show="currentTabIndex === 5" key="5" />
       </transition-group>
     </div>
 
@@ -270,11 +246,11 @@
         </div>
 
         <div
-          v-if="!spellsAreValid"
-          id="spells-dot-button"
+          v-if="!goldIsValid"
+          id="gold-dot-button"
           class="dot-button"
           :class="{ 'active-dot-button': currentTabIndex === 4 }"
-          :title="`${$t('character_creation.buttons.spells')} ${$t(
+          :title="`${$t('character_creation.buttons.gold')} ${$t(
             'character_creation.buttons.titles.dot',
           )}`"
           tabindex="0"
@@ -283,9 +259,9 @@
         />
         <div
           v-else
-          id="spells-check-button"
+          id="gold-check-button"
           class="check-icon-area"
-          :title="`${$t('character_creation.buttons.spells')} ${$t(
+          :title="`${$t('character_creation.buttons.gold')} ${$t(
             'character_creation.buttons.titles.complete',
           )}`"
           tabindex="0"
@@ -300,11 +276,11 @@
         </div>
 
         <div
-          v-if="!equipmentIsValid"
-          id="equipment-dot-button"
+          v-if="!themesAreValid"
+          id="themes-dot-button"
           class="dot-button"
           :class="{ 'active-dot-button': currentTabIndex === 5 }"
-          :title="`${$t('character_creation.buttons.equipment')} ${$t(
+          :title="`${$t('character_creation.buttons.themes')} ${$t(
             'character_creation.buttons.titles.dot',
           )}`"
           tabindex="0"
@@ -313,9 +289,9 @@
         />
         <div
           v-else
-          id="equipment-check-button"
+          id="themes-check-button"
           class="check-icon-area"
-          :title="`${$t('character_creation.buttons.equipment')} ${$t(
+          :title="`${$t('character_creation.buttons.themes')} ${$t(
             'character_creation.buttons.titles.complete',
           )}`"
           tabindex="0"
@@ -329,73 +305,13 @@
           />
         </div>
 
-        <div
-          v-if="!goldIsValid"
-          id="gold-dot-button"
-          class="dot-button"
-          :class="{ 'active-dot-button': currentTabIndex === 6 }"
-          :title="`${$t('character_creation.buttons.gold')} ${$t(
-            'character_creation.buttons.titles.dot',
-          )}`"
-          tabindex="0"
-          @click="updateTabIndexes(6)"
-          @keydown.enter="updateTabIndexes(6)"
-        />
-        <div
-          v-else
-          id="gold-check-button"
-          class="check-icon-area"
-          :title="`${$t('character_creation.buttons.gold')} ${$t(
-            'character_creation.buttons.titles.complete',
-          )}`"
-          tabindex="0"
-          @click="updateTabIndexes(6)"
-          @keydown.enter="updateTabIndexes(6)"
-        >
-          <mdicon
-            class="dot-complete"
-            :class="{ 'active-dot-complete': currentTabIndex === 6 }"
-            name="check-bold"
-          />
-        </div>
-
-        <div
-          v-if="!themesAreValid"
-          id="themes-dot-button"
-          class="dot-button"
-          :class="{ 'active-dot-button': currentTabIndex === 7 }"
-          :title="`${$t('character_creation.buttons.themes')} ${$t(
-            'character_creation.buttons.titles.dot',
-          )}`"
-          tabindex="0"
-          @click="updateTabIndexes(7)"
-          @keydown.enter="updateTabIndexes(7)"
-        />
-        <div
-          v-else
-          id="themes-check-button"
-          class="check-icon-area"
-          :title="`${$t('character_creation.buttons.themes')} ${$t(
-            'character_creation.buttons.titles.complete',
-          )}`"
-          tabindex="0"
-          @click="updateTabIndexes(7)"
-          @keydown.enter="updateTabIndexes(7)"
-        >
-          <mdicon
-            class="dot-complete"
-            :class="{ 'active-dot-complete': currentTabIndex === 7 }"
-            name="check-bold"
-          />
-        </div>
-
         <div id="next-section-area">
           <button
             id="next-section-button"
             class="icon-button-with-background"
             type="button"
             :title="$t('character_creation.buttons.titles.next')"
-            :disabled="currentTabIndex === 7"
+            :disabled="currentTabIndex === 5"
             @click="incrementTabIndex"
           >
             <mdicon name="chevron-right" />
@@ -414,8 +330,6 @@
             !classesAreValid ||
             !abilitiesAreValid ||
             !descriptionIsValid ||
-            !spellsAreValid ||
-            !equipmentIsValid ||
             !goldIsValid ||
             !themesAreValid
           "
@@ -433,8 +347,6 @@ import CharacterCreationRaces from '@/components/characterCreation/CharacterCrea
 import CharacterCreationClasses from '@/components/characterCreation/CharacterCreationClasses.vue';
 import CharacterCreationAbilities from '@/components/characterCreation/CharacterCreationAbilities.vue';
 import CharacterCreationDescription from '@/components/characterCreation/CharacterCreationDescription.vue';
-import CharacterCreationSpells from '@/components/characterCreation/CharacterCreationSpells.vue';
-import CharacterCreationEquipment from '@/components/characterCreation/CharacterCreationEquipment.vue';
 import CharacterCreationGold from '@/components/characterCreation/CharacterCreationGold.vue';
 import CharacterCreationThemes from '@/components/characterCreation/CharacterCreationThemes.vue';
 
@@ -445,8 +357,6 @@ export default {
     CharacterCreationClasses,
     CharacterCreationAbilities,
     CharacterCreationDescription,
-    CharacterCreationSpells,
-    CharacterCreationEquipment,
     CharacterCreationGold,
     CharacterCreationThemes,
   },
@@ -456,11 +366,9 @@ export default {
       classesAreValid: false,
       currentTabIndex: 0,
       descriptionIsValid: false,
-      equipmentIsValid: false,
       goldIsValid: false,
       previousTabIndex: 0,
       screenSize: 0,
-      spellsAreValid: false,
       racesAreValid: false,
       themesAreValid: false,
     };

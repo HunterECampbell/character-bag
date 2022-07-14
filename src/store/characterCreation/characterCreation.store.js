@@ -1,14 +1,8 @@
 function initialState() {
   return {
-    selectedAbilities: {
-      charisma: '',
-      constitution: '',
-      dexterity: '',
-      intelligence: '',
-      strength: '',
-      wisdom: '',
-    },
+    selectedAbilities: {},
     selectedClass: {},
+    selectedDescription: {},
     selectedRace: {},
   };
 }
@@ -18,9 +12,6 @@ const characterCreation = {
   state: initialState,
 
   getters: {
-    selectedAbilities(state) {
-      return state.selectedAbilities;
-    },
     selectedClass(state) {
       return state.selectedClass;
     },
@@ -35,6 +26,9 @@ const characterCreation = {
     },
     setSelectedClass(state, payload) {
       state.selectedClass = payload;
+    },
+    setSelectedDescription(state, payload) {
+      state.selectedDescription = payload;
     },
     setSelectedRace(state, payload) {
       state.selectedRace = payload;

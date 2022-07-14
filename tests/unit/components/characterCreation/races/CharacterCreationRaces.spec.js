@@ -365,7 +365,7 @@ describe('Character Creation Races Component', () => {
     expect(wrapper.vm.showRaceData).toBe(false);
   });
 
-  it('Modal - Race Selection & Deselection', async () => {
+  it('Modal - Race Selection & Deselection & Emits Validity', async () => {
     expect(state.selectedRace).toEqual({});
     expect(wrapper.find('#deselect-character-button-top').exists()).toBe(false);
     for (let i = 0; i < racesJSON.length; i++) {

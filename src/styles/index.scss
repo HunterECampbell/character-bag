@@ -235,6 +235,31 @@ label {
   }
 }
 
+textarea {
+  outline: none;
+  border: solid 3px var(--secondary-color);
+  background: var(--primary-color-transparent);
+  border-radius: 8px;
+  height: 300px;
+  width: 100%;
+  margin-bottom: 24px;
+  padding: 8px 16px;
+  font-size: 18px;
+  font-weight: bold;
+  resize: none;
+  color: var(--primary-text-color);
+  overflow: auto;
+  transition-duration: 0.5s;
+
+  &:focus {
+    border-color: var(--secondary-text-color);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(white, 0.7);
+  }
+}
+
 .tooltip {
   visibility: hidden;
   background: var(--secondary-color);

@@ -1,14 +1,8 @@
 <template>
   <div id="spell-library-cantrips-area">
-    <section
-      id="spell-library-cantrips"
-      class="card"
-    >
-      <h1
-        id="library-cantrips-header"
-        class="card-header"
-      >
-        {{ $t("spell_library.titles.cantrips") }}
+    <section id="spell-library-cantrips" class="card">
+      <h1 id="library-cantrips-header" class="card-header">
+        {{ $t('spell_library.titles.cantrips') }}
       </h1>
 
       <section class="spells-cards-area">
@@ -29,16 +23,22 @@
               class="learned-icon spell-icon"
               name="check-bold"
             />
-            <mdicon
-              v-if="spell.damage"
-              class="attack-icon spell-icon"
-              name="sword-cross"
-            />
-            <mdicon
-              v-if="spell.healing"
-              class="heal-icon spell-icon"
-              name="bottle-tonic-plus"
-            />
+            <div
+              v-show="learnedSpellIDs && learnedSpellIDs.includes(spell.id)"
+              class="tooltip learned-tooltip"
+            >
+              {{ $t('spell_library.tooltips.learned_spell') }}
+            </div>
+
+            <mdicon v-if="spell.damage" class="attack-icon spell-icon" name="sword-cross" />
+            <div v-show="spell.damage" class="tooltip">
+              {{ $t('spell_library.tooltips.attack_spell') }}
+            </div>
+
+            <mdicon v-if="spell.healing" class="heal-icon spell-icon" name="bottle-tonic-plus" />
+            <div v-show="spell.healing" class="tooltip">
+              {{ $t('spell_library.tooltips.healing_spell') }}
+            </div>
           </div>
           <p class="spell-name">
             {{ spell.name }}
@@ -47,21 +47,10 @@
       </section>
     </section>
 
-    <div
-      v-if="showSpellData"
-      id="spell-data-modal"
-      class="modal"
-    >
-      <div
-        id="spell-data-card"
-        v-on-clickaway="closeModal"
-        class="card"
-      >
+    <div v-if="showSpellData" id="spell-data-modal" class="modal">
+      <div id="spell-data-card" v-on-clickaway="closeModal" class="card">
         <div id="spell-data-header-area">
-          <h1
-            id="spell-data-header"
-            class="card-header"
-          >
+          <h1 id="spell-data-header" class="card-header">
             {{ displayedSpellData.name }}
           </h1>
 
@@ -78,15 +67,9 @@
           <SpellData :spellData="displayedSpellData" />
         </div>
 
-        <div
-          id="spell-data-footer-area"
-          class="card-footer"
-        >
+        <div id="spell-data-footer-area" class="card-footer">
           <button
-            v-if="
-              learnedSpells.cantrips &&
-                !learnedSpells.cantrips.includes(displayedSpellData)
-            "
+            v-if="learnedSpells.cantrips && !learnedSpells.cantrips.includes(displayedSpellData)"
             id="learn-cantrip-button"
             class="primary-button"
             :title="$t('spell_library.buttons.titles.learn_spell')"
@@ -95,7 +78,7 @@
               showSpellData = false;
             "
           >
-            {{ $t("spell_library.buttons.learn_spell") }}
+            {{ $t('spell_library.buttons.learn_spell') }}
           </button>
           <button
             v-else
@@ -107,7 +90,7 @@
               showSpellData = false;
             "
           >
-            {{ $t("spell_library.buttons.forget_spell") }}
+            {{ $t('spell_library.buttons.forget_spell') }}
           </button>
         </div>
       </div>
@@ -116,13 +99,13 @@
 </template>
 
 <script>
-import { mixin as clickaway } from "vue-clickaway";
-import cantripsJSON from "@/dataJSON/spellsJSON/cantripsJSON";
-import SpellData from "@/components/spellLibrary/SpellData.vue";
-import { mapGetters, mapMutations } from "vuex";
+import { mixin as clickaway } from 'vue-clickaway';
+import cantripsJSON from '@/dataJSON/spellsJSON/cantripsJSON';
+import SpellData from '@/components/spellLibrary/SpellData.vue';
+import { mapGetters, mapMutations } from 'vuex';
 
 export default {
-  name: "Cantrips",
+  name: 'Cantrips',
   components: {
     SpellData,
   },
@@ -135,7 +118,7 @@ export default {
     };
   },
   computed: {
-    ...mapGetters("spells", ["learnedSpells"]),
+    ...mapGetters('spells', ['learnedSpells']),
     learnedSpellIDs() {
       const spellIDs = this.learnedSpells.cantrips.map((spell) => spell.id);
       return spellIDs;
@@ -152,7 +135,7 @@ export default {
     });
   },
   methods: {
-    ...mapMutations("spells", ["forgetSpell", "learnSpell"]),
+    ...mapMutations('spells', ['forgetSpell', 'learnSpell']),
     closeModal() {
       this.showSpellData = false;
       this.displayedSpellData = {};
@@ -220,13 +203,45 @@ export default {
           display: flex;
           justify-content: flex-end;
 
-          .spell-icon ::v-deep svg {
-            fill: var(--primary-text-color);
+          .tooltip {
+            position: absolute;
+            width: 100px;
+            top: 25px;
+          }
+          .learned-tooltip {
+            right: 18px;
+          }
+          .learned-icon:hover ~ .tooltip {
+            visibility: visible;
+            animation: fade-in 0.3s;
+            animation-fill-mode: forwards;
+          }
+          .learned-icon:not(:hover) ~ .tooltip {
+            animation: fade-out 0.3s;
+            animation-fill-mode: forwards;
+          }
+          .attack-icon:hover ~ .tooltip {
+            visibility: visible;
+            animation: fade-in 0.3s;
+            animation-fill-mode: forwards;
+          }
+          .attack-icon:not(:hover) ~ .tooltip {
+            animation: fade-out 0.3s;
+            animation-fill-mode: forwards;
+          }
+          .heal-icon:hover ~ .tooltip {
+            visibility: visible;
+            animation: fade-in 0.3s;
+            animation-fill-mode: forwards;
+          }
+          .heal-icon:not(:hover) ~ .tooltip {
+            animation: fade-out 0.3s;
+            animation-fill-mode: forwards;
           }
 
           .learned-icon {
-            width: 100%;
-            text-align: left;
+            position: absolute;
+            left: 0;
           }
         }
 

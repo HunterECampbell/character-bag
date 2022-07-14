@@ -15,14 +15,7 @@ describe('Character Creation Abilities Component', () => {
 
   beforeEach(async () => {
     state = {
-      selectedAbilities: {
-        charisma: '',
-        constitution: '',
-        dexterity: '',
-        intelligence: '',
-        strength: '',
-        wisdom: '',
-      },
+      selectedAbilities: {},
       selectedClass: {},
       selectedRace: {},
     };
@@ -121,7 +114,7 @@ describe('Character Creation Abilities Component', () => {
   });
 
   it('Auto Generates Numbers - Always in Valid Range', async () => {
-    for (let i = 0; i <= 1000; i++) {
+    for (let i = 0; i < 1000; i++) {
       wrapper.find('#auto-generate-numbers-button').trigger('click');
       await wrapper.vm.$nextTick();
 
@@ -130,5 +123,77 @@ describe('Character Creation Abilities Component', () => {
         expect(num).toBeLessThanOrEqual(18);
       });
     }
+  });
+
+  it('Abilities - Adds to Store', () => {
+    // Values are added in beforeEach
+    expect(state.selectedAbilities).toEqual({
+      charisma: 1,
+      constitution: 2,
+      dexterity: 3,
+      intelligence: 4,
+      strength: 5,
+      wisdom: 6,
+    });
+  });
+
+  it('Emits - Validity', async () => {
+    const val = '1';
+    wrapper.vm.abilities.charisma = '';
+    wrapper.vm.abilities.constitution = '';
+    wrapper.vm.abilities.dexterity = '';
+    wrapper.vm.abilities.intelligence = '';
+    wrapper.vm.abilities.strength = '';
+    wrapper.vm.abilities.wisdom = '';
+    await wrapper.vm.$nextTick();
+
+    const inputs = wrapper.findAll('.ability-value');
+    inputs.at(0).element.value = val;
+    inputs.at(0).trigger('input');
+    await wrapper.vm.$nextTick();
+
+    expect(
+      wrapper.emitted('abilitiesAreValid')[wrapper.emitted('abilitiesAreValid').length - 1],
+    ).toEqual([false]);
+
+    inputs.at(1).element.value = val;
+    inputs.at(1).trigger('input');
+    await wrapper.vm.$nextTick();
+
+    expect(
+      wrapper.emitted('abilitiesAreValid')[wrapper.emitted('abilitiesAreValid').length - 1],
+    ).toEqual([false]);
+
+    inputs.at(2).element.value = val;
+    inputs.at(2).trigger('input');
+    await wrapper.vm.$nextTick();
+
+    expect(
+      wrapper.emitted('abilitiesAreValid')[wrapper.emitted('abilitiesAreValid').length - 1],
+    ).toEqual([false]);
+
+    inputs.at(3).element.value = val;
+    inputs.at(3).trigger('input');
+    await wrapper.vm.$nextTick();
+
+    expect(
+      wrapper.emitted('abilitiesAreValid')[wrapper.emitted('abilitiesAreValid').length - 1],
+    ).toEqual([false]);
+
+    inputs.at(4).element.value = val;
+    inputs.at(4).trigger('input');
+    await wrapper.vm.$nextTick();
+
+    expect(
+      wrapper.emitted('abilitiesAreValid')[wrapper.emitted('abilitiesAreValid').length - 1],
+    ).toEqual([false]);
+
+    inputs.at(5).element.value = val;
+    inputs.at(5).trigger('input');
+    await wrapper.vm.$nextTick();
+
+    expect(
+      wrapper.emitted('abilitiesAreValid')[wrapper.emitted('abilitiesAreValid').length - 1],
+    ).toEqual([true]);
   });
 });

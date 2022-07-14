@@ -9,8 +9,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Default 1`] = `
     <section class="spells-cards-area"><button id="acid-splash-button" title="spells.cantrips.acid_splash.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.acid_splash.name
@@ -18,8 +27,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Default 1`] = `
       </button><button id="chill-touch-button" title="spells.cantrips.chill_touch.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.chill_touch.name
@@ -27,8 +45,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Default 1`] = `
       </button><button id="dancing-lights-button" title="spells.cantrips.dancing_lights.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.dancing_lights.name
@@ -36,8 +63,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Default 1`] = `
       </button><button id="druidcraft-button" title="spells.cantrips.druidcraft.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.druidcraft.name
@@ -45,8 +81,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Default 1`] = `
       </button><button id="eldritch-blast-button" title="spells.cantrips.eldritch_blast.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.eldritch_blast.name
@@ -54,8 +99,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Default 1`] = `
       </button><button id="fire-bolt-button" title="spells.cantrips.fire_bolt.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.fire_bolt.name
@@ -63,8 +117,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Default 1`] = `
       </button><button id="guidance-button" title="spells.cantrips.guidance.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.guidance.name
@@ -72,8 +135,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Default 1`] = `
       </button><button id="light-button" title="spells.cantrips.light.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.light.name
@@ -81,8 +153,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Default 1`] = `
       </button><button id="mage-hand-button" title="spells.cantrips.mage_hand.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.mage_hand.name
@@ -90,8 +171,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Default 1`] = `
       </button><button id="mending-button" title="spells.cantrips.mending.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.mending.name
@@ -99,8 +189,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Default 1`] = `
       </button><button id="message-button" title="spells.cantrips.message.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.message.name
@@ -108,8 +207,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Default 1`] = `
       </button><button id="minor-illusion-button" title="spells.cantrips.minor_illusion.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.minor_illusion.name
@@ -117,8 +225,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Default 1`] = `
       </button><button id="poison-spray-button" title="spells.cantrips.poison_spray.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.poison_spray.name
@@ -126,8 +243,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Default 1`] = `
       </button><button id="prestidigitation-button" title="spells.cantrips.prestidigitation.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.prestidigitation.name
@@ -135,8 +261,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Default 1`] = `
       </button><button id="produce-flame-button" title="spells.cantrips.produce_flame.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.produce_flame.name
@@ -144,8 +279,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Default 1`] = `
       </button><button id="ray-of-frost-button" title="spells.cantrips.ray_of_frost.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.ray_of_frost.name
@@ -153,8 +297,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Default 1`] = `
       </button><button id="resistance-button" title="spells.cantrips.resistance.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.resistance.name
@@ -162,8 +315,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Default 1`] = `
       </button><button id="sacred-flame-button" title="spells.cantrips.sacred_flame.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.sacred_flame.name
@@ -171,8 +333,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Default 1`] = `
       </button><button id="shillelagh-button" title="spells.cantrips.shillelagh.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.shillelagh.name
@@ -180,8 +351,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Default 1`] = `
       </button><button id="shocking-grasp-button" title="spells.cantrips.shocking_grasp.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.shocking_grasp.name
@@ -189,8 +369,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Default 1`] = `
       </button><button id="thaumaturgy-button" title="spells.cantrips.thaumaturgy.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.thaumaturgy.name
@@ -198,8 +387,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Default 1`] = `
       </button><button id="true-strike-button" title="spells.cantrips.true_strike.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.true_strike.name
@@ -207,8 +405,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Default 1`] = `
       </button><button id="vicious-mockery-button" title="spells.cantrips.vicious_mockery.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.vicious_mockery.name
@@ -228,8 +435,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Learn Spell 1`] = `
     <section class="spells-cards-area"><button id="acid-splash-button" title="spells.cantrips.acid_splash.name spell_library.buttons.titles.default" class="spells-card card learned">
         <div class="spell-icons-area">
           <mdicon-stub name="check-bold" class="learned-icon spell-icon"></mdicon-stub>
+          <div class="tooltip learned-tooltip" style="">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.acid_splash.name
@@ -237,8 +453,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Learn Spell 1`] = `
       </button><button id="chill-touch-button" title="spells.cantrips.chill_touch.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.chill_touch.name
@@ -246,8 +471,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Learn Spell 1`] = `
       </button><button id="dancing-lights-button" title="spells.cantrips.dancing_lights.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.dancing_lights.name
@@ -255,8 +489,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Learn Spell 1`] = `
       </button><button id="druidcraft-button" title="spells.cantrips.druidcraft.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.druidcraft.name
@@ -264,8 +507,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Learn Spell 1`] = `
       </button><button id="eldritch-blast-button" title="spells.cantrips.eldritch_blast.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.eldritch_blast.name
@@ -273,8 +525,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Learn Spell 1`] = `
       </button><button id="fire-bolt-button" title="spells.cantrips.fire_bolt.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.fire_bolt.name
@@ -282,8 +543,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Learn Spell 1`] = `
       </button><button id="guidance-button" title="spells.cantrips.guidance.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.guidance.name
@@ -291,8 +561,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Learn Spell 1`] = `
       </button><button id="light-button" title="spells.cantrips.light.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.light.name
@@ -300,8 +579,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Learn Spell 1`] = `
       </button><button id="mage-hand-button" title="spells.cantrips.mage_hand.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.mage_hand.name
@@ -309,8 +597,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Learn Spell 1`] = `
       </button><button id="mending-button" title="spells.cantrips.mending.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.mending.name
@@ -318,8 +615,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Learn Spell 1`] = `
       </button><button id="message-button" title="spells.cantrips.message.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.message.name
@@ -327,8 +633,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Learn Spell 1`] = `
       </button><button id="minor-illusion-button" title="spells.cantrips.minor_illusion.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.minor_illusion.name
@@ -336,8 +651,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Learn Spell 1`] = `
       </button><button id="poison-spray-button" title="spells.cantrips.poison_spray.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.poison_spray.name
@@ -345,8 +669,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Learn Spell 1`] = `
       </button><button id="prestidigitation-button" title="spells.cantrips.prestidigitation.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.prestidigitation.name
@@ -354,8 +687,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Learn Spell 1`] = `
       </button><button id="produce-flame-button" title="spells.cantrips.produce_flame.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.produce_flame.name
@@ -363,8 +705,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Learn Spell 1`] = `
       </button><button id="ray-of-frost-button" title="spells.cantrips.ray_of_frost.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.ray_of_frost.name
@@ -372,8 +723,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Learn Spell 1`] = `
       </button><button id="resistance-button" title="spells.cantrips.resistance.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.resistance.name
@@ -381,8 +741,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Learn Spell 1`] = `
       </button><button id="sacred-flame-button" title="spells.cantrips.sacred_flame.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.sacred_flame.name
@@ -390,8 +759,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Learn Spell 1`] = `
       </button><button id="shillelagh-button" title="spells.cantrips.shillelagh.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.shillelagh.name
@@ -399,8 +777,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Learn Spell 1`] = `
       </button><button id="shocking-grasp-button" title="spells.cantrips.shocking_grasp.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.shocking_grasp.name
@@ -408,8 +795,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Learn Spell 1`] = `
       </button><button id="thaumaturgy-button" title="spells.cantrips.thaumaturgy.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.thaumaturgy.name
@@ -417,8 +813,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Learn Spell 1`] = `
       </button><button id="true-strike-button" title="spells.cantrips.true_strike.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.true_strike.name
@@ -426,8 +831,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Learn Spell 1`] = `
       </button><button id="vicious-mockery-button" title="spells.cantrips.vicious_mockery.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.vicious_mockery.name
@@ -447,8 +861,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Show Spell Data 1`] = `
     <section class="spells-cards-area"><button id="acid-splash-button" title="spells.cantrips.acid_splash.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.acid_splash.name
@@ -456,8 +879,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Show Spell Data 1`] = `
       </button><button id="chill-touch-button" title="spells.cantrips.chill_touch.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.chill_touch.name
@@ -465,8 +897,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Show Spell Data 1`] = `
       </button><button id="dancing-lights-button" title="spells.cantrips.dancing_lights.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.dancing_lights.name
@@ -474,8 +915,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Show Spell Data 1`] = `
       </button><button id="druidcraft-button" title="spells.cantrips.druidcraft.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.druidcraft.name
@@ -483,8 +933,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Show Spell Data 1`] = `
       </button><button id="eldritch-blast-button" title="spells.cantrips.eldritch_blast.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.eldritch_blast.name
@@ -492,8 +951,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Show Spell Data 1`] = `
       </button><button id="fire-bolt-button" title="spells.cantrips.fire_bolt.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.fire_bolt.name
@@ -501,8 +969,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Show Spell Data 1`] = `
       </button><button id="guidance-button" title="spells.cantrips.guidance.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.guidance.name
@@ -510,8 +987,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Show Spell Data 1`] = `
       </button><button id="light-button" title="spells.cantrips.light.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.light.name
@@ -519,8 +1005,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Show Spell Data 1`] = `
       </button><button id="mage-hand-button" title="spells.cantrips.mage_hand.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.mage_hand.name
@@ -528,8 +1023,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Show Spell Data 1`] = `
       </button><button id="mending-button" title="spells.cantrips.mending.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.mending.name
@@ -537,8 +1041,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Show Spell Data 1`] = `
       </button><button id="message-button" title="spells.cantrips.message.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.message.name
@@ -546,8 +1059,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Show Spell Data 1`] = `
       </button><button id="minor-illusion-button" title="spells.cantrips.minor_illusion.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.minor_illusion.name
@@ -555,8 +1077,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Show Spell Data 1`] = `
       </button><button id="poison-spray-button" title="spells.cantrips.poison_spray.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.poison_spray.name
@@ -564,8 +1095,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Show Spell Data 1`] = `
       </button><button id="prestidigitation-button" title="spells.cantrips.prestidigitation.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.prestidigitation.name
@@ -573,8 +1113,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Show Spell Data 1`] = `
       </button><button id="produce-flame-button" title="spells.cantrips.produce_flame.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.produce_flame.name
@@ -582,8 +1131,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Show Spell Data 1`] = `
       </button><button id="ray-of-frost-button" title="spells.cantrips.ray_of_frost.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.ray_of_frost.name
@@ -591,8 +1149,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Show Spell Data 1`] = `
       </button><button id="resistance-button" title="spells.cantrips.resistance.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.resistance.name
@@ -600,8 +1167,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Show Spell Data 1`] = `
       </button><button id="sacred-flame-button" title="spells.cantrips.sacred_flame.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.sacred_flame.name
@@ -609,8 +1185,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Show Spell Data 1`] = `
       </button><button id="shillelagh-button" title="spells.cantrips.shillelagh.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.shillelagh.name
@@ -618,8 +1203,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Show Spell Data 1`] = `
       </button><button id="shocking-grasp-button" title="spells.cantrips.shocking_grasp.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.shocking_grasp.name
@@ -627,8 +1221,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Show Spell Data 1`] = `
       </button><button id="thaumaturgy-button" title="spells.cantrips.thaumaturgy.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.thaumaturgy.name
@@ -636,8 +1239,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Show Spell Data 1`] = `
       </button><button id="true-strike-button" title="spells.cantrips.true_strike.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.true_strike.name
@@ -645,8 +1257,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Show Spell Data 1`] = `
       </button><button id="vicious-mockery-button" title="spells.cantrips.vicious_mockery.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.vicious_mockery.name
@@ -682,8 +1303,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Unlearn Spell 1`] = `
     <section class="spells-cards-area"><button id="acid-splash-button" title="spells.cantrips.acid_splash.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.acid_splash.name
@@ -691,8 +1321,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Unlearn Spell 1`] = `
       </button><button id="chill-touch-button" title="spells.cantrips.chill_touch.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.chill_touch.name
@@ -700,8 +1339,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Unlearn Spell 1`] = `
       </button><button id="dancing-lights-button" title="spells.cantrips.dancing_lights.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.dancing_lights.name
@@ -709,8 +1357,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Unlearn Spell 1`] = `
       </button><button id="druidcraft-button" title="spells.cantrips.druidcraft.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.druidcraft.name
@@ -718,8 +1375,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Unlearn Spell 1`] = `
       </button><button id="eldritch-blast-button" title="spells.cantrips.eldritch_blast.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.eldritch_blast.name
@@ -727,8 +1393,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Unlearn Spell 1`] = `
       </button><button id="fire-bolt-button" title="spells.cantrips.fire_bolt.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.fire_bolt.name
@@ -736,8 +1411,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Unlearn Spell 1`] = `
       </button><button id="guidance-button" title="spells.cantrips.guidance.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.guidance.name
@@ -745,8 +1429,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Unlearn Spell 1`] = `
       </button><button id="light-button" title="spells.cantrips.light.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.light.name
@@ -754,8 +1447,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Unlearn Spell 1`] = `
       </button><button id="mage-hand-button" title="spells.cantrips.mage_hand.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.mage_hand.name
@@ -763,8 +1465,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Unlearn Spell 1`] = `
       </button><button id="mending-button" title="spells.cantrips.mending.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.mending.name
@@ -772,8 +1483,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Unlearn Spell 1`] = `
       </button><button id="message-button" title="spells.cantrips.message.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.message.name
@@ -781,8 +1501,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Unlearn Spell 1`] = `
       </button><button id="minor-illusion-button" title="spells.cantrips.minor_illusion.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.minor_illusion.name
@@ -790,8 +1519,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Unlearn Spell 1`] = `
       </button><button id="poison-spray-button" title="spells.cantrips.poison_spray.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.poison_spray.name
@@ -799,8 +1537,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Unlearn Spell 1`] = `
       </button><button id="prestidigitation-button" title="spells.cantrips.prestidigitation.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.prestidigitation.name
@@ -808,8 +1555,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Unlearn Spell 1`] = `
       </button><button id="produce-flame-button" title="spells.cantrips.produce_flame.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.produce_flame.name
@@ -817,8 +1573,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Unlearn Spell 1`] = `
       </button><button id="ray-of-frost-button" title="spells.cantrips.ray_of_frost.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.ray_of_frost.name
@@ -826,8 +1591,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Unlearn Spell 1`] = `
       </button><button id="resistance-button" title="spells.cantrips.resistance.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.resistance.name
@@ -835,8 +1609,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Unlearn Spell 1`] = `
       </button><button id="sacred-flame-button" title="spells.cantrips.sacred_flame.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.sacred_flame.name
@@ -844,8 +1627,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Unlearn Spell 1`] = `
       </button><button id="shillelagh-button" title="spells.cantrips.shillelagh.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.shillelagh.name
@@ -853,8 +1645,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Unlearn Spell 1`] = `
       </button><button id="shocking-grasp-button" title="spells.cantrips.shocking_grasp.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.shocking_grasp.name
@@ -862,8 +1663,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Unlearn Spell 1`] = `
       </button><button id="thaumaturgy-button" title="spells.cantrips.thaumaturgy.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.thaumaturgy.name
@@ -871,8 +1681,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Unlearn Spell 1`] = `
       </button><button id="true-strike-button" title="spells.cantrips.true_strike.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.true_strike.name
@@ -880,8 +1699,17 @@ exports[`Spell Library - Cantrips Component Snapshot - Unlearn Spell 1`] = `
       </button><button id="vicious-mockery-button" title="spells.cantrips.vicious_mockery.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.cantrips.vicious_mockery.name

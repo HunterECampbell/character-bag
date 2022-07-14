@@ -12,8 +12,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
     <section class="spells-cards-area"><button id="blade-barrier-button" title="spells.level_6.blade_barrier.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.blade_barrier.name
@@ -21,8 +30,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
       </button><button id="chain-lightning-button" title="spells.level_6.chain_lightning.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.chain_lightning.name
@@ -30,8 +48,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
       </button><button id="circle-of-death-button" title="spells.level_6.circle_of_death.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.circle_of_death.name
@@ -39,8 +66,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
       </button><button id="conjure-fey-button" title="spells.level_6.conjure_fey.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.conjure_fey.name
@@ -48,8 +84,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
       </button><button id="contingency-button" title="spells.level_6.contingency.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.contingency.name
@@ -57,8 +102,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
       </button><button id="create-undead-button" title="spells.level_6.create_undead.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.create_undead.name
@@ -66,8 +120,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
       </button><button id="disintegrate-button" title="spells.level_6.disintegrate.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.disintegrate.name
@@ -75,8 +138,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
       </button><button id="eyebite-button" title="spells.level_6.eyebite.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.eyebite.name
@@ -84,8 +156,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
       </button><button id="find-the-path-button" title="spells.level_6.find_the_path.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.find_the_path.name
@@ -93,8 +174,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
       </button><button id="flesh-to-stone-button" title="spells.level_6.flesh_to_stone.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.flesh_to_stone.name
@@ -102,8 +192,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
       </button><button id="forbiddance-button" title="spells.level_6.forbiddance.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.forbiddance.name
@@ -111,8 +210,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
       </button><button id="freezing-sphere-button" title="spells.level_6.freezing_sphere.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.freezing_sphere.name
@@ -120,8 +228,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
       </button><button id="globe-of-invulnerability-button" title="spells.level_6.globe_of_invulnerability.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.globe_of_invulnerability.name
@@ -129,8 +246,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
       </button><button id="guards-and-wards-button" title="spells.level_6.guards_and_wards.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.guards_and_wards.name
@@ -138,8 +264,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
       </button><button id="harm-button" title="spells.level_6.harm.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.harm.name
@@ -147,8 +282,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
       </button><button id="heal-button" title="spells.level_6.heal.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <mdicon-stub name="bottle-tonic-plus" class="heal-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.heal.name
@@ -156,8 +300,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
       </button><button id="heroes-feast-button" title="spells.level_6.heroes_feast.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <mdicon-stub name="bottle-tonic-plus" class="heal-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.heroes_feast.name
@@ -165,8 +318,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
       </button><button id="instant-summons-button" title="spells.level_6.instant_summons.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.instant_summons.name
@@ -174,8 +336,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
       </button><button id="magic-jar-button" title="spells.level_6.magic_jar.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.magic_jar.name
@@ -183,8 +354,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
       </button><button id="mass-suggestion-button" title="spells.level_6.mass_suggestion.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.mass_suggestion.name
@@ -192,8 +372,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
       </button><button id="move-earth-button" title="spells.level_6.move_earth.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.move_earth.name
@@ -201,8 +390,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
       </button><button id="planar-ally-button" title="spells.level_6.planar_ally.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.planar_ally.name
@@ -210,8 +408,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
       </button><button id="programmed-illusion-button" title="spells.level_6.programmed_illusion.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.programmed_illusion.name
@@ -219,8 +426,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
       </button><button id="sunbeam-button" title="spells.level_6.sunbeam.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.sunbeam.name
@@ -228,8 +444,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
       </button><button id="transport-via-plants-button" title="spells.level_6.transport_via_plants.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.transport_via_plants.name
@@ -237,8 +462,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
       </button><button id="true-seeing-button" title="spells.level_6.true_seeing.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.true_seeing.name
@@ -246,8 +480,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
       </button><button id="wall-of-ice-button" title="spells.level_6.wall_of_ice.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.wall_of_ice.name
@@ -255,8 +498,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
       </button><button id="wall-of-thorns-button" title="spells.level_6.wall_of_thorns.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.wall_of_thorns.name
@@ -264,8 +516,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
       </button><button id="wind-walk-button" title="spells.level_6.wind_walk.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.wind_walk.name
@@ -273,8 +534,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
       </button><button id="word-of-recall-button" title="spells.level_6.word_of_recall.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.word_of_recall.name
@@ -297,8 +567,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
     <section class="spells-cards-area"><button id="blade-barrier-button" title="spells.level_6.blade_barrier.name spell_library.buttons.titles.default" class="spells-card card learned">
         <div class="spell-icons-area">
           <mdicon-stub name="check-bold" class="learned-icon spell-icon"></mdicon-stub>
+          <div class="tooltip learned-tooltip" style="">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.blade_barrier.name
@@ -306,8 +585,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
       </button><button id="chain-lightning-button" title="spells.level_6.chain_lightning.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.chain_lightning.name
@@ -315,8 +603,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
       </button><button id="circle-of-death-button" title="spells.level_6.circle_of_death.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.circle_of_death.name
@@ -324,8 +621,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
       </button><button id="conjure-fey-button" title="spells.level_6.conjure_fey.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.conjure_fey.name
@@ -333,8 +639,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
       </button><button id="contingency-button" title="spells.level_6.contingency.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.contingency.name
@@ -342,8 +657,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
       </button><button id="create-undead-button" title="spells.level_6.create_undead.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.create_undead.name
@@ -351,8 +675,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
       </button><button id="disintegrate-button" title="spells.level_6.disintegrate.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.disintegrate.name
@@ -360,8 +693,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
       </button><button id="eyebite-button" title="spells.level_6.eyebite.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.eyebite.name
@@ -369,8 +711,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
       </button><button id="find-the-path-button" title="spells.level_6.find_the_path.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.find_the_path.name
@@ -378,8 +729,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
       </button><button id="flesh-to-stone-button" title="spells.level_6.flesh_to_stone.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.flesh_to_stone.name
@@ -387,8 +747,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
       </button><button id="forbiddance-button" title="spells.level_6.forbiddance.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.forbiddance.name
@@ -396,8 +765,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
       </button><button id="freezing-sphere-button" title="spells.level_6.freezing_sphere.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.freezing_sphere.name
@@ -405,8 +783,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
       </button><button id="globe-of-invulnerability-button" title="spells.level_6.globe_of_invulnerability.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.globe_of_invulnerability.name
@@ -414,8 +801,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
       </button><button id="guards-and-wards-button" title="spells.level_6.guards_and_wards.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.guards_and_wards.name
@@ -423,8 +819,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
       </button><button id="harm-button" title="spells.level_6.harm.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.harm.name
@@ -432,8 +837,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
       </button><button id="heal-button" title="spells.level_6.heal.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <mdicon-stub name="bottle-tonic-plus" class="heal-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.heal.name
@@ -441,8 +855,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
       </button><button id="heroes-feast-button" title="spells.level_6.heroes_feast.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <mdicon-stub name="bottle-tonic-plus" class="heal-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.heroes_feast.name
@@ -450,8 +873,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
       </button><button id="instant-summons-button" title="spells.level_6.instant_summons.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.instant_summons.name
@@ -459,8 +891,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
       </button><button id="magic-jar-button" title="spells.level_6.magic_jar.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.magic_jar.name
@@ -468,8 +909,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
       </button><button id="mass-suggestion-button" title="spells.level_6.mass_suggestion.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.mass_suggestion.name
@@ -477,8 +927,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
       </button><button id="move-earth-button" title="spells.level_6.move_earth.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.move_earth.name
@@ -486,8 +945,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
       </button><button id="planar-ally-button" title="spells.level_6.planar_ally.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.planar_ally.name
@@ -495,8 +963,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
       </button><button id="programmed-illusion-button" title="spells.level_6.programmed_illusion.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.programmed_illusion.name
@@ -504,8 +981,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
       </button><button id="sunbeam-button" title="spells.level_6.sunbeam.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.sunbeam.name
@@ -513,8 +999,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
       </button><button id="transport-via-plants-button" title="spells.level_6.transport_via_plants.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.transport_via_plants.name
@@ -522,8 +1017,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
       </button><button id="true-seeing-button" title="spells.level_6.true_seeing.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.true_seeing.name
@@ -531,8 +1035,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
       </button><button id="wall-of-ice-button" title="spells.level_6.wall_of_ice.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.wall_of_ice.name
@@ -540,8 +1053,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
       </button><button id="wall-of-thorns-button" title="spells.level_6.wall_of_thorns.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.wall_of_thorns.name
@@ -549,8 +1071,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
       </button><button id="wind-walk-button" title="spells.level_6.wind_walk.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.wind_walk.name
@@ -558,8 +1089,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
       </button><button id="word-of-recall-button" title="spells.level_6.word_of_recall.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.word_of_recall.name
@@ -582,8 +1122,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
     <section class="spells-cards-area"><button id="blade-barrier-button" title="spells.level_6.blade_barrier.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.blade_barrier.name
@@ -591,8 +1140,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
       </button><button id="chain-lightning-button" title="spells.level_6.chain_lightning.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.chain_lightning.name
@@ -600,8 +1158,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
       </button><button id="circle-of-death-button" title="spells.level_6.circle_of_death.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.circle_of_death.name
@@ -609,8 +1176,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
       </button><button id="conjure-fey-button" title="spells.level_6.conjure_fey.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.conjure_fey.name
@@ -618,8 +1194,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
       </button><button id="contingency-button" title="spells.level_6.contingency.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.contingency.name
@@ -627,8 +1212,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
       </button><button id="create-undead-button" title="spells.level_6.create_undead.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.create_undead.name
@@ -636,8 +1230,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
       </button><button id="disintegrate-button" title="spells.level_6.disintegrate.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.disintegrate.name
@@ -645,8 +1248,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
       </button><button id="eyebite-button" title="spells.level_6.eyebite.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.eyebite.name
@@ -654,8 +1266,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
       </button><button id="find-the-path-button" title="spells.level_6.find_the_path.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.find_the_path.name
@@ -663,8 +1284,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
       </button><button id="flesh-to-stone-button" title="spells.level_6.flesh_to_stone.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.flesh_to_stone.name
@@ -672,8 +1302,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
       </button><button id="forbiddance-button" title="spells.level_6.forbiddance.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.forbiddance.name
@@ -681,8 +1320,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
       </button><button id="freezing-sphere-button" title="spells.level_6.freezing_sphere.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.freezing_sphere.name
@@ -690,8 +1338,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
       </button><button id="globe-of-invulnerability-button" title="spells.level_6.globe_of_invulnerability.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.globe_of_invulnerability.name
@@ -699,8 +1356,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
       </button><button id="guards-and-wards-button" title="spells.level_6.guards_and_wards.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.guards_and_wards.name
@@ -708,8 +1374,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
       </button><button id="harm-button" title="spells.level_6.harm.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.harm.name
@@ -717,8 +1392,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
       </button><button id="heal-button" title="spells.level_6.heal.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <mdicon-stub name="bottle-tonic-plus" class="heal-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.heal.name
@@ -726,8 +1410,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
       </button><button id="heroes-feast-button" title="spells.level_6.heroes_feast.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <mdicon-stub name="bottle-tonic-plus" class="heal-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.heroes_feast.name
@@ -735,8 +1428,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
       </button><button id="instant-summons-button" title="spells.level_6.instant_summons.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.instant_summons.name
@@ -744,8 +1446,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
       </button><button id="magic-jar-button" title="spells.level_6.magic_jar.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.magic_jar.name
@@ -753,8 +1464,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
       </button><button id="mass-suggestion-button" title="spells.level_6.mass_suggestion.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.mass_suggestion.name
@@ -762,8 +1482,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
       </button><button id="move-earth-button" title="spells.level_6.move_earth.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.move_earth.name
@@ -771,8 +1500,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
       </button><button id="planar-ally-button" title="spells.level_6.planar_ally.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.planar_ally.name
@@ -780,8 +1518,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
       </button><button id="programmed-illusion-button" title="spells.level_6.programmed_illusion.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.programmed_illusion.name
@@ -789,8 +1536,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
       </button><button id="sunbeam-button" title="spells.level_6.sunbeam.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.sunbeam.name
@@ -798,8 +1554,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
       </button><button id="transport-via-plants-button" title="spells.level_6.transport_via_plants.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.transport_via_plants.name
@@ -807,8 +1572,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
       </button><button id="true-seeing-button" title="spells.level_6.true_seeing.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.true_seeing.name
@@ -816,8 +1590,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
       </button><button id="wall-of-ice-button" title="spells.level_6.wall_of_ice.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.wall_of_ice.name
@@ -825,8 +1608,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
       </button><button id="wall-of-thorns-button" title="spells.level_6.wall_of_thorns.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.wall_of_thorns.name
@@ -834,8 +1626,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
       </button><button id="wind-walk-button" title="spells.level_6.wind_walk.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.wind_walk.name
@@ -843,8 +1644,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
       </button><button id="word-of-recall-button" title="spells.level_6.word_of_recall.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.word_of_recall.name
@@ -883,8 +1693,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
     <section class="spells-cards-area"><button id="blade-barrier-button" title="spells.level_6.blade_barrier.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.blade_barrier.name
@@ -892,8 +1711,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
       </button><button id="chain-lightning-button" title="spells.level_6.chain_lightning.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.chain_lightning.name
@@ -901,8 +1729,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
       </button><button id="circle-of-death-button" title="spells.level_6.circle_of_death.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.circle_of_death.name
@@ -910,8 +1747,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
       </button><button id="conjure-fey-button" title="spells.level_6.conjure_fey.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.conjure_fey.name
@@ -919,8 +1765,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
       </button><button id="contingency-button" title="spells.level_6.contingency.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.contingency.name
@@ -928,8 +1783,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
       </button><button id="create-undead-button" title="spells.level_6.create_undead.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.create_undead.name
@@ -937,8 +1801,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
       </button><button id="disintegrate-button" title="spells.level_6.disintegrate.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.disintegrate.name
@@ -946,8 +1819,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
       </button><button id="eyebite-button" title="spells.level_6.eyebite.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.eyebite.name
@@ -955,8 +1837,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
       </button><button id="find-the-path-button" title="spells.level_6.find_the_path.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.find_the_path.name
@@ -964,8 +1855,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
       </button><button id="flesh-to-stone-button" title="spells.level_6.flesh_to_stone.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.flesh_to_stone.name
@@ -973,8 +1873,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
       </button><button id="forbiddance-button" title="spells.level_6.forbiddance.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.forbiddance.name
@@ -982,8 +1891,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
       </button><button id="freezing-sphere-button" title="spells.level_6.freezing_sphere.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.freezing_sphere.name
@@ -991,8 +1909,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
       </button><button id="globe-of-invulnerability-button" title="spells.level_6.globe_of_invulnerability.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.globe_of_invulnerability.name
@@ -1000,8 +1927,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
       </button><button id="guards-and-wards-button" title="spells.level_6.guards_and_wards.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.guards_and_wards.name
@@ -1009,8 +1945,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
       </button><button id="harm-button" title="spells.level_6.harm.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.harm.name
@@ -1018,8 +1963,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
       </button><button id="heal-button" title="spells.level_6.heal.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <mdicon-stub name="bottle-tonic-plus" class="heal-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.heal.name
@@ -1027,8 +1981,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
       </button><button id="heroes-feast-button" title="spells.level_6.heroes_feast.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <mdicon-stub name="bottle-tonic-plus" class="heal-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.heroes_feast.name
@@ -1036,8 +1999,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
       </button><button id="instant-summons-button" title="spells.level_6.instant_summons.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.instant_summons.name
@@ -1045,8 +2017,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
       </button><button id="magic-jar-button" title="spells.level_6.magic_jar.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.magic_jar.name
@@ -1054,8 +2035,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
       </button><button id="mass-suggestion-button" title="spells.level_6.mass_suggestion.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.mass_suggestion.name
@@ -1063,8 +2053,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
       </button><button id="move-earth-button" title="spells.level_6.move_earth.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.move_earth.name
@@ -1072,8 +2071,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
       </button><button id="planar-ally-button" title="spells.level_6.planar_ally.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.planar_ally.name
@@ -1081,8 +2089,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
       </button><button id="programmed-illusion-button" title="spells.level_6.programmed_illusion.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.programmed_illusion.name
@@ -1090,8 +2107,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
       </button><button id="sunbeam-button" title="spells.level_6.sunbeam.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.sunbeam.name
@@ -1099,8 +2125,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
       </button><button id="transport-via-plants-button" title="spells.level_6.transport_via_plants.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.transport_via_plants.name
@@ -1108,8 +2143,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
       </button><button id="true-seeing-button" title="spells.level_6.true_seeing.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.true_seeing.name
@@ -1117,8 +2161,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
       </button><button id="wall-of-ice-button" title="spells.level_6.wall_of_ice.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.wall_of_ice.name
@@ -1126,8 +2179,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
       </button><button id="wall-of-thorns-button" title="spells.level_6.wall_of_thorns.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
+          <div class="tooltip">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.wall_of_thorns.name
@@ -1135,8 +2197,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
       </button><button id="wind-walk-button" title="spells.level_6.wind_walk.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.wind_walk.name
@@ -1144,8 +2215,17 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
       </button><button id="word-of-recall-button" title="spells.level_6.word_of_recall.name spell_library.buttons.titles.default" class="spells-card card">
         <div class="spell-icons-area">
           <!---->
+          <div class="tooltip learned-tooltip" style="display: none;">
+            spell_library.tooltips.learned_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.attack_spell
+          </div>
           <!---->
+          <div class="tooltip" style="display: none;">
+            spell_library.tooltips.healing_spell
+          </div>
         </div>
         <p class="spell-name">
           spells.level_6.word_of_recall.name
