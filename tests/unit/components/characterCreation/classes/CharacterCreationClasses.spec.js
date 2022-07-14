@@ -188,7 +188,7 @@ describe('Character Creation Classes Component', () => {
     expect(wrapper.vm.showClassData).toBe(false);
   });
 
-  it('Modal - Class Selection & Deselection', async () => {
+  it('Modal - Class Selection & Deselection & Emits Validity', async () => {
     expect(state.selectedClass).toEqual({});
     expect(wrapper.find('#deselect-character-button-top').exists()).toBe(false);
     for (let i = 0; i < classesJSON.length; i++) {
