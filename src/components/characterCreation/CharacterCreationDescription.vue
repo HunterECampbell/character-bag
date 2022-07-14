@@ -1,11 +1,11 @@
 <template>
   <div id="character-creation-description-area">
-    <section id="character-creation-description" class="card">
+    <div id="character-creation-description" class="card">
       <h1 id="creation-description-header" class="card-header">
         {{ $t('character_creation.description.header') }}
       </h1>
 
-      <div id="description-character-name-area">
+      <section id="description-character-name-area">
         <label for="description-character-name">
           {{ $t('character_creation.description.labels.name') }}*
         </label>
@@ -14,9 +14,9 @@
           v-model="characterName"
           @input="updateStoreAndCheckIsValid"
         />
-      </div>
+      </section>
 
-      <div id="description-alignment-area">
+      <section id="description-alignment-area">
         <h2 id="alignment-subheader" class="card-subheader">
           {{ $t('character_creation.description.subheaders.alignment') }}
         </h2>
@@ -115,8 +115,53 @@
             <ChaoticEvilIcon class="alignment-icon" />
           </button>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section id="description-textareas-area">
+        <section id="three-textareas">
+          <div class="textarea-area">
+            <label for="ideals-textarea">
+              {{ $t('character_creation.description.labels.ideals') }}
+            </label>
+            <textarea id="ideals-textarea" v-model="ideals" @input="updateStoreAndCheckIsValid" />
+          </div>
+          <div id="bonds-area" class="textarea-area">
+            <label for="bonds-textarea">
+              {{ $t('character_creation.description.labels.bonds') }}
+            </label>
+            <textarea id="bonds-textarea" v-model="bonds" @input="updateStoreAndCheckIsValid" />
+          </div>
+          <div class="textarea-area">
+            <label for="flaws-textarea">
+              {{ $t('character_creation.description.labels.flaws') }}
+            </label>
+            <textarea id="flaws-textarea" v-model="flaws" @input="updateStoreAndCheckIsValid" />
+          </div>
+        </section>
+
+        <div class="textarea-area">
+          <label for="physical-appearance-textarea">
+            {{ $t('character_creation.description.labels.physical_appearance') }}
+          </label>
+          <textarea
+            id="physical-appearance-textarea"
+            v-model="physicalAppearance"
+            @input="updateStoreAndCheckIsValid"
+          />
+        </div>
+
+        <div class="textarea-area">
+          <label for="backstory-textarea">
+            {{ $t('character_creation.description.labels.backstory') }}
+          </label>
+          <textarea
+            id="backstory-textarea"
+            v-model="backstory"
+            @input="updateStoreAndCheckIsValid"
+          />
+        </div>
+      </section>
+    </div>
   </div>
 </template>
 
@@ -138,7 +183,12 @@ export default {
         neutralEvil: 'neutral_evil',
         chaoticEvil: 'chaotic_evil',
       },
+      backstory: '',
+      bonds: '',
       characterName: '',
+      flaws: '',
+      ideals: '',
+      physicalAppearance: '',
       selectedAlignment: '',
     };
   },
@@ -151,8 +201,13 @@ export default {
     ...mapMutations('characterCreation', ['setSelectedDescription']),
     updateStoreAndCheckIsValid() {
       const payload = {
-        characterName: this.characterName,
         alignment: this.selectedAlignment,
+        backstory: this.backstory,
+        bonds: this.bonds,
+        characterName: this.characterName,
+        flaws: this.flaws,
+        ideals: this.ideals,
+        physicalAppearance: this.physicalAppearance,
       };
 
       this.setSelectedDescription(payload);
@@ -164,6 +219,9 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+$alignment-size: 250px;
+$alignment-margin: 16px;
+
 #character-creation-description-area {
   height: 94%;
   margin-top: -42px;
@@ -186,8 +244,6 @@ export default {
       margin-bottom: 0;
     }
 
-    $alignment-size: 250px;
-    $alignment-margin: 16px;
     #alignments-area {
       margin: 0 auto;
       display: flex;
@@ -239,16 +295,46 @@ export default {
         border: solid 4px var(--primary-text-color) !important;
       }
     }
+
+    #description-textareas-area {
+      margin-top: 32px;
+
+      .textarea-area {
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+
+        textarea {
+          width: inherit;
+        }
+      }
+
+      #three-textareas {
+        display: flex;
+      }
+
+      #bonds-area {
+        padding: 0 32px;
+      }
+    }
   }
 }
 
 @media (max-width: $phone) {
   #alignments-area {
-    width: 250px !important;
+    width: $alignment-size !important;
 
     .description-alignment {
-      margin: 8px 0 !important;
+      margin: $alignment-margin/2 0 !important;
     }
+  }
+
+  #three-textareas {
+    flex-direction: column;
+  }
+
+  #bonds-area {
+    padding: 0 !important;
   }
 }
 </style>

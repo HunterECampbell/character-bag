@@ -29,7 +29,6 @@ const characterCreation = {
     },
     setSelectedDescription(state, payload) {
       state.selectedDescription = payload;
-      console.log('here', state.selectedDescription);
     },
     setSelectedRace(state, payload) {
       state.selectedRace = payload;
