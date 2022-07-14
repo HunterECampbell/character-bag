@@ -283,7 +283,6 @@ export default {
               width: 100px;
               margin-left: 120px;
             }
-
             .proficient-icon:hover ~ .tooltip {
               visibility: visible;
               animation: fade-in 0.3s;

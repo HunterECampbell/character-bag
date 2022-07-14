@@ -2216,6 +2216,11 @@
         "learn_spell": "Learn Spell Button",
         "forget_spell": "Forget Spell Button"
       }
+    },
+    "tooltips": {
+      "known_spell": "Known Spell",
+      "attack_spell": "Attack Spell",
+      "healing_spell": "Healing Spell"
     }
   },
 
