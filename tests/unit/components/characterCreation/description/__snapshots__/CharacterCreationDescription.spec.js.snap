@@ -11,7 +11,7 @@ exports[`Character Creation Description Component Snapshot - Default 1`] = `
       </label> <input id="description-character-name"></section>
     <section id="description-alignment-area">
       <h2 id="alignment-subheader" class="card-subheader">
-        character_creation.description.subheaders.alignment
+        character_creation.description.subheaders.alignment*
       </h2>
       <div id="alignments-area"><button id="lawful-good-alignment" class="description-alignment card">
           <p class="alignment-header">

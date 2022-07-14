@@ -18,7 +18,7 @@
 
       <section id="description-alignment-area">
         <h2 id="alignment-subheader" class="card-subheader">
-          {{ $t('character_creation.description.subheaders.alignment') }}
+          {{ $t('character_creation.description.subheaders.alignment') }}*
         </h2>
 
         <div id="alignments-area">
