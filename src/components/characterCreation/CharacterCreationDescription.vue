@@ -23,6 +23,7 @@
 
         <div id="alignments-area">
           <button
+            id="lawful-good-alignment"
             class="description-alignment card"
             :class="{ 'selected-alignment': selectedAlignment === ALIGNMENTS.lawfulGood }"
             @click="selectedAlignment = ALIGNMENTS.lawfulGood"
@@ -33,6 +34,7 @@
             <LawfulGoodIcon class="alignment-icon" />
           </button>
           <button
+            id="neutral-good-alignment"
             class="description-alignment card"
             :class="{ 'selected-alignment': selectedAlignment === ALIGNMENTS.neutralGood }"
             @click="selectedAlignment = ALIGNMENTS.neutralGood"
@@ -43,6 +45,7 @@
             <NeutralGoodIcon class="alignment-icon" />
           </button>
           <button
+            id="chaotic-good-alignment"
             class="description-alignment card"
             :class="{ 'selected-alignment': selectedAlignment === ALIGNMENTS.chaoticGood }"
             @click="selectedAlignment = ALIGNMENTS.chaoticGood"
@@ -54,6 +57,7 @@
           </button>
 
           <button
+            id="lawful-neutral-alignment"
             class="description-alignment card"
             :class="{ 'selected-alignment': selectedAlignment === ALIGNMENTS.lawfulNeutral }"
             @click="selectedAlignment = ALIGNMENTS.lawfulNeutral"
@@ -64,6 +68,7 @@
             <LawfulNeutralIcon class="alignment-icon" />
           </button>
           <button
+            id="neutral-alignment"
             class="description-alignment card"
             :class="{ 'selected-alignment': selectedAlignment === ALIGNMENTS.neutral }"
             @click="selectedAlignment = ALIGNMENTS.neutral"
@@ -74,6 +79,7 @@
             <NeutralIcon class="alignment-icon" />
           </button>
           <button
+            id="chaotic-neutral-alignment"
             class="description-alignment card"
             :class="{ 'selected-alignment': selectedAlignment === ALIGNMENTS.chaoticNeutral }"
             @click="selectedAlignment = ALIGNMENTS.chaoticNeutral"
@@ -85,6 +91,7 @@
           </button>
 
           <button
+            id="lawful-evil-alignment"
             class="description-alignment card"
             :class="{ 'selected-alignment': selectedAlignment === ALIGNMENTS.lawfulEvil }"
             @click="selectedAlignment = ALIGNMENTS.lawfulEvil"
@@ -95,6 +102,7 @@
             <LawfulEvilIcon class="alignment-icon" />
           </button>
           <button
+            id="neutral-evil-alignment"
             class="description-alignment card"
             :class="{ 'selected-alignment': selectedAlignment === ALIGNMENTS.neutralEvil }"
             @click="selectedAlignment = ALIGNMENTS.neutralEvil"
@@ -105,6 +113,7 @@
             <NeutralEvilIcon class="alignment-icon" />
           </button>
           <button
+            id="chaotic-evil-alignment"
             class="description-alignment card"
             :class="{ 'selected-alignment': selectedAlignment === ALIGNMENTS.chaoticEvil }"
             @click="selectedAlignment = ALIGNMENTS.chaoticEvil"
@@ -209,10 +218,10 @@ export default {
         ideals: this.ideals,
         physicalAppearance: this.physicalAppearance,
       };
-
       this.setSelectedDescription(payload);
 
-      this.$emit('descriptionIsValid', this.characterName && this.selectedAlignment);
+      const valid = this.characterName !== '' && this.selectedAlignment !== '';
+      this.$emit('descriptionIsValid', valid);
     },
   },
 };

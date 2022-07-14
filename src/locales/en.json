@@ -2152,7 +2152,7 @@
         "alignment": "Alignment"
       },
       "labels": {
-        "name": "Name",
+        "name": "Character Name",
         "lawful_good": "Lawful Good",
         "lawful_neutral": "Lawful Neutral",
         "lawful_evil": "Lawful Evil",
