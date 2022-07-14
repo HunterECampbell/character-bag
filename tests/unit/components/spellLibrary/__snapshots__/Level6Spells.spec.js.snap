@@ -13,7 +13,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -31,7 +31,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
           <div class="tooltip">
@@ -49,7 +49,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
           <div class="tooltip">
@@ -67,7 +67,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -85,7 +85,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -103,7 +103,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -121,7 +121,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
           <div class="tooltip">
@@ -139,7 +139,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -157,7 +157,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -175,7 +175,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -193,7 +193,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
           <div class="tooltip">
@@ -211,7 +211,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
           <div class="tooltip">
@@ -229,7 +229,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -247,7 +247,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -265,7 +265,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
           <div class="tooltip">
@@ -283,7 +283,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -301,7 +301,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -319,7 +319,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -337,7 +337,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -355,7 +355,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -373,7 +373,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -391,7 +391,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -409,7 +409,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -427,7 +427,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
           <div class="tooltip">
@@ -445,7 +445,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -463,7 +463,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -481,7 +481,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
           <div class="tooltip">
@@ -499,7 +499,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
           <div class="tooltip">
@@ -517,7 +517,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -535,7 +535,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Default 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -568,7 +568,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
         <div class="spell-icons-area">
           <mdicon-stub name="check-bold" class="learned-icon spell-icon"></mdicon-stub>
           <div class="tooltip learned-tooltip" style="">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -586,7 +586,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
           <div class="tooltip">
@@ -604,7 +604,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
           <div class="tooltip">
@@ -622,7 +622,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -640,7 +640,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -658,7 +658,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -676,7 +676,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
           <div class="tooltip">
@@ -694,7 +694,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -712,7 +712,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -730,7 +730,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -748,7 +748,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
           <div class="tooltip">
@@ -766,7 +766,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
           <div class="tooltip">
@@ -784,7 +784,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -802,7 +802,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -820,7 +820,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
           <div class="tooltip">
@@ -838,7 +838,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -856,7 +856,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -874,7 +874,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -892,7 +892,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -910,7 +910,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -928,7 +928,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -946,7 +946,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -964,7 +964,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -982,7 +982,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
           <div class="tooltip">
@@ -1000,7 +1000,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -1018,7 +1018,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -1036,7 +1036,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
           <div class="tooltip">
@@ -1054,7 +1054,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
           <div class="tooltip">
@@ -1072,7 +1072,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -1090,7 +1090,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Learn Spell 1`] = `
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -1123,7 +1123,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -1141,7 +1141,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
           <div class="tooltip">
@@ -1159,7 +1159,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
           <div class="tooltip">
@@ -1177,7 +1177,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -1195,7 +1195,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -1213,7 +1213,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -1231,7 +1231,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
           <div class="tooltip">
@@ -1249,7 +1249,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -1267,7 +1267,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -1285,7 +1285,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -1303,7 +1303,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
           <div class="tooltip">
@@ -1321,7 +1321,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
           <div class="tooltip">
@@ -1339,7 +1339,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -1357,7 +1357,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -1375,7 +1375,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
           <div class="tooltip">
@@ -1393,7 +1393,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -1411,7 +1411,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -1429,7 +1429,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -1447,7 +1447,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -1465,7 +1465,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -1483,7 +1483,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -1501,7 +1501,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -1519,7 +1519,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -1537,7 +1537,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
           <div class="tooltip">
@@ -1555,7 +1555,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -1573,7 +1573,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -1591,7 +1591,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
           <div class="tooltip">
@@ -1609,7 +1609,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
           <div class="tooltip">
@@ -1627,7 +1627,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -1645,7 +1645,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Show Spell Data 1`]
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -1694,7 +1694,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -1712,7 +1712,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
           <div class="tooltip">
@@ -1730,7 +1730,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
           <div class="tooltip">
@@ -1748,7 +1748,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -1766,7 +1766,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -1784,7 +1784,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -1802,7 +1802,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
           <div class="tooltip">
@@ -1820,7 +1820,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -1838,7 +1838,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -1856,7 +1856,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -1874,7 +1874,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
           <div class="tooltip">
@@ -1892,7 +1892,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
           <div class="tooltip">
@@ -1910,7 +1910,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -1928,7 +1928,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -1946,7 +1946,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
           <div class="tooltip">
@@ -1964,7 +1964,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -1982,7 +1982,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -2000,7 +2000,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -2018,7 +2018,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -2036,7 +2036,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -2054,7 +2054,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -2072,7 +2072,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -2090,7 +2090,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -2108,7 +2108,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
           <div class="tooltip">
@@ -2126,7 +2126,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -2144,7 +2144,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -2162,7 +2162,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
           <div class="tooltip">
@@ -2180,7 +2180,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <mdicon-stub name="sword-cross" class="attack-icon spell-icon"></mdicon-stub>
           <div class="tooltip">
@@ -2198,7 +2198,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">
@@ -2216,7 +2216,7 @@ exports[`Spell Library - Level 6 Spells Component Snapshot - Unlearn Spell 1`] =
         <div class="spell-icons-area">
           <!---->
           <div class="tooltip learned-tooltip" style="display: none;">
-            spell_library.tooltips.known_spell
+            spell_library.tooltips.learned_spell
           </div>
           <!---->
           <div class="tooltip" style="display: none;">

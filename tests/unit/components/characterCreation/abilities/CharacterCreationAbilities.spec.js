@@ -15,6 +15,7 @@ describe('Character Creation Abilities Component', () => {
 
   beforeEach(async () => {
     state = {
+      selectedAbilities: {},
       selectedClass: {},
       selectedRace: {},
     };
@@ -122,5 +123,17 @@ describe('Character Creation Abilities Component', () => {
         expect(num).toBeLessThanOrEqual(18);
       });
     }
+  });
+
+  it('Abilities - Adds to Store', () => {
+    // Values are added in beforeEach
+    expect(state.selectedAbilities).toEqual({
+      charisma: 1,
+      constitution: 2,
+      dexterity: 3,
+      intelligence: 4,
+      strength: 5,
+      wisdom: 6,
+    });
   });
 });

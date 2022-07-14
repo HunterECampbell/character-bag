@@ -27,7 +27,7 @@
               v-show="learnedSpellIDs && learnedSpellIDs.includes(spell.id)"
               class="tooltip learned-tooltip"
             >
-              {{ $t('spell_library.tooltips.known_spell') }}
+              {{ $t('spell_library.tooltips.learned_spell') }}
             </div>
 
             <mdicon v-if="spell.damage" class="attack-icon spell-icon" name="sword-cross" />

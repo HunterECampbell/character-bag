@@ -135,7 +135,6 @@ export default {
   },
   computed: {
     ...mapGetters('characterCreation', ['selectedClass', 'selectedRace']),
-
     totals() {
       const payload = {
         charisma:

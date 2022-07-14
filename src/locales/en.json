@@ -2218,7 +2218,7 @@
       }
     },
     "tooltips": {
-      "known_spell": "Known Spell",
+      "learned_spell": "Learned",
       "attack_spell": "Attack Spell",
       "healing_spell": "Healing Spell"
     }
