@@ -2168,6 +2168,19 @@
         "physical_appearance": "Physical Appearance",
         "backstory": "Backstory"
       }
+    },
+    "starting_gold": {
+      "header": "Obtain Starting Gold",
+      "subheaders": {
+        "roll": "Roll",
+        "times_by_10": "and times that by 10"
+      },
+      "buttons": {
+        "generate_gold": "Auto Generate Gold",
+        "titles": {
+          "generate_gold": "Auto Generate Gold Button"
+        }
+      }
     }
   },
 
@@ -2326,6 +2339,26 @@
     "sorcerer": "Sorcerer",
     "warlock": "Warlock",
     "wizard": "Wizard"
+  },
+
+  "currencies": {
+    "copper_piece": "Copper Piece",
+    "copper_pieces": "Copper Pieces",
+    "silver_piece": "Silver Piece",
+    "silver_pieces": "Silver Pieces",
+    "electrum_piece": "Electrum Piece",
+    "electrum_pieces": "Electrum Pieces",
+    "gold_piece": "Gold Piece",
+    "gold_pieces": "Gold Pieces",
+    "platinum_piece": "Platinum Piece",
+    "platinum_pieces": "Platinum Pieces",
+    "abbreviated": {
+      "copper": "CP",
+      "silver": "SP",
+      "electrum": "EP",
+      "gold": "GP",
+      "platinum": "PP"
+    }
   },
 
   "damage_types": {

@@ -1,0 +1,402 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Character Creation Gold Component Snapshot - Barbarian Gold 1`] = `
+<div id="character-creation-starting-gold-area">
+  <div id="character-creation-starting-gold" class="card">
+    <h1 id="creation-starting-gold-header" class="card-header">
+      character_creation.starting_gold.header
+    </h1>
+    <div id="subheader-area">
+      <p class="card-subheader">
+        character_creation.starting_gold.subheaders.roll
+        2d4
+        <span>
+            character_creation.starting_gold.subheaders.times_by_10
+          </span>
+      </p>
+    </div>
+    <div id="auto-generate-button-area"><button id="auto-generate-gold-button" title="character_creation.starting_gold.buttons.titles.generate_gold" class="primary-button">
+        character_creation.starting_gold.buttons.generate_gold
+      </button></div>
+    <div id="gold-value-area" class="card">
+      <p id="gold-value-header">
+        currencies.gold_pieces
+      </p>
+      <p id="gold-value-subheader">
+        (currencies.abbreviated.gold)
+      </p>
+      <div id="input-area"><label for="gold-value-input"></label> <input id="gold-value-input" type="number"></div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Character Creation Gold Component Snapshot - Bard Gold 1`] = `
+<div id="character-creation-starting-gold-area">
+  <div id="character-creation-starting-gold" class="card">
+    <h1 id="creation-starting-gold-header" class="card-header">
+      character_creation.starting_gold.header
+    </h1>
+    <div id="subheader-area">
+      <p class="card-subheader">
+        character_creation.starting_gold.subheaders.roll
+        5d4
+        <span>
+            character_creation.starting_gold.subheaders.times_by_10
+          </span>
+      </p>
+    </div>
+    <div id="auto-generate-button-area"><button id="auto-generate-gold-button" title="character_creation.starting_gold.buttons.titles.generate_gold" class="primary-button">
+        character_creation.starting_gold.buttons.generate_gold
+      </button></div>
+    <div id="gold-value-area" class="card">
+      <p id="gold-value-header">
+        currencies.gold_pieces
+      </p>
+      <p id="gold-value-subheader">
+        (currencies.abbreviated.gold)
+      </p>
+      <div id="input-area"><label for="gold-value-input"></label> <input id="gold-value-input" type="number"></div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Character Creation Gold Component Snapshot - Cleric Gold 1`] = `
+<div id="character-creation-starting-gold-area">
+  <div id="character-creation-starting-gold" class="card">
+    <h1 id="creation-starting-gold-header" class="card-header">
+      character_creation.starting_gold.header
+    </h1>
+    <div id="subheader-area">
+      <p class="card-subheader">
+        character_creation.starting_gold.subheaders.roll
+        5d4
+        <span>
+            character_creation.starting_gold.subheaders.times_by_10
+          </span>
+      </p>
+    </div>
+    <div id="auto-generate-button-area"><button id="auto-generate-gold-button" title="character_creation.starting_gold.buttons.titles.generate_gold" class="primary-button">
+        character_creation.starting_gold.buttons.generate_gold
+      </button></div>
+    <div id="gold-value-area" class="card">
+      <p id="gold-value-header">
+        currencies.gold_pieces
+      </p>
+      <p id="gold-value-subheader">
+        (currencies.abbreviated.gold)
+      </p>
+      <div id="input-area"><label for="gold-value-input"></label> <input id="gold-value-input" type="number"></div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Character Creation Gold Component Snapshot - Default 1`] = `
+<div id="character-creation-starting-gold-area">
+  <div id="character-creation-starting-gold" class="card">
+    <h1 id="creation-starting-gold-header" class="card-header">
+      character_creation.starting_gold.header
+    </h1>
+    <div id="subheader-area">
+      <p class="card-subheader">
+        character_creation.starting_gold.subheaders.roll
+
+        <span>
+            character_creation.starting_gold.subheaders.times_by_10
+          </span>
+      </p>
+    </div>
+    <div id="auto-generate-button-area"><button id="auto-generate-gold-button" title="character_creation.starting_gold.buttons.titles.generate_gold" class="primary-button">
+        character_creation.starting_gold.buttons.generate_gold
+      </button></div>
+    <div id="gold-value-area" class="card">
+      <p id="gold-value-header">
+        currencies.gold_pieces
+      </p>
+      <p id="gold-value-subheader">
+        (currencies.abbreviated.gold)
+      </p>
+      <div id="input-area"><label for="gold-value-input"></label> <input id="gold-value-input" type="number"></div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Character Creation Gold Component Snapshot - Druid Gold 1`] = `
+<div id="character-creation-starting-gold-area">
+  <div id="character-creation-starting-gold" class="card">
+    <h1 id="creation-starting-gold-header" class="card-header">
+      character_creation.starting_gold.header
+    </h1>
+    <div id="subheader-area">
+      <p class="card-subheader">
+        character_creation.starting_gold.subheaders.roll
+        2d4
+        <span>
+            character_creation.starting_gold.subheaders.times_by_10
+          </span>
+      </p>
+    </div>
+    <div id="auto-generate-button-area"><button id="auto-generate-gold-button" title="character_creation.starting_gold.buttons.titles.generate_gold" class="primary-button">
+        character_creation.starting_gold.buttons.generate_gold
+      </button></div>
+    <div id="gold-value-area" class="card">
+      <p id="gold-value-header">
+        currencies.gold_pieces
+      </p>
+      <p id="gold-value-subheader">
+        (currencies.abbreviated.gold)
+      </p>
+      <div id="input-area"><label for="gold-value-input"></label> <input id="gold-value-input" type="number"></div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Character Creation Gold Component Snapshot - Fighter Gold 1`] = `
+<div id="character-creation-starting-gold-area">
+  <div id="character-creation-starting-gold" class="card">
+    <h1 id="creation-starting-gold-header" class="card-header">
+      character_creation.starting_gold.header
+    </h1>
+    <div id="subheader-area">
+      <p class="card-subheader">
+        character_creation.starting_gold.subheaders.roll
+        5d4
+        <span>
+            character_creation.starting_gold.subheaders.times_by_10
+          </span>
+      </p>
+    </div>
+    <div id="auto-generate-button-area"><button id="auto-generate-gold-button" title="character_creation.starting_gold.buttons.titles.generate_gold" class="primary-button">
+        character_creation.starting_gold.buttons.generate_gold
+      </button></div>
+    <div id="gold-value-area" class="card">
+      <p id="gold-value-header">
+        currencies.gold_pieces
+      </p>
+      <p id="gold-value-subheader">
+        (currencies.abbreviated.gold)
+      </p>
+      <div id="input-area"><label for="gold-value-input"></label> <input id="gold-value-input" type="number"></div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Character Creation Gold Component Snapshot - Monk Gold 1`] = `
+<div id="character-creation-starting-gold-area">
+  <div id="character-creation-starting-gold" class="card">
+    <h1 id="creation-starting-gold-header" class="card-header">
+      character_creation.starting_gold.header
+    </h1>
+    <div id="subheader-area">
+      <p class="card-subheader">
+        character_creation.starting_gold.subheaders.roll
+        5d4
+        <!---->
+      </p>
+    </div>
+    <div id="auto-generate-button-area"><button id="auto-generate-gold-button" title="character_creation.starting_gold.buttons.titles.generate_gold" class="primary-button">
+        character_creation.starting_gold.buttons.generate_gold
+      </button></div>
+    <div id="gold-value-area" class="card">
+      <p id="gold-value-header">
+        currencies.gold_pieces
+      </p>
+      <p id="gold-value-subheader">
+        (currencies.abbreviated.gold)
+      </p>
+      <div id="input-area"><label for="gold-value-input"></label> <input id="gold-value-input" type="number"></div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Character Creation Gold Component Snapshot - Paladin Gold 1`] = `
+<div id="character-creation-starting-gold-area">
+  <div id="character-creation-starting-gold" class="card">
+    <h1 id="creation-starting-gold-header" class="card-header">
+      character_creation.starting_gold.header
+    </h1>
+    <div id="subheader-area">
+      <p class="card-subheader">
+        character_creation.starting_gold.subheaders.roll
+        5d4
+        <span>
+            character_creation.starting_gold.subheaders.times_by_10
+          </span>
+      </p>
+    </div>
+    <div id="auto-generate-button-area"><button id="auto-generate-gold-button" title="character_creation.starting_gold.buttons.titles.generate_gold" class="primary-button">
+        character_creation.starting_gold.buttons.generate_gold
+      </button></div>
+    <div id="gold-value-area" class="card">
+      <p id="gold-value-header">
+        currencies.gold_pieces
+      </p>
+      <p id="gold-value-subheader">
+        (currencies.abbreviated.gold)
+      </p>
+      <div id="input-area"><label for="gold-value-input"></label> <input id="gold-value-input" type="number"></div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Character Creation Gold Component Snapshot - Ranger Gold 1`] = `
+<div id="character-creation-starting-gold-area">
+  <div id="character-creation-starting-gold" class="card">
+    <h1 id="creation-starting-gold-header" class="card-header">
+      character_creation.starting_gold.header
+    </h1>
+    <div id="subheader-area">
+      <p class="card-subheader">
+        character_creation.starting_gold.subheaders.roll
+        5d4
+        <span>
+            character_creation.starting_gold.subheaders.times_by_10
+          </span>
+      </p>
+    </div>
+    <div id="auto-generate-button-area"><button id="auto-generate-gold-button" title="character_creation.starting_gold.buttons.titles.generate_gold" class="primary-button">
+        character_creation.starting_gold.buttons.generate_gold
+      </button></div>
+    <div id="gold-value-area" class="card">
+      <p id="gold-value-header">
+        currencies.gold_pieces
+      </p>
+      <p id="gold-value-subheader">
+        (currencies.abbreviated.gold)
+      </p>
+      <div id="input-area"><label for="gold-value-input"></label> <input id="gold-value-input" type="number"></div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Character Creation Gold Component Snapshot - Rogue Gold 1`] = `
+<div id="character-creation-starting-gold-area">
+  <div id="character-creation-starting-gold" class="card">
+    <h1 id="creation-starting-gold-header" class="card-header">
+      character_creation.starting_gold.header
+    </h1>
+    <div id="subheader-area">
+      <p class="card-subheader">
+        character_creation.starting_gold.subheaders.roll
+        4d4
+        <span>
+            character_creation.starting_gold.subheaders.times_by_10
+          </span>
+      </p>
+    </div>
+    <div id="auto-generate-button-area"><button id="auto-generate-gold-button" title="character_creation.starting_gold.buttons.titles.generate_gold" class="primary-button">
+        character_creation.starting_gold.buttons.generate_gold
+      </button></div>
+    <div id="gold-value-area" class="card">
+      <p id="gold-value-header">
+        currencies.gold_pieces
+      </p>
+      <p id="gold-value-subheader">
+        (currencies.abbreviated.gold)
+      </p>
+      <div id="input-area"><label for="gold-value-input"></label> <input id="gold-value-input" type="number"></div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Character Creation Gold Component Snapshot - Sorcerer Gold 1`] = `
+<div id="character-creation-starting-gold-area">
+  <div id="character-creation-starting-gold" class="card">
+    <h1 id="creation-starting-gold-header" class="card-header">
+      character_creation.starting_gold.header
+    </h1>
+    <div id="subheader-area">
+      <p class="card-subheader">
+        character_creation.starting_gold.subheaders.roll
+        3d4
+        <span>
+            character_creation.starting_gold.subheaders.times_by_10
+          </span>
+      </p>
+    </div>
+    <div id="auto-generate-button-area"><button id="auto-generate-gold-button" title="character_creation.starting_gold.buttons.titles.generate_gold" class="primary-button">
+        character_creation.starting_gold.buttons.generate_gold
+      </button></div>
+    <div id="gold-value-area" class="card">
+      <p id="gold-value-header">
+        currencies.gold_pieces
+      </p>
+      <p id="gold-value-subheader">
+        (currencies.abbreviated.gold)
+      </p>
+      <div id="input-area"><label for="gold-value-input"></label> <input id="gold-value-input" type="number"></div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Character Creation Gold Component Snapshot - Warlock Gold 1`] = `
+<div id="character-creation-starting-gold-area">
+  <div id="character-creation-starting-gold" class="card">
+    <h1 id="creation-starting-gold-header" class="card-header">
+      character_creation.starting_gold.header
+    </h1>
+    <div id="subheader-area">
+      <p class="card-subheader">
+        character_creation.starting_gold.subheaders.roll
+        4d4
+        <span>
+            character_creation.starting_gold.subheaders.times_by_10
+          </span>
+      </p>
+    </div>
+    <div id="auto-generate-button-area"><button id="auto-generate-gold-button" title="character_creation.starting_gold.buttons.titles.generate_gold" class="primary-button">
+        character_creation.starting_gold.buttons.generate_gold
+      </button></div>
+    <div id="gold-value-area" class="card">
+      <p id="gold-value-header">
+        currencies.gold_pieces
+      </p>
+      <p id="gold-value-subheader">
+        (currencies.abbreviated.gold)
+      </p>
+      <div id="input-area"><label for="gold-value-input"></label> <input id="gold-value-input" type="number"></div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Character Creation Gold Component Snapshot - Wizard Gold 1`] = `
+<div id="character-creation-starting-gold-area">
+  <div id="character-creation-starting-gold" class="card">
+    <h1 id="creation-starting-gold-header" class="card-header">
+      character_creation.starting_gold.header
+    </h1>
+    <div id="subheader-area">
+      <p class="card-subheader">
+        character_creation.starting_gold.subheaders.roll
+        4d4
+        <span>
+            character_creation.starting_gold.subheaders.times_by_10
+          </span>
+      </p>
+    </div>
+    <div id="auto-generate-button-area"><button id="auto-generate-gold-button" title="character_creation.starting_gold.buttons.titles.generate_gold" class="primary-button">
+        character_creation.starting_gold.buttons.generate_gold
+      </button></div>
+    <div id="gold-value-area" class="card">
+      <p id="gold-value-header">
+        currencies.gold_pieces
+      </p>
+      <p id="gold-value-subheader">
+        (currencies.abbreviated.gold)
+      </p>
+      <div id="input-area"><label for="gold-value-input"></label> <input id="gold-value-input" type="number"></div>
+    </div>
+  </div>
+</div>
+`;

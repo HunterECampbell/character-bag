@@ -4,6 +4,7 @@ function initialState() {
     selectedClass: {},
     selectedDescription: {},
     selectedRace: {},
+    startingGold: 0,
   };
 }
 
@@ -32,6 +33,9 @@ const characterCreation = {
     },
     setSelectedRace(state, payload) {
       state.selectedRace = payload;
+    },
+    setStartingGold(state, value) {
+      state.startingGold = value;
     },
   },
 };
