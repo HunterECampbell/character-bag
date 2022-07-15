@@ -110,7 +110,7 @@
           key="4"
           @goldIsValid="goldIsValid = $event"
         />
-        <CharacterCreationThemes v-show="currentTabIndex === 5" key="5" />
+        <CharacterCreationTheme v-show="currentTabIndex === 5" key="5" />
       </transition-group>
     </div>
 
@@ -334,8 +334,7 @@
             !classesAreValid ||
             !abilitiesAreValid ||
             !descriptionIsValid ||
-            !goldIsValid ||
-            !themeIsValid
+            !goldIsValid
           "
           @click="createCharacter"
         >
@@ -347,12 +346,13 @@
 </template>
 
 <script>
+import { mapGetters } from 'vuex';
 import CharacterCreationRaces from '@/components/characterCreation/CharacterCreationRaces.vue';
 import CharacterCreationClasses from '@/components/characterCreation/CharacterCreationClasses.vue';
 import CharacterCreationAbilities from '@/components/characterCreation/CharacterCreationAbilities.vue';
 import CharacterCreationDescription from '@/components/characterCreation/CharacterCreationDescription.vue';
 import CharacterCreationGold from '@/components/characterCreation/CharacterCreationGold.vue';
-import CharacterCreationThemes from '@/components/characterCreation/CharacterCreationThemes.vue';
+import CharacterCreationTheme from '@/components/characterCreation/CharacterCreationTheme.vue';
 
 export default {
   name: 'CharacterCreation',
@@ -362,7 +362,7 @@ export default {
     CharacterCreationAbilities,
     CharacterCreationDescription,
     CharacterCreationGold,
-    CharacterCreationThemes,
+    CharacterCreationTheme,
   },
   data() {
     return {
@@ -376,6 +376,14 @@ export default {
       racesAreValid: false,
       themeIsValid: false,
     };
+  },
+  computed: {
+    ...mapGetters('general', ['currentColor']),
+  },
+  watch: {
+    currentColor() {
+      this.themeIsValid = this.currentColor !== '';
+    },
   },
   created() {
     this.screenSize = window.innerWidth;

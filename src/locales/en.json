@@ -2181,6 +2181,9 @@
           "generate_gold": "Auto Generate Gold Button"
         }
       }
+    },
+    "theme": {
+      "header": "Select Your Character's Theme"
     }
   },
 
