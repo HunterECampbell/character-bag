@@ -36,7 +36,6 @@ const characterCreation = {
     },
     setStartingGold(state, value) {
       state.startingGold = value;
-      console.log('store', state.startingGold);
     },
   },
 };
