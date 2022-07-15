@@ -72,10 +72,10 @@
           class="tab-button"
           :class="{ 'active-tab': currentTabIndex === 5 }"
           type="button"
-          :title="$t('character_creation.buttons.titles.themes')"
+          :title="$t('character_creation.buttons.titles.theme')"
           @click="updateTabIndexes(5)"
         >
-          {{ $t('character_creation.buttons.themes') }}
+          {{ $t('character_creation.buttons.theme') }}
         </button>
       </section>
     </div>
@@ -110,7 +110,7 @@
           key="4"
           @goldIsValid="goldIsValid = $event"
         />
-        <CharacterCreationThemes v-show="currentTabIndex === 5" key="5" />
+        <CharacterCreationTheme v-show="currentTabIndex === 5" key="5" />
       </transition-group>
     </div>
 
@@ -280,11 +280,11 @@
         </div>
 
         <div
-          v-if="!themesAreValid"
+          v-if="!themeIsValid"
           id="themes-dot-button"
           class="dot-button"
           :class="{ 'active-dot-button': currentTabIndex === 5 }"
-          :title="`${$t('character_creation.buttons.themes')} ${$t(
+          :title="`${$t('character_creation.buttons.theme')} ${$t(
             'character_creation.buttons.titles.dot',
           )}`"
           tabindex="0"
@@ -295,7 +295,7 @@
           v-else
           id="themes-check-button"
           class="check-icon-area"
-          :title="`${$t('character_creation.buttons.themes')} ${$t(
+          :title="`${$t('character_creation.buttons.theme')} ${$t(
             'character_creation.buttons.titles.complete',
           )}`"
           tabindex="0"
@@ -334,8 +334,7 @@
             !classesAreValid ||
             !abilitiesAreValid ||
             !descriptionIsValid ||
-            !goldIsValid ||
-            !themesAreValid
+            !goldIsValid
           "
           @click="createCharacter"
         >
@@ -347,12 +346,13 @@
 </template>
 
 <script>
+import { mapGetters } from 'vuex';
 import CharacterCreationRaces from '@/components/characterCreation/CharacterCreationRaces.vue';
 import CharacterCreationClasses from '@/components/characterCreation/CharacterCreationClasses.vue';
 import CharacterCreationAbilities from '@/components/characterCreation/CharacterCreationAbilities.vue';
 import CharacterCreationDescription from '@/components/characterCreation/CharacterCreationDescription.vue';
 import CharacterCreationGold from '@/components/characterCreation/CharacterCreationGold.vue';
-import CharacterCreationThemes from '@/components/characterCreation/CharacterCreationThemes.vue';
+import CharacterCreationTheme from '@/components/characterCreation/CharacterCreationTheme.vue';
 
 export default {
   name: 'CharacterCreation',
@@ -362,7 +362,7 @@ export default {
     CharacterCreationAbilities,
     CharacterCreationDescription,
     CharacterCreationGold,
-    CharacterCreationThemes,
+    CharacterCreationTheme,
   },
   data() {
     return {
@@ -374,8 +374,16 @@ export default {
       previousTabIndex: 0,
       screenSize: 0,
       racesAreValid: false,
-      themesAreValid: false,
+      themeIsValid: false,
     };
+  },
+  computed: {
+    ...mapGetters('general', ['currentColor']),
+  },
+  watch: {
+    currentColor() {
+      this.themeIsValid = this.currentColor !== '';
+    },
   },
   created() {
     this.screenSize = window.innerWidth;

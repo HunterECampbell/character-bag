@@ -88,7 +88,7 @@
       "spells": "Spells",
       "equipment": "Equipment",
       "gold": "Gold",
-      "themes": "Themes",
+      "theme": "Theme",
       "finish": "Finish",
       "titles": {
         "races": "Races Tab Button",
@@ -98,7 +98,7 @@
         "spells": "Spells Tab Button",
         "equipment": "Equipment Tab Button",
         "gold": "Gold Tab Button",
-        "themes": "Themes Tab Button",
+        "theme": "Theme Tab Button",
         "next": "Next Section Button",
         "previous": "Previous Section Button",
         "dot": "Dot Button",
@@ -2181,6 +2181,9 @@
           "generate_gold": "Auto Generate Gold Button"
         }
       }
+    },
+    "theme": {
+      "header": "Select Your Character's Theme"
     }
   },
 

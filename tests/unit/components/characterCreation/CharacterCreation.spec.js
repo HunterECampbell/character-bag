@@ -1,18 +1,39 @@
 import { shallowMount, createLocalVue } from '@vue/test-utils';
+import { cloneDeep } from 'lodash';
+import Vuex from 'vuex';
 
 import CharacterCreation from '@/views/CharacterCreation.vue';
+import general from '@/store/general/general.store';
 
 const localVue = createLocalVue();
+localVue.use(Vuex);
 
 describe('Character Creation View', () => {
   let wrapper;
+  let store;
+  let state;
 
   beforeEach(() => {
+    state = {
+      currentColor: '',
+    };
+
+    // Get real store methods, but mock the state
+    let general_store = cloneDeep(general);
+    general_store.state = state;
+
+    store = new Vuex.Store({
+      modules: {
+        general: general_store,
+      },
+    });
+
     wrapper = shallowMount(CharacterCreation, {
       mocks: {
         $t: (msg) => msg,
       },
       localVue,
+      store,
       stubs: ['mdicon'],
     });
   });
@@ -60,7 +81,7 @@ describe('Character Creation View', () => {
     wrapper.vm.abilitiesAreValid = true;
     wrapper.vm.descriptionIsValid = true;
     wrapper.vm.goldIsValid = true;
-    wrapper.vm.themesAreValid = true;
+    wrapper.vm.themeIsValid = true;
     await wrapper.vm.$nextTick();
 
     expect(wrapper.find('#finish-button').attributes().disabled).toBeFalsy();
@@ -129,7 +150,7 @@ describe('Character Creation View', () => {
     expect(wrapper.vm.currentTabIndex).toBe(4);
   });
 
-  it('Tabs - Goes to Themes Section', async () => {
+  it('Tabs - Goes to Theme Section', async () => {
     expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(0);
     wrapper.find('#themes-section-button').trigger('click');
@@ -213,7 +234,7 @@ describe('Character Creation View', () => {
     expect(wrapper.vm.currentTabIndex).toBe(4);
   });
 
-  it('Pagination Dots - Goes to Themes Section', async () => {
+  it('Pagination Dots - Goes to Theme Section', async () => {
     expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(0);
     wrapper.find('#themes-dot-button').trigger('click');
@@ -289,11 +310,11 @@ describe('Character Creation View', () => {
     expect(wrapper.vm.currentTabIndex).toBe(4);
   });
 
-  it('Pagination Check Icons - Goes to Themes Section', async () => {
+  it('Pagination Check Icons - Goes to Theme Section', async () => {
     expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(0);
 
-    wrapper.vm.themesAreValid = true;
+    wrapper.vm.themeIsValid = true;
     await wrapper.vm.$nextTick();
     wrapper.find('#themes-check-button').trigger('click');
     await wrapper.vm.$nextTick();

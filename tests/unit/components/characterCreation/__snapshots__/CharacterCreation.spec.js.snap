@@ -18,8 +18,8 @@ exports[`Character Creation View Snapshot - All Sections are Valid 1`] = `
       <mdicon-stub name="chevron-right" class="next-icon"></mdicon-stub> <button id="gold-section-button" type="button" title="character_creation.buttons.titles.gold" class="tab-button">
         character_creation.buttons.gold
       </button>
-      <mdicon-stub name="chevron-right" class="next-icon"></mdicon-stub> <button id="themes-section-button" type="button" title="character_creation.buttons.titles.themes" class="tab-button">
-        character_creation.buttons.themes
+      <mdicon-stub name="chevron-right" class="next-icon"></mdicon-stub> <button id="themes-section-button" type="button" title="character_creation.buttons.titles.theme" class="tab-button">
+        character_creation.buttons.theme
       </button>
     </section>
   </div>
@@ -30,7 +30,7 @@ exports[`Character Creation View Snapshot - All Sections are Valid 1`] = `
       <charactercreationabilities-stub style="display: none;"></charactercreationabilities-stub>
       <charactercreationdescription-stub style="display: none;"></charactercreationdescription-stub>
       <charactercreationgold-stub style="display: none;"></charactercreationgold-stub>
-      <charactercreationthemes-stub style="display: none;"></charactercreationthemes-stub>
+      <charactercreationtheme-stub style="display: none;"></charactercreationtheme-stub>
     </transition-group-stub>
   </div>
   <div id="character-creation-footer">
@@ -53,7 +53,7 @@ exports[`Character Creation View Snapshot - All Sections are Valid 1`] = `
       <div id="gold-check-button" title="character_creation.buttons.gold character_creation.buttons.titles.complete" tabindex="0" class="check-icon-area">
         <mdicon-stub name="check-bold" class="dot-complete"></mdicon-stub>
       </div>
-      <div id="themes-check-button" title="character_creation.buttons.themes character_creation.buttons.titles.complete" tabindex="0" class="check-icon-area">
+      <div id="themes-check-button" title="character_creation.buttons.theme character_creation.buttons.titles.complete" tabindex="0" class="check-icon-area">
         <mdicon-stub name="check-bold" class="dot-complete"></mdicon-stub>
       </div>
       <div id="next-section-area"><button id="next-section-button" type="button" title="character_creation.buttons.titles.next" class="icon-button-with-background">
@@ -85,8 +85,8 @@ exports[`Character Creation View Snapshot - Desktop 1`] = `
       <mdicon-stub name="chevron-right" class="next-icon"></mdicon-stub> <button id="gold-section-button" type="button" title="character_creation.buttons.titles.gold" class="tab-button">
         character_creation.buttons.gold
       </button>
-      <mdicon-stub name="chevron-right" class="next-icon"></mdicon-stub> <button id="themes-section-button" type="button" title="character_creation.buttons.titles.themes" class="tab-button">
-        character_creation.buttons.themes
+      <mdicon-stub name="chevron-right" class="next-icon"></mdicon-stub> <button id="themes-section-button" type="button" title="character_creation.buttons.titles.theme" class="tab-button">
+        character_creation.buttons.theme
       </button>
     </section>
   </div>
@@ -97,7 +97,7 @@ exports[`Character Creation View Snapshot - Desktop 1`] = `
       <charactercreationabilities-stub style="display: none;"></charactercreationabilities-stub>
       <charactercreationdescription-stub style="display: none;"></charactercreationdescription-stub>
       <charactercreationgold-stub style="display: none;"></charactercreationgold-stub>
-      <charactercreationthemes-stub style="display: none;"></charactercreationthemes-stub>
+      <charactercreationtheme-stub style="display: none;"></charactercreationtheme-stub>
     </transition-group-stub>
   </div>
   <div id="character-creation-footer">
@@ -110,7 +110,7 @@ exports[`Character Creation View Snapshot - Desktop 1`] = `
       <div id="abilities-dot-button" title="character_creation.buttons.abilities character_creation.buttons.titles.dot" tabindex="0" class="dot-button"></div>
       <div id="description-dot-button" title="character_creation.buttons.description character_creation.buttons.titles.dot" tabindex="0" class="dot-button"></div>
       <div id="gold-dot-button" title="character_creation.buttons.gold character_creation.buttons.titles.dot" tabindex="0" class="dot-button"></div>
-      <div id="themes-dot-button" title="character_creation.buttons.themes character_creation.buttons.titles.dot" tabindex="0" class="dot-button"></div>
+      <div id="themes-dot-button" title="character_creation.buttons.theme character_creation.buttons.titles.dot" tabindex="0" class="dot-button"></div>
       <div id="next-section-area"><button id="next-section-button" type="button" title="character_creation.buttons.titles.next" class="icon-button-with-background">
           <mdicon-stub name="chevron-right"></mdicon-stub>
         </button></div>
@@ -132,7 +132,7 @@ exports[`Character Creation View Snapshot - Phone 1`] = `
       <charactercreationabilities-stub style="display: none;"></charactercreationabilities-stub>
       <charactercreationdescription-stub style="display: none;"></charactercreationdescription-stub>
       <charactercreationgold-stub style="display: none;"></charactercreationgold-stub>
-      <charactercreationthemes-stub style="display: none;"></charactercreationthemes-stub>
+      <charactercreationtheme-stub style="display: none;"></charactercreationtheme-stub>
     </transition-group-stub>
   </div>
   <div id="character-creation-footer">
@@ -145,7 +145,7 @@ exports[`Character Creation View Snapshot - Phone 1`] = `
       <div id="abilities-dot-button" title="character_creation.buttons.abilities character_creation.buttons.titles.dot" tabindex="0" class="dot-button"></div>
       <div id="description-dot-button" title="character_creation.buttons.description character_creation.buttons.titles.dot" tabindex="0" class="dot-button"></div>
       <div id="gold-dot-button" title="character_creation.buttons.gold character_creation.buttons.titles.dot" tabindex="0" class="dot-button"></div>
-      <div id="themes-dot-button" title="character_creation.buttons.themes character_creation.buttons.titles.dot" tabindex="0" class="dot-button"></div>
+      <div id="themes-dot-button" title="character_creation.buttons.theme character_creation.buttons.titles.dot" tabindex="0" class="dot-button"></div>
       <div id="next-section-area"><button id="next-section-button" type="button" title="character_creation.buttons.titles.next" class="icon-button-with-background">
           <mdicon-stub name="chevron-right"></mdicon-stub>
         </button></div>
