@@ -92,18 +92,21 @@ export default {
   computed: {
     ...mapGetters('characterCreation', ['selectedClass']),
   },
+  watch: {
+    'selectedClass.id'() {
+      this.startingGold = '0';
+    },
+  },
   methods: {
     ...mapMutations('characterCreation', ['setStartingGold']),
     generateGold() {
-      let gold =
-        Math.floor(
-          Math.random() *
-            (this.rolls[this.selectedClass.id].max - this.rolls[this.selectedClass.id].min + 1) +
-            this.rolls[this.selectedClass.id].min,
-        ) * 10;
+      const className = this.selectedClass.id;
+      let gold = Math.floor(
+        Math.random() * (this.rolls[className].max - this.rolls[className].min + 1) +
+          this.rolls[className].min,
+      );
 
-      if (this.selectedClass.id === 'monk') gold / 10;
-      console.log('here', this.selectedClass.id, this.selectedClass.id === 'monk', gold);
+      if (className !== 'monk') gold *= 10;
 
       this.startingGold = gold;
     },
