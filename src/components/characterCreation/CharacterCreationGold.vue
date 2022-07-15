@@ -95,6 +95,7 @@ export default {
   watch: {
     'selectedClass.id'() {
       this.startingGold = '0';
+      this.$emit('goldIsValid', false);
     },
   },
   methods: {
@@ -109,6 +110,7 @@ export default {
       if (className !== 'monk') gold *= 10;
 
       this.startingGold = gold;
+      this.updateStoreAndCheckIsValid();
     },
     roundGold() {
       this.startingGold = Math.round(parseInt(this.startingGold));
