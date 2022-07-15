@@ -60,7 +60,7 @@ describe('Character Creation View', () => {
     wrapper.vm.abilitiesAreValid = true;
     wrapper.vm.descriptionIsValid = true;
     wrapper.vm.goldIsValid = true;
-    wrapper.vm.themesAreValid = true;
+    wrapper.vm.themeIsValid = true;
     await wrapper.vm.$nextTick();
 
     expect(wrapper.find('#finish-button').attributes().disabled).toBeFalsy();
@@ -293,7 +293,7 @@ describe('Character Creation View', () => {
     expect(wrapper.vm.previousTabIndex).toBe(0);
     expect(wrapper.vm.currentTabIndex).toBe(0);
 
-    wrapper.vm.themesAreValid = true;
+    wrapper.vm.themeIsValid = true;
     await wrapper.vm.$nextTick();
     wrapper.find('#themes-check-button').trigger('click');
     await wrapper.vm.$nextTick();

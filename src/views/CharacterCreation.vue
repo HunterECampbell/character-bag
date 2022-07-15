@@ -72,10 +72,10 @@
           class="tab-button"
           :class="{ 'active-tab': currentTabIndex === 5 }"
           type="button"
-          :title="$t('character_creation.buttons.titles.themes')"
+          :title="$t('character_creation.buttons.titles.theme')"
           @click="updateTabIndexes(5)"
         >
-          {{ $t('character_creation.buttons.themes') }}
+          {{ $t('character_creation.buttons.theme') }}
         </button>
       </section>
     </div>
@@ -280,11 +280,11 @@
         </div>
 
         <div
-          v-if="!themesAreValid"
+          v-if="!themeIsValid"
           id="themes-dot-button"
           class="dot-button"
           :class="{ 'active-dot-button': currentTabIndex === 5 }"
-          :title="`${$t('character_creation.buttons.themes')} ${$t(
+          :title="`${$t('character_creation.buttons.theme')} ${$t(
             'character_creation.buttons.titles.dot',
           )}`"
           tabindex="0"
@@ -295,7 +295,7 @@
           v-else
           id="themes-check-button"
           class="check-icon-area"
-          :title="`${$t('character_creation.buttons.themes')} ${$t(
+          :title="`${$t('character_creation.buttons.theme')} ${$t(
             'character_creation.buttons.titles.complete',
           )}`"
           tabindex="0"
@@ -335,7 +335,7 @@
             !abilitiesAreValid ||
             !descriptionIsValid ||
             !goldIsValid ||
-            !themesAreValid
+            !themeIsValid
           "
           @click="createCharacter"
         >
@@ -374,7 +374,7 @@ export default {
       previousTabIndex: 0,
       screenSize: 0,
       racesAreValid: false,
-      themesAreValid: false,
+      themeIsValid: false,
     };
   },
   created() {
