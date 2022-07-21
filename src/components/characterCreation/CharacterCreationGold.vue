@@ -208,6 +208,14 @@ export default {
           height: 72px;
           margin: 0;
           text-align: center;
+
+          &::-webkit-outer-spin-button,
+          &::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+          }
+          &[type='number'] {
+            -moz-appearance: textfield;
+          }
         }
       }
     }
