@@ -1,50 +1,61 @@
 <template>
   <div id="character-creation-starting-gold-area">
     <div id="character-creation-starting-gold" class="card">
-      <h1 id="creation-starting-gold-header" class="card-header">
-        {{ $t('character_creation.starting_gold.header') }}
-      </h1>
-
-      <div id="subheader-area">
-        <p class="card-subheader">
-          {{ $t('character_creation.starting_gold.subheaders.roll') }}
-          {{ startingGoldRoll[selectedClass.id] }}
-          <span v-if="selectedClass.id !== 'monk'">
-            {{ $t('character_creation.starting_gold.subheaders.times_by_10') }}
-          </span>
+      <div v-if="!selectedClass.id" id="empty-area">
+        <p class="card-header">
+          {{ $t('character_creation.starting_gold.empty_header_1') }}
+        </p>
+        <p class="card-header">
+          {{ $t('character_creation.starting_gold.empty_header_2') }}
         </p>
       </div>
 
-      <div id="auto-generate-button-area">
-        <button
-          id="auto-generate-gold-button"
-          class="primary-button"
-          :title="$t('character_creation.starting_gold.buttons.titles.generate_gold')"
-          @click="generateGold"
-        >
-          {{ $t('character_creation.starting_gold.buttons.generate_gold') }}
-        </button>
-      </div>
+      <div v-else id="gold-area">
+        <h1 id="creation-starting-gold-header" class="card-header">
+          {{ $t('character_creation.starting_gold.header') }}
+        </h1>
 
-      <div id="gold-value-area" class="card">
-        <p id="gold-value-header">
-          {{ $t('currencies.gold_pieces') }}
-        </p>
-        <p id="gold-value-subheader">
-          {{ `(${$t('currencies.abbreviated.gold')})` }}
-        </p>
+        <div id="subheader-area">
+          <p class="card-subheader">
+            {{ $t('character_creation.starting_gold.subheaders.roll') }}
+            {{ startingGoldRoll[selectedClass.id] }}
+            <span v-if="selectedClass.id !== 'monk'">
+              {{ $t('character_creation.starting_gold.subheaders.times_by_10') }}
+            </span>
+          </p>
+        </div>
 
-        <div id="input-area">
-          <label for="gold-value-input" />
-          <input
-            id="gold-value-input"
-            v-model="startingGold"
-            type="number"
-            @input="
-              roundGold();
-              updateStoreAndCheckIsValid();
-            "
-          />
+        <div id="auto-generate-button-area">
+          <button
+            id="auto-generate-gold-button"
+            class="primary-button"
+            :title="$t('character_creation.starting_gold.buttons.titles.generate_gold')"
+            @click="generateGold"
+          >
+            {{ $t('character_creation.starting_gold.buttons.generate_gold') }}
+          </button>
+        </div>
+
+        <div id="gold-value-area" class="card">
+          <p id="gold-value-header">
+            {{ $t('currencies.gold_pieces') }}
+          </p>
+          <p id="gold-value-subheader">
+            {{ `(${$t('currencies.abbreviated.gold')})` }}
+          </p>
+
+          <div id="input-area">
+            <label for="gold-value-input" />
+            <input
+              id="gold-value-input"
+              v-model="startingGold"
+              type="number"
+              @input="
+                roundGold();
+                updateStoreAndCheckIsValid();
+              "
+            />
+          </div>
         </div>
       </div>
     </div>
@@ -129,6 +140,19 @@ export default {
 #character-creation-starting-gold-area {
   height: 94%;
   margin-top: -42px;
+
+  #empty-area {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+
+    .card-header {
+      font-weight: bold;
+      margin: 0;
+    }
+  }
 
   #character-creation-starting-gold {
     overflow: auto;

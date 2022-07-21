@@ -2170,6 +2170,8 @@
       }
     },
     "starting_gold": {
+      "empty_header_1": "Your gold is determined by your class.",
+      "empty_header_2": "Please select a class first.",
       "header": "Obtain Starting Gold",
       "subheaders": {
         "roll": "Roll",
