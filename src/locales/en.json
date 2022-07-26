@@ -2522,6 +2522,7 @@
     "miles": "Miles",
     "modifier": "Modifier",
     "na": "N/A",
+    "no": "No",
     "or": "or",
     "per_level": "per level",
     "proficient": "Proficient",
@@ -2599,7 +2600,32 @@
     "primordial": "Primordial",
     "sylvan": "Sylvan",
     "thieves_cant": "Thieves' Cant",
-    "undercommon": "Undercommon"
+    "undercommon": "Undercommon",
+    "standard": "Standard",
+    "exotic": "Exotic",
+    "script": "Script",
+    "speakers": {
+      "common": "Humans",
+      "dwarvish": "Dwarves",
+      "elvish": "Elves",
+      "giant_1": "Giants",
+      "giant_2": "Ogres",
+      "gnomish": "Gnomes",
+      "goblin": "Goblins",
+      "halfing": "Halflings",
+      "orc": "Orcs",
+      "abyssal": "Demons",
+      "celestial": "Celestials",
+      "deep_speech_1": "Mind Flayers",
+      "deep_speech_2": "Beholders",
+      "draconic_1": "Dragons",
+      "draconic_2": "Dragonborn",
+      "halfling": "Halflings",
+      "infernal": "Devils",
+      "primordial": "Elementals",
+      "sylvan": "Fey",
+      "undercommon": "Underdark Creatures"
+    }
   },
 
   "musical_instruments": {
