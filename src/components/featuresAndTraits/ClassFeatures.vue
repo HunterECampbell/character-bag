@@ -1,39 +1,10 @@
 <template>
   <section v-if="classData.id !== 'custom'" class="class-features-area">
-    <div v-if="classData.description" class="class-description-area">
-      <p
-        v-for="(value, descriptionIndex) in classData.description"
-        :key="`description-value-${descriptionIndex}`"
-        class="class-description"
-      >
-        {{ value }}
-      </p>
-
-      <ul v-if="classData.descriptionList" class="class-description-list">
-        <li
-          v-for="(value, descriptionListIndex) in classData.descriptionList"
-          :key="`description-list-value-${descriptionListIndex}`"
-          class="class-description-list-value"
-          :class="{ 'class-description-list-empty-value': !value }"
-        >
-          {{ !value.values ? value : '' }}
-          <span v-if="value.values">
-            <b v-if="value.bold">{{ value.bold }}</b>
-            <span v-for="(item, valueIndex) in value.values" :key="`sub-value-${valueIndex}`">
-              <span>{{ item }}</span>
-            </span>
-          </span>
-        </li>
-      </ul>
-
-      <p
-        v-for="(value, descriptionAfterIndex) in classData.descriptionAfter"
-        :key="`description-value-after-${descriptionAfterIndex}`"
-        class="class-description"
-      >
-        {{ value }}
-      </p>
-    </div>
+    <DescriptionArea
+      :description="classData.description"
+      :descriptionList="classData.descriptionList"
+      :descriptionAfter="classData.descriptionAfter"
+    />
 
     <div id="hp-area" class="feature-section">
       <h2 class="card-subheader">
@@ -41,70 +12,36 @@
       </h2>
 
       <section class="class-features-subarea">
-        <div
-          v-if="
-            classData.classFeatures &&
-            classData.classFeatures.hitDice &&
-            classData.classFeatures.hitDice.description
-          "
-          class="class-feature card"
-        >
-          <p class="class-feature-title">
-            {{ $t('general_labels.hit_dice') }}
-          </p>
-          <p
-            class="class-feature-value-number-string"
-            :class="{
-              'class-feature-description': classData.classFeatures.hitDice.description,
-            }"
-          >
-            {{ classData.classFeatures.hitDice.description }}
-          </p>
-        </div>
+        <GeneralDisplay
+          :label="$t('general_labels.hit_dice')"
+          :message="classData.classFeatures.hitDice.description"
+          messageSmall
+        />
 
-        <div
-          v-if="
-            classData.classFeatures &&
-            classData.classFeatures.hitPointsAtFirstLevel &&
-            classData.classFeatures.hitPointsAtFirstLevel.description
-          "
-          class="class-feature card"
-        >
-          <p class="class-feature-title">
-            {{ $t('general_labels.hp_at_first_level') }}
-          </p>
-          <p
-            class="class-feature-value-number-string"
-            :class="{
-              'class-feature-description':
-                classData.classFeatures.hitPointsAtFirstLevel.description,
-            }"
-          >
-            {{ classData.classFeatures.hitPointsAtFirstLevel.description }}
-          </p>
-        </div>
+        <GeneralDisplay
+          :label="$t('general_labels.hp_at_first_level')"
+          :message="classData.classFeatures.hitPointsAtFirstLevel.description"
+          messageSmall
+        />
 
-        <div
-          v-if="
-            classData.classFeatures &&
-            classData.classFeatures.hitPointsAtHigherLevels &&
-            classData.classFeatures.hitPointsAtHigherLevels.description
-          "
-          class="class-feature card"
-        >
-          <p class="class-feature-title">
-            {{ $t('general_labels.hp_at_higher_levels') }}
-          </p>
-          <p
-            class="class-feature-value-number-string"
-            :class="{
-              'class-feature-description':
-                classData.classFeatures.hitPointsAtHigherLevels.description,
-            }"
-          >
-            {{ classData.classFeatures.hitPointsAtHigherLevels.description }}
-          </p>
-        </div>
+        <GeneralDisplay
+          :label="$t('general_labels.hp_at_higher_levels')"
+          :message="classData.classFeatures.hitPointsAtHigherLevels.description"
+          messageSmall
+        />
+      </section>
+    </div>
+
+    <div id="proficiency-bonus-area" class="feature-section">
+      <h2 class="card-subheader">
+        {{ $t('character_creation.classes.subtitles.proficiency_bonus') }}
+      </h2>
+
+      <section class="class-features-subarea">
+        <GeneralDisplay
+          :message="`+${classData.classFeatures.levels.level1.proficiencyBonus}`"
+          messageLarge
+        />
       </section>
     </div>
 
@@ -114,38 +51,11 @@
       </h2>
 
       <section class="class-features-subarea">
-        <div
+        <LanguageDisplay
           v-for="(language, languagesIndex) in languages"
           :key="`language-${languagesIndex}`"
-          class="class-feature small-feature card"
-        >
-          <p class="class-feature-single-value">
-            {{ language }}
-          </p>
-        </div>
-      </section>
-    </div>
-
-    <div
-      v-if="
-        classData.classFeatures &&
-        classData.classFeatures.levels &&
-        classData.classFeatures.levels.level1 &&
-        classData.classFeatures.levels.level1.proficiencyBonus
-      "
-      id="proficiency-bonus-area"
-      class="feature-section"
-    >
-      <h2 class="card-subheader">
-        {{ $t('character_creation.classes.subtitles.proficiency_bonus') }}
-      </h2>
-
-      <section class="class-features-subarea">
-        <div class="class-feature card">
-          <p class="class-feature-value-number">
-            +{{ classData.classFeatures.levels.level1.proficiencyBonus }}
-          </p>
-        </div>
+          :language="language"
+        />
       </section>
     </div>
 
@@ -266,8 +176,17 @@
 </template>
 
 <script>
+import DescriptionArea from '@/components/general/DescriptionArea.vue';
+import GeneralDisplay from '@/components/general/GeneralDisplay.vue';
+import LanguageDisplay from '@/components/general/LanguageDisplay.vue';
+
 export default {
   name: 'ClassFeatures',
+  components: {
+    DescriptionArea,
+    GeneralDisplay,
+    LanguageDisplay,
+  },
   props: {
     classData: {
       type: Object,
@@ -364,37 +283,6 @@ export default {
   justify-content: center;
   flex-wrap: wrap;
   margin-bottom: -24px;
-
-  .class-description-area {
-    height: 250px;
-    background: var(--primary-color);
-    border: solid 3px var(--primary-text-color);
-    border-radius: 8px;
-    margin: 16px 32px;
-    padding: 0 16px;
-    width: inherit;
-    overflow: auto;
-
-    .class-description {
-      font-size: 20px;
-      color: var(--primary-text-color);
-      white-space: pre-line;
-    }
-
-    .class-description-list {
-      font-size: 20px;
-      color: var(--primary-text-color);
-      margin-top: -12px;
-
-      .class-description-list-value {
-        margin-bottom: 8px;
-        clear: both;
-      }
-    }
-  }
-  ::-webkit-scrollbar-thumb {
-    background: rgba(white, 0.7);
-  }
 
   .class-features-subarea {
     display: flex;

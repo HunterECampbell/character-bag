@@ -2603,9 +2603,12 @@
     "undercommon": "Undercommon",
     "standard": "Standard",
     "exotic": "Exotic",
+    "secret": "Secret",
     "script": "Script",
     "speakers": {
+      "label": "Speakers",
       "common": "Humans",
+      "druids": "Druids",
       "dwarvish": "Dwarves",
       "elvish": "Elves",
       "giant_1": "Giants",

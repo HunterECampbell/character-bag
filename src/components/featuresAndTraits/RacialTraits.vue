@@ -1,7 +1,6 @@
 <template>
   <section v-if="racialData.racialTraits" class="racial-traits-area">
     <DescriptionArea
-      v-if="racialData.description"
       :description="racialData.description"
       :descriptionList="racialData.descriptionList"
       :descriptionAfter="racialData.descriptionAfter"
@@ -129,5 +128,9 @@ export default {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
+
+  ::v-deep div {
+    margin: 12px;
+  }
 }
 </style>

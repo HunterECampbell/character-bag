@@ -69,9 +69,7 @@
           :disabled="!bonuses.sizes.selected.includes(size) && bonuses.sizes.amount === 0"
           @click="updateSizeSelections(size)"
         >
-          <p class="bonus-item-label">
-            {{ size }}
-          </p>
+          <GeneralDisplay :label="size" hasButtonWrapper small />
         </button>
       </div>
     </div>
@@ -93,9 +91,7 @@
           :disabled="!bonuses.speeds.selected.includes(speed) && bonuses.speeds.amount === 0"
           @click="updateSpeedSelections(speed)"
         >
-          <p class="bonus-item-label">
-            {{ speed }}
-          </p>
+          <GeneralDisplay :label="speed" hasButtonWrapper small />
         </button>
       </div>
     </div>
@@ -247,9 +243,7 @@
           "
           @click="updateProficiencySelections(proficiency)"
         >
-          <p class="bonus-item-label">
-            {{ proficiency }}
-          </p>
+          <GeneralDisplay :label="proficiency" hasButtonWrapper small />
         </button>
       </div>
     </div>
@@ -282,9 +276,7 @@
           "
           @click="updateArtisanToolsSelections(artisanTool)"
         >
-          <p class="bonus-item-label">
-            {{ artisanTool }}
-          </p>
+          <GeneralDisplay :label="artisanTool" hasButtonWrapper small />
         </button>
       </div>
     </div>
@@ -316,9 +308,7 @@
           "
           @click="updateGamingSetsSelections(gamingSet)"
         >
-          <p class="bonus-item-label">
-            {{ gamingSet }}
-          </p>
+          <GeneralDisplay :label="gamingSet" hasButtonWrapper small />
         </button>
       </div>
     </div>
@@ -352,9 +342,7 @@
           "
           @click="updateResistanceSelections(resistance)"
         >
-          <p class="bonus-item-label">
-            {{ resistance }}
-          </p>
+          <GeneralDisplay :label="resistance" hasButtonWrapper small />
         </button>
       </div>
     </div>
@@ -384,12 +372,7 @@
           "
           @click="updateLanguageSelections(language)"
         >
-          <LanguageDisplay
-            :language="language"
-            :script="getLanguageData(language).script"
-            :type="getLanguageData(language).type"
-            :speakers="getLanguageData(language).speakers"
-          />
+          <LanguageDisplay :language="language" hasButtonWrapper />
         </button>
       </div>
     </div>
@@ -411,18 +394,7 @@
           :disabled="!bonuses.general.selected.includes(choice) && bonuses.general.amount === 0"
           @click="updateGeneralSelections(choice)"
         >
-          <p class="bonus-item-label-large">
-            {{ choice.title }}
-          </p>
-          <ul class="bonus-list">
-            <li
-              v-for="(value, valueIndex) in choice.values"
-              :key="valueIndex"
-              class="bonus-item-list"
-            >
-              {{ value }}
-            </li>
-          </ul>
+          <GeneralDisplay :label="choice.title" :messageList="choice.values" hasButtonWrapper />
         </button>
       </div>
     </div>
@@ -430,11 +402,13 @@
 </template>
 
 <script>
+import GeneralDisplay from '@/components/general/GeneralDisplay.vue';
 import LanguageDisplay from '@/components/general/LanguageDisplay.vue';
 
 export default {
   name: 'RaceBonusSelections',
   components: {
+    GeneralDisplay,
     LanguageDisplay,
   },
   props: {
@@ -946,97 +920,6 @@ export default {
       this.updateStats = !this.updateStats;
       this.checkIsValid();
     },
-    getLanguageData(language) {
-      const langData = {
-        [this.$t('languages.abyssal')]: {
-          script: this.$t('languages.infernal'),
-          type: this.$t('languages.exotic'),
-          speakers: [this.$t('languages.speakers.abyssal')],
-        },
-        [this.$t('languages.celestial')]: {
-          script: this.$t('languages.celestial'),
-          type: this.$t('languages.exotic'),
-          speakers: [this.$t('languages.speakers.celestial')],
-        },
-        [this.$t('languages.common')]: {
-          script: this.$t('languages.common'),
-          type: this.$t('languages.standard'),
-          speakers: [this.$t('languages.speakers.common')],
-        },
-        [this.$t('languages.deep_speech')]: {
-          script: this.$t('general_labels.no'),
-          type: this.$t('languages.exotic'),
-          speakers: [
-            this.$t('languages.speakers.deep_speech_1'),
-            this.$t('languages.speakers.deep_speech_2'),
-          ],
-        },
-        [this.$t('languages.draconic')]: {
-          script: this.$t('languages.draconic'),
-          type: this.$t('languages.exotic'),
-          speakers: [
-            this.$t('languages.speakers.draconic_1'),
-            this.$t('languages.speakers.draconic_2'),
-          ],
-        },
-        [this.$t('languages.dwarvish')]: {
-          script: this.$t('languages.dwarvish'),
-          type: this.$t('languages.standard'),
-          speakers: [this.$t('languages.speakers.dwarvish')],
-        },
-        [this.$t('languages.elvish')]: {
-          script: this.$t('languages.elvish'),
-          type: this.$t('languages.standard'),
-          speakers: [this.$t('languages.speakers.elvish')],
-        },
-        [this.$t('languages.giant')]: {
-          script: this.$t('languages.dwarvish'),
-          type: this.$t('languages.standard'),
-          speakers: [this.$t('languages.speakers.giant_1'), this.$t('languages.speakers.giant_2')],
-        },
-        [this.$t('languages.gnomish')]: {
-          script: this.$t('languages.dwarvish'),
-          type: this.$t('languages.standard'),
-          speakers: [this.$t('languages.speakers.gnomish')],
-        },
-        [this.$t('languages.goblin')]: {
-          script: this.$t('languages.dwarvish'),
-          type: this.$t('languages.standard'),
-          speakers: [this.$t('languages.speakers.goblin')],
-        },
-        [this.$t('languages.halfling')]: {
-          script: this.$t('languages.common'),
-          type: this.$t('languages.standard'),
-          speakers: [this.$t('languages.speakers.halfling')],
-        },
-        [this.$t('languages.infernal')]: {
-          script: this.$t('languages.infernal'),
-          type: this.$t('languages.exotic'),
-          speakers: [this.$t('languages.speakers.infernal')],
-        },
-        [this.$t('languages.orc')]: {
-          script: this.$t('languages.dwarvish'),
-          type: this.$t('languages.standard'),
-          speakers: [this.$t('languages.speakers.orc')],
-        },
-        [this.$t('languages.primordial')]: {
-          script: this.$t('languages.dwarvish'),
-          type: this.$t('languages.exotic'),
-          speakers: [this.$t('languages.speakers.primordial')],
-        },
-        [this.$t('languages.sylvan')]: {
-          script: this.$t('languages.elvish'),
-          type: this.$t('languages.exotic'),
-          speakers: [this.$t('languages.speakers.sylvan')],
-        },
-        [this.$t('languages.undercommon')]: {
-          script: this.$t('languages.elvish'),
-          type: this.$t('languages.exotic'),
-          speakers: [this.$t('languages.speakers.undercommon')],
-        },
-      };
-      return langData[language] || { script: '', type: '', speakers: '' };
-    },
     updateArtisanToolsSelections(artisanTool) {
       if (this.bonuses.artisanTools.selected.includes(artisanTool)) {
         this.bonuses.artisanTools.selected.splice(
@@ -1162,8 +1045,6 @@ export default {
   padding-bottom: 24px;
 
   .bonus-item {
-    height: 150px;
-    width: 150px;
     margin: 8px;
     display: flex;
     justify-content: center;
@@ -1184,31 +1065,10 @@ export default {
     &:hover {
       border: solid 4px var(--secondary-color);
     }
-
-    .bonus-item-label {
-      text-align: center;
-      font-size: 18px;
-    }
-
-    .bonus-item-label-large {
-      text-align: center;
-      font-size: 24px;
-      margin: 0;
-    }
-
-    .sub-label {
-      text-align: center;
-      font-size: 14px;
-      margin: 0;
-    }
   }
+
   .selected {
     border: solid 4px var(--secondary-color);
-  }
-
-  .speakers-area {
-    flex-grow: 1;
-    width: 100%;
   }
 
   .bonus-item-large {
@@ -1272,39 +1132,6 @@ export default {
     .plus-button {
       color: black;
     }
-  }
-
-  .general-bonus-item {
-    height: 200px;
-    width: 200px;
-    justify-content: flex-start;
-  }
-
-  .bonus-list {
-    padding-left: 16px;
-    text-align: left;
-  }
-  .bonus-item-list {
-    font-size: 18px;
-    font-weight: normal;
-  }
-
-  .general-trait-title {
-    font-size: 28px;
-    font-weight: normal;
-    margin-top: 0;
-    margin-bottom: 4px;
-  }
-  .general-trait-value {
-    font-size: 36px;
-    font-weight: normal;
-    margin: auto;
-  }
-  .general-trait-description {
-    font-size: 19px;
-    font-weight: normal;
-    margin: auto;
-    padding: 8px 0;
   }
 }
 
