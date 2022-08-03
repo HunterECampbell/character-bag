@@ -263,7 +263,7 @@
           v-for="(artisanTool, index) in artisanTools.choices"
           :id="`artisan-tool-bonus-${index}`"
           :key="`artisan-tools-bonus-${index}`"
-          class="bonus-item card"
+          class="bonus-item card artisan-tools"
           :class="{
             selected: bonuses.artisanTools.selected.includes(artisanTool),
           }"
@@ -1045,6 +1045,8 @@ export default {
   padding-bottom: 24px;
 
   .bonus-item {
+    height: 165px;
+    width: 165px;
     margin: 8px;
     display: flex;
     justify-content: center;
@@ -1133,6 +1135,10 @@ export default {
       color: black;
     }
   }
+}
+
+.artisan-tools ::v-deep .small-general-label {
+  font-size: 20px !important;
 }
 
 @media (max-width: $phone) {

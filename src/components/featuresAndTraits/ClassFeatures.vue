@@ -69,15 +69,12 @@
       </h2>
 
       <section class="class-features-subarea">
-        <div
+        <GeneralDisplay
           v-for="(item, savingThrowProficienciesIndex) in savingThrowProficiencies"
           :key="`armor-proficiency-${savingThrowProficienciesIndex}`"
-          class="class-feature small-feature card"
-        >
-          <p class="class-feature-single-value">
-            {{ $t(`stats.${item}`) }}
-          </p>
-        </div>
+          :label="$t(`stats.${item}`)"
+          small
+        />
       </section>
     </div>
 
@@ -87,15 +84,12 @@
       </h2>
 
       <section class="class-features-subarea">
-        <div
+        <GeneralDisplay
           v-for="(item, armorProficienciesIndex) in armorProficiencies"
           :key="`armor-proficiency-${armorProficienciesIndex}`"
-          class="class-feature small-feature card"
-        >
-          <p class="class-feature-single-value">
-            {{ item }}
-          </p>
-        </div>
+          :label="item"
+          small
+        />
       </section>
     </div>
 
@@ -109,15 +103,12 @@
       </h2>
 
       <section class="class-features-subarea">
-        <div
+        <GeneralDisplay
           v-for="(item, weaponProficienciesIndex) in weaponProficiencies"
           :key="`weapon-proficiency-${weaponProficienciesIndex}`"
-          class="class-feature small-feature card"
-        >
-          <p class="class-feature-single-value">
-            {{ item }}
-          </p>
-        </div>
+          :label="item"
+          small
+        />
       </section>
     </div>
 
@@ -127,15 +118,12 @@
       </h2>
 
       <section class="class-features-subarea">
-        <div
+        <GeneralDisplay
           v-for="(item, toolProficienciesIndex) in toolProficiencies"
           :key="`tool-proficiency-${toolProficienciesIndex}`"
-          class="class-feature small-feature card"
-        >
-          <p class="class-feature-single-value">
-            {{ item }}
-          </p>
-        </div>
+          :label="item"
+          small
+        />
       </section>
     </div>
 
@@ -290,6 +278,10 @@ export default {
     align-items: flex-start;
     flex-wrap: wrap;
     margin-bottom: 24px;
+
+    div {
+      margin: 12px;
+    }
   }
 
   .class-feature {
@@ -307,19 +299,8 @@ export default {
       margin-bottom: 4px;
     }
 
-    .class-feature-description {
-      font-size: 24px !important;
-    }
     .class-feature-single-value {
       font-size: 24px;
-      margin: auto;
-    }
-    .class-feature-value-number {
-      font-size: 48px;
-      margin: auto;
-    }
-    .class-feature-value-number-string {
-      font-size: 36px;
       margin: auto;
     }
   }

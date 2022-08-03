@@ -140,14 +140,13 @@ export default {
   }
 }
 .small-general-display {
-  height: 125px !important;
-  width: 125px !important;
+  height: 130px !important;
+  width: 130px !important;
   justify-content: center;
   align-content: center;
 
   .small-general-label {
-    font-size: 20px;
-    font-weight: bold;
+    font-size: 24px;
   }
 }
 .no-button-wrapper {
