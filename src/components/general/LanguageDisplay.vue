@@ -1,5 +1,5 @@
 <template>
-  <div class="language-display" :class="{ 'no-button-wrapper card': !hasButtonWrapper }">
+  <div class="language-display" :class="{ 'no-button-wrapper card': !hasWrapper }">
     <p class="language-label">
       {{ language }}
     </p>
@@ -28,7 +28,7 @@
 export default {
   name: 'LanguageDisplay',
   props: {
-    hasButtonWrapper: {
+    hasWrapper: {
       type: Boolean,
       required: false,
       default: false,

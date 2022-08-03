@@ -69,7 +69,7 @@
           :disabled="!bonuses.sizes.selected.includes(size) && bonuses.sizes.amount === 0"
           @click="updateSizeSelections(size)"
         >
-          <GeneralDisplay :label="size" hasButtonWrapper small />
+          <GeneralDisplay :label="size" hasWrapper small />
         </button>
       </div>
     </div>
@@ -91,7 +91,7 @@
           :disabled="!bonuses.speeds.selected.includes(speed) && bonuses.speeds.amount === 0"
           @click="updateSpeedSelections(speed)"
         >
-          <GeneralDisplay :label="speed" hasButtonWrapper small />
+          <GeneralDisplay :label="speed" hasWrapper small />
         </button>
       </div>
     </div>
@@ -243,7 +243,7 @@
           "
           @click="updateProficiencySelections(proficiency)"
         >
-          <GeneralDisplay :label="proficiency" hasButtonWrapper small />
+          <GeneralDisplay :label="proficiency" hasWrapper small />
         </button>
       </div>
     </div>
@@ -276,7 +276,7 @@
           "
           @click="updateArtisanToolsSelections(artisanTool)"
         >
-          <GeneralDisplay :label="artisanTool" hasButtonWrapper small />
+          <GeneralDisplay :label="artisanTool" hasWrapper small />
         </button>
       </div>
     </div>
@@ -308,7 +308,7 @@
           "
           @click="updateGamingSetsSelections(gamingSet)"
         >
-          <GeneralDisplay :label="gamingSet" hasButtonWrapper small />
+          <GeneralDisplay :label="gamingSet" hasWrapper small />
         </button>
       </div>
     </div>
@@ -342,7 +342,7 @@
           "
           @click="updateResistanceSelections(resistance)"
         >
-          <GeneralDisplay :label="resistance" hasButtonWrapper small />
+          <GeneralDisplay :label="resistance" hasWrapper small />
         </button>
       </div>
     </div>
@@ -372,7 +372,7 @@
           "
           @click="updateLanguageSelections(language)"
         >
-          <LanguageDisplay :language="language" hasButtonWrapper />
+          <LanguageDisplay :language="language" hasWrapper />
         </button>
       </div>
     </div>
@@ -394,7 +394,7 @@
           :disabled="!bonuses.general.selected.includes(choice) && bonuses.general.amount === 0"
           @click="updateGeneralSelections(choice)"
         >
-          <GeneralDisplay :label="choice.title" :messageList="choice.values" hasButtonWrapper />
+          <GeneralDisplay :label="choice.title" :messageList="choice.values" hasWrapper />
         </button>
       </div>
     </div>

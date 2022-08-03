@@ -1,7 +1,7 @@
 <template>
   <div
     class="general-display"
-    :class="{ 'no-button-wrapper card': !hasButtonWrapper, 'small-general-display': small }"
+    :class="{ 'no-wrapper card': !hasWrapper, 'small-general-display': small }"
   >
     <p v-if="label" class="general-display-label" :class="{ 'small-general-label': small }">
       {{ label }}
@@ -40,7 +40,7 @@
 export default {
   name: 'GeneralDisplay',
   props: {
-    hasButtonWrapper: {
+    hasWrapper: {
       type: Boolean,
       required: false,
       default: false,
@@ -149,7 +149,7 @@ export default {
     font-size: 24px;
   }
 }
-.no-button-wrapper {
+.no-wrapper {
   background: var(--primary-color-transparent) !important;
 }
 </style>

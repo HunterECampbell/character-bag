@@ -136,27 +136,9 @@
         <div
           v-for="(item, equipmentIndex) in equipment"
           :key="`weapon-proficiency-${equipmentIndex}`"
-          class="class-feature small-feature card"
-          :class="{ 'pack-item': item.pack }"
         >
-          <div v-if="item.pack">
-            <p class="class-feature-title">
-              {{ $t(`packs.${item.pack}.title`) }}
-            </p>
-            <div class="pack-items-list">
-              <ul>
-                <li
-                  v-for="(packItem, packIndex) in packs[item.pack]"
-                  :key="`pack-item-${packIndex}`"
-                >
-                  {{ packItem }}
-                </li>
-              </ul>
-            </div>
-          </div>
-          <p v-else class="class-feature-single-value">
-            {{ item }}
-          </p>
+          <PackDisplay v-if="item.pack" :label="$t(`packs.${item.pack}.title`)" :pack="item.pack" />
+          <GeneralDisplay v-else :label="item" small />
         </div>
       </section>
     </div>
@@ -167,6 +149,7 @@
 import DescriptionArea from '@/components/general/DescriptionArea.vue';
 import GeneralDisplay from '@/components/general/GeneralDisplay.vue';
 import LanguageDisplay from '@/components/general/LanguageDisplay.vue';
+import PackDisplay from '@/components/general/PackDisplay.vue';
 
 export default {
   name: 'ClassFeatures',
@@ -174,6 +157,7 @@ export default {
     DescriptionArea,
     GeneralDisplay,
     LanguageDisplay,
+    PackDisplay,
   },
   props: {
     classData: {
@@ -216,18 +200,6 @@ export default {
         this.$t('proficiencies.spears'),
       ],
       musicalInstruments: {},
-      packs: {
-        explorers_pack: [
-          this.$t('packs.explorers_pack.backpack'),
-          this.$t('packs.explorers_pack.bedroll'),
-          this.$t('packs.explorers_pack.mess_kit'),
-          this.$t('packs.explorers_pack.tinderbox'),
-          this.$t('packs.explorers_pack.torches'),
-          this.$t('packs.explorers_pack.rations'),
-          this.$t('packs.explorers_pack.waterskin'),
-          this.$t('packs.explorers_pack.hempen_rope'),
-        ],
-      },
     };
   },
   computed: {
@@ -281,56 +253,6 @@ export default {
 
     div {
       margin: 12px;
-    }
-  }
-
-  .class-feature {
-    display: flex;
-    flex-direction: column;
-    text-align: center;
-    background: var(--primary-color-transparent);
-    height: 175px;
-    width: 175px;
-    margin: 12px;
-
-    .class-feature-title {
-      font-size: 28px;
-      margin-top: 0;
-      margin-bottom: 4px;
-    }
-
-    .class-feature-single-value {
-      font-size: 24px;
-      margin: auto;
-    }
-  }
-  .small-feature {
-    height: 125px;
-    width: 125px;
-  }
-  .pack-item {
-    height: 250px !important;
-    width: 200px !important;
-    position: relative;
-
-    .pack-items-list {
-      overflow: auto;
-      max-height: 70%;
-      margin-top: 16px;
-
-      ul {
-        margin: 0;
-        padding-left: 24px;
-        padding-right: 8px;
-
-        li {
-          text-align: left;
-          font-size: 20px;
-        }
-      }
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(white, 0.7);
     }
   }
 }
