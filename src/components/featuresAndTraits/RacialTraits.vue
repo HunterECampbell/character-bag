@@ -7,157 +7,77 @@
       :descriptionAfter="racialData.descriptionAfter"
     />
 
-    <div class="racial-trait card">
-      <p class="racial-trait-title">
-        {{ $t('general_labels.size') }}
-      </p>
-      <p class="racial-trait-value-number-string">
-        {{ racialData.racialTraits.size }}
-      </p>
-    </div>
+    <GeneralDisplay :label="$t('general_labels.size')" :message="racialData.racialTraits.size" />
 
-    <div v-for="(stat, index) in stats" :key="`stats-${index}`" class="racial-trait card">
-      <p class="racial-trait-title">
-        {{ $t(`stats.${stat[0]}`) }}
-      </p>
-      <p class="racial-trait-value-number">{{ stat[1] > 0 ? '+' : '' }}{{ stat[1] }}</p>
-    </div>
+    <GeneralDisplay
+      v-for="(stat, index) in stats"
+      :key="`stats-${index}`"
+      :label="$t(`stats.${stat[0]}`)"
+      :message="`${stat[1] > 0 ? '+' : ''}${stat[1]}`"
+      messageLarge
+    />
 
-    <div v-for="(skill, index) in skills" :key="`skills-${index}`" class="racial-trait card">
-      <p class="racial-trait-title">
-        {{ $t(`skills.${skill[0]}`) }}
-      </p>
-      <p class="racial-trait-value-number">+{{ skill[1] }}</p>
-    </div>
+    <GeneralDisplay
+      v-for="(skill, index) in skills"
+      :key="`skills-${index}`"
+      :label="$t(`skills.${skill[0]}`)"
+      :message="`+${skill[1]}`"
+      messageLarge
+    />
 
-    <div class="racial-trait card">
-      <p class="racial-trait-title">
-        {{ $t('general_labels.speed') }}
-      </p>
-      <p class="racial-trait-value-number-string">
-        {{ racialData.racialTraits.speed }}
-      </p>
-    </div>
+    <GeneralDisplay :label="$t('general_labels.speed')" :message="racialData.racialTraits.speed" />
 
-    <div
+    <GeneralDisplay
       v-for="(item, index) in generalTraits"
       :key="`general-items-${index}`"
-      class="racial-trait card"
-    >
-      <p class="racial-trait-title">
-        {{ item[1].title }}
-      </p>
-      <p
-        class="racial-trait-value-number-string"
-        :class="{ 'racial-trait-value-text': item[1].description }"
-      >
-        {{ item[1].value }}
-      </p>
-    </div>
+      :label="item[1].title"
+      :message="item[1].value"
+      :messageDescription="item[1].description"
+    />
 
-    <div class="racial-trait card">
-      <p class="racial-trait-title">
-        {{ $t('general_labels.proficiencies') }}
-      </p>
-      <div v-if="proficiencies.length > 0">
-        <li
-          v-for="(proficiency, index) in proficiencies"
-          :key="`proficiency-${index}`"
-          class="racial-trait-value-list"
-        >
-          {{ proficiency }}
-        </li>
-      </div>
-      <li v-else class="racial-trait-value-list">
-        {{ $t('general_labels.na') }}
-      </li>
-    </div>
+    <GeneralDisplay
+      :label="$t('general_labels.proficiencies')"
+      :messageList="proficiencies"
+      :messageListNA="!proficiencies.length"
+    />
 
-    <div class="racial-trait card">
-      <p class="racial-trait-title">
-        {{ $t('general_labels.advantages') }}
-      </p>
-      <div v-if="advantages.length > 0">
-        <li
-          v-for="(advantage, index) in advantages"
-          :key="`advantages-${index}`"
-          class="racial-trait-value-list"
-        >
-          {{ advantage }}
-        </li>
-      </div>
-      <li v-else class="racial-trait-value-list">
-        {{ $t('general_labels.na') }}
-      </li>
-    </div>
+    <GeneralDisplay
+      :label="$t('general_labels.advantages')"
+      :messageList="advantages"
+      :messageListNA="!advantages.length"
+    />
 
-    <div class="racial-trait card">
-      <p class="racial-trait-title-smaller">
-        {{ $t('general_labels.disadvantages') }}
-      </p>
-      <div v-if="disadvantages.length > 0">
-        <li
-          v-for="(disadvantage, index) in disadvantages"
-          :key="`disadvantages-${index}`"
-          class="racial-trait-value-list"
-        >
-          {{ disadvantage }}
-        </li>
-      </div>
-      <li v-else class="racial-trait-value-list">
-        {{ $t('general_labels.na') }}
-      </li>
-    </div>
+    <GeneralDisplay
+      :label="$t('general_labels.disadvantages')"
+      :messageList="disadvantages"
+      :messageListNA="!disadvantages.length"
+    />
 
-    <div class="racial-trait card">
-      <p class="racial-trait-title">
-        {{ $t('general_labels.resistances') }}
-      </p>
-      <div v-if="resistances.length > 0">
-        <li
-          v-for="(resistance, index) in resistances"
-          :key="`resistances-${index}`"
-          class="racial-trait-value-list"
-        >
-          {{ resistance }}
-        </li>
-      </div>
-      <li v-else class="racial-trait-value-list">
-        {{ $t('general_labels.na') }}
-      </li>
-    </div>
+    <GeneralDisplay
+      :label="$t('general_labels.resistances')"
+      :messageList="resistances"
+      :messageListNA="!resistances.length"
+    />
 
-    <div v-if="languages.length > 0" class="racial-trait card">
-      <p class="racial-trait-title">
-        {{ $t('general_labels.languages') }}
-      </p>
-      <li
-        v-for="(language, index) in languages"
-        :key="`language-${index}`"
-        class="racial-trait-value-list"
-      >
-        {{ language }}
-      </li>
-    </div>
+    <GeneralDisplay :label="$t('general_labels.languages')" :messageList="languages" />
 
-    <div v-if="spells.length > 0" class="racial-trait card">
-      <p class="racial-trait-title">
-        {{ $t('general_labels.spells') }}
-      </p>
-      <li v-for="(spell, index) in spells" :key="`spell-${index}`" class="racial-trait-value-list">
-        {{ spell[1].name }}
-      </li>
-    </div>
+    <GeneralDisplay
+      :label="$t('general_labels.spells')"
+      :messageList="spells"
+      messageListDisplayValue="name"
+    />
   </section>
 </template>
 
 <script>
 import DescriptionArea from '@/components/general/DescriptionArea.vue';
+import GeneralDisplay from '@/components/general/GeneralDisplay.vue';
 
 export default {
   name: 'RacialTraits',
   components: {
     DescriptionArea,
+    GeneralDisplay,
   },
   props: {
     racialData: {
@@ -192,9 +112,7 @@ export default {
         : [];
     },
     spells() {
-      return this.racialData.racialTraits.spells
-        ? Object.entries(this.racialData.racialTraits.spells)
-        : [];
+      return this.racialData.racialTraits.spells || [];
     },
     stats() {
       return this.racialData.racialTraits.stats
@@ -210,44 +128,5 @@ export default {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-
-  .racial-trait {
-    display: flex;
-    flex-direction: column;
-    text-align: center;
-    background: var(--primary-color-transparent);
-    height: 175px;
-    width: 175px;
-    margin: 12px;
-
-    .racial-trait-title {
-      font-size: 28px;
-      margin-top: 0;
-      margin-bottom: 4px;
-    }
-    .racial-trait-title-smaller {
-      font-size: 24px;
-      margin-top: 0;
-      margin-bottom: 4px;
-    }
-
-    .racial-trait-value-number {
-      font-size: 48px;
-      margin: auto;
-    }
-    .racial-trait-value-number-string {
-      font-size: 36px;
-      margin: auto;
-    }
-    .racial-trait-value-list {
-      font-size: 20px;
-      text-align: left;
-    }
-    .racial-trait-value-text {
-      font-size: 19px;
-      margin: auto;
-      padding: 8px 0;
-    }
-  }
 }
 </style>

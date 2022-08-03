@@ -42,21 +42,21 @@ export default {
   name: 'DescriptionArea',
   props: {
     description: {
-      type: Array,
+      type: Object,
       required: true,
     },
     descriptionAfter: {
-      type: Array,
+      type: Object,
       required: false,
       default() {
-        return [];
+        return {};
       },
     },
     descriptionList: {
-      type: Array,
+      type: Object,
       required: false,
       default() {
-        return [];
+        return {};
       },
     },
   },
