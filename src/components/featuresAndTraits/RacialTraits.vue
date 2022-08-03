@@ -1,92 +1,38 @@
 <template>
-  <section
-    v-if="racialData.racialTraits"
-    class="racial-traits-area"
-  >
-    <div
+  <section v-if="racialData.racialTraits" class="racial-traits-area">
+    <DescriptionArea
       v-if="racialData.description"
-      class="racial-description-area"
-    >
-      <p
-        v-for="(descriptionValue, descriptionIndex) in racialData.description"
-        :key="`description-value-${descriptionIndex}`"
-        class="racial-description"
-      >
-        {{ descriptionValue }}
-      </p>
-
-      <ul
-        v-if="racialData.descriptionList"
-        class="racial-description-list"
-      >
-        <li
-          v-for="(descriptionListValue, index) in racialData.descriptionList"
-          :key="`description-list-value-${index}`"
-          class="racial-description-list-value"
-          :class="{
-            'racial-description-list-empty-value': !descriptionListValue,
-          }"
-        >
-          {{ !descriptionListValue.values ? descriptionListValue : "" }}
-          <span v-if="descriptionListValue.values">
-            <b v-if="descriptionListValue.bold">{{ value.bold }}</b>
-            <span
-              v-for="(item, valueIndex) in value.values"
-              :key="`sub-value-${valueIndex}`"
-            >
-              <span>{{ item }}</span>
-            </span>
-          </span>
-        </li>
-      </ul>
-
-      <p
-        v-for="(descriptionAfterValue, index) in racialData.descriptionAfter"
-        :key="`description-value-after-${index}`"
-        class="racial-description"
-      >
-        {{ descriptionAfterValue }}
-      </p>
-    </div>
+      :description="racialData.description"
+      :descriptionList="racialData.descriptionList"
+      :descriptionAfter="racialData.descriptionAfter"
+    />
 
     <div class="racial-trait card">
       <p class="racial-trait-title">
-        {{ $t("general_labels.size") }}
+        {{ $t('general_labels.size') }}
       </p>
       <p class="racial-trait-value-number-string">
         {{ racialData.racialTraits.size }}
       </p>
     </div>
 
-    <div
-      v-for="(stat, index) in stats"
-      :key="`stats-${index}`"
-      class="racial-trait card"
-    >
+    <div v-for="(stat, index) in stats" :key="`stats-${index}`" class="racial-trait card">
       <p class="racial-trait-title">
         {{ $t(`stats.${stat[0]}`) }}
       </p>
-      <p class="racial-trait-value-number">
-        {{ stat[1] > 0 ? "+" : "" }}{{ stat[1] }}
-      </p>
+      <p class="racial-trait-value-number">{{ stat[1] > 0 ? '+' : '' }}{{ stat[1] }}</p>
     </div>
 
-    <div
-      v-for="(skill, index) in skills"
-      :key="`skills-${index}`"
-      class="racial-trait card"
-    >
+    <div v-for="(skill, index) in skills" :key="`skills-${index}`" class="racial-trait card">
       <p class="racial-trait-title">
         {{ $t(`skills.${skill[0]}`) }}
       </p>
-      <p class="racial-trait-value-number">
-        +{{ skill[1] }}
-      </p>
+      <p class="racial-trait-value-number">+{{ skill[1] }}</p>
     </div>
 
     <div class="racial-trait card">
       <p class="racial-trait-title">
-        {{ $t("general_labels.speed") }}
+        {{ $t('general_labels.speed') }}
       </p>
       <p class="racial-trait-value-number-string">
         {{ racialData.racialTraits.speed }}
@@ -111,7 +57,7 @@
 
     <div class="racial-trait card">
       <p class="racial-trait-title">
-        {{ $t("general_labels.proficiencies") }}
+        {{ $t('general_labels.proficiencies') }}
       </p>
       <div v-if="proficiencies.length > 0">
         <li
@@ -122,17 +68,14 @@
           {{ proficiency }}
         </li>
       </div>
-      <li
-        v-else
-        class="racial-trait-value-list"
-      >
-        {{ $t("general_labels.na") }}
+      <li v-else class="racial-trait-value-list">
+        {{ $t('general_labels.na') }}
       </li>
     </div>
 
     <div class="racial-trait card">
       <p class="racial-trait-title">
-        {{ $t("general_labels.advantages") }}
+        {{ $t('general_labels.advantages') }}
       </p>
       <div v-if="advantages.length > 0">
         <li
@@ -143,17 +86,14 @@
           {{ advantage }}
         </li>
       </div>
-      <li
-        v-else
-        class="racial-trait-value-list"
-      >
-        {{ $t("general_labels.na") }}
+      <li v-else class="racial-trait-value-list">
+        {{ $t('general_labels.na') }}
       </li>
     </div>
 
     <div class="racial-trait card">
       <p class="racial-trait-title-smaller">
-        {{ $t("general_labels.disadvantages") }}
+        {{ $t('general_labels.disadvantages') }}
       </p>
       <div v-if="disadvantages.length > 0">
         <li
@@ -164,17 +104,14 @@
           {{ disadvantage }}
         </li>
       </div>
-      <li
-        v-else
-        class="racial-trait-value-list"
-      >
-        {{ $t("general_labels.na") }}
+      <li v-else class="racial-trait-value-list">
+        {{ $t('general_labels.na') }}
       </li>
     </div>
 
     <div class="racial-trait card">
       <p class="racial-trait-title">
-        {{ $t("general_labels.resistances") }}
+        {{ $t('general_labels.resistances') }}
       </p>
       <div v-if="resistances.length > 0">
         <li
@@ -185,20 +122,14 @@
           {{ resistance }}
         </li>
       </div>
-      <li
-        v-else
-        class="racial-trait-value-list"
-      >
-        {{ $t("general_labels.na") }}
+      <li v-else class="racial-trait-value-list">
+        {{ $t('general_labels.na') }}
       </li>
     </div>
 
-    <div
-      v-if="languages.length > 0"
-      class="racial-trait card"
-    >
+    <div v-if="languages.length > 0" class="racial-trait card">
       <p class="racial-trait-title">
-        {{ $t("general_labels.languages") }}
+        {{ $t('general_labels.languages') }}
       </p>
       <li
         v-for="(language, index) in languages"
@@ -209,18 +140,11 @@
       </li>
     </div>
 
-    <div
-      v-if="spells.length > 0"
-      class="racial-trait card"
-    >
+    <div v-if="spells.length > 0" class="racial-trait card">
       <p class="racial-trait-title">
-        {{ $t("general_labels.spells") }}
+        {{ $t('general_labels.spells') }}
       </p>
-      <li
-        v-for="(spell, index) in spells"
-        :key="`spell-${index}`"
-        class="racial-trait-value-list"
-      >
+      <li v-for="(spell, index) in spells" :key="`spell-${index}`" class="racial-trait-value-list">
         {{ spell[1].name }}
       </li>
     </div>
@@ -228,8 +152,13 @@
 </template>
 
 <script>
+import DescriptionArea from '@/components/general/DescriptionArea.vue';
+
 export default {
-  name: "RacialTraits",
+  name: 'RacialTraits',
+  components: {
+    DescriptionArea,
+  },
   props: {
     racialData: {
       type: Object,
@@ -281,37 +210,6 @@ export default {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-
-  .racial-description-area {
-    height: 250px;
-    background: var(--primary-color);
-    border: solid 3px var(--primary-text-color);
-    border-radius: 8px;
-    margin: 16px 32px;
-    padding: 0 16px;
-    width: inherit;
-    overflow: auto;
-
-    .racial-description {
-      font-size: 20px;
-      color: var(--primary-text-color);
-      white-space: pre-line;
-    }
-
-    .racial-description-list {
-      font-size: 20px;
-      color: var(--primary-text-color);
-      margin-top: -12px;
-
-      .racial-description-list-value {
-        margin-bottom: 8px;
-        clear: both;
-      }
-    }
-  }
-  ::-webkit-scrollbar-thumb {
-    background: rgba(white, 0.7);
-  }
 
   .racial-trait {
     display: flex;
