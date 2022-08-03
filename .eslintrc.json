@@ -29,7 +29,7 @@
     "vue/singleline-html-element-content-newline": [
       "error",
       {
-        "ignores": ["b", "p"]
+        "ignores": ["b", "label", "p"]
       }
     ]
   },

@@ -384,24 +384,12 @@
           "
           @click="updateLanguageSelections(language)"
         >
-          <p class="bonus-item-label-large">
-            {{ language }}
-          </p>
-          <p class="sub-label">
-            ({{ getLanguageData(language).script }} {{ $t('languages.script') }} |
-            {{ getLanguageData(language).type }})
-          </p>
-          <div class="speakers-area">
-            <ul class="bonus-list">
-              <li
-                v-for="(value, valueIndex) in getLanguageData(language).speakers"
-                :key="valueIndex"
-                class="bonus-item-list"
-              >
-                {{ value }}
-              </li>
-            </ul>
-          </div>
+          <LanguageDisplay
+            :language="language"
+            :script="getLanguageData(language).script"
+            :type="getLanguageData(language).type"
+            :speakers="getLanguageData(language).speakers"
+          />
         </button>
       </div>
     </div>
@@ -442,8 +430,13 @@
 </template>
 
 <script>
+import LanguageDisplay from '@/components/general/LanguageDisplay.vue';
+
 export default {
   name: 'RaceBonusSelections',
+  components: {
+    LanguageDisplay,
+  },
   props: {
     racialData: {
       type: Object,

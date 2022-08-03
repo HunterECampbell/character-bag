@@ -62,6 +62,7 @@
     <GeneralDisplay :label="$t('general_labels.languages')" :messageList="languages" />
 
     <GeneralDisplay
+      v-if="spells.length"
       :label="$t('general_labels.spells')"
       :messageList="spells"
       messageListDisplayValue="name"
