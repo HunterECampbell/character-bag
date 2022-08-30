@@ -1065,12 +1065,12 @@ export default {
     }
 
     &:hover {
-      border: solid 4px var(--secondary-color);
+      border: solid 4px var(--secondary-text-color);
     }
   }
 
   .selected {
-    border: solid 4px var(--secondary-color);
+    border: solid 4px var(--secondary-text-color);
   }
 
   .bonus-item-large {

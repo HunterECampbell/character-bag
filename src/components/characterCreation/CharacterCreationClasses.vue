@@ -208,7 +208,7 @@ export default {
         cursor: pointer;
 
         &:hover {
-          border: solid 4px var(--primary-text-color);
+          border: solid 4px var(--secondary-text-color);
         }
 
         &:disabled {
@@ -256,7 +256,7 @@ export default {
         }
       }
       .selected-class {
-        border: solid 4px var(--primary-text-color);
+        border: solid 4px var(--secondary-text-color);
       }
     }
   }

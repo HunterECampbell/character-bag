@@ -3,8 +3,8 @@
 @import './themes.scss';
 @import './animations/indexAnimations.scss';
 
-$global-white-text: white;
-$global-dark-text: #323232;
+$global-white: #f2f2f2;
+$global-dark: #323232;
 
 $disabled: #cccccc;
 $error: #ff3333;
@@ -144,7 +144,7 @@ canvas {
 }
 
 .card {
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: $global-white;
   border-radius: 16px;
   padding: 16px;
   display: flex;
@@ -173,8 +173,13 @@ canvas {
   width: calc(100% - 64px);
   margin: 32px auto;
   height: 6px;
-  background: rgba(white, 0.5);
+  background: rgba($global-dark, 0.5);
   border-radius: 8px;
+}
+
+h1,
+h2 {
+  color: $global-dark;
 }
 
 input {
@@ -216,6 +221,7 @@ input {
 label {
   font-size: 28px;
   padding-bottom: 4px;
+  color: $global-dark;
 }
 
 .modal {
@@ -237,6 +243,22 @@ label {
   ::-webkit-scrollbar-track {
     background: rgba(white, 0.5);
   }
+
+  .close-modal-button {
+    background: var(--primary-color);
+
+    &:hover {
+      background: var(--primary-color-lighter);
+    }
+
+    ::v-deep svg {
+      fill: var(--primary-text-color);
+    }
+  }
+}
+
+p {
+  color: var(--primary-text-color);
 }
 
 textarea {

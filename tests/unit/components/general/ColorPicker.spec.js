@@ -48,7 +48,6 @@ describe('Color Picker Page', () => {
         tourmaline: ['#73672F', '#F2F2F2', '#BF959D', '#BF3F6E', '#A63856'],
 
         // BROWN
-        crystallizedLavaRock: ['#65498C', '#BFB965', '#260101', '#404040', '#0D0D0D'],
         tigersEye: [
           '#734B02',
           '#040002',
@@ -305,18 +304,6 @@ describe('Color Picker Page', () => {
     expect(wrapper).toMatchSnapshot();
     expect(state.currentColor).toBe('tourmaline');
     expect(wrapper.find('#tourmaline-selected').exists()).toBe(true);
-    expect(wrapper.findAll('.selected').length).toBe(1);
-  });
-
-  it('Snapshot - Color Picker - Crystallized Lava Rock Selection', async () => {
-    general.mutations.setBackgroundColor(state, {
-      color: 'crystallizedLavaRock',
-      testing: true,
-    });
-    await wrapper.vm.$nextTick();
-    expect(wrapper).toMatchSnapshot();
-    expect(state.currentColor).toBe('crystallizedLavaRock');
-    expect(wrapper.find('#crystallized-lava-rock-selected').exists()).toBe(true);
     expect(wrapper.findAll('.selected').length).toBe(1);
   });
 
@@ -611,19 +598,6 @@ describe('Color Picker Page', () => {
     wrapper.find('#tourmaline').trigger('keydown.enter', { testing: true });
     await wrapper.vm.$nextTick();
     expect(state.currentColor).toBe('tourmaline');
-  });
-
-  it('Click & Keydown - Color Picker - Crystallized Lava Rock Selection', async () => {
-    expect(state.currentColor).toBe('');
-    wrapper.find('#crystallized-lava-rock').trigger('click', { testing: true });
-    await wrapper.vm.$nextTick();
-    expect(state.currentColor).toBe('crystallizedLavaRock');
-
-    state.currentColor = '';
-    expect(state.currentColor).toBe('');
-    wrapper.find('#crystallized-lava-rock').trigger('keydown.enter', { testing: true });
-    await wrapper.vm.$nextTick();
-    expect(state.currentColor).toBe('crystallizedLavaRock');
   });
 
   it("Click & Keydown - Color Picker - Tiger's Eye Selection", async () => {

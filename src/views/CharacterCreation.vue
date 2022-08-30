@@ -428,25 +428,30 @@ export default {
 
       .tab-button {
         background: none;
-        color: var(--primary-text-color);
+        color: $global-dark;
         padding: 4px 8px;
         margin: 0 8px;
 
         &:hover {
-          background: var(--secondary-color);
-          color: var(--primary-color);
+          background: var(--primary-color);
+          color: var(--primary-text-color);
         }
       }
       .active-tab {
-        background: var(--secondary-color);
-        color: var(--primary-color);
+        background: var(--primary-color);
+        color: var(--primary-text-color);
         box-shadow: $box-shadow;
+
+        &:hover {
+          background: var(--primary-color-lighter);
+        }
       }
 
       .next-icon ::v-deep svg {
         height: 36px;
         width: 36px;
         margin-top: -6px;
+        color: $global-dark;
       }
     }
   }

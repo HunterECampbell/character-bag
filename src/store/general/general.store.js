@@ -36,7 +36,6 @@ function initialState() {
       tourmaline: ['#73672F', '#F2F2F2', '#BF959D', '#BF3F6E', '#A63856'],
 
       // BROWN
-      crystallizedLavaRock: ['#65498C', '#BFB965', '#260101', '#404040', '#0D0D0D'],
       tigersEye: [
         '#734B02',
         '#040002',
@@ -54,7 +53,7 @@ function initialState() {
       cabochon: ['#BECAC0', '#5C6568', '#E8E6DA', '#798C89', '#384043'],
 
       // BLACK
-      onyx: ['#364959', '#171F26', '#070B0D'], // ["#8C8C8C", "#595959", "#3B3B40", "#0D0D0D"],
+      onyx: ['#364959', '#171F26', '#070B0D'],
       obsidian: ['#3E1F6C', '#201736', '#100B16', '#020103'],
     },
     currentColor: '',
@@ -110,7 +109,6 @@ const general = {
           if (node.nodeName === 'CANVAS') oldCanvasChild = node;
         });
         if (oldCanvasChild === null) document.body.appendChild(pattern.toCanvas());
-        else document.body.replaceChild(pattern.toCanvas(), oldCanvasChild);
 
         document.documentElement.className = args.color;
       }
@@ -135,6 +133,7 @@ const general = {
           if (node.nodeName === 'CANVAS') oldCanvasChild = node;
         });
         if (oldCanvasChild === null) args.element.appendChild(pattern.toCanvas());
+        // Required to update the background on a reordered element.
         else args.element.replaceChild(pattern.toCanvas(), oldCanvasChild);
 
         args.element.classList.add(args.element.classList[2]);

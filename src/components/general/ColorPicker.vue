@@ -274,34 +274,6 @@
     </div>
 
     <div class="color-div-area">
-      <p class="color-div-label">
-        {{ $t('settings.colors.crystallized_lava_rock') }}
-      </p>
-      <div
-        id="crystallized-lava-rock"
-        class="color-div"
-        tabindex="0"
-        @keydown.enter="
-          setBackgroundColor({
-            testing: $event.testing,
-            color: 'crystallizedLavaRock',
-          })
-        "
-        @click="
-          setBackgroundColor({
-            testing: $event.testing,
-            color: 'crystallizedLavaRock',
-          })
-        "
-      >
-        <div
-          v-if="currentColor === 'crystallizedLavaRock'"
-          id="crystallized-lava-rock-selected"
-          class="selected"
-        />
-      </div>
-    </div>
-    <div class="color-div-area">
       <p class="color-div-label one-line-label">
         {{ $t('settings.colors.tigers_eye') }}
       </p>
@@ -447,6 +419,7 @@ export default {
       margin-top: 0px;
       height: 38px;
       font-size: 28px;
+      color: $global-dark;
     }
     .one-line-label {
       margin-bottom: 0px;
@@ -512,9 +485,6 @@ export default {
     background: linear-gradient(to bottom right, #73672f, #f2f2f2, #bf959d, #bf3f6e, #a63856);
   }
 
-  #crystallized-lava-rock {
-    background: linear-gradient(to bottom right, #65498c, #bfb965, #260101, #404040, #0d0d0d);
-  }
   #tigers-eye {
     background: linear-gradient(
       to bottom right,

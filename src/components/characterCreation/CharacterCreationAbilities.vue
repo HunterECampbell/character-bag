@@ -231,6 +231,7 @@ export default {
       .card-subheader {
         font-size: 24px;
         margin: 0;
+        color: $global-dark;
       }
     }
 

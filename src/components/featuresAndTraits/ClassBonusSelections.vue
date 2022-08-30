@@ -1638,7 +1638,7 @@ export default {
     }
 
     &:hover {
-      border: solid 4px var(--secondary-color);
+      border: solid 4px var(--secondary-text-color);
     }
 
     .bonus-item-label {
@@ -1731,7 +1731,7 @@ export default {
     }
   }
   .selected {
-    border: solid 4px var(--secondary-color);
+    border: solid 4px var(--secondary-text-color);
   }
 }
 .item-group-area {
@@ -1752,6 +1752,7 @@ export default {
   .equipment-or {
     font-size: 22px;
     font-weight: bold;
+    color: $global-dark;
   }
 }
 .item-group-area-or {

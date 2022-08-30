@@ -151,6 +151,7 @@ export default {
     .card-header {
       font-weight: bold;
       margin: 0;
+      color: $global-dark;
     }
   }
 
@@ -163,6 +164,7 @@ export default {
 
       .card-subheader {
         margin: 0;
+        color: $global-dark;
       }
     }
 

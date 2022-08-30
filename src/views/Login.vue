@@ -2,16 +2,9 @@
   <div>
     <Loader :isLoading="isLoading" />
 
-    <div
-      v-show="!isLoading"
-      id="login-page"
-      class="view"
-    >
+    <div v-show="!isLoading" id="login-page" class="view">
       <section id="login-area">
-        <div
-          id="login-card"
-          class="card"
-        >
+        <div id="login-card" class="card">
           <h1 class="card-header">
             {{ $t('login.header') }}
           </h1>
@@ -33,7 +26,7 @@
               height="24px"
               width="24px"
               alt="Google Icon"
-            >
+            />
             <div class="button-span-text">
               {{ $t('login.buttons.sign_in') }}
             </div>
@@ -127,6 +120,7 @@ export default {
         text-align: center;
         font-size: 24px;
         margin: 8px 0 0 0;
+        color: $global-dark;
       }
 
       #bag-login-icon {
