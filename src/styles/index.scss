@@ -3,6 +3,9 @@
 @import './themes.scss';
 @import './animations/indexAnimations.scss';
 
+$global-white-text: white;
+$global-dark-text: #323232;
+
 $disabled: #cccccc;
 $error: #ff3333;
 $error-lighter: hsl(0, 100%, 70%);

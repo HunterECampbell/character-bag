@@ -92,9 +92,10 @@ const general = {
         const pattern = trianglify({
           cellSize: 125,
           variance: 0.75,
-          xColors: state.colorArrays[args.color ?? 'emerald']
-            ? state.colorArrays[args.color ?? 'emerald']
-            : state.colorArrays.emerald,
+          xColors: ['white', '#999999'],
+          colorFunction: trianglify.colorFunctions.interpolateLinear(1),
+          strokeWidth: 5,
+          fill: false,
           width:
             document.documentElement.clientWidth > 0 ? document.documentElement.clientWidth : 1920,
           height:
@@ -102,7 +103,15 @@ const general = {
               ? document.documentElement.clientHeight
               : 1080,
         });
-        document.body.appendChild(pattern.toCanvas());
+
+        // Replace old canvases
+        let oldCanvasChild = null;
+        document.body.childNodes.forEach((node) => {
+          if (node.nodeName === 'CANVAS') oldCanvasChild = node;
+        });
+        if (oldCanvasChild === null) document.body.appendChild(pattern.toCanvas());
+        else document.body.replaceChild(pattern.toCanvas(), oldCanvasChild);
+
         document.documentElement.className = args.color;
       }
       state.currentColor = args.color ?? 'emerald';
@@ -119,7 +128,15 @@ const general = {
           width: elementSize.width,
           height: elementSize.height,
         });
-        args.element.appendChild(pattern.toCanvas());
+
+        // Replace old canvases
+        let oldCanvasChild = null;
+        args.element.childNodes.forEach((node) => {
+          if (node.nodeName === 'CANVAS') oldCanvasChild = node;
+        });
+        if (oldCanvasChild === null) args.element.appendChild(pattern.toCanvas());
+        else args.element.replaceChild(pattern.toCanvas(), oldCanvasChild);
+
         args.element.classList.add(args.element.classList[2]);
       }
     },
