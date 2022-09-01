@@ -1,11 +1,5 @@
 <template>
-  <svg
-    data-name="Layer 1"
-    xmlns="http://www.w3.org/2000/svg"
-    width="390"
-    height="382.8125"
-    viewBox="0 0 390 382.8125"
-  >
+  <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 382.8125">
     <path
       class="cls-1"
       d="M202.25,278.375a22.25,22.25,0,1,1,22.25-22.25A22.2753,22.2753,0,0,1,202.25,278.375Zm0-39.5a17.25,17.25,0,1,0,17.25,17.25A17.27,17.27,0,0,0,202.25,238.875Z"

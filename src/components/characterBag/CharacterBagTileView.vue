@@ -68,6 +68,7 @@ export default {
       characterCards.forEach((card) => {
         this.setElementBackgroundColor({
           element: card,
+          elementIndex: 2,
         });
       });
     },

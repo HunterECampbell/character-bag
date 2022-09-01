@@ -36,27 +36,7 @@
           </button>
         </div>
 
-        <div id="gold-value-area" class="card">
-          <p id="gold-value-header">
-            {{ $t('currencies.gold_pieces') }}
-          </p>
-          <p id="gold-value-subheader">
-            {{ `(${$t('currencies.abbreviated.gold')})` }}
-          </p>
-
-          <div id="input-area">
-            <label for="gold-value-input" />
-            <input
-              id="gold-value-input"
-              v-model="startingGold"
-              type="number"
-              @input="
-                roundGold();
-                updateStoreAndCheckIsValid();
-              "
-            />
-          </div>
-        </div>
+        <Coin ref="coin" coin="gold" @coinInput="updateStoreAndCheckIsValid" />
       </div>
     </div>
   </div>
@@ -64,9 +44,13 @@
 
 <script>
 import { mapGetters, mapMutations } from 'vuex';
+import Coin from '@/components/general/Coin.vue';
 
 export default {
   name: 'CharacterCreationGold',
+  components: {
+    Coin,
+  },
   data() {
     return {
       rolls: {
@@ -83,7 +67,6 @@ export default {
         warlock: { min: 4, max: 16 },
         wizard: { min: 4, max: 16 },
       },
-      startingGold: '0',
       startingGoldRoll: {
         barbarian: '2d4',
         bard: '5d4',
@@ -105,7 +88,7 @@ export default {
   },
   watch: {
     'selectedClass.id'() {
-      this.startingGold = '0';
+      this.$refs.coin.coinAmount = '0';
       this.$emit('goldIsValid', false);
     },
   },
@@ -120,16 +103,13 @@ export default {
 
       if (className !== 'monk') gold *= 10;
 
-      this.startingGold = gold;
+      this.$refs.coin.coinAmount = gold;
       this.updateStoreAndCheckIsValid();
     },
-    roundGold() {
-      this.startingGold = Math.round(parseInt(this.startingGold));
-    },
     updateStoreAndCheckIsValid() {
-      this.setStartingGold(parseInt(this.startingGold));
+      this.setStartingGold(parseInt(this.$refs.coin.coinAmount));
 
-      const valid = this.startingGold !== '';
+      const valid = this.$refs.coin.coinAmount !== '';
       this.$emit('goldIsValid', valid);
     },
   },
@@ -172,54 +152,6 @@ export default {
       display: flex;
       justify-content: center;
       margin: 32px 0 24px 0;
-    }
-
-    #gold-value-area {
-      height: 200px;
-      width: 200px;
-      min-height: 200px;
-      min-width: 200px;
-      max-height: 200px;
-      max-width: 200px;
-      border-radius: 8px;
-      margin: 0 auto;
-      margin-top: 32px;
-      background: var(--primary-color);
-      text-align: center;
-      display: flex;
-      justify-content: center;
-
-      #gold-value-header {
-        font-size: 32px;
-        margin: 0;
-      }
-
-      #gold-value-subheader {
-        font-size: 24px;
-        margin: 0;
-      }
-
-      #input-area {
-        display: flex;
-        align-items: center;
-        flex-grow: 1;
-
-        #gold-value-input {
-          width: inherit;
-          font-size: 48px;
-          height: 72px;
-          margin: 0;
-          text-align: center;
-
-          &::-webkit-outer-spin-button,
-          &::-webkit-inner-spin-button {
-            -webkit-appearance: none;
-          }
-          &[type='number'] {
-            -moz-appearance: textfield;
-          }
-        }
-      }
     }
   }
 }

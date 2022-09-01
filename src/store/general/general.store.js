@@ -55,6 +55,9 @@ function initialState() {
       // BLACK
       onyx: ['#364959', '#171F26', '#070B0D'],
       obsidian: ['#3E1F6C', '#201736', '#100B16', '#020103'],
+
+      // COINS
+      gold: ['#F2CA50', '#F2DC99', '#BF7E04', '#D99E30', '#BF6B04'],
     },
     currentColor: '',
     isLoading: false,
@@ -114,17 +117,20 @@ const general = {
       }
       state.currentColor = args.color ?? 'emerald';
     },
-    setElementBackgroundColor(state, args = { element: '', testing: false }) {
-      const elementSize = args.element.getBoundingClientRect();
+    setElementBackgroundColor(
+      state,
+      args = { element: '', elementIndex: 0, size: 0, testing: false },
+    ) {
+      const elementSize = args.element?.getBoundingClientRect();
       if (!args.testing) {
         const pattern = trianglify({
           cellSize: 60,
           variance: 0.75,
-          xColors: state.colorArrays[args.element.classList[2] ?? 'emerald']
-            ? state.colorArrays[args.element.classList[2] ?? 'emerald']
+          xColors: state.colorArrays[args.element.classList[args.elementIndex] ?? 'emerald']
+            ? state.colorArrays[args.element.classList[args.elementIndex] ?? 'emerald']
             : state.colorArrays.emerald,
-          width: elementSize.width,
-          height: elementSize.height,
+          width: args.size || elementSize.width,
+          height: args.size || elementSize.height,
         });
 
         // Replace old canvases
