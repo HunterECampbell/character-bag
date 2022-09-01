@@ -55,9 +55,6 @@ function initialState() {
       // BLACK
       onyx: ['#364959', '#171F26', '#070B0D'],
       obsidian: ['#3E1F6C', '#201736', '#100B16', '#020103'],
-
-      // COINS
-      gold: ['#F2CA50', '#F2DC99', '#BF7E04', '#D99E30', '#BF6B04'],
     },
     currentColor: '',
     isLoading: false,

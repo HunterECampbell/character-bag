@@ -162,6 +162,7 @@ export default {
 
     .card-subheader {
       margin-top: -16px;
+      color: $global-dark;
     }
 
     .spells-cards-area {
