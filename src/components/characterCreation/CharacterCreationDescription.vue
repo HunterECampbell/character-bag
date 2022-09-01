@@ -327,13 +327,13 @@ $alignment-margin: 16px;
         .alignment-header {
           margin-top: 0;
           margin-bottom: 16px;
-          font-size: 32px;
+          font-size: 28px;
         }
 
         .alignment-icon {
-          margin: 0 auto;
           padding: 8px;
           fill: var(--primary-text-color);
+          height: 70%;
         }
       }
       .selected-alignment {

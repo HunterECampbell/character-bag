@@ -121,6 +121,7 @@ export default {
       svg {
         margin: 8px 0;
         fill: white;
+        height: 80%;
       }
     }
     .dragging {

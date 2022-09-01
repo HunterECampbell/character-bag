@@ -246,6 +246,7 @@ export default {
         .class-icon {
           padding: 8px 0;
           fill: var(--primary-text-color);
+          height: 70%;
 
           ::v-deep .cls-1,
           ::v-deep .cls-2,

@@ -223,6 +223,7 @@ export default {
         .race-icon {
           padding: 8px 0;
           fill: var(--primary-text-color);
+          height: 70%;
         }
       }
       .selected-race {
