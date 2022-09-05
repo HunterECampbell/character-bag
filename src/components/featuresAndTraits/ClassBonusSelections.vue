@@ -1619,7 +1619,7 @@ export default {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: var(--primary-color-transparent);
+    background: var(--primary-color);
     border: solid 4px transparent;
     position: relative;
     transition-duration: 0.3s;
@@ -1638,6 +1638,7 @@ export default {
     }
 
     &:hover {
+      background: var(--primary-color-lighter);
       border: solid 4px var(--secondary-text-color);
     }
 

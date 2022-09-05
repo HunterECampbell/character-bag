@@ -201,13 +201,14 @@ export default {
         align-items: center;
         align-self: center;
         border: solid 4px transparent;
-        background: var(--primary-color-transparent);
+        background: var(--primary-color);
         margin: 16px;
         padding: 0;
         transition-duration: 0.3s;
         cursor: pointer;
 
         &:hover {
+          background: var(--primary-color-lighter);
           border: solid 4px var(--secondary-text-color);
         }
 

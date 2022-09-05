@@ -1051,7 +1051,7 @@ export default {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: var(--primary-color-transparent);
+    background: var(--primary-color);
     border: solid 4px transparent;
     transition-duration: 0.3s;
     cursor: pointer;
@@ -1065,6 +1065,7 @@ export default {
     }
 
     &:hover {
+      background: var(--primary-color-lighter);
       border: solid 4px var(--secondary-text-color);
     }
   }
@@ -1084,7 +1085,7 @@ export default {
     width: 150px;
     margin: 12px;
     border: solid 4px transparent;
-    background: var(--primary-color-transparent);
+    background: var(--primary-color);
 
     .bonus-item-label {
       text-align: center;

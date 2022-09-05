@@ -178,6 +178,6 @@ export default {
   }
 }
 .no-button-wrapper {
-  background: var(--primary-color-transparent) !important;
+  background: var(--primary-color) !important;
 }
 </style>

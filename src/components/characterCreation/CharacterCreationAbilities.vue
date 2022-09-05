@@ -251,7 +251,7 @@ export default {
         width: 96px;
         margin: 8px;
         border-radius: 4px;
-        background: var(--primary-color-transparent);
+        background: var(--primary-color);
         display: flex;
         justify-content: center;
         align-items: center;
@@ -276,7 +276,7 @@ export default {
         width: 200px;
         margin: 16px;
         border-radius: 8px;
-        background: var(--primary-color-transparent);
+        background: var(--primary-color);
 
         .ability-header-area {
           text-align: center;

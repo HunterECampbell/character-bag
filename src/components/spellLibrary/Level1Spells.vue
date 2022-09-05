@@ -182,7 +182,7 @@ export default {
         align-items: center;
         align-self: center;
         border: solid 4px transparent;
-        background: var(--primary-color-transparent);
+        background: var(--primary-color);
         margin: 16px;
         padding: 0;
         position: relative;
@@ -190,7 +190,8 @@ export default {
         cursor: pointer;
 
         &:hover {
-          border: solid 4px var(--primary-text-color);
+          background: var(--primary-color-lighter);
+          border: solid 4px var(--secondary-text-color);
         }
 
         &:disabled {
@@ -260,7 +261,7 @@ export default {
         }
       }
       .learned {
-        border: solid 4px var(--primary-text-color);
+        border: solid 4px var(--secondary-text-color);
       }
     }
   }

@@ -153,6 +153,6 @@ export default {
   }
 }
 .no-wrapper {
-  background: var(--primary-color-transparent) !important;
+  background: var(--primary-color) !important;
 }
 </style>
