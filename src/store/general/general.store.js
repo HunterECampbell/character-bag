@@ -86,7 +86,7 @@ const general = {
   },
 
   mutations: {
-    setBackgroundColor(state, args = { color: 'emerald', testing: false }) {
+    setBackgroundColor(state, args = { color: 'emerald', testing: false, forceUpdate: false }) {
       if (!args.testing) {
         const pattern = trianglify({
           cellSize: 125,
@@ -108,6 +108,10 @@ const general = {
         document.body.childNodes.forEach((node) => {
           if (node.nodeName === 'CANVAS') oldCanvasChild = node;
         });
+        if (oldCanvasChild && args.forceUpdate) {
+          document.body.removeChild(oldCanvasChild);
+          document.body.appendChild(pattern.toCanvas());
+        }
         if (oldCanvasChild === null) document.body.appendChild(pattern.toCanvas());
 
         document.documentElement.className = args.color;
