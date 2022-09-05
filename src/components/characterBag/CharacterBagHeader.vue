@@ -1,14 +1,8 @@
 <template>
   <div id="character-bag-header">
-    <div
-      id="character-bag-left-area"
-      class="header-section"
-    />
+    <div id="character-bag-left-area" class="header-section" />
 
-    <div
-      id="character-bag-center-area"
-      class="header-section"
-    >
+    <div id="character-bag-center-area" class="header-section">
       <button
         v-if="!dragging"
         id="add-character-button"
@@ -18,20 +12,14 @@
         <BagAddCharacterIcon id="add-character-icon-button" />
       </button>
 
-      <h1
-        v-else
-        id="reordering-header"
-      >
+      <h1 v-else id="reordering-header">
         {{ $t('character_bag.reordering') }}
       </h1>
     </div>
 
-    <div
-      id="character-bag-right-area"
-      class="header-section"
-    >
+    <div id="character-bag-right-area" class="header-section">
       <button
-        v-if="characters.length > 1"
+        v-if="characters.length > 1 && screenSize > 900"
         id="drag-and-drop-button"
         class="icon-button-with-background"
         type="button"
@@ -49,8 +37,16 @@ import { mapGetters, mapMutations } from 'vuex';
 
 export default {
   name: 'CharacterBagHeader',
+  data() {
+    return {
+      screenSize: 0,
+    };
+  },
   computed: {
     ...mapGetters('characters', ['characters', 'dragging']),
+  },
+  created() {
+    this.screenSize = window.innerWidth;
   },
   methods: {
     ...mapMutations('characters', ['setDragging']),
