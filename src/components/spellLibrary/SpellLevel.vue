@@ -17,32 +17,7 @@
           :title="`${spell.name} ${$t('spell_library.buttons.titles.default')}`"
           @click="openModalWithSpellData(index)"
         >
-          <div class="spell-icons-area">
-            <mdicon
-              v-if="learnedSpellIDs && learnedSpellIDs.includes(spell.id)"
-              class="learned-icon spell-icon"
-              name="check-bold"
-            />
-            <div
-              v-show="learnedSpellIDs && learnedSpellIDs.includes(spell.id)"
-              class="tooltip learned-tooltip"
-            >
-              {{ $t('spell_library.tooltips.learned_spell') }}
-            </div>
-
-            <mdicon v-if="spell.damage" class="attack-icon spell-icon" name="sword-cross" />
-            <div v-show="spell.damage" class="tooltip">
-              {{ $t('spell_library.tooltips.attack_spell') }}
-            </div>
-
-            <mdicon v-if="spell.healing" class="heal-icon spell-icon" name="bottle-tonic-plus" />
-            <div v-show="spell.healing" class="tooltip">
-              {{ $t('spell_library.tooltips.healing_spell') }}
-            </div>
-          </div>
-          <p class="spell-name">
-            {{ spell.name }}
-          </p>
+          <SpellDisplay :spell="spell" :learnedSpellIDs="learnedSpellIDs" hasWrapper />
         </button>
       </section>
     </section>
@@ -113,12 +88,14 @@ import level7JSON from '@/dataJSON/spellsJSON/level7JSON';
 import level8JSON from '@/dataJSON/spellsJSON/level8JSON';
 import level9JSON from '@/dataJSON/spellsJSON/level9JSON';
 import SpellData from '@/components/spellLibrary/SpellData.vue';
+import SpellDisplay from '@/components/general/SpellDisplay.vue';
 import { mapGetters, mapMutations } from 'vuex';
 
 export default {
   name: 'SpellLevel',
   components: {
     SpellData,
+    SpellDisplay,
   },
   mixins: [clickaway],
   props: {
@@ -224,64 +201,9 @@ export default {
           border: solid 4px transparent !important;
           box-shadow: none !important;
 
-          .spell-name {
+          ::v-deep .spell-name {
             color: var(--secondary-text-color);
           }
-        }
-
-        .spell-icons-area {
-          width: 90%;
-          position: absolute;
-          top: 4px;
-          display: flex;
-          justify-content: flex-end;
-
-          .tooltip {
-            position: absolute;
-            width: 100px;
-            top: 25px;
-          }
-          .learned-tooltip {
-            right: 18px;
-          }
-          .learned-icon:hover ~ .tooltip {
-            visibility: visible;
-            animation: fade-in 0.3s;
-            animation-fill-mode: forwards;
-          }
-          .learned-icon:not(:hover) ~ .tooltip {
-            animation: fade-out 0.3s;
-            animation-fill-mode: forwards;
-          }
-          .attack-icon:hover ~ .tooltip {
-            visibility: visible;
-            animation: fade-in 0.3s;
-            animation-fill-mode: forwards;
-          }
-          .attack-icon:not(:hover) ~ .tooltip {
-            animation: fade-out 0.3s;
-            animation-fill-mode: forwards;
-          }
-          .heal-icon:hover ~ .tooltip {
-            visibility: visible;
-            animation: fade-in 0.3s;
-            animation-fill-mode: forwards;
-          }
-          .heal-icon:not(:hover) ~ .tooltip {
-            animation: fade-out 0.3s;
-            animation-fill-mode: forwards;
-          }
-
-          .learned-icon {
-            position: absolute;
-            left: 0;
-          }
-        }
-
-        .spell-name {
-          font-size: 20px;
-          color: var(--primary-text-color);
-          margin: 8px 0;
         }
       }
       .learned {

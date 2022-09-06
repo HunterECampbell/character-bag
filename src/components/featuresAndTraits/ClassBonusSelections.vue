@@ -424,7 +424,7 @@
           v-for="(cantrip, cantripIndex) in cantrips.choices"
           :id="`cantrip-bonus-${cantripIndex}`"
           :key="`cantrip-bonus-${cantripIndex}`"
-          class="bonus-item card"
+          class="bonus-item spell-item card"
           :class="{ selected: bonuses.cantrips.selected.includes(cantrip) }"
           :title="`${cantrip.name} ${$t(
             'character_creation.classes.modal.buttons.titles.cantrip_bonus',
@@ -432,13 +432,7 @@
           :disabled="!bonuses.cantrips.selected.includes(cantrip) && bonuses.cantrips.amount === 0"
           @click="openModalWithSpellData(cantrip)"
         >
-          <div class="icons-area">
-            <mdicon v-if="cantrip.damage" class="attack-icon icon" name="sword-cross" />
-            <mdicon v-if="cantrip.healing" class="heal-icon icon" name="bottle-tonic-plus" />
-          </div>
-          <p class="bonus-item-label">
-            {{ cantrip.name }}
-          </p>
+          <SpellDisplay :spell="cantrip" :learnedSpellIDs="selectedCantripIDs" hasWrapper />
         </button>
       </div>
     </div>
@@ -458,7 +452,7 @@
           v-for="(level1Spell, level1SpellIndex) in level1Spells.choices"
           :id="`level-1-spell-bonus-${level1SpellIndex}`"
           :key="`level-1-spell-bonus-${level1SpellIndex}`"
-          class="bonus-item card"
+          class="bonus-item spell-item card"
           :class="{
             selected: bonuses.level1Spells.selected.includes(level1Spell),
           }"
@@ -471,13 +465,7 @@
           "
           @click="openModalWithSpellData(level1Spell)"
         >
-          <div class="icons-area">
-            <mdicon v-if="level1Spell.damage" class="attack-icon icon" name="sword-cross" />
-            <mdicon v-if="level1Spell.healing" class="heal-icon icon" name="bottle-tonic-plus" />
-          </div>
-          <p class="bonus-item-label">
-            {{ level1Spell.name }}
-          </p>
+          <SpellDisplay :spell="level1Spell" :learnedSpellIDs="selectedLevel1SpellIDs" hasWrapper />
         </button>
       </div>
     </div>
@@ -683,11 +671,13 @@ import { isEqual } from 'lodash';
 import cantripsJSON from '@/dataJSON/spellsJSON/cantripsJSON';
 import level1JSON from '@/dataJSON/spellsJSON/level1JSON';
 import SpellData from '@/components/spellLibrary/SpellData.vue';
+import SpellDisplay from '@/components/general/SpellDisplay.vue';
 
 export default {
   name: 'BonusSelections',
   components: {
     SpellData,
+    SpellDisplay,
   },
   mixins: [clickaway],
   props: {
@@ -1132,6 +1122,18 @@ export default {
       }
 
       return filteredLevel1Spells;
+    },
+    selectedCantripIDs() {
+      const selectedCantripIDs = this.bonuses.cantrips.selected.map((cantrip) => {
+        return cantrip.id;
+      });
+      return selectedCantripIDs;
+    },
+    selectedLevel1SpellIDs() {
+      const selectedLevel1SpellIDs = this.bonuses.level1Spells.selected.map((level1Spell) => {
+        return level1Spell.id;
+      });
+      return selectedLevel1SpellIDs;
     },
     skills() {
       let choices = [];
@@ -1631,9 +1633,10 @@ export default {
       cursor: default !important;
       border: solid 4px transparent !important;
       box-shadow: none !important;
+      pointer-events: none;
 
-      .icon ::v-deep svg {
-        fill: var(--secondary-text-color) !important;
+      ::v-deep .spell-icon {
+        color: var(--primary-text-color);
       }
     }
 
@@ -1656,18 +1659,6 @@ export default {
       text-align: center;
       font-size: 48px;
       margin: 0;
-    }
-
-    .icons-area {
-      width: 90%;
-      position: absolute;
-      top: 4px;
-      display: flex;
-      justify-content: flex-end;
-
-      .icon ::v-deep svg {
-        fill: var(--primary-text-color);
-      }
     }
   }
   .land-item {
@@ -1695,6 +1686,10 @@ export default {
     ::-webkit-scrollbar-thumb {
       background: rgba(white, 0.7);
     }
+  }
+  .spell-item {
+    height: 175px !important;
+    width: 175px !important;
   }
   .pack-item {
     height: 282px !important;
