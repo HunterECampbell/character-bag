@@ -1,12 +1,9 @@
 <template>
-  <div id="spell-library-level-7-area">
-    <section id="spell-library-level-7" class="card">
-      <h1 id="library-level-7-header" class="card-header">
-        {{ $t('spell_library.titles.level_7') }}
+  <div id="spell-library-level-area">
+    <section id="spell-library-level" class="card">
+      <h1 id="library-level-header" class="card-header">
+        {{ $t(`spell_library.titles.${spellLevel}`) }}
       </h1>
-      <p id="library-level-7-slots" class="card-subheader">
-        {{ spellSlots.level7.total }} {{ $t('general_labels.spell_slots') }}
-      </p>
 
       <section class="spells-cards-area">
         <button
@@ -72,12 +69,14 @@
 
         <div id="spell-data-footer-area" class="card-footer">
           <button
-            v-if="learnedSpells.level7 && !learnedSpells.level7.includes(displayedSpellData)"
-            id="learn-level-7-button"
+            v-if="
+              learnedSpells[spellLevel] && !learnedSpells[spellLevel].includes(displayedSpellData)
+            "
+            id="learn-cantrip-button"
             class="primary-button"
             :title="$t('spell_library.buttons.titles.learn_spell')"
             @click="
-              learnSpell({ level: 'level7', payload: displayedSpellData });
+              learnSpell({ level: spellLevel, payload: displayedSpellData });
               showSpellData = false;
             "
           >
@@ -85,11 +84,11 @@
           </button>
           <button
             v-else
-            id="unlearn-level-7-button"
+            id="unlearn-cantrip-button"
             class="red-button"
             :title="$t('spell_library.buttons.titles.forget_spell')"
             @click="
-              forgetSpell({ level: 'level7', payload: displayedSpellData });
+              forgetSpell({ level: spellLevel, payload: displayedSpellData });
               showSpellData = false;
             "
           >
@@ -103,16 +102,31 @@
 
 <script>
 import { mixin as clickaway } from 'vue-clickaway';
+import cantripsJSON from '@/dataJSON/spellsJSON/cantripsJSON';
+import level1JSON from '@/dataJSON/spellsJSON/level1JSON';
+import level2JSON from '@/dataJSON/spellsJSON/level2JSON';
+import level3JSON from '@/dataJSON/spellsJSON/level3JSON';
+import level4JSON from '@/dataJSON/spellsJSON/level4JSON';
+import level5JSON from '@/dataJSON/spellsJSON/level5JSON';
+import level6JSON from '@/dataJSON/spellsJSON/level6JSON';
 import level7JSON from '@/dataJSON/spellsJSON/level7JSON';
+import level8JSON from '@/dataJSON/spellsJSON/level8JSON';
+import level9JSON from '@/dataJSON/spellsJSON/level9JSON';
 import SpellData from '@/components/spellLibrary/SpellData.vue';
 import { mapGetters, mapMutations } from 'vuex';
 
 export default {
-  name: 'Level7Spells',
+  name: 'SpellLevel',
   components: {
     SpellData,
   },
   mixins: [clickaway],
+  props: {
+    spellLevel: {
+      type: String,
+      required: true,
+    },
+  },
   data() {
     return {
       displayedSpellData: {},
@@ -121,14 +135,14 @@ export default {
     };
   },
   computed: {
-    ...mapGetters('spells', ['learnedSpells', 'spellSlots']),
+    ...mapGetters('spells', ['learnedSpells']),
     learnedSpellIDs() {
-      const spellIDs = this.learnedSpells.level7.map((spell) => spell.id);
+      const spellIDs = this.learnedSpells[this.spellLevel].map((spell) => spell.id);
       return spellIDs;
     },
   },
   created() {
-    this.spells = level7JSON.map((spell) => {
+    this.spells = this.getSpellJSON().map((spell) => {
       return {
         id: spell.id,
         name: spell.name,
@@ -143,8 +157,23 @@ export default {
       this.showSpellData = false;
       this.displayedSpellData = {};
     },
+    getSpellJSON() {
+      const spellJSONs = {
+        cantrips: cantripsJSON,
+        level1: level1JSON,
+        level2: level2JSON,
+        level3: level3JSON,
+        level4: level4JSON,
+        level5: level5JSON,
+        level6: level6JSON,
+        level7: level7JSON,
+        level8: level8JSON,
+        level9: level9JSON,
+      };
+      return spellJSONs[this.spellLevel];
+    },
     openModalWithSpellData(index) {
-      this.displayedSpellData = level7JSON[index];
+      this.displayedSpellData = this.getSpellJSON()[index];
       this.showSpellData = true;
     },
   },
@@ -152,18 +181,13 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-#spell-library-level-7-area {
+#spell-library-level-area {
   height: 94%;
   margin-top: -42px;
 
-  #spell-library-level-7 {
+  #spell-library-level {
     overflow: auto;
     height: 100%;
-
-    .card-subheader {
-      margin-top: -16px;
-      color: $global-dark;
-    }
 
     .spells-cards-area {
       display: flex;
@@ -246,10 +270,6 @@ export default {
           .heal-icon:not(:hover) ~ .tooltip {
             animation: fade-out 0.3s;
             animation-fill-mode: forwards;
-          }
-
-          .spell-icon ::v-deep svg {
-            fill: var(--primary-text-color);
           }
 
           .learned-icon {

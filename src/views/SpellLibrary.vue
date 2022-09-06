@@ -137,16 +137,16 @@
         id="library-transition-area"
         :name="previousTabIndex < currentTabIndex ? 'slide-left' : 'slide-right'"
       >
-        <Cantrips v-show="currentTabIndex === 0" key="0" />
-        <Level1Spells v-show="currentTabIndex === 1" key="1" />
-        <Level2Spells v-show="currentTabIndex === 2" key="2" />
-        <Level3Spells v-show="currentTabIndex === 3" key="3" />
-        <Level4Spells v-show="currentTabIndex === 4" key="4" />
-        <Level5Spells v-show="currentTabIndex === 5" key="5" />
-        <Level6Spells v-show="currentTabIndex === 6" key="6" />
-        <Level7Spells v-show="currentTabIndex === 7" key="7" />
-        <Level8Spells v-show="currentTabIndex === 8" key="8" />
-        <Level9Spells v-show="currentTabIndex === 9" key="9" />
+        <SpellLevel v-show="currentTabIndex === 0" key="0" spellLevel="cantrips" />
+        <SpellLevel v-show="currentTabIndex === 1" key="1" spellLevel="level1" />
+        <SpellLevel v-show="currentTabIndex === 2" key="2" spellLevel="level2" />
+        <SpellLevel v-show="currentTabIndex === 3" key="3" spellLevel="level3" />
+        <SpellLevel v-show="currentTabIndex === 4" key="4" spellLevel="level4" />
+        <SpellLevel v-show="currentTabIndex === 5" key="5" spellLevel="level5" />
+        <SpellLevel v-show="currentTabIndex === 6" key="6" spellLevel="level6" />
+        <SpellLevel v-show="currentTabIndex === 7" key="7" spellLevel="level7" />
+        <SpellLevel v-show="currentTabIndex === 8" key="8" spellLevel="level8" />
+        <SpellLevel v-show="currentTabIndex === 9" key="9" spellLevel="level9" />
       </transition-group>
     </div>
 
@@ -301,30 +301,12 @@
 </template>
 
 <script>
-import Cantrips from '@/components/spellLibrary/Cantrips.vue';
-import Level1Spells from '@/components/spellLibrary/Level1Spells.vue';
-import Level2Spells from '@/components/spellLibrary/Level2Spells.vue';
-import Level3Spells from '@/components/spellLibrary/Level3Spells.vue';
-import Level4Spells from '@/components/spellLibrary/Level4Spells.vue';
-import Level5Spells from '@/components/spellLibrary/Level5Spells.vue';
-import Level6Spells from '@/components/spellLibrary/Level6Spells.vue';
-import Level7Spells from '@/components/spellLibrary/Level7Spells.vue';
-import Level8Spells from '@/components/spellLibrary/Level8Spells.vue';
-import Level9Spells from '@/components/spellLibrary/Level9Spells.vue';
+import SpellLevel from '@/components/spellLibrary/SpellLevel.vue';
 
 export default {
   name: 'SpellLibrary',
   components: {
-    Cantrips,
-    Level1Spells,
-    Level2Spells,
-    Level3Spells,
-    Level4Spells,
-    Level5Spells,
-    Level6Spells,
-    Level7Spells,
-    Level8Spells,
-    Level9Spells,
+    SpellLevel,
   },
   data() {
     return {
