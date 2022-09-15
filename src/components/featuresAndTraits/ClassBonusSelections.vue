@@ -668,8 +668,11 @@
 <script>
 import { mixin as clickaway } from 'vue-clickaway';
 import { isEqual } from 'lodash';
+
 import cantripsJSON from '@/dataJSON/spellsJSON/cantripsJSON';
 import level1JSON from '@/dataJSON/spellsJSON/level1JSON';
+import statsJSON from '@/dataJSON/statsJSON';
+
 import SpellData from '@/components/spellLibrary/SpellData.vue';
 import SpellDisplay from '@/components/general/SpellDisplay.vue';
 
@@ -903,14 +906,6 @@ export default {
         this.$t('skills.sleight_of_hand'),
         this.$t('skills.stealth'),
         this.$t('skills.survival'),
-      ],
-      availableStats: [
-        this.$t('stats.charisma'),
-        this.$t('stats.constitution'),
-        this.$t('stats.dexterity'),
-        this.$t('stats.intelligence'),
-        this.$t('stats.strength'),
-        this.$t('stats.wisdom'),
       ],
       enemyLanguagesSpoken: {
         aberrations: [this.$t('languages.deep_speech'), this.$t('languages.undercommon')],
@@ -1151,7 +1146,7 @@ export default {
       if (this.bonuses?.spellModifiers) {
         if (this.bonuses?.spellModifiers?.choices?.[0] === 'all') {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-          this.bonuses.spellModifiers.choices = this.availableStats;
+          this.bonuses.spellModifiers.choices = statsJSON;
         }
         choices = this.bonuses.spellModifiers;
       }
@@ -1162,7 +1157,7 @@ export default {
       if (this.bonuses?.stats) {
         if (this.bonuses?.stats?.choices?.[0] === 'all') {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-          this.bonuses.stats.choices = this.availableStats;
+          this.bonuses.stats.choices = statsJSON;
         }
         choices = this.bonuses.stats;
       }

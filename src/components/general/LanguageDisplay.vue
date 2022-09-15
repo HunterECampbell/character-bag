@@ -1,5 +1,8 @@
 <template>
-  <div class="language-display" :class="{ 'no-button-wrapper card': !hasWrapper }">
+  <div
+    class="language-display"
+    :class="{ 'no-button-wrapper card': !hasWrapper, disabled: disabled }"
+  >
     <p class="language-label">
       {{ language }}
     </p>
@@ -28,6 +31,11 @@
 export default {
   name: 'LanguageDisplay',
   props: {
+    disabled: {
+      type: Boolean,
+      required: false,
+      default: false,
+    },
     hasWrapper: {
       type: Boolean,
       required: false,
@@ -127,6 +135,11 @@ export default {
           type: this.$t('languages.exotic'),
           speakers: [this.$t('languages.speakers.sylvan')],
         },
+        [this.$t('languages.thieves_cant')]: {
+          script: this.$t('classes.rogue'),
+          type: this.$t('languages.secret'),
+          speakers: [this.$t('languages.speakers.rogues')],
+        },
         [this.$t('languages.undercommon')]: {
           script: this.$t('languages.elvish'),
           type: this.$t('languages.exotic'),
@@ -175,6 +188,11 @@ export default {
       font-size: 18px;
       font-weight: normal;
     }
+  }
+}
+.disabled {
+  .language-list {
+    color: $global-white;
   }
 }
 .no-button-wrapper {

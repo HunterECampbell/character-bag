@@ -1293,7 +1293,7 @@
         "spell_save_dc": "your Wisdom Modifier",
         "spell_attack_modifier": "your Wisdom Modifier",
         "longbow": "A longbow and a quiver of 20 arrows",
-        "enemy_languages": "The available languages will be active.",
+        "enemy_languages": "The available language choices are determined by your favored enemy selection.",
         "favored_enemy": {
           "subheader": "You will have significant experience studying, tracking, hunting, and even talking to your favored enemy selection.",
           "name_1": "Favored Enemy 1",
@@ -1526,7 +1526,7 @@
         "shortbow_and_arrows": "A shortbow and quiver of 20 arrows",
         "expertise": {
           "subheader_1": "Your proficiency bonus is doubled for your selected expertises.",
-          "subheader_2": "Only those items you have proficiency in and haven't selected will be active.",
+          "subheader_2": "Only those items you have proficiency in and haven't selected will be available to choose from.",
           "name_1": "Expertise 1",
           "name_2": "Expertise 2",
           "description_1": {
@@ -2626,6 +2626,7 @@
       "halfling": "Halflings",
       "infernal": "Devils",
       "primordial": "Elementals",
+      "rogues": "Rogues",
       "sylvan": "Fey",
       "undercommon": "Underdark Creatures"
     }

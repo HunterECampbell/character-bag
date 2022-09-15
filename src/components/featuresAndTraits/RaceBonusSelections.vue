@@ -120,36 +120,20 @@
               racialData.id !== 'custom',
           }"
         >
-          <p class="bonus-item-label">
-            {{ stat }}
-          </p>
-          <p :key="stats.selected[stat.toLowerCase()]" class="bonus-item-value">
-            {{ stats.selected[stat.toLowerCase()] || 0 }}
-          </p>
-          <div class="counter-area">
-            <button
-              class="icon-button minus-button"
-              :title="`${stat} ${$t('character_creation.races.modal.buttons.titles.stat_minus')}`"
-              :disabled="
-                (racialData.id === 'custom' && stats.selected[stat.toLowerCase()] === -10) ||
-                (racialData.id !== 'custom' && !stats.selected[stat.toLowerCase()])
-              "
-              @click="decreaseStatValue(stat.toLowerCase())"
-            >
-              <mdicon name="minus" />
-            </button>
-            <button
-              class="icon-button plus-button"
-              :title="`${stat} ${$t('character_creation.races.modal.buttons.titles.stat_plus')}`"
-              :disabled="
-                (racialData.id === 'custom' && stats.selected[stat.toLowerCase()] === 10) ||
-                (racialData.id !== 'custom' && statUpdateCount === stats.amount)
-              "
-              @click="increaseStatValue(stat.toLowerCase())"
-            >
-              <mdicon name="plus" />
-            </button>
-          </div>
+          <SkillUpdater
+            :skill="stat"
+            :value="stats.selected[stat.toLowerCase()] || 0"
+            :disabled="!stats.selected[stat.toLowerCase()] && statUpdateCount === stats.amount"
+            :disabledMinus="
+              stats.selected[stat.toLowerCase()] === -10 || !stats.selected[stat.toLowerCase()]
+            "
+            :disabledPlus="
+              stats.selected[stat.toLowerCase()] === 10 || statUpdateCount === stats.amount
+            "
+            hasWrapper
+            @decrement="decreaseStatValue(stat.toLowerCase())"
+            @increment="increaseStatValue(stat.toLowerCase())"
+          />
         </div>
       </div>
     </div>
@@ -180,36 +164,20 @@
               racialData.id !== 'custom',
           }"
         >
-          <p class="bonus-item-label">
-            {{ skill }}
-          </p>
-          <p :key="skills.selected[skill.toLowerCase()]" class="bonus-item-value">
-            {{ skills.selected[skill.toLowerCase()] || 0 }}
-          </p>
-          <div class="counter-area">
-            <button
-              class="icon-button minus-button"
-              :title="`${skill} ${$t('character_creation.races.modal.buttons.titles.skill_minus')}`"
-              :disabled="
-                (racialData.id === 'custom' && skills.selected[skill.toLowerCase()] === -10) ||
-                (racialData.id !== 'custom' && !skills.selected[skill.toLowerCase()])
-              "
-              @click="decreaseSkillValue(skill.toLowerCase())"
-            >
-              <mdicon name="minus" />
-            </button>
-            <button
-              class="icon-button plus-button"
-              :title="`${skills} ${$t('character_creation.races.modal.buttons.titles.skill_plus')}`"
-              :disabled="
-                (racialData.id === 'custom' && skills.selected[skill.toLowerCase()] === 10) ||
-                (racialData.id !== 'custom' && skillUpdateCount === skills.amount)
-              "
-              @click="increaseSkillValue(skill.toLowerCase())"
-            >
-              <mdicon name="plus" />
-            </button>
-          </div>
+          <SkillUpdater
+            :skill="skill"
+            :value="skills.selected[skill.toLowerCase()] || 0"
+            :disabled="!skills.selected[skill.toLowerCase()] && skillUpdateCount === skills.amount"
+            :disabledMinus="
+              skills.selected[skill.toLowerCase()] === -10 || !skills.selected[skill.toLowerCase()]
+            "
+            :disabledPlus="
+              skills.selected[skill.toLowerCase()] === 10 || skillUpdateCount === skills.amount
+            "
+            hasWrapper
+            @decrement="decreaseSkillValue(skill.toLowerCase())"
+            @increment="increaseSkillValue(skill.toLowerCase())"
+          />
         </div>
       </div>
     </div>
@@ -372,7 +340,15 @@
           "
           @click="updateLanguageSelections(language)"
         >
-          <LanguageDisplay :language="language" hasWrapper />
+          <LanguageDisplay
+            :language="language"
+            :disabled="
+              racialData.id !== 'custom' &&
+              !bonuses.languages.selected.includes(language) &&
+              bonuses.languages.amount === 0
+            "
+            hasWrapper
+          />
         </button>
       </div>
     </div>
@@ -404,12 +380,14 @@
 <script>
 import GeneralDisplay from '@/components/general/GeneralDisplay.vue';
 import LanguageDisplay from '@/components/general/LanguageDisplay.vue';
+import SkillUpdater from '@/components/general/SkillUpdater.vue';
 
 export default {
   name: 'RaceBonusSelections',
   components: {
     GeneralDisplay,
     LanguageDisplay,
+    SkillUpdater,
   },
   props: {
     racialData: {
@@ -893,6 +871,7 @@ export default {
       );
     },
     decreaseSkillValue(skill) {
+      console.log('dec', this.skills, this.skills.selected[skill]);
       if (!this.skills.selected[skill]) this.skills.selected[skill] = 0;
       this.skills.selected[skill]--;
       this.skillUpdateCount--;
@@ -1064,7 +1043,7 @@ export default {
       box-shadow: none !important;
     }
 
-    &:hover {
+    &:hover:not(:disabled) {
       background: var(--primary-color-lighter);
       border: solid 4px var(--secondary-text-color);
     }
@@ -1081,8 +1060,6 @@ export default {
   }
 
   .bonus-item-counter {
-    height: 150px;
-    width: 150px;
     margin: 12px;
     border: solid 4px transparent;
     background: var(--primary-color);
@@ -1099,42 +1076,14 @@ export default {
       font-size: 48px;
       margin: 24px 0 8px 0;
     }
-
-    .counter-area {
-      display: flex;
-      justify-content: space-between;
-
-      .minus-button,
-      .plus-button {
-        background-color: rgba(255, 255, 255, 0.3) !important;
-
-        &:disabled {
-          background: transparent !important;
-          cursor: default;
-
-          &:hover {
-            background: transparent !important;
-          }
-        }
-
-        &:hover {
-          background-color: rgba(255, 255, 255, 0.5) !important;
-        }
-      }
-    }
   }
   .bonus-item-counter.selected {
-    border: solid 4px var(--secondary-color);
+    border: solid 4px var(--secondary-text-color);
   }
   .bonus-item-counter.disabled {
     background: $disabled;
     color: var(--secondary-text-color);
     box-shadow: none !important;
-
-    .minus-button,
-    .plus-button {
-      color: black;
-    }
   }
 }
 
