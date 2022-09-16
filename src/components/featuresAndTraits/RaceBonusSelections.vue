@@ -381,6 +381,14 @@
 import GeneralDisplay from '@/components/general/GeneralDisplay.vue';
 import LanguageDisplay from '@/components/general/LanguageDisplay.vue';
 import SkillUpdater from '@/components/general/SkillUpdater.vue';
+import armorTypesJSON from '@/dataJSON/armorTypesJSON.js';
+import artisanToolsJSON from '@/dataJSON/artisanToolsJSON.js';
+import damageTypesJSON from '@/dataJSON/damageTypesJSON.js';
+import gamingSetsJSON from '@/dataJSON/gamingSetsJSON.js';
+import generalTraitsJSON from '@/dataJSON/generalTraitsJSON.js';
+import languagesJSON from '@/dataJSON/languagesJSON.js';
+import sizesJSON from '@/dataJSON/sizesJSON.js';
+import statsJSON from '@/dataJSON/statsJSON.js';
 
 export default {
   name: 'RaceBonusSelections',
@@ -397,139 +405,6 @@ export default {
   },
   data() {
     return {
-      availableArmorProficiencies: [
-        this.$t('proficiencies.light_armor'),
-        this.$t('proficiencies.medium_armor'),
-        this.$t('proficiencies.heavy_armor'),
-        this.$t('proficiencies.shields'),
-      ],
-      availableArtisanTools: [
-        this.$t('artisan_tools.alchemists_supplies'),
-        this.$t('artisan_tools.brewers_supplies'),
-        this.$t('artisan_tools.calligraphers_supplies'),
-        this.$t('artisan_tools.carpenters_tools'),
-        this.$t('artisan_tools.cartographers_tools'),
-        this.$t('artisan_tools.cobblers_tools'),
-        this.$t('artisan_tools.cooks_utensils'),
-        this.$t('artisan_tools.glassblowers_tools'),
-        this.$t('artisan_tools.jewelers_tools'),
-        this.$t('artisan_tools.leatherworkers_tools'),
-        this.$t('artisan_tools.masons_tools'),
-        this.$t('artisan_tools.painters_supplies'),
-        this.$t('artisan_tools.potters_tools'),
-        this.$t('artisan_tools.smiths_tools'),
-        this.$t('artisan_tools.tinkers_tools'),
-        this.$t('artisan_tools.weavers_tools'),
-        this.$t('artisan_tools.woodcarvers_tools'),
-      ],
-      availableGamingSets: [
-        this.$t('gaming_sets.dice_set'),
-        this.$t('gaming_sets.playing_card_set'),
-      ],
-      availableGeneralTraits: [
-        { trait: 'amphibious' },
-        {
-          trait: 'bite',
-          value: `1d6 + ${this.$t('stats.abbreviated.strength')}`,
-        },
-        { trait: 'blindsider' },
-        { trait: 'charge' },
-        {
-          trait: 'claws',
-          value: `1d4 + ${this.$t('stats.abbreviated.strength')}`,
-        },
-        {
-          trait: 'dark_vision',
-          value: `12 ${this.$t('general_labels.squares')}`,
-        },
-        { trait: 'earth_walk' },
-        { trait: 'emissary_of_the_sea' },
-        { trait: 'enchantment_resistant' },
-        { trait: 'equine_build' },
-        { trait: 'fey_ancestry' },
-        { trait: 'fey' },
-        { trait: 'flight', value: `6 ${this.$t('general_labels.squares')}` },
-        { trait: 'foresight' },
-        { trait: 'fragile' },
-        {
-          trait: 'hooves',
-          value: `1d4 + ${this.$t('stats.abbreviated.strength')}`,
-        },
-        {
-          trait: 'horns',
-          value: `1d6 + ${this.$t('stats.abbreviated.strength')}`,
-        },
-        { trait: 'jumper' },
-        { trait: 'labyrinth_sense' },
-        { trait: 'long_limbed' },
-        { trait: 'lucky' },
-        { trait: 'lucky_footwork' },
-        { trait: 'magic_sight' },
-        { trait: 'martial_cooperation' },
-        { trait: 'mighty_roar' },
-        { trait: 'nimble_escape' },
-        { trait: 'powerful_attacks' },
-        { trait: 'powerful_build' },
-        { trait: 'radiant_flux' },
-        { trait: 'relentless_endurance' },
-        { trait: 'savage_attacks' },
-        { trait: 'shape_changer' },
-        { trait: 'sunlight_sensitivity' },
-        { trait: 'surprise_attack', value: '+2d6' },
-        { trait: 'swim', value: `6 ${this.$t('general_labels.squares')}` },
-        {
-          trait: 'tail_whip',
-          value: `1d4 + ${this.$t('stats.abbreviated.strength')}`,
-        },
-        {
-          trait: 'talons',
-          value: `1d4 + ${this.$t('stats.abbreviated.strength')}`,
-        },
-        { trait: 'trance' },
-        { trait: 'unending_breath' },
-      ],
-      availableLanguages: [
-        this.$t('languages.abyssal'),
-        this.$t('languages.celestial'),
-        this.$t('languages.common'),
-        this.$t('languages.deep_speech'),
-        this.$t('languages.draconic'),
-        this.$t('languages.dwarvish'),
-        this.$t('languages.elvish'),
-        this.$t('languages.giant'),
-        this.$t('languages.gnomish'),
-        this.$t('languages.goblin'),
-        this.$t('languages.halfling'),
-        this.$t('languages.infernal'),
-        this.$t('languages.orc'),
-        this.$t('languages.primordial'),
-        this.$t('languages.sylvan'),
-        this.$t('languages.undercommon'),
-      ],
-      availableResistances: [
-        this.$t('damage_types.bludgeoning'),
-        this.$t('damage_types.piercing'),
-        this.$t('damage_types.slashing'),
-        this.$t('damage_types.acid'),
-        this.$t('damage_types.cold'),
-        this.$t('damage_types.fire'),
-        this.$t('damage_types.force'),
-        this.$t('damage_types.lightning'),
-        this.$t('damage_types.magic'),
-        this.$t('damage_types.necrotic'),
-        this.$t('damage_types.poison'),
-        this.$t('damage_types.psychic'),
-        this.$t('damage_types.radiant'),
-        this.$t('damage_types.thunder'),
-      ],
-      availableSizes: [
-        this.$t('sizes.tiny'),
-        this.$t('sizes.small'),
-        this.$t('sizes.medium'),
-        this.$t('sizes.large'),
-        this.$t('sizes.huge'),
-        this.$t('sizes.gargantuan'),
-      ],
       availableSkills: [
         this.$t('skills.acrobatics'),
         this.$t('skills.animal_handling'),
@@ -563,14 +438,6 @@ export default {
         `10 ${this.$t('general_labels.squares')}`,
         `11 ${this.$t('general_labels.squares')}`,
         `12 ${this.$t('general_labels.squares')}`,
-      ],
-      availableStats: [
-        this.$t('stats.charisma'),
-        this.$t('stats.constitution'),
-        this.$t('stats.dexterity'),
-        this.$t('stats.intelligence'),
-        this.$t('stats.strength'),
-        this.$t('stats.wisdom'),
       ],
       availableWeaponProficiencies: [
         this.$t('proficiencies.battleaxe'),
@@ -623,7 +490,7 @@ export default {
       if (this.bonuses?.artisanTools) {
         if (this.bonuses.artisanTools?.choices?.[0] === 'all') {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-          this.bonuses.artisanTools.choices = this.availableArtisanTools;
+          this.bonuses.artisanTools.choices = artisanToolsJSON.map((tool) => tool.name);
         }
         choices = this.bonuses.artisanTools;
       }
@@ -637,7 +504,7 @@ export default {
       if (this.bonuses?.gamingSets) {
         if (this.bonuses.gamingSets?.choices?.[0] === 'all') {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-          this.bonuses.gamingSets.choices = this.availableGamingSets;
+          this.bonuses.gamingSets.choices = gamingSetsJSON.map((set) => set.name);
         }
         choices = this.bonuses.gamingSets;
       }
@@ -651,7 +518,7 @@ export default {
       if (this.bonuses?.generalTraits) {
         if (this.bonuses.generalTraits?.choices?.[0] === 'all')
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-          this.bonuses.generalTraits.choices = this.availableGeneralTraits;
+          this.bonuses.generalTraits.choices = generalTraitsJSON;
         choices = this.bonuses.generalTraits;
       }
       return choices;
@@ -662,10 +529,15 @@ export default {
         if (this.bonuses.languages?.choices?.[0] === 'all') {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
           this.bonuses.languages.choices = this.racialData.racialTraits?.languages
-            ? this.availableLanguages.filter(
-                (language) => !this.racialData.racialTraits.languages.includes(language),
-              )
-            : this.availableLanguages;
+            ? languagesJSON
+                .filter(
+                  (lang) =>
+                    !this.racialData.racialTraits.languages.includes(lang.name) &&
+                    lang.id !== 'druidic' &&
+                    lang.id !== 'thieves_cant',
+                )
+                .map((lang) => lang.name)
+            : languagesJSON.map((lang) => lang.name);
         }
         choices = this.bonuses.languages;
       }
@@ -680,9 +552,9 @@ export default {
             ? this.availableSkills
                 .concat(
                   this.availableWeaponProficiencies,
-                  this.availableArmorProficiencies,
-                  this.availableArtisanTools,
-                  this.availableGamingSets,
+                  armorTypesJSON.map((armor) => armor.name),
+                  artisanToolsJSON.map((tool) => tool.name),
+                  gamingSetsJSON.map((set) => set.name),
                 )
                 .filter(
                   (proficiency) =>
@@ -690,9 +562,9 @@ export default {
                 )
             : this.availableSkills.concat(
                 this.availableWeaponProficiencies,
-                this.availableArmorProficiencies,
-                this.availableArtisanTools,
-                this.availableGamingSets,
+                armorTypesJSON.map((armor) => armor.name),
+                artisanToolsJSON.map((tool) => tool.name),
+                gamingSetsJSON.map((set) => set.name),
               );
         } else if (
           this.bonuses.proficiencies?.choices?.[0] === 'all weapons, skills, and artisan tools'
@@ -700,12 +572,15 @@ export default {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
           this.bonuses.proficiencies.choices = this.racialData.racialTraits?.proficiencies
             ? this.availableSkills
-                .concat(this.availableWeaponProficiencies, this.availableArtisanTools)
+                .concat(
+                  this.availableWeaponProficiencies,
+                  artisanToolsJSON.map((tool) => tool.name),
+                )
                 .filter(
                   (proficiency) =>
                     !this.racialData.racialTraits.proficiencies.includes(proficiency),
                 )
-            : this.availableArmorProficiencies.concat(this.availableWeaponProficiencies);
+            : armorTypesJSON.concat(this.availableWeaponProficiencies);
         }
         choices = this.bonuses.proficiencies;
       }
@@ -717,10 +592,10 @@ export default {
         if (this.bonuses.resistances?.choices?.[0] === 'all') {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
           this.bonuses.resistances.choices = this.racialData.racialTraits?.resistances
-            ? this.availableResistances.filter(
-                (resistance) => !this.racialData.racialTraits.resistances.includes(resistance),
-              )
-            : this.availableResistances;
+            ? damageTypesJSON
+                .filter((type) => !this.racialData.racialTraits.languages.includes(type.name))
+                .map((lang) => lang.name)
+            : damageTypesJSON.map((type) => type.name);
         }
         choices = this.bonuses.resistances;
       }
@@ -731,7 +606,7 @@ export default {
       if (this.bonuses?.sizes) {
         if (this.bonuses.sizes?.choices?.[0] === 'all') {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-          this.bonuses.sizes.choices = this.availableSizes;
+          this.bonuses.sizes.choices = sizesJSON.map((size) => size.name);
         }
         choices = this.bonuses.sizes;
       }
@@ -764,7 +639,7 @@ export default {
       if (this.bonuses?.stats) {
         if (this.bonuses.stats?.choices?.[0] === 'all') {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-          this.bonuses.stats.choices = this.availableStats;
+          this.bonuses.stats.choices = statsJSON.map((stat) => stat.name);
         }
         choices = this.bonuses.stats;
       }
@@ -1063,19 +938,6 @@ export default {
     margin: 12px;
     border: solid 4px transparent;
     background: var(--primary-color);
-
-    .bonus-item-label {
-      text-align: center;
-      font-size: 18px;
-      margin: 0;
-      font-weight: bold;
-    }
-
-    .bonus-item-value {
-      text-align: center;
-      font-size: 48px;
-      margin: 24px 0 8px 0;
-    }
   }
   .bonus-item-counter.selected {
     border: solid 4px var(--secondary-text-color);

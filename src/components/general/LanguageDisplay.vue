@@ -28,6 +28,8 @@
 </template>
 
 <script>
+import languagesJSON from '@/dataJSON/languagesJSON.js';
+
 export default {
   name: 'LanguageDisplay',
   props: {
@@ -48,105 +50,9 @@ export default {
   },
   methods: {
     getLanguageData(language) {
-      const langData = {
-        [this.$t('languages.abyssal')]: {
-          script: this.$t('languages.infernal'),
-          type: this.$t('languages.exotic'),
-          speakers: [this.$t('languages.speakers.abyssal')],
-        },
-        [this.$t('languages.celestial')]: {
-          script: this.$t('languages.celestial'),
-          type: this.$t('languages.exotic'),
-          speakers: [this.$t('languages.speakers.celestial')],
-        },
-        [this.$t('languages.common')]: {
-          script: this.$t('languages.common'),
-          type: this.$t('languages.standard'),
-          speakers: [this.$t('languages.speakers.common')],
-        },
-        [this.$t('languages.deep_speech')]: {
-          script: this.$t('general_labels.no'),
-          type: this.$t('languages.exotic'),
-          speakers: [
-            this.$t('languages.speakers.deep_speech_1'),
-            this.$t('languages.speakers.deep_speech_2'),
-          ],
-        },
-        [this.$t('languages.draconic')]: {
-          script: this.$t('languages.draconic'),
-          type: this.$t('languages.exotic'),
-          speakers: [
-            this.$t('languages.speakers.draconic_1'),
-            this.$t('languages.speakers.draconic_2'),
-          ],
-        },
-        [this.$t('languages.druidic')]: {
-          script: this.$t('languages.druidic'),
-          type: this.$t('languages.secret'),
-          speakers: [this.$t('languages.speakers.druids')],
-        },
-        [this.$t('languages.dwarvish')]: {
-          script: this.$t('languages.dwarvish'),
-          type: this.$t('languages.standard'),
-          speakers: [this.$t('languages.speakers.dwarvish')],
-        },
-        [this.$t('languages.elvish')]: {
-          script: this.$t('languages.elvish'),
-          type: this.$t('languages.standard'),
-          speakers: [this.$t('languages.speakers.elvish')],
-        },
-        [this.$t('languages.giant')]: {
-          script: this.$t('languages.dwarvish'),
-          type: this.$t('languages.standard'),
-          speakers: [this.$t('languages.speakers.giant_1'), this.$t('languages.speakers.giant_2')],
-        },
-        [this.$t('languages.gnomish')]: {
-          script: this.$t('languages.dwarvish'),
-          type: this.$t('languages.standard'),
-          speakers: [this.$t('languages.speakers.gnomish')],
-        },
-        [this.$t('languages.goblin')]: {
-          script: this.$t('languages.dwarvish'),
-          type: this.$t('languages.standard'),
-          speakers: [this.$t('languages.speakers.goblin')],
-        },
-        [this.$t('languages.halfling')]: {
-          script: this.$t('languages.common'),
-          type: this.$t('languages.standard'),
-          speakers: [this.$t('languages.speakers.halfling')],
-        },
-        [this.$t('languages.infernal')]: {
-          script: this.$t('languages.infernal'),
-          type: this.$t('languages.exotic'),
-          speakers: [this.$t('languages.speakers.infernal')],
-        },
-        [this.$t('languages.orc')]: {
-          script: this.$t('languages.dwarvish'),
-          type: this.$t('languages.standard'),
-          speakers: [this.$t('languages.speakers.orc')],
-        },
-        [this.$t('languages.primordial')]: {
-          script: this.$t('languages.dwarvish'),
-          type: this.$t('languages.exotic'),
-          speakers: [this.$t('languages.speakers.primordial')],
-        },
-        [this.$t('languages.sylvan')]: {
-          script: this.$t('languages.elvish'),
-          type: this.$t('languages.exotic'),
-          speakers: [this.$t('languages.speakers.sylvan')],
-        },
-        [this.$t('languages.thieves_cant')]: {
-          script: this.$t('classes.rogue'),
-          type: this.$t('languages.secret'),
-          speakers: [this.$t('languages.speakers.rogues')],
-        },
-        [this.$t('languages.undercommon')]: {
-          script: this.$t('languages.elvish'),
-          type: this.$t('languages.exotic'),
-          speakers: [this.$t('languages.speakers.undercommon')],
-        },
-      };
-      return langData[language] || { script: '', type: '', speakers: '' };
+      return languagesJSON.filter(
+        (lang) => lang.id === language.split(' ').join('_').toLowerCase(),
+      )[0];
     },
   },
 };

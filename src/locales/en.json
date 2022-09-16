@@ -3257,12 +3257,48 @@
   },
 
   "sizes": {
+    "fine": "Fine",
+    "diminutive": "Diminutive",
     "tiny": "Tiny",
     "small": "Small",
     "medium": "Medium",
     "large": "Large",
     "huge": "Huge",
-    "gargantuan": "Gargantuan"
+    "gargantuan": "Gargantuan",
+    "colossal": "Colossal",
+    "heights": {
+      "fine": "6 inches or 15 centimeters or less.",
+      "diminutive": "1 foot or 30.5 centimeters.",
+      "tiny": "2 feet or 61 centimeters.",
+      "small": "4 feet or 1.2 meters.",
+      "medium": "8 feet or 2.5 meters.",
+      "large": "16 feet or 5 meters.",
+      "huge": "32 feet or 10 meters.",
+      "gargantuan": "64 feet or 19.5 meters.",
+      "colossal": "64 feet or 19.5 meters or more."
+    },
+    "weights": {
+      "fine": "1/8 pound or 67 grams or less.",
+      "diminutive": "1 pound or 1/2 kilo.",
+      "tiny": "8 pounds or 3.5 kilos.",
+      "small": "60 pounds or 27 kilos.",
+      "medium": "500 pounds or 227 kilos.",
+      "large": "4,000 pounds or 2 tons.",
+      "huge": "32,000 pounds or 16 tons.",
+      "gargantuan": "250,000 pounds or 125 tons.",
+      "colossal": "250,000 pounds or 125 tons or more."
+    },
+    "spaces": {
+      "fine": "6 inches or 15 centimeters.",
+      "diminutive": "1 foot or 30.5 centimeters.",
+      "tiny": "1/2 square.",
+      "small": "1 square.",
+      "medium": "1 square",
+      "large": "2 squares",
+      "huge": "3 squares",
+      "gargantuan": "4 squares",
+      "colossal": "6 squares"
+    }
   },
 
   "skills": {
@@ -3500,7 +3536,7 @@
       "rope_trick_2": "A twisted loop of parchment",
       "sanctuary": "A small silver mirror",
       "scrying": "A focus worth at least 1,000gp, such as a crystal ball, a silver mirror, or a font filled with holy water",
-      "secret_chest": "An exquisite chest, 3 feet by 2 feet by 2 feet or 1 meter by 0.5 meters by 0.5 meters, constructed from rare materials worth at least 5,000gp, and a Tiny replica made from the same materials worth at least 50gp",
+      "secret_chest": "An exquisite chest, 3 feet by 2 feet by 2 feet or 1 meter by 1/2 meters by 1/2 meters, constructed from rare materials worth at least 5,000gp, and a Tiny replica made from the same materials worth at least 50gp",
       "see_invisibility_1": "A pinch of talc",
       "see_invisibility_2": "A small sprinkling of powdered silver",
       "sending": "A short piece of fine copper wire",
@@ -5494,7 +5530,7 @@
       "secret_chest": {
         "name": "Secret Chest",
         "description": {
-          "value_1": "You hide a chest, and all its contents, on the Ethereal Plane. You must touch the chest and the miniature replica that serves as a material component for the spell. The chest can contain up to 12 cubic feet or 3.5 cubic meters of nonliving material (3 feet by 2 feet by 2 feet or 1 meter by 0.5 meters by 0.5 meters).",
+          "value_1": "You hide a chest, and all its contents, on the Ethereal Plane. You must touch the chest and the miniature replica that serves as a material component for the spell. The chest can contain up to 12 cubic feet or 3.5 cubic meters of nonliving material (3 feet by 2 feet by 2 feet or 1 meter by 1/2 meters by 1/2 meters).",
           "value_2": "While the chest remains on the Ethereal Plane, you can use an action and touch the replica to recall the chest. It appears in an unoccupied space on the ground within 1 square of you. You can send the chest back to the Ethereal Plane by using an action and touching both the chest and the replica.",
           "value_3": "After 60 days, there is a cumulative 5% chance per day that the spell's effect ends. This effect ends if you cast this spell again, if the smaller replica chest is destroyed, or if you choose to end the spell as an action. If the spell ends and the larger chest is on the Ethereal Plane, it is irretrievably lost."
         }

@@ -1146,7 +1146,7 @@ export default {
       if (this.bonuses?.spellModifiers) {
         if (this.bonuses?.spellModifiers?.choices?.[0] === 'all') {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-          this.bonuses.spellModifiers.choices = statsJSON;
+          this.bonuses.spellModifiers.choices = statsJSON.map((stat) => stat.name);
         }
         choices = this.bonuses.spellModifiers;
       }
@@ -1157,7 +1157,7 @@ export default {
       if (this.bonuses?.stats) {
         if (this.bonuses?.stats?.choices?.[0] === 'all') {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-          this.bonuses.stats.choices = statsJSON;
+          this.bonuses.stats.choices = statsJSON.map((stat) => stat.name);
         }
         choices = this.bonuses.stats;
       }
