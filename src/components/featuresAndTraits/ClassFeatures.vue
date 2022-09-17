@@ -137,7 +137,7 @@
           v-for="(item, equipmentIndex) in equipment"
           :key="`weapon-proficiency-${equipmentIndex}`"
         >
-          <PackDisplay v-if="item.pack" :label="$t(`packs.${item.pack}.title`)" :pack="item.pack" />
+          <PackDisplay v-if="item.pack" :pack="item.pack" />
           <GeneralDisplay v-else :label="item" small />
         </div>
       </section>
