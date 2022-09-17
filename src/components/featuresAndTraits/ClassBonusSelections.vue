@@ -151,7 +151,7 @@
           v-for="(enemyLanguage, enemyLanguageIndex) in enemyLanguages.choices"
           :id="`enemy-languages-bonus-${enemyLanguageIndex}`"
           :key="`enemy-languages-bonus-${enemyLanguageIndex}`"
-          class="bonus-item card"
+          class="bonus-item bonus-item-large card"
           :class="{
             selected: bonuses.enemyLanguages.selected.includes(enemyLanguage),
           }"
@@ -165,9 +165,11 @@
           "
           @click="updateEnemyLanguageSelections(enemyLanguage)"
         >
-          <p class="bonus-item-label enemy-language-bonus-item-label">
-            {{ enemyLanguage }}
-          </p>
+          <LanguageDisplay
+            class="bonus-item-label enemy-language-bonus-item-label"
+            :language="enemyLanguage"
+            hasWrapper
+          />
         </button>
       </div>
     </div>
@@ -654,12 +656,14 @@
 <script>
 import { mixin as clickaway } from 'vue-clickaway';
 import { isEqual } from 'lodash';
+import LanguageDisplay from '@/components/general/LanguageDisplay.vue';
 import PackDisplay from '@/components/general/PackDisplay.vue';
 import SpellData from '@/components/spellLibrary/SpellData.vue';
 import SpellDisplay from '@/components/general/SpellDisplay.vue';
 
 import cantripsJSON from '@/dataJSON/spellsJSON/cantripsJSON.js';
-import languagesJSON from '@/dataJSON/languagesJSON.js';
+import favoredEnemiesJSON from '@/dataJSON/favoredEnemiesJSON.js';
+import favoredTerrainsJSON from '@/dataJSON/favoredTerrainsJSON.js';
 import level1JSON from '@/dataJSON/spellsJSON/level1JSON.js';
 import musicalInstrumentsJSON from '@/dataJSON/musicalInstrumentsJSON.js';
 import skillsJSON from '@/dataJSON/skillsJSON.js';
@@ -669,6 +673,7 @@ import weaponsJSON from '@/dataJSON/weaponsJSON';
 export default {
   name: 'BonusSelections',
   components: {
+    LanguageDisplay,
     PackDisplay,
     SpellData,
     SpellDisplay,
@@ -698,30 +703,6 @@ export default {
         this.$t('armors.splint'),
         this.$t('armors.studded_leather'),
         this.$t('armors.wooden_shield'),
-      ],
-      availableFavoredEnemies: [
-        this.$t('enemy_types.aberrations'),
-        this.$t('enemy_types.beasts'),
-        this.$t('enemy_types.celestials'),
-        this.$t('enemy_types.constructs'),
-        this.$t('enemy_types.dragons'),
-        this.$t('enemy_types.elementals'),
-        this.$t('enemy_types.fey'),
-        this.$t('enemy_types.fiends'),
-        this.$t('enemy_types.giants'),
-        this.$t('enemy_types.monstrosities'),
-        this.$t('enemy_types.oozes'),
-        this.$t('enemy_types.plants'),
-        this.$t('enemy_types.undead'),
-      ],
-      availableFavoredTerrains: [
-        this.$t('terrains.arctic'),
-        this.$t('terrains.coast'),
-        this.$t('terrains.desert'),
-        this.$t('terrains.forest'),
-        this.$t('terrains.grassland'),
-        this.$t('terrains.mountain'),
-        this.$t('terrains.swamp'),
       ],
       availableLands: {
         arctic: [
@@ -795,37 +776,6 @@ export default {
           this.$t('character_creation.classes.druid.lands.swamp.scrying'),
         ],
       },
-      availableMusicalInstruments: [
-        this.$t('musical_instruments.bagpipes'),
-        this.$t('musical_instruments.drum'),
-        this.$t('musical_instruments.dulcimer'),
-        this.$t('musical_instruments.flute'),
-        this.$t('musical_instruments.lute'),
-        this.$t('musical_instruments.lyre'),
-        this.$t('musical_instruments.horn'),
-        this.$t('musical_instruments.pan_flute'),
-        this.$t('musical_instruments.shawm'),
-        this.$t('musical_instruments.viol'),
-      ],
-      enemyLanguagesSpoken: {
-        aberrations: [this.$t('languages.deep_speech'), this.$t('languages.undercommon')],
-        beasts: [],
-        celestials: [this.$t('languages.celestial')],
-        constructs: [],
-        dragons: [this.$t('languages.draconic')],
-        elementals: [this.$t('languages.primordial')],
-        fey: [this.$t('languages.sylvan')],
-        fiends: [this.$t('languages.abyssal'), this.$t('languages.infernal')],
-        giants: [this.$t('languages.giant')],
-        monstrosities: [
-          this.$t('languages.primordial'),
-          this.$t('languages.sylvan'),
-          this.$t('languages.undercommon'),
-        ],
-        oozes: [],
-        plants: [],
-        undead: [],
-      },
       showSpellData: false,
     };
   },
@@ -866,8 +816,11 @@ export default {
       let choices = [];
       if (this.bonuses?.enemyLanguages) {
         if (this.bonuses?.enemyLanguages?.choices?.[0] === 'all') {
+          let langs = favoredEnemiesJSON.map((enemy) => enemy.languages);
+          let langsConcat = [].concat.apply([], langs);
+          let uniqueLangs = [...new Set(langsConcat)];
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-          this.bonuses.enemyLanguages.choices = languagesJSON.map((lang) => lang.name);
+          this.bonuses.enemyLanguages.choices = uniqueLangs;
         }
         choices = this.bonuses.enemyLanguages;
       }
@@ -884,7 +837,7 @@ export default {
       if (this.bonuses?.favoredEnemies) {
         if (this.bonuses?.favoredEnemies?.choices?.[0] === 'all') {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-          this.bonuses.favoredEnemies.choices = this.availableFavoredEnemies;
+          this.bonuses.favoredEnemies.choices = favoredEnemiesJSON.map((enemy) => enemy.name);
         }
         choices = this.bonuses.favoredEnemies;
       }
@@ -895,7 +848,7 @@ export default {
       if (this.bonuses?.favoredTerrains) {
         if (this.bonuses?.favoredTerrains?.choices?.[0] === 'all') {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-          this.bonuses.favoredTerrains.choices = this.availableFavoredTerrains;
+          this.bonuses.favoredTerrains.choices = favoredTerrainsJSON.map((terrain) => terrain.name);
         }
         choices = this.bonuses.favoredTerrains;
       }
@@ -1127,7 +1080,9 @@ export default {
     filterEnemyLanguages() {
       if (this.bonuses?.favoredEnemies?.selected?.length > 0) {
         const selectedEnemy = this.bonuses.favoredEnemies.selected[0].toLowerCase();
-        this.allowedEnemyLanguages = this.enemyLanguagesSpoken[selectedEnemy];
+        this.allowedEnemyLanguages = favoredEnemiesJSON.filter(
+          (enemy) => enemy.id === selectedEnemy,
+        )[0].languages;
         switch (selectedEnemy) {
           case 'beasts':
           case 'constructs':
@@ -1493,6 +1448,11 @@ export default {
       font-size: 48px;
       margin: 0;
     }
+  }
+  .bonus-item-large {
+    height: 207px !important;
+    width: 207px !important;
+    margin: 12px;
   }
   .land-item {
     .pack-items-list {

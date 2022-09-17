@@ -723,7 +723,7 @@
         "lands_stride": {
           "name": "Land's Stride",
           "bonus_1": "Nonmagical difficult terrain doesn't impede you",
-          "bonus_2": "Nonmagical terrain that normal hurts others doesn't hurt you",
+          "bonus_2": "Nonmagical terrain that normally hurts others doesn't hurt you",
           "advantage": "Magically created plant-like terrain",
           "description": {
             "value_1": "Moving through nonmagical difficult terrain costs you no extra movement. You can also pass through nonmagical plants without being slowed by them and without taking damage from them if they have thorns, spines, or a similar hazard.",
