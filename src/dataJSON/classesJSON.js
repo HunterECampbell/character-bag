@@ -240,12 +240,12 @@ const classes = [
       },
       savingThrows: [STATS.constitution, STATS.strength],
       armor: [
-        i18n.t('proficiencies.light_armor'),
-        i18n.t('proficiencies.medium_armor'),
-        i18n.t('proficiencies.shields'),
+        i18n.t('armor.types.light_armor'),
+        i18n.t('armor.types.medium_armor'),
+        i18n.t('armor.types.shields'),
       ],
       weapons: ['martial_weapons', 'simple_weapons'],
-      equipment: [{ pack: 'explorers_pack' }, `4 ${i18n.t('proficiencies.javelins')}`],
+      equipment: [{ pack: 'explorers_pack' }, `4 ${i18n.t('weapons.javelins')}`],
       levels: {
         level1: {
           proficiencyBonus: 2,
@@ -537,12 +537,12 @@ const classes = [
       equipment: {
         choices: [
           {
-            choices: [[i18n.t('proficiencies.greataxe')], ['martial_weapons']],
+            choices: [[i18n.t('weapons.greataxe')], ['martial_weapons']],
             amount: 1,
             selected: [],
           },
           {
-            choices: [[`2 ${i18n.t('proficiencies.handaxes')}`], ['simple_weapons']],
+            choices: [[`2 ${i18n.t('weapons.handaxes')}`], ['simple_weapons']],
             amount: 1,
             selected: [],
           },
@@ -581,17 +581,17 @@ const classes = [
         )}`,
       },
       savingThrows: [STATS.charisma, STATS.dexterity],
-      armor: [i18n.t('proficiencies.light_armor')],
+      armor: [i18n.t('armor.types.light_armor')],
       weapons: [
         'simple_weapons',
-        i18n.t('proficiencies.hand_crossbow'),
-        i18n.t('proficiencies.longsword'),
-        i18n.t('proficiencies.rapier'),
-        i18n.t('proficiencies.shortsword'),
+        i18n.t('weapons.hand_crossbow'),
+        i18n.t('weapons.longsword'),
+        i18n.t('weapons.rapier'),
+        i18n.t('weapons.shortsword'),
       ],
       equipment: [
         i18n.t('armors.leather'),
-        `${i18n.t('general_labels.a')} ${i18n.t('proficiencies.dagger')}`,
+        `${i18n.t('general_labels.a')} ${i18n.t('weapons.dagger')}`,
       ],
       spellcastingAbility: i18n.t('stats.charisma'),
       spellSaveDC: i18n.t('character_creation.classes.bard.spell_save_dc'),
@@ -1245,8 +1245,8 @@ const classes = [
         choices: [
           {
             choices: [
-              [i18n.t('proficiencies.longsword')],
-              [i18n.t('proficiencies.rapier')],
+              [i18n.t('weapons.longsword')],
+              [i18n.t('weapons.rapier')],
               ['simple_weapons'],
             ],
             amount: 1,
@@ -1304,10 +1304,10 @@ const classes = [
       },
       savingThrows: [STATS.charisma, STATS.wisdom],
       armor: [
-        i18n.t('proficiencies.light_armor'),
-        i18n.t('proficiencies.medium_armor'),
-        i18n.t('proficiencies.heavy_armor'),
-        i18n.t('proficiencies.shields'),
+        i18n.t('armor.types.light_armor'),
+        i18n.t('armor.types.medium_armor'),
+        i18n.t('armor.types.heavy_armor'),
+        i18n.t('armor.types.shields'),
       ],
       weapons: ['simple_weapons'],
       equipment: [i18n.t('armors.shield'), i18n.t('character_creation.classes.cleric.holy_symbol')],
@@ -1799,7 +1799,7 @@ const classes = [
       equipment: {
         choices: [
           {
-            choices: [[i18n.t('proficiencies.mace'), i18n.t('proficiencies.warhammer')]],
+            choices: [[i18n.t('weapons.mace'), i18n.t('weapons.warhammer')]],
             amount: 1,
             selected: [],
           },
@@ -1851,21 +1851,21 @@ const classes = [
       },
       savingThrows: [STATS.intelligence, STATS.wisdom],
       armor: [
-        i18n.t('proficiencies.nonmetal_light_armor'),
-        i18n.t('proficiencies.nonmetal_medium_armor'),
-        i18n.t('proficiencies.nonmetal_shields'),
+        i18n.t('armor.types.nonmetal_light_armor'),
+        i18n.t('armor.types.nonmetal_medium_armor'),
+        i18n.t('armor.types.nonmetal_shields'),
       ],
       weapons: [
-        i18n.t('proficiencies.clubs'),
-        i18n.t('proficiencies.daggers'),
-        i18n.t('proficiencies.darts'),
-        i18n.t('proficiencies.javelins'),
-        i18n.t('proficiencies.maces'),
-        i18n.t('proficiencies.quarterstaffs'),
-        i18n.t('proficiencies.scimitars'),
-        i18n.t('proficiencies.sickles'),
-        i18n.t('proficiencies.slings'),
-        i18n.t('proficiencies.spears'),
+        i18n.t('weapons.clubs'),
+        i18n.t('weapons.daggers'),
+        i18n.t('weapons.darts'),
+        i18n.t('weapons.javelins'),
+        i18n.t('weapons.maces'),
+        i18n.t('weapons.quarterstaffs'),
+        i18n.t('weapons.scimitars'),
+        i18n.t('weapons.sickles'),
+        i18n.t('weapons.slings'),
+        i18n.t('weapons.spears'),
       ],
       tools: [i18n.t('tool_kits.herbalism_set')],
       equipment: [
@@ -2403,7 +2403,7 @@ const classes = [
             selected: [],
           },
           {
-            choices: [[i18n.t('proficiencies.scimitar')], ['simple_melee_weapons']],
+            choices: [[i18n.t('weapons.scimitar')], ['simple_melee_weapons']],
             amount: 1,
             selected: [],
           },
@@ -2435,10 +2435,10 @@ const classes = [
       },
       savingThrows: [STATS.constitution, STATS.strength],
       armor: [
-        i18n.t('proficiencies.light_armor'),
-        i18n.t('proficiencies.medium_armor'),
-        i18n.t('proficiencies.heavy_armor'),
-        i18n.t('proficiencies.shields'),
+        i18n.t('armor.types.light_armor'),
+        i18n.t('armor.types.medium_armor'),
+        i18n.t('armor.types.heavy_armor'),
+        i18n.t('armor.types.shields'),
       ],
       weapons: ['simple_weapons', 'martial_weapons'],
       levels: {
@@ -2722,8 +2722,8 @@ const classes = [
         )}`,
       },
       savingThrows: [STATS.dexterity, STATS.strength],
-      weapons: [i18n.t('proficiencies.shortswords'), 'simple_weapons'],
-      equipment: [`10 ${i18n.t('proficiencies.darts')}`],
+      weapons: [i18n.t('weapons.shortswords'), 'simple_weapons'],
+      equipment: [`10 ${i18n.t('weapons.darts')}`],
       levels: {
         level1: {
           proficiencyBonus: 2,
@@ -3078,7 +3078,7 @@ const classes = [
       equipment: {
         choices: [
           {
-            choices: [[i18n.t('proficiencies.shortsword')], ['simple_weapons']],
+            choices: [[i18n.t('weapons.shortsword')], ['simple_weapons']],
             amount: 1,
             selected: [],
           },
@@ -3111,10 +3111,10 @@ const classes = [
       },
       savingThrows: [STATS.charisma, STATS.wisdom],
       armor: [
-        i18n.t('proficiencies.light_armor'),
-        i18n.t('proficiencies.medium_armor'),
-        i18n.t('proficiencies.heavy_armor'),
-        i18n.t('proficiencies.shields'),
+        i18n.t('armor.types.light_armor'),
+        i18n.t('armor.types.medium_armor'),
+        i18n.t('armor.types.heavy_armor'),
+        i18n.t('armor.types.shields'),
       ],
       weapons: ['simple_weapons', 'martial_weapons'],
       equipment: [
@@ -3570,7 +3570,7 @@ const classes = [
       equipment: {
         choices: [
           {
-            choices: [[i18n.t('proficiencies.shield'), 'martial_weapons']],
+            choices: [[i18n.t('armor.types.shield'), 'martial_weapons']],
             amount: 2,
             selected: [],
           },
@@ -3611,9 +3611,9 @@ const classes = [
       },
       savingThrows: [STATS.dexterity, STATS.strength],
       armor: [
-        i18n.t('proficiencies.light_armor'),
-        i18n.t('proficiencies.medium_armor'),
-        i18n.t('proficiencies.shields'),
+        i18n.t('armor.types.light_armor'),
+        i18n.t('armor.types.medium_armor'),
+        i18n.t('armor.types.shields'),
       ],
       weapons: ['simple_weapons', 'martial_weapons'],
       equipment: [i18n.t('character_creation.classes.ranger.longbow')],
@@ -4126,8 +4126,8 @@ const classes = [
           {
             choices: [
               [
-                `${i18n.t('general_labels.right_handed')} ${i18n.t('proficiencies.shortsword')}`,
-                `${i18n.t('general_labels.left_handed')} ${i18n.t('proficiencies.shortsword')}`,
+                `${i18n.t('general_labels.right_handed')} ${i18n.t('weapons.shortsword')}`,
+                `${i18n.t('general_labels.left_handed')} ${i18n.t('weapons.shortsword')}`,
                 'simple_melee_weapons',
               ],
             ],
@@ -4162,13 +4162,13 @@ const classes = [
         )}`,
       },
       savingThrows: [STATS.dexterity, STATS.intelligence],
-      armor: [i18n.t('proficiencies.light_armor')],
+      armor: [i18n.t('armor.types.light_armor')],
       weapons: [
         'simple_weapons',
-        i18n.t('proficiencies.hand_crossbows'),
-        i18n.t('proficiencies.longswords'),
-        i18n.t('proficiencies.rapiers'),
-        i18n.t('proficiencies.shortswords'),
+        i18n.t('weapons.hand_crossbows'),
+        i18n.t('weapons.longswords'),
+        i18n.t('weapons.rapiers'),
+        i18n.t('weapons.shortswords'),
       ],
       tools: [i18n.t('tool_kits.thieves_tools')],
       equipment: [
@@ -4466,7 +4466,7 @@ const classes = [
       equipment: {
         choices: [
           {
-            choices: [[i18n.t('proficiencies.rapier'), i18n.t('proficiencies.shortsword')]],
+            choices: [[i18n.t('weapons.rapier'), i18n.t('weapons.shortsword')]],
             amount: 1,
             selected: [],
           },
@@ -4474,7 +4474,7 @@ const classes = [
             choices: [
               [
                 i18n.t('character_creation.classes.rogue.shortbow_and_arrows'),
-                i18n.t('proficiencies.shortsword'),
+                i18n.t('weapons.shortsword'),
               ],
             ],
             amount: 1,
@@ -4511,14 +4511,14 @@ const classes = [
       },
       savingThrows: [STATS.charisma, STATS.constitution],
       weapons: [
-        i18n.t('proficiencies.daggers'),
-        i18n.t('proficiencies.darts'),
-        i18n.t('proficiencies.slings'),
-        i18n.t('proficiencies.quarterstaffs'),
-        i18n.t('proficiencies.light_crossbows'),
+        i18n.t('weapons.daggers'),
+        i18n.t('weapons.darts'),
+        i18n.t('weapons.slings'),
+        i18n.t('weapons.quarterstaffs'),
+        i18n.t('weapons.light_crossbows'),
       ],
       languages: [i18n.t('languages.draconic')],
-      equipment: [`2 ${i18n.t('proficiencies.daggers')}`],
+      equipment: [`2 ${i18n.t('weapons.daggers')}`],
       spellcastingAbility: i18n.t('stats.charisma'),
       spellSaveDC: i18n.t('character_creation.classes.sorcerer.spell_save_dc'),
       spellAttackModifier: i18n.t('character_creation.classes.sorcerer.spell_attack_modifier'),
@@ -5273,8 +5273,8 @@ const classes = [
       },
       savingThrows: [STATS.charisma, STATS.wisdom],
       weapons: ['simple_weapons'],
-      armor: [i18n.t('proficiencies.light_armor')],
-      equipment: [`2 ${i18n.t('proficiencies.daggers')}`, i18n.t('armors.leather')],
+      armor: [i18n.t('armor.types.light_armor')],
+      equipment: [`2 ${i18n.t('weapons.daggers')}`, i18n.t('armors.leather')],
       spellcastingAbility: i18n.t('stats.charisma'),
       spellSaveDC: i18n.t('character_creation.classes.warlock.spell_save_dc'),
       spellAttackModifier: i18n.t('character_creation.classes.warlock.spell_attack_modifier'),
@@ -5824,11 +5824,11 @@ const classes = [
       },
       savingThrows: [STATS.intelligence, STATS.wisdom],
       weapons: [
-        i18n.t('proficiencies.daggers'),
-        i18n.t('proficiencies.darts'),
-        i18n.t('proficiencies.slings'),
-        i18n.t('proficiencies.quarterstaffs'),
-        i18n.t('proficiencies.light_crossbows'),
+        i18n.t('weapons.daggers'),
+        i18n.t('weapons.darts'),
+        i18n.t('weapons.slings'),
+        i18n.t('weapons.quarterstaffs'),
+        i18n.t('weapons.light_crossbows'),
       ],
       equipment: [i18n.t('character_creation.classes.wizard.spellbook')],
       spellcastingAbility: i18n.t('stats.intelligence'),
@@ -6571,7 +6571,7 @@ const classes = [
       equipment: {
         choices: [
           {
-            choices: [[i18n.t('proficiencies.dagger'), i18n.t('proficiencies.quarterstaff')]],
+            choices: [[i18n.t('weapons.dagger'), i18n.t('weapons.quarterstaff')]],
             amount: 1,
             selected: [],
           },

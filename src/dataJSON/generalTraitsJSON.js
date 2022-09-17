@@ -2,6 +2,7 @@ import i18n from '@/i18n';
 
 i18n.silentTranslationWarn = true;
 
+// i18n will handle the display values based on the trait
 const generalTraits = [
   { trait: 'amphibious' },
   {

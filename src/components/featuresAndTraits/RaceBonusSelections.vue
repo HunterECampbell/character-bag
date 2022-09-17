@@ -381,6 +381,7 @@
 import GeneralDisplay from '@/components/general/GeneralDisplay.vue';
 import LanguageDisplay from '@/components/general/LanguageDisplay.vue';
 import SkillUpdater from '@/components/general/SkillUpdater.vue';
+
 import armorTypesJSON from '@/dataJSON/armorTypesJSON.js';
 import artisanToolsJSON from '@/dataJSON/artisanToolsJSON.js';
 import damageTypesJSON from '@/dataJSON/damageTypesJSON.js';
@@ -388,7 +389,10 @@ import gamingSetsJSON from '@/dataJSON/gamingSetsJSON.js';
 import generalTraitsJSON from '@/dataJSON/generalTraitsJSON.js';
 import languagesJSON from '@/dataJSON/languagesJSON.js';
 import sizesJSON from '@/dataJSON/sizesJSON.js';
+import skillsJSON from '@/dataJSON/skillsJSON.js';
+import speedsJSON from '@/dataJSON/speedsJSON.js';
 import statsJSON from '@/dataJSON/statsJSON.js';
+import weaponsJSON from '@/dataJSON/weaponsJSON.js';
 
 export default {
   name: 'RaceBonusSelections',
@@ -405,79 +409,6 @@ export default {
   },
   data() {
     return {
-      availableSkills: [
-        this.$t('skills.acrobatics'),
-        this.$t('skills.animal_handling'),
-        this.$t('skills.arcana'),
-        this.$t('skills.athletics'),
-        this.$t('skills.deception'),
-        this.$t('skills.history'),
-        this.$t('skills.insight'),
-        this.$t('skills.intimidation'),
-        this.$t('skills.investigation'),
-        this.$t('skills.medicine'),
-        this.$t('skills.nature'),
-        this.$t('skills.perception'),
-        this.$t('skills.performance'),
-        this.$t('skills.persuasion'),
-        this.$t('skills.religion'),
-        this.$t('skills.sleight_of_hand'),
-        this.$t('skills.stealth'),
-        this.$t('skills.survival'),
-      ],
-      availableSpeeds: [
-        `1 ${this.$t('general_labels.square')}`,
-        `2 ${this.$t('general_labels.squares')}`,
-        `3 ${this.$t('general_labels.squares')}`,
-        `4 ${this.$t('general_labels.squares')}`,
-        `5 ${this.$t('general_labels.squares')}`,
-        `6 ${this.$t('general_labels.squares')}`,
-        `7 ${this.$t('general_labels.squares')}`,
-        `8 ${this.$t('general_labels.squares')}`,
-        `9 ${this.$t('general_labels.squares')}`,
-        `10 ${this.$t('general_labels.squares')}`,
-        `11 ${this.$t('general_labels.squares')}`,
-        `12 ${this.$t('general_labels.squares')}`,
-      ],
-      availableWeaponProficiencies: [
-        this.$t('proficiencies.battleaxe'),
-        this.$t('proficiencies.blowgun'),
-        this.$t('proficiencies.club'),
-        this.$t('proficiencies.dagger'),
-        this.$t('proficiencies.dart'),
-        this.$t('proficiencies.flail'),
-        this.$t('proficiencies.glaive'),
-        this.$t('proficiencies.greataxe'),
-        this.$t('proficiencies.greatclub'),
-        this.$t('proficiencies.greatsword'),
-        this.$t('proficiencies.halberd'),
-        this.$t('proficiencies.handaxe'),
-        this.$t('proficiencies.hand_crossbow'),
-        this.$t('proficiencies.heavy_crossbow'),
-        this.$t('proficiencies.javelin'),
-        this.$t('proficiencies.lance'),
-        this.$t('proficiencies.light_crossbow'),
-        this.$t('proficiencies.light_hammer'),
-        this.$t('proficiencies.longbow'),
-        this.$t('proficiencies.longsword'),
-        this.$t('proficiencies.mace'),
-        this.$t('proficiencies.maul'),
-        this.$t('proficiencies.morningstar'),
-        this.$t('proficiencies.net'),
-        this.$t('proficiencies.pike'),
-        this.$t('proficiencies.quarterstaff'),
-        this.$t('proficiencies.rapier'),
-        this.$t('proficiencies.scimitar'),
-        this.$t('proficiencies.shortbow'),
-        this.$t('proficiencies.shortsword'),
-        this.$t('proficiencies.sickle'),
-        this.$t('proficiencies.sling'),
-        this.$t('proficiencies.spear'),
-        this.$t('proficiencies.trident'),
-        this.$t('proficiencies.warhammer'),
-        this.$t('proficiencies.war_pick'),
-        this.$t('proficiencies.whip'),
-      ],
       skillUpdateCount: 0,
       statUpdateCount: 0,
       updateSkills: false,
@@ -549,9 +480,10 @@ export default {
         if (this.bonuses.proficiencies?.choices?.[0] === 'all') {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
           this.bonuses.proficiencies.choices = this.racialData.racialTraits?.proficiencies
-            ? this.availableSkills
+            ? skillsJSON
+                .map((skill) => skill.name)
                 .concat(
-                  this.availableWeaponProficiencies,
+                  weaponsJSON.map((weapons) => weapons.name),
                   armorTypesJSON.map((armor) => armor.name),
                   artisanToolsJSON.map((tool) => tool.name),
                   gamingSetsJSON.map((set) => set.name),
@@ -560,27 +492,30 @@ export default {
                   (proficiency) =>
                     !this.racialData.racialTraits.proficiencies.includes(proficiency),
                 )
-            : this.availableSkills.concat(
-                this.availableWeaponProficiencies,
-                armorTypesJSON.map((armor) => armor.name),
-                artisanToolsJSON.map((tool) => tool.name),
-                gamingSetsJSON.map((set) => set.name),
-              );
+            : skillsJSON
+                .map((skill) => skill.name)
+                .concat(
+                  weaponsJSON.map((weapons) => weapons.name),
+                  armorTypesJSON.map((armor) => armor.name),
+                  artisanToolsJSON.map((tool) => tool.name),
+                  gamingSetsJSON.map((set) => set.name),
+                );
         } else if (
           this.bonuses.proficiencies?.choices?.[0] === 'all weapons, skills, and artisan tools'
         ) {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
           this.bonuses.proficiencies.choices = this.racialData.racialTraits?.proficiencies
-            ? this.availableSkills
+            ? skillsJSON
+                .map((skill) => skill.name)
                 .concat(
-                  this.availableWeaponProficiencies,
+                  weaponsJSON.map((weapons) => weapons.name),
                   artisanToolsJSON.map((tool) => tool.name),
                 )
                 .filter(
                   (proficiency) =>
                     !this.racialData.racialTraits.proficiencies.includes(proficiency),
                 )
-            : armorTypesJSON.concat(this.availableWeaponProficiencies);
+            : armorTypesJSON.concat(weaponsJSON.map((weapons) => weapons.name));
         }
         choices = this.bonuses.proficiencies;
       }
@@ -617,7 +552,7 @@ export default {
       if (this.bonuses?.skills) {
         if (this.bonuses.skills?.choices?.[0] === 'all') {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-          this.bonuses.skills.choices = this.availableSkills;
+          this.bonuses.skills.choices = skillsJSON.map((skill) => skill.name);
         }
         choices = this.bonuses.skills;
       }
@@ -628,7 +563,7 @@ export default {
       if (this.bonuses?.speeds) {
         if (this.bonuses.speeds?.choices?.[0] === 'all') {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-          this.bonuses.speeds.choices = this.availableSpeeds;
+          this.bonuses.speeds.choices = speedsJSON.map((speed) => speed.value);
         }
         choices = this.bonuses.speeds;
       }
