@@ -3570,7 +3570,7 @@ const classes = [
       equipment: {
         choices: [
           {
-            choices: [[i18n.t('armors.types.shield'), 'martial_weapons']],
+            choices: [[i18n.t('armors.shield'), 'martial_weapons']],
             amount: 2,
             selected: [],
           },

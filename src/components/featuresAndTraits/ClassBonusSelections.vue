@@ -661,6 +661,7 @@ import PackDisplay from '@/components/general/PackDisplay.vue';
 import SpellData from '@/components/spellLibrary/SpellData.vue';
 import SpellDisplay from '@/components/general/SpellDisplay.vue';
 
+import armorsJSON from '@/dataJSON/armorsJSON.js';
 import cantripsJSON from '@/dataJSON/spellsJSON/cantripsJSON.js';
 import favoredEnemiesJSON from '@/dataJSON/favoredEnemiesJSON.js';
 import favoredTerrainsJSON from '@/dataJSON/favoredTerrainsJSON.js';
@@ -688,22 +689,6 @@ export default {
   data() {
     return {
       allowedEnemyLanguages: [],
-      availableArmors: [
-        this.$t('armors.breastplate'),
-        this.$t('armors.chain_mail'),
-        this.$t('armors.chain_shirt'),
-        this.$t('armors.half_plate'),
-        this.$t('armors.hide'),
-        this.$t('armors.leather'),
-        this.$t('armors.padded'),
-        this.$t('armors.plate'),
-        this.$t('armors.ring_mail'),
-        this.$t('armors.scale_mail'),
-        this.$t('armors.shield'),
-        this.$t('armors.splint'),
-        this.$t('armors.studded_leather'),
-        this.$t('armors.wooden_shield'),
-      ],
       availableLands: {
         arctic: [
           this.$t('character_creation.classes.druid.lands.arctic.hold_person'),
@@ -1119,7 +1104,9 @@ export default {
     },
     getAvailableItems(itemList, choiceGroups) {
       const itemLists = {
-        all_armors: this.availableArmors,
+        all_armors: armorsJSON
+          .filter((armor) => ![].concat.apply([], choiceGroups).includes(armor.name))
+          .map((armor) => armor.name),
         martial_weapons: weaponsJSON
           .filter(
             (weapon) =>

@@ -151,6 +151,8 @@ import GeneralDisplay from '@/components/general/GeneralDisplay.vue';
 import LanguageDisplay from '@/components/general/LanguageDisplay.vue';
 import PackDisplay from '@/components/general/PackDisplay.vue';
 
+import weaponsJSON from '@/dataJSON/weaponsJSON.js';
+
 export default {
   name: 'ClassFeatures',
   components: {
@@ -164,43 +166,6 @@ export default {
       type: Object,
       required: true,
     },
-  },
-  data() {
-    return {
-      availableMartialWeapons: [
-        this.$t('weapons.battleaxes'),
-        this.$t('weapons.flails'),
-        this.$t('weapons.glaives'),
-        this.$t('weapons.greataxes'),
-        this.$t('weapons.greatswords'),
-        this.$t('weapons.halberds'),
-        this.$t('weapons.lances'),
-        this.$t('weapons.longswords'),
-        this.$t('weapons.mauls'),
-        this.$t('weapons.morningstars'),
-        this.$t('weapons.pikes'),
-        this.$t('weapons.rapiers'),
-        this.$t('weapons.scimitars'),
-        this.$t('weapons.shortswords'),
-        this.$t('weapons.tridents'),
-        this.$t('weapons.war_picks'),
-        this.$t('weapons.warhammers'),
-        this.$t('weapons.whips'),
-      ],
-      availableSimpleWeapons: [
-        this.$t('weapons.clubs'),
-        this.$t('weapons.daggers'),
-        this.$t('weapons.greatclubs'),
-        this.$t('weapons.handaxes'),
-        this.$t('weapons.javelins'),
-        this.$t('weapons.light_hammers'),
-        this.$t('weapons.maces'),
-        this.$t('weapons.quarterstaffs'),
-        this.$t('weapons.sickles'),
-        this.$t('weapons.spears'),
-      ],
-      musicalInstruments: {},
-    };
   },
   computed: {
     armorProficiencies() {
@@ -222,11 +187,28 @@ export default {
       let weapons = [];
 
       if (this.classData?.classFeatures?.weapons) {
+        let martialWeapons = [];
+        let simpleWeapons = [];
         this.classData?.classFeatures?.weapons?.forEach((weapon) => {
-          if (weapon === 'martial_weapons') weapons.push(...this.availableMartialWeapons);
-          else if (weapon === 'simple_weapons') weapons.push(...this.availableSimpleWeapons);
+          if (weapon === 'martial_weapons')
+            martialWeapons = weaponsJSON
+              .filter(
+                (w) =>
+                  w.weaponType === this.$t('weapons.types.martial_melee') ||
+                  w.weaponType === this.$t('weapons.types.martial_ranged'),
+              )
+              .map((w) => w.name);
+          else if (weapon === 'simple_weapons')
+            simpleWeapons = weaponsJSON
+              .filter(
+                (w) =>
+                  w.weaponType === this.$t('weapons.types.simple_melee') ||
+                  w.weaponType === this.$t('weapons.types.simple_ranged'),
+              )
+              .map((w) => w.name);
           else weapons.push(weapon);
         });
+        weapons = weapons.concat(martialWeapons, simpleWeapons);
         weapons = weapons.sort();
       }
 

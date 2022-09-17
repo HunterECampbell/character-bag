@@ -2316,7 +2316,20 @@
     "shield": "Shield",
     "splint": "Splint Armor",
     "studded_leather": "Studded Leather Armor",
-    "wooden_shield": "Wooden Shield"
+    "wooden_shield": "Wooden Shield",
+    "weights": {
+      "6_lb": "6 pounds or 2.5 kilos",
+      "8_lb": "8 pounds or 3.5 kilos",
+      "10_lb": "10 pounds or 4.5 kilos",
+      "12_lb": "12 pounds or 5.5 kilos",
+      "13_lb": "13 pounds or 6 kilos",
+      "20_lb": "20 pounds or 9 kilos",
+      "40_lb": "40 pounds or 18 kilos",
+      "45_lb": "45 pounds or 20.5 kilos",
+      "55_lb": "55 pounds or 25 kilos",
+      "60_lb": "60 pounds or 27 kilos",
+      "65_lb": "65 pounds or 29.5 kilos"
+    }
   },
 
   "artisan_tools": {
@@ -2398,6 +2411,7 @@
   },
 
   "durations": {
+    "action": "Action",
     "concentration": "Concentration, up to",
     "day": "Day",
     "days": "Days",
