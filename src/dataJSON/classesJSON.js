@@ -240,9 +240,9 @@ const classes = [
       },
       savingThrows: [STATS.constitution, STATS.strength],
       armor: [
-        i18n.t('armor.types.light_armor'),
-        i18n.t('armor.types.medium_armor'),
-        i18n.t('armor.types.shields'),
+        i18n.t('armors.types.light_armor'),
+        i18n.t('armors.types.medium_armor'),
+        i18n.t('armors.types.shields'),
       ],
       weapons: ['martial_weapons', 'simple_weapons'],
       equipment: [{ pack: 'explorers_pack' }, `4 ${i18n.t('weapons.javelins')}`],
@@ -581,7 +581,7 @@ const classes = [
         )}`,
       },
       savingThrows: [STATS.charisma, STATS.dexterity],
-      armor: [i18n.t('armor.types.light_armor')],
+      armor: [i18n.t('armors.types.light_armor')],
       weapons: [
         'simple_weapons',
         i18n.t('weapons.hand_crossbow'),
@@ -1304,10 +1304,10 @@ const classes = [
       },
       savingThrows: [STATS.charisma, STATS.wisdom],
       armor: [
-        i18n.t('armor.types.light_armor'),
-        i18n.t('armor.types.medium_armor'),
-        i18n.t('armor.types.heavy_armor'),
-        i18n.t('armor.types.shields'),
+        i18n.t('armors.types.light_armor'),
+        i18n.t('armors.types.medium_armor'),
+        i18n.t('armors.types.heavy_armor'),
+        i18n.t('armors.types.shields'),
       ],
       weapons: ['simple_weapons'],
       equipment: [i18n.t('armors.shield'), i18n.t('character_creation.classes.cleric.holy_symbol')],
@@ -1851,9 +1851,9 @@ const classes = [
       },
       savingThrows: [STATS.intelligence, STATS.wisdom],
       armor: [
-        i18n.t('armor.types.nonmetal_light_armor'),
-        i18n.t('armor.types.nonmetal_medium_armor'),
-        i18n.t('armor.types.nonmetal_shields'),
+        i18n.t('armors.types.nonmetal_light_armor'),
+        i18n.t('armors.types.nonmetal_medium_armor'),
+        i18n.t('armors.types.nonmetal_shields'),
       ],
       weapons: [
         i18n.t('weapons.clubs'),
@@ -2435,10 +2435,10 @@ const classes = [
       },
       savingThrows: [STATS.constitution, STATS.strength],
       armor: [
-        i18n.t('armor.types.light_armor'),
-        i18n.t('armor.types.medium_armor'),
-        i18n.t('armor.types.heavy_armor'),
-        i18n.t('armor.types.shields'),
+        i18n.t('armors.types.light_armor'),
+        i18n.t('armors.types.medium_armor'),
+        i18n.t('armors.types.heavy_armor'),
+        i18n.t('armors.types.shields'),
       ],
       weapons: ['simple_weapons', 'martial_weapons'],
       levels: {
@@ -3111,10 +3111,10 @@ const classes = [
       },
       savingThrows: [STATS.charisma, STATS.wisdom],
       armor: [
-        i18n.t('armor.types.light_armor'),
-        i18n.t('armor.types.medium_armor'),
-        i18n.t('armor.types.heavy_armor'),
-        i18n.t('armor.types.shields'),
+        i18n.t('armors.types.light_armor'),
+        i18n.t('armors.types.medium_armor'),
+        i18n.t('armors.types.heavy_armor'),
+        i18n.t('armors.types.shields'),
       ],
       weapons: ['simple_weapons', 'martial_weapons'],
       equipment: [
@@ -3570,7 +3570,7 @@ const classes = [
       equipment: {
         choices: [
           {
-            choices: [[i18n.t('armor.types.shield'), 'martial_weapons']],
+            choices: [[i18n.t('armors.types.shield'), 'martial_weapons']],
             amount: 2,
             selected: [],
           },
@@ -3611,9 +3611,9 @@ const classes = [
       },
       savingThrows: [STATS.dexterity, STATS.strength],
       armor: [
-        i18n.t('armor.types.light_armor'),
-        i18n.t('armor.types.medium_armor'),
-        i18n.t('armor.types.shields'),
+        i18n.t('armors.types.light_armor'),
+        i18n.t('armors.types.medium_armor'),
+        i18n.t('armors.types.shields'),
       ],
       weapons: ['simple_weapons', 'martial_weapons'],
       equipment: [i18n.t('character_creation.classes.ranger.longbow')],
@@ -4162,7 +4162,7 @@ const classes = [
         )}`,
       },
       savingThrows: [STATS.dexterity, STATS.intelligence],
-      armor: [i18n.t('armor.types.light_armor')],
+      armor: [i18n.t('armors.types.light_armor')],
       weapons: [
         'simple_weapons',
         i18n.t('weapons.hand_crossbows'),
@@ -5273,7 +5273,7 @@ const classes = [
       },
       savingThrows: [STATS.charisma, STATS.wisdom],
       weapons: ['simple_weapons'],
-      armor: [i18n.t('armor.types.light_armor')],
+      armor: [i18n.t('armors.types.light_armor')],
       equipment: [`2 ${i18n.t('weapons.daggers')}`, i18n.t('armors.leather')],
       spellcastingAbility: i18n.t('stats.charisma'),
       spellSaveDC: i18n.t('character_creation.classes.warlock.spell_save_dc'),

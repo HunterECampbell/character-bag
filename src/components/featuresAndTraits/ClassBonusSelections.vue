@@ -668,13 +668,16 @@
 <script>
 import { mixin as clickaway } from 'vue-clickaway';
 import { isEqual } from 'lodash';
-
-import cantripsJSON from '@/dataJSON/spellsJSON/cantripsJSON';
-import level1JSON from '@/dataJSON/spellsJSON/level1JSON';
-import statsJSON from '@/dataJSON/statsJSON';
-
 import SpellData from '@/components/spellLibrary/SpellData.vue';
 import SpellDisplay from '@/components/general/SpellDisplay.vue';
+
+import cantripsJSON from '@/dataJSON/spellsJSON/cantripsJSON.js';
+import languagesJSON from '@/dataJSON/languagesJSON.js';
+import level1JSON from '@/dataJSON/spellsJSON/level1JSON.js';
+import musicalInstrumentsJSON from '@/dataJSON/musicalInstrumentsJSON.js';
+import skillsJSON from '@/dataJSON/skillsJSON.js';
+import statsJSON from '@/dataJSON/statsJSON';
+import weaponsJSON from '@/dataJSON/weaponsJSON';
 
 export default {
   name: 'BonusSelections',
@@ -804,49 +807,6 @@ export default {
           this.$t('character_creation.classes.druid.lands.swamp.scrying'),
         ],
       },
-      availableLanguages: [
-        this.$t('languages.abyssal'),
-        this.$t('languages.celestial'),
-        this.$t('languages.common'),
-        this.$t('languages.deep_speech'),
-        this.$t('languages.draconic'),
-        this.$t('languages.dwarvish'),
-        this.$t('languages.elvish'),
-        this.$t('languages.giant'),
-        this.$t('languages.gnomish'),
-        this.$t('languages.goblin'),
-        this.$t('languages.halfling'),
-        this.$t('languages.infernal'),
-        this.$t('languages.orc'),
-        this.$t('languages.primordial'),
-        this.$t('languages.sylvan'),
-        this.$t('languages.undercommon'),
-      ],
-      availableMartialWeapons: [
-        this.$t('weapons.battleaxe'),
-        this.$t('weapons.blowgun'),
-        this.$t('weapons.flail'),
-        this.$t('weapons.glaive'),
-        this.$t('weapons.greataxe'),
-        this.$t('weapons.greatsword'),
-        this.$t('weapons.halberd'),
-        this.$t('weapons.hand_crossbow'),
-        this.$t('weapons.heavy_crossbow'),
-        this.$t('weapons.lance'),
-        this.$t('weapons.longbow'),
-        this.$t('weapons.longsword'),
-        this.$t('weapons.maul'),
-        this.$t('weapons.morningstar'),
-        this.$t('weapons.net'),
-        this.$t('weapons.pike'),
-        this.$t('weapons.rapier'),
-        this.$t('weapons.scimitar'),
-        this.$t('weapons.shortsword'),
-        this.$t('weapons.trident'),
-        this.$t('weapons.war_pick'),
-        this.$t('weapons.warhammer'),
-        this.$t('weapons.whip'),
-      ],
       availableMusicalInstruments: [
         this.$t('musical_instruments.bagpipes'),
         this.$t('musical_instruments.drum'),
@@ -858,54 +818,6 @@ export default {
         this.$t('musical_instruments.pan_flute'),
         this.$t('musical_instruments.shawm'),
         this.$t('musical_instruments.viol'),
-      ],
-      availableSimpleMeleeWeapons: [
-        this.$t('weapons.club'),
-        this.$t('weapons.dagger'),
-        this.$t('weapons.greatclub'),
-        this.$t('weapons.handaxe'),
-        this.$t('weapons.javelin'),
-        this.$t('weapons.light_hammer'),
-        this.$t('weapons.mace'),
-        this.$t('weapons.quarterstaff'),
-        this.$t('weapons.sickle'),
-        this.$t('weapons.spear'),
-      ],
-      availableSimpleWeapons: [
-        this.$t('weapons.club'),
-        this.$t('weapons.dagger'),
-        this.$t('weapons.dart'),
-        this.$t('weapons.greatclub'),
-        this.$t('weapons.handaxe'),
-        this.$t('weapons.javelin'),
-        this.$t('weapons.light_crossbow'),
-        this.$t('weapons.light_hammer'),
-        this.$t('weapons.mace'),
-        this.$t('weapons.quarterstaff'),
-        this.$t('weapons.shortbow'),
-        this.$t('weapons.sickle'),
-        this.$t('weapons.sling'),
-        this.$t('weapons.spear'),
-      ],
-      availableSkills: [
-        this.$t('skills.acrobatics'),
-        this.$t('skills.animal_handling'),
-        this.$t('skills.arcana'),
-        this.$t('skills.athletics'),
-        this.$t('skills.deception'),
-        this.$t('skills.history'),
-        this.$t('skills.insight'),
-        this.$t('skills.intimidation'),
-        this.$t('skills.investigation'),
-        this.$t('skills.medicine'),
-        this.$t('skills.nature'),
-        this.$t('skills.perception'),
-        this.$t('skills.performance'),
-        this.$t('skills.persuasion'),
-        this.$t('skills.religion'),
-        this.$t('skills.sleight_of_hand'),
-        this.$t('skills.stealth'),
-        this.$t('skills.survival'),
       ],
       enemyLanguagesSpoken: {
         aberrations: [this.$t('languages.deep_speech'), this.$t('languages.undercommon')],
@@ -1049,7 +961,7 @@ export default {
       if (this.bonuses?.enemyLanguages) {
         if (this.bonuses?.enemyLanguages?.choices?.[0] === 'all') {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-          this.bonuses.enemyLanguages.choices = this.availableLanguages;
+          this.bonuses.enemyLanguages.choices = languagesJSON.map((lang) => lang.name);
         }
         choices = this.bonuses.enemyLanguages;
       }
@@ -1135,7 +1047,7 @@ export default {
       if (this.bonuses?.skills) {
         if (this.bonuses?.skills?.choices?.[0] === 'all') {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-          this.bonuses.skills.choices = this.availableSkills;
+          this.bonuses.skills.choices = skillsJSON.map((skill) => skill.name);
         }
         choices = this.bonuses.skills;
       }
@@ -1167,7 +1079,8 @@ export default {
       let choices = [];
       if (this.bonuses?.tools?.choices?.length > 0) {
         this.bonuses?.tools?.choices?.forEach((choice) => {
-          if (choice === 'musical_instruments') choices.push(this.availableMusicalInstruments);
+          if (choice === 'musical_instruments')
+            choices.push(musicalInstrumentsJSON.map((instrument) => instrument.name));
           else choices.push(choice);
         });
         // eslint-disable-next-line vue/no-side-effects-in-computed-properties
@@ -1344,12 +1257,32 @@ export default {
       }
     },
     getAvailableItems(itemList, choiceGroups) {
+      console.log('here', itemList, choiceGroups);
       const itemLists = {
         all_armors: this.availableArmors,
-        martial_weapons: this.availableMartialWeapons,
-        musical_instruments: this.availableMusicalInstruments,
-        simple_melee_weapons: this.availableSimpleMeleeWeapons,
-        simple_weapons: this.availableSimpleWeapons,
+        martial_weapons: weaponsJSON
+          .filter(
+            (weapon) =>
+              weapon.weaponType === this.$t('weapons.types.martial_melee') ||
+              weapon.weaponType === this.$t('weapons.types.martial_ranged'),
+          )
+          .filter((weapon) => ![].concat.apply([], choiceGroups).includes(weapon.name))
+          .map((weapon) => weapon.name),
+        musical_instruments: musicalInstrumentsJSON
+          .filter((instrument) => ![].concat.apply([], choiceGroups).includes(instrument.name))
+          .map((instrument) => instrument.name),
+        simple_melee_weapons: weaponsJSON
+          .filter((weapon) => weapon.weaponType === this.$t('weapons.types.simple_melee'))
+          .filter((weapon) => ![].concat.apply([], choiceGroups).includes(weapon.name))
+          .map((weapon) => weapon.name),
+        simple_weapons: weaponsJSON
+          .filter(
+            (weapon) =>
+              weapon.weaponType === this.$t('weapons.types.simple_melee') ||
+              weapon.weaponType === this.$t('weapons.types.simple_ranged'),
+          )
+          .filter((weapon) => ![].concat.apply([], choiceGroups).includes(weapon.name))
+          .map((weapon) => weapon.name),
       };
 
       // Filter the item choices so there are no duplicates from other choices arrays
