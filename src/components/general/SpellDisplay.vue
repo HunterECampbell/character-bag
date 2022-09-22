@@ -13,7 +13,12 @@
         {{ $t('spell_library.tooltips.learned_spell') }}
       </div>
 
-      <mdicon v-if="spell.damage" class="attack-icon spell-icon" name="sword-cross" />
+      <mdicon
+        v-if="spell.damage"
+        class="attack-icon spell-icon"
+        :class="{ 'attack-icon-next-to-heal-icon': spell.damage && spell.healing }"
+        name="sword-cross"
+      />
       <div v-show="spell.damage" class="tooltip">
         {{ $t('spell_library.tooltips.attack_spell') }}
       </div>
@@ -68,37 +73,50 @@ export default {
     .tooltip {
       position: absolute;
       width: 100px;
-      top: 25px;
+      margin-top: 32px;
+      margin-right: 1px;
     }
     .learned-tooltip {
       right: 18px;
+      margin-left: 2px;
     }
-    .learned-icon:hover ~ .tooltip {
-      visibility: visible;
-      animation: fade-in 0.3s;
-      animation-fill-mode: forwards;
+    .learned-icon {
+      &:hover + .tooltip {
+        visibility: visible;
+        animation: fade-in 0.3s;
+        animation-fill-mode: forwards;
+      }
+      &:not(:hover) + .tooltip {
+        animation: fade-out 0.3s;
+        animation-fill-mode: forwards;
+      }
     }
-    .learned-icon:not(:hover) ~ .tooltip {
-      animation: fade-out 0.3s;
-      animation-fill-mode: forwards;
+    .attack-icon {
+      &:hover + .tooltip {
+        visibility: visible;
+        animation: fade-in 0.3s;
+        animation-fill-mode: forwards;
+      }
+      &:not(:hover) + .tooltip {
+        animation: fade-out 0.3s;
+        animation-fill-mode: forwards;
+      }
     }
-    .attack-icon:hover ~ .tooltip {
-      visibility: visible;
-      animation: fade-in 0.3s;
-      animation-fill-mode: forwards;
+    .attack-icon-next-to-heal-icon + .tooltip {
+      margin-right: 29px;
     }
-    .attack-icon:not(:hover) ~ .tooltip {
-      animation: fade-out 0.3s;
-      animation-fill-mode: forwards;
-    }
-    .heal-icon:hover ~ .tooltip {
-      visibility: visible;
-      animation: fade-in 0.3s;
-      animation-fill-mode: forwards;
-    }
-    .heal-icon:not(:hover) ~ .tooltip {
-      animation: fade-out 0.3s;
-      animation-fill-mode: forwards;
+    .heal-icon {
+      padding-left: 4px;
+
+      &:hover + .tooltip {
+        visibility: visible;
+        animation: fade-in 0.3s;
+        animation-fill-mode: forwards;
+      }
+      &:not(:hover) + .tooltip {
+        animation: fade-out 0.3s;
+        animation-fill-mode: forwards;
+      }
     }
 
     .learned-icon {

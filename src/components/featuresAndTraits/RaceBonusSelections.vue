@@ -681,7 +681,6 @@ export default {
       );
     },
     decreaseSkillValue(skill) {
-      console.log('dec', this.skills, this.skills.selected[skill]);
       if (!this.skills.selected[skill]) this.skills.selected[skill] = 0;
       this.skills.selected[skill]--;
       this.skillUpdateCount--;

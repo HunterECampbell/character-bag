@@ -1,8 +1,19 @@
 <template>
-  <div
-    id="character-bag-page"
-    class="view"
-  >
+  <div id="character-bag-page" class="view">
+    <WeaponDisplay
+      proficient
+      name="Light Crossbow"
+      damage="1d6"
+      damageType="Bludgeoning"
+      :properties="['2 Handed', 'Ammunition', 'Heavy']"
+    />
+    <WeaponDisplay
+      equipped
+      name="Morningstar"
+      damage="1d6"
+      damageType="Bludgeoning"
+      :properties="['2 Handed', 'Ammunition']"
+    />
     <CharacterBagHeader />
 
     <CharacterBagEmpty v-if="characters.length === 0" />
@@ -15,6 +26,7 @@ import { mapGetters } from 'vuex';
 import CharacterBagHeader from '@/components/characterBag/CharacterBagHeader.vue';
 import CharacterBagEmpty from '@/components/characterBag/CharacterBagEmpty.vue';
 import CharacterBagTileView from '@/components/characterBag/CharacterBagTileView.vue';
+import WeaponDisplay from '../components/general/WeaponDisplay.vue';
 
 export default {
   name: 'CharacterBag',
@@ -22,6 +34,7 @@ export default {
     CharacterBagHeader,
     CharacterBagEmpty,
     CharacterBagTileView,
+    WeaponDisplay,
   },
   computed: {
     ...mapGetters('characters', ['characters']),

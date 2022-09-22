@@ -296,23 +296,26 @@ export default {
           .proficient-icon-area {
             position: absolute;
             width: 100%;
-            text-align: right;
+            text-align: left;
             top: -8px;
-            right: -8px;
-            cursor: pointer;
+            left: -8px;
 
             .tooltip {
               width: 100px;
-              margin-left: 120px;
+              margin-left: 2px;
             }
-            .proficient-icon:hover ~ .tooltip {
-              visibility: visible;
-              animation: fade-in 0.3s;
-              animation-fill-mode: forwards;
-            }
-            .proficient-icon:not(:hover) ~ .tooltip {
-              animation: fade-out 0.3s;
-              animation-fill-mode: forwards;
+            .proficient-icon {
+              cursor: pointer;
+
+              &:hover + .tooltip {
+                visibility: visible;
+                animation: fade-in 0.3s;
+                animation-fill-mode: forwards;
+              }
+              &:not(:hover) + .tooltip {
+                animation: fade-out 0.3s;
+                animation-fill-mode: forwards;
+              }
             }
           }
         }
@@ -343,12 +346,12 @@ export default {
             margin-left: 0;
             margin-bottom: -32px;
           }
-          .ability-modifier-text:hover ~ .tooltip {
+          .ability-modifier-text:hover + .tooltip {
             visibility: visible;
             animation: fade-in 0.3s;
             animation-fill-mode: forwards;
           }
-          .ability-modifier-text:not(:hover) ~ .tooltip {
+          .ability-modifier-text:not(:hover) + .tooltip {
             animation: fade-out 0.3s;
             animation-fill-mode: forwards;
           }

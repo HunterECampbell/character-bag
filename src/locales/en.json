@@ -2508,6 +2508,7 @@
     "enemy_languages": "Favored Enemy Languages to Learn",
     "equipment_item": "Equipment Item",
     "equipment_items": "Equipment Items",
+    "equipped": "Equipped",
     "exhaustion_level": "Exhaustion Level",
     "expertise": "Expertise",
     "expertises": "Expertises",
@@ -2546,6 +2547,7 @@
     "modifier": "Modifier",
     "na": "N/A",
     "no": "No",
+    "none": "None",
     "or": "or",
     "per_level": "per level",
     "proficient": "Proficient",
@@ -7528,6 +7530,7 @@
     "whip": "Whip",
     "whips": "Whips",
     "properties": {
+      "title": "Properties",
       "2_handed": "2 Handed",
       "ammunition": "Ammunition",
       "finesse": "Finesse",
