@@ -3,12 +3,12 @@
     <div class="icons-area">
       <div class="left-icon-area">
         <mdicon v-if="proficient" class="proficient-icon" name="star" />
-        <div class="tooltip">
+        <div v-if="proficient" class="tooltip">
           {{ $t('general_labels.proficient') }}
         </div>
 
         <mdicon v-if="equipped" class="equipped-icon" name="check-bold" />
-        <div class="tooltip">
+        <div v-if="equipped" class="tooltip">
           {{ $t('general_labels.equipped') }}
         </div>
       </div>
@@ -18,7 +18,7 @@
           v-if="weaponData.weaponType === $t('weapons.types.simple_melee')"
           class="simple-melee-icon custom-weapon-icon"
         />
-        <div class="tooltip">
+        <div v-if="weaponData.weaponType === $t('weapons.types.simple_melee')" class="tooltip">
           {{ $t('weapons.types.simple_melee') }}
         </div>
 
@@ -26,7 +26,7 @@
           v-if="weaponData.weaponType === $t('weapons.types.martial_melee')"
           class="martial-melee-icon custom-weapon-icon"
         />
-        <div class="tooltip">
+        <div v-if="weaponData.weaponType === $t('weapons.types.martial_melee')" class="tooltip">
           {{ $t('weapons.types.martial_melee') }}
         </div>
 
@@ -34,7 +34,7 @@
           v-if="weaponData.weaponType === $t('weapons.types.simple_ranged')"
           class="simple-ranged-icon custom-weapon-icon"
         />
-        <div class="tooltip">
+        <div v-if="weaponData.weaponType === $t('weapons.types.simple_ranged')" class="tooltip">
           {{ $t('weapons.types.simple_ranged') }}
         </div>
 
@@ -42,7 +42,7 @@
           v-if="weaponData.weaponType === $t('weapons.types.martial_ranged')"
           class="martial-ranged-icon custom-weapon-icon"
         />
-        <div class="tooltip">
+        <div v-if="weaponData.weaponType === $t('weapons.types.martial_ranged')" class="tooltip">
           {{ $t('weapons.types.martial_ranged') }}
         </div>
       </div>
@@ -111,6 +111,7 @@ export default {
   height: 275px !important;
   width: 175px !important;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   position: relative;
@@ -295,6 +296,8 @@ export default {
 
       .properties-item {
         font-size: 18px;
+        text-align: left;
+        color: var(--primary-text-color);
       }
     }
   }

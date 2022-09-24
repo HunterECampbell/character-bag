@@ -1,3 +1,4 @@
+<!-- eslint-disable vue/no-use-v-if-with-v-for -->
 <template>
   <div class="bonus-selections">
     <div v-if="racialData.id === 'custom'" class="input-area">
@@ -195,6 +196,7 @@
       <div class="bonus-item-area">
         <button
           v-for="(proficiency, index) in proficiencies.choices"
+          v-if="!proficiency.bonusType"
           :id="`proficiency-bonus-${index}`"
           :key="`proficiency-bonus-${index}`"
           class="bonus-item card"
@@ -212,6 +214,34 @@
           @click="updateProficiencySelections(proficiency)"
         >
           <GeneralDisplay :label="proficiency" hasWrapper small />
+        </button>
+      </div>
+      <div class="bonus-item-area weapon-bonus-item-area">
+        <button
+          v-for="(proficiency, index) in proficiencies.choices"
+          v-if="proficiency.bonusType === 'weapon'"
+          :id="`proficiency-bonus-${index}`"
+          :key="`proficiency-bonus-${index}`"
+          class="bonus-item card"
+          :class="{
+            selected: bonuses.proficiencies.selected.includes(proficiency),
+            'weapon-proficiency': proficiency.bonusType === 'weapon',
+          }"
+          :title="`${proficiency.name} ${$t(
+            'character_creation.races.modal.buttons.titles.proficiency_bonus',
+          )}`"
+          :disabled="
+            racialData.id !== 'custom' &&
+            !bonuses.proficiencies.selected.includes(proficiency) &&
+            bonuses.proficiencies.amount === 0
+          "
+          @click="updateProficiencySelections(proficiency)"
+        >
+          <WeaponDisplay
+            :weaponData="proficiency"
+            :proficient="bonuses.proficiencies.selected.includes(proficiency)"
+            hasWrapper
+          />
         </button>
       </div>
     </div>
@@ -381,6 +411,7 @@
 import GeneralDisplay from '@/components/general/GeneralDisplay.vue';
 import LanguageDisplay from '@/components/general/LanguageDisplay.vue';
 import SkillUpdater from '@/components/general/SkillUpdater.vue';
+import WeaponDisplay from '@/components/general/WeaponDisplay.vue';
 
 import armorTypesJSON from '@/dataJSON/armorTypesJSON.js';
 import artisanToolsJSON from '@/dataJSON/artisanToolsJSON.js';
@@ -400,6 +431,7 @@ export default {
     GeneralDisplay,
     LanguageDisplay,
     SkillUpdater,
+    WeaponDisplay,
   },
   props: {
     racialData: {
@@ -483,7 +515,10 @@ export default {
             ? skillsJSON
                 .map((skill) => skill.name)
                 .concat(
-                  weaponsJSON.map((weapons) => weapons.name),
+                  weaponsJSON.map((weapon) => {
+                    weapon.bonusType = 'weapon';
+                    return weapon;
+                  }),
                   armorTypesJSON.map((armor) => armor.name),
                   artisanToolsJSON.map((tool) => tool.name),
                   gamingSetsJSON.map((set) => set.name),
@@ -495,7 +530,10 @@ export default {
             : skillsJSON
                 .map((skill) => skill.name)
                 .concat(
-                  weaponsJSON.map((weapons) => weapons.name),
+                  weaponsJSON.map((weapon) => {
+                    weapon.bonusType = 'weapon';
+                    return weapon;
+                  }),
                   armorTypesJSON.map((armor) => armor.name),
                   artisanToolsJSON.map((tool) => tool.name),
                   gamingSetsJSON.map((set) => set.name),
@@ -508,14 +546,22 @@ export default {
             ? skillsJSON
                 .map((skill) => skill.name)
                 .concat(
-                  weaponsJSON.map((weapons) => weapons.name),
+                  weaponsJSON.map((weapon) => {
+                    weapon.bonusType = 'weapon';
+                    return weapon;
+                  }),
                   artisanToolsJSON.map((tool) => tool.name),
                 )
                 .filter(
                   (proficiency) =>
                     !this.racialData.racialTraits.proficiencies.includes(proficiency),
                 )
-            : armorTypesJSON.concat(weaponsJSON.map((weapons) => weapons.name));
+            : armorTypesJSON.concat(
+                weaponsJSON.map((weapon) => {
+                  weapon.bonusType = 'weapon';
+                  return weapon;
+                }),
+              );
         }
         choices = this.bonuses.proficiencies;
       }
@@ -833,8 +879,6 @@ export default {
   padding-bottom: 24px;
 
   .bonus-item {
-    height: 165px;
-    width: 165px;
     margin: 8px;
     display: flex;
     justify-content: center;
@@ -856,6 +900,9 @@ export default {
       background: var(--primary-color-lighter);
       border: solid 4px var(--secondary-text-color);
     }
+  }
+  .weapon-proficiency {
+    order: 1;
   }
 
   .selected {
@@ -880,6 +927,18 @@ export default {
     background: $disabled;
     color: var(--secondary-text-color);
     box-shadow: none !important;
+  }
+}
+.weapon-bonus-item-area {
+  order: 1;
+  margin-top: -24px;
+
+  ::v-deep .card {
+    padding: 0;
+  }
+
+  .bonus-item {
+    padding: 2px 8px;
   }
 }
 
