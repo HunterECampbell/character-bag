@@ -12,20 +12,55 @@
           {{ $t('general_labels.equipped') }}
         </div>
       </div>
+
+      <div class="right-icon-area">
+        <SimpleMeleeIcon
+          v-if="weaponData.weaponType === $t('weapons.types.simple_melee')"
+          class="simple-melee-icon custom-weapon-icon"
+        />
+        <div class="tooltip">
+          {{ $t('weapons.types.simple_melee') }}
+        </div>
+
+        <MartialMeleeIcon
+          v-if="weaponData.weaponType === $t('weapons.types.martial_melee')"
+          class="martial-melee-icon custom-weapon-icon"
+        />
+        <div class="tooltip">
+          {{ $t('weapons.types.martial_melee') }}
+        </div>
+
+        <SimpleRangedIcon
+          v-if="weaponData.weaponType === $t('weapons.types.simple_ranged')"
+          class="simple-ranged-icon custom-weapon-icon"
+        />
+        <div class="tooltip">
+          {{ $t('weapons.types.simple_ranged') }}
+        </div>
+
+        <MartialRangedIcon
+          v-if="weaponData.weaponType === $t('weapons.types.martial_ranged')"
+          class="martial-ranged-icon custom-weapon-icon"
+        />
+        <div class="tooltip">
+          {{ $t('weapons.types.martial_ranged') }}
+        </div>
+      </div>
     </div>
 
     <div class="main-details-area">
-      <h1 class="weapon-name">{{ name }}</h1>
-      <h2 class="weapon-damage">{{ damage }} {{ damageType }}</h2>
+      <h1 class="weapon-name">{{ weaponData.name }}</h1>
+      <h2 class="weapon-damage">{{ weaponData.damage }}</h2>
+      <p class="weapon-damage-type">({{ weaponData.damageType }})</p>
     </div>
 
     <div class="properties-area">
       <p class="properties-title">{{ $t('weapons.properties.title') }}:</p>
       <ul class="properties-list">
-        <li v-if="properties.length === 0" class="properties-item">
+        <li v-if="weaponData.properties.length === 0" class="properties-item">
           {{ $t('general_labels.none') }}
         </li>
-        <li v-for="(item, key) in properties" v-else :key="key" class="properties-item">
+        <li v-for="(item, key) in weaponData.properties" v-else :key="key" class="properties-item">
           {{ item }}
         </li>
       </ul>
@@ -34,17 +69,20 @@
 </template>
 
 <script>
+import MartialMeleeIcon from '@/assets/icons/WeaponIcons/MartialMeleeIcon.vue';
+import MartialRangedIcon from '@/assets/icons/WeaponIcons/MartialRangedIcon.vue';
+import SimpleMeleeIcon from '@/assets/icons/WeaponIcons/SimpleMeleeIcon.vue';
+import SimpleRangedIcon from '@/assets/icons/WeaponIcons/SimpleRangedIcon.vue';
+
 export default {
   name: 'WeaponDisplay',
+  components: {
+    MartialMeleeIcon,
+    MartialRangedIcon,
+    SimpleMeleeIcon,
+    SimpleRangedIcon,
+  },
   props: {
-    damage: {
-      type: String,
-      required: true,
-    },
-    damageType: {
-      type: String,
-      required: true,
-    },
     equipped: {
       type: Boolean,
       required: false,
@@ -55,19 +93,14 @@ export default {
       required: false,
       default: false,
     },
-    name: {
-      type: String,
-      required: true,
-    },
     proficient: {
       type: Boolean,
       required: false,
       default: false,
     },
-    properties: {
-      type: Array,
-      required: false,
-      default: () => [],
+    weaponData: {
+      type: Object,
+      required: true,
     },
   },
 };
@@ -133,16 +166,115 @@ export default {
         }
       }
     }
+
+    .right-icon-area {
+      margin-right: 10px;
+      display: flex;
+      position: absolute;
+      right: 0;
+      top: 4px;
+
+      .tooltip {
+        width: 175px;
+        position: absolute;
+        margin-top: 28px;
+        right: 1px;
+      }
+
+      .custom-weapon-icon {
+        cursor: pointer;
+        height: 24px;
+
+        ::v-deep path {
+          fill: var(--primary-text-color);
+        }
+      }
+
+      .simple-melee-icon {
+        cursor: pointer;
+
+        &:hover + .tooltip {
+          visibility: visible;
+          animation: fade-in 0.3s;
+          animation-fill-mode: forwards;
+        }
+        &:not(:hover) + .tooltip {
+          animation: fade-out 0.3s;
+          animation-fill-mode: forwards;
+        }
+      }
+      .simple-ranged-icon {
+        cursor: pointer;
+
+        &:hover + .tooltip {
+          visibility: visible;
+          animation: fade-in 0.3s;
+          animation-fill-mode: forwards;
+        }
+        &:not(:hover) + .tooltip {
+          animation: fade-out 0.3s;
+          animation-fill-mode: forwards;
+        }
+      }
+      .martial-melee-icon {
+        cursor: pointer;
+
+        &:hover + .tooltip {
+          visibility: visible;
+          animation: fade-in 0.3s;
+          animation-fill-mode: forwards;
+        }
+        &:not(:hover) + .tooltip {
+          animation: fade-out 0.3s;
+          animation-fill-mode: forwards;
+        }
+      }
+      .martial-ranged-icon {
+        cursor: pointer;
+
+        &:hover + .tooltip {
+          visibility: visible;
+          animation: fade-in 0.3s;
+          animation-fill-mode: forwards;
+        }
+        &:not(:hover) + .tooltip {
+          animation: fade-out 0.3s;
+          animation-fill-mode: forwards;
+        }
+      }
+      .martial-melee-icon {
+        cursor: pointer;
+
+        &:hover + .tooltip {
+          visibility: visible;
+          animation: fade-in 0.3s;
+          animation-fill-mode: forwards;
+        }
+        &:not(:hover) + .tooltip {
+          animation: fade-out 0.3s;
+          animation-fill-mode: forwards;
+        }
+      }
+    }
   }
 
   .main-details-area {
     margin-top: 24px;
 
     .weapon-name,
-    .weapon-damage {
+    .weapon-damage,
+    .weapon-damage-type {
       text-align: center;
       color: var(--primary-text-color);
       margin: 0;
+    }
+
+    .weapon-name {
+      font-size: 28px;
+    }
+
+    .weapon-damage {
+      font-size: 36px;
     }
   }
 

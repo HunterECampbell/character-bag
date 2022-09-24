@@ -7449,10 +7449,10 @@
 
   "weapons": {
     "types": {
-      "simple_melee": "Simple Melee",
-      "simple_ranged": "Simple Ranged",
-      "martial_melee": "Martial Melee",
-      "martial_ranged": "Martial Ranged"
+      "simple_melee": "Simple Melee Weapon",
+      "simple_ranged": "Simple Ranged Weapon",
+      "martial_melee": "Martial Melee Weapon",
+      "martial_ranged": "Martial Ranged Weapon"
     },
     "battleaxe": "Battleaxe",
     "battleaxes": "Battleaxes",
