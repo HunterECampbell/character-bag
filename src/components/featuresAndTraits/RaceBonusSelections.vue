@@ -219,13 +219,13 @@
       <div class="bonus-item-area weapon-bonus-item-area">
         <button
           v-for="(proficiency, index) in proficiencies.choices"
-          v-if="proficiency.bonusType === 'weapon'"
+          v-if="proficiency.bonusType === CONSTS.WEAPON"
           :id="`proficiency-bonus-${index}`"
           :key="`proficiency-bonus-${index}`"
           class="bonus-item card"
           :class="{
             selected: bonuses.proficiencies.selected.includes(proficiency),
-            'weapon-proficiency': proficiency.bonusType === 'weapon',
+            'weapon-proficiency': proficiency.bonusType === CONSTS.WEAPON,
           }"
           :title="`${proficiency.name} ${$t(
             'character_creation.races.modal.buttons.titles.proficiency_bonus',
@@ -441,6 +441,9 @@ export default {
   },
   data() {
     return {
+      CONSTS: {
+        WEAPON: 'weapon',
+      },
       skillUpdateCount: 0,
       statUpdateCount: 0,
       updateSkills: false,
@@ -516,7 +519,7 @@ export default {
                 .map((skill) => skill.name)
                 .concat(
                   weaponsJSON.map((weapon) => {
-                    weapon.bonusType = 'weapon';
+                    weapon.bonusType = this.CONSTS.WEAPON;
                     return weapon;
                   }),
                   armorTypesJSON.map((armor) => armor.name),
@@ -531,7 +534,7 @@ export default {
                 .map((skill) => skill.name)
                 .concat(
                   weaponsJSON.map((weapon) => {
-                    weapon.bonusType = 'weapon';
+                    weapon.bonusType = this.CONSTS.WEAPON;
                     return weapon;
                   }),
                   armorTypesJSON.map((armor) => armor.name),
@@ -547,7 +550,7 @@ export default {
                 .map((skill) => skill.name)
                 .concat(
                   weaponsJSON.map((weapon) => {
-                    weapon.bonusType = 'weapon';
+                    weapon.bonusType = this.CONSTS.WEAPON;
                     return weapon;
                   }),
                   artisanToolsJSON.map((tool) => tool.name),
@@ -558,7 +561,7 @@ export default {
                 )
             : armorTypesJSON.concat(
                 weaponsJSON.map((weapon) => {
-                  weapon.bonusType = 'weapon';
+                  weapon.bonusType = this.CONSTS.WEAPON;
                   return weapon;
                 }),
               );
@@ -901,9 +904,6 @@ export default {
       border: solid 4px var(--secondary-text-color);
     }
   }
-  .weapon-proficiency {
-    order: 1;
-  }
 
   .selected {
     border: solid 4px var(--secondary-text-color);
@@ -932,14 +932,6 @@ export default {
 .weapon-bonus-item-area {
   order: 1;
   margin-top: -24px;
-
-  ::v-deep .card {
-    padding: 0;
-  }
-
-  .bonus-item {
-    padding: 2px 8px;
-  }
 }
 
 .artisan-tools ::v-deep .small-general-label {

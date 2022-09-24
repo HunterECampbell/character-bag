@@ -587,6 +587,7 @@
               class="bonus-item card"
               :class="{
                 selected: choice.selected.includes(item),
+                'weapon-item': item.itemType && item.itemType === CONSTS.WEAPON,
                 'pack-item': checkIsAPack(itemGroup),
               }"
               :title="`${item.pack ? $t(`packs.${item.pack}.title`) : item} ${$t(
@@ -595,7 +596,12 @@
               :disabled="!choice.selected.includes(item) && choice.amount === 0"
               @click="updateEquipmentSelections(item, equipment.choices.indexOf(choice))"
             >
-              <PackDisplay v-if="checkIsAPack(itemGroup)" :pack="item.pack" hasWrapper />
+              <WeaponDisplay
+                v-if="item.itemType && item.itemType === CONSTS.WEAPON"
+                :weaponData="item"
+                hasWrapper
+              />
+              <PackDisplay v-else-if="checkIsAPack(itemGroup)" :pack="item.pack" hasWrapper />
               <p v-else class="bonus-item-label">
                 {{ item }}
               </p>
@@ -660,6 +666,7 @@ import LanguageDisplay from '@/components/general/LanguageDisplay.vue';
 import PackDisplay from '@/components/general/PackDisplay.vue';
 import SpellData from '@/components/spellLibrary/SpellData.vue';
 import SpellDisplay from '@/components/general/SpellDisplay.vue';
+import WeaponDisplay from '@/components/general/WeaponDisplay.vue';
 
 import armorsJSON from '@/dataJSON/armorsJSON.js';
 import cantripsJSON from '@/dataJSON/spellsJSON/cantripsJSON.js';
@@ -678,6 +685,7 @@ export default {
     PackDisplay,
     SpellData,
     SpellDisplay,
+    WeaponDisplay,
   },
   mixins: [clickaway],
   props: {
@@ -760,6 +768,9 @@ export default {
           this.$t('character_creation.classes.druid.lands.swamp.insect_plague'),
           this.$t('character_creation.classes.druid.lands.swamp.scrying'),
         ],
+      },
+      CONSTS: {
+        WEAPON: 'weapon',
       },
       showSpellData: false,
     };
@@ -1114,14 +1125,20 @@ export default {
               weapon.weaponType === this.$t('weapons.types.martial_ranged'),
           )
           .filter((weapon) => ![].concat.apply([], choiceGroups).includes(weapon.name))
-          .map((weapon) => weapon.name),
+          .map((weapon) => {
+            weapon.itemType = this.CONSTS.WEAPON;
+            return weapon;
+          }),
         musical_instruments: musicalInstrumentsJSON
           .filter((instrument) => ![].concat.apply([], choiceGroups).includes(instrument.name))
           .map((instrument) => instrument.name),
         simple_melee_weapons: weaponsJSON
           .filter((weapon) => weapon.weaponType === this.$t('weapons.types.simple_melee'))
           .filter((weapon) => ![].concat.apply([], choiceGroups).includes(weapon.name))
-          .map((weapon) => weapon.name),
+          .map((weapon) => {
+            weapon.itemType = this.CONSTS.WEAPON;
+            return weapon;
+          }),
         simple_weapons: weaponsJSON
           .filter(
             (weapon) =>
@@ -1129,7 +1146,10 @@ export default {
               weapon.weaponType === this.$t('weapons.types.simple_ranged'),
           )
           .filter((weapon) => ![].concat.apply([], choiceGroups).includes(weapon.name))
-          .map((weapon) => weapon.name),
+          .map((weapon) => {
+            weapon.itemType = this.CONSTS.WEAPON;
+            return weapon;
+          }),
       };
 
       // Filter the item choices so there are no duplicates from other choices arrays
@@ -1150,11 +1170,12 @@ export default {
       } else {
         if (itemLists[itemList]) {
           choiceGroups.forEach((group) => {
-            if (!isEqual(itemList, group)) {
-              group.forEach((item) => {
-                if (itemLists?.[itemList]?.includes(item)) itemLists[itemList].splice(item, 1);
-              });
-            }
+            group.forEach((item) => {
+              for (let listItem = 0; listItem < itemLists?.[itemList].length; listItem++) {
+                if (isEqual(itemLists[itemList][listItem], item))
+                  itemLists[itemList].splice(listItem, 1);
+              }
+            });
           });
           fullItemList.push(itemLists[itemList]);
         }
@@ -1164,6 +1185,17 @@ export default {
       if (fullItemList.flat().length > 0) returnList = fullItemList.flat();
       else if (itemLists[itemList]) returnList = itemLists[itemList];
       else returnList = itemList;
+
+      for (let item = 0; item < returnList.length; item++) {
+        if (typeof returnList[item] === 'string') {
+          weaponsJSON.forEach((weapon) => {
+            if (returnList[item] === weapon.name) {
+              returnList[item] = weapon;
+              returnList[item].itemType = this.CONSTS.WEAPON;
+            }
+          });
+        }
+      }
 
       return returnList;
     },
@@ -1470,6 +1502,10 @@ export default {
   .spell-item {
     height: 175px !important;
     width: 175px !important;
+  }
+  .weapon-item {
+    height: auto;
+    width: auto;
   }
   .pack-item {
     height: 282px !important;

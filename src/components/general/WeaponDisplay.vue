@@ -268,6 +268,7 @@ export default {
       text-align: center;
       color: var(--primary-text-color);
       margin: 0;
+      font-size: 16px;
     }
 
     .weapon-name {
