@@ -599,6 +599,7 @@
               <WeaponDisplay
                 v-if="item.itemType && item.itemType === CONSTS.WEAPON"
                 :weaponData="item"
+                :proficient="isWeaponProficient(item)"
                 hasWrapper
               />
               <PackDisplay v-else-if="checkIsAPack(itemGroup)" :pack="item.pack" hasWrapper />
@@ -1198,6 +1199,36 @@ export default {
       }
 
       return returnList;
+    },
+    isWeaponProficient(weapon) {
+      let isProficient = false;
+
+      const weaponTypes = {
+        simple_weapons: [
+          this.$t('weapons.types.simple_melee'),
+          this.$t('weapons.types.simple_ranged'),
+        ],
+        simple_melee: [this.$t('weapons.types.simple_melee')],
+        simple_ranged: [this.$t('weapons.types.simple_ranged')],
+        martial_weapons: [
+          this.$t('weapons.types.martial_melee'),
+          this.$t('weapons.types.martial_ranged'),
+        ],
+        martial_melee: [this.$t('weapons.types.martial_melee')],
+        martial_ranged: [this.$t('weapons.types.martial_ranged')],
+      };
+
+      this.classData.classFeatures.weapons.forEach((weap) => {
+        if (weaponTypes[weap]) {
+          weaponTypes[weap].forEach((weaponType) => {
+            if (weapon.weaponType === weaponType) isProficient = true;
+          });
+        } else {
+          if (weapon.name === weap) isProficient = true;
+        }
+      });
+
+      return isProficient;
     },
     openModalWithSpellData(spell) {
       this.displayedSpellData = spell;
