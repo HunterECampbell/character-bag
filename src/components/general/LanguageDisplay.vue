@@ -51,7 +51,9 @@ export default {
   methods: {
     getLanguageData(language) {
       return languagesJSON.filter(
-        (lang) => lang.id === language.split(' ').join('_').toLowerCase(),
+        (lang) =>
+          lang.id === language.split("' ").join('_').toLowerCase() ||
+          lang.id === language.split(' ').join('_').toLowerCase(),
       )[0];
     },
   },

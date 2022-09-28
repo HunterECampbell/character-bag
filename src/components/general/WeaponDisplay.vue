@@ -108,14 +108,15 @@ export default {
 
 <style lang="scss" scoped>
 .weapon-display {
-  height: 275px !important;
+  height: 300px !important;
+  max-height: 300px !important;
   width: 175px !important;
+  max-width: 175px !important;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   position: relative;
-  margin: 0 auto; // !! Remove
 
   .icons-area {
     position: absolute;
@@ -260,7 +261,7 @@ export default {
   }
 
   .main-details-area {
-    margin-top: 24px;
+    margin-top: 40px;
 
     .weapon-name,
     .weapon-damage,
