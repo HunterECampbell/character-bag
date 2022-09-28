@@ -92,6 +92,6 @@ export default {
   }
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(white, 0.7);
+  background: rgba(white, 0.7) !important;
 }
 </style>

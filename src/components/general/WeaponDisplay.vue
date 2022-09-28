@@ -48,22 +48,34 @@
       </div>
     </div>
 
-    <div class="main-details-area">
-      <h1 class="weapon-name">{{ weaponData.name }}</h1>
-      <h2 class="weapon-damage">{{ weaponData.damage }}</h2>
-      <p class="weapon-damage-type">({{ weaponData.damageType }})</p>
-    </div>
+    <div class="scroll-area">
+      <div class="main-details-area">
+        <h1 class="weapon-name">{{ weaponData.name }}</h1>
+        <h2 class="weapon-damage">{{ weaponData.damage }}</h2>
+        <p class="weapon-damage-type">({{ weaponData.damageType }})</p>
+      </div>
 
-    <div class="properties-area">
-      <p class="properties-title">{{ $t('weapons.properties.title') }}:</p>
-      <ul class="properties-list">
-        <li v-if="weaponData.properties.length === 0" class="properties-item">
-          {{ $t('general_labels.none') }}
-        </li>
-        <li v-for="(item, key) in weaponData.properties" v-else :key="key" class="properties-item">
-          {{ item }}
-        </li>
-      </ul>
+      <div v-if="weaponData.range" class="range-area">
+        <p class="range-title">{{ $t('general_labels.range') }}</p>
+        <p class="range-value">{{ weaponData.range }}</p>
+      </div>
+
+      <div class="properties-area">
+        <p class="properties-title">{{ $t('weapons.properties.title') }}:</p>
+        <ul class="properties-list">
+          <li v-if="weaponData.properties.length === 0" class="properties-item">
+            {{ $t('general_labels.none') }}
+          </li>
+          <li
+            v-for="(item, key) in weaponData.properties"
+            v-else
+            :key="key"
+            class="properties-item"
+          >
+            {{ item }}
+          </li>
+        </ul>
+      </div>
     </div>
   </div>
 </template>
@@ -108,8 +120,8 @@ export default {
 
 <style lang="scss" scoped>
 .weapon-display {
-  height: 300px !important;
-  max-height: 300px !important;
+  height: 250px !important;
+  max-height: 250px !important;
   width: 175px !important;
   max-width: 175px !important;
   display: flex;
@@ -260,48 +272,72 @@ export default {
     }
   }
 
-  .main-details-area {
-    margin-top: 40px;
+  .scroll-area {
+    overflow: auto;
+    height: 80%;
+    margin-top: 30%;
+    padding: 0 8px;
 
-    .weapon-name,
-    .weapon-damage,
-    .weapon-damage-type {
-      text-align: center;
-      color: var(--primary-text-color);
-      margin: 0;
-      font-size: 16px;
-    }
+    .main-details-area {
+      margin-bottom: 16px;
 
-    .weapon-name {
-      font-size: 28px;
-    }
-
-    .weapon-damage {
-      font-size: 36px;
-    }
-  }
-
-  .properties-area {
-    width: 100%;
-    margin-top: 4px;
-
-    .properties-title {
-      font-size: 20px;
-      font-weight: bold;
-      text-align: left;
-      margin-bottom: 8px;
-    }
-
-    .properties-list {
-      padding: 0 24px;
-      margin: 0;
-
-      .properties-item {
-        font-size: 18px;
-        text-align: left;
+      .weapon-name,
+      .weapon-damage,
+      .weapon-damage-type {
+        text-align: center;
         color: var(--primary-text-color);
+        margin: 0;
+        font-size: 16px;
+      }
+
+      .weapon-name {
+        font-size: 28px;
+      }
+
+      .weapon-damage {
+        font-size: 36px;
       }
     }
+
+    .range-area {
+      margin-bottom: 16px;
+
+      .range-title {
+        font-size: 20px;
+        margin: 0;
+      }
+
+      .range-value {
+        font-size: 24px;
+        margin: 0;
+      }
+    }
+
+    .properties-area {
+      width: 160px;
+
+      .properties-title {
+        font-size: 20px;
+        font-weight: bold;
+        text-align: left;
+        margin-bottom: 8px;
+        margin-top: 0;
+      }
+
+      .properties-list {
+        padding: 0 24px;
+        margin: 0;
+
+        .properties-item {
+          font-size: 18px;
+          text-align: left;
+          color: var(--primary-text-color);
+        }
+      }
+    }
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(white, 0.7);
   }
 }
 
