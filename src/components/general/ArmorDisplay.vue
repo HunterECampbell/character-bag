@@ -1,6 +1,18 @@
 <template>
   <div class="armor-display" :class="{ 'no-wrapper card': !hasWrapper }">
-    <div class="icons-area"></div>
+    <div class="icons-area">
+      <div class="left-icon-area">
+        <mdicon v-if="proficient" class="proficient-icon" name="star" />
+        <div v-if="proficient" class="tooltip">
+          {{ $t('general_labels.proficient') }}
+        </div>
+
+        <mdicon v-if="equipped" class="equipped-icon" name="check-bold" />
+        <div v-if="equipped" class="tooltip">
+          {{ $t('general_labels.equipped') }}
+        </div>
+      </div>
+    </div>
 
     <div class="scroll-area">
       <div class="main-details-area">
@@ -102,20 +114,73 @@ export default {
 
 <style lang="scss" scoped>
 .armor-display {
-  height: 250px !important;
-  max-height: 250px !important;
+  height: 225px !important;
+  max-height: 225px !important;
+  min-height: 225px !important;
   width: 200px !important;
   max-width: 200px !important;
+  min-width: 200px !important;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
   position: relative;
 
+  .icons-area {
+    position: absolute;
+    width: 100%;
+    top: 8px;
+
+    .left-icon-area {
+      text-align: left;
+      margin-left: 8px;
+      display: flex;
+
+      .tooltip {
+        width: 100px;
+        position: absolute;
+        margin-top: 28px;
+        margin-left: 2px;
+      }
+      .proficient-icon {
+        cursor: pointer;
+        padding-right: 4px;
+
+        &:hover + .tooltip {
+          visibility: visible;
+          animation: fade-in 0.3s;
+          animation-fill-mode: forwards;
+        }
+        &:not(:hover) + .tooltip {
+          animation: fade-out 0.3s;
+          animation-fill-mode: forwards;
+        }
+
+        ~ .equipped-icon {
+          + .tooltip {
+            margin-left: 29px;
+          }
+        }
+      }
+      .equipped-icon {
+        cursor: pointer;
+
+        &:hover + .tooltip {
+          visibility: visible;
+          animation: fade-in 0.3s;
+          animation-fill-mode: forwards;
+        }
+        &:not(:hover) + .tooltip {
+          animation: fade-out 0.3s;
+          animation-fill-mode: forwards;
+        }
+      }
+    }
+  }
+
   .scroll-area {
     overflow: auto;
-    height: 80%;
-    margin-top: 30%;
+    margin-top: 10%;
     padding: 0 8px;
 
     .main-details-area {
@@ -146,6 +211,7 @@ export default {
     .strength-area {
       margin-bottom: 16px;
       text-align: center;
+      font-weight: bold;
 
       .strength-title {
         font-size: 20px;

@@ -122,8 +122,10 @@ export default {
 .weapon-display {
   height: 250px !important;
   max-height: 250px !important;
+  min-height: 250px !important;
   width: 175px !important;
   max-width: 175px !important;
+  min-width: 175px !important;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -274,7 +276,6 @@ export default {
 
   .scroll-area {
     overflow: auto;
-    height: 80%;
     margin-top: 30%;
     padding: 0 8px;
 

@@ -518,10 +518,20 @@ export default {
             ? skillsJSON
                 .map((skill) => skill.name)
                 .concat(
-                  weaponsJSON.map((weapon) => {
-                    weapon.bonusType = this.CONSTS.WEAPON;
-                    return weapon;
-                  }),
+                  weaponsJSON
+                    .filter(
+                      (weapon) =>
+                        weapon.id !== 'shortsword_right' &&
+                        weapon.id !== 'shortsword_left' &&
+                        weapon.id !== '2_handaxes' &&
+                        weapon.id !== 'light_crossbow_20_bolts' &&
+                        weapon.id !== '5_javelins' &&
+                        weapon.id !== 'shortbow_20_arrows',
+                    )
+                    .map((weapon) => {
+                      weapon.bonusType = this.CONSTS.WEAPON;
+                      return weapon;
+                    }),
                   armorTypesJSON.map((armor) => armor.name),
                   artisanToolsJSON.map((tool) => tool.name),
                   gamingSetsJSON.map((set) => set.name),
@@ -533,10 +543,20 @@ export default {
             : skillsJSON
                 .map((skill) => skill.name)
                 .concat(
-                  weaponsJSON.map((weapon) => {
-                    weapon.bonusType = this.CONSTS.WEAPON;
-                    return weapon;
-                  }),
+                  weaponsJSON
+                    .filter(
+                      (weapon) =>
+                        weapon.id !== 'shortsword_right' &&
+                        weapon.id !== 'shortsword_left' &&
+                        weapon.id !== '2_handaxes' &&
+                        weapon.id !== 'light_crossbow_20_bolts' &&
+                        weapon.id !== '5_javelins' &&
+                        weapon.id !== 'shortbow_20_arrows',
+                    )
+                    .map((weapon) => {
+                      weapon.bonusType = this.CONSTS.WEAPON;
+                      return weapon;
+                    }),
                   armorTypesJSON.map((armor) => armor.name),
                   artisanToolsJSON.map((tool) => tool.name),
                   gamingSetsJSON.map((set) => set.name),
@@ -549,10 +569,20 @@ export default {
             ? skillsJSON
                 .map((skill) => skill.name)
                 .concat(
-                  weaponsJSON.map((weapon) => {
-                    weapon.bonusType = this.CONSTS.WEAPON;
-                    return weapon;
-                  }),
+                  weaponsJSON
+                    .filter(
+                      (weapon) =>
+                        weapon.id !== 'shortsword_right' &&
+                        weapon.id !== 'shortsword_left' &&
+                        weapon.id !== '2_handaxes' &&
+                        weapon.id !== 'light_crossbow_20_bolts' &&
+                        weapon.id !== '5_javelins' &&
+                        weapon.id !== 'shortbow_20_arrows',
+                    )
+                    .map((weapon) => {
+                      weapon.bonusType = this.CONSTS.WEAPON;
+                      return weapon;
+                    }),
                   artisanToolsJSON.map((tool) => tool.name),
                 )
                 .filter(
@@ -560,10 +590,20 @@ export default {
                     !this.racialData.racialTraits.proficiencies.includes(proficiency),
                 )
             : armorTypesJSON.concat(
-                weaponsJSON.map((weapon) => {
-                  weapon.bonusType = this.CONSTS.WEAPON;
-                  return weapon;
-                }),
+                weaponsJSON
+                  .filter(
+                    (weapon) =>
+                      weapon.id !== 'shortsword_right' &&
+                      weapon.id !== 'shortsword_left' &&
+                      weapon.id !== '2_handaxes' &&
+                      weapon.id !== 'light_crossbow_20_bolts' &&
+                      weapon.id !== '5_javelins' &&
+                      weapon.id !== 'shortbow_20_arrows',
+                  )
+                  .map((weapon) => {
+                    weapon.bonusType = this.CONSTS.WEAPON;
+                    return weapon;
+                  }),
               );
         }
         choices = this.bonuses.proficiencies;
@@ -932,6 +972,10 @@ export default {
 .weapon-bonus-item-area {
   order: 1;
   margin-top: -24px;
+
+  .weapon-proficiency {
+    padding-top: 0;
+  }
 }
 
 .artisan-tools ::v-deep .small-general-label {

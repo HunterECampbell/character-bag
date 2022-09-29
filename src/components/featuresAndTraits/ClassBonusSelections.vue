@@ -1546,6 +1546,7 @@ export default {
   .weapon-item {
     height: auto;
     width: auto;
+    padding-top: 0;
   }
   .pack-item {
     height: 282px !important;
