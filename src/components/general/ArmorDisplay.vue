@@ -12,6 +12,17 @@
           {{ $t('general_labels.equipped') }}
         </div>
       </div>
+
+      <div class="right-icon-area">
+        <mdicon
+          v-if="armorDetails.stealthDisadvantage"
+          class="stealth-disadvantage-icon"
+          name="earHearing"
+        />
+        <div v-if="armorDetails.stealthDisadvantage" class="tooltip">
+          {{ $t('skills.stealth') }} {{ $t('general_labels.disadvantage') }}
+        </div>
+      </div>
     </div>
 
     <div class="scroll-area">
@@ -176,11 +187,51 @@ export default {
         }
       }
     }
+
+    .right-icon-area {
+      margin-right: 10px;
+      display: flex;
+      position: absolute;
+      right: 0;
+      top: 4px;
+
+      .tooltip {
+        width: 175px;
+        position: absolute;
+        margin-top: 28px;
+        right: 1px;
+      }
+
+      // .custom-armor-icon {
+      //   cursor: pointer;
+      //   height: 24px;
+
+      //   ::v-deep path {
+      //     fill: var(--primary-text-color);
+      //   }
+      // }
+
+      .stealth-disadvantage-icon {
+        cursor: pointer;
+        -webkit-transform: scaleX(-1);
+        transform: scaleX(-1);
+
+        &:hover + .tooltip {
+          visibility: visible;
+          animation: fade-in 0.3s;
+          animation-fill-mode: forwards;
+        }
+        &:not(:hover) + .tooltip {
+          animation: fade-out 0.3s;
+          animation-fill-mode: forwards;
+        }
+      }
+    }
   }
 
   .scroll-area {
     overflow: auto;
-    margin-top: 10%;
+    margin-top: 15%;
     padding: 0 8px;
 
     .main-details-area {
