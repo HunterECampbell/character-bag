@@ -2300,7 +2300,9 @@
       "medium_armor": "Medium Armor",
       "nonmetal_light_armor": "Nonmetal Light Armor",
       "nonmetal_medium_armor": "Nonmetal Medium Armor",
+      "nonmetal_shield": "Nonmetal Shield",
       "nonmetal_shields": "Nonmetal Shields",
+      "shield": "Shield",
       "shields": "Shields"
     },
     "breastplate": "Breastplate",

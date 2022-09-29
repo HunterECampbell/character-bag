@@ -2,6 +2,8 @@
   <div id="character-bag-page" class="view">
     <ArmorDisplay :armorDetails="armors[0]" :dexterity="1" proficient />
     <ArmorDisplay :armorDetails="armors[1]" equipped />
+    <ArmorDisplay :armorDetails="armors[5]" />
+    <ArmorDisplay :armorDetails="armors[10]" />
     <ArmorDisplay :armorDetails="armors[13]" :dexterity="2" proficient equipped />
     <CharacterBagHeader />
 

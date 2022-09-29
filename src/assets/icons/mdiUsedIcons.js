@@ -13,9 +13,9 @@ import {
   mdiMenu,
   mdiMinus,
   mdiPlus,
+  mdiShield,
   mdiStar,
   mdiSwordCross,
-  mdiWeight,
 } from '@mdi/js';
 
 const mdiUsedIcons = {
@@ -33,9 +33,9 @@ const mdiUsedIcons = {
   mdiMenu,
   mdiMinus,
   mdiPlus,
+  mdiShield,
   mdiStar,
   mdiSwordCross,
-  mdiWeight,
 };
 
 export default mdiUsedIcons;

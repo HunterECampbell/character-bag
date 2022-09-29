@@ -22,6 +22,47 @@
         <div v-if="armorDetails.stealthDisadvantage" class="tooltip">
           {{ $t('skills.stealth') }} {{ $t('general_labels.disadvantage') }}
         </div>
+
+        <LightWeightIcon
+          v-if="armorDetails.armorType === $t('armors.types.light_armor')"
+          class="light-armor-icon custom-armor-icon"
+        />
+        <div v-if="armorDetails.armorType === $t('armors.types.light_armor')" class="tooltip">
+          {{ $t('armors.types.light_armor') }}
+        </div>
+
+        <MediumWeightIcon
+          v-if="armorDetails.armorType === $t('armors.types.medium_armor')"
+          class="medium-armor-icon custom-armor-icon"
+        />
+        <div v-if="armorDetails.armorType === $t('armors.types.medium_armor')" class="tooltip">
+          {{ $t('armors.types.medium_armor') }}
+        </div>
+
+        <HeavyWeightIcon
+          v-if="armorDetails.armorType === $t('armors.types.heavy_armor')"
+          class="heavy-armor-icon custom-armor-icon"
+        />
+        <div v-if="armorDetails.armorType === $t('armors.types.heavy_armor')" class="tooltip">
+          {{ $t('armors.types.heavy_armor') }}
+        </div>
+
+        <mdicon
+          v-if="armorDetails.armorType === $t('armors.types.shields')"
+          class="shield-icon"
+          name="shield"
+        />
+        <div v-if="armorDetails.armorType === $t('armors.types.shields')" class="tooltip">
+          {{ $t('armors.types.shield') }}
+        </div>
+
+        <NonmetalShieldIcon
+          v-if="armorDetails.armorType === $t('armors.types.nonmetal_shields')"
+          class="nonmetal-shield-icon custom-armor-icon"
+        />
+        <div v-if="armorDetails.armorType === $t('armors.types.nonmetal_shields')" class="tooltip">
+          {{ $t('armors.types.nonmetal_shield') }}
+        </div>
       </div>
     </div>
 
@@ -59,8 +100,19 @@
 </template>
 
 <script>
+import HeavyWeightIcon from '@/assets/icons/WeightIcons/HeavyWeightIcon.vue';
+import LightWeightIcon from '@/assets/icons/WeightIcons/LightWeightIcon.vue';
+import MediumWeightIcon from '@/assets/icons/WeightIcons/MediumWeightIcon.vue';
+import NonmetalShieldIcon from '@/assets/icons/ArmorIcons/NonmetalShieldIcon.vue';
+
 export default {
   name: 'ArmorDisplay',
+  components: {
+    HeavyWeightIcon,
+    LightWeightIcon,
+    MediumWeightIcon,
+    NonmetalShieldIcon,
+  },
   props: {
     armorDetails: {
       type: Object,
@@ -202,19 +254,91 @@ export default {
         right: 1px;
       }
 
-      // .custom-armor-icon {
-      //   cursor: pointer;
-      //   height: 24px;
+      .custom-armor-icon {
+        cursor: pointer;
+        height: 24px;
+        padding-left: 4px;
 
-      //   ::v-deep path {
-      //     fill: var(--primary-text-color);
-      //   }
-      // }
+        ::v-deep path {
+          fill: var(--primary-text-color);
+        }
+      }
 
       .stealth-disadvantage-icon {
         cursor: pointer;
         -webkit-transform: scaleX(-1);
         transform: scaleX(-1);
+
+        &:hover + .tooltip {
+          visibility: visible;
+          animation: fade-in 0.3s;
+          animation-fill-mode: forwards;
+        }
+        &:not(:hover) + .tooltip {
+          animation: fade-out 0.3s;
+          animation-fill-mode: forwards;
+        }
+      }
+
+      .light-armor-icon {
+        cursor: pointer;
+
+        &:hover + .tooltip {
+          visibility: visible;
+          animation: fade-in 0.3s;
+          animation-fill-mode: forwards;
+        }
+        &:not(:hover) + .tooltip {
+          animation: fade-out 0.3s;
+          animation-fill-mode: forwards;
+        }
+      }
+
+      .medium-armor-icon {
+        cursor: pointer;
+
+        &:hover + .tooltip {
+          visibility: visible;
+          animation: fade-in 0.3s;
+          animation-fill-mode: forwards;
+        }
+        &:not(:hover) + .tooltip {
+          animation: fade-out 0.3s;
+          animation-fill-mode: forwards;
+        }
+      }
+
+      .heavy-armor-icon {
+        cursor: pointer;
+
+        &:hover + .tooltip {
+          visibility: visible;
+          animation: fade-in 0.3s;
+          animation-fill-mode: forwards;
+        }
+        &:not(:hover) + .tooltip {
+          animation: fade-out 0.3s;
+          animation-fill-mode: forwards;
+        }
+      }
+
+      .shield-icon {
+        cursor: pointer;
+        padding-left: 4px;
+
+        &:hover + .tooltip {
+          visibility: visible;
+          animation: fade-in 0.3s;
+          animation-fill-mode: forwards;
+        }
+        &:not(:hover) + .tooltip {
+          animation: fade-out 0.3s;
+          animation-fill-mode: forwards;
+        }
+      }
+
+      .nonmetal-shield-icon {
+        cursor: pointer;
 
         &:hover + .tooltip {
           visibility: visible;
