@@ -123,9 +123,9 @@ export default {
   height: 250px !important;
   max-height: 250px !important;
   min-height: 250px !important;
-  width: 175px !important;
-  max-width: 175px !important;
-  min-width: 175px !important;
+  width: 210px !important;
+  max-width: 210px !important;
+  min-width: 210px !important;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -305,6 +305,8 @@ export default {
 
     .range-area {
       margin-bottom: 16px;
+      text-align: center;
+      font-weight: bold;
 
       .range-title {
         font-size: 20px;
@@ -318,7 +320,7 @@ export default {
     }
 
     .properties-area {
-      width: 160px;
+      width: 190px;
 
       .properties-title {
         font-size: 20px;

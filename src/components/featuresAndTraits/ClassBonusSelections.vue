@@ -1137,7 +1137,13 @@ export default {
         simple_melee_weapons: weaponsJSON
           .filter((weapon) => weapon.weaponType === this.$t('weapons.types.simple_melee'))
           .filter((weapon) => ![].concat.apply([], choiceGroups).includes(weapon.name))
-          .filter((weapon) => weapon.id !== '2_handaxes' && weapon.id !== '5_javelins')
+          .filter(
+            (weapon) =>
+              weapon.id !== '2_daggers' &&
+              weapon.id !== '2_handaxes' &&
+              weapon.id !== '4_javelins' &&
+              weapon.id !== '5_javelins',
+          )
           .map((weapon) => {
             weapon.itemType = this.CONSTS.WEAPON;
             return weapon;
@@ -1151,8 +1157,11 @@ export default {
           .filter((weapon) => ![].concat.apply([], choiceGroups).includes(weapon.name))
           .filter(
             (weapon) =>
+              weapon.id !== '2_daggers' &&
+              weapon.id !== '10_darts' &&
               weapon.id !== '2_handaxes' &&
               weapon.id !== 'light_crossbow_20_bolts' &&
+              weapon.id !== '4_javelins' &&
               weapon.id !== '5_javelins' &&
               weapon.id !== 'shortbow_20_arrows',
           )

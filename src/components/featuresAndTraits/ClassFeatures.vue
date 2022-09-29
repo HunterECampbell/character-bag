@@ -138,6 +138,8 @@
           :key="`weapon-proficiency-${equipmentIndex}`"
         >
           <PackDisplay v-if="item.pack" :pack="item.pack" />
+          <ArmorDisplay v-else-if="item.armorType" :armorDetails="item" />
+          <WeaponDisplay v-else-if="item.weaponType" :weaponData="item" />
           <GeneralDisplay v-else :label="item" small />
         </div>
       </section>
@@ -146,20 +148,25 @@
 </template>
 
 <script>
+import ArmorDisplay from '@/components/general/ArmorDisplay.vue';
 import DescriptionArea from '@/components/general/DescriptionArea.vue';
 import GeneralDisplay from '@/components/general/GeneralDisplay.vue';
 import LanguageDisplay from '@/components/general/LanguageDisplay.vue';
 import PackDisplay from '@/components/general/PackDisplay.vue';
+import WeaponDisplay from '@/components/general/WeaponDisplay.vue';
 
+import armorsJSON from '@/dataJSON/armorsJSON.js';
 import weaponsJSON from '@/dataJSON/weaponsJSON.js';
 
 export default {
   name: 'ClassFeatures',
   components: {
+    ArmorDisplay,
     DescriptionArea,
     GeneralDisplay,
     LanguageDisplay,
     PackDisplay,
+    WeaponDisplay,
   },
   props: {
     classData: {
@@ -172,7 +179,32 @@ export default {
       return this.classData?.classFeatures?.armor ?? [];
     },
     equipment() {
-      return this.classData?.classFeatures?.equipment ?? [];
+      let equipmentArray = [];
+
+      this.classData?.classFeatures?.equipment?.forEach((item) => {
+        let isArmor = false;
+        let isWeapon = false;
+
+        armorsJSON.forEach((armor) => {
+          if (armor.name === item) {
+            equipmentArray.push(armor);
+            isArmor = true;
+          }
+        });
+
+        if (!isArmor) {
+          weaponsJSON.forEach((weapon) => {
+            if (weapon.name === item) {
+              equipmentArray.push(weapon);
+              isWeapon = true;
+            }
+          });
+        }
+
+        if (!isArmor && !isWeapon) equipmentArray.push(item);
+      });
+
+      return equipmentArray;
     },
     languages() {
       return this.classData?.classFeatures?.languages ?? [];
@@ -197,6 +229,9 @@ export default {
                   w.weaponType === this.$t('weapons.types.martial_melee') ||
                   w.weaponType === this.$t('weapons.types.martial_ranged'),
               )
+              .filter(
+                (weapon) => weapon.id !== 'shortsword_right' && weapon.id !== 'shortsword_left',
+              )
               .map((w) => w.name);
           else if (weapon === 'simple_weapons')
             simpleWeapons = weaponsJSON
@@ -204,6 +239,16 @@ export default {
                 (w) =>
                   w.weaponType === this.$t('weapons.types.simple_melee') ||
                   w.weaponType === this.$t('weapons.types.simple_ranged'),
+              )
+              .filter(
+                (weapon) =>
+              weapon.id !== '2_daggers' &&
+                  weapon.id !== '10_darts' &&
+                  weapon.id !== '2_handaxes' &&
+                  weapon.id !== 'light_crossbow_20_bolts' &&
+                  weapon.id !== '4_javelins' &&
+                  weapon.id !== '5_javelins' &&
+                  weapon.id !== 'shortbow_20_arrows',
               )
               .map((w) => w.name);
           else weapons.push(weapon);
@@ -235,6 +280,10 @@ export default {
 
     div {
       margin: 12px;
+    }
+
+    ::v-deep .weapon-display .scroll-area {
+      margin-top: 20%;
     }
   }
 }

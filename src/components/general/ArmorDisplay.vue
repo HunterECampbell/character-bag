@@ -86,12 +86,18 @@
 
       <div class="don-doff-area">
         <div class="don-area">
-          <p class="don-doff-title">{{ $t('armors.don_time') }}</p>
+          <p class="don-doff-title don-title">{{ $t('armors.don_time') }}</p>
+          <div class="tooltip">
+            {{ $t('armors.descriptions.don') }}
+          </div>
           <p class="don-doff-value">{{ armorDetails.donTime }}</p>
         </div>
         <div class="vertical-divider" />
         <div class="doff-area">
-          <p class="don-doff-title">{{ $t('armors.doff_time') }}</p>
+          <p class="don-doff-title doff-title">{{ $t('armors.doff_time') }}</p>
+          <div class="tooltip">
+            {{ $t('armors.descriptions.doff') }}
+          </div>
           <p class="don-doff-value">{{ armorDetails.doffTime }}</p>
         </div>
       </div>
@@ -357,6 +363,10 @@ export default {
     overflow: auto;
     margin-top: 15%;
     padding: 0 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-grow: 1;
 
     .main-details-area {
       margin-bottom: 16px;
@@ -412,6 +422,41 @@ export default {
 
       .don-doff-title {
         font-size: 16px;
+      }
+
+      .tooltip {
+        width: 175px;
+        position: absolute;
+        right: 14px;
+        top: 58%;
+      }
+
+      .don-title {
+        cursor: pointer;
+
+        &:hover + .tooltip {
+          visibility: visible;
+          animation: fade-in 0.3s;
+          animation-fill-mode: forwards;
+        }
+        &:not(:hover) + .tooltip {
+          animation: fade-out 0.3s;
+          animation-fill-mode: forwards;
+        }
+      }
+
+      .doff-title {
+        cursor: pointer;
+
+        &:hover + .tooltip {
+          visibility: visible;
+          animation: fade-in 0.3s;
+          animation-fill-mode: forwards;
+        }
+        &:not(:hover) + .tooltip {
+          animation: fade-out 0.3s;
+          animation-fill-mode: forwards;
+        }
       }
 
       .don-doff-value {
