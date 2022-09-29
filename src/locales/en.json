@@ -2317,6 +2317,8 @@
     "splint": "Splint Armor",
     "studded_leather": "Studded Leather Armor",
     "wooden_shield": "Wooden Shield",
+    "don_time": "Don Time",
+    "doff_time": "Doff Time",
     "weights": {
       "6_lb": "6 pounds or 2.5 kilos",
       "8_lb": "8 pounds or 3.5 kilos",
@@ -2427,7 +2429,11 @@
     "turn": "Turn",
     "turns": "Turns",
     "until_dispelled": "Until Dispelled",
-    "up_to": "Up to"
+    "up_to": "Up to",
+    "abbreviated": {
+      "min": "Min.",
+      "mins": "Mins."
+    }
   },
 
   "effects": {
@@ -2558,6 +2564,7 @@
     "radius": "Radius",
     "range": "Range",
     "reaction": "Reaction",
+    "required": "Required",
     "resistance": "Resistance",
     "resistances": "Resistances",
     "right_handed": "Right Handed",

@@ -287,7 +287,6 @@ export default {
         text-align: center;
         color: var(--primary-text-color);
         margin: 0;
-        font-size: 16px;
       }
 
       .weapon-name {
@@ -296,6 +295,10 @@ export default {
 
       .weapon-damage {
         font-size: 36px;
+      }
+
+      .weapon-damage-type {
+        font-size: 16px;
       }
     }
 
