@@ -668,6 +668,7 @@
 </template>
 
 <script>
+import { mapGetters } from 'vuex';
 import { mixin as clickaway } from 'vue-clickaway';
 import { isEqual } from 'lodash';
 import ArmorDisplay from '@/components/general/ArmorDisplay.vue';
@@ -787,6 +788,7 @@ export default {
     };
   },
   computed: {
+    ...mapGetters('characterCreation', ['selectedRace']),
     armors() {
       return this.bonuses?.armors ?? [];
     },
@@ -1274,6 +1276,12 @@ export default {
           if (weapon.name === weap) isProficient = true;
         }
       });
+
+      if (this.selectedRace?.bonuses?.proficiencies?.selected.length) {
+        this.selectedRace.bonuses.proficiencies.selected.forEach((raceWeapon) => {
+          if (weapon.id === raceWeapon.id) isProficient = true;
+        });
+      }
 
       return isProficient;
     },

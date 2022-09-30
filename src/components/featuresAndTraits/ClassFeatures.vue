@@ -156,6 +156,7 @@
 </template>
 
 <script>
+import { mapGetters } from 'vuex';
 import ArmorDisplay from '@/components/general/ArmorDisplay.vue';
 import DescriptionArea from '@/components/general/DescriptionArea.vue';
 import GeneralDisplay from '@/components/general/GeneralDisplay.vue';
@@ -183,6 +184,7 @@ export default {
     },
   },
   computed: {
+    ...mapGetters('characterCreation', ['selectedRace']),
     armorProficiencies() {
       return this.classData?.classFeatures?.armor ?? [];
     },
@@ -305,6 +307,12 @@ export default {
           if (weapon.name === weap) isProficient = true;
         }
       });
+
+      if (this.selectedRace?.bonuses?.proficiencies?.selected.length) {
+        this.selectedRace.bonuses.proficiencies.selected.forEach((raceWeapon) => {
+          if (weapon.id === raceWeapon.id) isProficient = true;
+        });
+      }
 
       return isProficient;
     },
