@@ -15,52 +15,61 @@
 
       <div class="right-icon-area">
         <mdicon
-          v-if="armorDetails.stealthDisadvantage"
+          v-if="armorData.stealthDisadvantage"
           class="stealth-disadvantage-icon"
           name="earHearing"
         />
-        <div v-if="armorDetails.stealthDisadvantage" class="tooltip">
+        <div v-if="armorData.stealthDisadvantage" class="tooltip">
           {{ $t('skills.stealth') }} {{ $t('general_labels.disadvantage') }}
         </div>
 
         <LightWeightIcon
-          v-if="armorDetails.armorType === $t('armors.types.light_armor')"
+          v-if="
+            armorData.armorType === $t('armors.types.light_armor') ||
+            armorData.armorType === $t('armors.types.nonmetal_light_armor')
+          "
           class="light-armor-icon custom-armor-icon"
         />
-        <div v-if="armorDetails.armorType === $t('armors.types.light_armor')" class="tooltip">
+        <div
+          v-if="
+            armorData.armorType === $t('armors.types.light_armor') ||
+            armorData.armorType === $t('armors.types.nonmetal_light_armor')
+          "
+          class="tooltip"
+        >
           {{ $t('armors.types.light_armor') }}
         </div>
 
         <MediumWeightIcon
-          v-if="armorDetails.armorType === $t('armors.types.medium_armor')"
+          v-if="armorData.armorType === $t('armors.types.medium_armor')"
           class="medium-armor-icon custom-armor-icon"
         />
-        <div v-if="armorDetails.armorType === $t('armors.types.medium_armor')" class="tooltip">
+        <div v-if="armorData.armorType === $t('armors.types.medium_armor')" class="tooltip">
           {{ $t('armors.types.medium_armor') }}
         </div>
 
         <HeavyWeightIcon
-          v-if="armorDetails.armorType === $t('armors.types.heavy_armor')"
+          v-if="armorData.armorType === $t('armors.types.heavy_armor')"
           class="heavy-armor-icon custom-armor-icon"
         />
-        <div v-if="armorDetails.armorType === $t('armors.types.heavy_armor')" class="tooltip">
+        <div v-if="armorData.armorType === $t('armors.types.heavy_armor')" class="tooltip">
           {{ $t('armors.types.heavy_armor') }}
         </div>
 
         <mdicon
-          v-if="armorDetails.armorType === $t('armors.types.shields')"
+          v-if="armorData.armorType === $t('armors.types.shields')"
           class="shield-icon"
           name="shield"
         />
-        <div v-if="armorDetails.armorType === $t('armors.types.shields')" class="tooltip">
+        <div v-if="armorData.armorType === $t('armors.types.shields')" class="tooltip">
           {{ $t('armors.types.shield') }}
         </div>
 
         <NonmetalShieldIcon
-          v-if="armorDetails.armorType === $t('armors.types.nonmetal_shields')"
+          v-if="armorData.armorType === $t('armors.types.nonmetal_shields')"
           class="nonmetal-shield-icon custom-armor-icon"
         />
-        <div v-if="armorDetails.armorType === $t('armors.types.nonmetal_shields')" class="tooltip">
+        <div v-if="armorData.armorType === $t('armors.types.nonmetal_shields')" class="tooltip">
           {{ $t('armors.types.nonmetal_shield') }}
         </div>
       </div>
@@ -68,20 +77,20 @@
 
     <div class="scroll-area">
       <div class="main-details-area">
-        <h1 class="armor-name">{{ armorDetails.name }}</h1>
+        <h1 class="armor-name">{{ armorData.name }}</h1>
         <h2 class="armor-total-ac">{{ TotalAC }} {{ $t('stats.abbreviated.armor_class') }}</h2>
         <p class="armor-ac-calculation-example">
-          ({{ armorDetails.armorClass }} {{ dexterity >= 0 ? '+' : '-' }}
+          ({{ armorData.armorClass }} {{ dexterity >= 0 ? '+' : '-' }}
           {{ dexterityDisplayValue }}
           {{ $t('stats.abbreviated.dexterity') }})
         </p>
       </div>
 
-      <div v-if="armorDetails.requiredStrength" class="strength-area">
+      <div v-if="armorData.requiredStrength" class="strength-area">
         <p class="strength-title">
           {{ $t('general_labels.required') }} {{ $t('stats.abbreviated.strength') }}
         </p>
-        <p class="strength-value">{{ armorDetails.requiredStrength }}</p>
+        <p class="strength-value">{{ armorData.requiredStrength }}</p>
       </div>
 
       <div class="don-doff-area">
@@ -90,7 +99,7 @@
           <div class="tooltip">
             {{ $t('armors.descriptions.don') }}
           </div>
-          <p class="don-doff-value">{{ armorDetails.donTime }}</p>
+          <p class="don-doff-value">{{ armorData.donTime }}</p>
         </div>
         <div class="vertical-divider" />
         <div class="doff-area">
@@ -98,7 +107,7 @@
           <div class="tooltip">
             {{ $t('armors.descriptions.doff') }}
           </div>
-          <p class="don-doff-value">{{ armorDetails.doffTime }}</p>
+          <p class="don-doff-value">{{ armorData.doffTime }}</p>
         </div>
       </div>
     </div>
@@ -120,7 +129,7 @@ export default {
     NonmetalShieldIcon,
   },
   props: {
-    armorDetails: {
+    armorData: {
       type: Object,
       required: true,
     },
@@ -147,30 +156,29 @@ export default {
   },
   computed: {
     dexterityDisplayValue() {
-      let dexDisplayValue = this.armorDetails.armorClassWithDex ? this.dexterity : 0;
+      let dexDisplayValue = this.armorData.armorClassWithDex ? this.dexterity : 0;
 
-      if (this.armorDetails.dexMax)
+      if (this.armorData.dexMax)
         dexDisplayValue =
-          this.armorDetails.dexMax && this.armorDetails.dexMax >= this.dexterity
+          this.armorData.dexMax && this.armorData.dexMax >= this.dexterity
             ? Math.abs(this.dexterity)
-            : this.armorDetails.dexMax;
+            : this.armorData.dexMax;
 
       return dexDisplayValue;
     },
     isAShield() {
       return (
-        this.armorDetails.armorType === this.$t('armors.types.shields') ||
-        this.armorDetails.armorType === this.$t('armors.types.nonmetal_shields')
+        this.armorData.armorType === this.$t('armors.types.shields') ||
+        this.armorData.armorType === this.$t('armors.types.nonmetal_shields')
       );
     },
     TotalAC() {
-      let AC = this.armorDetails.armorClass;
+      let AC = this.armorData.armorClass;
 
-      if (this.armorDetails.armorClassWithDex) {
-        if (this.armorDetails.dexMax)
-          AC +=
-            this.armorDetails.dexMax >= this.dexterity ? this.dexterity : this.armorDetails.dexMax;
-        else AC += this.armorDetails.dexMax;
+      if (this.armorData.armorClassWithDex) {
+        if (this.armorData.dexMax)
+          AC += this.armorData.dexMax >= this.dexterity ? this.dexterity : this.armorData.dexMax;
+        else AC += this.dexterity;
       }
 
       if (this.isAShield) AC = `+${AC}`;
@@ -183,12 +191,12 @@ export default {
 
 <style lang="scss" scoped>
 .armor-display {
-  height: 225px !important;
-  max-height: 225px !important;
-  min-height: 225px !important;
-  width: 200px !important;
-  max-width: 200px !important;
-  min-width: 200px !important;
+  height: 250px !important;
+  max-height: 250px !important;
+  min-height: 250px !important;
+  width: 210px !important;
+  max-width: 210px !important;
+  min-width: 210px !important;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -257,7 +265,7 @@ export default {
         width: 175px;
         position: absolute;
         margin-top: 28px;
-        right: 1px;
+        right: -14px;
       }
 
       .custom-armor-icon {
@@ -367,6 +375,7 @@ export default {
     flex-direction: column;
     justify-content: space-between;
     flex-grow: 1;
+    margin-top: 48px;
 
     .main-details-area {
       margin-bottom: 16px;
@@ -427,7 +436,7 @@ export default {
       .tooltip {
         width: 175px;
         position: absolute;
-        right: 14px;
+        right: -4px;
         top: 58%;
       }
 
@@ -461,6 +470,7 @@ export default {
 
       .don-doff-value {
         font-weight: bold;
+        font-size: 20px;
       }
 
       .vertical-divider {

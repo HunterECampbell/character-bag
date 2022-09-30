@@ -194,7 +194,7 @@ export default {
         width: 175px;
         position: absolute;
         margin-top: 28px;
-        right: 1px;
+        right: -9px;
       }
 
       .custom-weapon-icon {

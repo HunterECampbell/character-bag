@@ -138,8 +138,16 @@
           :key="`weapon-proficiency-${equipmentIndex}`"
         >
           <PackDisplay v-if="item.pack" :pack="item.pack" />
-          <ArmorDisplay v-else-if="item.armorType" :armorDetails="item" />
-          <WeaponDisplay v-else-if="item.weaponType" :weaponData="item" />
+          <ArmorDisplay
+            v-else-if="item.armorType"
+            :armorData="item"
+            :proficient="isArmorProficient(item)"
+          />
+          <WeaponDisplay
+            v-else-if="item.weaponType"
+            :weaponData="item"
+            :proficient="isWeaponProficient(item)"
+          />
           <GeneralDisplay v-else :label="item" small />
         </div>
       </section>
@@ -242,7 +250,7 @@ export default {
               )
               .filter(
                 (weapon) =>
-              weapon.id !== '2_daggers' &&
+                  weapon.id !== '2_daggers' &&
                   weapon.id !== '10_darts' &&
                   weapon.id !== '2_handaxes' &&
                   weapon.id !== 'light_crossbow_20_bolts' &&
@@ -258,6 +266,47 @@ export default {
       }
 
       return weapons;
+    },
+  },
+  methods: {
+    isArmorProficient(armor) {
+      let isProficient = false;
+
+      this.classData.classFeatures.armor.forEach((arm) => {
+        if (armor.armorType === arm) isProficient = true;
+      });
+
+      return isProficient;
+    },
+    isWeaponProficient(weapon) {
+      let isProficient = false;
+
+      const weaponTypes = {
+        simple_weapons: [
+          this.$t('weapons.types.simple_melee'),
+          this.$t('weapons.types.simple_ranged'),
+        ],
+        simple_melee: [this.$t('weapons.types.simple_melee')],
+        simple_ranged: [this.$t('weapons.types.simple_ranged')],
+        martial_weapons: [
+          this.$t('weapons.types.martial_melee'),
+          this.$t('weapons.types.martial_ranged'),
+        ],
+        martial_melee: [this.$t('weapons.types.martial_melee')],
+        martial_ranged: [this.$t('weapons.types.martial_ranged')],
+      };
+
+      this.classData.classFeatures.weapons.forEach((weap) => {
+        if (weaponTypes[weap]) {
+          weaponTypes[weap].forEach((weaponType) => {
+            if (weapon.weaponType === weaponType) isProficient = true;
+          });
+        } else {
+          if (weapon.name === weap) isProficient = true;
+        }
+      });
+
+      return isProficient;
     },
   },
 };

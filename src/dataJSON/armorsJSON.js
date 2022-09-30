@@ -71,7 +71,7 @@ const armors = [
   {
     id: 'leather',
     name: i18n.t('armors.leather'),
-    armorType: i18n.t('armors.types.light_armor'),
+    armorType: i18n.t('armors.types.nonmetal_light_armor'),
     armorClass: 11,
     armorClassWithDex: true,
     stealthDisadvantage: false,
@@ -83,7 +83,7 @@ const armors = [
   {
     id: 'padded',
     name: i18n.t('armors.padded'),
-    armorType: i18n.t('armors.types.light_armor'),
+    armorType: i18n.t('armors.types.nonmetal_light_armor'),
     armorClass: 11,
     armorClassWithDex: true,
     stealthDisadvantage: true,

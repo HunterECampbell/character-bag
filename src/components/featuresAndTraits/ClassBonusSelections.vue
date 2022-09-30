@@ -587,17 +587,24 @@
               class="bonus-item card"
               :class="{
                 selected: choice.selected.includes(item),
+                'armor-item': item.itemType && item.itemType === CONSTS.ARMOR,
                 'weapon-item': item.itemType && item.itemType === CONSTS.WEAPON,
                 'pack-item': checkIsAPack(itemGroup),
               }"
-              :title="`${item.pack ? $t(`packs.${item.pack}.title`) : item} ${$t(
-                'character_creation.classes.modal.buttons.titles.general',
-              )}`"
+              :title="`${
+                item.pack ? $t(`packs.${item.pack}.title`) : item.name ? item.name : item
+              } ${$t('character_creation.classes.modal.buttons.titles.general')}`"
               :disabled="!choice.selected.includes(item) && choice.amount === 0"
               @click="updateEquipmentSelections(item, equipment.choices.indexOf(choice))"
             >
+              <ArmorDisplay
+                v-if="item.itemType && item.itemType === CONSTS.ARMOR"
+                :armorData="item"
+                :proficient="isArmorProficient(item)"
+                hasWrapper
+              />
               <WeaponDisplay
-                v-if="item.itemType && item.itemType === CONSTS.WEAPON"
+                v-else-if="item.itemType && item.itemType === CONSTS.WEAPON"
                 :weaponData="item"
                 :proficient="isWeaponProficient(item)"
                 hasWrapper
@@ -663,6 +670,7 @@
 <script>
 import { mixin as clickaway } from 'vue-clickaway';
 import { isEqual } from 'lodash';
+import ArmorDisplay from '@/components/general/ArmorDisplay.vue';
 import LanguageDisplay from '@/components/general/LanguageDisplay.vue';
 import PackDisplay from '@/components/general/PackDisplay.vue';
 import SpellData from '@/components/spellLibrary/SpellData.vue';
@@ -682,6 +690,7 @@ import weaponsJSON from '@/dataJSON/weaponsJSON';
 export default {
   name: 'BonusSelections',
   components: {
+    ArmorDisplay,
     LanguageDisplay,
     PackDisplay,
     SpellData,
@@ -771,6 +780,7 @@ export default {
         ],
       },
       CONSTS: {
+        ARMOR: 'armor',
         WEAPON: 'weapon',
       },
       showSpellData: false,
@@ -1118,7 +1128,10 @@ export default {
       const itemLists = {
         all_armors: armorsJSON
           .filter((armor) => ![].concat.apply([], choiceGroups).includes(armor.name))
-          .map((armor) => armor.name),
+          .map((armor) => {
+            armor.itemType = this.CONSTS.ARMOR;
+            return armor;
+          }),
         martial_weapons: weaponsJSON
           .filter(
             (weapon) =>
@@ -1213,10 +1226,26 @@ export default {
               returnList[item].itemType = this.CONSTS.WEAPON;
             }
           });
+
+          armorsJSON.forEach((armor) => {
+            if (returnList[item] === armor.name) {
+              returnList[item] = armor;
+              returnList[item].itemType = this.CONSTS.ARMOR;
+            }
+          });
         }
       }
 
       return returnList;
+    },
+    isArmorProficient(armor) {
+      let isProficient = false;
+
+      this.classData.classFeatures.armor.forEach((arm) => {
+        if (armor.armorType === arm) isProficient = true;
+      });
+
+      return isProficient;
     },
     isWeaponProficient(weapon) {
       let isProficient = false;
@@ -1552,6 +1581,7 @@ export default {
     height: 175px !important;
     width: 175px !important;
   }
+  .armor-item,
   .weapon-item {
     height: auto;
     width: auto;
