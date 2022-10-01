@@ -213,7 +213,12 @@
           "
           @click="updateProficiencySelections(proficiency)"
         >
-          <GeneralDisplay :label="proficiency" hasWrapper small />
+          <GeneralDisplay
+            :label="proficiency"
+            :proficient="bonuses.proficiencies.selected.includes(proficiency)"
+            hasWrapper
+            small
+          />
         </button>
       </div>
       <div class="bonus-item-area weapon-bonus-item-area">
@@ -274,7 +279,12 @@
           "
           @click="updateArtisanToolsSelections(artisanTool)"
         >
-          <GeneralDisplay :label="artisanTool" hasWrapper small />
+          <GeneralDisplay
+            :label="artisanTool"
+            :proficient="bonuses.artisanTools.selected.includes(artisanTool)"
+            hasWrapper
+            small
+          />
         </button>
       </div>
     </div>
@@ -306,7 +316,12 @@
           "
           @click="updateGamingSetsSelections(gamingSet)"
         >
-          <GeneralDisplay :label="gamingSet" hasWrapper small />
+          <GeneralDisplay
+            :label="gamingSet"
+            :proficient="bonuses.gamingSets.selected.includes(gamingSet)"
+            hasWrapper
+            small
+          />
         </button>
       </div>
     </div>

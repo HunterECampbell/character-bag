@@ -3,6 +3,15 @@
     class="general-display"
     :class="{ 'no-wrapper card': !hasWrapper, 'small-general-display': small }"
   >
+    <div class="icons-area">
+      <div class="left-icon-area">
+        <mdicon v-if="proficient" class="proficient-icon" name="star" />
+        <div v-if="proficient" class="tooltip">
+          {{ $t('general_labels.proficient') }}
+        </div>
+      </div>
+    </div>
+
     <p v-if="label" class="general-display-label" :class="{ 'small-general-label': small }">
       {{ label }}
     </p>
@@ -85,6 +94,11 @@ export default {
       required: false,
       default: false,
     },
+    proficient: {
+      type: Boolean,
+      required: false,
+      default: false,
+    },
     small: {
       type: Boolean,
       required: false,
@@ -101,6 +115,40 @@ export default {
   text-align: center;
   height: 175px !important;
   width: 175px !important;
+  position: relative;
+
+  .icons-area {
+    position: absolute;
+    width: 100%;
+    top: 8px;
+
+    .left-icon-area {
+      text-align: left;
+      margin-left: 8px;
+      display: flex;
+
+      .tooltip {
+        width: 100px;
+        position: absolute;
+        margin-top: 28px;
+        margin-left: 2px;
+      }
+      .proficient-icon {
+        cursor: pointer;
+        padding-right: 4px;
+
+        &:hover + .tooltip {
+          visibility: visible;
+          animation: fade-in 0.3s;
+          animation-fill-mode: forwards;
+        }
+        &:not(:hover) + .tooltip {
+          animation: fade-out 0.3s;
+          animation-fill-mode: forwards;
+        }
+      }
+    }
+  }
 
   .general-display-label {
     font-size: 28px;

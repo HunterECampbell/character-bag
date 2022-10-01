@@ -224,6 +224,10 @@ label {
   color: $global-dark;
 }
 
+li {
+  color: var(--primary-text-color);
+}
+
 .modal {
   height: 100%;
   width: 100%;
