@@ -140,8 +140,8 @@ export default {
   }
 }
 .small-general-display {
-  height: 130px !important;
-  width: 130px !important;
+  height: auto;
+  width: auto;
   justify-content: center;
   align-content: center;
 

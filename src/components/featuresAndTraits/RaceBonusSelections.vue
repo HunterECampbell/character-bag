@@ -1,6 +1,6 @@
 <!-- eslint-disable vue/no-use-v-if-with-v-for -->
 <template>
-  <div class="bonus-selections">
+  <div class="bonus-selections" :class="{ 'race-selected': selectedRace.id }">
     <div v-if="racialData.id === 'custom'" class="input-area">
       <label for="custom-race-input">{{ $t('character_creation.races.modal.inputs.race') }}</label>
       <input id="custom-race-input" v-model="racialData.name" @input="checkIsValid" />
@@ -199,7 +199,7 @@
           v-if="!proficiency.bonusType"
           :id="`proficiency-bonus-${index}`"
           :key="`proficiency-bonus-${index}`"
-          class="bonus-item card"
+          class="bonus-item bonus-item-large card"
           :class="{
             selected: bonuses.proficiencies.selected.includes(proficiency),
           }"
@@ -261,7 +261,7 @@
           v-for="(artisanTool, index) in artisanTools.choices"
           :id="`artisan-tool-bonus-${index}`"
           :key="`artisan-tools-bonus-${index}`"
-          class="bonus-item card artisan-tools"
+          class="bonus-item bonus-item-large card"
           :class="{
             selected: bonuses.artisanTools.selected.includes(artisanTool),
           }"
@@ -408,6 +408,7 @@
 </template>
 
 <script>
+import { mapGetters } from 'vuex';
 import GeneralDisplay from '@/components/general/GeneralDisplay.vue';
 import LanguageDisplay from '@/components/general/LanguageDisplay.vue';
 import SkillUpdater from '@/components/general/SkillUpdater.vue';
@@ -451,6 +452,7 @@ export default {
     };
   },
   computed: {
+    ...mapGetters('characterCreation', ['selectedRace']),
     artisanTools() {
       let choices = [];
       if (this.bonuses?.artisanTools) {
@@ -994,8 +996,10 @@ export default {
   }
 }
 
-.artisan-tools ::v-deep .small-general-label {
-  font-size: 20px !important;
+.race-selected {
+  .bonus-item {
+    pointer-events: none;
+  }
 }
 
 @media (max-width: $phone) {

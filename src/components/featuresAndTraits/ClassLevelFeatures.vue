@@ -521,4 +521,14 @@ export default {
 .divider {
   margin-top: 0;
 }
+
+@media (max-width: $phone) {
+  .class-features-area {
+    margin: 12px;
+
+    .feature-description-area {
+      margin: 0 !important;
+    }
+  }
+}
 </style>

@@ -88,8 +88,10 @@ export default {
   },
   watch: {
     'selectedClass.id'() {
-      this.$refs.coin.coinAmount = '0';
-      this.$emit('goldIsValid', false);
+      if (this.$refs?.coin?.coinAmount) {
+        this.$refs.coin.coinAmount = '0';
+        this.$emit('goldIsValid', false);
+      }
     },
   },
   methods: {

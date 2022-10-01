@@ -1,5 +1,5 @@
 <template>
-  <div class="bonus-selections">
+  <div class="bonus-selections" :class="{ 'class-selected': selectedClass.id }">
     <div v-if="classData.id === 'custom'" class="input-area">
       <label for="custom-class-input">{{
         $t('character_creation.classes.modal.inputs.class')
@@ -493,9 +493,7 @@
           :disabled="!bonuses.tools.selected.includes(tool) && bonuses.tools.amount === 0"
           @click="updateToolSelections(tool)"
         >
-          <p class="bonus-item-label">
-            {{ tool }}
-          </p>
+          <p class="bonus-item-label">{{ tool }}</p>
         </button>
       </div>
     </div>
@@ -788,7 +786,7 @@ export default {
     };
   },
   computed: {
-    ...mapGetters('characterCreation', ['selectedRace']),
+    ...mapGetters('characterCreation', ['selectedClass', 'selectedRace']),
     armors() {
       return this.bonuses?.armors ?? [];
     },
@@ -1660,7 +1658,7 @@ export default {
 }
 
 #spell-data-card {
-  width: 60%;
+    width: 70%;
   max-height: 80%;
 
   #spell-data-header-area {
@@ -1688,6 +1686,12 @@ export default {
   text-align: center;
   width: 70%;
   margin: -16px auto 24px auto;
+}
+
+.class-selected {
+  .bonus-item {
+    pointer-events: none;
+  }
 }
 
 @media (max-width: $phone) {

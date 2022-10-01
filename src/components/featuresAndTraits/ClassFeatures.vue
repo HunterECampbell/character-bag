@@ -344,4 +344,17 @@ export default {
     }
   }
 }
+
+@media (max-width: $phone) {
+  .class-features-area {
+    display: block;
+    margin: 12px;
+
+    ::v-deep {
+      .description-area {
+        margin: 0;
+      }
+    }
+  }
+}
 </style>

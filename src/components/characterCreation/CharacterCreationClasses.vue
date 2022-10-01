@@ -264,7 +264,7 @@ export default {
   }
 
   #class-data-card {
-    width: 60%;
+    width: 70%;
     max-height: 80%;
 
     #class-data-header-area {

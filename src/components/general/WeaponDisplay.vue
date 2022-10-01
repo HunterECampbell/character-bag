@@ -350,4 +350,16 @@ export default {
 .no-wrapper {
   background: var(--primary-color) !important;
 }
+
+@media (max-width: $phone) {
+  .weapon-display {
+    width: 200px !important;
+    max-width: 200px !important;
+    min-width: 200px !important;
+
+    .scroll-area {
+      padding: 0;
+    }
+  }
+}
 </style>
