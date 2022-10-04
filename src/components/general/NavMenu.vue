@@ -1,16 +1,9 @@
 <template>
   <div class="modal">
-    <section
-      id="nav-menu-component"
-      v-on-clickaway="closeMenu"
-      class="card"
-    >
+    <section id="nav-menu-component" v-on-clickaway="closeMenu" class="card">
       <div id="nav-header-area">
-        <h1
-          id="navigation-header"
-          class="card-header"
-        >
-          {{ $t("header.nav_accessibility.character_apps") }}
+        <h1 id="navigation-header" class="card-header">
+          {{ $t('header.nav_accessibility.character_apps') }}
         </h1>
 
         <button
@@ -33,7 +26,7 @@
         >
           <BagLogoIcon class="nav-icon" />
           <p class="icon-title">
-            {{ $t("page_titles.character_bag") }}
+            {{ $t('page_titles.character_bag') }}
           </p>
         </nav>
 
@@ -47,7 +40,7 @@
         >
           <StatsIcon class="nav-icon" />
           <p class="icon-title">
-            {{ $t("page_titles.stats") }}
+            {{ $t('page_titles.stats') }}
           </p>
         </nav>
 
@@ -61,7 +54,7 @@
         >
           <FeaturesAndTraitsIcon class="nav-icon" />
           <p class="icon-title">
-            {{ $t("page_titles.features_and_traits") }}
+            {{ $t('page_titles.features_and_traits') }}
           </p>
         </nav>
 
@@ -75,7 +68,7 @@
         >
           <TreasureIcon class="nav-icon" />
           <p class="icon-title">
-            {{ $t("page_titles.treasure") }}
+            {{ $t('page_titles.treasure') }}
           </p>
         </nav>
 
@@ -89,7 +82,7 @@
         >
           <InventoryIcon class="nav-icon" />
           <p class="icon-title">
-            {{ $t("page_titles.inventory") }}
+            {{ $t('page_titles.inventory') }}
           </p>
         </nav>
 
@@ -103,7 +96,7 @@
         >
           <WeaponsIcon class="nav-icon" />
           <p class="icon-title">
-            {{ $t("page_titles.weapons") }}
+            {{ $t('page_titles.weapons') }}
           </p>
         </nav>
 
@@ -117,7 +110,7 @@
         >
           <ArmorIcon class="nav-icon" />
           <p class="icon-title">
-            {{ $t("page_titles.armor") }}
+            {{ $t('page_titles.armor') }}
           </p>
         </nav>
 
@@ -131,7 +124,7 @@
         >
           <SpellsIcon class="nav-icon" />
           <p class="icon-title">
-            {{ $t("page_titles.spells") }}
+            {{ $t('page_titles.spells') }}
           </p>
         </nav>
 
@@ -145,7 +138,7 @@
         >
           <SpellLibraryIcon class="nav-icon" />
           <p class="icon-title">
-            {{ $t("page_titles.spell_library") }}
+            {{ $t('page_titles.spell_library') }}
           </p>
         </nav>
 
@@ -159,7 +152,7 @@
         >
           <DefeatedCreaturesIcon class="nav-icon" />
           <p class="icon-title">
-            {{ $t("page_titles.defeated_creatures") }}
+            {{ $t('page_titles.defeated_creatures') }}
           </p>
         </nav>
 
@@ -173,7 +166,7 @@
         >
           <NotesIcon class="nav-icon" />
           <p class="icon-title">
-            {{ $t("page_titles.notes") }}
+            {{ $t('page_titles.notes') }}
           </p>
         </nav>
 
@@ -187,7 +180,7 @@
         >
           <JournalIcon class="nav-icon" />
           <p class="icon-title">
-            {{ $t("page_titles.journal") }}
+            {{ $t('page_titles.journal') }}
           </p>
         </nav>
 
@@ -199,12 +192,9 @@
           :title="$t('header.nav_accessibility.settings')"
           @click="routeTo('Settings')"
         >
-          <mdicon
-            name="cog-outline"
-            class="nav-icon"
-          />
+          <mdicon name="cog-outline" class="nav-icon" />
           <p class="icon-title">
-            {{ $t("page_titles.settings") }}
+            {{ $t('page_titles.settings') }}
           </p>
         </nav>
       </div>
@@ -213,19 +203,18 @@
 </template>
 
 <script>
-import { mixin as clickaway } from "vue-clickaway";
+import { mixin as clickaway } from 'vue-clickaway';
 
 export default {
-  name: "NavMenu",
+  name: 'NavMenu',
   mixins: [clickaway],
   methods: {
     closeMenu() {
-      this.$emit("closeMenu");
+      this.$emit('closeMenu');
     },
     routeTo(routeName) {
       this.closeMenu();
-      if (this.$route.name !== routeName)
-        this.$router.push({ name: routeName });
+      if (this.$route.name !== routeName) this.$router.push({ name: routeName });
       else window.location.reload();
     },
   },
@@ -269,7 +258,7 @@ export default {
       justify-content: center;
       text-align: center;
       padding: 16px !important;
-      background: var(--primary-color-transparent);
+      background: var(--primary-color);
       border: solid 5px transparent;
       transition-duration: 0.3s;
       cursor: pointer;

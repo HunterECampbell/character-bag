@@ -354,10 +354,10 @@ const races = [
       advantages: [i18n.t('damage_types.poison')],
       resistances: [i18n.t('damage_types.poison')],
       proficiencies: [
-        i18n.t('proficiencies.battleaxe'),
-        i18n.t('proficiencies.handaxe'),
-        i18n.t('proficiencies.light_hammer'),
-        i18n.t('proficiencies.warhammer'),
+        i18n.t('weapons.battleaxe'),
+        i18n.t('weapons.handaxe'),
+        i18n.t('weapons.light_hammer'),
+        i18n.t('weapons.warhammer'),
       ],
       general: [
         {
@@ -808,9 +808,9 @@ const races = [
       speed: `6 ${i18n.t('general_labels.squares')}`,
       languages: [i18n.t('languages.common'), i18n.t('languages.goblin')],
       proficiencies: [
-        i18n.t('proficiencies.longbow'),
-        i18n.t('proficiencies.longsword'),
-        i18n.t('proficiencies.shields'),
+        i18n.t('weapons.longbow'),
+        i18n.t('weapons.longsword'),
+        i18n.t('weapons.shields'),
       ],
       general: [
         {

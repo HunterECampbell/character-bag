@@ -12,7 +12,8 @@
   ],
   "rules": {
     "vue/attribute-hyphenation": "off",
-    "vue-scoped-css/enforce-style-type": "warn",
+    "vue/html-indent": "off",
+    "vue/html-self-closing": "off",
     "vue/max-attributes-per-line": [
       "warn",
       {
@@ -24,8 +25,13 @@
         }
       }
     ],
-    "vue/html-indent": "off",
-    "vue/html-self-closing": "off"
+    "vue-scoped-css/enforce-style-type": "warn",
+    "vue/singleline-html-element-content-newline": [
+      "error",
+      {
+        "ignores": ["b", "h1", "h2", "h3", "h4", "h5", "h6", "label", "li", "p"]
+      }
+    ]
   },
   "settings": {
     "import/resolver": {

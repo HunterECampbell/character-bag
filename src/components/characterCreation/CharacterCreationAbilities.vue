@@ -88,6 +88,13 @@
             <p class="ability-value-text">
               {{ totals[ability] }}
             </p>
+            <p class="ability-modifier-text">
+              {{ `(${getAbilityModifier(ability)})` }}
+            </p>
+            <div class="tooltip">
+              {{ $t(`stats.${ability}`) }} {{ $t('general_labels.modifier') }}:
+              {{ getAbilityModifier(ability) }}
+            </div>
           </div>
           <div class="ability-footer-area">
             <label :for="`${ability}-value`" />
@@ -96,7 +103,12 @@
               v-model="abilities[ability]"
               class="ability-value"
               type="number"
-              @input="checkValidity"
+              max="20"
+              min="0"
+              @input="
+                roundAbility(ability);
+                checkValidity();
+              "
             />
           </div>
         </div>
@@ -134,7 +146,7 @@ export default {
     };
   },
   computed: {
-    ...mapGetters('characterCreation', ['selectedClass', 'selectedRace']),
+    ...mapGetters('characterCreation', ['selectedAbilities', 'selectedClass', 'selectedRace']),
     totals() {
       const payload = {
         charisma:
@@ -191,6 +203,15 @@ export default {
       }
       this.generatedToggle = !this.generatedToggle;
     },
+    getAbilityModifier(ability) {
+      if (this.totals[ability] === 10) return 0;
+      else return Math.floor((this.totals[ability] - 10) / 2);
+    },
+    roundAbility(ability) {
+      this.abilities[ability] = Math.round(parseInt(this.abilities[ability]));
+      if (this.abilities[ability] > 20) this.abilities[ability] = 20;
+      if (this.abilities[ability] < 0) this.abilities[ability] = 0;
+    },
   },
 };
 </script>
@@ -210,6 +231,7 @@ export default {
       .card-subheader {
         font-size: 24px;
         margin: 0;
+        color: $global-dark;
       }
     }
 
@@ -229,7 +251,7 @@ export default {
         width: 96px;
         margin: 8px;
         border-radius: 4px;
-        background: var(--primary-color-transparent);
+        background: var(--primary-color);
         display: flex;
         justify-content: center;
         align-items: center;
@@ -254,7 +276,7 @@ export default {
         width: 200px;
         margin: 16px;
         border-radius: 8px;
-        background: var(--primary-color-transparent);
+        background: var(--primary-color);
 
         .ability-header-area {
           text-align: center;
@@ -274,22 +296,26 @@ export default {
           .proficient-icon-area {
             position: absolute;
             width: 100%;
-            text-align: right;
+            text-align: left;
             top: -8px;
-            right: -8px;
+            left: -8px;
 
             .tooltip {
               width: 100px;
-              margin-left: 120px;
+              margin-left: 2px;
             }
-            .proficient-icon:hover ~ .tooltip {
-              visibility: visible;
-              animation: fade-in 0.3s;
-              animation-fill-mode: forwards;
-            }
-            .proficient-icon:not(:hover) ~ .tooltip {
-              animation: fade-out 0.3s;
-              animation-fill-mode: forwards;
+            .proficient-icon {
+              cursor: pointer;
+
+              &:hover + .tooltip {
+                visibility: visible;
+                animation: fade-in 0.3s;
+                animation-fill-mode: forwards;
+              }
+              &:not(:hover) + .tooltip {
+                animation: fade-out 0.3s;
+                animation-fill-mode: forwards;
+              }
             }
           }
         }
@@ -297,13 +323,37 @@ export default {
         .ability-body-area {
           flex-grow: 1;
           display: flex;
+          flex-direction: column;
           justify-content: center;
           align-items: center;
+          margin-top: -16px;
 
           .ability-value-text {
             font-size: 64px;
             color: var(--primary-text-color);
             margin: 0;
+          }
+
+          .ability-modifier-text {
+            color: var(--primary-text-color);
+            margin: 0;
+            margin-top: -8px;
+            cursor: pointer;
+          }
+
+          .tooltip {
+            width: 175px;
+            margin-left: 0;
+            margin-bottom: -32px;
+          }
+          .ability-modifier-text:hover + .tooltip {
+            visibility: visible;
+            animation: fade-in 0.3s;
+            animation-fill-mode: forwards;
+          }
+          .ability-modifier-text:not(:hover) + .tooltip {
+            animation: fade-out 0.3s;
+            animation-fill-mode: forwards;
           }
         }
 

@@ -125,6 +125,45 @@ describe('Character Creation Abilities Component', () => {
     }
   });
 
+  it('Abilities - Max & Min', async () => {
+    // Each ability uses the same method, so testing one should be sufficient
+    state.selectedAbilities.strength = 0;
+    await wrapper.vm.$nextTick();
+    expect(state.selectedAbilities.strength).toBe(0);
+
+    const inputs = wrapper.findAll('.ability-value');
+    inputs.at(0).element.value = '-5';
+    inputs.at(0).trigger('input');
+    await wrapper.vm.$nextTick();
+
+    expect(state.selectedAbilities.strength).toBe(0);
+
+    inputs.at(0).element.value = '25';
+    inputs.at(0).trigger('input');
+    await wrapper.vm.$nextTick();
+
+    expect(state.selectedAbilities.strength).toBe(20);
+  });
+
+  it('Abilities - Rounding', async () => {
+    // Each ability uses the same method, so testing one should be sufficient
+    state.selectedAbilities.strength = 0;
+    await wrapper.vm.$nextTick();
+    expect(state.selectedAbilities.strength).toBe(0);
+
+    const inputs = wrapper.findAll('.ability-value');
+    inputs.at(0).element.value = '0.5';
+    inputs.at(0).trigger('input');
+    await wrapper.vm.$nextTick();
+
+    expect(state.selectedAbilities.strength).toBe(0);
+    inputs.at(0).element.value = '5.5';
+    inputs.at(0).trigger('input');
+    await wrapper.vm.$nextTick();
+
+    expect(state.selectedAbilities.strength).toBe(5);
+  });
+
   it('Abilities - Adds to Store', () => {
     // Values are added in beforeEach
     expect(state.selectedAbilities).toEqual({

@@ -1,0 +1,116 @@
+import i18n from '@/i18n';
+
+i18n.silentTranslationWarn = true;
+
+const packs = [
+  {
+    id: 'burglars_pack',
+    name: i18n.t('packs.burglars_pack.title'),
+    items: [
+      i18n.t('packs.burglars_pack.backpack'),
+      i18n.t('packs.burglars_pack.ball_bearings'),
+      i18n.t('packs.burglars_pack.string'),
+      i18n.t('packs.burglars_pack.bell'),
+      i18n.t('packs.burglars_pack.candles'),
+      i18n.t('packs.burglars_pack.crowbar'),
+      i18n.t('packs.burglars_pack.hammer'),
+      i18n.t('packs.burglars_pack.pitons'),
+      i18n.t('packs.burglars_pack.hooded_lantern'),
+      i18n.t('packs.burglars_pack.oil_flasks'),
+      i18n.t('packs.burglars_pack.rations'),
+      i18n.t('packs.burglars_pack.tinderbox'),
+      i18n.t('packs.burglars_pack.waterskin'),
+      i18n.t('packs.burglars_pack.hempen_rope'),
+    ],
+  },
+  {
+    id: 'diplomats_pack',
+    name: i18n.t('packs.diplomats_pack.title'),
+    items: [
+      i18n.t('packs.diplomats_pack.chest'),
+      i18n.t('packs.diplomats_pack.maps_and_scrolls'),
+      i18n.t('packs.diplomats_pack.fine_clothes'),
+      i18n.t('packs.diplomats_pack.bottle_of_ink'),
+      i18n.t('packs.diplomats_pack.ink_pen'),
+      i18n.t('packs.diplomats_pack.lamp'),
+      i18n.t('packs.diplomats_pack.oil_flasks'),
+      i18n.t('packs.diplomats_pack.paper'),
+      i18n.t('packs.diplomats_pack.perfume'),
+      i18n.t('packs.diplomats_pack.sealing_wax'),
+      i18n.t('packs.diplomats_pack.soap'),
+    ],
+  },
+  {
+    id: 'dungeoneers_pack',
+    name: i18n.t('packs.dungeoneers_pack.title'),
+    items: [
+      i18n.t('packs.dungeoneers_pack.backpack'),
+      i18n.t('packs.dungeoneers_pack.crowbar'),
+      i18n.t('packs.dungeoneers_pack.hammer'),
+      i18n.t('packs.dungeoneers_pack.pitons'),
+      i18n.t('packs.dungeoneers_pack.torches'),
+      i18n.t('packs.dungeoneers_pack.tinderbox'),
+      i18n.t('packs.dungeoneers_pack.rations'),
+      i18n.t('packs.dungeoneers_pack.waterskin'),
+      i18n.t('packs.dungeoneers_pack.hempen_rope'),
+    ],
+  },
+  {
+    id: 'entertainers_pack',
+    name: i18n.t('packs.entertainers_pack.title'),
+    items: [
+      i18n.t('packs.entertainers_pack.backpack'),
+      i18n.t('packs.entertainers_pack.bedroll'),
+      i18n.t('packs.entertainers_pack.costumes'),
+      i18n.t('packs.entertainers_pack.candles'),
+      i18n.t('packs.entertainers_pack.rations'),
+      i18n.t('packs.entertainers_pack.waterskin'),
+      i18n.t('packs.entertainers_pack.disguise_kit'),
+    ],
+  },
+  {
+    id: 'explorers_pack',
+    name: i18n.t('packs.explorers_pack.title'),
+    items: [
+      i18n.t('packs.explorers_pack.backpack'),
+      i18n.t('packs.explorers_pack.bedroll'),
+      i18n.t('packs.explorers_pack.mess_kit'),
+      i18n.t('packs.explorers_pack.tinderbox'),
+      i18n.t('packs.explorers_pack.torches'),
+      i18n.t('packs.explorers_pack.rations'),
+      i18n.t('packs.explorers_pack.waterskin'),
+      i18n.t('packs.explorers_pack.hempen_rope'),
+    ],
+  },
+  {
+    id: 'priests_pack',
+    name: i18n.t('packs.priests_pack.title'),
+    items: [
+      i18n.t('packs.priests_pack.backpack'),
+      i18n.t('packs.priests_pack.blanket'),
+      i18n.t('packs.priests_pack.candles'),
+      i18n.t('packs.priests_pack.tinderbox'),
+      i18n.t('packs.priests_pack.alms_box'),
+      i18n.t('packs.priests_pack.incense_blocks'),
+      i18n.t('packs.priests_pack.censer'),
+      i18n.t('packs.priests_pack.vestments'),
+      i18n.t('packs.priests_pack.rations'),
+      i18n.t('packs.priests_pack.waterskin'),
+    ],
+  },
+  {
+    id: 'scholars_pack',
+    name: i18n.t('packs.scholars_pack.title'),
+    items: [
+      i18n.t('packs.scholars_pack.backpack'),
+      i18n.t('packs.scholars_pack.book_of_lore'),
+      i18n.t('packs.scholars_pack.bottle_of_ink'),
+      i18n.t('packs.scholars_pack.ink_pen'),
+      i18n.t('packs.scholars_pack.parchment'),
+      i18n.t('packs.scholars_pack.bag_of_sand'),
+      i18n.t('packs.scholars_pack.knife'),
+    ],
+  },
+];
+
+export default packs;

@@ -25,7 +25,11 @@
           <button
             id="lawful-good-alignment"
             class="description-alignment card"
-            :class="{ 'selected-alignment': selectedAlignment === ALIGNMENTS.lawfulGood }"
+            :class="{
+              'selected-alignment': selectedAlignment === ALIGNMENTS.lawfulGood,
+              'not-selected-alignment':
+                selectedAlignment && selectedAlignment !== ALIGNMENTS.lawfulGood,
+            }"
             @click="selectedAlignment = ALIGNMENTS.lawfulGood"
           >
             <p class="alignment-header">
@@ -36,7 +40,11 @@
           <button
             id="neutral-good-alignment"
             class="description-alignment card"
-            :class="{ 'selected-alignment': selectedAlignment === ALIGNMENTS.neutralGood }"
+            :class="{
+              'selected-alignment': selectedAlignment === ALIGNMENTS.neutralGood,
+              'not-selected-alignment':
+                selectedAlignment && selectedAlignment !== ALIGNMENTS.neutralGood,
+            }"
             @click="selectedAlignment = ALIGNMENTS.neutralGood"
           >
             <p class="alignment-header">
@@ -47,7 +55,11 @@
           <button
             id="chaotic-good-alignment"
             class="description-alignment card"
-            :class="{ 'selected-alignment': selectedAlignment === ALIGNMENTS.chaoticGood }"
+            :class="{
+              'selected-alignment': selectedAlignment === ALIGNMENTS.chaoticGood,
+              'not-selected-alignment':
+                selectedAlignment && selectedAlignment !== ALIGNMENTS.chaoticGood,
+            }"
             @click="selectedAlignment = ALIGNMENTS.chaoticGood"
           >
             <p class="alignment-header">
@@ -59,7 +71,11 @@
           <button
             id="lawful-neutral-alignment"
             class="description-alignment card"
-            :class="{ 'selected-alignment': selectedAlignment === ALIGNMENTS.lawfulNeutral }"
+            :class="{
+              'selected-alignment': selectedAlignment === ALIGNMENTS.lawfulNeutral,
+              'not-selected-alignment':
+                selectedAlignment && selectedAlignment !== ALIGNMENTS.lawfulNeutral,
+            }"
             @click="selectedAlignment = ALIGNMENTS.lawfulNeutral"
           >
             <p class="alignment-header">
@@ -70,7 +86,11 @@
           <button
             id="neutral-alignment"
             class="description-alignment card"
-            :class="{ 'selected-alignment': selectedAlignment === ALIGNMENTS.neutral }"
+            :class="{
+              'selected-alignment': selectedAlignment === ALIGNMENTS.neutral,
+              'not-selected-alignment':
+                selectedAlignment && selectedAlignment !== ALIGNMENTS.neutral,
+            }"
             @click="selectedAlignment = ALIGNMENTS.neutral"
           >
             <p class="alignment-header">
@@ -81,7 +101,11 @@
           <button
             id="chaotic-neutral-alignment"
             class="description-alignment card"
-            :class="{ 'selected-alignment': selectedAlignment === ALIGNMENTS.chaoticNeutral }"
+            :class="{
+              'selected-alignment': selectedAlignment === ALIGNMENTS.chaoticNeutral,
+              'not-selected-alignment':
+                selectedAlignment && selectedAlignment !== ALIGNMENTS.chaoticNeutral,
+            }"
             @click="selectedAlignment = ALIGNMENTS.chaoticNeutral"
           >
             <p class="alignment-header">
@@ -93,7 +117,11 @@
           <button
             id="lawful-evil-alignment"
             class="description-alignment card"
-            :class="{ 'selected-alignment': selectedAlignment === ALIGNMENTS.lawfulEvil }"
+            :class="{
+              'selected-alignment': selectedAlignment === ALIGNMENTS.lawfulEvil,
+              'not-selected-alignment':
+                selectedAlignment && selectedAlignment !== ALIGNMENTS.lawfulEvil,
+            }"
             @click="selectedAlignment = ALIGNMENTS.lawfulEvil"
           >
             <p class="alignment-header">
@@ -104,7 +132,11 @@
           <button
             id="neutral-evil-alignment"
             class="description-alignment card"
-            :class="{ 'selected-alignment': selectedAlignment === ALIGNMENTS.neutralEvil }"
+            :class="{
+              'selected-alignment': selectedAlignment === ALIGNMENTS.neutralEvil,
+              'not-selected-alignment':
+                selectedAlignment && selectedAlignment !== ALIGNMENTS.neutralEvil,
+            }"
             @click="selectedAlignment = ALIGNMENTS.neutralEvil"
           >
             <p class="alignment-header">
@@ -115,7 +147,11 @@
           <button
             id="chaotic-evil-alignment"
             class="description-alignment card"
-            :class="{ 'selected-alignment': selectedAlignment === ALIGNMENTS.chaoticEvil }"
+            :class="{
+              'selected-alignment': selectedAlignment === ALIGNMENTS.chaoticEvil,
+              'not-selected-alignment':
+                selectedAlignment && selectedAlignment !== ALIGNMENTS.chaoticEvil,
+            }"
             @click="selectedAlignment = ALIGNMENTS.chaoticEvil"
           >
             <p class="alignment-header">
@@ -270,7 +306,7 @@ $alignment-margin: 16px;
         border: solid 4px transparent;
 
         &:hover {
-          border: solid 4px var(--primary-text-color);
+          border: solid 4px var(--secondary-text-color);
         }
 
         &:disabled {
@@ -291,17 +327,28 @@ $alignment-margin: 16px;
         .alignment-header {
           margin-top: 0;
           margin-bottom: 16px;
-          font-size: 32px;
+          font-size: 28px;
         }
 
         .alignment-icon {
-          margin: 0 auto;
           padding: 8px;
           fill: var(--primary-text-color);
+          height: 70%;
         }
       }
       .selected-alignment {
-        border: solid 4px var(--primary-text-color) !important;
+        border: solid 4px var(--secondary-text-color) !important;
+      }
+      .not-selected-alignment {
+        background: $disabled !important;
+
+        .alignment-header {
+          color: var(--secondary-text-color);
+        }
+
+        .alignment-icon {
+          fill: var(--secondary-text-color);
+        }
       }
     }
 

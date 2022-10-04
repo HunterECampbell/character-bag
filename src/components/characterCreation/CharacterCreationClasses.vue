@@ -201,14 +201,15 @@ export default {
         align-items: center;
         align-self: center;
         border: solid 4px transparent;
-        background: var(--primary-color-transparent);
+        background: var(--primary-color);
         margin: 16px;
         padding: 0;
         transition-duration: 0.3s;
         cursor: pointer;
 
         &:hover {
-          border: solid 4px var(--primary-text-color);
+          background: var(--primary-color-lighter);
+          border: solid 4px var(--secondary-text-color);
         }
 
         &:disabled {
@@ -246,6 +247,7 @@ export default {
         .class-icon {
           padding: 8px 0;
           fill: var(--primary-text-color);
+          height: 70%;
 
           ::v-deep .cls-1,
           ::v-deep .cls-2,
@@ -256,13 +258,13 @@ export default {
         }
       }
       .selected-class {
-        border: solid 4px var(--primary-text-color);
+        border: solid 4px var(--secondary-text-color);
       }
     }
   }
 
   #class-data-card {
-    width: 60%;
+    width: 70%;
     max-height: 80%;
 
     #class-data-header-area {

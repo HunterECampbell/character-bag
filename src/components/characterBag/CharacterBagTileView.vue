@@ -16,17 +16,15 @@
         class="character-card card"
         :class="[`${character.color}`, { dragging }]"
         tabindex="0"
-        :title="`${$t('character_bag.buttons.titles.character_start')} ${
-          character.name
-        } ${$t('character_bag.buttons.titles.character_end')}`"
+        :title="`${$t('character_bag.buttons.titles.character_start')} ${character.name} ${$t(
+          'character_bag.buttons.titles.character_end',
+        )}`"
         @click="openCharacter(character.uuid)"
       >
         <h2 class="character-header">
           {{ character.name }}
         </h2>
-        <p class="character-subheader">
-          {{ character.race }} | {{ character.class }}
-        </p>
+        <p class="character-subheader">{{ character.race }} | {{ character.class }}</p>
         <component :is="character.icon" />
       </button>
     </draggable>
@@ -34,16 +32,16 @@
 </template>
 
 <script>
-import { mapGetters, mapMutations } from "vuex";
-import draggable from "vuedraggable";
+import { mapGetters, mapMutations } from 'vuex';
+import draggable from 'vuedraggable';
 
 export default {
-  name: "CharacterBagTileView",
+  name: 'CharacterBagTileView',
   components: {
     draggable,
   },
   computed: {
-    ...mapGetters("characters", ["characters", "dragging"]),
+    ...mapGetters('characters', ['characters', 'dragging']),
     charactersList: {
       get() {
         return this.characters;
@@ -54,15 +52,15 @@ export default {
     },
   },
   mounted() {
-    this.setAllElementBackgroundColors(".character-card");
+    this.setAllElementBackgroundColors('.character-card');
   },
   methods: {
-    ...mapMutations("characters", ["setCharacters"]),
-    ...mapMutations("general", ["setElementBackgroundColor"]),
+    ...mapMutations('characters', ['setCharacters']),
+    ...mapMutations('general', ['setElementBackgroundColor']),
     openCharacter(uuid) {
       // TODO: Open character
       if (!this.dragging) {
-        console.log("UUID:", uuid);
+        console.log('UUID:', uuid);
       }
     },
     setAllElementBackgroundColors(element) {
@@ -70,6 +68,7 @@ export default {
       characterCards.forEach((card) => {
         this.setElementBackgroundColor({
           element: card,
+          elementIndex: 2,
         });
       });
     },
@@ -110,17 +109,20 @@ export default {
       .character-header {
         margin: 0;
         font-size: 24px;
+        color: $global-white;
       }
 
       .character-subheader {
         margin-top: 4px;
         margin-bottom: 8px;
         font-size: 16px;
+        color: $global-white;
       }
 
       svg {
         margin: 8px 0;
         fill: white;
+        height: 80%;
       }
     }
     .dragging {

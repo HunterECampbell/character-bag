@@ -1,5 +1,5 @@
 <template>
-  <div class="bonus-selections">
+  <div class="bonus-selections" :class="{ 'class-selected': selectedClass.id }">
     <div v-if="classData.id === 'custom'" class="input-area">
       <label for="custom-class-input">{{
         $t('character_creation.classes.modal.inputs.class')
@@ -151,7 +151,7 @@
           v-for="(enemyLanguage, enemyLanguageIndex) in enemyLanguages.choices"
           :id="`enemy-languages-bonus-${enemyLanguageIndex}`"
           :key="`enemy-languages-bonus-${enemyLanguageIndex}`"
-          class="bonus-item card"
+          class="bonus-item bonus-item-large card"
           :class="{
             selected: bonuses.enemyLanguages.selected.includes(enemyLanguage),
           }"
@@ -165,9 +165,11 @@
           "
           @click="updateEnemyLanguageSelections(enemyLanguage)"
         >
-          <p class="bonus-item-label enemy-language-bonus-item-label">
-            {{ enemyLanguage }}
-          </p>
+          <LanguageDisplay
+            class="bonus-item-label enemy-language-bonus-item-label"
+            :language="enemyLanguage"
+            hasWrapper
+          />
         </button>
       </div>
     </div>
@@ -424,7 +426,7 @@
           v-for="(cantrip, cantripIndex) in cantrips.choices"
           :id="`cantrip-bonus-${cantripIndex}`"
           :key="`cantrip-bonus-${cantripIndex}`"
-          class="bonus-item card"
+          class="bonus-item spell-item card"
           :class="{ selected: bonuses.cantrips.selected.includes(cantrip) }"
           :title="`${cantrip.name} ${$t(
             'character_creation.classes.modal.buttons.titles.cantrip_bonus',
@@ -432,13 +434,7 @@
           :disabled="!bonuses.cantrips.selected.includes(cantrip) && bonuses.cantrips.amount === 0"
           @click="openModalWithSpellData(cantrip)"
         >
-          <div class="icons-area">
-            <mdicon v-if="cantrip.damage" class="attack-icon icon" name="sword-cross" />
-            <mdicon v-if="cantrip.healing" class="heal-icon icon" name="bottle-tonic-plus" />
-          </div>
-          <p class="bonus-item-label">
-            {{ cantrip.name }}
-          </p>
+          <SpellDisplay :spell="cantrip" :learnedSpellIDs="selectedCantripIDs" hasWrapper />
         </button>
       </div>
     </div>
@@ -458,7 +454,7 @@
           v-for="(level1Spell, level1SpellIndex) in level1Spells.choices"
           :id="`level-1-spell-bonus-${level1SpellIndex}`"
           :key="`level-1-spell-bonus-${level1SpellIndex}`"
-          class="bonus-item card"
+          class="bonus-item spell-item card"
           :class="{
             selected: bonuses.level1Spells.selected.includes(level1Spell),
           }"
@@ -471,13 +467,7 @@
           "
           @click="openModalWithSpellData(level1Spell)"
         >
-          <div class="icons-area">
-            <mdicon v-if="level1Spell.damage" class="attack-icon icon" name="sword-cross" />
-            <mdicon v-if="level1Spell.healing" class="heal-icon icon" name="bottle-tonic-plus" />
-          </div>
-          <p class="bonus-item-label">
-            {{ level1Spell.name }}
-          </p>
+          <SpellDisplay :spell="level1Spell" :learnedSpellIDs="selectedLevel1SpellIDs" hasWrapper />
         </button>
       </div>
     </div>
@@ -503,9 +493,7 @@
           :disabled="!bonuses.tools.selected.includes(tool) && bonuses.tools.amount === 0"
           @click="updateToolSelections(tool)"
         >
-          <p class="bonus-item-label">
-            {{ tool }}
-          </p>
+          <p class="bonus-item-label">{{ tool }}</p>
         </button>
       </div>
     </div>
@@ -597,29 +585,29 @@
               class="bonus-item card"
               :class="{
                 selected: choice.selected.includes(item),
+                'armor-item': item.itemType && item.itemType === CONSTS.ARMOR,
+                'weapon-item': item.itemType && item.itemType === CONSTS.WEAPON,
                 'pack-item': checkIsAPack(itemGroup),
               }"
-              :title="`${item.pack ? $t(`packs.${item.pack}.title`) : item} ${$t(
-                'character_creation.classes.modal.buttons.titles.general',
-              )}`"
+              :title="`${
+                item.pack ? $t(`packs.${item.pack}.title`) : item.name ? item.name : item
+              } ${$t('character_creation.classes.modal.buttons.titles.general')}`"
               :disabled="!choice.selected.includes(item) && choice.amount === 0"
               @click="updateEquipmentSelections(item, equipment.choices.indexOf(choice))"
             >
-              <div v-if="checkIsAPack(itemGroup)" class="pack-div">
-                <p class="class-feature-title">
-                  {{ $t(`packs.${item.pack}.title`) }}
-                </p>
-                <div class="pack-items-list">
-                  <ul>
-                    <li
-                      v-for="(packItem, packIndex) in packs[item.pack]"
-                      :key="`pack-item-${packIndex}`"
-                    >
-                      {{ packItem }}
-                    </li>
-                  </ul>
-                </div>
-              </div>
+              <ArmorDisplay
+                v-if="item.itemType && item.itemType === CONSTS.ARMOR"
+                :armorData="item"
+                :proficient="isArmorProficient(item)"
+                hasWrapper
+              />
+              <WeaponDisplay
+                v-else-if="item.itemType && item.itemType === CONSTS.WEAPON"
+                :weaponData="item"
+                :proficient="isWeaponProficient(item)"
+                hasWrapper
+              />
+              <PackDisplay v-else-if="checkIsAPack(itemGroup)" :pack="item.pack" hasWrapper />
               <p v-else class="bonus-item-label">
                 {{ item }}
               </p>
@@ -678,16 +666,35 @@
 </template>
 
 <script>
+import { mapGetters } from 'vuex';
 import { mixin as clickaway } from 'vue-clickaway';
 import { isEqual } from 'lodash';
-import cantripsJSON from '@/dataJSON/spellsJSON/cantripsJSON';
-import level1JSON from '@/dataJSON/spellsJSON/level1JSON';
+import ArmorDisplay from '@/components/general/ArmorDisplay.vue';
+import LanguageDisplay from '@/components/general/LanguageDisplay.vue';
+import PackDisplay from '@/components/general/PackDisplay.vue';
 import SpellData from '@/components/spellLibrary/SpellData.vue';
+import SpellDisplay from '@/components/general/SpellDisplay.vue';
+import WeaponDisplay from '@/components/general/WeaponDisplay.vue';
+
+import armorsJSON from '@/dataJSON/armorsJSON.js';
+import cantripsJSON from '@/dataJSON/spellsJSON/cantripsJSON.js';
+import favoredEnemiesJSON from '@/dataJSON/favoredEnemiesJSON.js';
+import favoredTerrainsJSON from '@/dataJSON/favoredTerrainsJSON.js';
+import level1JSON from '@/dataJSON/spellsJSON/level1JSON.js';
+import musicalInstrumentsJSON from '@/dataJSON/musicalInstrumentsJSON.js';
+import skillsJSON from '@/dataJSON/skillsJSON.js';
+import statsJSON from '@/dataJSON/statsJSON';
+import weaponsJSON from '@/dataJSON/weaponsJSON';
 
 export default {
   name: 'BonusSelections',
   components: {
+    ArmorDisplay,
+    LanguageDisplay,
+    PackDisplay,
     SpellData,
+    SpellDisplay,
+    WeaponDisplay,
   },
   mixins: [clickaway],
   props: {
@@ -699,46 +706,6 @@ export default {
   data() {
     return {
       allowedEnemyLanguages: [],
-      availableArmors: [
-        this.$t('armors.breastplate'),
-        this.$t('armors.chain_mail'),
-        this.$t('armors.chain_shirt'),
-        this.$t('armors.half_plate'),
-        this.$t('armors.hide'),
-        this.$t('armors.leather'),
-        this.$t('armors.padded'),
-        this.$t('armors.plate'),
-        this.$t('armors.ring_mail'),
-        this.$t('armors.scale_mail'),
-        this.$t('armors.shield'),
-        this.$t('armors.splint'),
-        this.$t('armors.studded_leather'),
-        this.$t('armors.wooden_shield'),
-      ],
-      availableFavoredEnemies: [
-        this.$t('enemy_types.aberrations'),
-        this.$t('enemy_types.beasts'),
-        this.$t('enemy_types.celestials'),
-        this.$t('enemy_types.constructs'),
-        this.$t('enemy_types.dragons'),
-        this.$t('enemy_types.elementals'),
-        this.$t('enemy_types.fey'),
-        this.$t('enemy_types.fiends'),
-        this.$t('enemy_types.giants'),
-        this.$t('enemy_types.monstrosities'),
-        this.$t('enemy_types.oozes'),
-        this.$t('enemy_types.plants'),
-        this.$t('enemy_types.undead'),
-      ],
-      availableFavoredTerrains: [
-        this.$t('terrains.arctic'),
-        this.$t('terrains.coast'),
-        this.$t('terrains.desert'),
-        this.$t('terrains.forest'),
-        this.$t('terrains.grassland'),
-        this.$t('terrains.mountain'),
-        this.$t('terrains.swamp'),
-      ],
       availableLands: {
         arctic: [
           this.$t('character_creation.classes.druid.lands.arctic.hold_person'),
@@ -811,222 +778,15 @@ export default {
           this.$t('character_creation.classes.druid.lands.swamp.scrying'),
         ],
       },
-      availableLanguages: [
-        this.$t('languages.abyssal'),
-        this.$t('languages.celestial'),
-        this.$t('languages.common'),
-        this.$t('languages.deep_speech'),
-        this.$t('languages.draconic'),
-        this.$t('languages.dwarvish'),
-        this.$t('languages.elvish'),
-        this.$t('languages.giant'),
-        this.$t('languages.gnomish'),
-        this.$t('languages.goblin'),
-        this.$t('languages.halfling'),
-        this.$t('languages.infernal'),
-        this.$t('languages.orc'),
-        this.$t('languages.primordial'),
-        this.$t('languages.sylvan'),
-        this.$t('languages.undercommon'),
-      ],
-      availableMartialWeapons: [
-        this.$t('proficiencies.battleaxe'),
-        this.$t('proficiencies.blowgun'),
-        this.$t('proficiencies.flail'),
-        this.$t('proficiencies.glaive'),
-        this.$t('proficiencies.greataxe'),
-        this.$t('proficiencies.greatsword'),
-        this.$t('proficiencies.halberd'),
-        this.$t('proficiencies.hand_crossbow'),
-        this.$t('proficiencies.heavy_crossbow'),
-        this.$t('proficiencies.lance'),
-        this.$t('proficiencies.longbow'),
-        this.$t('proficiencies.longsword'),
-        this.$t('proficiencies.maul'),
-        this.$t('proficiencies.morningstar'),
-        this.$t('proficiencies.net'),
-        this.$t('proficiencies.pike'),
-        this.$t('proficiencies.rapier'),
-        this.$t('proficiencies.scimitar'),
-        this.$t('proficiencies.shortsword'),
-        this.$t('proficiencies.trident'),
-        this.$t('proficiencies.war_pick'),
-        this.$t('proficiencies.warhammer'),
-        this.$t('proficiencies.whip'),
-      ],
-      availableMusicalInstruments: [
-        this.$t('musical_instruments.bagpipes'),
-        this.$t('musical_instruments.drum'),
-        this.$t('musical_instruments.dulcimer'),
-        this.$t('musical_instruments.flute'),
-        this.$t('musical_instruments.lute'),
-        this.$t('musical_instruments.lyre'),
-        this.$t('musical_instruments.horn'),
-        this.$t('musical_instruments.pan_flute'),
-        this.$t('musical_instruments.shawm'),
-        this.$t('musical_instruments.viol'),
-      ],
-      availableSimpleMeleeWeapons: [
-        this.$t('proficiencies.club'),
-        this.$t('proficiencies.dagger'),
-        this.$t('proficiencies.greatclub'),
-        this.$t('proficiencies.handaxe'),
-        this.$t('proficiencies.javelin'),
-        this.$t('proficiencies.light_hammer'),
-        this.$t('proficiencies.mace'),
-        this.$t('proficiencies.quarterstaff'),
-        this.$t('proficiencies.sickle'),
-        this.$t('proficiencies.spear'),
-      ],
-      availableSimpleWeapons: [
-        this.$t('proficiencies.club'),
-        this.$t('proficiencies.dagger'),
-        this.$t('proficiencies.dart'),
-        this.$t('proficiencies.greatclub'),
-        this.$t('proficiencies.handaxe'),
-        this.$t('proficiencies.javelin'),
-        this.$t('proficiencies.light_crossbow'),
-        this.$t('proficiencies.light_hammer'),
-        this.$t('proficiencies.mace'),
-        this.$t('proficiencies.quarterstaff'),
-        this.$t('proficiencies.shortbow'),
-        this.$t('proficiencies.sickle'),
-        this.$t('proficiencies.sling'),
-        this.$t('proficiencies.spear'),
-      ],
-      availableSkills: [
-        this.$t('skills.acrobatics'),
-        this.$t('skills.animal_handling'),
-        this.$t('skills.arcana'),
-        this.$t('skills.athletics'),
-        this.$t('skills.deception'),
-        this.$t('skills.history'),
-        this.$t('skills.insight'),
-        this.$t('skills.intimidation'),
-        this.$t('skills.investigation'),
-        this.$t('skills.medicine'),
-        this.$t('skills.nature'),
-        this.$t('skills.perception'),
-        this.$t('skills.performance'),
-        this.$t('skills.persuasion'),
-        this.$t('skills.religion'),
-        this.$t('skills.sleight_of_hand'),
-        this.$t('skills.stealth'),
-        this.$t('skills.survival'),
-      ],
-      availableStats: [
-        this.$t('stats.charisma'),
-        this.$t('stats.constitution'),
-        this.$t('stats.dexterity'),
-        this.$t('stats.intelligence'),
-        this.$t('stats.strength'),
-        this.$t('stats.wisdom'),
-      ],
-      enemyLanguagesSpoken: {
-        aberrations: [this.$t('languages.deep_speech'), this.$t('languages.undercommon')],
-        beasts: [],
-        celestials: [this.$t('languages.celestial')],
-        constructs: [],
-        dragons: [this.$t('languages.draconic')],
-        elementals: [this.$t('languages.primordial')],
-        fey: [this.$t('languages.sylvan')],
-        fiends: [this.$t('languages.abyssal'), this.$t('languages.infernal')],
-        giants: [this.$t('languages.giant')],
-        monstrosities: [
-          this.$t('languages.primordial'),
-          this.$t('languages.sylvan'),
-          this.$t('languages.undercommon'),
-        ],
-        oozes: [],
-        plants: [],
-        undead: [],
-      },
-      packs: {
-        burglars_pack: [
-          this.$t('packs.burglars_pack.backpack'),
-          this.$t('packs.burglars_pack.ball_bearings'),
-          this.$t('packs.burglars_pack.string'),
-          this.$t('packs.burglars_pack.bell'),
-          this.$t('packs.burglars_pack.candles'),
-          this.$t('packs.burglars_pack.crowbar'),
-          this.$t('packs.burglars_pack.hammer'),
-          this.$t('packs.burglars_pack.pitons'),
-          this.$t('packs.burglars_pack.hooded_lantern'),
-          this.$t('packs.burglars_pack.oil_flasks'),
-          this.$t('packs.burglars_pack.rations'),
-          this.$t('packs.burglars_pack.tinderbox'),
-          this.$t('packs.burglars_pack.waterskin'),
-          this.$t('packs.burglars_pack.hempen_rope'),
-        ],
-        diplomats_pack: [
-          this.$t('packs.diplomats_pack.chest'),
-          this.$t('packs.diplomats_pack.maps_and_scrolls'),
-          this.$t('packs.diplomats_pack.fine_clothes'),
-          this.$t('packs.diplomats_pack.bottle_of_ink'),
-          this.$t('packs.diplomats_pack.ink_pen'),
-          this.$t('packs.diplomats_pack.lamp'),
-          this.$t('packs.diplomats_pack.oil_flasks'),
-          this.$t('packs.diplomats_pack.paper'),
-          this.$t('packs.diplomats_pack.perfume'),
-          this.$t('packs.diplomats_pack.sealing_wax'),
-          this.$t('packs.diplomats_pack.soap'),
-        ],
-        dungeoneers_pack: [
-          this.$t('packs.dungeoneers_pack.backpack'),
-          this.$t('packs.dungeoneers_pack.crowbar'),
-          this.$t('packs.dungeoneers_pack.hammer'),
-          this.$t('packs.dungeoneers_pack.pitons'),
-          this.$t('packs.dungeoneers_pack.torches'),
-          this.$t('packs.dungeoneers_pack.tinderbox'),
-          this.$t('packs.dungeoneers_pack.rations'),
-          this.$t('packs.dungeoneers_pack.waterskin'),
-          this.$t('packs.dungeoneers_pack.hempen_rope'),
-        ],
-        entertainers_pack: [
-          this.$t('packs.entertainers_pack.backpack'),
-          this.$t('packs.entertainers_pack.bedroll'),
-          this.$t('packs.entertainers_pack.costumes'),
-          this.$t('packs.entertainers_pack.candles'),
-          this.$t('packs.entertainers_pack.rations'),
-          this.$t('packs.entertainers_pack.waterskin'),
-          this.$t('packs.entertainers_pack.disguise_kit'),
-        ],
-        explorers_pack: [
-          this.$t('packs.explorers_pack.backpack'),
-          this.$t('packs.explorers_pack.bedroll'),
-          this.$t('packs.explorers_pack.mess_kit'),
-          this.$t('packs.explorers_pack.tinderbox'),
-          this.$t('packs.explorers_pack.torches'),
-          this.$t('packs.explorers_pack.rations'),
-          this.$t('packs.explorers_pack.waterskin'),
-          this.$t('packs.explorers_pack.hempen_rope'),
-        ],
-        priests_pack: [
-          this.$t('packs.priests_pack.backpack'),
-          this.$t('packs.priests_pack.blanket'),
-          this.$t('packs.priests_pack.candles'),
-          this.$t('packs.priests_pack.tinderbox'),
-          this.$t('packs.priests_pack.alms_box'),
-          this.$t('packs.priests_pack.incense_blocks'),
-          this.$t('packs.priests_pack.censer'),
-          this.$t('packs.priests_pack.vestments'),
-          this.$t('packs.priests_pack.rations'),
-          this.$t('packs.priests_pack.waterskin'),
-        ],
-        scholars_pack: [
-          this.$t('packs.scholars_pack.backpack'),
-          this.$t('packs.scholars_pack.book_of_lore'),
-          this.$t('packs.scholars_pack.bottle_of_ink'),
-          this.$t('packs.scholars_pack.ink_pen'),
-          this.$t('packs.scholars_pack.parchment'),
-          this.$t('packs.scholars_pack.bag_of_sand'),
-          this.$t('packs.scholars_pack.knife'),
-        ],
+      CONSTS: {
+        ARMOR: 'armor',
+        WEAPON: 'weapon',
       },
       showSpellData: false,
     };
   },
   computed: {
+    ...mapGetters('characterCreation', ['selectedClass', 'selectedRace']),
     armors() {
       return this.bonuses?.armors ?? [];
     },
@@ -1063,8 +823,11 @@ export default {
       let choices = [];
       if (this.bonuses?.enemyLanguages) {
         if (this.bonuses?.enemyLanguages?.choices?.[0] === 'all') {
+          let langs = favoredEnemiesJSON.map((enemy) => enemy.languages);
+          let langsConcat = [].concat.apply([], langs);
+          let uniqueLangs = [...new Set(langsConcat)];
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-          this.bonuses.enemyLanguages.choices = this.availableLanguages;
+          this.bonuses.enemyLanguages.choices = uniqueLangs;
         }
         choices = this.bonuses.enemyLanguages;
       }
@@ -1081,7 +844,7 @@ export default {
       if (this.bonuses?.favoredEnemies) {
         if (this.bonuses?.favoredEnemies?.choices?.[0] === 'all') {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-          this.bonuses.favoredEnemies.choices = this.availableFavoredEnemies;
+          this.bonuses.favoredEnemies.choices = favoredEnemiesJSON.map((enemy) => enemy.name);
         }
         choices = this.bonuses.favoredEnemies;
       }
@@ -1092,7 +855,7 @@ export default {
       if (this.bonuses?.favoredTerrains) {
         if (this.bonuses?.favoredTerrains?.choices?.[0] === 'all') {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-          this.bonuses.favoredTerrains.choices = this.availableFavoredTerrains;
+          this.bonuses.favoredTerrains.choices = favoredTerrainsJSON.map((terrain) => terrain.name);
         }
         choices = this.bonuses.favoredTerrains;
       }
@@ -1133,12 +896,24 @@ export default {
 
       return filteredLevel1Spells;
     },
+    selectedCantripIDs() {
+      const selectedCantripIDs = this.bonuses.cantrips.selected.map((cantrip) => {
+        return cantrip.id;
+      });
+      return selectedCantripIDs;
+    },
+    selectedLevel1SpellIDs() {
+      const selectedLevel1SpellIDs = this.bonuses.level1Spells.selected.map((level1Spell) => {
+        return level1Spell.id;
+      });
+      return selectedLevel1SpellIDs;
+    },
     skills() {
       let choices = [];
       if (this.bonuses?.skills) {
         if (this.bonuses?.skills?.choices?.[0] === 'all') {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-          this.bonuses.skills.choices = this.availableSkills;
+          this.bonuses.skills.choices = skillsJSON.map((skill) => skill.name);
         }
         choices = this.bonuses.skills;
       }
@@ -1149,7 +924,7 @@ export default {
       if (this.bonuses?.spellModifiers) {
         if (this.bonuses?.spellModifiers?.choices?.[0] === 'all') {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-          this.bonuses.spellModifiers.choices = this.availableStats;
+          this.bonuses.spellModifiers.choices = statsJSON.map((stat) => stat.name);
         }
         choices = this.bonuses.spellModifiers;
       }
@@ -1160,7 +935,7 @@ export default {
       if (this.bonuses?.stats) {
         if (this.bonuses?.stats?.choices?.[0] === 'all') {
           // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-          this.bonuses.stats.choices = this.availableStats;
+          this.bonuses.stats.choices = statsJSON.map((stat) => stat.name);
         }
         choices = this.bonuses.stats;
       }
@@ -1170,7 +945,8 @@ export default {
       let choices = [];
       if (this.bonuses?.tools?.choices?.length > 0) {
         this.bonuses?.tools?.choices?.forEach((choice) => {
-          if (choice === 'musical_instruments') choices.push(this.availableMusicalInstruments);
+          if (choice === 'musical_instruments')
+            choices.push(musicalInstrumentsJSON.map((instrument) => instrument.name));
           else choices.push(choice);
         });
         // eslint-disable-next-line vue/no-side-effects-in-computed-properties
@@ -1311,7 +1087,9 @@ export default {
     filterEnemyLanguages() {
       if (this.bonuses?.favoredEnemies?.selected?.length > 0) {
         const selectedEnemy = this.bonuses.favoredEnemies.selected[0].toLowerCase();
-        this.allowedEnemyLanguages = this.enemyLanguagesSpoken[selectedEnemy];
+        this.allowedEnemyLanguages = favoredEnemiesJSON.filter(
+          (enemy) => enemy.id === selectedEnemy,
+        )[0].languages;
         switch (selectedEnemy) {
           case 'beasts':
           case 'constructs':
@@ -1348,11 +1126,62 @@ export default {
     },
     getAvailableItems(itemList, choiceGroups) {
       const itemLists = {
-        all_armors: this.availableArmors,
-        martial_weapons: this.availableMartialWeapons,
-        musical_instruments: this.availableMusicalInstruments,
-        simple_melee_weapons: this.availableSimpleMeleeWeapons,
-        simple_weapons: this.availableSimpleWeapons,
+        all_armors: armorsJSON
+          .filter((armor) => ![].concat.apply([], choiceGroups).includes(armor.name))
+          .map((armor) => {
+            armor.itemType = this.CONSTS.ARMOR;
+            return armor;
+          }),
+        martial_weapons: weaponsJSON
+          .filter(
+            (weapon) =>
+              weapon.weaponType === this.$t('weapons.types.martial_melee') ||
+              weapon.weaponType === this.$t('weapons.types.martial_ranged'),
+          )
+          .filter((weapon) => ![].concat.apply([], choiceGroups).includes(weapon.name))
+          .filter((weapon) => weapon.id !== 'shortsword_right' && weapon.id !== 'shortsword_left')
+          .map((weapon) => {
+            weapon.itemType = this.CONSTS.WEAPON;
+            return weapon;
+          }),
+        musical_instruments: musicalInstrumentsJSON
+          .filter((instrument) => ![].concat.apply([], choiceGroups).includes(instrument.name))
+          .map((instrument) => instrument.name),
+        simple_melee_weapons: weaponsJSON
+          .filter((weapon) => weapon.weaponType === this.$t('weapons.types.simple_melee'))
+          .filter((weapon) => ![].concat.apply([], choiceGroups).includes(weapon.name))
+          .filter(
+            (weapon) =>
+              weapon.id !== '2_daggers' &&
+              weapon.id !== '2_handaxes' &&
+              weapon.id !== '4_javelins' &&
+              weapon.id !== '5_javelins',
+          )
+          .map((weapon) => {
+            weapon.itemType = this.CONSTS.WEAPON;
+            return weapon;
+          }),
+        simple_weapons: weaponsJSON
+          .filter(
+            (weapon) =>
+              weapon.weaponType === this.$t('weapons.types.simple_melee') ||
+              weapon.weaponType === this.$t('weapons.types.simple_ranged'),
+          )
+          .filter((weapon) => ![].concat.apply([], choiceGroups).includes(weapon.name))
+          .filter(
+            (weapon) =>
+              weapon.id !== '2_daggers' &&
+              weapon.id !== '10_darts' &&
+              weapon.id !== '2_handaxes' &&
+              weapon.id !== 'light_crossbow_20_bolts' &&
+              weapon.id !== '4_javelins' &&
+              weapon.id !== '5_javelins' &&
+              weapon.id !== 'shortbow_20_arrows',
+          )
+          .map((weapon) => {
+            weapon.itemType = this.CONSTS.WEAPON;
+            return weapon;
+          }),
       };
 
       // Filter the item choices so there are no duplicates from other choices arrays
@@ -1373,11 +1202,12 @@ export default {
       } else {
         if (itemLists[itemList]) {
           choiceGroups.forEach((group) => {
-            if (!isEqual(itemList, group)) {
-              group.forEach((item) => {
-                if (itemLists?.[itemList]?.includes(item)) itemLists[itemList].splice(item, 1);
-              });
-            }
+            group.forEach((item) => {
+              for (let listItem = 0; listItem < itemLists?.[itemList].length; listItem++) {
+                if (isEqual(itemLists[itemList][listItem], item))
+                  itemLists[itemList].splice(listItem, 1);
+              }
+            });
           });
           fullItemList.push(itemLists[itemList]);
         }
@@ -1388,7 +1218,70 @@ export default {
       else if (itemLists[itemList]) returnList = itemLists[itemList];
       else returnList = itemList;
 
+      for (let item = 0; item < returnList.length; item++) {
+        if (typeof returnList[item] === 'string') {
+          weaponsJSON.forEach((weapon) => {
+            if (returnList[item] === weapon.name) {
+              returnList[item] = weapon;
+              returnList[item].itemType = this.CONSTS.WEAPON;
+            }
+          });
+
+          armorsJSON.forEach((armor) => {
+            if (returnList[item] === armor.name) {
+              returnList[item] = armor;
+              returnList[item].itemType = this.CONSTS.ARMOR;
+            }
+          });
+        }
+      }
+
       return returnList;
+    },
+    isArmorProficient(armor) {
+      let isProficient = false;
+
+      this.classData.classFeatures.armor.forEach((arm) => {
+        if (armor.armorType === arm) isProficient = true;
+      });
+
+      return isProficient;
+    },
+    isWeaponProficient(weapon) {
+      let isProficient = false;
+
+      const weaponTypes = {
+        simple_weapons: [
+          this.$t('weapons.types.simple_melee'),
+          this.$t('weapons.types.simple_ranged'),
+        ],
+        simple_melee: [this.$t('weapons.types.simple_melee')],
+        simple_ranged: [this.$t('weapons.types.simple_ranged')],
+        martial_weapons: [
+          this.$t('weapons.types.martial_melee'),
+          this.$t('weapons.types.martial_ranged'),
+        ],
+        martial_melee: [this.$t('weapons.types.martial_melee')],
+        martial_ranged: [this.$t('weapons.types.martial_ranged')],
+      };
+
+      this.classData.classFeatures.weapons.forEach((weap) => {
+        if (weaponTypes[weap]) {
+          weaponTypes[weap].forEach((weaponType) => {
+            if (weapon.weaponType === weaponType) isProficient = true;
+          });
+        } else {
+          if (weapon.name === weap) isProficient = true;
+        }
+      });
+
+      if (this.selectedRace?.bonuses?.proficiencies?.selected.length) {
+        this.selectedRace.bonuses.proficiencies.selected.forEach((raceWeapon) => {
+          if (weapon.id === raceWeapon.id) isProficient = true;
+        });
+      }
+
+      return isProficient;
     },
     openModalWithSpellData(spell) {
       this.displayedSpellData = spell;
@@ -1619,7 +1512,7 @@ export default {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: var(--primary-color-transparent);
+    background: var(--primary-color);
     border: solid 4px transparent;
     position: relative;
     transition-duration: 0.3s;
@@ -1627,18 +1520,20 @@ export default {
 
     &:disabled {
       background: $disabled;
-      color: var(--secondary-text-color);
+      color: $global-white;
       cursor: default !important;
       border: solid 4px transparent !important;
       box-shadow: none !important;
+      pointer-events: none;
 
-      .icon ::v-deep svg {
-        fill: var(--secondary-text-color) !important;
+      ::v-deep .spell-icon {
+        color: var(--primary-text-color);
       }
     }
 
     &:hover {
-      border: solid 4px var(--secondary-color);
+      background: var(--primary-color-lighter);
+      border: solid 4px var(--secondary-text-color);
     }
 
     .bonus-item-label {
@@ -1656,18 +1551,11 @@ export default {
       font-size: 48px;
       margin: 0;
     }
-
-    .icons-area {
-      width: 90%;
-      position: absolute;
-      top: 4px;
-      display: flex;
-      justify-content: flex-end;
-
-      .icon ::v-deep svg {
-        fill: var(--primary-text-color);
-      }
-    }
+  }
+  .bonus-item-large {
+    height: 207px !important;
+    width: 207px !important;
+    margin: 12px;
   }
   .land-item {
     .pack-items-list {
@@ -1694,6 +1582,16 @@ export default {
     ::-webkit-scrollbar-thumb {
       background: rgba(white, 0.7);
     }
+  }
+  .spell-item {
+    height: 175px !important;
+    width: 175px !important;
+  }
+  .armor-item,
+  .weapon-item {
+    height: auto;
+    width: auto;
+    padding-top: 0;
   }
   .pack-item {
     height: 282px !important;
@@ -1731,7 +1629,7 @@ export default {
     }
   }
   .selected {
-    border: solid 4px var(--secondary-color);
+    border: solid 4px var(--secondary-text-color);
   }
 }
 .item-group-area {
@@ -1752,6 +1650,7 @@ export default {
   .equipment-or {
     font-size: 22px;
     font-weight: bold;
+    color: $global-dark;
   }
 }
 .item-group-area-or {
@@ -1759,7 +1658,7 @@ export default {
 }
 
 #spell-data-card {
-  width: 60%;
+    width: 70%;
   max-height: 80%;
 
   #spell-data-header-area {
@@ -1787,6 +1686,12 @@ export default {
   text-align: center;
   width: 70%;
   margin: -16px auto 24px auto;
+}
+
+.class-selected {
+  .bonus-item {
+    pointer-events: none;
+  }
 }
 
 @media (max-width: $phone) {

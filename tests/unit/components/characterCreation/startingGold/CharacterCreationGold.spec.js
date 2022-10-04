@@ -40,7 +40,7 @@ describe('Character Creation Gold Component', () => {
     });
   });
 
-  it('Snapshot - Default', () => {
+  it('Snapshot - No Class Selected', () => {
     expect(wrapper).toMatchSnapshot();
   });
 
@@ -333,6 +333,9 @@ describe('Character Creation Gold Component', () => {
   });
 
   it('Input - Adds to Store & Emits Validity', async () => {
+    state.selectedClass = classesJSON[0];
+    await wrapper.vm.$nextTick();
+
     expect(state.startingGold).toEqual(0);
 
     const input = wrapper.find('#gold-value-input');

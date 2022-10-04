@@ -41,66 +41,240 @@ exports[`Race Bonus Selections Component Snapshot - Aasimar 1`] = `
       1
       general_labels.language
     </h1>
-    <div class="bonus-item-area"><button id="language-bonus-0" title="languages.abyssal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+    <div class="bonus-item-area"><button id="language-bonus-0" title="languages.abyssal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.abyssal
         </p>
-      </button><button id="language-bonus-1" title="languages.celestial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.infernal languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.abyssal
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-1" title="languages.celestial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.celestial
         </p>
-      </button><button id="language-bonus-2" title="languages.deep_speech character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.celestial languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.celestial
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-2" title="languages.deep_speech character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.deep_speech
         </p>
-      </button><button id="language-bonus-3" title="languages.draconic character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (general_labels.no languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.deep_speech_1
+            </li>
+            <li class="bonus-item-list">
+              languages.speakers.deep_speech_2
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-3" title="languages.draconic character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.draconic
         </p>
-      </button><button id="language-bonus-4" title="languages.dwarvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.draconic languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.draconic_1
+            </li>
+            <li class="bonus-item-list">
+              languages.speakers.draconic_2
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-4" title="languages.dwarvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.dwarvish
         </p>
-      </button><button id="language-bonus-5" title="languages.elvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.dwarvish
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-5" title="languages.elvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.elvish
         </p>
-      </button><button id="language-bonus-6" title="languages.giant character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.elvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.elvish
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-6" title="languages.giant character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.giant
         </p>
-      </button><button id="language-bonus-7" title="languages.gnomish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.giant_1
+            </li>
+            <li class="bonus-item-list">
+              languages.speakers.giant_2
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-7" title="languages.gnomish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.gnomish
         </p>
-      </button><button id="language-bonus-8" title="languages.goblin character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.gnomish
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-8" title="languages.goblin character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.goblin
         </p>
-      </button><button id="language-bonus-9" title="languages.halfling character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.goblin
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-9" title="languages.halfling character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.halfling
         </p>
-      </button><button id="language-bonus-10" title="languages.infernal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.common languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.halfling
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-10" title="languages.infernal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.infernal
         </p>
-      </button><button id="language-bonus-11" title="languages.orc character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.infernal languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.infernal
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-11" title="languages.orc character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.orc
         </p>
-      </button><button id="language-bonus-12" title="languages.primordial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.orc
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-12" title="languages.primordial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.primordial
         </p>
-      </button><button id="language-bonus-13" title="languages.sylvan character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.primordial
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-13" title="languages.sylvan character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.sylvan
         </p>
-      </button><button id="language-bonus-14" title="languages.undercommon character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.elvish languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.sylvan
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-14" title="languages.undercommon character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.undercommon
         </p>
+        <p class="sub-label">
+          (languages.elvish languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.undercommon
+            </li>
+          </ul>
+        </div>
       </button></div>
   </div>
   <!---->
@@ -228,66 +402,240 @@ exports[`Race Bonus Selections Component Snapshot - Changeling 1`] = `
       1
       general_labels.language
     </h1>
-    <div class="bonus-item-area"><button id="language-bonus-0" title="languages.abyssal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+    <div class="bonus-item-area"><button id="language-bonus-0" title="languages.abyssal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.abyssal
         </p>
-      </button><button id="language-bonus-1" title="languages.celestial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.infernal languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.abyssal
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-1" title="languages.celestial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.celestial
         </p>
-      </button><button id="language-bonus-2" title="languages.deep_speech character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.celestial languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.celestial
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-2" title="languages.deep_speech character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.deep_speech
         </p>
-      </button><button id="language-bonus-3" title="languages.draconic character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (general_labels.no languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.deep_speech_1
+            </li>
+            <li class="bonus-item-list">
+              languages.speakers.deep_speech_2
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-3" title="languages.draconic character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.draconic
         </p>
-      </button><button id="language-bonus-4" title="languages.dwarvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.draconic languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.draconic_1
+            </li>
+            <li class="bonus-item-list">
+              languages.speakers.draconic_2
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-4" title="languages.dwarvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.dwarvish
         </p>
-      </button><button id="language-bonus-5" title="languages.elvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.dwarvish
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-5" title="languages.elvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.elvish
         </p>
-      </button><button id="language-bonus-6" title="languages.giant character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.elvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.elvish
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-6" title="languages.giant character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.giant
         </p>
-      </button><button id="language-bonus-7" title="languages.gnomish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.giant_1
+            </li>
+            <li class="bonus-item-list">
+              languages.speakers.giant_2
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-7" title="languages.gnomish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.gnomish
         </p>
-      </button><button id="language-bonus-8" title="languages.goblin character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.gnomish
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-8" title="languages.goblin character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.goblin
         </p>
-      </button><button id="language-bonus-9" title="languages.halfling character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.goblin
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-9" title="languages.halfling character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.halfling
         </p>
-      </button><button id="language-bonus-10" title="languages.infernal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.common languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.halfling
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-10" title="languages.infernal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.infernal
         </p>
-      </button><button id="language-bonus-11" title="languages.orc character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.infernal languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.infernal
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-11" title="languages.orc character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.orc
         </p>
-      </button><button id="language-bonus-12" title="languages.primordial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.orc
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-12" title="languages.primordial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.primordial
         </p>
-      </button><button id="language-bonus-13" title="languages.sylvan character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.primordial
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-13" title="languages.sylvan character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.sylvan
         </p>
-      </button><button id="language-bonus-14" title="languages.undercommon character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.elvish languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.sylvan
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-14" title="languages.undercommon character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.undercommon
         </p>
+        <p class="sub-label">
+          (languages.elvish languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.undercommon
+            </li>
+          </ul>
+        </div>
       </button></div>
   </div>
   <!---->
@@ -1118,62 +1466,225 @@ exports[`Race Bonus Selections Component Snapshot - Half-Elf 1`] = `
       1
       general_labels.language
     </h1>
-    <div class="bonus-item-area"><button id="language-bonus-0" title="languages.abyssal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+    <div class="bonus-item-area"><button id="language-bonus-0" title="languages.abyssal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.abyssal
         </p>
-      </button><button id="language-bonus-1" title="languages.celestial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.infernal languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.abyssal
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-1" title="languages.celestial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.celestial
         </p>
-      </button><button id="language-bonus-2" title="languages.deep_speech character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.celestial languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.celestial
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-2" title="languages.deep_speech character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.deep_speech
         </p>
-      </button><button id="language-bonus-3" title="languages.draconic character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (general_labels.no languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.deep_speech_1
+            </li>
+            <li class="bonus-item-list">
+              languages.speakers.deep_speech_2
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-3" title="languages.draconic character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.draconic
         </p>
-      </button><button id="language-bonus-4" title="languages.dwarvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.draconic languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.draconic_1
+            </li>
+            <li class="bonus-item-list">
+              languages.speakers.draconic_2
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-4" title="languages.dwarvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.dwarvish
         </p>
-      </button><button id="language-bonus-5" title="languages.giant character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.dwarvish
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-5" title="languages.giant character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.giant
         </p>
-      </button><button id="language-bonus-6" title="languages.gnomish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.giant_1
+            </li>
+            <li class="bonus-item-list">
+              languages.speakers.giant_2
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-6" title="languages.gnomish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.gnomish
         </p>
-      </button><button id="language-bonus-7" title="languages.goblin character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.gnomish
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-7" title="languages.goblin character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.goblin
         </p>
-      </button><button id="language-bonus-8" title="languages.halfling character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.goblin
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-8" title="languages.halfling character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.halfling
         </p>
-      </button><button id="language-bonus-9" title="languages.infernal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.common languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.halfling
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-9" title="languages.infernal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.infernal
         </p>
-      </button><button id="language-bonus-10" title="languages.orc character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.infernal languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.infernal
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-10" title="languages.orc character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.orc
         </p>
-      </button><button id="language-bonus-11" title="languages.primordial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.orc
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-11" title="languages.primordial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.primordial
         </p>
-      </button><button id="language-bonus-12" title="languages.sylvan character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.primordial
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-12" title="languages.sylvan character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.sylvan
         </p>
-      </button><button id="language-bonus-13" title="languages.undercommon character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.elvish languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.sylvan
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-13" title="languages.undercommon character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.undercommon
         </p>
+        <p class="sub-label">
+          (languages.elvish languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.undercommon
+            </li>
+          </ul>
+        </div>
       </button></div>
   </div>
   <!---->
@@ -1347,66 +1858,240 @@ exports[`Race Bonus Selections Component Snapshot - Human 1`] = `
       2
       general_labels.languages
     </h1>
-    <div class="bonus-item-area"><button id="language-bonus-0" title="languages.abyssal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+    <div class="bonus-item-area"><button id="language-bonus-0" title="languages.abyssal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.abyssal
         </p>
-      </button><button id="language-bonus-1" title="languages.celestial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.infernal languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.abyssal
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-1" title="languages.celestial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.celestial
         </p>
-      </button><button id="language-bonus-2" title="languages.deep_speech character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.celestial languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.celestial
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-2" title="languages.deep_speech character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.deep_speech
         </p>
-      </button><button id="language-bonus-3" title="languages.draconic character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (general_labels.no languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.deep_speech_1
+            </li>
+            <li class="bonus-item-list">
+              languages.speakers.deep_speech_2
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-3" title="languages.draconic character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.draconic
         </p>
-      </button><button id="language-bonus-4" title="languages.dwarvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.draconic languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.draconic_1
+            </li>
+            <li class="bonus-item-list">
+              languages.speakers.draconic_2
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-4" title="languages.dwarvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.dwarvish
         </p>
-      </button><button id="language-bonus-5" title="languages.elvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.dwarvish
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-5" title="languages.elvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.elvish
         </p>
-      </button><button id="language-bonus-6" title="languages.giant character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.elvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.elvish
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-6" title="languages.giant character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.giant
         </p>
-      </button><button id="language-bonus-7" title="languages.gnomish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.giant_1
+            </li>
+            <li class="bonus-item-list">
+              languages.speakers.giant_2
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-7" title="languages.gnomish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.gnomish
         </p>
-      </button><button id="language-bonus-8" title="languages.goblin character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.gnomish
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-8" title="languages.goblin character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.goblin
         </p>
-      </button><button id="language-bonus-9" title="languages.halfling character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.goblin
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-9" title="languages.halfling character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.halfling
         </p>
-      </button><button id="language-bonus-10" title="languages.infernal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.common languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.halfling
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-10" title="languages.infernal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.infernal
         </p>
-      </button><button id="language-bonus-11" title="languages.orc character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.infernal languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.infernal
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-11" title="languages.orc character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.orc
         </p>
-      </button><button id="language-bonus-12" title="languages.primordial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.orc
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-12" title="languages.primordial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.primordial
         </p>
-      </button><button id="language-bonus-13" title="languages.sylvan character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.primordial
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-13" title="languages.sylvan character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.sylvan
         </p>
-      </button><button id="language-bonus-14" title="languages.undercommon character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.elvish languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.sylvan
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-14" title="languages.undercommon character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.undercommon
         </p>
+        <p class="sub-label">
+          (languages.elvish languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.undercommon
+            </li>
+          </ul>
+        </div>
       </button></div>
   </div>
   <!---->
@@ -1808,66 +2493,240 @@ exports[`Race Bonus Selections Component Snapshot - Minotaur 1`] = `
       1
       general_labels.language
     </h1>
-    <div class="bonus-item-area"><button id="language-bonus-0" title="languages.abyssal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+    <div class="bonus-item-area"><button id="language-bonus-0" title="languages.abyssal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.abyssal
         </p>
-      </button><button id="language-bonus-1" title="languages.celestial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.infernal languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.abyssal
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-1" title="languages.celestial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.celestial
         </p>
-      </button><button id="language-bonus-2" title="languages.deep_speech character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.celestial languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.celestial
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-2" title="languages.deep_speech character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.deep_speech
         </p>
-      </button><button id="language-bonus-3" title="languages.draconic character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (general_labels.no languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.deep_speech_1
+            </li>
+            <li class="bonus-item-list">
+              languages.speakers.deep_speech_2
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-3" title="languages.draconic character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.draconic
         </p>
-      </button><button id="language-bonus-4" title="languages.dwarvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.draconic languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.draconic_1
+            </li>
+            <li class="bonus-item-list">
+              languages.speakers.draconic_2
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-4" title="languages.dwarvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.dwarvish
         </p>
-      </button><button id="language-bonus-5" title="languages.elvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.dwarvish
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-5" title="languages.elvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.elvish
         </p>
-      </button><button id="language-bonus-6" title="languages.giant character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.elvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.elvish
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-6" title="languages.giant character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.giant
         </p>
-      </button><button id="language-bonus-7" title="languages.gnomish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.giant_1
+            </li>
+            <li class="bonus-item-list">
+              languages.speakers.giant_2
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-7" title="languages.gnomish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.gnomish
         </p>
-      </button><button id="language-bonus-8" title="languages.goblin character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.gnomish
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-8" title="languages.goblin character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.goblin
         </p>
-      </button><button id="language-bonus-9" title="languages.halfling character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.goblin
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-9" title="languages.halfling character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.halfling
         </p>
-      </button><button id="language-bonus-10" title="languages.infernal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.common languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.halfling
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-10" title="languages.infernal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.infernal
         </p>
-      </button><button id="language-bonus-11" title="languages.orc character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.infernal languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.infernal
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-11" title="languages.orc character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.orc
         </p>
-      </button><button id="language-bonus-12" title="languages.primordial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.orc
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-12" title="languages.primordial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.primordial
         </p>
-      </button><button id="language-bonus-13" title="languages.sylvan character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.primordial
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-13" title="languages.sylvan character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.sylvan
         </p>
-      </button><button id="language-bonus-14" title="languages.undercommon character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.elvish languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.sylvan
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-14" title="languages.undercommon character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.undercommon
         </p>
+        <p class="sub-label">
+          (languages.elvish languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.undercommon
+            </li>
+          </ul>
+        </div>
       </button></div>
   </div>
   <!---->
@@ -1915,66 +2774,240 @@ exports[`Race Bonus Selections Component Snapshot - Owlfolk 1`] = `
       1
       general_labels.language
     </h1>
-    <div class="bonus-item-area"><button id="language-bonus-0" title="languages.abyssal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+    <div class="bonus-item-area"><button id="language-bonus-0" title="languages.abyssal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.abyssal
         </p>
-      </button><button id="language-bonus-1" title="languages.celestial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.infernal languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.abyssal
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-1" title="languages.celestial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.celestial
         </p>
-      </button><button id="language-bonus-2" title="languages.deep_speech character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.celestial languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.celestial
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-2" title="languages.deep_speech character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.deep_speech
         </p>
-      </button><button id="language-bonus-3" title="languages.draconic character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (general_labels.no languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.deep_speech_1
+            </li>
+            <li class="bonus-item-list">
+              languages.speakers.deep_speech_2
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-3" title="languages.draconic character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.draconic
         </p>
-      </button><button id="language-bonus-4" title="languages.dwarvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.draconic languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.draconic_1
+            </li>
+            <li class="bonus-item-list">
+              languages.speakers.draconic_2
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-4" title="languages.dwarvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.dwarvish
         </p>
-      </button><button id="language-bonus-5" title="languages.elvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.dwarvish
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-5" title="languages.elvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.elvish
         </p>
-      </button><button id="language-bonus-6" title="languages.giant character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.elvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.elvish
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-6" title="languages.giant character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.giant
         </p>
-      </button><button id="language-bonus-7" title="languages.gnomish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.giant_1
+            </li>
+            <li class="bonus-item-list">
+              languages.speakers.giant_2
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-7" title="languages.gnomish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.gnomish
         </p>
-      </button><button id="language-bonus-8" title="languages.goblin character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.gnomish
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-8" title="languages.goblin character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.goblin
         </p>
-      </button><button id="language-bonus-9" title="languages.halfling character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.goblin
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-9" title="languages.halfling character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.halfling
         </p>
-      </button><button id="language-bonus-10" title="languages.infernal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.common languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.halfling
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-10" title="languages.infernal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.infernal
         </p>
-      </button><button id="language-bonus-11" title="languages.orc character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.infernal languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.infernal
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-11" title="languages.orc character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.orc
         </p>
-      </button><button id="language-bonus-12" title="languages.primordial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.orc
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-12" title="languages.primordial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.primordial
         </p>
-      </button><button id="language-bonus-13" title="languages.sylvan character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.primordial
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-13" title="languages.sylvan character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.sylvan
         </p>
-      </button><button id="language-bonus-14" title="languages.undercommon character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.elvish languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.sylvan
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-14" title="languages.undercommon character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.undercommon
         </p>
+        <p class="sub-label">
+          (languages.elvish languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.undercommon
+            </li>
+          </ul>
+        </div>
       </button></div>
   </div>
   <!---->
@@ -2002,66 +3035,240 @@ exports[`Race Bonus Selections Component Snapshot - Rabbitfolk 1`] = `
       1
       general_labels.language
     </h1>
-    <div class="bonus-item-area"><button id="language-bonus-0" title="languages.abyssal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+    <div class="bonus-item-area"><button id="language-bonus-0" title="languages.abyssal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.abyssal
         </p>
-      </button><button id="language-bonus-1" title="languages.celestial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.infernal languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.abyssal
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-1" title="languages.celestial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.celestial
         </p>
-      </button><button id="language-bonus-2" title="languages.deep_speech character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.celestial languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.celestial
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-2" title="languages.deep_speech character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.deep_speech
         </p>
-      </button><button id="language-bonus-3" title="languages.draconic character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (general_labels.no languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.deep_speech_1
+            </li>
+            <li class="bonus-item-list">
+              languages.speakers.deep_speech_2
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-3" title="languages.draconic character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.draconic
         </p>
-      </button><button id="language-bonus-4" title="languages.dwarvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.draconic languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.draconic_1
+            </li>
+            <li class="bonus-item-list">
+              languages.speakers.draconic_2
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-4" title="languages.dwarvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.dwarvish
         </p>
-      </button><button id="language-bonus-5" title="languages.elvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.dwarvish
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-5" title="languages.elvish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.elvish
         </p>
-      </button><button id="language-bonus-6" title="languages.giant character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.elvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.elvish
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-6" title="languages.giant character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.giant
         </p>
-      </button><button id="language-bonus-7" title="languages.gnomish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.giant_1
+            </li>
+            <li class="bonus-item-list">
+              languages.speakers.giant_2
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-7" title="languages.gnomish character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.gnomish
         </p>
-      </button><button id="language-bonus-8" title="languages.goblin character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.gnomish
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-8" title="languages.goblin character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.goblin
         </p>
-      </button><button id="language-bonus-9" title="languages.halfling character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.goblin
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-9" title="languages.halfling character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.halfling
         </p>
-      </button><button id="language-bonus-10" title="languages.infernal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.common languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.halfling
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-10" title="languages.infernal character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.infernal
         </p>
-      </button><button id="language-bonus-11" title="languages.orc character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.infernal languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.infernal
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-11" title="languages.orc character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.orc
         </p>
-      </button><button id="language-bonus-12" title="languages.primordial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.standard)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.orc
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-12" title="languages.primordial character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.primordial
         </p>
-      </button><button id="language-bonus-13" title="languages.sylvan character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.dwarvish languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.primordial
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-13" title="languages.sylvan character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.sylvan
         </p>
-      </button><button id="language-bonus-14" title="languages.undercommon character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item card">
-        <p class="bonus-item-label">
+        <p class="sub-label">
+          (languages.elvish languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.sylvan
+            </li>
+          </ul>
+        </div>
+      </button><button id="language-bonus-14" title="languages.undercommon character_creation.races.modal.buttons.titles.languages_bonus" class="bonus-item bonus-item-large card">
+        <p class="bonus-item-label-large">
           languages.undercommon
         </p>
+        <p class="sub-label">
+          (languages.elvish languages.script |
+          languages.exotic)
+        </p>
+        <div class="speakers-area">
+          <ul class="bonus-list">
+            <li class="bonus-item-list">
+              languages.speakers.undercommon
+            </li>
+          </ul>
+        </div>
       </button></div>
   </div>
   <!---->

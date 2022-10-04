@@ -36,7 +36,6 @@ function initialState() {
       tourmaline: ['#73672F', '#F2F2F2', '#BF959D', '#BF3F6E', '#A63856'],
 
       // BROWN
-      crystallizedLavaRock: ['#65498C', '#BFB965', '#260101', '#404040', '#0D0D0D'],
       tigersEye: [
         '#734B02',
         '#040002',
@@ -54,7 +53,7 @@ function initialState() {
       cabochon: ['#BECAC0', '#5C6568', '#E8E6DA', '#798C89', '#384043'],
 
       // BLACK
-      onyx: ['#364959', '#171F26', '#070B0D'], // ["#8C8C8C", "#595959", "#3B3B40", "#0D0D0D"],
+      onyx: ['#364959', '#171F26', '#070B0D'],
       obsidian: ['#3E1F6C', '#201736', '#100B16', '#020103'],
     },
     currentColor: '',
@@ -87,14 +86,15 @@ const general = {
   },
 
   mutations: {
-    setBackgroundColor(state, args = { color: 'emerald', testing: false }) {
+    setBackgroundColor(state, args = { color: 'emerald', testing: false, forceUpdate: false }) {
       if (!args.testing) {
         const pattern = trianglify({
           cellSize: 125,
           variance: 0.75,
-          xColors: state.colorArrays[args.color ?? 'emerald']
-            ? state.colorArrays[args.color ?? 'emerald']
-            : state.colorArrays.emerald,
+          xColors: ['white', '#999999'],
+          colorFunction: trianglify.colorFunctions.interpolateLinear(1),
+          strokeWidth: 5,
+          fill: false,
           width:
             document.documentElement.clientWidth > 0 ? document.documentElement.clientWidth : 1920,
           height:
@@ -102,24 +102,47 @@ const general = {
               ? document.documentElement.clientHeight
               : 1080,
         });
-        document.body.appendChild(pattern.toCanvas());
+
+        // Replace old canvases
+        let oldCanvasChild = null;
+        document.body.childNodes.forEach((node) => {
+          if (node.nodeName === 'CANVAS') oldCanvasChild = node;
+        });
+        if (oldCanvasChild && args.forceUpdate) {
+          document.body.removeChild(oldCanvasChild);
+          document.body.appendChild(pattern.toCanvas());
+        }
+        if (oldCanvasChild === null) document.body.appendChild(pattern.toCanvas());
+
         document.documentElement.className = args.color;
       }
       state.currentColor = args.color ?? 'emerald';
     },
-    setElementBackgroundColor(state, args = { element: '', testing: false }) {
-      const elementSize = args.element.getBoundingClientRect();
+    setElementBackgroundColor(
+      state,
+      args = { element: '', elementIndex: 0, size: 0, testing: false },
+    ) {
+      const elementSize = args.element?.getBoundingClientRect();
       if (!args.testing) {
         const pattern = trianglify({
           cellSize: 60,
           variance: 0.75,
-          xColors: state.colorArrays[args.element.classList[2] ?? 'emerald']
-            ? state.colorArrays[args.element.classList[2] ?? 'emerald']
+          xColors: state.colorArrays[args.element.classList[args.elementIndex] ?? 'emerald']
+            ? state.colorArrays[args.element.classList[args.elementIndex] ?? 'emerald']
             : state.colorArrays.emerald,
-          width: elementSize.width,
-          height: elementSize.height,
+          width: args.size || elementSize.width,
+          height: args.size || elementSize.height,
         });
-        args.element.appendChild(pattern.toCanvas());
+
+        // Replace old canvases
+        let oldCanvasChild = null;
+        args.element.childNodes.forEach((node) => {
+          if (node.nodeName === 'CANVAS') oldCanvasChild = node;
+        });
+        if (oldCanvasChild === null) args.element.appendChild(pattern.toCanvas());
+        // Required to update the background on a reordered element.
+        else args.element.replaceChild(pattern.toCanvas(), oldCanvasChild);
+
         args.element.classList.add(args.element.classList[2]);
       }
     },

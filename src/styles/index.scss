@@ -3,6 +3,9 @@
 @import './themes.scss';
 @import './animations/indexAnimations.scss';
 
+$global-white: #f2f2f2;
+$global-dark: #323232;
+
 $disabled: #cccccc;
 $error: #ff3333;
 $error-lighter: hsl(0, 100%, 70%);
@@ -141,7 +144,7 @@ canvas {
 }
 
 .card {
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: $global-white;
   border-radius: 16px;
   padding: 16px;
   display: flex;
@@ -170,8 +173,13 @@ canvas {
   width: calc(100% - 64px);
   margin: 32px auto;
   height: 6px;
-  background: rgba(white, 0.5);
+  background: rgba($global-dark, 0.5);
   border-radius: 8px;
+}
+
+h1,
+h2 {
+  color: $global-dark;
 }
 
 input {
@@ -213,6 +221,11 @@ input {
 label {
   font-size: 28px;
   padding-bottom: 4px;
+  color: $global-dark;
+}
+
+li {
+  color: var(--primary-text-color);
 }
 
 .modal {
@@ -222,6 +235,7 @@ label {
   justify-content: center;
   align-items: center;
   background: rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   position: absolute;
   top: 0;
@@ -233,6 +247,22 @@ label {
   ::-webkit-scrollbar-track {
     background: rgba(white, 0.5);
   }
+
+  .close-modal-button {
+    background: var(--primary-color);
+
+    &:hover {
+      background: var(--primary-color-lighter);
+    }
+
+    ::v-deep svg {
+      fill: var(--primary-text-color);
+    }
+  }
+}
+
+p {
+  color: var(--primary-text-color);
 }
 
 textarea {
@@ -264,6 +294,7 @@ textarea {
   visibility: hidden;
   background: var(--secondary-color);
   font-size: 16px;
+  font-weight: bold;
   text-align: center;
   border-radius: 8px;
   box-shadow: $box-shadow;
@@ -279,4 +310,10 @@ textarea {
 .view {
   display: flex;
   overflow: auto;
+}
+
+@media (max-width: $phone) {
+  .card-header {
+    margin-top: 48px;
+  }
 }

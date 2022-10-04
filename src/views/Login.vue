@@ -2,23 +2,17 @@
   <div>
     <Loader :isLoading="isLoading" />
 
-    <div
-      v-show="!isLoading"
-      id="login-page"
-      class="view"
-    >
+    <div v-show="!isLoading" id="login-page" class="view">
       <section id="login-area">
-        <div
-          id="login-card"
-          class="card"
-        >
+        <div id="login-card" class="card">
+          <BagLogoIcon id="bag-logo-login-icon" />
           <h1 class="card-header">
             {{ $t('login.header') }}
           </h1>
           <p class="subheader">
             {{ $t('login.subheader') }}
           </p>
-          <BagLoginIcon id="bag-login-icon" />
+          <!-- <BagLoginIcon id="bag-login-icon" /> -->
           <button
             id="google-sign-in-button"
             class="primary-button"
@@ -26,14 +20,13 @@
             :title="$t('login.buttons.titles.sign_in')"
             @click="signIn"
           >
-            <!-- <mdicon name="google" /> -->
             <img
               id="google-icon"
               src="@/assets/icons/GeneralIcons/GoogleIcon.png"
               height="24px"
               width="24px"
               alt="Google Icon"
-            >
+            />
             <div class="button-span-text">
               {{ $t('login.buttons.sign_in') }}
             </div>
@@ -119,22 +112,28 @@ export default {
       flex-grow: 1;
       padding: 48px 32px;
 
+      #bag-logo-login-icon {
+        margin: 8px auto;
+        stroke: $global-dark;
+        height: 150px;
+        width: 150px;
+        stroke-width: 2px;
+      }
+
       .card-header {
         padding-bottom: 0;
+        margin-bottom: 4px;
       }
 
       .subheader {
         text-align: center;
         font-size: 24px;
         margin: 8px 0 0 0;
-      }
-
-      #bag-login-icon {
-        margin: 32px auto;
+        color: $global-dark;
       }
 
       #google-sign-in-button {
-        margin: 0 auto;
+        margin: 40px auto 0 auto;
         display: flex;
         justify-content: center;
         align-items: center;

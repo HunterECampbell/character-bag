@@ -115,7 +115,7 @@
     </div>
 
     <div id="character-creation-footer">
-      <section id="dot-buttons-area">
+      <section id="dot-buttons-area" class="card">
         <div id="previous-section-area">
           <button
             id="previous-section-button"
@@ -428,25 +428,30 @@ export default {
 
       .tab-button {
         background: none;
-        color: var(--primary-text-color);
+        color: $global-dark;
         padding: 4px 8px;
         margin: 0 8px;
 
         &:hover {
-          background: var(--secondary-color);
-          color: var(--primary-color);
+          background: var(--primary-color);
+          color: var(--primary-text-color);
         }
       }
       .active-tab {
-        background: var(--secondary-color);
-        color: var(--primary-color);
+        background: var(--primary-color);
+        color: var(--primary-text-color);
         box-shadow: $box-shadow;
+
+        &:hover {
+          background: var(--primary-color-lighter);
+        }
       }
 
       .next-icon ::v-deep svg {
         height: 36px;
         width: 36px;
         margin-top: -6px;
+        color: $global-dark;
       }
     }
   }
@@ -499,9 +504,12 @@ export default {
 
     #dot-buttons-area {
       display: flex;
+      flex-direction: row;
       justify-content: center;
       align-items: center;
+      width: 370px;
       padding: 16px 0;
+      margin: 0 auto 16px auto;
 
       .dot-button {
         height: 16px;
@@ -575,6 +583,11 @@ export default {
 
     #character-creation-body {
       padding-top: 24px;
+      margin-bottom: 16px;
+
+      #creation-transition-area div {
+        padding: 0 8px;
+      }
     }
 
     #finish-area {
@@ -593,6 +606,10 @@ export default {
   #character-creation-page {
     padding: 8px !important;
 
+    #character-creation-body {
+      padding-bottom: 0;
+    }
+
     #tabs-area {
       display: flex;
       flex-wrap: wrap;
@@ -601,6 +618,17 @@ export default {
       .tab-button {
         font-size: 18px;
         margin-bottom: 8px !important;
+      }
+    }
+
+    #dot-buttons-area {
+      width: 325px !important;
+
+      #previous-section-area {
+        padding-right: 8px !important;
+      }
+      #next-section-area {
+        padding-left: 8px !important;
       }
     }
 

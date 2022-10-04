@@ -9,10 +9,7 @@
       </p>
     </div>
 
-    <div
-      v-if="spellData.ritual"
-      class="spell-data card"
-    >
+    <div v-if="spellData.ritual" class="spell-data card">
       <p class="spell-data-title">
         {{ $t('spells.ritual_spell.name') }}
       </p>
@@ -37,10 +34,7 @@
       </p>
     </div>
 
-    <div
-      v-if="spellData.damage"
-      class="spell-data card"
-    >
+    <div v-if="spellData.damage" class="spell-data card">
       <p class="spell-data-title">
         {{ $t('spells.damage') }}
       </p>
@@ -52,10 +46,7 @@
       </p>
     </div>
 
-    <div
-      v-if="spellData.healing"
-      class="spell-data card"
-    >
+    <div v-if="spellData.healing" class="spell-data card">
       <p class="spell-data-title">
         {{ $t('spells.healing') }}
       </p>
@@ -67,10 +58,7 @@
       </p>
     </div>
 
-    <div
-      v-if="spellData.components && spellData.components.length > 0"
-      class="spell-data card"
-    >
+    <div v-if="spellData.components && spellData.components.length > 0" class="spell-data card">
       <p class="spell-data-title">
         {{ $t('spells.components.title') }}
       </p>
@@ -145,10 +133,7 @@
         </tr>
       </table>
 
-      <ul
-        v-if="spellData.descriptionList"
-        class="spell-description-list"
-      >
+      <ul v-if="spellData.descriptionList" class="spell-description-list">
         <li
           v-for="(value, descriptionListIndex) in spellData.descriptionList"
           :key="`description-list-value-${descriptionListIndex}`"
@@ -162,10 +147,7 @@
               v-for="(item, descriptionListValueIndex) in value.values"
               :key="`sub-value-${descriptionListValueIndex}`"
             >
-              <ul
-                v-if="typeof item === 'object'"
-                class="spell-description-sublist"
-              >
+              <ul v-if="typeof item === 'object'" class="spell-description-sublist">
                 <li
                   v-for="(subValue, descriptionListValueItemIndex) in item"
                   :key="`description-sub-list-value-${descriptionListValueItemIndex}`"
@@ -174,7 +156,9 @@
                   {{ subValue }}
                 </li>
               </ul>
-              <span v-else>{{ item }}</span>
+              <span v-else>
+                {{ item }}
+              </span>
             </span>
           </span>
         </li>
@@ -213,7 +197,7 @@ export default {
     display: flex;
     flex-direction: column;
     text-align: center;
-    background: var(--primary-color-transparent);
+    background: var(--primary-color);
     height: 175px;
     width: 175px;
     margin: 12px;

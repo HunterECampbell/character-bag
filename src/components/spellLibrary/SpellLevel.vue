@@ -1,12 +1,9 @@
 <template>
-  <div id="spell-library-level-3-area">
-    <section id="spell-library-level-3" class="card">
-      <h1 id="library-level-3-header" class="card-header">
-        {{ $t('spell_library.titles.level_3') }}
+  <div id="spell-library-level-area">
+    <section id="spell-library-level" class="card">
+      <h1 id="library-level-header" class="card-header">
+        {{ $t(`spell_library.titles.${spellLevel}`) }}
       </h1>
-      <p id="library-level-3-slots" class="card-subheader">
-        {{ spellSlots.level3.total }} {{ $t('general_labels.spell_slots') }}
-      </p>
 
       <section class="spells-cards-area">
         <button
@@ -20,32 +17,7 @@
           :title="`${spell.name} ${$t('spell_library.buttons.titles.default')}`"
           @click="openModalWithSpellData(index)"
         >
-          <div class="spell-icons-area">
-            <mdicon
-              v-if="learnedSpellIDs && learnedSpellIDs.includes(spell.id)"
-              class="learned-icon spell-icon"
-              name="check-bold"
-            />
-            <div
-              v-show="learnedSpellIDs && learnedSpellIDs.includes(spell.id)"
-              class="tooltip learned-tooltip"
-            >
-              {{ $t('spell_library.tooltips.learned_spell') }}
-            </div>
-
-            <mdicon v-if="spell.damage" class="attack-icon spell-icon" name="sword-cross" />
-            <div v-show="spell.damage" class="tooltip">
-              {{ $t('spell_library.tooltips.attack_spell') }}
-            </div>
-
-            <mdicon v-if="spell.healing" class="heal-icon spell-icon" name="bottle-tonic-plus" />
-            <div v-show="spell.healing" class="tooltip">
-              {{ $t('spell_library.tooltips.healing_spell') }}
-            </div>
-          </div>
-          <p class="spell-name">
-            {{ spell.name }}
-          </p>
+          <SpellDisplay :spell="spell" :learnedSpellIDs="learnedSpellIDs" hasWrapper />
         </button>
       </section>
     </section>
@@ -72,12 +44,14 @@
 
         <div id="spell-data-footer-area" class="card-footer">
           <button
-            v-if="learnedSpells.level3 && !learnedSpells.level3.includes(displayedSpellData)"
-            id="learn-level-3-button"
+            v-if="
+              learnedSpells[spellLevel] && !learnedSpells[spellLevel].includes(displayedSpellData)
+            "
+            id="learn-cantrip-button"
             class="primary-button"
             :title="$t('spell_library.buttons.titles.learn_spell')"
             @click="
-              learnSpell({ level: 'level3', payload: displayedSpellData });
+              learnSpell({ level: spellLevel, payload: displayedSpellData });
               showSpellData = false;
             "
           >
@@ -85,11 +59,11 @@
           </button>
           <button
             v-else
-            id="unlearn-level-3-button"
+            id="unlearn-cantrip-button"
             class="red-button"
             :title="$t('spell_library.buttons.titles.forget_spell')"
             @click="
-              forgetSpell({ level: 'level3', payload: displayedSpellData });
+              forgetSpell({ level: spellLevel, payload: displayedSpellData });
               showSpellData = false;
             "
           >
@@ -103,16 +77,33 @@
 
 <script>
 import { mixin as clickaway } from 'vue-clickaway';
+import cantripsJSON from '@/dataJSON/spellsJSON/cantripsJSON';
+import level1JSON from '@/dataJSON/spellsJSON/level1JSON';
+import level2JSON from '@/dataJSON/spellsJSON/level2JSON';
 import level3JSON from '@/dataJSON/spellsJSON/level3JSON';
+import level4JSON from '@/dataJSON/spellsJSON/level4JSON';
+import level5JSON from '@/dataJSON/spellsJSON/level5JSON';
+import level6JSON from '@/dataJSON/spellsJSON/level6JSON';
+import level7JSON from '@/dataJSON/spellsJSON/level7JSON';
+import level8JSON from '@/dataJSON/spellsJSON/level8JSON';
+import level9JSON from '@/dataJSON/spellsJSON/level9JSON';
 import SpellData from '@/components/spellLibrary/SpellData.vue';
+import SpellDisplay from '@/components/general/SpellDisplay.vue';
 import { mapGetters, mapMutations } from 'vuex';
 
 export default {
-  name: 'Level3Spells',
+  name: 'SpellLevel',
   components: {
     SpellData,
+    SpellDisplay,
   },
   mixins: [clickaway],
+  props: {
+    spellLevel: {
+      type: String,
+      required: true,
+    },
+  },
   data() {
     return {
       displayedSpellData: {},
@@ -121,14 +112,14 @@ export default {
     };
   },
   computed: {
-    ...mapGetters('spells', ['learnedSpells', 'spellSlots']),
+    ...mapGetters('spells', ['learnedSpells']),
     learnedSpellIDs() {
-      const spellIDs = this.learnedSpells.level3.map((spell) => spell.id);
+      const spellIDs = this.learnedSpells[this.spellLevel].map((spell) => spell.id);
       return spellIDs;
     },
   },
   created() {
-    this.spells = level3JSON.map((spell) => {
+    this.spells = this.getSpellJSON().map((spell) => {
       return {
         id: spell.id,
         name: spell.name,
@@ -143,8 +134,23 @@ export default {
       this.showSpellData = false;
       this.displayedSpellData = {};
     },
+    getSpellJSON() {
+      const spellJSONs = {
+        cantrips: cantripsJSON,
+        level1: level1JSON,
+        level2: level2JSON,
+        level3: level3JSON,
+        level4: level4JSON,
+        level5: level5JSON,
+        level6: level6JSON,
+        level7: level7JSON,
+        level8: level8JSON,
+        level9: level9JSON,
+      };
+      return spellJSONs[this.spellLevel];
+    },
     openModalWithSpellData(index) {
-      this.displayedSpellData = level3JSON[index];
+      this.displayedSpellData = this.getSpellJSON()[index];
       this.showSpellData = true;
     },
   },
@@ -152,17 +158,13 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-#spell-library-level-3-area {
+#spell-library-level-area {
   height: 94%;
   margin-top: -42px;
 
-  #spell-library-level-3 {
+  #spell-library-level {
     overflow: auto;
     height: 100%;
-
-    .card-subheader {
-      margin-top: -16px;
-    }
 
     .spells-cards-area {
       display: flex;
@@ -181,7 +183,7 @@ export default {
         align-items: center;
         align-self: center;
         border: solid 4px transparent;
-        background: var(--primary-color-transparent);
+        background: var(--primary-color);
         margin: 16px;
         padding: 0;
         position: relative;
@@ -189,7 +191,8 @@ export default {
         cursor: pointer;
 
         &:hover {
-          border: solid 4px var(--primary-text-color);
+          background: var(--primary-color-lighter);
+          border: solid 4px var(--secondary-text-color);
         }
 
         &:disabled {
@@ -198,78 +201,19 @@ export default {
           border: solid 4px transparent !important;
           box-shadow: none !important;
 
-          .spell-name {
+          ::v-deep .spell-name {
             color: var(--secondary-text-color);
           }
         }
-
-        .spell-icons-area {
-          width: 90%;
-          position: absolute;
-          top: 4px;
-          display: flex;
-          justify-content: flex-end;
-
-          .tooltip {
-            position: absolute;
-            width: 100px;
-            top: 25px;
-          }
-          .learned-tooltip {
-            right: 18px;
-          }
-          .learned-icon:hover ~ .tooltip {
-            visibility: visible;
-            animation: fade-in 0.3s;
-            animation-fill-mode: forwards;
-          }
-          .learned-icon:not(:hover) ~ .tooltip {
-            animation: fade-out 0.3s;
-            animation-fill-mode: forwards;
-          }
-          .attack-icon:hover ~ .tooltip {
-            visibility: visible;
-            animation: fade-in 0.3s;
-            animation-fill-mode: forwards;
-          }
-          .attack-icon:not(:hover) ~ .tooltip {
-            animation: fade-out 0.3s;
-            animation-fill-mode: forwards;
-          }
-          .heal-icon:hover ~ .tooltip {
-            visibility: visible;
-            animation: fade-in 0.3s;
-            animation-fill-mode: forwards;
-          }
-          .heal-icon:not(:hover) ~ .tooltip {
-            animation: fade-out 0.3s;
-            animation-fill-mode: forwards;
-          }
-
-          .spell-icon ::v-deep svg {
-            fill: var(--primary-text-color);
-          }
-
-          .learned-icon {
-            position: absolute;
-            left: 0;
-          }
-        }
-
-        .spell-name {
-          font-size: 20px;
-          color: var(--primary-text-color);
-          margin: 8px 0;
-        }
       }
       .learned {
-        border: solid 4px var(--primary-text-color);
+        border: solid 4px var(--secondary-text-color);
       }
     }
   }
 
   #spell-data-card {
-    width: 60%;
+    width: 70%;
     max-height: 80%;
 
     #spell-data-header-area {

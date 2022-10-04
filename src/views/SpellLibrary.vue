@@ -1,12 +1,6 @@
 <template>
-  <div
-    id="spell-library-page"
-    class="view"
-  >
-    <div
-      v-if="screenSize > 450"
-      id="spell-library-header"
-    >
+  <div id="spell-library-page" class="view">
+    <div v-if="screenSize > 450" id="spell-library-header">
       <section id="tabs-area">
         <button
           id="cantrips-section-button"
@@ -19,10 +13,7 @@
           {{ $t('spell_library.buttons.cantrips') }}
         </button>
 
-        <mdicon
-          class="next-icon"
-          name="chevron-right"
-        />
+        <mdicon class="next-icon" name="chevron-right" />
 
         <button
           id="level-1-section-button"
@@ -35,10 +26,7 @@
           {{ $t('spell_library.buttons.level_1') }}
         </button>
 
-        <mdicon
-          class="next-icon"
-          name="chevron-right"
-        />
+        <mdicon class="next-icon" name="chevron-right" />
 
         <button
           id="level-2-section-button"
@@ -51,10 +39,7 @@
           {{ $t('spell_library.buttons.level_2') }}
         </button>
 
-        <mdicon
-          class="next-icon"
-          name="chevron-right"
-        />
+        <mdicon class="next-icon" name="chevron-right" />
 
         <button
           id="level-3-section-button"
@@ -67,10 +52,7 @@
           {{ $t('spell_library.buttons.level_3') }}
         </button>
 
-        <mdicon
-          class="next-icon"
-          name="chevron-right"
-        />
+        <mdicon class="next-icon" name="chevron-right" />
 
         <button
           id="level-4-section-button"
@@ -83,10 +65,7 @@
           {{ $t('spell_library.buttons.level_4') }}
         </button>
 
-        <mdicon
-          class="next-icon"
-          name="chevron-right"
-        />
+        <mdicon class="next-icon" name="chevron-right" />
 
         <button
           id="level-5-section-button"
@@ -99,10 +78,7 @@
           {{ $t('spell_library.buttons.level_5') }}
         </button>
 
-        <mdicon
-          class="next-icon"
-          name="chevron-right"
-        />
+        <mdicon class="next-icon" name="chevron-right" />
 
         <button
           id="level-6-section-button"
@@ -115,10 +91,7 @@
           {{ $t('spell_library.buttons.level_6') }}
         </button>
 
-        <mdicon
-          class="next-icon"
-          name="chevron-right"
-        />
+        <mdicon class="next-icon" name="chevron-right" />
 
         <button
           id="level-7-section-button"
@@ -131,10 +104,7 @@
           {{ $t('spell_library.buttons.level_7') }}
         </button>
 
-        <mdicon
-          class="next-icon"
-          name="chevron-right"
-        />
+        <mdicon class="next-icon" name="chevron-right" />
 
         <button
           id="level-8-section-button"
@@ -147,10 +117,7 @@
           {{ $t('spell_library.buttons.level_8') }}
         </button>
 
-        <mdicon
-          class="next-icon"
-          name="chevron-right"
-        />
+        <mdicon class="next-icon" name="chevron-right" />
 
         <button
           id="level-9-section-button"
@@ -170,51 +137,21 @@
         id="library-transition-area"
         :name="previousTabIndex < currentTabIndex ? 'slide-left' : 'slide-right'"
       >
-        <Cantrips
-          v-show="currentTabIndex === 0"
-          key="0"
-        />
-        <Level1Spells
-          v-show="currentTabIndex === 1"
-          key="1"
-        />
-        <Level2Spells
-          v-show="currentTabIndex === 2"
-          key="2"
-        />
-        <Level3Spells
-          v-show="currentTabIndex === 3"
-          key="3"
-        />
-        <Level4Spells
-          v-show="currentTabIndex === 4"
-          key="4"
-        />
-        <Level5Spells
-          v-show="currentTabIndex === 5"
-          key="5"
-        />
-        <Level6Spells
-          v-show="currentTabIndex === 6"
-          key="6"
-        />
-        <Level7Spells
-          v-show="currentTabIndex === 7"
-          key="7"
-        />
-        <Level8Spells
-          v-show="currentTabIndex === 8"
-          key="8"
-        />
-        <Level9Spells
-          v-show="currentTabIndex === 9"
-          key="9"
-        />
+        <SpellLevel v-show="currentTabIndex === 0" key="0" spellLevel="cantrips" />
+        <SpellLevel v-show="currentTabIndex === 1" key="1" spellLevel="level1" />
+        <SpellLevel v-show="currentTabIndex === 2" key="2" spellLevel="level2" />
+        <SpellLevel v-show="currentTabIndex === 3" key="3" spellLevel="level3" />
+        <SpellLevel v-show="currentTabIndex === 4" key="4" spellLevel="level4" />
+        <SpellLevel v-show="currentTabIndex === 5" key="5" spellLevel="level5" />
+        <SpellLevel v-show="currentTabIndex === 6" key="6" spellLevel="level6" />
+        <SpellLevel v-show="currentTabIndex === 7" key="7" spellLevel="level7" />
+        <SpellLevel v-show="currentTabIndex === 8" key="8" spellLevel="level8" />
+        <SpellLevel v-show="currentTabIndex === 9" key="9" spellLevel="level9" />
       </transition-group>
     </div>
 
     <div id="spell-library-footer">
-      <section id="dot-buttons-area">
+      <section id="dot-buttons-area" class="card">
         <div id="previous-section-area">
           <button
             id="previous-section-button"
@@ -364,30 +301,12 @@
 </template>
 
 <script>
-import Cantrips from '@/components/spellLibrary/Cantrips.vue';
-import Level1Spells from '@/components/spellLibrary/Level1Spells.vue';
-import Level2Spells from '@/components/spellLibrary/Level2Spells.vue';
-import Level3Spells from '@/components/spellLibrary/Level3Spells.vue';
-import Level4Spells from '@/components/spellLibrary/Level4Spells.vue';
-import Level5Spells from '@/components/spellLibrary/Level5Spells.vue';
-import Level6Spells from '@/components/spellLibrary/Level6Spells.vue';
-import Level7Spells from '@/components/spellLibrary/Level7Spells.vue';
-import Level8Spells from '@/components/spellLibrary/Level8Spells.vue';
-import Level9Spells from '@/components/spellLibrary/Level9Spells.vue';
+import SpellLevel from '@/components/spellLibrary/SpellLevel.vue';
 
 export default {
   name: 'SpellLibrary',
   components: {
-    Cantrips,
-    Level1Spells,
-    Level2Spells,
-    Level3Spells,
-    Level4Spells,
-    Level5Spells,
-    Level6Spells,
-    Level7Spells,
-    Level8Spells,
-    Level9Spells,
+    SpellLevel,
   },
   data() {
     return {
@@ -436,25 +355,30 @@ export default {
 
       .tab-button {
         background: none;
-        color: var(--primary-text-color);
+        color: $global-dark;
         padding: 4px 8px;
         margin: 0 8px;
 
         &:hover {
-          background: var(--secondary-color);
-          color: var(--primary-color);
+          background: var(--primary-color);
+          color: var(--primary-text-color);
         }
       }
       .active-tab {
-        background: var(--secondary-color);
-        color: var(--primary-color);
+        background: var(--primary-color);
+        color: var(--primary-text-color);
         box-shadow: $box-shadow;
+
+        &:hover {
+          background: var(--primary-color-lighter);
+        }
       }
 
       .next-icon ::v-deep svg {
         height: 36px;
         width: 36px;
         margin-top: -6px;
+        color: $global-dark;
       }
     }
   }
@@ -507,9 +431,12 @@ export default {
 
     #dot-buttons-area {
       display: flex;
+      flex-direction: row;
       justify-content: center;
       align-items: center;
+      width: 500px;
       padding: 16px 0;
+      margin: 0 auto;
 
       .dot-button {
         height: 16px;
@@ -558,7 +485,6 @@ export default {
       #previous-section-area {
         padding-right: 16px;
       }
-
       #next-section-area {
         padding-left: 16px;
       }
@@ -598,6 +524,17 @@ export default {
       .tab-button {
         font-size: 18px;
         margin-bottom: 8px !important;
+      }
+    }
+
+    #dot-buttons-area {
+      width: 370px !important;
+
+      #previous-section-area {
+        padding-right: 8px !important;
+      }
+      #next-section-area {
+        padding-left: 8px !important;
       }
     }
   }
