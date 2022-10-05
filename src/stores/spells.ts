@@ -59,8 +59,8 @@ export const useSpellsStore = defineStore('spells', {
   },
 
   getters: {
-    learnedSpells: (state) => state.learnedSpells,
-    spellSlots: (state) => state.spellSlots,
+    learnedSpellsGetter: (state) => state.learnedSpells,
+    spellSlotsGetter: (state) => state.spellSlots,
   },
 
   actions: {

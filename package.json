@@ -4,10 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "vite --port 9000",
-    "build": "run-p type-check build-only",
-    "test:unit": "vitest --environment jsdom --coverage",
+    "build": "vite build",
+    "preview": "vite preview --port 8000",
     "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix --ignore-path .gitignore",
-    "lint:check": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts"
+    "lint:check": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --ignore-path .gitignore",
+    "test:unit": "vitest --environment jsdom --coverage"
   },
   "dependencies": {
     "@mdi/js": "^7.0.96",

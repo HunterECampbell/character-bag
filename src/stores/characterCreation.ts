@@ -14,8 +14,8 @@ export const useCharacterCreationStore = defineStore('characterCreation', {
   },
 
   getters: {
-    selectedClass: (state) => state.selectedClass,
-    selectedRace: (state) => state.selectedRace,
+    selectedClassGetter: (state) => state.selectedClass,
+    selectedRaceGetter: (state) => state.selectedRace,
   },
 
   actions: {

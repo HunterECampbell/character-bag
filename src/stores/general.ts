@@ -1,8 +1,5 @@
 import { defineStore } from 'pinia';
-
-// Disabling eslint because trianglify needs to import with require.
-// eslint-disable-next-line @typescript-eslint/no-var-requires
-const trianglify = require('trianglify');
+import trianglify from 'trianglify';
 
 export const useGeneralStore = defineStore('general', {
   state: () => {
@@ -69,16 +66,16 @@ export const useGeneralStore = defineStore('general', {
   },
 
   getters: {
-    alertMessage: (state) => state.alertMessage,
-    currentColor: (state) => state.currentColor,
-    isLoading: (state) => state.isLoading,
-    showAlertError: (state) => state.showAlertError,
-    showAlertSuccess: (state) => state.showAlertSuccess,
+    alertMessageGetter: (state) => state.alertMessage,
+    currentColorGetter: (state) => state.currentColor,
+    isLoadingGetter: (state) => state.isLoading,
+    showAlertErrorGetter: (state) => state.showAlertError,
+    showAlertSuccessGetter: (state) => state.showAlertSuccess,
   },
 
   actions: {
     setBackgroundColor(
-      args: { color: string; testing: boolean; forceUpdate: boolean } = {
+      args: { color: string; testing?: boolean; forceUpdate?: boolean } = {
         color: 'emerald',
         testing: false,
         forceUpdate: false,
@@ -120,7 +117,7 @@ export const useGeneralStore = defineStore('general', {
         element: HTMLElement | null;
         elementIndex: number;
         size: number;
-        testing: boolean;
+        testing?: boolean;
       } = {
         element: null,
         elementIndex: 0,
@@ -157,6 +154,9 @@ export const useGeneralStore = defineStore('general', {
 
         args.element.classList.add(args.element.classList[2]);
       }
+    },
+    setIsLoading(value: boolean) {
+      this.isLoading = value;
     },
   },
 });

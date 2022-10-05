@@ -39,6 +39,12 @@ npm run dev
 npm run build
 ```
 
+### Compile and Hot-Reload for Production
+
+```sh
+npm run preview
+```
+
 ### Run Unit Tests with [Vitest](https://vitest.dev/)
 
 ```sh

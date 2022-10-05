@@ -27,4 +27,4 @@ export type Spell = {
   description: string;
 };
 
-export type UserData = { username: string; email: string; token: string };
+export type UserData = { username?: string; email?: string; token?: string };

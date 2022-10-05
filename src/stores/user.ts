@@ -11,8 +11,8 @@ export const useUserStore = defineStore('user', {
   },
 
   getters: {
-    isSignedIn: (state) => Object.entries(state.userData).length > 0,
-    username: (state) => state.userData.username,
+    isSignedInGetter: (state) => Object.entries(state.userData).length > 0,
+    usernameGetter: (state) => state.userData.username,
   },
 
   actions: {

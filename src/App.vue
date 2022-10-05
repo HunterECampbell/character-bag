@@ -1,62 +1,44 @@
-<!-- <script>
-import { mapGetters, mapMutations } from 'vuex';
-import Alert from '@/components/general/Alert.vue';
-import Header from '@/components/general/Header.vue';
+<script lang="ts" setup>
+import { onMounted } from 'vue';
+import { useGeneralStore } from '@/stores/general';
+// import { useUserStore } from '@/stores/user';
+// import Alert from '@/components/general/Alert.vue';
+// import Header from '@/components/general/Header.vue';
 
-export default {
-  name: 'App',
-  components: {
-    Alert,
-    Header,
-  },
-  computed: {
-    ...mapGetters('general', [
-      'alertMessage',
-      'currentColor',
-      'showAlertError',
-      'showAlertSuccess',
-    ]),
-  },
-  async created() {
-    this.setIsLoading(true);
+const generalStore = useGeneralStore();
+// const userStore = useUserStore();
 
-    window.addEventListener('resize', this.updateBackground);
-    this.setBackgroundColor();
+onMounted(async () => {
+  generalStore.setIsLoading(true);
 
-    const user = await this.$gapi.getCurrentUser();
-    const [userInfo, authData] = await Promise.all([
-      user.getBasicProfile(),
-      user.getAuthResponse(),
-    ]);
+  window.addEventListener('resize', updateBackground);
+  generalStore.setBackgroundColor();
 
-    if (userInfo && Object.entries(authData).length > 0) {
-      const [username, email, token] = await Promise.all([
-        userInfo.getGivenName(),
-        userInfo.getEmail(),
-        authData.id_token,
-      ]);
+  // const user = await this.$gapi.getCurrentUser();
+  // const [userInfo, authData] = await Promise.all([user.getBasicProfile(), user.getAuthResponse()]);
 
-      let payload = {
-        username,
-        email,
-        token,
-      };
-      this.setUserData(payload);
-    } else this.setUserData({});
+  // if (userInfo && Object.entries(authData).length > 0) {
+  //   const [username, email, token] = await Promise.all([
+  //     userInfo.getGivenName(),
+  //     userInfo.getEmail(),
+  //     authData.id_token,
+  //   ]);
 
-    this.setIsLoading(false);
-  },
-  methods: {
-    ...mapMutations('general', ['setBackgroundColor', 'setIsLoading']),
-    ...mapMutations('users', ['setUserData']),
-    updateBackground() {
-      this.setBackgroundColor({ color: this.currentColor, forceUpdate: true });
-    },
-  },
+  //   const payload = {
+  //     username,
+  //     email,
+  //     token,
+  //   };
+  //   userStore.setUserData(payload);
+  // } else userStore.setUserData({});
+
+  generalStore.setIsLoading(false);
+});
+
+const updateBackground = () => {
+  generalStore.setBackgroundColor({ color: generalStore.currentColor, forceUpdate: true });
 };
-</script> -->
-
-<script lang="ts" setup></script>
+</script>
 
 <template>
   <main id="app">

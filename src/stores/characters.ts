@@ -28,8 +28,8 @@ export const useCharactersStore = defineStore('characters', {
   },
 
   getters: {
-    characters: (state) => state.characters,
-    dragging: (state) => state.dragging,
+    charactersGetter: (state) => state.characters,
+    draggingGetter: (state) => state.dragging,
   },
 
   actions: {
