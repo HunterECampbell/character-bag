@@ -1,4 +1,5 @@
 import { defineStore } from 'pinia';
+
 import type { Skills } from '@/global-types';
 
 export const useCharacterCreationStore = defineStore('characterCreation', {

@@ -1,4 +1,5 @@
 import { defineStore } from 'pinia';
+
 import type { Spell } from '@/global-types';
 
 export const useSpellsStore = defineStore('spells', {

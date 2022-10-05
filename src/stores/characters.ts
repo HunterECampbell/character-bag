@@ -1,4 +1,5 @@
 import { defineStore } from 'pinia';
+
 import type { SimpleCharacterData } from '@/global-types';
 
 export const useCharactersStore = defineStore('characters', {
