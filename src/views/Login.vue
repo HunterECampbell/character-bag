@@ -1,43 +1,4 @@
-<template>
-  <div>
-    <Loader :isLoading="isLoading" />
-
-    <div v-show="!isLoading" id="login-page" class="view">
-      <section id="login-area">
-        <div id="login-card" class="card">
-          <BagLogoIcon id="bag-logo-login-icon" />
-          <h1 class="card-header">
-            {{ $t('login.header') }}
-          </h1>
-          <p class="subheader">
-            {{ $t('login.subheader') }}
-          </p>
-          <!-- <BagLoginIcon id="bag-login-icon" /> -->
-          <button
-            id="google-sign-in-button"
-            class="primary-button"
-            type="button"
-            :title="$t('login.buttons.titles.sign_in')"
-            @click="signIn"
-          >
-            <img
-              id="google-icon"
-              src="@/assets/icons/GeneralIcons/GoogleIcon.png"
-              height="24px"
-              width="24px"
-              alt="Google Icon"
-            />
-            <div class="button-span-text">
-              {{ $t('login.buttons.sign_in') }}
-            </div>
-          </button>
-        </div>
-      </section>
-    </div>
-  </div>
-</template>
-
-<script>
+<!-- <script>
 import { mapActions, mapGetters, mapMutations } from 'vuex';
 import Loader from '@/components/general/Loader.vue';
 
@@ -84,7 +45,7 @@ export default {
           authData.id_token,
         ]);
 
-        let payload = {
+        const payload = {
           username,
           email,
           token,
@@ -97,7 +58,58 @@ export default {
     },
   },
 };
+</script> -->
+
+<script lang="ts" setup>
+import BagLoader from '@/components/general/BagLoader.vue';
+
+const googleAuthParams = {
+  client_id: process.env.VUE_APP_GOOGLE_CLIENT_ID,
+};
+const googleRenderParams = {
+  height: 48,
+  width: 250,
+};
 </script>
+
+<template>
+  <div>
+    <BagLoader :isLoading="isLoading" />
+
+    <div v-show="!isLoading" id="login-page" class="view">
+      <section id="login-area">
+        <div id="login-card" class="card">
+          <BagLogoIcon id="bag-logo-login-icon" />
+          <h1 class="card-header">
+            {{ $t('login.header') }}
+          </h1>
+          <p class="subheader">
+            {{ $t('login.subheader') }}
+          </p>
+          <!-- <BagLoginIcon id="bag-login-icon" /> -->
+          <button
+            id="google-sign-in-button"
+            class="primary-button"
+            type="button"
+            :title="$t('login.buttons.titles.sign_in')"
+            @click="signIn"
+          >
+            <img
+              id="google-icon"
+              src="@/assets/icons/GeneralIcons/GoogleIcon.png"
+              height="24px"
+              width="24px"
+              alt="Google Icon"
+            />
+            <div class="button-span-text">
+              {{ $t('login.buttons.sign_in') }}
+            </div>
+          </button>
+        </div>
+      </section>
+    </div>
+  </div>
+</template>
 
 <style lang="scss" scoped>
 #login-page {

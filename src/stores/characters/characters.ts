@@ -1,0 +1,42 @@
+import { defineStore } from 'pinia';
+import type { SimpleCharacterData } from '@/global-types';
+
+export const useCharactersStore = defineStore('characters', {
+  state: () => {
+    return {
+      characters: [
+        {
+          id: 'leonin',
+          name: 'Ragnar the Wise',
+          color: 'jasper',
+          class: 'Barbarian',
+          race: 'Leonin',
+          icon: 'LeoninIcon',
+        },
+        {
+          id: 'lizardfolk',
+          name: 'Ragnar the Wise II',
+          color: 'onyx',
+          class: 'Barbarian',
+          race: 'Lizardfolk',
+          icon: 'LizardfolkIcon',
+        },
+      ],
+      dragging: false,
+    };
+  },
+
+  getters: {
+    characters: (state) => state.characters,
+    dragging: (state) => state.dragging,
+  },
+
+  actions: {
+    setCharacters(payload: SimpleCharacterData[]) {
+      this.characters = payload;
+    },
+    setDragging(value: boolean) {
+      this.dragging = value;
+    },
+  },
+});

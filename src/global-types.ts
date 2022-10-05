@@ -1,0 +1,28 @@
+export type SimpleCharacterData = {
+  id: string;
+  name: string;
+  color: string;
+  class: string;
+  race: string;
+  icon: string;
+};
+
+export type Skills = {
+  charisma: number;
+  constitution: number;
+  dexterity: number;
+  intelligence: number;
+  strength: number;
+  wisdom: number;
+};
+
+export type Spell = {
+  id: string;
+  name: string;
+  school: string;
+  damage: string;
+  components: string[];
+  range: string | { description: string };
+  duration: string | { description: string };
+  description: string;
+};

@@ -9,7 +9,7 @@ import VueGapi from 'vue-gapi';
 
 import App from './App.vue';
 import router from './router/router';
-import store from './store/store';
+import store from './stores/store';
 
 axios.defaults.baseURL = process.env.VUE_APP_API_BASE_URL;
 axios.defaults.withCredentials = true;

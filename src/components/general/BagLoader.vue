@@ -1,39 +1,33 @@
+<script lang="ts" setup>
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+
+export interface Props {
+  isLoading: boolean;
+  loadingText?: string;
+}
+const componentProps = withDefaults(defineProps<Props>(), {
+  isLoading: false,
+  loadingText: '',
+});
+
+const { t } = useI18n();
+
+const calculatedLoadingText = computed(() => {
+  return componentProps.loadingText.trim().length > 0
+    ? componentProps.loadingText
+    : t('loading.default');
+});
+</script>
+
 <template>
-  <section
-    v-if="isLoading"
-    class="loader-component"
-  >
+  <section v-if="isLoading" class="loader-component">
     <BagLogoIcon class="logo-loader" />
     <p class="loading-text">
       {{ calculatedLoadingText }}
     </p>
   </section>
 </template>
-
-<script>
-export default {
-  name: "Loader",
-  props: {
-    isLoading: {
-      type: Boolean,
-      required: true,
-      default: false,
-    },
-    loadingText: {
-      type: String,
-      required: false,
-      default: "",
-    },
-  },
-  computed: {
-    calculatedLoadingText() {
-      return this.loadingText.trim().length > 0
-        ? this.loadingText
-        : this.$t("loading.default");
-    },
-  },
-};
-</script>
 
 <style lang="scss" scoped>
 .loader-component {

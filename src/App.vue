@@ -1,14 +1,4 @@
-<template>
-  <main id="app">
-    <Header />
-
-    <router-view to="/" />
-
-    <Alert :message="alertMessage" :showError="showAlertError" :showSuccess="showAlertSuccess" />
-  </main>
-</template>
-
-<script>
+<!-- <script>
 import { mapGetters, mapMutations } from 'vuex';
 import Alert from '@/components/general/Alert.vue';
 import Header from '@/components/general/Header.vue';
@@ -64,7 +54,19 @@ export default {
     },
   },
 };
-</script>
+</script> -->
+
+<script lang="ts" setup></script>
+
+<template>
+  <main id="app">
+    <!-- <Header /> -->
+
+    <router-view to="/" />
+
+    <!-- <Alert :message="alertMessage" :showError="showAlertError" :showSuccess="showAlertSuccess" /> -->
+  </main>
+</template>
 
 <!-- The trianglify background won't work if this is scoped -->
 <!-- eslint-disable-next-line vue-scoped-css/enforce-style-type -->
