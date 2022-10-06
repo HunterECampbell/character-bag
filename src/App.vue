@@ -43,6 +43,7 @@ const updateBackground = () => {
 <template>
   <main id="app">
     <!-- <Header /> -->
+    <v-btn color="primary">Test button</v-btn>
 
     <router-view to="/" />
 
@@ -57,8 +58,6 @@ const updateBackground = () => {
   font-family: Avenir, Helvetica, Arial, sans-serif;
   height: 100vh;
   width: 100vw;
-  display: flex;
-  color: var(--primary-text-color);
   overflow: hidden;
   display: flex;
   flex-direction: column;

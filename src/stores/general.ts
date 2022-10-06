@@ -107,8 +107,6 @@ export const useGeneralStore = defineStore('general', {
           document.body.appendChild(pattern.toCanvas());
         }
         if (oldCanvasChild === null) document.body.appendChild(pattern.toCanvas());
-
-        document.documentElement.className = args.color;
       }
       this.currentColor = args.color ?? 'emerald';
     },
