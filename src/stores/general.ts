@@ -60,7 +60,7 @@ export const useGeneralStore = defineStore('general', {
       },
       currentColor: '',
       isLoading: false,
-      showAlertError: false,
+      showAlertErrorState: false,
       showAlertSuccess: false,
     };
   },
@@ -69,7 +69,7 @@ export const useGeneralStore = defineStore('general', {
     alertMessageGetter: (state) => state.alertMessage,
     currentColorGetter: (state) => state.currentColor,
     isLoadingGetter: (state) => state.isLoading,
-    showAlertErrorGetter: (state) => state.showAlertError,
+    showAlertErrorGetter: (state) => state.showAlertErrorState,
     showAlertSuccessGetter: (state) => state.showAlertSuccess,
   },
 
@@ -107,6 +107,8 @@ export const useGeneralStore = defineStore('general', {
           document.body.appendChild(pattern.toCanvas());
         }
         if (oldCanvasChild === null) document.body.appendChild(pattern.toCanvas());
+
+        document.documentElement.className = args.color;
       }
       this.currentColor = args.color ?? 'emerald';
     },
@@ -155,6 +157,22 @@ export const useGeneralStore = defineStore('general', {
     },
     setIsLoading(value: boolean) {
       this.isLoading = value;
+    },
+    showAlertError(message: string) {
+      this.alertMessage = message;
+      this.showAlertErrorState = true;
+
+      setTimeout(() => {
+        this.showAlertErrorState = false;
+      }, 7000);
+    },
+    showAlertSuccess(message: string) {
+      this.alertMessage = message;
+      this.showAlertErrorState = true;
+
+      setTimeout(() => {
+        this.showAlertErrorState = false;
+      }, 7000);
     },
   },
 });

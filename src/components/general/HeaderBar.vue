@@ -1,0 +1,174 @@
+<!-- <script>
+import { mapGetters, mapMutations } from 'vuex';
+import { mixin as clickaway } from 'vue-clickaway';
+
+export default {
+  mixins: [clickaway],
+  computed: {
+    ...mapGetters('users', ['isSignedIn']),
+  },
+  methods: {
+    ...mapMutations('users', ['setUserData']),
+    ...mapMutations('general', ['setBackgroundColor', 'showAlertError']),
+  },
+};
+</script> -->
+
+<script lang="ts" setup>
+import { computed, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { mdiClose, mdiMenu } from '@mdi/js';
+import { useGeneralStore } from '@/stores/general';
+import { useUserStore } from '@/stores/user';
+import { useRoute, useRouter } from 'vue-router';
+
+import BagLogoIcon from '@/assets/icons/BagIcons/BagLogoIcon.vue';
+// import NavMenu from '@/components/general/NavMenu.vue';
+
+const generalStore = useGeneralStore();
+const route = useRoute();
+const router = useRouter();
+const showNavMenu = ref(false);
+const { t } = useI18n();
+const userStore = useUserStore();
+
+const currentPageTitle = computed(() => {
+  let pageTitle = '';
+
+  if (route.name === 'Armor') pageTitle = t('page_titles.armor');
+  if (route.name === 'CharacterBag') pageTitle = t('page_titles.character_bag');
+  if (route.name === 'CharacterCreation') pageTitle = t('page_titles.character_creation');
+  if (route.name === 'DefeatedCreatures') pageTitle = t('page_titles.defeated_creatures');
+  if (route.name === 'FeaturesAndTraits') pageTitle = t('page_titles.features_and_traits');
+  if (route.name === 'Inventory') pageTitle = t('page_titles.inventory');
+  if (route.name === 'Journal') pageTitle = t('page_titles.journal');
+  if (route.name === 'Notes') pageTitle = t('page_titles.notes');
+  if (route.name === 'Settings') pageTitle = t('page_titles.settings');
+  if (route.name === 'SpellLibrary') pageTitle = t('page_titles.spell_library');
+  if (route.name === 'Spells') pageTitle = t('page_titles.spells');
+  if (route.name === 'Stats') pageTitle = t('page_titles.stats');
+  if (route.name === 'Treasure') pageTitle = t('page_titles.treasure');
+  if (route.name === 'Weapons') pageTitle = t('page_titles.weapons');
+
+  return pageTitle;
+});
+
+// const closeIfOpen = () => {
+//   if (showNavMenu.value) showNavMenu.value = false;
+// };
+// const logout = async () => {
+//   await this.$gapi.logout();
+
+//   localStorage.setItem('isSignedIn', await this.$gapi.isSignedIn());
+
+//   if (localStorage.getItem('isSignedIn') === 'false') {
+//     userStore.setUserData({});
+//     generalStore.setBackgroundColor();
+
+//     routeTo('Login');
+//   } else generalStore.showAlertError(t('header.logout_error'));
+// };
+const routeTo = (routeName: string) => {
+  if (route.name !== routeName) router.push({ name: routeName });
+  else window.location.reload();
+};
+</script>
+
+<template>
+  <div id="header-area">
+    <v-toolbar id="header" class="px-4" color="global-white" elevation="4">
+      <div v-if="route.name !== 'Login'" id="header-left" class="d-flex align-center">
+        <v-btn
+          v-if="route.name !== 'CharacterCreation'"
+          id="nav-menu-button"
+          :title="$t('header.buttons.titles.apps')"
+          icon
+          @click="showNavMenu = !showNavMenu"
+        >
+          <v-icon :icon="mdiMenu" color="primary-text-color" />
+        </v-btn>
+
+        <v-btn
+          v-if="route.name === 'CharacterCreation'"
+          id="back-button"
+          :title="$t('header.buttons.titles.close')"
+          icon
+          @click="routeTo('CharacterBag')"
+        >
+          <v-icon :icon="mdiClose" color="primary-text-color" />
+        </v-btn>
+
+        <v-toolbar-title id="page-header" class="pl-4 pl-sm-2" color="global-dark">
+          {{ currentPageTitle }}
+        </v-toolbar-title>
+      </div>
+
+      <v-spacer />
+
+      <div id="header-center" class="d-flex justify-center align-center">
+        <v-btn
+          id="header-logo-button"
+          :title="$t('header.buttons.titles.logo')"
+          icon
+          @click="routeTo('CharacterBag')"
+        >
+          <BagLogoIcon id="header-bag-logo-icon" />
+        </v-btn>
+      </div>
+
+      <v-spacer />
+
+      <div v-if="route.name !== 'Login'" id="header-right">
+        <v-btn
+          id="header-logout-button"
+          :title="$t('header.buttons.titles.logout')"
+          @click="logout"
+        >
+          {{ $t('header.buttons.logout') }}
+        </v-btn>
+      </div>
+    </v-toolbar>
+
+    <!-- <NavMenu
+      v-if="showNavMenu"
+      id="nav-menu-modal"
+      v-on-clickaway="closeIfOpen"
+      @closeMenu="showNavMenu = false"
+      @routeChange="showNavMenu = false"
+    /> -->
+  </div>
+</template>
+
+<style lang="scss" scoped>
+@import '@/styles/index.scss';
+
+#header {
+  ::v-deep(.v-btn),
+  ::v-deep(.v-btn--icon) {
+    background: var(--primary-color);
+  }
+
+  #header-left {
+    #page-header {
+      font-size: 24px;
+    }
+  }
+
+  #header-center {
+    position: absolute;
+    width: 100%;
+
+    #header-bag-logo-icon {
+      stroke: var(--primary-text-color);
+      stroke-width: 2px;
+    }
+  }
+}
+
+@media (max-width: $phone) {
+  #page-header {
+    font-size: 20px !important;
+    max-width: 100px;
+  }
+}
+</style>

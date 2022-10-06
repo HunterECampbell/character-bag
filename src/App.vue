@@ -3,7 +3,7 @@ import { onMounted } from 'vue';
 import { useGeneralStore } from '@/stores/general';
 // import { useUserStore } from '@/stores/user';
 // import Alert from '@/components/general/Alert.vue';
-// import Header from '@/components/general/Header.vue';
+import HeaderBar from '@/components/general/HeaderBar.vue';
 
 const generalStore = useGeneralStore();
 // const userStore = useUserStore();
@@ -42,8 +42,7 @@ const updateBackground = () => {
 
 <template>
   <main id="app">
-    <!-- <Header /> -->
-    <p>{{ $t('header.buttons.logout') }}</p>
+    <HeaderBar />
 
     <router-view to="/" />
 
