@@ -43,7 +43,7 @@ const updateBackground = () => {
 <template>
   <main id="app">
     <!-- <Header /> -->
-    <v-btn color="primary">Test button</v-btn>
+    <p>{{ $t('header.buttons.logout') }}</p>
 
     <router-view to="/" />
 

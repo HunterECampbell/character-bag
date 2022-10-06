@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { useUserStore } from '@/stores/user';
 
-axios.defaults.baseURL = process.env.VUE_APP_API_BASE_URL;
+axios.defaults.baseURL = import.meta.env.VUE_APP_API_BASE_URL;
 axios.defaults.withCredentials = true;
 
 axios.interceptors.request.use((config) => {

@@ -1,16 +1,18 @@
 import { createPinia } from 'pinia';
 import { createApp } from 'vue';
 import App from '@/App.vue';
+import i18n from '@/i18n';
 import router from '@/router/router';
 // import vue3GoogleLogin from 'vue3-google-login';
 // import VueGapi from 'vue-gapi';
-import vuetify from './plugins/vuetify';
-// import '@/axios';
+import vuetify from '@/plugins/vuetify';
+import '@/axios';
 // import '@/componentLoader';
 import '@/styles/index.scss';
 
 createApp(App)
   .use(createPinia())
+  .use(i18n)
   .use(router)
   // .use(vue3GoogleLogin, { clientId: process.env.VUE_APP_GOOGLE_CLIENT_ID })
   // .use(VueGapi, {
