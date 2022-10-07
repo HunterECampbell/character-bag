@@ -1,5 +1,5 @@
 <template>
-  <div id="spell-library-page" class="view">
+  <div id="spell-library-page" class="d-flex flex-column flex-grow-1">
     <div v-if="screenSize > 450" id="spell-library-header">
       <section id="tabs-area">
         <button

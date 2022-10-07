@@ -1,5 +1,5 @@
 <template>
-  <div id="character-creation-page" class="view">
+  <div id="character-creation-page" class="d-flex flex-column flex-grow-1">
     <div v-if="screenSize > 450" id="character-creation-header">
       <section id="tabs-area">
         <button

@@ -76,7 +76,7 @@ const googleRenderParams = {
   <div>
     <BagLoader :isLoading="isLoading" />
 
-    <div v-show="!isLoading" id="login-page" class="view">
+    <div v-show="!isLoading" id="login-page" class="d-flex flex-column flex-grow-1">
       <section id="login-area">
         <div id="login-card" class="card">
           <BagLogoIcon id="bag-logo-login-icon" />

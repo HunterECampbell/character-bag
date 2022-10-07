@@ -19,10 +19,10 @@
         <nav
           id="character-bag-button"
           class="nav-button card"
-          :class="{ active: $route.name === 'CharacterBag' }"
+          :class="{ active: $route.name === 'CharacterBagView' }"
           tabindex="0"
           :title="$t('header.nav_accessibility.character_bag')"
-          @click="routeTo('CharacterBag')"
+          @click="routeTo('CharacterBagView')"
         >
           <BagLogoIcon class="nav-icon" />
           <p class="icon-title">
@@ -33,10 +33,10 @@
         <nav
           id="stats-button"
           class="nav-button card"
-          :class="{ active: $route.name === 'Stats' }"
+          :class="{ active: $route.name === 'StatsView' }"
           tabindex="0"
           :title="$t('header.nav_accessibility.stats')"
-          @click="routeTo('Stats')"
+          @click="routeTo('StatsView')"
         >
           <StatsIcon class="nav-icon" />
           <p class="icon-title">
@@ -47,10 +47,10 @@
         <nav
           id="features-and-traits-button"
           class="nav-button card"
-          :class="{ active: $route.name === 'FeaturesAndTraits' }"
+          :class="{ active: $route.name === 'FeaturesAndTraitsView' }"
           tabindex="0"
           :title="$t('header.nav_accessibility.features_and_traits')"
-          @click="routeTo('FeaturesAndTraits')"
+          @click="routeTo('FeaturesAndTraitsView')"
         >
           <FeaturesAndTraitsIcon class="nav-icon" />
           <p class="icon-title">
@@ -61,10 +61,10 @@
         <nav
           id="treasure-button"
           class="nav-button card"
-          :class="{ active: $route.name === 'Treasure' }"
+          :class="{ active: $route.name === 'TreasureView' }"
           tabindex="0"
           :title="$t('header.nav_accessibility.treasure')"
-          @click="routeTo('Treasure')"
+          @click="routeTo('TreasureView')"
         >
           <TreasureIcon class="nav-icon" />
           <p class="icon-title">
@@ -75,10 +75,10 @@
         <nav
           id="inventory-button"
           class="nav-button card"
-          :class="{ active: $route.name === 'Inventory' }"
+          :class="{ active: $route.name === 'InventoryView' }"
           tabindex="0"
           :title="$t('header.nav_accessibility.inventory')"
-          @click="routeTo('Inventory')"
+          @click="routeTo('InventoryView')"
         >
           <InventoryIcon class="nav-icon" />
           <p class="icon-title">
@@ -89,10 +89,10 @@
         <nav
           id="weapons-button"
           class="nav-button card"
-          :class="{ active: $route.name === 'Weapons' }"
+          :class="{ active: $route.name === 'WeaponsView' }"
           tabindex="0"
           :title="$t('header.nav_accessibility.weapons')"
-          @click="routeTo('Weapons')"
+          @click="routeTo('WeaponsView')"
         >
           <WeaponsIcon class="nav-icon" />
           <p class="icon-title">
@@ -103,10 +103,10 @@
         <nav
           id="armor-button"
           class="nav-button card"
-          :class="{ active: $route.name === 'Armor' }"
+          :class="{ active: $route.name === 'ArmorView' }"
           tabindex="0"
           :title="$t('header.nav_accessibility.armor')"
-          @click="routeTo('Armor')"
+          @click="routeTo('ArmorView')"
         >
           <ArmorIcon class="nav-icon" />
           <p class="icon-title">
@@ -117,10 +117,10 @@
         <nav
           id="spells-button"
           class="nav-button card"
-          :class="{ active: $route.name === 'Spells' }"
+          :class="{ active: $route.name === 'SpellsView' }"
           tabindex="0"
           :title="$t('header.nav_accessibility.spells')"
-          @click="routeTo('Spells')"
+          @click="routeTo('SpellsView')"
         >
           <SpellsIcon class="nav-icon" />
           <p class="icon-title">
@@ -145,10 +145,10 @@
         <nav
           id="defeated-creatures-button"
           class="nav-button card"
-          :class="{ active: $route.name === 'DefeatedCreatures' }"
+          :class="{ active: $route.name === 'DefeatedCreaturesView' }"
           tabindex="0"
           :title="$t('header.nav_accessibility.defeated_creatures')"
-          @click="routeTo('DefeatedCreatures')"
+          @click="routeTo('DefeatedCreaturesView')"
         >
           <DefeatedCreaturesIcon class="nav-icon" />
           <p class="icon-title">
@@ -159,10 +159,10 @@
         <nav
           id="notes-button"
           class="nav-button card"
-          :class="{ active: $route.name === 'Notes' }"
+          :class="{ active: $route.name === 'NotesView' }"
           tabindex="0"
           :title="$t('header.nav_accessibility.notes')"
-          @click="routeTo('Notes')"
+          @click="routeTo('NotesView')"
         >
           <NotesIcon class="nav-icon" />
           <p class="icon-title">
@@ -173,10 +173,10 @@
         <nav
           id="journal-button"
           class="nav-button card"
-          :class="{ active: $route.name === 'Journal' }"
+          :class="{ active: $route.name === 'JournalView' }"
           tabindex="0"
           :title="$t('header.nav_accessibility.journal')"
-          @click="routeTo('Journal')"
+          @click="routeTo('JournalView')"
         >
           <JournalIcon class="nav-icon" />
           <p class="icon-title">

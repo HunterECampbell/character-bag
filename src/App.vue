@@ -41,7 +41,7 @@ const updateBackground = () => {
 </script>
 
 <template>
-  <main id="app">
+  <main id="app" class="h-screen overflow-auto d-flex flex-column">
     <HeaderBar />
 
     <router-view to="/" />
@@ -53,12 +53,11 @@ const updateBackground = () => {
 <!-- The trianglify background won't work if this is scoped -->
 <!-- eslint-disable-next-line vue-scoped-css/enforce-style-type -->
 <style lang="scss">
+@import '@/styles/index.scss';
+
 #app {
   font-family: Avenir, Helvetica, Arial, sans-serif;
-  height: 100vh;
   width: 100vw;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
+  color: $global-dark;
 }
 </style>

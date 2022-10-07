@@ -35,20 +35,20 @@ const userStore = useUserStore();
 const currentPageTitle = computed(() => {
   let pageTitle = '';
 
-  if (route.name === 'Armor') pageTitle = t('page_titles.armor');
-  if (route.name === 'CharacterBag') pageTitle = t('page_titles.character_bag');
+  if (route.name === 'ArmorView') pageTitle = t('page_titles.armor');
+  if (route.name === 'CharacterBagView') pageTitle = t('page_titles.character_bag');
   if (route.name === 'CharacterCreation') pageTitle = t('page_titles.character_creation');
-  if (route.name === 'DefeatedCreatures') pageTitle = t('page_titles.defeated_creatures');
+  if (route.name === 'DefeatedCreaturesView') pageTitle = t('page_titles.defeated_creatures');
   if (route.name === 'FeaturesAndTraits') pageTitle = t('page_titles.features_and_traits');
-  if (route.name === 'Inventory') pageTitle = t('page_titles.inventory');
-  if (route.name === 'Journal') pageTitle = t('page_titles.journal');
-  if (route.name === 'Notes') pageTitle = t('page_titles.notes');
+  if (route.name === 'InventoryView') pageTitle = t('page_titles.inventory');
+  if (route.name === 'JournalView') pageTitle = t('page_titles.journal');
+  if (route.name === 'NotesView') pageTitle = t('page_titles.notes');
   if (route.name === 'Settings') pageTitle = t('page_titles.settings');
   if (route.name === 'SpellLibrary') pageTitle = t('page_titles.spell_library');
-  if (route.name === 'Spells') pageTitle = t('page_titles.spells');
-  if (route.name === 'Stats') pageTitle = t('page_titles.stats');
-  if (route.name === 'Treasure') pageTitle = t('page_titles.treasure');
-  if (route.name === 'Weapons') pageTitle = t('page_titles.weapons');
+  if (route.name === 'SpellsView') pageTitle = t('page_titles.spells');
+  if (route.name === 'StatsView') pageTitle = t('page_titles.stats');
+  if (route.name === 'TreasureView') pageTitle = t('page_titles.treasure');
+  if (route.name === 'WeaponsView') pageTitle = t('page_titles.weapons');
 
   return pageTitle;
 });
@@ -76,7 +76,7 @@ const routeTo = (routeName: string) => {
 
 <template>
   <div id="header-area">
-    <v-toolbar id="header" class="px-4" color="global-white" elevation="4">
+    <v-toolbar id="header" class="px-4 elevation-4" color="global-white">
       <div v-if="route.name !== 'Login'" id="header-left" class="d-flex align-center">
         <v-btn
           v-if="route.name !== 'CharacterCreation'"
@@ -105,7 +105,7 @@ const routeTo = (routeName: string) => {
 
       <v-spacer />
 
-      <div id="header-center" class="d-flex justify-center align-center">
+      <div id="header-center" class="d-flex justify-center align-center w-100">
         <v-btn
           id="header-logo-button"
           :title="$t('header.buttons.titles.logo')"
@@ -156,7 +156,6 @@ const routeTo = (routeName: string) => {
 
   #header-center {
     position: absolute;
-    width: 100%;
 
     #header-bag-logo-icon {
       stroke: var(--primary-text-color);

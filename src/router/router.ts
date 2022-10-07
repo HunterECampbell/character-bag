@@ -2,20 +2,20 @@ import { createRouter, createWebHistory } from 'vue-router';
 
 // import Login from '@/views/Login.vue';
 
-// import Armor from "../views/Armor.vue";
-// import CharacterBag from "../views/CharacterBag.vue";
+import ArmorView from '../views/ArmorView.vue';
+import CharacterBagView from '../views/CharacterBagView.vue';
 // import CharacterCreation from "../views/CharacterCreation.vue";
-// import DefeatedCreatures from "../views/DefeatedCreatures.vue";
-// import FeaturesAndTraits from "../views/FeaturesAndTraits.vue";
-// import Inventory from "../views/Inventory.vue";
-// import Journal from "../views/Journal.vue";
-// import Notes from "../views/Notes.vue";
+import DefeatedCreaturesView from '../views/DefeatedCreaturesView.vue';
+import FeaturesAndTraitsView from '../views/FeaturesAndTraitsView.vue';
+import InventoryView from '../views/InventoryView.vue';
+import JournalView from '../views/JournalView.vue';
+import NotesView from '../views/NotesView.vue';
 // import Settings from "../views/Settings.vue";
 // import SpellLibrary from "../views/SpellLibrary.vue";
-// import Spells from "../views/Spells.vue";
-// import Stats from "../views/Stats.vue";
-// import Treasure from "../views/Treasure.vue";
-// import Weapons from "../views/Weapons.vue";
+import SpellsView from '../views/SpellsView.vue';
+import StatsView from '../views/StatsView.vue';
+import TreasureView from '../views/TreasureView.vue';
+import WeaponsView from '../views/WeaponsView.vue';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -25,46 +25,46 @@ const router = createRouter({
     //   name: 'Login',
     //   component: Login,
     // },
-    // {
-    //   path: "/Armor",
-    //   name: "Armor",
-    //   component: Armor,
-    // },
-    // {
-    //   path: "/CharacterBag",
-    //   name: "CharacterBag",
-    //   component: CharacterBag,
-    // },
+    {
+      path: '/Armor',
+      name: 'ArmorView',
+      component: ArmorView,
+    },
+    {
+      path: '/CharacterBag',
+      name: 'CharacterBagView',
+      component: CharacterBagView,
+    },
     // {
     //   path: "/CharacterCreation",
     //   name: "CharacterCreation",
     //   component: CharacterCreation,
     // },
-    // {
-    //   path: "/DefeatedCreatures",
-    //   name: "DefeatedCreatures",
-    //   component: DefeatedCreatures,
-    // },
-    // {
-    //   path: "/FeaturesAndTraits",
-    //   name: "FeaturesAndTraits",
-    //   component: FeaturesAndTraits,
-    // },
-    // {
-    //   path: "/Inventory",
-    //   name: "Inventory",
-    //   component: Inventory,
-    // },
-    // {
-    //   path: "/Journal",
-    //   name: "Journal",
-    //   component: Journal,
-    // },
-    // {
-    //   path: "/Notes",
-    //   name: "Notes",
-    //   component: Notes,
-    // },
+    {
+      path: '/DefeatedCreatures',
+      name: 'DefeatedCreaturesView',
+      component: DefeatedCreaturesView,
+    },
+    {
+      path: '/FeaturesAndTraits',
+      name: 'FeaturesAndTraitsView',
+      component: FeaturesAndTraitsView,
+    },
+    {
+      path: '/Inventory',
+      name: 'InventoryView',
+      component: InventoryView,
+    },
+    {
+      path: '/Journal',
+      name: 'JournalView',
+      component: JournalView,
+    },
+    {
+      path: '/Notes',
+      name: 'NotesView',
+      component: NotesView,
+    },
     // {
     //   path: "/Settings",
     //   name: "Settings",
@@ -75,26 +75,26 @@ const router = createRouter({
     //   name: "SpellLibrary",
     //   component: SpellLibrary,
     // },
-    // {
-    //   path: "/Spells",
-    //   name: "Spells",
-    //   component: Spells,
-    // },
-    // {
-    //   path: "/Stats",
-    //   name: "Stats",
-    //   component: Stats,
-    // },
-    // {
-    //   path: "/Treasure",
-    //   name: "Treasure",
-    //   component: Treasure,
-    // },
-    // {
-    //   path: "/Weapons",
-    //   name: "Weapons",
-    //   component: Weapons,
-    // },
+    {
+      path: '/Spells',
+      name: 'SpellsView',
+      component: SpellsView,
+    },
+    {
+      path: '/Stats',
+      name: 'StatsView',
+      component: StatsView,
+    },
+    {
+      path: '/Treasure',
+      name: 'TreasureView',
+      component: TreasureView,
+    },
+    {
+      path: '/Weapons',
+      name: 'WeaponsView',
+      component: WeaponsView,
+    },
   ],
 });
 
