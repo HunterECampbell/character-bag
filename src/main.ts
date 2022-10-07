@@ -7,11 +7,15 @@ import router from '@/router/router';
 // import VueGapi from 'vue-gapi';
 import vuetify from '@/plugins/vuetify';
 import '@/axios';
-// import '@/componentLoader';
+import globalComponents from '@/global-components';
 import '@/styles/index.scss';
+import LeoninIcon from '@/assets/icons/RaceIcons/LeoninIcon.vue';
 
-createApp(App)
+const app = createApp(App);
+app.component('LeoninIcon', LeoninIcon);
+app
   .use(createPinia())
+  .use(globalComponents)
   .use(i18n)
   .use(router)
   // .use(vue3GoogleLogin, { clientId: process.env.VUE_APP_GOOGLE_CLIENT_ID })

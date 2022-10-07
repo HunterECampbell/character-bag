@@ -112,49 +112,6 @@ export const useGeneralStore = defineStore('general', {
       }
       this.currentColor = args.color ?? 'emerald';
     },
-    setElementBackgroundColor(
-      args: {
-        element: HTMLElement | null;
-        elementIndex: number;
-        size: number;
-        testing?: boolean;
-      } = {
-        element: null,
-        elementIndex: 0,
-        size: 0,
-        testing: false,
-      },
-    ) {
-      const elementSize = args.element?.getBoundingClientRect() || { height: 0, width: 0 };
-      type colorArrayKey = keyof typeof this.colorArrays;
-
-      if (!args.testing && args.element !== null) {
-        const pattern = trianglify({
-          cellSize: 60,
-          variance: 0.75,
-          xColors: this.colorArrays[
-            (args.element.classList[args.elementIndex] as colorArrayKey) ?? 'emerald'
-          ]
-            ? this.colorArrays[
-                (args.element.classList[args.elementIndex] as colorArrayKey) ?? 'emerald'
-              ]
-            : this.colorArrays.emerald,
-          width: args.size || elementSize.width,
-          height: args.size || elementSize.height,
-        });
-
-        // Replace old canvases
-        let oldCanvasChild = null;
-        args.element?.childNodes.forEach((node) => {
-          if (node.nodeName === 'CANVAS') oldCanvasChild = node;
-        });
-        if (oldCanvasChild === null) args.element.appendChild(pattern.toCanvas());
-        // Required to update the background on a reordered element.
-        else args.element.replaceChild(pattern.toCanvas(), oldCanvasChild);
-
-        args.element.classList.add(args.element.classList[2]);
-      }
-    },
     setIsLoading(value: boolean) {
       this.isLoading = value;
     },

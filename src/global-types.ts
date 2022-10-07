@@ -1,5 +1,5 @@
 export type SimpleCharacterData = {
-  id: string;
+  uuid: string;
   name: string;
   color: string;
   class: string;

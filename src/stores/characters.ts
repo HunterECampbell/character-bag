@@ -7,7 +7,7 @@ export const useCharactersStore = defineStore('characters', {
     return {
       characters: [
         {
-          id: 'leonin',
+          uuid: 'leonin',
           name: 'Ragnar the Wise',
           color: 'jasper',
           class: 'Barbarian',
@@ -15,7 +15,7 @@ export const useCharactersStore = defineStore('characters', {
           icon: 'LeoninIcon',
         },
         {
-          id: 'lizardfolk',
+          uuid: 'lizardfolk',
           name: 'Ragnar the Wise II',
           color: 'onyx',
           class: 'Barbarian',
