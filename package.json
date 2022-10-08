@@ -6,6 +6,8 @@
     "dev": "vite --port 9000",
     "build": "vite build",
     "preview": "vite preview --port 8000",
+    "gen": "cd svg-component-generator && npm install && cd .. && node svg-component-generator",
+    "gen:build": "npm run gen && npm run build",
     "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix --ignore-path .gitignore",
     "lint:check": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --ignore-path .gitignore",
     "test:unit": "vitest --environment jsdom --coverage"
@@ -29,6 +31,7 @@
     "@rushstack/eslint-patch": "^1.2.0",
     "@types/jsdom": "^20.0.0",
     "@types/node": "^18.8.2",
+    "@types/prettier": "^2.7.1",
     "@vitejs/plugin-vue": "^3.1.2",
     "@vitejs/plugin-vue-jsx": "^2.0.1",
     "@vitest/coverage-c8": "^0.23.4",

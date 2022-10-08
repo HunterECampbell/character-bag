@@ -1,0 +1,13 @@
+{
+  "name": "svg-component-generator",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Parses SVG's from svg/ into .vue files and places them in the svg-components/ folder",
+  "main": "index.ts",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Hunter Campbell",
+  "license": "ISC",
+  "dependencies": {}
+}
