@@ -139,7 +139,18 @@ export default {
       d="M209.7393,167.7744a2.5013,2.5013,0,0,1-2.2969-3.4853l25.7715-60.1329a2.5,2.5,0,0,1,4.5957,1.97l-25.7715,60.1328A2.5008,2.5008,0,0,1,209.7393,167.7744Z"
       transform="translate(-17.958 -23.0439)"
     />
-    <path class="cls-1" d="M198.99,94.1371" transform="translate(-17.958 -23.0439)" />
+    <path
+      class="cls-1"
+      style="
+        fill: none;
+        stroke: #000;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 5px;
+      "
+      d="M198.99,94.1371"
+      transform="translate(-17.958 -23.0439)"
+    />
     <path
       d="M136.0405,167.5132a2.4891,2.4891,0,0,1-1.2085-.3135l-29.6274-16.4038a2.5,2.5,0,1,1,2.4219-4.374l29.6274,16.4038a2.5,2.5,0,0,1-1.2134,4.6875Z"
       transform="translate(-17.958 -23.0439)"
@@ -165,14 +176,4 @@ export default {
       transform="translate(-17.958 -23.0439)"
     />
   </svg>
-
-  <style scoped>
-    .cls-1 {
-      fill: none;
-      stroke: #000;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      stroke-width: 5px;
-    }
-  </style>
 </template>

@@ -4,7 +4,7 @@
     viewBox="0 0 367 346"
   >
     <path
-      class="cls-1"
+      class="cls-1" style="fill: none; stroke: #000; stroke-linecap: round; stroke-miterlimit: 10; stroke-width: 7px;"
       d="M199.375,288.75"
       transform="translate(-15.2564 -27.8731)"
     />
@@ -101,13 +101,3 @@
       transform="translate(-15.2564 -27.8731)"
     />
   </svg>
-  
-  <style scoped>
-.cls-1 {
-  fill: none;
-  stroke: #000;
-  stroke-linecap: round;
-  stroke-miterlimit: 10;
-  stroke-width: 7px;
-}
-</style>

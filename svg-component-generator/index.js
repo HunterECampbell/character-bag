@@ -12,44 +12,18 @@ const capitalize = (fileName) =>
 const toTitleCase = (fileName) => fileName.split('-').map(capitalize).join('');
 const removeExtension = (fileName) => fileName.replace(/\..*$/, '');
 const toFileContents = (fileName) => fs.readFileSync(`src/assets/svgs/${fileName}`, 'utf8');
-const toTemplateComponent = (iconNames) => (svgData, iconIndex) => {
-  const splitSvgData = svgData.split('<style scoped>');
-  console.log(
-    'XXXXXXXXXXXXXXXXXXXXXXX',
-    svgData === splitSvgData[0],
-    svgData[svgData.length - 1],
-    svgData.substr(svgData[0].length - 50),
-  );
-  if (svgData !== splitSvgData[0])
-    console.log(
-      'YYYYYYYYYYYYYYYYYYYYYYYYY',
-      svgData[svgData.length - 1],
-      svgData.substr(svgData[0].length - 50),
-      splitSvgData[0][splitSvgData[0].length - 1],
-      splitSvgData[0].substr(splitSvgData[0].length - 50),
-      splitSvgData[1],
-    );
-  let compString = `
-  <script lang="ts">
-  export default {
-    name: '${formatIconName(iconNames[iconIndex])}',
-  }
-  </script>
+const toTemplateComponent = (iconNames) => (svgData, iconIndex) =>
+  `
+<script lang="ts">
+export default {
+  name: '${formatIconName(iconNames[iconIndex])}',
+}
+</script>
 
-  <template>
-  ${splitSvgData[0]}
-  </template>
-  `;
-
-  // if (splitSvgData[1]) {
-  //   compString += `
-  //   <style scoped>
-  //   ${splitSvgData[1]}
-  //   `;
-  // }
-
-  return compString;
-};
+<template>
+${svgData}
+</template>
+`;
 const indexFile = (fileName) => fileName !== 'index.ts';
 const toVueFile = (fileNames) => (componentData, componentIndex) =>
   fs.writeFileSync(`src/assets/svg-components/${fileNames[componentIndex]}`, componentData);

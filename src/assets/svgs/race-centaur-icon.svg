@@ -16,7 +16,7 @@
       transform="translate(-21.1274 -4.0309)"
     />
     <path
-      class="cls-1"
+      class="cls-1" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 6px;"
       d="M255.6866,116.2467"
       transform="translate(-21.1274 -4.0309)"
     />
@@ -153,13 +153,3 @@
       transform="translate(-21.1274 -4.0309)"
     />
   </svg>
-  
-  <style scoped>
-.cls-1 {
-  fill: none;
-  stroke: #000;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 6px;
-}
-</style>

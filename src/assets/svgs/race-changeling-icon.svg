@@ -72,7 +72,7 @@
       transform="translate(-17.509 -20.3706)"
     />
     <path
-      class="cls-1"
+      class="cls-1" style="fill: none; stroke: #000; stroke-linecap: round; stroke-miterlimit: 10; stroke-width: 7px;"
       d="M143.86,111.6814"
       transform="translate(-17.509 -20.3706)"
     />
@@ -101,13 +101,3 @@
       transform="translate(-17.509 -20.3706)"
     />
   </svg>
-  
-  <style scoped>
-.cls-1 {
-  fill: none;
-  stroke: #000;
-  stroke-linecap: round;
-  stroke-miterlimit: 10;
-  stroke-width: 7px;
-}
-</style>

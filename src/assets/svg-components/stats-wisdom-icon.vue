@@ -37,10 +37,4 @@ export default {
       transform="translate(-5.4799 -51.8423)"
     />
   </svg>
-
-  <style scoped>
-    .cls-1 {
-      fill: #231f20;
-    }
-  </style>
 </template>

@@ -88,7 +88,7 @@
       transform="translate(-1.4089 -69.8167)"
     />
     <path
-      class="cls-1"
+      class="cls-1" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 7px;"
       d="M267.3876,102.3609"
       transform="translate(-1.4089 -69.8167)"
     />
@@ -125,12 +125,12 @@
       transform="translate(-1.4089 -69.8167)"
     />
     <path
-      class="cls-2"
+      class="cls-2" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 6px;"
       d="M321.0782,226.6219"
       transform="translate(-1.4089 -69.8167)"
     />
     <path
-      class="cls-2"
+      class="cls-2" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 6px;"
       d="M306.45,222.1734"
       transform="translate(-1.4089 -69.8167)"
     />
@@ -239,19 +239,3 @@
       transform="translate(-1.4089 -69.8167)"
     />
   </svg>
-  
-  <style scoped>
-.cls-1,
-.cls-2 {
-  fill: none;
-  stroke: #000;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.cls-1 {
-  stroke-width: 7px;
-}
-.cls-2 {
-  stroke-width: 6px;
-}
-</style>
