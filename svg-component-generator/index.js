@@ -3,19 +3,19 @@ import prettier from 'prettier';
 import fs from 'fs';
 
 // Helpers
-const formatIconName = (name: string) => {
+const formatIconName = (name) => {
   const trimmedName = name
     .replace(/vasion/gi, '')
     .replace(/icon/gi, '')
     .trim();
   return `Vasion${trimmedName}Icon`;
 };
-const capitalize = (fileName: string) =>
-  fileName.replace(/^\w/, (stringCharacter: string) => stringCharacter.toUpperCase());
-const toTitleCase = (fileName: string) => fileName.split('-').map(capitalize).join('');
-const removeExtension = (fileName: string) => fileName.replace(/\..*$/, '');
-const toFileContents = (fileName: string) => fs.readFileSync(`src/svgs/${fileName}`, 'utf8');
-const toTemplateComponent = (iconNames: string[]) => (svgData: string, iconIndex: number) =>
+const capitalize = (fileName) =>
+  fileName.replace(/^\w/, (stringCharacter) => stringCharacter.toUpperCase());
+const toTitleCase = (fileName) => fileName.split('-').map(capitalize).join('');
+const removeExtension = (fileName) => fileName.replace(/\..*$/, '');
+const toFileContents = (fileName) => fs.readFileSync(`src/assets/svgs/${fileName}`, 'utf8');
+const toTemplateComponent = (iconNames) => (svgData, iconIndex) =>
   `
 <script lang="ts">
 export default {
@@ -27,20 +27,20 @@ export default {
 ${svgData}
 </template>
 `;
-const indexFile = (fileName: string) => fileName !== 'index.ts';
-const toVueFile = (fileNames: string[]) => (componentData: string, componentIndex: number) =>
-  fs.writeFileSync(`src/svg-components/${fileNames[componentIndex]}`, componentData);
-const addExtension = (extension: string) => (fileName: string) => `${fileName}.${extension}`;
-const toExportLine = (iconNames: string[]) => (extension: string, iconIndex: number) =>
+const indexFile = (fileName) => fileName !== 'index.ts';
+const toVueFile = (fileNames) => (componentData, componentIndex) =>
+  fs.writeFileSync(`src/assets/svg-components/${fileNames[componentIndex]}`, componentData);
+const addExtension = (extension) => (fileName) => `${fileName}.${extension}`;
+const toExportLine = (iconNames) => (extension, iconIndex) =>
   `export { default as ${formatIconName(iconNames[iconIndex])} } from './${extension}';`;
-const toMultilineString = (start: string, end: string) => `${start}\n${end}`;
+const toMultilineString = (start, end) => `${start}\n${end}`;
 const toFormatted =
   (parser = 'babel') =>
-  (source: string) =>
+  (source) =>
     prettier.format(source, { parser });
 
 // Read file names from disk
-const svgFileNames = fs.readdirSync('src/svgs').filter(indexFile);
+const svgFileNames = fs.readdirSync('src/assets/svgs').filter(indexFile);
 // Truncate the `.svg` ending
 const fileNames = svgFileNames.map(removeExtension);
 // Add `.vue` ending
@@ -69,6 +69,6 @@ const formattedIconValues = toFormatted()(iconValuesContents);
 // Write each component to disk
 formattedComponentFiles.map(toVueFile(vueFileNames));
 // Write the index.ts file
-fs.writeFileSync('src/svg-components/index.ts', formattedIndexFile);
+fs.writeFileSync('src/assets/svg-components/index.ts', formattedIndexFile);
 // Write the icon-values.ts file
 fs.writeFileSync('src/icon-values.ts', formattedIconValues);
