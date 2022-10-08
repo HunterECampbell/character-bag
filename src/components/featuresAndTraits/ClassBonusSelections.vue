@@ -1658,7 +1658,7 @@ export default {
 }
 
 #spell-data-card {
-    width: 70%;
+  width: 70%;
   max-height: 80%;
 
   #spell-data-header-area {

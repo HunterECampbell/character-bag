@@ -1,14 +1,8 @@
 <template>
   <section class="alert-component">
     <transition name="fade">
-      <div
-        v-show="showSuccess"
-        class="alert-area success-alert-area"
-      >
-        <mdicon
-          class="alert-icon"
-          name="check-circle-outline"
-        />
+      <div v-show="showSuccess" class="alert-area success-alert-area">
+        <mdicon class="alert-icon" name="check-circle-outline" />
         <p class="alert-message">
           {{ message }}
         </p>
@@ -16,14 +10,8 @@
     </transition>
 
     <transition name="fade">
-      <div
-        v-show="showError"
-        class="alert-area error-alert-area"
-      >
-        <mdicon
-          class="alert-icon"
-          name="alert-circle-outline"
-        />
+      <div v-show="showError" class="alert-area error-alert-area">
+        <mdicon class="alert-icon" name="alert-circle-outline" />
         <p class="alert-message">
           {{ message }}
         </p>

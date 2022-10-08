@@ -1,11 +1,11 @@
-import { shallowMount, createLocalVue } from "@vue/test-utils";
+import { shallowMount, createLocalVue } from '@vue/test-utils';
 
-import ClassBonusSelections from "@/components/featuresAndTraits/ClassBonusSelections.vue";
-import classesJSON from "@/dataJSON/classesJSON";
+import ClassBonusSelections from '@/components/featuresAndTraits/ClassBonusSelections.vue';
+import classesJSON from '@/dataJSON/classesJSON';
 
 const localVue = createLocalVue();
 
-describe("Class Bonus Selections Component", () => {
+describe('Class Bonus Selections Component', () => {
   let wrapper;
 
   beforeEach(() => {
@@ -17,147 +17,123 @@ describe("Class Bonus Selections Component", () => {
       propsData: {
         classData: {},
       },
-      stubs: ["mdicon"],
+      stubs: ['mdicon'],
     });
   });
 
-  it("Snapshot - Default", () => {
+  it('Snapshot - Default', () => {
     expect(wrapper).toMatchSnapshot();
   });
 
-  it("Snapshot - Barbarian", async () => {
+  it('Snapshot - Barbarian', async () => {
     wrapper.setProps({
-      classData: classesJSON.find(
-        (individualClass) => individualClass.id === "barbarian"
-      ),
+      classData: classesJSON.find((individualClass) => individualClass.id === 'barbarian'),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it("Snapshot - Bard", async () => {
+  it('Snapshot - Bard', async () => {
     wrapper.setProps({
-      classData: classesJSON.find(
-        (individualClass) => individualClass.id === "bard"
-      ),
+      classData: classesJSON.find((individualClass) => individualClass.id === 'bard'),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it("Snapshot - Cleric", async () => {
+  it('Snapshot - Cleric', async () => {
     wrapper.setProps({
-      classData: classesJSON.find(
-        (individualClass) => individualClass.id === "cleric"
-      ),
+      classData: classesJSON.find((individualClass) => individualClass.id === 'cleric'),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it("Snapshot - Druid", async () => {
+  it('Snapshot - Druid', async () => {
     wrapper.setProps({
-      classData: classesJSON.find(
-        (individualClass) => individualClass.id === "druid"
-      ),
+      classData: classesJSON.find((individualClass) => individualClass.id === 'druid'),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it("Snapshot - Fighter", async () => {
+  it('Snapshot - Fighter', async () => {
     wrapper.setProps({
-      classData: classesJSON.find(
-        (individualClass) => individualClass.id === "fighter"
-      ),
+      classData: classesJSON.find((individualClass) => individualClass.id === 'fighter'),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it("Snapshot - Monk", async () => {
+  it('Snapshot - Monk', async () => {
     wrapper.setProps({
-      classData: classesJSON.find(
-        (individualClass) => individualClass.id === "monk"
-      ),
+      classData: classesJSON.find((individualClass) => individualClass.id === 'monk'),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it("Snapshot - Paladin", async () => {
+  it('Snapshot - Paladin', async () => {
     wrapper.setProps({
-      classData: classesJSON.find(
-        (individualClass) => individualClass.id === "paladin"
-      ),
+      classData: classesJSON.find((individualClass) => individualClass.id === 'paladin'),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it("Snapshot - Ranger", async () => {
+  it('Snapshot - Ranger', async () => {
     wrapper.setProps({
-      classData: classesJSON.find(
-        (individualClass) => individualClass.id === "ranger"
-      ),
+      classData: classesJSON.find((individualClass) => individualClass.id === 'ranger'),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it("Snapshot - Rogue", async () => {
+  it('Snapshot - Rogue', async () => {
     wrapper.setProps({
-      classData: classesJSON.find(
-        (individualClass) => individualClass.id === "rogue"
-      ),
+      classData: classesJSON.find((individualClass) => individualClass.id === 'rogue'),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it("Snapshot - Sorcerer", async () => {
+  it('Snapshot - Sorcerer', async () => {
     wrapper.setProps({
-      classData: classesJSON.find(
-        (individualClass) => individualClass.id === "sorcerer"
-      ),
+      classData: classesJSON.find((individualClass) => individualClass.id === 'sorcerer'),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it("Snapshot - Warlock", async () => {
+  it('Snapshot - Warlock', async () => {
     wrapper.setProps({
-      classData: classesJSON.find(
-        (individualClass) => individualClass.id === "warlock"
-      ),
+      classData: classesJSON.find((individualClass) => individualClass.id === 'warlock'),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it("Snapshot - Wizard", async () => {
+  it('Snapshot - Wizard', async () => {
     wrapper.setProps({
-      classData: classesJSON.find(
-        (individualClass) => individualClass.id === "wizard"
-      ),
+      classData: classesJSON.find((individualClass) => individualClass.id === 'wizard'),
     });
     await wrapper.vm.$nextTick();
 
     expect(wrapper).toMatchSnapshot();
   });
 
-  it("Classes - Bonus Validation", async () => {
+  it('Classes - Bonus Validation', async () => {
     wrapper.setProps({
       classData: {
         bonuses: {
@@ -245,9 +221,7 @@ describe("Class Bonus Selections Component", () => {
     expect(wrapper.vm.bonuses.equipment.choices[0].amount).toBeGreaterThan(0);
     expect(wrapper.vm.bonuses.equipment.choices[1].amount).toBeGreaterThan(0);
     expect(
-      wrapper.emitted("allBonusesSelected")[
-        wrapper.emitted("allBonusesSelected").length - 1
-      ]
+      wrapper.emitted('allBonusesSelected')[wrapper.emitted('allBonusesSelected').length - 1],
     ).toEqual([false]);
 
     wrapper.vm.lands.amount = 0;
@@ -273,9 +247,7 @@ describe("Class Bonus Selections Component", () => {
     expect(wrapper.vm.bonuses.equipment.choices[0].amount).toBeGreaterThan(0);
     expect(wrapper.vm.bonuses.equipment.choices[1].amount).toBeGreaterThan(0);
     expect(
-      wrapper.emitted("allBonusesSelected")[
-        wrapper.emitted("allBonusesSelected").length - 1
-      ]
+      wrapper.emitted('allBonusesSelected')[wrapper.emitted('allBonusesSelected').length - 1],
     ).toEqual([false]);
 
     wrapper.vm.lands.amount = 0;
@@ -302,9 +274,7 @@ describe("Class Bonus Selections Component", () => {
     expect(wrapper.vm.bonuses.equipment.choices[0].amount).toBeGreaterThan(0);
     expect(wrapper.vm.bonuses.equipment.choices[1].amount).toBeGreaterThan(0);
     expect(
-      wrapper.emitted("allBonusesSelected")[
-        wrapper.emitted("allBonusesSelected").length - 1
-      ]
+      wrapper.emitted('allBonusesSelected')[wrapper.emitted('allBonusesSelected').length - 1],
     ).toEqual([false]);
 
     wrapper.vm.lands.amount = 0;
@@ -332,9 +302,7 @@ describe("Class Bonus Selections Component", () => {
     expect(wrapper.vm.bonuses.equipment.choices[0].amount).toBeGreaterThan(0);
     expect(wrapper.vm.bonuses.equipment.choices[1].amount).toBeGreaterThan(0);
     expect(
-      wrapper.emitted("allBonusesSelected")[
-        wrapper.emitted("allBonusesSelected").length - 1
-      ]
+      wrapper.emitted('allBonusesSelected')[wrapper.emitted('allBonusesSelected').length - 1],
     ).toEqual([false]);
 
     wrapper.vm.lands.amount = 0;
@@ -363,9 +331,7 @@ describe("Class Bonus Selections Component", () => {
     expect(wrapper.vm.bonuses.equipment.choices[0].amount).toBeGreaterThan(0);
     expect(wrapper.vm.bonuses.equipment.choices[1].amount).toBeGreaterThan(0);
     expect(
-      wrapper.emitted("allBonusesSelected")[
-        wrapper.emitted("allBonusesSelected").length - 1
-      ]
+      wrapper.emitted('allBonusesSelected')[wrapper.emitted('allBonusesSelected').length - 1],
     ).toEqual([false]);
 
     wrapper.vm.lands.amount = 0;
@@ -395,9 +361,7 @@ describe("Class Bonus Selections Component", () => {
     expect(wrapper.vm.bonuses.equipment.choices[0].amount).toBeGreaterThan(0);
     expect(wrapper.vm.bonuses.equipment.choices[1].amount).toBeGreaterThan(0);
     expect(
-      wrapper.emitted("allBonusesSelected")[
-        wrapper.emitted("allBonusesSelected").length - 1
-      ]
+      wrapper.emitted('allBonusesSelected')[wrapper.emitted('allBonusesSelected').length - 1],
     ).toEqual([false]);
 
     wrapper.vm.lands.amount = 0;
@@ -428,9 +392,7 @@ describe("Class Bonus Selections Component", () => {
     expect(wrapper.vm.bonuses.equipment.choices[0].amount).toBeGreaterThan(0);
     expect(wrapper.vm.bonuses.equipment.choices[1].amount).toBeGreaterThan(0);
     expect(
-      wrapper.emitted("allBonusesSelected")[
-        wrapper.emitted("allBonusesSelected").length - 1
-      ]
+      wrapper.emitted('allBonusesSelected')[wrapper.emitted('allBonusesSelected').length - 1],
     ).toEqual([false]);
 
     wrapper.vm.lands.amount = 0;
@@ -462,9 +424,7 @@ describe("Class Bonus Selections Component", () => {
     expect(wrapper.vm.bonuses.equipment.choices[0].amount).toBeGreaterThan(0);
     expect(wrapper.vm.bonuses.equipment.choices[1].amount).toBeGreaterThan(0);
     expect(
-      wrapper.emitted("allBonusesSelected")[
-        wrapper.emitted("allBonusesSelected").length - 1
-      ]
+      wrapper.emitted('allBonusesSelected')[wrapper.emitted('allBonusesSelected').length - 1],
     ).toEqual([false]);
 
     wrapper.vm.lands.amount = 0;
@@ -497,9 +457,7 @@ describe("Class Bonus Selections Component", () => {
     expect(wrapper.vm.bonuses.equipment.choices[0].amount).toBeGreaterThan(0);
     expect(wrapper.vm.bonuses.equipment.choices[1].amount).toBeGreaterThan(0);
     expect(
-      wrapper.emitted("allBonusesSelected")[
-        wrapper.emitted("allBonusesSelected").length - 1
-      ]
+      wrapper.emitted('allBonusesSelected')[wrapper.emitted('allBonusesSelected').length - 1],
     ).toEqual([false]);
 
     wrapper.vm.lands.amount = 0;
@@ -533,9 +491,7 @@ describe("Class Bonus Selections Component", () => {
     expect(wrapper.vm.bonuses.equipment.choices[0].amount).toBeGreaterThan(0);
     expect(wrapper.vm.bonuses.equipment.choices[1].amount).toBeGreaterThan(0);
     expect(
-      wrapper.emitted("allBonusesSelected")[
-        wrapper.emitted("allBonusesSelected").length - 1
-      ]
+      wrapper.emitted('allBonusesSelected')[wrapper.emitted('allBonusesSelected').length - 1],
     ).toEqual([false]);
 
     wrapper.vm.lands.amount = 0;
@@ -570,9 +526,7 @@ describe("Class Bonus Selections Component", () => {
     expect(wrapper.vm.bonuses.equipment.choices[0].amount).toBeGreaterThan(0);
     expect(wrapper.vm.bonuses.equipment.choices[1].amount).toBeGreaterThan(0);
     expect(
-      wrapper.emitted("allBonusesSelected")[
-        wrapper.emitted("allBonusesSelected").length - 1
-      ]
+      wrapper.emitted('allBonusesSelected')[wrapper.emitted('allBonusesSelected').length - 1],
     ).toEqual([false]);
 
     wrapper.vm.lands.amount = 0;
@@ -608,9 +562,7 @@ describe("Class Bonus Selections Component", () => {
     expect(wrapper.vm.bonuses.equipment.choices[0].amount).toBeGreaterThan(0);
     expect(wrapper.vm.bonuses.equipment.choices[1].amount).toBeGreaterThan(0);
     expect(
-      wrapper.emitted("allBonusesSelected")[
-        wrapper.emitted("allBonusesSelected").length - 1
-      ]
+      wrapper.emitted('allBonusesSelected')[wrapper.emitted('allBonusesSelected').length - 1],
     ).toEqual([false]);
 
     wrapper.vm.lands.amount = 0;
@@ -647,9 +599,7 @@ describe("Class Bonus Selections Component", () => {
     expect(wrapper.vm.bonuses.equipment.choices[0].amount).toBeGreaterThan(0);
     expect(wrapper.vm.bonuses.equipment.choices[1].amount).toBeGreaterThan(0);
     expect(
-      wrapper.emitted("allBonusesSelected")[
-        wrapper.emitted("allBonusesSelected").length - 1
-      ]
+      wrapper.emitted('allBonusesSelected')[wrapper.emitted('allBonusesSelected').length - 1],
     ).toEqual([false]);
 
     wrapper.vm.lands.amount = 0;
@@ -687,9 +637,7 @@ describe("Class Bonus Selections Component", () => {
     expect(wrapper.vm.bonuses.equipment.choices[0].amount).toBeGreaterThan(0);
     expect(wrapper.vm.bonuses.equipment.choices[1].amount).toBeGreaterThan(0);
     expect(
-      wrapper.emitted("allBonusesSelected")[
-        wrapper.emitted("allBonusesSelected").length - 1
-      ]
+      wrapper.emitted('allBonusesSelected')[wrapper.emitted('allBonusesSelected').length - 1],
     ).toEqual([false]);
 
     wrapper.vm.lands.amount = 0;
@@ -728,9 +676,7 @@ describe("Class Bonus Selections Component", () => {
     expect(wrapper.vm.bonuses.equipment.choices[0].amount).toBeGreaterThan(0);
     expect(wrapper.vm.bonuses.equipment.choices[1].amount).toBeGreaterThan(0);
     expect(
-      wrapper.emitted("allBonusesSelected")[
-        wrapper.emitted("allBonusesSelected").length - 1
-      ]
+      wrapper.emitted('allBonusesSelected')[wrapper.emitted('allBonusesSelected').length - 1],
     ).toEqual([false]);
 
     wrapper.vm.lands.amount = 0;
@@ -770,9 +716,7 @@ describe("Class Bonus Selections Component", () => {
     expect(wrapper.vm.bonuses.equipment.choices[0].amount).toBeGreaterThan(0);
     expect(wrapper.vm.bonuses.equipment.choices[1].amount).toBeGreaterThan(0);
     expect(
-      wrapper.emitted("allBonusesSelected")[
-        wrapper.emitted("allBonusesSelected").length - 1
-      ]
+      wrapper.emitted('allBonusesSelected')[wrapper.emitted('allBonusesSelected').length - 1],
     ).toEqual([false]);
 
     wrapper.vm.lands.amount = 0;
@@ -813,9 +757,7 @@ describe("Class Bonus Selections Component", () => {
     expect(wrapper.vm.bonuses.equipment.choices[0].amount).toBeGreaterThan(0);
     expect(wrapper.vm.bonuses.equipment.choices[1].amount).toBeGreaterThan(0);
     expect(
-      wrapper.emitted("allBonusesSelected")[
-        wrapper.emitted("allBonusesSelected").length - 1
-      ]
+      wrapper.emitted('allBonusesSelected')[wrapper.emitted('allBonusesSelected').length - 1],
     ).toEqual([false]);
 
     wrapper.vm.lands.amount = 0;
@@ -857,9 +799,7 @@ describe("Class Bonus Selections Component", () => {
     expect(wrapper.vm.bonuses.equipment.choices[0].amount).toBe(0);
     expect(wrapper.vm.bonuses.equipment.choices[1].amount).toBeGreaterThan(0);
     expect(
-      wrapper.emitted("allBonusesSelected")[
-        wrapper.emitted("allBonusesSelected").length - 1
-      ]
+      wrapper.emitted('allBonusesSelected')[wrapper.emitted('allBonusesSelected').length - 1],
     ).toEqual([false]);
 
     wrapper.vm.lands.amount = 0;
@@ -902,20 +842,18 @@ describe("Class Bonus Selections Component", () => {
     expect(wrapper.vm.bonuses.equipment.choices[0].amount).toBe(0);
     expect(wrapper.vm.bonuses.equipment.choices[1].amount).toBe(0);
     expect(
-      wrapper.emitted("allBonusesSelected")[
-        wrapper.emitted("allBonusesSelected").length - 1
-      ]
+      wrapper.emitted('allBonusesSelected')[wrapper.emitted('allBonusesSelected').length - 1],
     ).toEqual([true]);
   });
 
-  it("Classes - Disable Bonus Buttons", async () => {
+  it('Classes - Disable Bonus Buttons', async () => {
     wrapper.setProps({
       classData: {
-        id: "test",
+        id: 'test',
         classFeatures: {
           availableSpells: {
-            cantrips: ["acid-splash", "chill-touch"],
-            level1Spells: ["burning-hands", "charm-person"],
+            cantrips: ['acid-splash', 'chill-touch'],
+            level1Spells: ['burning-hands', 'charm-person'],
           },
         },
         bonuses: {
@@ -930,7 +868,7 @@ describe("Class Bonus Selections Component", () => {
             selected: [],
           },
           favoredEnemies: {
-            choices: ["beasts", "test"],
+            choices: ['beasts', 'test'],
             amount: 1,
             selected: [],
           },
@@ -960,12 +898,12 @@ describe("Class Bonus Selections Component", () => {
             selected: [],
           },
           skills: {
-            choices: ["acrobatics", 2],
+            choices: ['acrobatics', 2],
             amount: 1,
             selected: [],
           },
           expertises: {
-            choices: ["acrobatics", "test"],
+            choices: ['acrobatics', 'test'],
             amount: 1,
             selected: [],
           },
@@ -1018,194 +956,120 @@ describe("Class Bonus Selections Component", () => {
     wrapper.vm.checkIsValid();
     await wrapper.vm.$nextTick();
 
-    expect(wrapper.find("#land-bonus-0").attributes("disabled")).toBeFalsy();
-    expect(wrapper.find("#land-bonus-1").attributes("disabled")).toBeFalsy();
-    expect(
-      wrapper.find("#fighting-style-bonus-0").attributes("disabled")
-    ).toBeFalsy();
-    expect(
-      wrapper.find("#fighting-style-bonus-1").attributes("disabled")
-    ).toBeFalsy();
-    expect(
-      wrapper.find("#favored-enemy-bonus-0").attributes("disabled")
-    ).toBeFalsy();
-    expect(
-      wrapper.find("#favored-enemy-bonus-1").attributes("disabled")
-    ).toBeFalsy();
-    expect(
-      wrapper.find("#enemy-languages-bonus-0").attributes("disabled")
-    ).toBeTruthy();
-    expect(
-      wrapper.find("#enemy-languages-bonus-1").attributes("disabled")
-    ).toBeTruthy();
-    expect(
-      wrapper.find("#favored-terrain-bonus-0").attributes("disabled")
-    ).toBeFalsy();
-    expect(
-      wrapper.find("#favored-terrain-bonus-1").attributes("disabled")
-    ).toBeFalsy();
-    expect(
-      wrapper.find("#hit-point-bonus-0").attributes("disabled")
-    ).toBeFalsy();
-    expect(
-      wrapper.find("#hit-point-bonus-1").attributes("disabled")
-    ).toBeFalsy();
-    expect(wrapper.find("#stat-bonus-0").attributes("disabled")).toBeFalsy();
-    expect(wrapper.find("#stat-bonus-1").attributes("disabled")).toBeFalsy();
-    expect(wrapper.find("#skill-bonus-0").attributes("disabled")).toBeFalsy();
-    expect(wrapper.find("#skill-bonus-1").attributes("disabled")).toBeFalsy();
-    expect(
-      wrapper.find("#expertise-bonus-0").attributes("disabled")
-    ).toBeFalsy();
-    expect(
-      wrapper.find("#expertise-bonus-1").attributes("disabled")
-    ).toBeTruthy();
-    expect(
-      wrapper.find("#spell-modifier-bonus-0").attributes("disabled")
-    ).toBeFalsy();
-    expect(
-      wrapper.find("#spell-modifier-bonus-1").attributes("disabled")
-    ).toBeFalsy();
-    expect(wrapper.find("#cantrip-bonus-0").attributes("disabled")).toBeFalsy();
-    expect(wrapper.find("#cantrip-bonus-1").attributes("disabled")).toBeFalsy();
-    expect(
-      wrapper.find("#level-1-spell-bonus-0").attributes("disabled")
-    ).toBeFalsy();
-    expect(
-      wrapper.find("#level-1-spell-bonus-1").attributes("disabled")
-    ).toBeFalsy();
-    expect(wrapper.find("#tool-bonus-0").attributes("disabled")).toBeFalsy();
-    expect(wrapper.find("#tool-bonus-1").attributes("disabled")).toBeFalsy();
-    expect(wrapper.find("#armor-bonus-0").attributes("disabled")).toBeFalsy();
-    expect(wrapper.find("#armor-bonus-1").attributes("disabled")).toBeFalsy();
-    expect(wrapper.find("#weapon-bonus-0").attributes("disabled")).toBeFalsy();
-    expect(wrapper.find("#weapon-bonus-1").attributes("disabled")).toBeFalsy();
-    expect(
-      wrapper.find("#equipment-bonus-0").attributes("disabled")
-    ).toBeFalsy();
-    expect(
-      wrapper.find("#equipment-bonus-1").attributes("disabled")
-    ).toBeFalsy();
+    expect(wrapper.find('#land-bonus-0').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#land-bonus-1').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#fighting-style-bonus-0').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#fighting-style-bonus-1').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#favored-enemy-bonus-0').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#favored-enemy-bonus-1').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#enemy-languages-bonus-0').attributes('disabled')).toBeTruthy();
+    expect(wrapper.find('#enemy-languages-bonus-1').attributes('disabled')).toBeTruthy();
+    expect(wrapper.find('#favored-terrain-bonus-0').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#favored-terrain-bonus-1').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#hit-point-bonus-0').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#hit-point-bonus-1').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#stat-bonus-0').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#stat-bonus-1').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#skill-bonus-0').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#skill-bonus-1').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#expertise-bonus-0').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#expertise-bonus-1').attributes('disabled')).toBeTruthy();
+    expect(wrapper.find('#spell-modifier-bonus-0').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#spell-modifier-bonus-1').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#cantrip-bonus-0').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#cantrip-bonus-1').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#level-1-spell-bonus-0').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#level-1-spell-bonus-1').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#tool-bonus-0').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#tool-bonus-1').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#armor-bonus-0').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#armor-bonus-1').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#weapon-bonus-0').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#weapon-bonus-1').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#equipment-bonus-0').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#equipment-bonus-1').attributes('disabled')).toBeFalsy();
 
-    wrapper.find("#land-bonus-0").trigger("click");
+    wrapper.find('#land-bonus-0').trigger('click');
     await wrapper.vm.$nextTick();
-    wrapper.find("#fighting-style-bonus-0").trigger("click");
+    wrapper.find('#fighting-style-bonus-0').trigger('click');
     await wrapper.vm.$nextTick();
-    wrapper.find("#favored-enemy-bonus-0").trigger("click");
+    wrapper.find('#favored-enemy-bonus-0').trigger('click');
     await wrapper.vm.$nextTick();
-    wrapper.find("#favored-terrain-bonus-0").trigger("click");
+    wrapper.find('#favored-terrain-bonus-0').trigger('click');
     await wrapper.vm.$nextTick();
-    wrapper.find("#hit-point-bonus-0").trigger("click");
+    wrapper.find('#hit-point-bonus-0').trigger('click');
     await wrapper.vm.$nextTick();
-    wrapper.find("#stat-bonus-0").trigger("click");
+    wrapper.find('#stat-bonus-0').trigger('click');
     await wrapper.vm.$nextTick();
-    wrapper.find("#skill-bonus-0").trigger("click");
+    wrapper.find('#skill-bonus-0').trigger('click');
     await wrapper.vm.$nextTick();
-    wrapper.find("#expertise-bonus-0").trigger("click");
+    wrapper.find('#expertise-bonus-0').trigger('click');
     await wrapper.vm.$nextTick();
-    wrapper.find("#spell-modifier-bonus-0").trigger("click");
+    wrapper.find('#spell-modifier-bonus-0').trigger('click');
     await wrapper.vm.$nextTick();
-    wrapper.find("#cantrip-bonus-0").trigger("click");
+    wrapper.find('#cantrip-bonus-0').trigger('click');
     await wrapper.vm.$nextTick();
-    wrapper.find("#learn-spell-button").trigger("click");
+    wrapper.find('#learn-spell-button').trigger('click');
     await wrapper.vm.$nextTick();
-    wrapper.find("#level-1-spell-bonus-0").trigger("click");
+    wrapper.find('#level-1-spell-bonus-0').trigger('click');
     await wrapper.vm.$nextTick();
-    wrapper.find("#learn-spell-button").trigger("click");
+    wrapper.find('#learn-spell-button').trigger('click');
     await wrapper.vm.$nextTick();
-    wrapper.find("#tool-bonus-0").trigger("click");
+    wrapper.find('#tool-bonus-0').trigger('click');
     await wrapper.vm.$nextTick();
-    wrapper.find("#armor-bonus-0").trigger("click");
+    wrapper.find('#armor-bonus-0').trigger('click');
     await wrapper.vm.$nextTick();
-    wrapper.find("#weapon-bonus-0").trigger("click");
+    wrapper.find('#weapon-bonus-0').trigger('click');
     await wrapper.vm.$nextTick();
-    wrapper.find("#equipment-bonus-0").trigger("click");
+    wrapper.find('#equipment-bonus-0').trigger('click');
     await wrapper.vm.$nextTick();
 
-    expect(wrapper.find("#land-bonus-0").attributes("disabled")).toBeFalsy();
-    expect(wrapper.find("#land-bonus-1").attributes("disabled")).toBeTruthy();
-    expect(
-      wrapper.find("#fighting-style-bonus-0").attributes("disabled")
-    ).toBeFalsy();
-    expect(
-      wrapper.find("#fighting-style-bonus-1").attributes("disabled")
-    ).toBeTruthy();
-    expect(
-      wrapper.find("#favored-enemy-bonus-0").attributes("disabled")
-    ).toBeFalsy();
-    expect(
-      wrapper.find("#favored-enemy-bonus-1").attributes("disabled")
-    ).toBeTruthy();
-    expect(
-      wrapper.find("#enemy-languages-bonus-0").attributes("disabled")
-    ).toBeTruthy();
-    expect(
-      wrapper.find("#enemy-languages-bonus-1").attributes("disabled")
-    ).toBeTruthy();
-    expect(
-      wrapper.find("#favored-terrain-bonus-0").attributes("disabled")
-    ).toBeFalsy();
-    expect(
-      wrapper.find("#favored-terrain-bonus-1").attributes("disabled")
-    ).toBeTruthy();
-    expect(
-      wrapper.find("#hit-point-bonus-0").attributes("disabled")
-    ).toBeFalsy();
-    expect(
-      wrapper.find("#hit-point-bonus-1").attributes("disabled")
-    ).toBeTruthy();
-    expect(wrapper.find("#stat-bonus-0").attributes("disabled")).toBeFalsy();
-    expect(wrapper.find("#stat-bonus-1").attributes("disabled")).toBeTruthy();
-    expect(wrapper.find("#skill-bonus-0").attributes("disabled")).toBeFalsy();
-    expect(wrapper.find("#skill-bonus-1").attributes("disabled")).toBeTruthy();
-    expect(
-      wrapper.find("#expertise-bonus-0").attributes("disabled")
-    ).toBeFalsy();
-    expect(
-      wrapper.find("#expertise-bonus-1").attributes("disabled")
-    ).toBeTruthy();
-    expect(
-      wrapper.find("#spell-modifier-bonus-0").attributes("disabled")
-    ).toBeFalsy();
-    expect(
-      wrapper.find("#spell-modifier-bonus-1").attributes("disabled")
-    ).toBeTruthy();
-    expect(wrapper.find("#cantrip-bonus-0").attributes("disabled")).toBeFalsy();
-    expect(
-      wrapper.find("#cantrip-bonus-1").attributes("disabled")
-    ).toBeTruthy();
-    expect(
-      wrapper.find("#level-1-spell-bonus-0").attributes("disabled")
-    ).toBeFalsy();
-    expect(
-      wrapper.find("#level-1-spell-bonus-1").attributes("disabled")
-    ).toBeTruthy();
-    expect(wrapper.find("#tool-bonus-0").attributes("disabled")).toBeFalsy();
-    expect(wrapper.find("#tool-bonus-1").attributes("disabled")).toBeTruthy();
-    expect(wrapper.find("#armor-bonus-0").attributes("disabled")).toBeFalsy();
-    expect(wrapper.find("#armor-bonus-1").attributes("disabled")).toBeTruthy();
-    expect(wrapper.find("#weapon-bonus-0").attributes("disabled")).toBeFalsy();
-    expect(wrapper.find("#weapon-bonus-1").attributes("disabled")).toBeTruthy();
-    expect(
-      wrapper.find("#equipment-bonus-0").attributes("disabled")
-    ).toBeFalsy();
-    expect(
-      wrapper.find("#equipment-bonus-1").attributes("disabled")
-    ).toBeTruthy();
+    expect(wrapper.find('#land-bonus-0').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#land-bonus-1').attributes('disabled')).toBeTruthy();
+    expect(wrapper.find('#fighting-style-bonus-0').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#fighting-style-bonus-1').attributes('disabled')).toBeTruthy();
+    expect(wrapper.find('#favored-enemy-bonus-0').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#favored-enemy-bonus-1').attributes('disabled')).toBeTruthy();
+    expect(wrapper.find('#enemy-languages-bonus-0').attributes('disabled')).toBeTruthy();
+    expect(wrapper.find('#enemy-languages-bonus-1').attributes('disabled')).toBeTruthy();
+    expect(wrapper.find('#favored-terrain-bonus-0').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#favored-terrain-bonus-1').attributes('disabled')).toBeTruthy();
+    expect(wrapper.find('#hit-point-bonus-0').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#hit-point-bonus-1').attributes('disabled')).toBeTruthy();
+    expect(wrapper.find('#stat-bonus-0').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#stat-bonus-1').attributes('disabled')).toBeTruthy();
+    expect(wrapper.find('#skill-bonus-0').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#skill-bonus-1').attributes('disabled')).toBeTruthy();
+    expect(wrapper.find('#expertise-bonus-0').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#expertise-bonus-1').attributes('disabled')).toBeTruthy();
+    expect(wrapper.find('#spell-modifier-bonus-0').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#spell-modifier-bonus-1').attributes('disabled')).toBeTruthy();
+    expect(wrapper.find('#cantrip-bonus-0').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#cantrip-bonus-1').attributes('disabled')).toBeTruthy();
+    expect(wrapper.find('#level-1-spell-bonus-0').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#level-1-spell-bonus-1').attributes('disabled')).toBeTruthy();
+    expect(wrapper.find('#tool-bonus-0').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#tool-bonus-1').attributes('disabled')).toBeTruthy();
+    expect(wrapper.find('#armor-bonus-0').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#armor-bonus-1').attributes('disabled')).toBeTruthy();
+    expect(wrapper.find('#weapon-bonus-0').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#weapon-bonus-1').attributes('disabled')).toBeTruthy();
+    expect(wrapper.find('#equipment-bonus-0').attributes('disabled')).toBeFalsy();
+    expect(wrapper.find('#equipment-bonus-1').attributes('disabled')).toBeTruthy();
   });
 
-  it("Enemy Languages - Aberrations", async () => {
+  it('Enemy Languages - Aberrations', async () => {
     wrapper.setProps({
       classData: {
-        id: "test",
+        id: 'test',
         bonuses: {
           favoredEnemies: {
-            choices: ["all"],
+            choices: ['all'],
             amount: 1,
             selected: [],
           },
           enemyLanguages: {
-            choices: ["all"],
+            choices: ['all'],
             amount: 1,
             selected: [],
           },
@@ -1215,75 +1079,69 @@ describe("Class Bonus Selections Component", () => {
 
     // Next tick wasn't waiting long enough, so waiting with setTimeout
     setTimeout(async () => {
-      let favoredEnemy = wrapper
-        .findAll(".favored-enemy-bonus-item-label")
-        .at(0);
-      let enemyLanguages = wrapper.findAll(".enemy-language-bonus-item-label");
+      let favoredEnemy = wrapper.findAll('.favored-enemy-bonus-item-label').at(0);
+      let enemyLanguages = wrapper.findAll('.enemy-language-bonus-item-label');
 
-      expect(favoredEnemy.text()).toBe("enemy_types.aberrations");
+      expect(favoredEnemy.text()).toBe('enemy_types.aberrations');
 
-      expect(enemyLanguages.at(0).text()).toBe("languages.abyssal");
-      expect(enemyLanguages.at(1).text()).toBe("languages.celestial");
-      expect(enemyLanguages.at(2).text()).toBe("languages.common");
-      expect(enemyLanguages.at(3).text()).toBe("languages.deep_speech");
-      expect(enemyLanguages.at(4).text()).toBe("languages.draconic");
-      expect(enemyLanguages.at(5).text()).toBe("languages.dwarvish");
-      expect(enemyLanguages.at(6).text()).toBe("languages.elvish");
-      expect(enemyLanguages.at(7).text()).toBe("languages.giant");
-      expect(enemyLanguages.at(8).text()).toBe("languages.gnomish");
-      expect(enemyLanguages.at(9).text()).toBe("languages.goblin");
-      expect(enemyLanguages.at(10).text()).toBe("languages.halfling");
-      expect(enemyLanguages.at(11).text()).toBe("languages.infernal");
-      expect(enemyLanguages.at(12).text()).toBe("languages.orc");
-      expect(enemyLanguages.at(13).text()).toBe("languages.primordial");
-      expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
-      expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
+      expect(enemyLanguages.at(0).text()).toBe('languages.abyssal');
+      expect(enemyLanguages.at(1).text()).toBe('languages.celestial');
+      expect(enemyLanguages.at(2).text()).toBe('languages.common');
+      expect(enemyLanguages.at(3).text()).toBe('languages.deep_speech');
+      expect(enemyLanguages.at(4).text()).toBe('languages.draconic');
+      expect(enemyLanguages.at(5).text()).toBe('languages.dwarvish');
+      expect(enemyLanguages.at(6).text()).toBe('languages.elvish');
+      expect(enemyLanguages.at(7).text()).toBe('languages.giant');
+      expect(enemyLanguages.at(8).text()).toBe('languages.gnomish');
+      expect(enemyLanguages.at(9).text()).toBe('languages.goblin');
+      expect(enemyLanguages.at(10).text()).toBe('languages.halfling');
+      expect(enemyLanguages.at(11).text()).toBe('languages.infernal');
+      expect(enemyLanguages.at(12).text()).toBe('languages.orc');
+      expect(enemyLanguages.at(13).text()).toBe('languages.primordial');
+      expect(enemyLanguages.at(14).text()).toBe('languages.sylvan');
+      expect(enemyLanguages.at(15).text()).toBe('languages.undercommon');
 
-      for (
-        let i = 0;
-        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
-        i++
-      ) {
-        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      for (let i = 0; i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length; i++) {
+        expect(enemyLanguages.at(i).attributes('disabled')).toBeTruthy();
       }
 
-      favoredEnemy.trigger("click");
+      favoredEnemy.trigger('click');
       await wrapper.vm.$nextTick();
 
-      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(3).attributes("disabled")).toBeFalsy(); // Deep Speech Enabled
-      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(15).attributes("disabled")).toBeFalsy(); // Undercommon Enabled
+      expect(enemyLanguages.at(0).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(1).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(2).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes('disabled')).toBeFalsy(); // Deep Speech Enabled
+      expect(enemyLanguages.at(4).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(5).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(8).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(12).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(14).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(15).attributes('disabled')).toBeFalsy(); // Undercommon Enabled
 
       // Auto Selection
       expect(wrapper.bonuses.enemyLanguages.selected).toEqual([]);
     }, 5000);
   });
 
-  it("Enemy Languages - Beasts", async () => {
+  it('Enemy Languages - Beasts', async () => {
     wrapper.setProps({
       classData: {
-        id: "test",
+        id: 'test',
         bonuses: {
           favoredEnemies: {
-            choices: ["all"],
+            choices: ['all'],
             amount: 1,
             selected: [],
           },
           enemyLanguages: {
-            choices: ["all"],
+            choices: ['all'],
             amount: 1,
             selected: [],
           },
@@ -1293,47 +1151,37 @@ describe("Class Bonus Selections Component", () => {
 
     // Next tick wasn't waiting long enough, so waiting with setTimeout
     setTimeout(async () => {
-      let favoredEnemy = wrapper
-        .findAll(".favored-enemy-bonus-item-label")
-        .at(1);
-      let enemyLanguages = wrapper.findAll(".enemy-language-bonus-item-label");
+      let favoredEnemy = wrapper.findAll('.favored-enemy-bonus-item-label').at(1);
+      let enemyLanguages = wrapper.findAll('.enemy-language-bonus-item-label');
 
-      expect(favoredEnemy.text()).toBe("enemy_types.beasts");
+      expect(favoredEnemy.text()).toBe('enemy_types.beasts');
 
-      expect(enemyLanguages.at(0).text()).toBe("languages.abyssal");
-      expect(enemyLanguages.at(1).text()).toBe("languages.celestial");
-      expect(enemyLanguages.at(2).text()).toBe("languages.common");
-      expect(enemyLanguages.at(3).text()).toBe("languages.deep_speech");
-      expect(enemyLanguages.at(4).text()).toBe("languages.draconic");
-      expect(enemyLanguages.at(5).text()).toBe("languages.dwarvish");
-      expect(enemyLanguages.at(6).text()).toBe("languages.elvish");
-      expect(enemyLanguages.at(7).text()).toBe("languages.giant");
-      expect(enemyLanguages.at(8).text()).toBe("languages.gnomish");
-      expect(enemyLanguages.at(9).text()).toBe("languages.goblin");
-      expect(enemyLanguages.at(10).text()).toBe("languages.halfling");
-      expect(enemyLanguages.at(11).text()).toBe("languages.infernal");
-      expect(enemyLanguages.at(12).text()).toBe("languages.orc");
-      expect(enemyLanguages.at(13).text()).toBe("languages.primordial");
-      expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
-      expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
+      expect(enemyLanguages.at(0).text()).toBe('languages.abyssal');
+      expect(enemyLanguages.at(1).text()).toBe('languages.celestial');
+      expect(enemyLanguages.at(2).text()).toBe('languages.common');
+      expect(enemyLanguages.at(3).text()).toBe('languages.deep_speech');
+      expect(enemyLanguages.at(4).text()).toBe('languages.draconic');
+      expect(enemyLanguages.at(5).text()).toBe('languages.dwarvish');
+      expect(enemyLanguages.at(6).text()).toBe('languages.elvish');
+      expect(enemyLanguages.at(7).text()).toBe('languages.giant');
+      expect(enemyLanguages.at(8).text()).toBe('languages.gnomish');
+      expect(enemyLanguages.at(9).text()).toBe('languages.goblin');
+      expect(enemyLanguages.at(10).text()).toBe('languages.halfling');
+      expect(enemyLanguages.at(11).text()).toBe('languages.infernal');
+      expect(enemyLanguages.at(12).text()).toBe('languages.orc');
+      expect(enemyLanguages.at(13).text()).toBe('languages.primordial');
+      expect(enemyLanguages.at(14).text()).toBe('languages.sylvan');
+      expect(enemyLanguages.at(15).text()).toBe('languages.undercommon');
 
-      for (
-        let i = 0;
-        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
-        i++
-      ) {
-        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      for (let i = 0; i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length; i++) {
+        expect(enemyLanguages.at(i).attributes('disabled')).toBeTruthy();
       }
 
-      favoredEnemy.trigger("click");
+      favoredEnemy.trigger('click');
       await wrapper.vm.$nextTick();
 
-      for (
-        let i = 0;
-        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
-        i++
-      ) {
-        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      for (let i = 0; i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length; i++) {
+        expect(enemyLanguages.at(i).attributes('disabled')).toBeTruthy();
       }
 
       // Auto Selection
@@ -1341,18 +1189,18 @@ describe("Class Bonus Selections Component", () => {
     }, 5000);
   });
 
-  it("Enemy Languages - Celestials", async () => {
+  it('Enemy Languages - Celestials', async () => {
     wrapper.setProps({
       classData: {
-        id: "test",
+        id: 'test',
         bonuses: {
           favoredEnemies: {
-            choices: ["all"],
+            choices: ['all'],
             amount: 1,
             selected: [],
           },
           enemyLanguages: {
-            choices: ["all"],
+            choices: ['all'],
             amount: 1,
             selected: [],
           },
@@ -1362,91 +1210,79 @@ describe("Class Bonus Selections Component", () => {
 
     // Next tick wasn't waiting long enough, so waiting with setTimeout
     setTimeout(async () => {
-      let favoredEnemy = wrapper
-        .findAll(".favored-enemy-bonus-item-label")
-        .at(2);
-      let enemyLanguages = wrapper.findAll(".enemy-language-bonus-item-label");
+      let favoredEnemy = wrapper.findAll('.favored-enemy-bonus-item-label').at(2);
+      let enemyLanguages = wrapper.findAll('.enemy-language-bonus-item-label');
 
-      expect(favoredEnemy.text()).toBe("enemy_types.beasts");
+      expect(favoredEnemy.text()).toBe('enemy_types.beasts');
 
-      expect(enemyLanguages.at(0).text()).toBe("languages.abyssal");
-      expect(enemyLanguages.at(1).text()).toBe("languages.celestial");
-      expect(enemyLanguages.at(2).text()).toBe("languages.common");
-      expect(enemyLanguages.at(3).text()).toBe("languages.deep_speech");
-      expect(enemyLanguages.at(4).text()).toBe("languages.draconic");
-      expect(enemyLanguages.at(5).text()).toBe("languages.dwarvish");
-      expect(enemyLanguages.at(6).text()).toBe("languages.elvish");
-      expect(enemyLanguages.at(7).text()).toBe("languages.giant");
-      expect(enemyLanguages.at(8).text()).toBe("languages.gnomish");
-      expect(enemyLanguages.at(9).text()).toBe("languages.goblin");
-      expect(enemyLanguages.at(10).text()).toBe("languages.halfling");
-      expect(enemyLanguages.at(11).text()).toBe("languages.infernal");
-      expect(enemyLanguages.at(12).text()).toBe("languages.orc");
-      expect(enemyLanguages.at(13).text()).toBe("languages.primordial");
-      expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
-      expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
+      expect(enemyLanguages.at(0).text()).toBe('languages.abyssal');
+      expect(enemyLanguages.at(1).text()).toBe('languages.celestial');
+      expect(enemyLanguages.at(2).text()).toBe('languages.common');
+      expect(enemyLanguages.at(3).text()).toBe('languages.deep_speech');
+      expect(enemyLanguages.at(4).text()).toBe('languages.draconic');
+      expect(enemyLanguages.at(5).text()).toBe('languages.dwarvish');
+      expect(enemyLanguages.at(6).text()).toBe('languages.elvish');
+      expect(enemyLanguages.at(7).text()).toBe('languages.giant');
+      expect(enemyLanguages.at(8).text()).toBe('languages.gnomish');
+      expect(enemyLanguages.at(9).text()).toBe('languages.goblin');
+      expect(enemyLanguages.at(10).text()).toBe('languages.halfling');
+      expect(enemyLanguages.at(11).text()).toBe('languages.infernal');
+      expect(enemyLanguages.at(12).text()).toBe('languages.orc');
+      expect(enemyLanguages.at(13).text()).toBe('languages.primordial');
+      expect(enemyLanguages.at(14).text()).toBe('languages.sylvan');
+      expect(enemyLanguages.at(15).text()).toBe('languages.undercommon');
 
-      for (
-        let i = 0;
-        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
-        i++
-      ) {
-        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      for (let i = 0; i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length; i++) {
+        expect(enemyLanguages.at(i).attributes('disabled')).toBeTruthy();
       }
 
-      favoredEnemy.trigger("click");
+      favoredEnemy.trigger('click');
       await wrapper.vm.$nextTick();
 
-      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(1).attributes("disabled")).toBeFalsy(); // Celestial Enabled
-      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(0).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(1).attributes('disabled')).toBeFalsy(); // Celestial Enabled
+      expect(enemyLanguages.at(2).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(4).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(5).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(8).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(12).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(14).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(15).attributes('disabled')).toBeTruthy();
 
       // Auto Selection
-      expect(wrapper.bonuses.enemyLanguages.selected).toEqual([
-        "languages.celestial",
-      ]);
+      expect(wrapper.bonuses.enemyLanguages.selected).toEqual(['languages.celestial']);
 
       // Clears auto selection if we deselect the favored enemy
-      favoredEnemy.trigger("click");
+      favoredEnemy.trigger('click');
       await wrapper.vm.$nextTick();
 
-      for (
-        let i = 0;
-        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
-        i++
-      ) {
-        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      for (let i = 0; i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length; i++) {
+        expect(enemyLanguages.at(i).attributes('disabled')).toBeTruthy();
       }
 
       expect(wrapper.bonuses.enemyLanguages.selected).toEqual([]);
     }, 5000);
   });
 
-  it("Enemy Languages - Constructs", async () => {
+  it('Enemy Languages - Constructs', async () => {
     wrapper.setProps({
       classData: {
-        id: "test",
+        id: 'test',
         bonuses: {
           favoredEnemies: {
-            choices: ["all"],
+            choices: ['all'],
             amount: 1,
             selected: [],
           },
           enemyLanguages: {
-            choices: ["all"],
+            choices: ['all'],
             amount: 1,
             selected: [],
           },
@@ -1456,47 +1292,37 @@ describe("Class Bonus Selections Component", () => {
 
     // Next tick wasn't waiting long enough, so waiting with setTimeout
     setTimeout(async () => {
-      let favoredEnemy = wrapper
-        .findAll(".favored-enemy-bonus-item-label")
-        .at(3);
-      let enemyLanguages = wrapper.findAll(".enemy-language-bonus-item-label");
+      let favoredEnemy = wrapper.findAll('.favored-enemy-bonus-item-label').at(3);
+      let enemyLanguages = wrapper.findAll('.enemy-language-bonus-item-label');
 
-      expect(favoredEnemy.text()).toBe("enemy_types.beasts");
+      expect(favoredEnemy.text()).toBe('enemy_types.beasts');
 
-      expect(enemyLanguages.at(0).text()).toBe("languages.abyssal");
-      expect(enemyLanguages.at(1).text()).toBe("languages.celestial");
-      expect(enemyLanguages.at(2).text()).toBe("languages.common");
-      expect(enemyLanguages.at(3).text()).toBe("languages.deep_speech");
-      expect(enemyLanguages.at(4).text()).toBe("languages.draconic");
-      expect(enemyLanguages.at(5).text()).toBe("languages.dwarvish");
-      expect(enemyLanguages.at(6).text()).toBe("languages.elvish");
-      expect(enemyLanguages.at(7).text()).toBe("languages.giant");
-      expect(enemyLanguages.at(8).text()).toBe("languages.gnomish");
-      expect(enemyLanguages.at(9).text()).toBe("languages.goblin");
-      expect(enemyLanguages.at(10).text()).toBe("languages.halfling");
-      expect(enemyLanguages.at(11).text()).toBe("languages.infernal");
-      expect(enemyLanguages.at(12).text()).toBe("languages.orc");
-      expect(enemyLanguages.at(13).text()).toBe("languages.primordial");
-      expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
-      expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
+      expect(enemyLanguages.at(0).text()).toBe('languages.abyssal');
+      expect(enemyLanguages.at(1).text()).toBe('languages.celestial');
+      expect(enemyLanguages.at(2).text()).toBe('languages.common');
+      expect(enemyLanguages.at(3).text()).toBe('languages.deep_speech');
+      expect(enemyLanguages.at(4).text()).toBe('languages.draconic');
+      expect(enemyLanguages.at(5).text()).toBe('languages.dwarvish');
+      expect(enemyLanguages.at(6).text()).toBe('languages.elvish');
+      expect(enemyLanguages.at(7).text()).toBe('languages.giant');
+      expect(enemyLanguages.at(8).text()).toBe('languages.gnomish');
+      expect(enemyLanguages.at(9).text()).toBe('languages.goblin');
+      expect(enemyLanguages.at(10).text()).toBe('languages.halfling');
+      expect(enemyLanguages.at(11).text()).toBe('languages.infernal');
+      expect(enemyLanguages.at(12).text()).toBe('languages.orc');
+      expect(enemyLanguages.at(13).text()).toBe('languages.primordial');
+      expect(enemyLanguages.at(14).text()).toBe('languages.sylvan');
+      expect(enemyLanguages.at(15).text()).toBe('languages.undercommon');
 
-      for (
-        let i = 0;
-        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
-        i++
-      ) {
-        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      for (let i = 0; i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length; i++) {
+        expect(enemyLanguages.at(i).attributes('disabled')).toBeTruthy();
       }
 
-      favoredEnemy.trigger("click");
+      favoredEnemy.trigger('click');
       await wrapper.vm.$nextTick();
 
-      for (
-        let i = 0;
-        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
-        i++
-      ) {
-        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      for (let i = 0; i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length; i++) {
+        expect(enemyLanguages.at(i).attributes('disabled')).toBeTruthy();
       }
 
       // Auto Selection
@@ -1504,18 +1330,18 @@ describe("Class Bonus Selections Component", () => {
     }, 5000);
   });
 
-  it("Enemy Languages - Dragons", async () => {
+  it('Enemy Languages - Dragons', async () => {
     wrapper.setProps({
       classData: {
-        id: "test",
+        id: 'test',
         bonuses: {
           favoredEnemies: {
-            choices: ["all"],
+            choices: ['all'],
             amount: 1,
             selected: [],
           },
           enemyLanguages: {
-            choices: ["all"],
+            choices: ['all'],
             amount: 1,
             selected: [],
           },
@@ -1525,91 +1351,79 @@ describe("Class Bonus Selections Component", () => {
 
     // Next tick wasn't waiting long enough, so waiting with setTimeout
     setTimeout(async () => {
-      let favoredEnemy = wrapper
-        .findAll(".favored-enemy-bonus-item-label")
-        .at(4);
-      let enemyLanguages = wrapper.findAll(".enemy-language-bonus-item-label");
+      let favoredEnemy = wrapper.findAll('.favored-enemy-bonus-item-label').at(4);
+      let enemyLanguages = wrapper.findAll('.enemy-language-bonus-item-label');
 
-      expect(favoredEnemy.text()).toBe("enemy_types.beasts");
+      expect(favoredEnemy.text()).toBe('enemy_types.beasts');
 
-      expect(enemyLanguages.at(0).text()).toBe("languages.abyssal");
-      expect(enemyLanguages.at(1).text()).toBe("languages.celestial");
-      expect(enemyLanguages.at(2).text()).toBe("languages.common");
-      expect(enemyLanguages.at(3).text()).toBe("languages.deep_speech");
-      expect(enemyLanguages.at(4).text()).toBe("languages.draconic");
-      expect(enemyLanguages.at(5).text()).toBe("languages.dwarvish");
-      expect(enemyLanguages.at(6).text()).toBe("languages.elvish");
-      expect(enemyLanguages.at(7).text()).toBe("languages.giant");
-      expect(enemyLanguages.at(8).text()).toBe("languages.gnomish");
-      expect(enemyLanguages.at(9).text()).toBe("languages.goblin");
-      expect(enemyLanguages.at(10).text()).toBe("languages.halfling");
-      expect(enemyLanguages.at(11).text()).toBe("languages.infernal");
-      expect(enemyLanguages.at(12).text()).toBe("languages.orc");
-      expect(enemyLanguages.at(13).text()).toBe("languages.primordial");
-      expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
-      expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
+      expect(enemyLanguages.at(0).text()).toBe('languages.abyssal');
+      expect(enemyLanguages.at(1).text()).toBe('languages.celestial');
+      expect(enemyLanguages.at(2).text()).toBe('languages.common');
+      expect(enemyLanguages.at(3).text()).toBe('languages.deep_speech');
+      expect(enemyLanguages.at(4).text()).toBe('languages.draconic');
+      expect(enemyLanguages.at(5).text()).toBe('languages.dwarvish');
+      expect(enemyLanguages.at(6).text()).toBe('languages.elvish');
+      expect(enemyLanguages.at(7).text()).toBe('languages.giant');
+      expect(enemyLanguages.at(8).text()).toBe('languages.gnomish');
+      expect(enemyLanguages.at(9).text()).toBe('languages.goblin');
+      expect(enemyLanguages.at(10).text()).toBe('languages.halfling');
+      expect(enemyLanguages.at(11).text()).toBe('languages.infernal');
+      expect(enemyLanguages.at(12).text()).toBe('languages.orc');
+      expect(enemyLanguages.at(13).text()).toBe('languages.primordial');
+      expect(enemyLanguages.at(14).text()).toBe('languages.sylvan');
+      expect(enemyLanguages.at(15).text()).toBe('languages.undercommon');
 
-      for (
-        let i = 0;
-        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
-        i++
-      ) {
-        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      for (let i = 0; i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length; i++) {
+        expect(enemyLanguages.at(i).attributes('disabled')).toBeTruthy();
       }
 
-      favoredEnemy.trigger("click");
+      favoredEnemy.trigger('click');
       await wrapper.vm.$nextTick();
 
-      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(4).attributes("disabled")).toBeFalsy(); // Draconic Enabled
-      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(0).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(1).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(2).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(4).attributes('disabled')).toBeFalsy(); // Draconic Enabled
+      expect(enemyLanguages.at(5).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(8).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(12).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(14).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(15).attributes('disabled')).toBeTruthy();
 
       // Auto Selection
-      expect(wrapper.bonuses.enemyLanguages.selected).toEqual([
-        "languages.draconic",
-      ]);
+      expect(wrapper.bonuses.enemyLanguages.selected).toEqual(['languages.draconic']);
 
       // Clears auto selection if we deselect the favored enemy
-      favoredEnemy.trigger("click");
+      favoredEnemy.trigger('click');
       await wrapper.vm.$nextTick();
 
-      for (
-        let i = 0;
-        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
-        i++
-      ) {
-        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      for (let i = 0; i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length; i++) {
+        expect(enemyLanguages.at(i).attributes('disabled')).toBeTruthy();
       }
 
       expect(wrapper.bonuses.enemyLanguages.selected).toEqual([]);
     }, 5000);
   });
 
-  it("Enemy Languages - Elementals", async () => {
+  it('Enemy Languages - Elementals', async () => {
     wrapper.setProps({
       classData: {
-        id: "test",
+        id: 'test',
         bonuses: {
           favoredEnemies: {
-            choices: ["all"],
+            choices: ['all'],
             amount: 1,
             selected: [],
           },
           enemyLanguages: {
-            choices: ["all"],
+            choices: ['all'],
             amount: 1,
             selected: [],
           },
@@ -1619,91 +1433,79 @@ describe("Class Bonus Selections Component", () => {
 
     // Next tick wasn't waiting long enough, so waiting with setTimeout
     setTimeout(async () => {
-      let favoredEnemy = wrapper
-        .findAll(".favored-enemy-bonus-item-label")
-        .at(5);
-      let enemyLanguages = wrapper.findAll(".enemy-language-bonus-item-label");
+      let favoredEnemy = wrapper.findAll('.favored-enemy-bonus-item-label').at(5);
+      let enemyLanguages = wrapper.findAll('.enemy-language-bonus-item-label');
 
-      expect(favoredEnemy.text()).toBe("enemy_types.beasts");
+      expect(favoredEnemy.text()).toBe('enemy_types.beasts');
 
-      expect(enemyLanguages.at(0).text()).toBe("languages.abyssal");
-      expect(enemyLanguages.at(1).text()).toBe("languages.celestial");
-      expect(enemyLanguages.at(2).text()).toBe("languages.common");
-      expect(enemyLanguages.at(3).text()).toBe("languages.deep_speech");
-      expect(enemyLanguages.at(4).text()).toBe("languages.draconic");
-      expect(enemyLanguages.at(5).text()).toBe("languages.dwarvish");
-      expect(enemyLanguages.at(6).text()).toBe("languages.elvish");
-      expect(enemyLanguages.at(7).text()).toBe("languages.giant");
-      expect(enemyLanguages.at(8).text()).toBe("languages.gnomish");
-      expect(enemyLanguages.at(9).text()).toBe("languages.goblin");
-      expect(enemyLanguages.at(10).text()).toBe("languages.halfling");
-      expect(enemyLanguages.at(11).text()).toBe("languages.infernal");
-      expect(enemyLanguages.at(12).text()).toBe("languages.orc");
-      expect(enemyLanguages.at(13).text()).toBe("languages.primordial");
-      expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
-      expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
+      expect(enemyLanguages.at(0).text()).toBe('languages.abyssal');
+      expect(enemyLanguages.at(1).text()).toBe('languages.celestial');
+      expect(enemyLanguages.at(2).text()).toBe('languages.common');
+      expect(enemyLanguages.at(3).text()).toBe('languages.deep_speech');
+      expect(enemyLanguages.at(4).text()).toBe('languages.draconic');
+      expect(enemyLanguages.at(5).text()).toBe('languages.dwarvish');
+      expect(enemyLanguages.at(6).text()).toBe('languages.elvish');
+      expect(enemyLanguages.at(7).text()).toBe('languages.giant');
+      expect(enemyLanguages.at(8).text()).toBe('languages.gnomish');
+      expect(enemyLanguages.at(9).text()).toBe('languages.goblin');
+      expect(enemyLanguages.at(10).text()).toBe('languages.halfling');
+      expect(enemyLanguages.at(11).text()).toBe('languages.infernal');
+      expect(enemyLanguages.at(12).text()).toBe('languages.orc');
+      expect(enemyLanguages.at(13).text()).toBe('languages.primordial');
+      expect(enemyLanguages.at(14).text()).toBe('languages.sylvan');
+      expect(enemyLanguages.at(15).text()).toBe('languages.undercommon');
 
-      for (
-        let i = 0;
-        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
-        i++
-      ) {
-        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      for (let i = 0; i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length; i++) {
+        expect(enemyLanguages.at(i).attributes('disabled')).toBeTruthy();
       }
 
-      favoredEnemy.trigger("click");
+      favoredEnemy.trigger('click');
       await wrapper.vm.$nextTick();
 
-      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(13).attributes("disabled")).toBeFalsy(); // Primordial Enabled
-      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(0).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(1).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(2).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(4).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(5).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(8).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(12).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes('disabled')).toBeFalsy(); // Primordial Enabled
+      expect(enemyLanguages.at(14).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(15).attributes('disabled')).toBeTruthy();
 
       // Auto Selection
-      expect(wrapper.bonuses.enemyLanguages.selected).toEqual([
-        "languages.primordial",
-      ]);
+      expect(wrapper.bonuses.enemyLanguages.selected).toEqual(['languages.primordial']);
 
       // Clears auto selection if we deselect the favored enemy
-      favoredEnemy.trigger("click");
+      favoredEnemy.trigger('click');
       await wrapper.vm.$nextTick();
 
-      for (
-        let i = 0;
-        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
-        i++
-      ) {
-        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      for (let i = 0; i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length; i++) {
+        expect(enemyLanguages.at(i).attributes('disabled')).toBeTruthy();
       }
 
       expect(wrapper.bonuses.enemyLanguages.selected).toEqual([]);
     }, 5000);
   });
 
-  it("Enemy Languages - Fey", async () => {
+  it('Enemy Languages - Fey', async () => {
     wrapper.setProps({
       classData: {
-        id: "test",
+        id: 'test',
         bonuses: {
           favoredEnemies: {
-            choices: ["all"],
+            choices: ['all'],
             amount: 1,
             selected: [],
           },
           enemyLanguages: {
-            choices: ["all"],
+            choices: ['all'],
             amount: 1,
             selected: [],
           },
@@ -1713,91 +1515,79 @@ describe("Class Bonus Selections Component", () => {
 
     // Next tick wasn't waiting long enough, so waiting with setTimeout
     setTimeout(async () => {
-      let favoredEnemy = wrapper
-        .findAll(".favored-enemy-bonus-item-label")
-        .at(6);
-      let enemyLanguages = wrapper.findAll(".enemy-language-bonus-item-label");
+      let favoredEnemy = wrapper.findAll('.favored-enemy-bonus-item-label').at(6);
+      let enemyLanguages = wrapper.findAll('.enemy-language-bonus-item-label');
 
-      expect(favoredEnemy.text()).toBe("enemy_types.beasts");
+      expect(favoredEnemy.text()).toBe('enemy_types.beasts');
 
-      expect(enemyLanguages.at(0).text()).toBe("languages.abyssal");
-      expect(enemyLanguages.at(1).text()).toBe("languages.celestial");
-      expect(enemyLanguages.at(2).text()).toBe("languages.common");
-      expect(enemyLanguages.at(3).text()).toBe("languages.deep_speech");
-      expect(enemyLanguages.at(4).text()).toBe("languages.draconic");
-      expect(enemyLanguages.at(5).text()).toBe("languages.dwarvish");
-      expect(enemyLanguages.at(6).text()).toBe("languages.elvish");
-      expect(enemyLanguages.at(7).text()).toBe("languages.giant");
-      expect(enemyLanguages.at(8).text()).toBe("languages.gnomish");
-      expect(enemyLanguages.at(9).text()).toBe("languages.goblin");
-      expect(enemyLanguages.at(10).text()).toBe("languages.halfling");
-      expect(enemyLanguages.at(11).text()).toBe("languages.infernal");
-      expect(enemyLanguages.at(12).text()).toBe("languages.orc");
-      expect(enemyLanguages.at(13).text()).toBe("languages.primordial");
-      expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
-      expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
+      expect(enemyLanguages.at(0).text()).toBe('languages.abyssal');
+      expect(enemyLanguages.at(1).text()).toBe('languages.celestial');
+      expect(enemyLanguages.at(2).text()).toBe('languages.common');
+      expect(enemyLanguages.at(3).text()).toBe('languages.deep_speech');
+      expect(enemyLanguages.at(4).text()).toBe('languages.draconic');
+      expect(enemyLanguages.at(5).text()).toBe('languages.dwarvish');
+      expect(enemyLanguages.at(6).text()).toBe('languages.elvish');
+      expect(enemyLanguages.at(7).text()).toBe('languages.giant');
+      expect(enemyLanguages.at(8).text()).toBe('languages.gnomish');
+      expect(enemyLanguages.at(9).text()).toBe('languages.goblin');
+      expect(enemyLanguages.at(10).text()).toBe('languages.halfling');
+      expect(enemyLanguages.at(11).text()).toBe('languages.infernal');
+      expect(enemyLanguages.at(12).text()).toBe('languages.orc');
+      expect(enemyLanguages.at(13).text()).toBe('languages.primordial');
+      expect(enemyLanguages.at(14).text()).toBe('languages.sylvan');
+      expect(enemyLanguages.at(15).text()).toBe('languages.undercommon');
 
-      for (
-        let i = 0;
-        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
-        i++
-      ) {
-        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      for (let i = 0; i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length; i++) {
+        expect(enemyLanguages.at(i).attributes('disabled')).toBeTruthy();
       }
 
-      favoredEnemy.trigger("click");
+      favoredEnemy.trigger('click');
       await wrapper.vm.$nextTick();
 
-      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(14).attributes("disabled")).toBeFalsy(); // Sylvan Enabled
-      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(0).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(1).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(2).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(4).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(5).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(8).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(12).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(14).attributes('disabled')).toBeFalsy(); // Sylvan Enabled
+      expect(enemyLanguages.at(15).attributes('disabled')).toBeTruthy();
 
       // Auto Selection
-      expect(wrapper.bonuses.enemyLanguages.selected).toEqual([
-        "languages.sylvan",
-      ]);
+      expect(wrapper.bonuses.enemyLanguages.selected).toEqual(['languages.sylvan']);
 
       // Clears auto selection if we deselect the favored enemy
-      favoredEnemy.trigger("click");
+      favoredEnemy.trigger('click');
       await wrapper.vm.$nextTick();
 
-      for (
-        let i = 0;
-        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
-        i++
-      ) {
-        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      for (let i = 0; i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length; i++) {
+        expect(enemyLanguages.at(i).attributes('disabled')).toBeTruthy();
       }
 
       expect(wrapper.bonuses.enemyLanguages.selected).toEqual([]);
     }, 5000);
   });
 
-  it("Enemy Languages - Fiends", async () => {
+  it('Enemy Languages - Fiends', async () => {
     wrapper.setProps({
       classData: {
-        id: "test",
+        id: 'test',
         bonuses: {
           favoredEnemies: {
-            choices: ["all"],
+            choices: ['all'],
             amount: 1,
             selected: [],
           },
           enemyLanguages: {
-            choices: ["all"],
+            choices: ['all'],
             amount: 1,
             selected: [],
           },
@@ -1807,75 +1597,69 @@ describe("Class Bonus Selections Component", () => {
 
     // Next tick wasn't waiting long enough, so waiting with setTimeout
     setTimeout(async () => {
-      let favoredEnemy = wrapper
-        .findAll(".favored-enemy-bonus-item-label")
-        .at(7);
-      let enemyLanguages = wrapper.findAll(".enemy-language-bonus-item-label");
+      let favoredEnemy = wrapper.findAll('.favored-enemy-bonus-item-label').at(7);
+      let enemyLanguages = wrapper.findAll('.enemy-language-bonus-item-label');
 
-      expect(favoredEnemy.text()).toBe("enemy_types.beasts");
+      expect(favoredEnemy.text()).toBe('enemy_types.beasts');
 
-      expect(enemyLanguages.at(0).text()).toBe("languages.abyssal");
-      expect(enemyLanguages.at(1).text()).toBe("languages.celestial");
-      expect(enemyLanguages.at(2).text()).toBe("languages.common");
-      expect(enemyLanguages.at(3).text()).toBe("languages.deep_speech");
-      expect(enemyLanguages.at(4).text()).toBe("languages.draconic");
-      expect(enemyLanguages.at(5).text()).toBe("languages.dwarvish");
-      expect(enemyLanguages.at(6).text()).toBe("languages.elvish");
-      expect(enemyLanguages.at(7).text()).toBe("languages.giant");
-      expect(enemyLanguages.at(8).text()).toBe("languages.gnomish");
-      expect(enemyLanguages.at(9).text()).toBe("languages.goblin");
-      expect(enemyLanguages.at(10).text()).toBe("languages.halfling");
-      expect(enemyLanguages.at(11).text()).toBe("languages.infernal");
-      expect(enemyLanguages.at(12).text()).toBe("languages.orc");
-      expect(enemyLanguages.at(13).text()).toBe("languages.primordial");
-      expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
-      expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
+      expect(enemyLanguages.at(0).text()).toBe('languages.abyssal');
+      expect(enemyLanguages.at(1).text()).toBe('languages.celestial');
+      expect(enemyLanguages.at(2).text()).toBe('languages.common');
+      expect(enemyLanguages.at(3).text()).toBe('languages.deep_speech');
+      expect(enemyLanguages.at(4).text()).toBe('languages.draconic');
+      expect(enemyLanguages.at(5).text()).toBe('languages.dwarvish');
+      expect(enemyLanguages.at(6).text()).toBe('languages.elvish');
+      expect(enemyLanguages.at(7).text()).toBe('languages.giant');
+      expect(enemyLanguages.at(8).text()).toBe('languages.gnomish');
+      expect(enemyLanguages.at(9).text()).toBe('languages.goblin');
+      expect(enemyLanguages.at(10).text()).toBe('languages.halfling');
+      expect(enemyLanguages.at(11).text()).toBe('languages.infernal');
+      expect(enemyLanguages.at(12).text()).toBe('languages.orc');
+      expect(enemyLanguages.at(13).text()).toBe('languages.primordial');
+      expect(enemyLanguages.at(14).text()).toBe('languages.sylvan');
+      expect(enemyLanguages.at(15).text()).toBe('languages.undercommon');
 
-      for (
-        let i = 0;
-        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
-        i++
-      ) {
-        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      for (let i = 0; i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length; i++) {
+        expect(enemyLanguages.at(i).attributes('disabled')).toBeTruthy();
       }
 
-      favoredEnemy.trigger("click");
+      favoredEnemy.trigger('click');
       await wrapper.vm.$nextTick();
 
-      expect(enemyLanguages.at(0).attributes("disabled")).toBeFalsy(); // Abyssal Enabled
-      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(11).attributes("disabled")).toBeFalsy(); // Infernal Enabled
-      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(0).attributes('disabled')).toBeFalsy(); // Abyssal Enabled
+      expect(enemyLanguages.at(1).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(2).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(4).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(5).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(8).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes('disabled')).toBeFalsy(); // Infernal Enabled
+      expect(enemyLanguages.at(12).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(14).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(15).attributes('disabled')).toBeTruthy();
 
       // Auto Selection
       expect(wrapper.bonuses.enemyLanguages.selected).toEqual([]);
     }, 5000);
   });
 
-  it("Enemy Languages - Giants", async () => {
+  it('Enemy Languages - Giants', async () => {
     wrapper.setProps({
       classData: {
-        id: "test",
+        id: 'test',
         bonuses: {
           favoredEnemies: {
-            choices: ["all"],
+            choices: ['all'],
             amount: 1,
             selected: [],
           },
           enemyLanguages: {
-            choices: ["all"],
+            choices: ['all'],
             amount: 1,
             selected: [],
           },
@@ -1885,91 +1669,79 @@ describe("Class Bonus Selections Component", () => {
 
     // Next tick wasn't waiting long enough, so waiting with setTimeout
     setTimeout(async () => {
-      let favoredEnemy = wrapper
-        .findAll(".favored-enemy-bonus-item-label")
-        .at(8);
-      let enemyLanguages = wrapper.findAll(".enemy-language-bonus-item-label");
+      let favoredEnemy = wrapper.findAll('.favored-enemy-bonus-item-label').at(8);
+      let enemyLanguages = wrapper.findAll('.enemy-language-bonus-item-label');
 
-      expect(favoredEnemy.text()).toBe("enemy_types.beasts");
+      expect(favoredEnemy.text()).toBe('enemy_types.beasts');
 
-      expect(enemyLanguages.at(0).text()).toBe("languages.abyssal");
-      expect(enemyLanguages.at(1).text()).toBe("languages.celestial");
-      expect(enemyLanguages.at(2).text()).toBe("languages.common");
-      expect(enemyLanguages.at(3).text()).toBe("languages.deep_speech");
-      expect(enemyLanguages.at(4).text()).toBe("languages.draconic");
-      expect(enemyLanguages.at(5).text()).toBe("languages.dwarvish");
-      expect(enemyLanguages.at(6).text()).toBe("languages.elvish");
-      expect(enemyLanguages.at(7).text()).toBe("languages.giant");
-      expect(enemyLanguages.at(8).text()).toBe("languages.gnomish");
-      expect(enemyLanguages.at(9).text()).toBe("languages.goblin");
-      expect(enemyLanguages.at(10).text()).toBe("languages.halfling");
-      expect(enemyLanguages.at(11).text()).toBe("languages.infernal");
-      expect(enemyLanguages.at(12).text()).toBe("languages.orc");
-      expect(enemyLanguages.at(13).text()).toBe("languages.primordial");
-      expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
-      expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
+      expect(enemyLanguages.at(0).text()).toBe('languages.abyssal');
+      expect(enemyLanguages.at(1).text()).toBe('languages.celestial');
+      expect(enemyLanguages.at(2).text()).toBe('languages.common');
+      expect(enemyLanguages.at(3).text()).toBe('languages.deep_speech');
+      expect(enemyLanguages.at(4).text()).toBe('languages.draconic');
+      expect(enemyLanguages.at(5).text()).toBe('languages.dwarvish');
+      expect(enemyLanguages.at(6).text()).toBe('languages.elvish');
+      expect(enemyLanguages.at(7).text()).toBe('languages.giant');
+      expect(enemyLanguages.at(8).text()).toBe('languages.gnomish');
+      expect(enemyLanguages.at(9).text()).toBe('languages.goblin');
+      expect(enemyLanguages.at(10).text()).toBe('languages.halfling');
+      expect(enemyLanguages.at(11).text()).toBe('languages.infernal');
+      expect(enemyLanguages.at(12).text()).toBe('languages.orc');
+      expect(enemyLanguages.at(13).text()).toBe('languages.primordial');
+      expect(enemyLanguages.at(14).text()).toBe('languages.sylvan');
+      expect(enemyLanguages.at(15).text()).toBe('languages.undercommon');
 
-      for (
-        let i = 0;
-        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
-        i++
-      ) {
-        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      for (let i = 0; i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length; i++) {
+        expect(enemyLanguages.at(i).attributes('disabled')).toBeTruthy();
       }
 
-      favoredEnemy.trigger("click");
+      favoredEnemy.trigger('click');
       await wrapper.vm.$nextTick();
 
-      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(7).attributes("disabled")).toBeFalsy(); // Giant Enabled
-      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(13).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(14).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(15).attributes("disabled")).toBeTruthy();
+      expect(enemyLanguages.at(0).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(1).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(2).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(4).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(5).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes('disabled')).toBeFalsy(); // Giant Enabled
+      expect(enemyLanguages.at(8).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(12).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(14).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(15).attributes('disabled')).toBeTruthy();
 
       // Auto Selection
-      expect(wrapper.bonuses.enemyLanguages.selected).toEqual([
-        "languages.giant",
-      ]);
+      expect(wrapper.bonuses.enemyLanguages.selected).toEqual(['languages.giant']);
 
       // Clears auto selection if we deselect the favored enemy
-      favoredEnemy.trigger("click");
+      favoredEnemy.trigger('click');
       await wrapper.vm.$nextTick();
 
-      for (
-        let i = 0;
-        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
-        i++
-      ) {
-        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      for (let i = 0; i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length; i++) {
+        expect(enemyLanguages.at(i).attributes('disabled')).toBeTruthy();
       }
 
       expect(wrapper.bonuses.enemyLanguages.selected).toEqual([]);
     }, 5000);
   });
 
-  it("Enemy Languages - Monstrosities", async () => {
+  it('Enemy Languages - Monstrosities', async () => {
     wrapper.setProps({
       classData: {
-        id: "test",
+        id: 'test',
         bonuses: {
           favoredEnemies: {
-            choices: ["all"],
+            choices: ['all'],
             amount: 1,
             selected: [],
           },
           enemyLanguages: {
-            choices: ["all"],
+            choices: ['all'],
             amount: 1,
             selected: [],
           },
@@ -1979,75 +1751,69 @@ describe("Class Bonus Selections Component", () => {
 
     // Next tick wasn't waiting long enough, so waiting with setTimeout
     setTimeout(async () => {
-      let favoredEnemy = wrapper
-        .findAll(".favored-enemy-bonus-item-label")
-        .at(9);
-      let enemyLanguages = wrapper.findAll(".enemy-language-bonus-item-label");
+      let favoredEnemy = wrapper.findAll('.favored-enemy-bonus-item-label').at(9);
+      let enemyLanguages = wrapper.findAll('.enemy-language-bonus-item-label');
 
-      expect(favoredEnemy.text()).toBe("enemy_types.beasts");
+      expect(favoredEnemy.text()).toBe('enemy_types.beasts');
 
-      expect(enemyLanguages.at(0).text()).toBe("languages.abyssal");
-      expect(enemyLanguages.at(1).text()).toBe("languages.celestial");
-      expect(enemyLanguages.at(2).text()).toBe("languages.common");
-      expect(enemyLanguages.at(3).text()).toBe("languages.deep_speech");
-      expect(enemyLanguages.at(4).text()).toBe("languages.draconic");
-      expect(enemyLanguages.at(5).text()).toBe("languages.dwarvish");
-      expect(enemyLanguages.at(6).text()).toBe("languages.elvish");
-      expect(enemyLanguages.at(7).text()).toBe("languages.giant");
-      expect(enemyLanguages.at(8).text()).toBe("languages.gnomish");
-      expect(enemyLanguages.at(9).text()).toBe("languages.goblin");
-      expect(enemyLanguages.at(10).text()).toBe("languages.halfling");
-      expect(enemyLanguages.at(11).text()).toBe("languages.infernal");
-      expect(enemyLanguages.at(12).text()).toBe("languages.orc");
-      expect(enemyLanguages.at(13).text()).toBe("languages.primordial");
-      expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
-      expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
+      expect(enemyLanguages.at(0).text()).toBe('languages.abyssal');
+      expect(enemyLanguages.at(1).text()).toBe('languages.celestial');
+      expect(enemyLanguages.at(2).text()).toBe('languages.common');
+      expect(enemyLanguages.at(3).text()).toBe('languages.deep_speech');
+      expect(enemyLanguages.at(4).text()).toBe('languages.draconic');
+      expect(enemyLanguages.at(5).text()).toBe('languages.dwarvish');
+      expect(enemyLanguages.at(6).text()).toBe('languages.elvish');
+      expect(enemyLanguages.at(7).text()).toBe('languages.giant');
+      expect(enemyLanguages.at(8).text()).toBe('languages.gnomish');
+      expect(enemyLanguages.at(9).text()).toBe('languages.goblin');
+      expect(enemyLanguages.at(10).text()).toBe('languages.halfling');
+      expect(enemyLanguages.at(11).text()).toBe('languages.infernal');
+      expect(enemyLanguages.at(12).text()).toBe('languages.orc');
+      expect(enemyLanguages.at(13).text()).toBe('languages.primordial');
+      expect(enemyLanguages.at(14).text()).toBe('languages.sylvan');
+      expect(enemyLanguages.at(15).text()).toBe('languages.undercommon');
 
-      for (
-        let i = 0;
-        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
-        i++
-      ) {
-        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      for (let i = 0; i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length; i++) {
+        expect(enemyLanguages.at(i).attributes('disabled')).toBeTruthy();
       }
 
-      favoredEnemy.trigger("click");
+      favoredEnemy.trigger('click');
       await wrapper.vm.$nextTick();
 
-      expect(enemyLanguages.at(0).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(1).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(2).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(3).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(4).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(5).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(6).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(7).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(8).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(9).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(10).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(11).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(12).attributes("disabled")).toBeTruthy();
-      expect(enemyLanguages.at(13).attributes("disabled")).toBeFalsy(); // Primordial Enabled
-      expect(enemyLanguages.at(14).attributes("disabled")).toBeFalsy(); // Sylvan Enabled
-      expect(enemyLanguages.at(15).attributes("disabled")).toBeFalsy(); // Undercommon Enabled
+      expect(enemyLanguages.at(0).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(1).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(2).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(3).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(4).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(5).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(6).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(7).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(8).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(9).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(10).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(11).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(12).attributes('disabled')).toBeTruthy();
+      expect(enemyLanguages.at(13).attributes('disabled')).toBeFalsy(); // Primordial Enabled
+      expect(enemyLanguages.at(14).attributes('disabled')).toBeFalsy(); // Sylvan Enabled
+      expect(enemyLanguages.at(15).attributes('disabled')).toBeFalsy(); // Undercommon Enabled
 
       // Auto Selection
       expect(wrapper.bonuses.enemyLanguages.selected).toEqual([]);
     }, 5000);
   });
 
-  it("Enemy Languages - Oozes", async () => {
+  it('Enemy Languages - Oozes', async () => {
     wrapper.setProps({
       classData: {
-        id: "test",
+        id: 'test',
         bonuses: {
           favoredEnemies: {
-            choices: ["all"],
+            choices: ['all'],
             amount: 1,
             selected: [],
           },
           enemyLanguages: {
-            choices: ["all"],
+            choices: ['all'],
             amount: 1,
             selected: [],
           },
@@ -2057,47 +1823,37 @@ describe("Class Bonus Selections Component", () => {
 
     // Next tick wasn't waiting long enough, so waiting with setTimeout
     setTimeout(async () => {
-      let favoredEnemy = wrapper
-        .findAll(".favored-enemy-bonus-item-label")
-        .at(10);
-      let enemyLanguages = wrapper.findAll(".enemy-language-bonus-item-label");
+      let favoredEnemy = wrapper.findAll('.favored-enemy-bonus-item-label').at(10);
+      let enemyLanguages = wrapper.findAll('.enemy-language-bonus-item-label');
 
-      expect(favoredEnemy.text()).toBe("enemy_types.beasts");
+      expect(favoredEnemy.text()).toBe('enemy_types.beasts');
 
-      expect(enemyLanguages.at(0).text()).toBe("languages.abyssal");
-      expect(enemyLanguages.at(1).text()).toBe("languages.celestial");
-      expect(enemyLanguages.at(2).text()).toBe("languages.common");
-      expect(enemyLanguages.at(3).text()).toBe("languages.deep_speech");
-      expect(enemyLanguages.at(4).text()).toBe("languages.draconic");
-      expect(enemyLanguages.at(5).text()).toBe("languages.dwarvish");
-      expect(enemyLanguages.at(6).text()).toBe("languages.elvish");
-      expect(enemyLanguages.at(7).text()).toBe("languages.giant");
-      expect(enemyLanguages.at(8).text()).toBe("languages.gnomish");
-      expect(enemyLanguages.at(9).text()).toBe("languages.goblin");
-      expect(enemyLanguages.at(10).text()).toBe("languages.halfling");
-      expect(enemyLanguages.at(11).text()).toBe("languages.infernal");
-      expect(enemyLanguages.at(12).text()).toBe("languages.orc");
-      expect(enemyLanguages.at(13).text()).toBe("languages.primordial");
-      expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
-      expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
+      expect(enemyLanguages.at(0).text()).toBe('languages.abyssal');
+      expect(enemyLanguages.at(1).text()).toBe('languages.celestial');
+      expect(enemyLanguages.at(2).text()).toBe('languages.common');
+      expect(enemyLanguages.at(3).text()).toBe('languages.deep_speech');
+      expect(enemyLanguages.at(4).text()).toBe('languages.draconic');
+      expect(enemyLanguages.at(5).text()).toBe('languages.dwarvish');
+      expect(enemyLanguages.at(6).text()).toBe('languages.elvish');
+      expect(enemyLanguages.at(7).text()).toBe('languages.giant');
+      expect(enemyLanguages.at(8).text()).toBe('languages.gnomish');
+      expect(enemyLanguages.at(9).text()).toBe('languages.goblin');
+      expect(enemyLanguages.at(10).text()).toBe('languages.halfling');
+      expect(enemyLanguages.at(11).text()).toBe('languages.infernal');
+      expect(enemyLanguages.at(12).text()).toBe('languages.orc');
+      expect(enemyLanguages.at(13).text()).toBe('languages.primordial');
+      expect(enemyLanguages.at(14).text()).toBe('languages.sylvan');
+      expect(enemyLanguages.at(15).text()).toBe('languages.undercommon');
 
-      for (
-        let i = 0;
-        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
-        i++
-      ) {
-        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      for (let i = 0; i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length; i++) {
+        expect(enemyLanguages.at(i).attributes('disabled')).toBeTruthy();
       }
 
-      favoredEnemy.trigger("click");
+      favoredEnemy.trigger('click');
       await wrapper.vm.$nextTick();
 
-      for (
-        let i = 0;
-        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
-        i++
-      ) {
-        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      for (let i = 0; i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length; i++) {
+        expect(enemyLanguages.at(i).attributes('disabled')).toBeTruthy();
       }
 
       // Auto Selection
@@ -2105,18 +1861,18 @@ describe("Class Bonus Selections Component", () => {
     }, 5000);
   });
 
-  it("Enemy Languages - Plants", async () => {
+  it('Enemy Languages - Plants', async () => {
     wrapper.setProps({
       classData: {
-        id: "test",
+        id: 'test',
         bonuses: {
           favoredEnemies: {
-            choices: ["all"],
+            choices: ['all'],
             amount: 1,
             selected: [],
           },
           enemyLanguages: {
-            choices: ["all"],
+            choices: ['all'],
             amount: 1,
             selected: [],
           },
@@ -2126,47 +1882,37 @@ describe("Class Bonus Selections Component", () => {
 
     // Next tick wasn't waiting long enough, so waiting with setTimeout
     setTimeout(async () => {
-      let favoredEnemy = wrapper
-        .findAll(".favored-enemy-bonus-item-label")
-        .at(11);
-      let enemyLanguages = wrapper.findAll(".enemy-language-bonus-item-label");
+      let favoredEnemy = wrapper.findAll('.favored-enemy-bonus-item-label').at(11);
+      let enemyLanguages = wrapper.findAll('.enemy-language-bonus-item-label');
 
-      expect(favoredEnemy.text()).toBe("enemy_types.beasts");
+      expect(favoredEnemy.text()).toBe('enemy_types.beasts');
 
-      expect(enemyLanguages.at(0).text()).toBe("languages.abyssal");
-      expect(enemyLanguages.at(1).text()).toBe("languages.celestial");
-      expect(enemyLanguages.at(2).text()).toBe("languages.common");
-      expect(enemyLanguages.at(3).text()).toBe("languages.deep_speech");
-      expect(enemyLanguages.at(4).text()).toBe("languages.draconic");
-      expect(enemyLanguages.at(5).text()).toBe("languages.dwarvish");
-      expect(enemyLanguages.at(6).text()).toBe("languages.elvish");
-      expect(enemyLanguages.at(7).text()).toBe("languages.giant");
-      expect(enemyLanguages.at(8).text()).toBe("languages.gnomish");
-      expect(enemyLanguages.at(9).text()).toBe("languages.goblin");
-      expect(enemyLanguages.at(10).text()).toBe("languages.halfling");
-      expect(enemyLanguages.at(11).text()).toBe("languages.infernal");
-      expect(enemyLanguages.at(12).text()).toBe("languages.orc");
-      expect(enemyLanguages.at(13).text()).toBe("languages.primordial");
-      expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
-      expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
+      expect(enemyLanguages.at(0).text()).toBe('languages.abyssal');
+      expect(enemyLanguages.at(1).text()).toBe('languages.celestial');
+      expect(enemyLanguages.at(2).text()).toBe('languages.common');
+      expect(enemyLanguages.at(3).text()).toBe('languages.deep_speech');
+      expect(enemyLanguages.at(4).text()).toBe('languages.draconic');
+      expect(enemyLanguages.at(5).text()).toBe('languages.dwarvish');
+      expect(enemyLanguages.at(6).text()).toBe('languages.elvish');
+      expect(enemyLanguages.at(7).text()).toBe('languages.giant');
+      expect(enemyLanguages.at(8).text()).toBe('languages.gnomish');
+      expect(enemyLanguages.at(9).text()).toBe('languages.goblin');
+      expect(enemyLanguages.at(10).text()).toBe('languages.halfling');
+      expect(enemyLanguages.at(11).text()).toBe('languages.infernal');
+      expect(enemyLanguages.at(12).text()).toBe('languages.orc');
+      expect(enemyLanguages.at(13).text()).toBe('languages.primordial');
+      expect(enemyLanguages.at(14).text()).toBe('languages.sylvan');
+      expect(enemyLanguages.at(15).text()).toBe('languages.undercommon');
 
-      for (
-        let i = 0;
-        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
-        i++
-      ) {
-        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      for (let i = 0; i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length; i++) {
+        expect(enemyLanguages.at(i).attributes('disabled')).toBeTruthy();
       }
 
-      favoredEnemy.trigger("click");
+      favoredEnemy.trigger('click');
       await wrapper.vm.$nextTick();
 
-      for (
-        let i = 0;
-        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
-        i++
-      ) {
-        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      for (let i = 0; i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length; i++) {
+        expect(enemyLanguages.at(i).attributes('disabled')).toBeTruthy();
       }
 
       // Auto Selection
@@ -2174,18 +1920,18 @@ describe("Class Bonus Selections Component", () => {
     }, 5000);
   });
 
-  it("Enemy Languages - Undead", async () => {
+  it('Enemy Languages - Undead', async () => {
     wrapper.setProps({
       classData: {
-        id: "test",
+        id: 'test',
         bonuses: {
           favoredEnemies: {
-            choices: ["all"],
+            choices: ['all'],
             amount: 1,
             selected: [],
           },
           enemyLanguages: {
-            choices: ["all"],
+            choices: ['all'],
             amount: 1,
             selected: [],
           },
@@ -2195,47 +1941,37 @@ describe("Class Bonus Selections Component", () => {
 
     // Next tick wasn't waiting long enough, so waiting with setTimeout
     setTimeout(async () => {
-      let favoredEnemy = wrapper
-        .findAll(".favored-enemy-bonus-item-label")
-        .at(12);
-      let enemyLanguages = wrapper.findAll(".enemy-language-bonus-item-label");
+      let favoredEnemy = wrapper.findAll('.favored-enemy-bonus-item-label').at(12);
+      let enemyLanguages = wrapper.findAll('.enemy-language-bonus-item-label');
 
-      expect(favoredEnemy.text()).toBe("enemy_types.beasts");
+      expect(favoredEnemy.text()).toBe('enemy_types.beasts');
 
-      expect(enemyLanguages.at(0).text()).toBe("languages.abyssal");
-      expect(enemyLanguages.at(1).text()).toBe("languages.celestial");
-      expect(enemyLanguages.at(2).text()).toBe("languages.common");
-      expect(enemyLanguages.at(3).text()).toBe("languages.deep_speech");
-      expect(enemyLanguages.at(4).text()).toBe("languages.draconic");
-      expect(enemyLanguages.at(5).text()).toBe("languages.dwarvish");
-      expect(enemyLanguages.at(6).text()).toBe("languages.elvish");
-      expect(enemyLanguages.at(7).text()).toBe("languages.giant");
-      expect(enemyLanguages.at(8).text()).toBe("languages.gnomish");
-      expect(enemyLanguages.at(9).text()).toBe("languages.goblin");
-      expect(enemyLanguages.at(10).text()).toBe("languages.halfling");
-      expect(enemyLanguages.at(11).text()).toBe("languages.infernal");
-      expect(enemyLanguages.at(12).text()).toBe("languages.orc");
-      expect(enemyLanguages.at(13).text()).toBe("languages.primordial");
-      expect(enemyLanguages.at(14).text()).toBe("languages.sylvan");
-      expect(enemyLanguages.at(15).text()).toBe("languages.undercommon");
+      expect(enemyLanguages.at(0).text()).toBe('languages.abyssal');
+      expect(enemyLanguages.at(1).text()).toBe('languages.celestial');
+      expect(enemyLanguages.at(2).text()).toBe('languages.common');
+      expect(enemyLanguages.at(3).text()).toBe('languages.deep_speech');
+      expect(enemyLanguages.at(4).text()).toBe('languages.draconic');
+      expect(enemyLanguages.at(5).text()).toBe('languages.dwarvish');
+      expect(enemyLanguages.at(6).text()).toBe('languages.elvish');
+      expect(enemyLanguages.at(7).text()).toBe('languages.giant');
+      expect(enemyLanguages.at(8).text()).toBe('languages.gnomish');
+      expect(enemyLanguages.at(9).text()).toBe('languages.goblin');
+      expect(enemyLanguages.at(10).text()).toBe('languages.halfling');
+      expect(enemyLanguages.at(11).text()).toBe('languages.infernal');
+      expect(enemyLanguages.at(12).text()).toBe('languages.orc');
+      expect(enemyLanguages.at(13).text()).toBe('languages.primordial');
+      expect(enemyLanguages.at(14).text()).toBe('languages.sylvan');
+      expect(enemyLanguages.at(15).text()).toBe('languages.undercommon');
 
-      for (
-        let i = 0;
-        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
-        i++
-      ) {
-        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      for (let i = 0; i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length; i++) {
+        expect(enemyLanguages.at(i).attributes('disabled')).toBeTruthy();
       }
 
-      favoredEnemy.trigger("click");
+      favoredEnemy.trigger('click');
       await wrapper.vm.$nextTick();
 
-      for (
-        let i = 0;
-        i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length;
-        i++
-      ) {
-        expect(enemyLanguages.at(i).attributes("disabled")).toBeTruthy();
+      for (let i = 0; i < wrapper.vm.classData.bonuses.enemyLanguages.choices.length; i++) {
+        expect(enemyLanguages.at(i).attributes('disabled')).toBeTruthy();
       }
 
       // Auto Selection
@@ -2243,42 +1979,42 @@ describe("Class Bonus Selections Component", () => {
     }, 5000);
   });
 
-  it("Expertises - Acrobatics", async () => {
+  it('Expertises - Acrobatics', async () => {
     wrapper.setProps({
       classData: {
-        id: "test",
+        id: 'test',
         bonuses: {
           skills: {
             choices: [
-              "skills.acrobatics",
-              "skills.athletics",
-              "skills.deception",
-              "skills.insight",
-              "skills.intimidation",
-              "skills.investigation",
-              "skills.perception",
-              "skills.performance",
-              "skills.persuasion",
-              "skills.sleight_of_hand",
-              "skills.stealth",
+              'skills.acrobatics',
+              'skills.athletics',
+              'skills.deception',
+              'skills.insight',
+              'skills.intimidation',
+              'skills.investigation',
+              'skills.perception',
+              'skills.performance',
+              'skills.persuasion',
+              'skills.sleight_of_hand',
+              'skills.stealth',
             ],
             amount: 1,
             selected: [],
           },
           expertises: {
             choices: [
-              "tool_kits.thieves_tools",
-              "skills.acrobatics",
-              "skills.athletics",
-              "skills.deception",
-              "skills.insight",
-              "skills.intimidation",
-              "skills.investigation",
-              "skills.perception",
-              "skills.performance",
-              "skills.persuasion",
-              "skills.sleight_of_hand",
-              "skills.stealth",
+              'tool_kits.thieves_tools',
+              'skills.acrobatics',
+              'skills.athletics',
+              'skills.deception',
+              'skills.insight',
+              'skills.intimidation',
+              'skills.investigation',
+              'skills.perception',
+              'skills.performance',
+              'skills.persuasion',
+              'skills.sleight_of_hand',
+              'skills.stealth',
             ],
             amount: 1,
             selected: [],
@@ -2289,72 +2025,68 @@ describe("Class Bonus Selections Component", () => {
 
     // Next tick wasn't waiting long enough, so waiting with setTimeout
     setTimeout(async () => {
-      let selectedSkill = wrapper.findAll(".skill-bonus-item-label").at(0);
-      let expertises = wrapper.findAll(".expertise-bonus-item-label");
+      let selectedSkill = wrapper.findAll('.skill-bonus-item-label').at(0);
+      let expertises = wrapper.findAll('.expertise-bonus-item-label');
 
-      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
-      for (
-        let i = 1;
-        i < wrapper.vm.classData.bonuses.expertises.choices.length;
-        i++
-      ) {
-        expect(expertises.at(i).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(0).attributes('disabled')).toBeFalsy(); // Should always be enabled
+      for (let i = 1; i < wrapper.vm.classData.bonuses.expertises.choices.length; i++) {
+        expect(expertises.at(i).attributes('disabled')).toBeTruthy();
       }
 
-      selectedSkill.trigger("click");
+      selectedSkill.trigger('click');
       await wrapper.vm.$nextTick();
 
-      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
-      expect(expertises.at(1).attributes("disabled")).toBeFalsy(); // Acrobatics Enabled
-      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(0).attributes('disabled')).toBeFalsy(); // Should always be enabled
+      expect(expertises.at(1).attributes('disabled')).toBeFalsy(); // Acrobatics Enabled
+      expect(expertises.at(2).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(3).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(4).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(5).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(6).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(7).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(8).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(9).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(10).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(11).attributes('disabled')).toBeTruthy();
     }, 5000);
   });
 
-  it("Expertises - Athletics", async () => {
+  it('Expertises - Athletics', async () => {
     wrapper.setProps({
       classData: {
-        id: "test",
+        id: 'test',
         bonuses: {
           skills: {
             choices: [
-              "skills.acrobatics",
-              "skills.athletics",
-              "skills.deception",
-              "skills.insight",
-              "skills.intimidation",
-              "skills.investigation",
-              "skills.perception",
-              "skills.performance",
-              "skills.persuasion",
-              "skills.sleight_of_hand",
-              "skills.stealth",
+              'skills.acrobatics',
+              'skills.athletics',
+              'skills.deception',
+              'skills.insight',
+              'skills.intimidation',
+              'skills.investigation',
+              'skills.perception',
+              'skills.performance',
+              'skills.persuasion',
+              'skills.sleight_of_hand',
+              'skills.stealth',
             ],
             amount: 1,
             selected: [],
           },
           expertises: {
             choices: [
-              "tool_kits.thieves_tools",
-              "skills.acrobatics",
-              "skills.athletics",
-              "skills.deception",
-              "skills.insight",
-              "skills.intimidation",
-              "skills.investigation",
-              "skills.perception",
-              "skills.performance",
-              "skills.persuasion",
-              "skills.sleight_of_hand",
-              "skills.stealth",
+              'tool_kits.thieves_tools',
+              'skills.acrobatics',
+              'skills.athletics',
+              'skills.deception',
+              'skills.insight',
+              'skills.intimidation',
+              'skills.investigation',
+              'skills.perception',
+              'skills.performance',
+              'skills.persuasion',
+              'skills.sleight_of_hand',
+              'skills.stealth',
             ],
             amount: 1,
             selected: [],
@@ -2365,72 +2097,68 @@ describe("Class Bonus Selections Component", () => {
 
     // Next tick wasn't waiting long enough, so waiting with setTimeout
     setTimeout(async () => {
-      let selectedSkill = wrapper.findAll(".skill-bonus-item-label").at(1);
-      let expertises = wrapper.findAll(".expertise-bonus-item-label");
+      let selectedSkill = wrapper.findAll('.skill-bonus-item-label').at(1);
+      let expertises = wrapper.findAll('.expertise-bonus-item-label');
 
-      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
-      for (
-        let i = 1;
-        i < wrapper.vm.classData.bonuses.expertises.choices.length;
-        i++
-      ) {
-        expect(expertises.at(i).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(0).attributes('disabled')).toBeFalsy(); // Should always be enabled
+      for (let i = 1; i < wrapper.vm.classData.bonuses.expertises.choices.length; i++) {
+        expect(expertises.at(i).attributes('disabled')).toBeTruthy();
       }
 
-      selectedSkill.trigger("click");
+      selectedSkill.trigger('click');
       await wrapper.vm.$nextTick();
 
-      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
-      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(2).attributes("disabled")).toBeFalsy(); // Athletics Enabled
-      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(0).attributes('disabled')).toBeFalsy(); // Should always be enabled
+      expect(expertises.at(1).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(2).attributes('disabled')).toBeFalsy(); // Athletics Enabled
+      expect(expertises.at(3).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(4).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(5).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(6).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(7).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(8).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(9).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(10).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(11).attributes('disabled')).toBeTruthy();
     }, 5000);
   });
 
-  it("Expertises - Deception", async () => {
+  it('Expertises - Deception', async () => {
     wrapper.setProps({
       classData: {
-        id: "test",
+        id: 'test',
         bonuses: {
           skills: {
             choices: [
-              "skills.acrobatics",
-              "skills.athletics",
-              "skills.deception",
-              "skills.insight",
-              "skills.intimidation",
-              "skills.investigation",
-              "skills.perception",
-              "skills.performance",
-              "skills.persuasion",
-              "skills.sleight_of_hand",
-              "skills.stealth",
+              'skills.acrobatics',
+              'skills.athletics',
+              'skills.deception',
+              'skills.insight',
+              'skills.intimidation',
+              'skills.investigation',
+              'skills.perception',
+              'skills.performance',
+              'skills.persuasion',
+              'skills.sleight_of_hand',
+              'skills.stealth',
             ],
             amount: 1,
             selected: [],
           },
           expertises: {
             choices: [
-              "tool_kits.thieves_tools",
-              "skills.acrobatics",
-              "skills.athletics",
-              "skills.deception",
-              "skills.insight",
-              "skills.intimidation",
-              "skills.investigation",
-              "skills.perception",
-              "skills.performance",
-              "skills.persuasion",
-              "skills.sleight_of_hand",
-              "skills.stealth",
+              'tool_kits.thieves_tools',
+              'skills.acrobatics',
+              'skills.athletics',
+              'skills.deception',
+              'skills.insight',
+              'skills.intimidation',
+              'skills.investigation',
+              'skills.perception',
+              'skills.performance',
+              'skills.persuasion',
+              'skills.sleight_of_hand',
+              'skills.stealth',
             ],
             amount: 1,
             selected: [],
@@ -2441,72 +2169,68 @@ describe("Class Bonus Selections Component", () => {
 
     // Next tick wasn't waiting long enough, so waiting with setTimeout
     setTimeout(async () => {
-      let selectedSkill = wrapper.findAll(".skill-bonus-item-label").at(2);
-      let expertises = wrapper.findAll(".expertise-bonus-item-label");
+      let selectedSkill = wrapper.findAll('.skill-bonus-item-label').at(2);
+      let expertises = wrapper.findAll('.expertise-bonus-item-label');
 
-      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
-      for (
-        let i = 1;
-        i < wrapper.vm.classData.bonuses.expertises.choices.length;
-        i++
-      ) {
-        expect(expertises.at(i).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(0).attributes('disabled')).toBeFalsy(); // Should always be enabled
+      for (let i = 1; i < wrapper.vm.classData.bonuses.expertises.choices.length; i++) {
+        expect(expertises.at(i).attributes('disabled')).toBeTruthy();
       }
 
-      selectedSkill.trigger("click");
+      selectedSkill.trigger('click');
       await wrapper.vm.$nextTick();
 
-      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
-      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(3).attributes("disabled")).toBeFalsy(); // Deception Enabled
-      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(0).attributes('disabled')).toBeFalsy(); // Should always be enabled
+      expect(expertises.at(1).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(2).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(3).attributes('disabled')).toBeFalsy(); // Deception Enabled
+      expect(expertises.at(4).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(5).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(6).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(7).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(8).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(9).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(10).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(11).attributes('disabled')).toBeTruthy();
     }, 5000);
   });
 
-  it("Expertises - Insight", async () => {
+  it('Expertises - Insight', async () => {
     wrapper.setProps({
       classData: {
-        id: "test",
+        id: 'test',
         bonuses: {
           skills: {
             choices: [
-              "skills.acrobatics",
-              "skills.athletics",
-              "skills.deception",
-              "skills.insight",
-              "skills.intimidation",
-              "skills.investigation",
-              "skills.perception",
-              "skills.performance",
-              "skills.persuasion",
-              "skills.sleight_of_hand",
-              "skills.stealth",
+              'skills.acrobatics',
+              'skills.athletics',
+              'skills.deception',
+              'skills.insight',
+              'skills.intimidation',
+              'skills.investigation',
+              'skills.perception',
+              'skills.performance',
+              'skills.persuasion',
+              'skills.sleight_of_hand',
+              'skills.stealth',
             ],
             amount: 1,
             selected: [],
           },
           expertises: {
             choices: [
-              "tool_kits.thieves_tools",
-              "skills.acrobatics",
-              "skills.athletics",
-              "skills.deception",
-              "skills.insight",
-              "skills.intimidation",
-              "skills.investigation",
-              "skills.perception",
-              "skills.performance",
-              "skills.persuasion",
-              "skills.sleight_of_hand",
-              "skills.stealth",
+              'tool_kits.thieves_tools',
+              'skills.acrobatics',
+              'skills.athletics',
+              'skills.deception',
+              'skills.insight',
+              'skills.intimidation',
+              'skills.investigation',
+              'skills.perception',
+              'skills.performance',
+              'skills.persuasion',
+              'skills.sleight_of_hand',
+              'skills.stealth',
             ],
             amount: 1,
             selected: [],
@@ -2517,72 +2241,68 @@ describe("Class Bonus Selections Component", () => {
 
     // Next tick wasn't waiting long enough, so waiting with setTimeout
     setTimeout(async () => {
-      let selectedSkill = wrapper.findAll(".skill-bonus-item-label").at(3);
-      let expertises = wrapper.findAll(".expertise-bonus-item-label");
+      let selectedSkill = wrapper.findAll('.skill-bonus-item-label').at(3);
+      let expertises = wrapper.findAll('.expertise-bonus-item-label');
 
-      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
-      for (
-        let i = 1;
-        i < wrapper.vm.classData.bonuses.expertises.choices.length;
-        i++
-      ) {
-        expect(expertises.at(i).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(0).attributes('disabled')).toBeFalsy(); // Should always be enabled
+      for (let i = 1; i < wrapper.vm.classData.bonuses.expertises.choices.length; i++) {
+        expect(expertises.at(i).attributes('disabled')).toBeTruthy();
       }
 
-      selectedSkill.trigger("click");
+      selectedSkill.trigger('click');
       await wrapper.vm.$nextTick();
 
-      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
-      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(4).attributes("disabled")).toBeFalsy(); // Insight Enabled
-      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(0).attributes('disabled')).toBeFalsy(); // Should always be enabled
+      expect(expertises.at(1).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(2).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(3).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(4).attributes('disabled')).toBeFalsy(); // Insight Enabled
+      expect(expertises.at(5).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(6).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(7).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(8).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(9).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(10).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(11).attributes('disabled')).toBeTruthy();
     }, 5000);
   });
 
-  it("Expertises - Intimidation", async () => {
+  it('Expertises - Intimidation', async () => {
     wrapper.setProps({
       classData: {
-        id: "test",
+        id: 'test',
         bonuses: {
           skills: {
             choices: [
-              "skills.acrobatics",
-              "skills.athletics",
-              "skills.deception",
-              "skills.insight",
-              "skills.intimidation",
-              "skills.investigation",
-              "skills.perception",
-              "skills.performance",
-              "skills.persuasion",
-              "skills.sleight_of_hand",
-              "skills.stealth",
+              'skills.acrobatics',
+              'skills.athletics',
+              'skills.deception',
+              'skills.insight',
+              'skills.intimidation',
+              'skills.investigation',
+              'skills.perception',
+              'skills.performance',
+              'skills.persuasion',
+              'skills.sleight_of_hand',
+              'skills.stealth',
             ],
             amount: 1,
             selected: [],
           },
           expertises: {
             choices: [
-              "tool_kits.thieves_tools",
-              "skills.acrobatics",
-              "skills.athletics",
-              "skills.deception",
-              "skills.insight",
-              "skills.intimidation",
-              "skills.investigation",
-              "skills.perception",
-              "skills.performance",
-              "skills.persuasion",
-              "skills.sleight_of_hand",
-              "skills.stealth",
+              'tool_kits.thieves_tools',
+              'skills.acrobatics',
+              'skills.athletics',
+              'skills.deception',
+              'skills.insight',
+              'skills.intimidation',
+              'skills.investigation',
+              'skills.perception',
+              'skills.performance',
+              'skills.persuasion',
+              'skills.sleight_of_hand',
+              'skills.stealth',
             ],
             amount: 1,
             selected: [],
@@ -2593,72 +2313,68 @@ describe("Class Bonus Selections Component", () => {
 
     // Next tick wasn't waiting long enough, so waiting with setTimeout
     setTimeout(async () => {
-      let selectedSkill = wrapper.findAll(".skill-bonus-item-label").at(4);
-      let expertises = wrapper.findAll(".expertise-bonus-item-label");
+      let selectedSkill = wrapper.findAll('.skill-bonus-item-label').at(4);
+      let expertises = wrapper.findAll('.expertise-bonus-item-label');
 
-      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
-      for (
-        let i = 1;
-        i < wrapper.vm.classData.bonuses.expertises.choices.length;
-        i++
-      ) {
-        expect(expertises.at(i).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(0).attributes('disabled')).toBeFalsy(); // Should always be enabled
+      for (let i = 1; i < wrapper.vm.classData.bonuses.expertises.choices.length; i++) {
+        expect(expertises.at(i).attributes('disabled')).toBeTruthy();
       }
 
-      selectedSkill.trigger("click");
+      selectedSkill.trigger('click');
       await wrapper.vm.$nextTick();
 
-      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
-      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(5).attributes("disabled")).toBeFalsy(); // Intimidation Enabled
-      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(0).attributes('disabled')).toBeFalsy(); // Should always be enabled
+      expect(expertises.at(1).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(2).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(3).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(4).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(5).attributes('disabled')).toBeFalsy(); // Intimidation Enabled
+      expect(expertises.at(6).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(7).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(8).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(9).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(10).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(11).attributes('disabled')).toBeTruthy();
     }, 5000);
   });
 
-  it("Expertises - Investigation", async () => {
+  it('Expertises - Investigation', async () => {
     wrapper.setProps({
       classData: {
-        id: "test",
+        id: 'test',
         bonuses: {
           skills: {
             choices: [
-              "skills.acrobatics",
-              "skills.athletics",
-              "skills.deception",
-              "skills.insight",
-              "skills.intimidation",
-              "skills.investigation",
-              "skills.perception",
-              "skills.performance",
-              "skills.persuasion",
-              "skills.sleight_of_hand",
-              "skills.stealth",
+              'skills.acrobatics',
+              'skills.athletics',
+              'skills.deception',
+              'skills.insight',
+              'skills.intimidation',
+              'skills.investigation',
+              'skills.perception',
+              'skills.performance',
+              'skills.persuasion',
+              'skills.sleight_of_hand',
+              'skills.stealth',
             ],
             amount: 1,
             selected: [],
           },
           expertises: {
             choices: [
-              "tool_kits.thieves_tools",
-              "skills.acrobatics",
-              "skills.athletics",
-              "skills.deception",
-              "skills.insight",
-              "skills.intimidation",
-              "skills.investigation",
-              "skills.perception",
-              "skills.performance",
-              "skills.persuasion",
-              "skills.sleight_of_hand",
-              "skills.stealth",
+              'tool_kits.thieves_tools',
+              'skills.acrobatics',
+              'skills.athletics',
+              'skills.deception',
+              'skills.insight',
+              'skills.intimidation',
+              'skills.investigation',
+              'skills.perception',
+              'skills.performance',
+              'skills.persuasion',
+              'skills.sleight_of_hand',
+              'skills.stealth',
             ],
             amount: 1,
             selected: [],
@@ -2669,72 +2385,68 @@ describe("Class Bonus Selections Component", () => {
 
     // Next tick wasn't waiting long enough, so waiting with setTimeout
     setTimeout(async () => {
-      let selectedSkill = wrapper.findAll(".skill-bonus-item-label").at(5);
-      let expertises = wrapper.findAll(".expertise-bonus-item-label");
+      let selectedSkill = wrapper.findAll('.skill-bonus-item-label').at(5);
+      let expertises = wrapper.findAll('.expertise-bonus-item-label');
 
-      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
-      for (
-        let i = 1;
-        i < wrapper.vm.classData.bonuses.expertises.choices.length;
-        i++
-      ) {
-        expect(expertises.at(i).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(0).attributes('disabled')).toBeFalsy(); // Should always be enabled
+      for (let i = 1; i < wrapper.vm.classData.bonuses.expertises.choices.length; i++) {
+        expect(expertises.at(i).attributes('disabled')).toBeTruthy();
       }
 
-      selectedSkill.trigger("click");
+      selectedSkill.trigger('click');
       await wrapper.vm.$nextTick();
 
-      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
-      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(6).attributes("disabled")).toBeFalsy(); // Investigation Enabled
-      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(0).attributes('disabled')).toBeFalsy(); // Should always be enabled
+      expect(expertises.at(1).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(2).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(3).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(4).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(5).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(6).attributes('disabled')).toBeFalsy(); // Investigation Enabled
+      expect(expertises.at(7).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(8).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(9).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(10).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(11).attributes('disabled')).toBeTruthy();
     }, 5000);
   });
 
-  it("Expertises - Perception", async () => {
+  it('Expertises - Perception', async () => {
     wrapper.setProps({
       classData: {
-        id: "test",
+        id: 'test',
         bonuses: {
           skills: {
             choices: [
-              "skills.acrobatics",
-              "skills.athletics",
-              "skills.deception",
-              "skills.insight",
-              "skills.intimidation",
-              "skills.investigation",
-              "skills.perception",
-              "skills.performance",
-              "skills.persuasion",
-              "skills.sleight_of_hand",
-              "skills.stealth",
+              'skills.acrobatics',
+              'skills.athletics',
+              'skills.deception',
+              'skills.insight',
+              'skills.intimidation',
+              'skills.investigation',
+              'skills.perception',
+              'skills.performance',
+              'skills.persuasion',
+              'skills.sleight_of_hand',
+              'skills.stealth',
             ],
             amount: 1,
             selected: [],
           },
           expertises: {
             choices: [
-              "tool_kits.thieves_tools",
-              "skills.acrobatics",
-              "skills.athletics",
-              "skills.deception",
-              "skills.insight",
-              "skills.intimidation",
-              "skills.investigation",
-              "skills.perception",
-              "skills.performance",
-              "skills.persuasion",
-              "skills.sleight_of_hand",
-              "skills.stealth",
+              'tool_kits.thieves_tools',
+              'skills.acrobatics',
+              'skills.athletics',
+              'skills.deception',
+              'skills.insight',
+              'skills.intimidation',
+              'skills.investigation',
+              'skills.perception',
+              'skills.performance',
+              'skills.persuasion',
+              'skills.sleight_of_hand',
+              'skills.stealth',
             ],
             amount: 1,
             selected: [],
@@ -2745,72 +2457,68 @@ describe("Class Bonus Selections Component", () => {
 
     // Next tick wasn't waiting long enough, so waiting with setTimeout
     setTimeout(async () => {
-      let selectedSkill = wrapper.findAll(".skill-bonus-item-label").at(6);
-      let expertises = wrapper.findAll(".expertise-bonus-item-label");
+      let selectedSkill = wrapper.findAll('.skill-bonus-item-label').at(6);
+      let expertises = wrapper.findAll('.expertise-bonus-item-label');
 
-      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
-      for (
-        let i = 1;
-        i < wrapper.vm.classData.bonuses.expertises.choices.length;
-        i++
-      ) {
-        expect(expertises.at(i).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(0).attributes('disabled')).toBeFalsy(); // Should always be enabled
+      for (let i = 1; i < wrapper.vm.classData.bonuses.expertises.choices.length; i++) {
+        expect(expertises.at(i).attributes('disabled')).toBeTruthy();
       }
 
-      selectedSkill.trigger("click");
+      selectedSkill.trigger('click');
       await wrapper.vm.$nextTick();
 
-      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
-      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(7).attributes("disabled")).toBeFalsy(); // Perception Enabled
-      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(0).attributes('disabled')).toBeFalsy(); // Should always be enabled
+      expect(expertises.at(1).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(2).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(3).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(4).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(5).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(6).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(7).attributes('disabled')).toBeFalsy(); // Perception Enabled
+      expect(expertises.at(8).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(9).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(10).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(11).attributes('disabled')).toBeTruthy();
     }, 5000);
   });
 
-  it("Expertises - Performance", async () => {
+  it('Expertises - Performance', async () => {
     wrapper.setProps({
       classData: {
-        id: "test",
+        id: 'test',
         bonuses: {
           skills: {
             choices: [
-              "skills.acrobatics",
-              "skills.athletics",
-              "skills.deception",
-              "skills.insight",
-              "skills.intimidation",
-              "skills.investigation",
-              "skills.perception",
-              "skills.performance",
-              "skills.persuasion",
-              "skills.sleight_of_hand",
-              "skills.stealth",
+              'skills.acrobatics',
+              'skills.athletics',
+              'skills.deception',
+              'skills.insight',
+              'skills.intimidation',
+              'skills.investigation',
+              'skills.perception',
+              'skills.performance',
+              'skills.persuasion',
+              'skills.sleight_of_hand',
+              'skills.stealth',
             ],
             amount: 1,
             selected: [],
           },
           expertises: {
             choices: [
-              "tool_kits.thieves_tools",
-              "skills.acrobatics",
-              "skills.athletics",
-              "skills.deception",
-              "skills.insight",
-              "skills.intimidation",
-              "skills.investigation",
-              "skills.perception",
-              "skills.performance",
-              "skills.persuasion",
-              "skills.sleight_of_hand",
-              "skills.stealth",
+              'tool_kits.thieves_tools',
+              'skills.acrobatics',
+              'skills.athletics',
+              'skills.deception',
+              'skills.insight',
+              'skills.intimidation',
+              'skills.investigation',
+              'skills.perception',
+              'skills.performance',
+              'skills.persuasion',
+              'skills.sleight_of_hand',
+              'skills.stealth',
             ],
             amount: 1,
             selected: [],
@@ -2821,72 +2529,68 @@ describe("Class Bonus Selections Component", () => {
 
     // Next tick wasn't waiting long enough, so waiting with setTimeout
     setTimeout(async () => {
-      let selectedSkill = wrapper.findAll(".skill-bonus-item-label").at(7);
-      let expertises = wrapper.findAll(".expertise-bonus-item-label");
+      let selectedSkill = wrapper.findAll('.skill-bonus-item-label').at(7);
+      let expertises = wrapper.findAll('.expertise-bonus-item-label');
 
-      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
-      for (
-        let i = 1;
-        i < wrapper.vm.classData.bonuses.expertises.choices.length;
-        i++
-      ) {
-        expect(expertises.at(i).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(0).attributes('disabled')).toBeFalsy(); // Should always be enabled
+      for (let i = 1; i < wrapper.vm.classData.bonuses.expertises.choices.length; i++) {
+        expect(expertises.at(i).attributes('disabled')).toBeTruthy();
       }
 
-      selectedSkill.trigger("click");
+      selectedSkill.trigger('click');
       await wrapper.vm.$nextTick();
 
-      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
-      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(8).attributes("disabled")).toBeFalsy(); // Performance Enabled
-      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(0).attributes('disabled')).toBeFalsy(); // Should always be enabled
+      expect(expertises.at(1).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(2).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(3).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(4).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(5).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(6).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(7).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(8).attributes('disabled')).toBeFalsy(); // Performance Enabled
+      expect(expertises.at(9).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(10).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(11).attributes('disabled')).toBeTruthy();
     }, 5000);
   });
 
-  it("Expertises - Persuasion", async () => {
+  it('Expertises - Persuasion', async () => {
     wrapper.setProps({
       classData: {
-        id: "test",
+        id: 'test',
         bonuses: {
           skills: {
             choices: [
-              "skills.acrobatics",
-              "skills.athletics",
-              "skills.deception",
-              "skills.insight",
-              "skills.intimidation",
-              "skills.investigation",
-              "skills.perception",
-              "skills.performance",
-              "skills.persuasion",
-              "skills.sleight_of_hand",
-              "skills.stealth",
+              'skills.acrobatics',
+              'skills.athletics',
+              'skills.deception',
+              'skills.insight',
+              'skills.intimidation',
+              'skills.investigation',
+              'skills.perception',
+              'skills.performance',
+              'skills.persuasion',
+              'skills.sleight_of_hand',
+              'skills.stealth',
             ],
             amount: 1,
             selected: [],
           },
           expertises: {
             choices: [
-              "tool_kits.thieves_tools",
-              "skills.acrobatics",
-              "skills.athletics",
-              "skills.deception",
-              "skills.insight",
-              "skills.intimidation",
-              "skills.investigation",
-              "skills.perception",
-              "skills.performance",
-              "skills.persuasion",
-              "skills.sleight_of_hand",
-              "skills.stealth",
+              'tool_kits.thieves_tools',
+              'skills.acrobatics',
+              'skills.athletics',
+              'skills.deception',
+              'skills.insight',
+              'skills.intimidation',
+              'skills.investigation',
+              'skills.perception',
+              'skills.performance',
+              'skills.persuasion',
+              'skills.sleight_of_hand',
+              'skills.stealth',
             ],
             amount: 1,
             selected: [],
@@ -2897,72 +2601,68 @@ describe("Class Bonus Selections Component", () => {
 
     // Next tick wasn't waiting long enough, so waiting with setTimeout
     setTimeout(async () => {
-      let selectedSkill = wrapper.findAll(".skill-bonus-item-label").at(8);
-      let expertises = wrapper.findAll(".expertise-bonus-item-label");
+      let selectedSkill = wrapper.findAll('.skill-bonus-item-label').at(8);
+      let expertises = wrapper.findAll('.expertise-bonus-item-label');
 
-      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
-      for (
-        let i = 1;
-        i < wrapper.vm.classData.bonuses.expertises.choices.length;
-        i++
-      ) {
-        expect(expertises.at(i).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(0).attributes('disabled')).toBeFalsy(); // Should always be enabled
+      for (let i = 1; i < wrapper.vm.classData.bonuses.expertises.choices.length; i++) {
+        expect(expertises.at(i).attributes('disabled')).toBeTruthy();
       }
 
-      selectedSkill.trigger("click");
+      selectedSkill.trigger('click');
       await wrapper.vm.$nextTick();
 
-      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
-      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(9).attributes("disabled")).toBeFalsy(); // Persuasion Enabled
-      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(0).attributes('disabled')).toBeFalsy(); // Should always be enabled
+      expect(expertises.at(1).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(2).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(3).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(4).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(5).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(6).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(7).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(8).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(9).attributes('disabled')).toBeFalsy(); // Persuasion Enabled
+      expect(expertises.at(10).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(11).attributes('disabled')).toBeTruthy();
     }, 5000);
   });
 
-  it("Expertises - Sleight of Hand", async () => {
+  it('Expertises - Sleight of Hand', async () => {
     wrapper.setProps({
       classData: {
-        id: "test",
+        id: 'test',
         bonuses: {
           skills: {
             choices: [
-              "skills.acrobatics",
-              "skills.athletics",
-              "skills.deception",
-              "skills.insight",
-              "skills.intimidation",
-              "skills.investigation",
-              "skills.perception",
-              "skills.performance",
-              "skills.persuasion",
-              "skills.sleight_of_hand",
-              "skills.stealth",
+              'skills.acrobatics',
+              'skills.athletics',
+              'skills.deception',
+              'skills.insight',
+              'skills.intimidation',
+              'skills.investigation',
+              'skills.perception',
+              'skills.performance',
+              'skills.persuasion',
+              'skills.sleight_of_hand',
+              'skills.stealth',
             ],
             amount: 1,
             selected: [],
           },
           expertises: {
             choices: [
-              "tool_kits.thieves_tools",
-              "skills.acrobatics",
-              "skills.athletics",
-              "skills.deception",
-              "skills.insight",
-              "skills.intimidation",
-              "skills.investigation",
-              "skills.perception",
-              "skills.performance",
-              "skills.persuasion",
-              "skills.sleight_of_hand",
-              "skills.stealth",
+              'tool_kits.thieves_tools',
+              'skills.acrobatics',
+              'skills.athletics',
+              'skills.deception',
+              'skills.insight',
+              'skills.intimidation',
+              'skills.investigation',
+              'skills.perception',
+              'skills.performance',
+              'skills.persuasion',
+              'skills.sleight_of_hand',
+              'skills.stealth',
             ],
             amount: 1,
             selected: [],
@@ -2973,72 +2673,68 @@ describe("Class Bonus Selections Component", () => {
 
     // Next tick wasn't waiting long enough, so waiting with setTimeout
     setTimeout(async () => {
-      let selectedSkill = wrapper.findAll(".skill-bonus-item-label").at(9);
-      let expertises = wrapper.findAll(".expertise-bonus-item-label");
+      let selectedSkill = wrapper.findAll('.skill-bonus-item-label').at(9);
+      let expertises = wrapper.findAll('.expertise-bonus-item-label');
 
-      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
-      for (
-        let i = 1;
-        i < wrapper.vm.classData.bonuses.expertises.choices.length;
-        i++
-      ) {
-        expect(expertises.at(i).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(0).attributes('disabled')).toBeFalsy(); // Should always be enabled
+      for (let i = 1; i < wrapper.vm.classData.bonuses.expertises.choices.length; i++) {
+        expect(expertises.at(i).attributes('disabled')).toBeTruthy();
       }
 
-      selectedSkill.trigger("click");
+      selectedSkill.trigger('click');
       await wrapper.vm.$nextTick();
 
-      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
-      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(10).attributes("disabled")).toBeFalsy(); // Sleight of Hand Enabled
-      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(0).attributes('disabled')).toBeFalsy(); // Should always be enabled
+      expect(expertises.at(1).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(2).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(3).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(4).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(5).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(6).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(7).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(8).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(9).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(10).attributes('disabled')).toBeFalsy(); // Sleight of Hand Enabled
+      expect(expertises.at(11).attributes('disabled')).toBeTruthy();
     }, 5000);
   });
 
-  it("Expertises - Stealth", async () => {
+  it('Expertises - Stealth', async () => {
     wrapper.setProps({
       classData: {
-        id: "test",
+        id: 'test',
         bonuses: {
           skills: {
             choices: [
-              "skills.acrobatics",
-              "skills.athletics",
-              "skills.deception",
-              "skills.insight",
-              "skills.intimidation",
-              "skills.investigation",
-              "skills.perception",
-              "skills.performance",
-              "skills.persuasion",
-              "skills.sleight_of_hand",
-              "skills.stealth",
+              'skills.acrobatics',
+              'skills.athletics',
+              'skills.deception',
+              'skills.insight',
+              'skills.intimidation',
+              'skills.investigation',
+              'skills.perception',
+              'skills.performance',
+              'skills.persuasion',
+              'skills.sleight_of_hand',
+              'skills.stealth',
             ],
             amount: 1,
             selected: [],
           },
           expertises: {
             choices: [
-              "tool_kits.thieves_tools",
-              "skills.acrobatics",
-              "skills.athletics",
-              "skills.deception",
-              "skills.insight",
-              "skills.intimidation",
-              "skills.investigation",
-              "skills.perception",
-              "skills.performance",
-              "skills.persuasion",
-              "skills.sleight_of_hand",
-              "skills.stealth",
+              'tool_kits.thieves_tools',
+              'skills.acrobatics',
+              'skills.athletics',
+              'skills.deception',
+              'skills.insight',
+              'skills.intimidation',
+              'skills.investigation',
+              'skills.perception',
+              'skills.performance',
+              'skills.persuasion',
+              'skills.sleight_of_hand',
+              'skills.stealth',
             ],
             amount: 1,
             selected: [],
@@ -3049,37 +2745,37 @@ describe("Class Bonus Selections Component", () => {
 
     // Next tick wasn't waiting long enough, so waiting with setTimeout
     setTimeout(async () => {
-      let selectedSkill = wrapper.findAll(".skill-bonus-item-label").at(10);
-      let expertises = wrapper.findAll(".expertise-bonus-item-label");
+      let selectedSkill = wrapper.findAll('.skill-bonus-item-label').at(10);
+      let expertises = wrapper.findAll('.expertise-bonus-item-label');
 
-      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
-      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(11).attributes("disabled")).toBeTruthy();
+      expect(expertises.at(0).attributes('disabled')).toBeFalsy(); // Should always be enabled
+      expect(expertises.at(1).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(2).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(3).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(4).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(5).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(6).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(7).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(8).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(9).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(10).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(11).attributes('disabled')).toBeTruthy();
 
-      selectedSkill.trigger("click");
+      selectedSkill.trigger('click');
       await wrapper.vm.$nextTick();
 
-      expect(expertises.at(0).attributes("disabled")).toBeFalsy(); // Should always be enabled
-      expect(expertises.at(1).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(2).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(3).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(4).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(5).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(6).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(7).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(8).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(9).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(10).attributes("disabled")).toBeTruthy();
-      expect(expertises.at(11).attributes("disabled")).toBeFalsy(); // Stealth Enabled
+      expect(expertises.at(0).attributes('disabled')).toBeFalsy(); // Should always be enabled
+      expect(expertises.at(1).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(2).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(3).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(4).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(5).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(6).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(7).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(8).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(9).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(10).attributes('disabled')).toBeTruthy();
+      expect(expertises.at(11).attributes('disabled')).toBeFalsy(); // Stealth Enabled
     }, 5000);
   });
 });

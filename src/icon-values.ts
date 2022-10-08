@@ -1,84 +1,276 @@
-import * as comps from "./svg-components";
+import * as comps from './svg-components';
 export const values = {
-  VasionRaceAarakocraIcon: {
-    component: comps.VasionRaceAarakocraIcon,
+  AlignmentChaoticEvilIcon: {
+    component: comps.AlignmentChaoticEvilIcon,
   },
-  VasionRaceAasimarIcon: {
-    component: comps.VasionRaceAasimarIcon,
+  AlignmentChaoticGoodIcon: {
+    component: comps.AlignmentChaoticGoodIcon,
   },
-  VasionRaceBugbearIcon: {
-    component: comps.VasionRaceBugbearIcon,
+  AlignmentChaoticNeutralIcon: {
+    component: comps.AlignmentChaoticNeutralIcon,
   },
-  VasionRaceCentaurIcon: {
-    component: comps.VasionRaceCentaurIcon,
+  AlignmentLawfulEvilIcon: {
+    component: comps.AlignmentLawfulEvilIcon,
   },
-  VasionRaceChangelingIcon: {
-    component: comps.VasionRaceChangelingIcon,
+  AlignmentLawfulGoodIcon: {
+    component: comps.AlignmentLawfulGoodIcon,
   },
-  VasionRaceDragonbornIcon: {
-    component: comps.VasionRaceDragonbornIcon,
+  AlignmentLawfulNeutralIcon: {
+    component: comps.AlignmentLawfulNeutralIcon,
   },
-  VasionRaceDwarfIcon: {
-    component: comps.VasionRaceDwarfIcon,
+  AlignmentNeutralEvilIcon: {
+    component: comps.AlignmentNeutralEvilIcon,
   },
-  VasionRaceElfIcon: {
-    component: comps.VasionRaceElfIcon,
+  AlignmentNeutralGoodIcon: {
+    component: comps.AlignmentNeutralGoodIcon,
   },
-  VasionRaceFairyIcon: {
-    component: comps.VasionRaceFairyIcon,
+  AlignmentNeutralIcon: {
+    component: comps.AlignmentNeutralIcon,
   },
-  VasionRaceGenasiIcon: {
-    component: comps.VasionRaceGenasiIcon,
+  ArmorNonmetalShieldIcon: {
+    component: comps.ArmorNonmetalShieldIcon,
   },
-  VasionRaceGnomeIcon: {
-    component: comps.VasionRaceGnomeIcon,
+  BagAddCharacterIcon: {
+    component: comps.BagAddCharacterIcon,
   },
-  VasionRaceGoblinIcon: {
-    component: comps.VasionRaceGoblinIcon,
+  BagLoginIcon: {
+    component: comps.BagLoginIcon,
   },
-  VasionRaceHalfElfIcon: {
-    component: comps.VasionRaceHalfElfIcon,
+  BagLogoIcon: {
+    component: comps.BagLogoIcon,
   },
-  VasionRaceHalfOrcIcon: {
-    component: comps.VasionRaceHalfOrcIcon,
+  ClassBarbarianIcon: {
+    component: comps.ClassBarbarianIcon,
   },
-  VasionRaceHalflingIcon: {
-    component: comps.VasionRaceHalflingIcon,
+  ClassBardIcon: {
+    component: comps.ClassBardIcon,
   },
-  VasionRaceHobgoblinIcon: {
-    component: comps.VasionRaceHobgoblinIcon,
+  ClassClericIcon: {
+    component: comps.ClassClericIcon,
   },
-  VasionRaceHumanIcon: {
-    component: comps.VasionRaceHumanIcon,
+  ClassDruidIcon: {
+    component: comps.ClassDruidIcon,
   },
-  VasionRaceKoboldIcon: {
-    component: comps.VasionRaceKoboldIcon,
+  ClassFighterIcon: {
+    component: comps.ClassFighterIcon,
   },
-  VasionRaceLeoninIcon: {
-    component: comps.VasionRaceLeoninIcon,
+  ClassMonkIcon: {
+    component: comps.ClassMonkIcon,
   },
-  VasionRaceLizardfolkIcon: {
-    component: comps.VasionRaceLizardfolkIcon,
+  ClassPaladinIcon: {
+    component: comps.ClassPaladinIcon,
   },
-  VasionRaceMinotaurIcon: {
-    component: comps.VasionRaceMinotaurIcon,
+  ClassRangerIcon: {
+    component: comps.ClassRangerIcon,
   },
-  VasionRaceOrcIcon: {
-    component: comps.VasionRaceOrcIcon,
+  ClassRogueIcon: {
+    component: comps.ClassRogueIcon,
   },
-  VasionRaceOwlfolkIcon: {
-    component: comps.VasionRaceOwlfolkIcon,
+  ClassSorcererIcon: {
+    component: comps.ClassSorcererIcon,
   },
-  VasionRaceRabbitfolkIcon: {
-    component: comps.VasionRaceRabbitfolkIcon,
+  ClassWarlockIcon: {
+    component: comps.ClassWarlockIcon,
   },
-  VasionRaceSatyrIcon: {
-    component: comps.VasionRaceSatyrIcon,
+  ClassWizardIcon: {
+    component: comps.ClassWizardIcon,
   },
-  VasionRaceTieflingIcon: {
-    component: comps.VasionRaceTieflingIcon,
+  CoinCopperIcon: {
+    component: comps.CoinCopperIcon,
   },
-  VasionRaceTritonIcon: {
-    component: comps.VasionRaceTritonIcon,
+  CoinElectrumIcon: {
+    component: comps.CoinElectrumIcon,
+  },
+  CoinGoldIcon: {
+    component: comps.CoinGoldIcon,
+  },
+  CoinPlatinumIcon: {
+    component: comps.CoinPlatinumIcon,
+  },
+  CoinSilverIcon: {
+    component: comps.CoinSilverIcon,
+  },
+  GeneralDragAndDropIcon: {
+    component: comps.GeneralDragAndDropIcon,
+  },
+  NavMenuArmorIcon: {
+    component: comps.NavMenuArmorIcon,
+  },
+  NavMenuDefeatedCreaturesIcon: {
+    component: comps.NavMenuDefeatedCreaturesIcon,
+  },
+  NavMenuFeaturesAndTraitsIcon: {
+    component: comps.NavMenuFeaturesAndTraitsIcon,
+  },
+  NavMenuInventoryIcon: {
+    component: comps.NavMenuInventoryIcon,
+  },
+  NavMenuJournalIcon: {
+    component: comps.NavMenuJournalIcon,
+  },
+  NavMenuNotesIcon: {
+    component: comps.NavMenuNotesIcon,
+  },
+  NavMenuSpellLibraryIcon: {
+    component: comps.NavMenuSpellLibraryIcon,
+  },
+  NavMenuSpellsIcon: {
+    component: comps.NavMenuSpellsIcon,
+  },
+  NavMenuStatsIcon: {
+    component: comps.NavMenuStatsIcon,
+  },
+  NavMenuTreasureIcon: {
+    component: comps.NavMenuTreasureIcon,
+  },
+  NavMenuWeaponsIcon: {
+    component: comps.NavMenuWeaponsIcon,
+  },
+  RaceAarakocraIcon: {
+    component: comps.RaceAarakocraIcon,
+  },
+  RaceAasimarIcon: {
+    component: comps.RaceAasimarIcon,
+  },
+  RaceBugbearIcon: {
+    component: comps.RaceBugbearIcon,
+  },
+  RaceCentaurIcon: {
+    component: comps.RaceCentaurIcon,
+  },
+  RaceChangelingIcon: {
+    component: comps.RaceChangelingIcon,
+  },
+  RaceDragonbornIcon: {
+    component: comps.RaceDragonbornIcon,
+  },
+  RaceDwarfIcon: {
+    component: comps.RaceDwarfIcon,
+  },
+  RaceElfIcon: {
+    component: comps.RaceElfIcon,
+  },
+  RaceFairyIcon: {
+    component: comps.RaceFairyIcon,
+  },
+  RaceGenasiIcon: {
+    component: comps.RaceGenasiIcon,
+  },
+  RaceGnomeIcon: {
+    component: comps.RaceGnomeIcon,
+  },
+  RaceGoblinIcon: {
+    component: comps.RaceGoblinIcon,
+  },
+  RaceHalfElfIcon: {
+    component: comps.RaceHalfElfIcon,
+  },
+  RaceHalfOrcIcon: {
+    component: comps.RaceHalfOrcIcon,
+  },
+  RaceHalflingIcon: {
+    component: comps.RaceHalflingIcon,
+  },
+  RaceHobgoblinIcon: {
+    component: comps.RaceHobgoblinIcon,
+  },
+  RaceHumanIcon: {
+    component: comps.RaceHumanIcon,
+  },
+  RaceKoboldIcon: {
+    component: comps.RaceKoboldIcon,
+  },
+  RaceLeoninIcon: {
+    component: comps.RaceLeoninIcon,
+  },
+  RaceLizardfolkIcon: {
+    component: comps.RaceLizardfolkIcon,
+  },
+  RaceMinotaurIcon: {
+    component: comps.RaceMinotaurIcon,
+  },
+  RaceOrcIcon: {
+    component: comps.RaceOrcIcon,
+  },
+  RaceOwlfolkIcon: {
+    component: comps.RaceOwlfolkIcon,
+  },
+  RaceRabbitfolkIcon: {
+    component: comps.RaceRabbitfolkIcon,
+  },
+  RaceSatyrIcon: {
+    component: comps.RaceSatyrIcon,
+  },
+  RaceTieflingIcon: {
+    component: comps.RaceTieflingIcon,
+  },
+  RaceTritonIcon: {
+    component: comps.RaceTritonIcon,
+  },
+  StatsCharismaIcon: {
+    component: comps.StatsCharismaIcon,
+  },
+  StatsConstitutionIcon: {
+    component: comps.StatsConstitutionIcon,
+  },
+  StatsDexterityIcon: {
+    component: comps.StatsDexterityIcon,
+  },
+  StatsIntelligenceIcon: {
+    component: comps.StatsIntelligenceIcon,
+  },
+  StatsStrengthIcon: {
+    component: comps.StatsStrengthIcon,
+  },
+  StatsWisdomIcon: {
+    component: comps.StatsWisdomIcon,
+  },
+  ToolKitArtisanToolsIcon: {
+    component: comps.ToolKitArtisanToolsIcon,
+  },
+  ToolKitDisguiseKitIcon: {
+    component: comps.ToolKitDisguiseKitIcon,
+  },
+  ToolKitForgeryKitIcon: {
+    component: comps.ToolKitForgeryKitIcon,
+  },
+  ToolKitGamingSetIcon: {
+    component: comps.ToolKitGamingSetIcon,
+  },
+  ToolKitHerbalismSetIcon: {
+    component: comps.ToolKitHerbalismSetIcon,
+  },
+  ToolKitMusicalInstrumentIcon: {
+    component: comps.ToolKitMusicalInstrumentIcon,
+  },
+  ToolKitNavigatorToolsIcon: {
+    component: comps.ToolKitNavigatorToolsIcon,
+  },
+  ToolKitPoisonersKitIcon: {
+    component: comps.ToolKitPoisonersKitIcon,
+  },
+  ToolKitThievingToolsIcon: {
+    component: comps.ToolKitThievingToolsIcon,
+  },
+  WeaponMartialMeleeIcon: {
+    component: comps.WeaponMartialMeleeIcon,
+  },
+  WeaponMartialRangedIcon: {
+    component: comps.WeaponMartialRangedIcon,
+  },
+  WeaponSimpleMeleeIcon: {
+    component: comps.WeaponSimpleMeleeIcon,
+  },
+  WeaponSimpleRangedIcon: {
+    component: comps.WeaponSimpleRangedIcon,
+  },
+  WeightHeavyIcon: {
+    component: comps.WeightHeavyIcon,
+  },
+  WeightLightIcon: {
+    component: comps.WeightLightIcon,
+  },
+  WeightMediumIcon: {
+    component: comps.WeightMediumIcon,
   },
 };

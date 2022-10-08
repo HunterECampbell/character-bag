@@ -63,7 +63,7 @@ const openCharacter = (uuid: string) => {
             {{ element.name }}
           </h2>
           <p class="character-subheader">({{ element.race }} | {{ element.class }})</p>
-          <component :is="element.icon" />
+          <component :is="`Race${element.icon}`" />
         </v-btn>
       </template>
     </draggable>
