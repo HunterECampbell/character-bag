@@ -3,8 +3,7 @@ import { onMounted, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useCharactersStore } from '@/stores/characters';
 
-import BagAddCharacterIcon from '@/assets/icons/BagIcons/BagAddCharacterIcon.vue';
-import DragAndDropIcon from '@/assets/icons/GeneralIcons/DragAndDropIcon.vue';
+import { BagAddCharacterIcon, GeneralDragAndDropIcon } from '@/assets/svg-components';
 
 const charactersStore = useCharactersStore();
 const route = useRoute();
@@ -56,7 +55,7 @@ const routeTo = (routeName: string) => {
         icon
         @click="charactersStore.setDragging(!charactersStore.draggingGetter)"
       >
-        <DragAndDropIcon id="drag-and-drop-icon" class="mr-1" />
+        <GeneralDragAndDropIcon id="drag-and-drop-icon" class="mr-1" />
       </v-btn>
     </div>
   </div>
@@ -70,6 +69,8 @@ const routeTo = (routeName: string) => {
 
   #add-character-icon-button {
     stroke: var(--primary-text-color);
+    height: 79px;
+    width: 54px;
   }
 
   #drag-and-drop-icon {

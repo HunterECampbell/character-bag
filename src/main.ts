@@ -7,13 +7,11 @@ import router from '@/router/router';
 // import VueGapi from 'vue-gapi';
 import vuetify from '@/plugins/vuetify';
 import '@/axios';
-// import globalComponents from '@/global-components';
 import '@/styles/index.scss';
 
 const app = createApp(App);
 app
   .use(createPinia())
-  // .use(globalComponents)
   .use(i18n)
   .use(router)
   // .use(vue3GoogleLogin, { clientId: process.env.VUE_APP_GOOGLE_CLIENT_ID })

@@ -5,16 +5,13 @@ import draggable from 'vuedraggable';
 
 import type { SimpleCharacterData } from '@/global-types';
 
+import * as icons from '@/assets/svg-components';
+
+// This is actually used below in the HTML <component>
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+type iconsKey = keyof typeof icons;
+
 const charactersStore = useCharactersStore();
-const dragOptions = {
-  animation: 200,
-  touchStartThreshold: 5,
-  fallbackTolerance: 5,
-  chosenClass: 'chosen-drag-item',
-  scrollSensitivity: 150,
-  scrollSpeed: 50,
-  forceFallback: true,
-};
 
 const charactersList = computed({
   get() {
@@ -42,7 +39,8 @@ const openCharacter = (uuid: string) => {
     <draggable
       id="characters-area"
       v-model="charactersList"
-      v-bind="dragOptions"
+      :scroll-sensitivity="150"
+      :scroll-speed="50"
       class="d-flex"
       item-key="uuid"
       :disabled="!charactersStore.draggingGetter"
@@ -55,15 +53,15 @@ const openCharacter = (uuid: string) => {
           :title="`${$t('character_bag.buttons.titles.character_start')} ${element.name} ${$t(
             'character_bag.buttons.titles.character_end',
           )}`"
-          height="250px"
-          width="250px"
+          height="275px"
+          width="275px"
           @click="openCharacter(element.uuid)"
         >
           <h2 class="character-header">
             {{ element.name }}
           </h2>
           <p class="character-subheader">({{ element.race }} | {{ element.class }})</p>
-          <component :is="`Race${element.icon}`" />
+          <component :is="icons[`Race${element.icon}` as iconsKey]" class="race-icon" />
         </v-btn>
       </template>
     </draggable>
@@ -85,7 +83,7 @@ const openCharacter = (uuid: string) => {
     ::v-deep(.v-btn__content) {
       display: flex;
       flex-direction: column;
-      width: 250px;
+      width: 275px;
       padding: 8px;
       white-space: pre-wrap;
     }
@@ -103,10 +101,9 @@ const openCharacter = (uuid: string) => {
       color: $global-white;
     }
 
-    svg {
-      margin: 8px 0;
-      fill: white;
-      height: 80%;
+    .race-icon {
+      width: 175px;
+      fill: var(--primary-text-color);
     }
   }
   .dragging {

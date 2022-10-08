@@ -22,7 +22,7 @@ import { useGeneralStore } from '@/stores/general';
 import { useUserStore } from '@/stores/user';
 import { useRoute, useRouter } from 'vue-router';
 
-import BagLogoIcon from '@/assets/icons/BagIcons/BagLogoIcon.vue';
+import { BagLogoIcon } from '@/assets/svg-components';
 // import NavMenu from '@/components/general/NavMenu.vue';
 
 const generalStore = useGeneralStore();
@@ -160,6 +160,8 @@ const routeTo = (routeName: string) => {
     #header-bag-logo-icon {
       stroke: var(--primary-text-color);
       stroke-width: 2px;
+      height: 32px;
+      width: 32px;
     }
   }
 }

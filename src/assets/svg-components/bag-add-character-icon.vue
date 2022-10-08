@@ -5,7 +5,7 @@ export default {
 </script>
 
 <template>
-  <svg viewBox="0 0 54 79" xmlns="http://www.w3.org/2000/svg">
+  <svg viewBox="0 0 54 79" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path
       d="M52 59.2641C52 73.0712 40.8071 77.1886 27 77.1886C13.1929 77.1886 2 73.0712 2 59.2641C2 45.457 3.41509 35.915 27.2358 35.915C51.0566 35.915 52 45.457 52 59.2641Z"
       stroke-width="3"
