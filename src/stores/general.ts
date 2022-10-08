@@ -74,42 +74,37 @@ export const useGeneralStore = defineStore('general', {
   },
 
   actions: {
-    setBackgroundColor(
+    setThemeColor(
       args: { color: string; testing?: boolean; forceUpdate?: boolean } = {
         color: 'emerald',
-        testing: false,
         forceUpdate: false,
       },
     ) {
-      if (!args.testing) {
-        const pattern = trianglify({
-          cellSize: 125,
-          variance: 0.75,
-          xColors: ['white', '#999999'],
-          colorFunction: trianglify.colorFunctions.interpolateLinear(1),
-          strokeWidth: 5,
-          fill: false,
-          width:
-            document.documentElement.clientWidth > 0 ? document.documentElement.clientWidth : 1920,
-          height:
-            document.documentElement.clientHeight > 0
-              ? document.documentElement.clientHeight
-              : 1080,
-        });
+      const pattern = trianglify({
+        cellSize: 125,
+        variance: 0.75,
+        xColors: ['white', '#999999'],
+        colorFunction: trianglify.colorFunctions.interpolateLinear(1),
+        strokeWidth: 5,
+        fill: false,
+        width:
+          document.documentElement.clientWidth > 0 ? document.documentElement.clientWidth : 1920,
+        height:
+          document.documentElement.clientHeight > 0 ? document.documentElement.clientHeight : 1080,
+      });
 
-        // Replace old canvases
-        let oldCanvasChild = null;
-        document.body.childNodes.forEach((node) => {
-          if (node.nodeName === 'CANVAS') oldCanvasChild = node;
-        });
-        if (oldCanvasChild && args.forceUpdate) {
-          document.body.removeChild(oldCanvasChild);
-          document.body.appendChild(pattern.toCanvas());
-        }
-        if (oldCanvasChild === null) document.body.appendChild(pattern.toCanvas());
-
-        document.documentElement.className = args.color;
+      // Replace old canvases
+      let oldCanvasChild = null;
+      document.body.childNodes.forEach((node) => {
+        if (node.nodeName === 'CANVAS') oldCanvasChild = node;
+      });
+      if (oldCanvasChild && args.forceUpdate) {
+        document.body.removeChild(oldCanvasChild);
+        document.body.appendChild(pattern.toCanvas());
       }
+      if (oldCanvasChild === null) document.body.appendChild(pattern.toCanvas());
+
+      document.documentElement.className = args.color;
       this.currentColor = args.color ?? 'emerald';
     },
     setIsLoading(value: boolean) {

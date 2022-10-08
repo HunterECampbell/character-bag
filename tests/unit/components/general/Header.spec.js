@@ -119,7 +119,7 @@ describe('Header Component', () => {
 
     mutations = {
       setUserData: jest.fn(),
-      setBackgroundColor: jest.fn(),
+      setThemeColor: jest.fn(),
     };
 
     store = new Vuex.Store({

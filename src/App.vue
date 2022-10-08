@@ -1,5 +1,6 @@
 <script lang="ts" setup>
-import { onMounted } from 'vue';
+import { onMounted, watch } from 'vue';
+import { useTheme } from 'vuetify';
 import { useGeneralStore } from '@/stores/general';
 // import { useUserStore } from '@/stores/user';
 // import Alert from '@/components/general/Alert.vue';
@@ -7,12 +8,13 @@ import HeaderBar from '@/components/general/HeaderBar.vue';
 
 const generalStore = useGeneralStore();
 // const userStore = useUserStore();
+const vuetifyTheme = useTheme();
 
 onMounted(async () => {
   generalStore.setIsLoading(true);
 
   window.addEventListener('resize', updateBackground);
-  generalStore.setBackgroundColor();
+  generalStore.setThemeColor();
 
   // const user = await this.$gapi.getCurrentUser();
   // const [userInfo, authData] = await Promise.all([user.getBasicProfile(), user.getAuthResponse()]);
@@ -35,8 +37,15 @@ onMounted(async () => {
   generalStore.setIsLoading(false);
 });
 
+watch(
+  () => generalStore.currentColorGetter,
+  (currentColor) => {
+    vuetifyTheme.global.name.value = currentColor;
+  },
+);
+
 const updateBackground = () => {
-  generalStore.setBackgroundColor({ color: generalStore.currentColor, forceUpdate: true });
+  generalStore.setThemeColor({ color: generalStore.currentColor, forceUpdate: true });
 };
 </script>
 

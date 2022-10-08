@@ -1,412 +1,457 @@
+<script lang="ts" setup>
+import { useGeneralStore } from '@/stores/general';
+
+const generalStore = useGeneralStore();
+</script>
+
 <template>
-  <section class="color-picker-component">
-    <div class="color-div-area">
-      <p class="color-div-label one-line-label">
+  <section class="color-picker-component d-flex justify-center flex-wrap">
+    <!-- RED -->
+    <div class="color-div-area ma-6 d-flex align-center flex-column">
+      <p class="color-div-label text-center mb-1">
         {{ $t('settings.colors.jasper') }}
       </p>
-      <div
+      <v-btn
         id="jasper"
-        class="color-div"
-        tabindex="0"
-        @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'jasper' })"
-        @click="setBackgroundColor({ testing: $event.testing, color: 'jasper' })"
-      >
-        <div v-if="currentColor === 'jasper'" id="jasper-selected" class="selected" />
-      </div>
-    </div>
-    <div class="color-div-area">
-      <p class="color-div-label one-line-label">
-        {{ $t('settings.colors.ruby') }}
-      </p>
-      <div
-        id="ruby"
-        class="color-div"
-        tabindex="0"
-        @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'ruby' })"
-        @click="setBackgroundColor({ testing: $event.testing, color: 'ruby' })"
-      >
-        <div v-if="currentColor === 'ruby'" id="ruby-selected" class="selected" />
-      </div>
-    </div>
-
-    <div class="color-div-area">
-      <p class="color-div-label one-line-label">
-        {{ $t('settings.colors.amber') }}
-      </p>
-      <div
-        id="amber"
-        class="color-div"
-        tabindex="0"
-        @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'amber' })"
-        @click="setBackgroundColor({ testing: $event.testing, color: 'amber' })"
-      >
-        <div v-if="currentColor === 'amber'" id="amber-selected" class="selected" />
-      </div>
-    </div>
-    <div class="color-div-area">
-      <p class="color-div-label one-line-label">
-        {{ $t('settings.colors.carnelian') }}
-      </p>
-      <div
-        id="carnelian"
-        class="color-div"
-        tabindex="0"
-        @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'carnelian' })"
-        @click="setBackgroundColor({ testing: $event.testing, color: 'carnelian' })"
-      >
-        <div v-if="currentColor === 'carnelian'" id="carnelian-selected" class="selected" />
-      </div>
-    </div>
-    <div class="color-div-area">
-      <p class="color-div-label">
-        {{ $t('settings.colors.dissonant_diamond') }}
-      </p>
-      <div
-        id="dissonant-diamond"
-        class="color-div"
-        tabindex="0"
-        @keydown.enter="
-          setBackgroundColor({
-            testing: $event.testing,
-            color: 'dissonantDiamond',
-          })
-        "
-        @click="
-          setBackgroundColor({
-            testing: $event.testing,
-            color: 'dissonantDiamond',
-          })
-        "
+        class="color-div rounded-circle d-flex justify-center align-center"
+        height="100px"
+        width="100px"
+        @click="generalStore.setThemeColor({ color: 'jasper' })"
       >
         <div
-          v-if="currentColor === 'dissonantDiamond'"
+          v-if="generalStore.currentColorGetter === 'jasper'"
+          id="jasper-selected"
+          class="selected"
+        />
+      </v-btn>
+    </div>
+    <div class="color-div-area ma-6 d-flex align-center flex-column">
+      <p class="color-div-label text-center mb-1">
+        {{ $t('settings.colors.ruby') }}
+      </p>
+      <v-btn
+        id="ruby"
+        class="color-div rounded-circle d-flex justify-center align-center"
+        height="100px"
+        width="100px"
+        @click="generalStore.setThemeColor({ color: 'ruby' })"
+      >
+        <div
+          v-if="generalStore.currentColorGetter === 'ruby'"
+          id="ruby-selected"
+          class="selected"
+        />
+      </v-btn>
+    </div>
+
+    <!-- ORANGE -->
+    <div class="color-div-area ma-6 d-flex align-center flex-column">
+      <p class="color-div-label text-center mb-1">
+        {{ $t('settings.colors.amber') }}
+      </p>
+      <v-btn
+        id="amber"
+        class="color-div rounded-circle d-flex justify-center align-center"
+        height="100px"
+        width="100px"
+        @click="generalStore.setThemeColor({ color: 'amber' })"
+      >
+        <div
+          v-if="generalStore.currentColorGetter === 'amber'"
+          id="amber-selected"
+          class="selected"
+        />
+      </v-btn>
+    </div>
+    <div class="color-div-area ma-6 d-flex align-center flex-column">
+      <p class="color-div-label text-center mb-1">
+        {{ $t('settings.colors.carnelian') }}
+      </p>
+      <v-btn
+        id="carnelian"
+        class="color-div rounded-circle d-flex justify-center align-center"
+        height="100px"
+        width="100px"
+        @click="generalStore.setThemeColor({ color: 'carnelian' })"
+      >
+        <div
+          v-if="generalStore.currentColorGetter === 'carnelian'"
+          id="carnelian-selected"
+          class="selected"
+        />
+      </v-btn>
+    </div>
+    <div class="color-div-area ma-6 d-flex align-center flex-column">
+      <p class="color-div-label text-center mb-10 mt-n9">
+        {{ $t('settings.colors.dissonant_diamond') }}
+      </p>
+      <v-btn
+        id="dissonant-diamond"
+        class="color-div rounded-circle d-flex justify-center align-center"
+        height="100px"
+        width="100px"
+        @click="generalStore.setThemeColor({ color: 'dissonantDiamond' })"
+      >
+        <div
+          v-if="generalStore.currentColorGetter === 'dissonantDiamond'"
           id="dissonant-diamond-selected"
           class="selected"
         />
-      </div>
+      </v-btn>
     </div>
 
-    <div class="color-div-area">
-      <p class="color-div-label one-line-label">
+    <!-- YELLOW -->
+    <div class="color-div-area ma-6 d-flex align-center flex-column">
+      <p class="color-div-label text-center mb-1">
         {{ $t('settings.colors.agate') }}
       </p>
-      <div
+      <v-btn
         id="agate"
-        class="color-div"
-        tabindex="0"
-        @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'agate' })"
-        @click="setBackgroundColor({ testing: $event.testing, color: 'agate' })"
-      >
-        <div v-if="currentColor === 'agate'" id="agate-selected" class="selected" />
-      </div>
-    </div>
-    <div class="color-div-area">
-      <p class="color-div-label">
-        {{ $t('settings.colors.citrine_amethyst') }}
-      </p>
-      <div
-        id="citrine-amethyst"
-        class="color-div"
-        tabindex="0"
-        @keydown.enter="
-          setBackgroundColor({
-            testing: $event.testing,
-            color: 'citrineAmethyst',
-          })
-        "
-        @click="
-          setBackgroundColor({
-            testing: $event.testing,
-            color: 'citrineAmethyst',
-          })
-        "
+        class="color-div rounded-circle d-flex justify-center align-center"
+        height="100px"
+        width="100px"
+        @click="generalStore.setThemeColor({ color: 'agate' })"
       >
         <div
-          v-if="currentColor === 'citrineAmethyst'"
+          v-if="generalStore.currentColorGetter === 'agate'"
+          id="agate-selected"
+          class="selected"
+        />
+      </v-btn>
+    </div>
+    <div class="color-div-area ma-6 d-flex align-center flex-column">
+      <p class="color-div-label text-center mb-10 mt-n9">
+        {{ $t('settings.colors.citrine_amethyst') }}
+      </p>
+      <v-btn
+        id="citrine-amethyst"
+        class="color-div rounded-circle d-flex justify-center align-center"
+        height="100px"
+        width="100px"
+        @click="generalStore.setThemeColor({ color: 'citrineAmethyst' })"
+      >
+        <div
+          v-if="generalStore.currentColorGetter === 'citrineAmethyst'"
           id="citrine-amethyst-selected"
           class="selected"
         />
-      </div>
+      </v-btn>
     </div>
 
-    <div class="color-div-area">
-      <p class="color-div-label one-line-label">
+    <!-- GREEN -->
+    <div class="color-div-area ma-6 d-flex align-center flex-column">
+      <p class="color-div-label text-center mb-1">
         {{ $t('settings.colors.emerald') }}
       </p>
-      <div
+      <v-btn
         id="emerald"
-        class="color-div"
-        tabindex="0"
-        @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'emerald' })"
-        @click="setBackgroundColor({ testing: $event.testing, color: 'emerald' })"
+        class="color-div rounded-circle d-flex justify-center align-center"
+        height="100px"
+        width="100px"
+        @click="generalStore.setThemeColor({ color: 'emerald' })"
       >
-        <div v-if="currentColor === 'emerald'" id="emerald-selected" class="selected" />
-      </div>
+        <div
+          v-if="generalStore.currentColorGetter === 'emerald'"
+          id="emerald-selected"
+          class="selected"
+        />
+      </v-btn>
     </div>
-    <div class="color-div-area">
-      <p class="color-div-label one-line-label">
+    <div class="color-div-area ma-6 d-flex align-center flex-column">
+      <p class="color-div-label text-center mb-1">
         {{ $t('settings.colors.opal') }}
       </p>
-      <div
+      <v-btn
         id="opal"
-        class="color-div"
-        tabindex="0"
-        @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'opal' })"
-        @click="setBackgroundColor({ testing: $event.testing, color: 'opal' })"
+        class="color-div rounded-circle d-flex justify-center align-center"
+        height="100px"
+        width="100px"
+        @click="generalStore.setThemeColor({ color: 'opal' })"
       >
-        <div v-if="currentColor === 'opal'" id="opal-selected" class="selected" />
-      </div>
+        <div
+          v-if="generalStore.currentColorGetter === 'opal'"
+          id="opal-selected"
+          class="selected"
+        />
+      </v-btn>
     </div>
 
-    <div class="color-div-area">
-      <p class="color-div-label one-line-label">
+    <!-- BLUE -->
+    <div class="color-div-area ma-6 d-flex align-center flex-column">
+      <p class="color-div-label text-center mb-1">
         {{ $t('settings.colors.blue_topaz') }}
       </p>
-      <div
+      <v-btn
         id="blue-topaz"
-        class="color-div"
-        tabindex="0"
-        @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'blueTopaz' })"
-        @click="setBackgroundColor({ testing: $event.testing, color: 'blueTopaz' })"
+        class="color-div rounded-circle d-flex justify-center align-center"
+        height="100px"
+        width="100px"
+        @click="generalStore.setThemeColor({ color: 'blueTopaz' })"
       >
-        <div v-if="currentColor === 'blueTopaz'" id="blue-topaz-selected" class="selected" />
-      </div>
+        <div
+          v-if="generalStore.currentColorGetter === 'blueTopaz'"
+          id="blue-topaz-selected"
+          class="selected"
+        />
+      </v-btn>
     </div>
-    <div class="color-div-area">
-      <p class="color-div-label one-line-label">
+    <div class="color-div-area ma-6 d-flex align-center flex-column">
+      <p class="color-div-label text-center mb-1">
         {{ $t('settings.colors.lapis_lazuli') }}
       </p>
-      <div
+      <v-btn
         id="lapis-lazuli"
-        class="color-div"
-        tabindex="0"
-        @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'lapisLazuli' })"
-        @click="setBackgroundColor({ testing: $event.testing, color: 'lapisLazuli' })"
+        class="color-div rounded-circle d-flex justify-center align-center"
+        height="100px"
+        width="100px"
+        @click="generalStore.setThemeColor({ color: 'lapisLazuli' })"
       >
-        <div v-if="currentColor === 'lapisLazuli'" id="lapis-lazuli-selected" class="selected" />
-      </div>
+        <div
+          v-if="generalStore.currentColorGetter === 'lapisLazuli'"
+          id="lapis-lazuli-selected"
+          class="selected"
+        />
+      </v-btn>
     </div>
-    <div class="color-div-area">
-      <p class="color-div-label one-line-label">
+    <div class="color-div-area ma-6 d-flex align-center flex-column">
+      <p class="color-div-label text-center mb-1">
         {{ $t('settings.colors.sapphire') }}
       </p>
-      <div
+      <v-btn
         id="sapphire"
-        class="color-div"
-        tabindex="0"
-        @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'sapphire' })"
-        @click="setBackgroundColor({ testing: $event.testing, color: 'sapphire' })"
+        class="color-div rounded-circle d-flex justify-center align-center"
+        height="100px"
+        width="100px"
+        @click="generalStore.setThemeColor({ color: 'sapphire' })"
       >
-        <div v-if="currentColor === 'sapphire'" id="sapphire-selected" class="selected" />
-      </div>
+        <div
+          v-if="generalStore.currentColorGetter === 'sapphire'"
+          id="sapphire-selected"
+          class="selected"
+        />
+      </v-btn>
     </div>
 
-    <div class="color-div-area">
-      <p class="color-div-label one-line-label">
+    <!-- PURPLE -->
+    <div class="color-div-area ma-6 d-flex align-center flex-column">
+      <p class="color-div-label text-center mb-1">
         {{ $t('settings.colors.moonstone') }}
       </p>
-      <div
+      <v-btn
         id="moonstone"
-        class="color-div"
-        tabindex="0"
-        @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'moonstone' })"
-        @click="setBackgroundColor({ testing: $event.testing, color: 'moonstone' })"
+        class="color-div rounded-circle d-flex justify-center align-center"
+        height="100px"
+        width="100px"
+        @click="generalStore.setThemeColor({ color: 'moonstone' })"
       >
-        <div v-if="currentColor === 'moonstone'" id="moonstone-selected" class="selected" />
-      </div>
+        <div
+          v-if="generalStore.currentColorGetter === 'moonstone'"
+          id="moonstone-selected"
+          class="selected"
+        />
+      </v-btn>
     </div>
-    <div class="color-div-area">
-      <p class="color-div-label one-line-label">
+    <div class="color-div-area ma-6 d-flex align-center flex-column">
+      <p class="color-div-label text-center mb-1">
         {{ $t('settings.colors.amethyst') }}
       </p>
-      <div
+      <v-btn
         id="amethyst"
-        class="color-div"
-        tabindex="0"
-        @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'amethyst' })"
-        @click="setBackgroundColor({ testing: $event.testing, color: 'amethyst' })"
+        class="color-div rounded-circle d-flex justify-center align-center"
+        height="100px"
+        width="100px"
+        @click="generalStore.setThemeColor({ color: 'amethyst' })"
       >
-        <div v-if="currentColor === 'amethyst'" id="amethyst-selected" class="selected" />
-      </div>
+        <div
+          v-if="generalStore.currentColorGetter === 'amethyst'"
+          id="amethyst-selected"
+          class="selected"
+        />
+      </v-btn>
     </div>
-    <div class="color-div-area">
-      <p class="color-div-label one-line-label">
+    <div class="color-div-area ma-6 d-flex align-center flex-column">
+      <p class="color-div-label text-center mb-1">
         {{ $t('settings.colors.alexandrite') }}
       </p>
-      <div
+      <v-btn
         id="alexandrite"
-        class="color-div"
-        tabindex="0"
-        @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'alexandrite' })"
-        @click="setBackgroundColor({ testing: $event.testing, color: 'alexandrite' })"
+        class="color-div rounded-circle d-flex justify-center align-center"
+        height="100px"
+        width="100px"
+        @click="generalStore.setThemeColor({ color: 'alexandrite' })"
       >
-        <div v-if="currentColor === 'alexandrite'" id="alexandrite-selected" class="selected" />
-      </div>
+        <div
+          v-if="generalStore.currentColorGetter === 'alexandrite'"
+          id="alexandrite-selected"
+          class="selected"
+        />
+      </v-btn>
     </div>
 
-    <div class="color-div-area">
-      <p class="color-div-label">
+    <!-- PINK -->
+    <div class="color-div-area ma-6 d-flex align-center flex-column">
+      <p class="color-div-label text-center mb-10 mt-n9">
         {{ $t('settings.colors.rose_quartz') }}
       </p>
-      <div
+      <v-btn
         id="rose-quartz"
-        class="color-div"
-        tabindex="0"
-        @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'roseQuartz' })"
-        @click="setBackgroundColor({ testing: $event.testing, color: 'roseQuartz' })"
+        class="color-div rounded-circle d-flex justify-center align-center"
+        height="100px"
+        width="100px"
+        @click="generalStore.setThemeColor({ color: 'roseQuartz' })"
       >
-        <div v-if="currentColor === 'roseQuartz'" id="rose-quartz-selected" class="selected" />
-      </div>
+        <div
+          v-if="generalStore.currentColorGetter === 'roseQuartz'"
+          id="rose-quartz-selected"
+          class="selected"
+        />
+      </v-btn>
     </div>
-    <div class="color-div-area">
-      <p class="color-div-label one-line-label">
+    <div class="color-div-area ma-6 d-flex align-center flex-column">
+      <p class="color-div-label text-center mb-1">
         {{ $t('settings.colors.tourmaline') }}
       </p>
-      <div
+      <v-btn
         id="tourmaline"
-        class="color-div"
-        tabindex="0"
-        @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'tourmaline' })"
-        @click="setBackgroundColor({ testing: $event.testing, color: 'tourmaline' })"
+        class="color-div rounded-circle d-flex justify-center align-center"
+        height="100px"
+        width="100px"
+        @click="generalStore.setThemeColor({ color: 'tourmaline' })"
       >
-        <div v-if="currentColor === 'tourmaline'" id="tourmaline-selected" class="selected" />
-      </div>
+        <div
+          v-if="generalStore.currentColorGetter === 'tourmaline'"
+          id="tourmaline-selected"
+          class="selected"
+        />
+      </v-btn>
     </div>
 
-    <div class="color-div-area">
-      <p class="color-div-label one-line-label">
+    <!-- BROWN -->
+    <div class="color-div-area ma-6 d-flex align-center flex-column">
+      <p class="color-div-label text-center mb-1">
         {{ $t('settings.colors.tigers_eye') }}
       </p>
-      <div
+      <v-btn
         id="tigers-eye"
-        class="color-div"
-        tabindex="0"
-        @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'tigersEye' })"
-        @click="setBackgroundColor({ testing: $event.testing, color: 'tigersEye' })"
+        class="color-div rounded-circle d-flex justify-center align-center"
+        height="100px"
+        width="100px"
+        @click="generalStore.setThemeColor({ color: 'tigersEye' })"
       >
-        <div v-if="currentColor === 'tigersEye'" id="tigers-eye-selected" class="selected" />
-      </div>
+        <div
+          v-if="generalStore.currentColorGetter === 'tigersEye'"
+          id="tigers-eye-selected"
+          class="selected"
+        />
+      </v-btn>
     </div>
-    <div class="color-div-area">
-      <p class="color-div-label one-line-label">
+    <div class="color-div-area ma-6 d-flex align-center flex-column">
+      <p class="color-div-label text-center mb-1">
         {{ $t('settings.colors.bronzite') }}
       </p>
-      <div
+      <v-btn
         id="bronzite"
-        class="color-div"
-        tabindex="0"
-        @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'bronzite' })"
-        @click="setBackgroundColor({ testing: $event.testing, color: 'bronzite' })"
+        class="color-div rounded-circle d-flex justify-center align-center"
+        height="100px"
+        width="100px"
+        @click="generalStore.setThemeColor({ color: 'bronzite' })"
       >
-        <div v-if="currentColor === 'bronzite'" id="bronzite-selected" class="selected" />
-      </div>
+        <div
+          v-if="generalStore.currentColorGetter === 'bronzite'"
+          id="bronzite-selected"
+          class="selected"
+        />
+      </v-btn>
     </div>
 
-    <div class="color-div-area">
-      <p class="color-div-label one-line-label">
+    <!-- GREY -->
+    <div class="color-div-area ma-6 d-flex align-center flex-column">
+      <p class="color-div-label text-center mb-1">
         {{ $t('settings.colors.cacholong') }}
       </p>
-      <div
+      <v-btn
         id="cacholong"
-        class="color-div"
-        tabindex="0"
-        @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'cacholong' })"
-        @click="setBackgroundColor({ testing: $event.testing, color: 'cacholong' })"
+        class="color-div rounded-circle d-flex justify-center align-center"
+        height="100px"
+        width="100px"
+        @click="generalStore.setThemeColor({ color: 'cacholong' })"
       >
-        <div v-if="currentColor === 'cacholong'" id="cacholong-selected" class="selected" />
-      </div>
+        <div
+          v-if="generalStore.currentColorGetter === 'cacholong'"
+          id="cacholong-selected"
+          class="selected"
+        />
+      </v-btn>
     </div>
-    <div class="color-div-area">
-      <p class="color-div-label one-line-label">
+    <div class="color-div-area ma-6 d-flex align-center flex-column">
+      <p class="color-div-label text-center mb-1">
         {{ $t('settings.colors.cabochon') }}
       </p>
-      <div
+      <v-btn
         id="cabochon"
-        class="color-div"
-        tabindex="0"
-        @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'cabochon' })"
-        @click="setBackgroundColor({ testing: $event.testing, color: 'cabochon' })"
+        class="color-div rounded-circle d-flex justify-center align-center"
+        height="100px"
+        width="100px"
+        @click="generalStore.setThemeColor({ color: 'cabochon' })"
       >
-        <div v-if="currentColor === 'cabochon'" id="cabochon-selected" class="selected" />
-      </div>
+        <div
+          v-if="generalStore.currentColorGetter === 'cabochon'"
+          id="cabochon-selected"
+          class="selected"
+        />
+      </v-btn>
     </div>
 
-    <div class="color-div-area">
-      <p class="color-div-label one-line-label">
+    <!-- BLACK -->
+    <div class="color-div-area ma-6 d-flex align-center flex-column">
+      <p class="color-div-label text-center mb-1">
         {{ $t('settings.colors.onyx') }}
       </p>
-      <div
+      <v-btn
         id="onyx"
-        class="color-div"
-        tabindex="0"
-        @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'onyx' })"
-        @click="setBackgroundColor({ testing: $event.testing, color: 'onyx' })"
+        class="color-div rounded-circle d-flex justify-center align-center"
+        height="100px"
+        width="100px"
+        @click="generalStore.setThemeColor({ color: 'onyx' })"
       >
-        <div v-if="currentColor === 'onyx'" id="onyx-selected" class="selected" />
-      </div>
+        <div
+          v-if="generalStore.currentColorGetter === 'onyx'"
+          id="onyx-selected"
+          class="selected"
+        />
+      </v-btn>
     </div>
-    <div class="color-div-area">
-      <p class="color-div-label one-line-label">
+    <div class="color-div-area ma-6 d-flex align-center flex-column">
+      <p class="color-div-label text-center mb-1">
         {{ $t('settings.colors.obsidian') }}
       </p>
-      <div
+      <v-btn
         id="obsidian"
-        class="color-div"
-        tabindex="0"
-        @keydown.enter="setBackgroundColor({ testing: $event.testing, color: 'obsidian' })"
-        @click="setBackgroundColor({ testing: $event.testing, color: 'obsidian' })"
+        class="color-div rounded-circle d-flex justify-center align-center"
+        height="100px"
+        width="100px"
+        @click="generalStore.setThemeColor({ color: 'obsidian' })"
       >
-        <div v-if="currentColor === 'obsidian'" id="obsidian-selected" class="selected" />
-      </div>
+        <div
+          v-if="generalStore.currentColorGetter === 'obsidian'"
+          id="obsidian-selected"
+          class="selected"
+        />
+      </v-btn>
     </div>
   </section>
 </template>
 
-<script>
-import { mapGetters, mapMutations, mapState } from 'vuex';
-
-export default {
-  name: 'ColorPicker',
-  computed: {
-    ...mapGetters('general', ['currentColor']),
-    ...mapState('general', ['colorArrays']),
-  },
-  methods: {
-    ...mapMutations('general', ['setBackgroundColor']),
-  },
-};
-</script>
-
 <style lang="scss" scoped>
 .color-picker-component {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-
   .color-div-area {
     width: 150px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin: 24px;
 
     .color-div {
-      height: 100px;
-      width: 100px;
-      border-radius: 50%;
-      cursor: pointer;
-      transition-duration: 0.3s;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-
-      &:hover {
-        box-shadow: 2px 3px 5px 0 rgba(0, 0, 0, 0.3);
-      }
-
+      $selected-size: 50px;
       .selected {
-        height: 50px;
-        width: 50px;
+        height: $selected-size;
+        width: $selected-size;
         border-radius: 50%;
         background: white;
         opacity: 0.6;
@@ -414,16 +459,9 @@ export default {
     }
 
     .color-div-label {
-      text-align: center;
-      margin-bottom: 32px;
-      margin-top: 0px;
       height: 38px;
       font-size: 28px;
-      color: $global-dark;
-    }
-    .one-line-label {
-      margin-bottom: 0px;
-      margin-top: 32px;
+      line-height: 1.25;
     }
   }
 

@@ -9,7 +9,7 @@ export default {
   },
   methods: {
     ...mapMutations('users', ['setUserData']),
-    ...mapMutations('general', ['setBackgroundColor', 'showAlertError']),
+    ...mapMutations('general', ['setThemeColor', 'showAlertError']),
   },
 };
 </script> -->
@@ -43,7 +43,7 @@ const currentPageTitle = computed(() => {
   if (route.name === 'InventoryView') pageTitle = t('page_titles.inventory');
   if (route.name === 'JournalView') pageTitle = t('page_titles.journal');
   if (route.name === 'NotesView') pageTitle = t('page_titles.notes');
-  if (route.name === 'Settings') pageTitle = t('page_titles.settings');
+  if (route.name === 'SettingsView') pageTitle = t('page_titles.settings');
   if (route.name === 'SpellLibrary') pageTitle = t('page_titles.spell_library');
   if (route.name === 'SpellsView') pageTitle = t('page_titles.spells');
   if (route.name === 'StatsView') pageTitle = t('page_titles.stats');
@@ -63,7 +63,7 @@ const currentPageTitle = computed(() => {
 
 //   if (localStorage.getItem('isSignedIn') === 'false') {
 //     userStore.setUserData({});
-//     generalStore.setBackgroundColor();
+//     generalStore.setThemeColor();
 
 //     routeTo('Login');
 //   } else generalStore.showAlertError(t('header.logout_error'));
@@ -93,7 +93,7 @@ const routeTo = (routeName: string) => {
           id="back-button"
           :title="$t('header.buttons.titles.close')"
           icon
-          @click="routeTo('CharacterBag')"
+          @click="routeTo('CharacterBagView')"
         >
           <v-icon :icon="mdiClose" color="primary-text-color" />
         </v-btn>
@@ -110,7 +110,7 @@ const routeTo = (routeName: string) => {
           id="header-logo-button"
           :title="$t('header.buttons.titles.logo')"
           icon
-          @click="routeTo('CharacterBag')"
+          @click="routeTo('CharacterBagView')"
         >
           <BagLogoIcon id="header-bag-logo-icon" />
         </v-btn>

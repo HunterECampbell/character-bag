@@ -10,7 +10,7 @@ import FeaturesAndTraitsView from '../views/FeaturesAndTraitsView.vue';
 import InventoryView from '../views/InventoryView.vue';
 import JournalView from '../views/JournalView.vue';
 import NotesView from '../views/NotesView.vue';
-// import Settings from "../views/Settings.vue";
+import SettingsView from '../views/SettingsView.vue';
 // import SpellLibrary from "../views/SpellLibrary.vue";
 import SpellsView from '../views/SpellsView.vue';
 import StatsView from '../views/StatsView.vue';
@@ -65,11 +65,11 @@ const router = createRouter({
       name: 'NotesView',
       component: NotesView,
     },
-    // {
-    //   path: "/Settings",
-    //   name: "Settings",
-    //   component: Settings,
-    // },
+    {
+      path: '/Settings',
+      name: 'SettingsView',
+      component: SettingsView,
+    },
     // {
     //   path: "/SpellLibrary",
     //   name: "SpellLibrary",

@@ -92,7 +92,7 @@ describe('Color Picker Page', () => {
   });
 
   it('Snapshot - Color Picker - Default Selection', async () => {
-    general.mutations.setBackgroundColor(state, {
+    general.mutations.setThemeColor(state, {
       color: undefined,
       testing: true,
     });
@@ -104,7 +104,7 @@ describe('Color Picker Page', () => {
   });
 
   it('Snapshot - Color Picker - Jasper Selection', async () => {
-    general.mutations.setBackgroundColor(state, {
+    general.mutations.setThemeColor(state, {
       color: 'jasper',
       testing: true,
     });
@@ -116,7 +116,7 @@ describe('Color Picker Page', () => {
   });
 
   it('Snapshot - Color Picker - Ruby Selection', async () => {
-    general.mutations.setBackgroundColor(state, {
+    general.mutations.setThemeColor(state, {
       color: 'ruby',
       testing: true,
     });
@@ -128,7 +128,7 @@ describe('Color Picker Page', () => {
   });
 
   it('Snapshot - Color Picker - Amber Selection', async () => {
-    general.mutations.setBackgroundColor(state, {
+    general.mutations.setThemeColor(state, {
       color: 'amber',
       testing: true,
     });
@@ -140,7 +140,7 @@ describe('Color Picker Page', () => {
   });
 
   it('Snapshot - Color Picker - Carnelian Selection', async () => {
-    general.mutations.setBackgroundColor(state, {
+    general.mutations.setThemeColor(state, {
       color: 'carnelian',
       testing: true,
     });
@@ -152,7 +152,7 @@ describe('Color Picker Page', () => {
   });
 
   it('Snapshot - Color Picker - Dissonant Diamond Selection', async () => {
-    general.mutations.setBackgroundColor(state, {
+    general.mutations.setThemeColor(state, {
       color: 'dissonantDiamond',
       testing: true,
     });
@@ -164,7 +164,7 @@ describe('Color Picker Page', () => {
   });
 
   it('Snapshot - Color Picker - Agate Selection', async () => {
-    general.mutations.setBackgroundColor(state, {
+    general.mutations.setThemeColor(state, {
       color: 'agate',
       testing: true,
     });
@@ -176,7 +176,7 @@ describe('Color Picker Page', () => {
   });
 
   it('Snapshot - Color Picker - Citrine Amethyst Selection', async () => {
-    general.mutations.setBackgroundColor(state, {
+    general.mutations.setThemeColor(state, {
       color: 'citrineAmethyst',
       testing: true,
     });
@@ -188,7 +188,7 @@ describe('Color Picker Page', () => {
   });
 
   it('Snapshot - Color Picker - Emerald Selection', async () => {
-    general.mutations.setBackgroundColor(state, {
+    general.mutations.setThemeColor(state, {
       color: 'emerald',
       testing: true,
     });
@@ -200,7 +200,7 @@ describe('Color Picker Page', () => {
   });
 
   it('Snapshot - Color Picker - Opal Selection', async () => {
-    general.mutations.setBackgroundColor(state, {
+    general.mutations.setThemeColor(state, {
       color: 'opal',
       testing: true,
     });
@@ -212,7 +212,7 @@ describe('Color Picker Page', () => {
   });
 
   it('Snapshot - Color Picker - Blue Topaz Selection', async () => {
-    general.mutations.setBackgroundColor(state, {
+    general.mutations.setThemeColor(state, {
       color: 'blueTopaz',
       testing: true,
     });
@@ -224,7 +224,7 @@ describe('Color Picker Page', () => {
   });
 
   it('Snapshot - Color Picker - Lapis Lazuli Selection', async () => {
-    general.mutations.setBackgroundColor(state, {
+    general.mutations.setThemeColor(state, {
       color: 'lapisLazuli',
       testing: true,
     });
@@ -236,7 +236,7 @@ describe('Color Picker Page', () => {
   });
 
   it('Snapshot - Color Picker - Sapphire Selection', async () => {
-    general.mutations.setBackgroundColor(state, {
+    general.mutations.setThemeColor(state, {
       color: 'sapphire',
       testing: true,
     });
@@ -248,7 +248,7 @@ describe('Color Picker Page', () => {
   });
 
   it('Snapshot - Color Picker - Moonstone Selection', async () => {
-    general.mutations.setBackgroundColor(state, {
+    general.mutations.setThemeColor(state, {
       color: 'moonstone',
       testing: true,
     });
@@ -260,7 +260,7 @@ describe('Color Picker Page', () => {
   });
 
   it('Snapshot - Color Picker - Amethyst Selection', async () => {
-    general.mutations.setBackgroundColor(state, {
+    general.mutations.setThemeColor(state, {
       color: 'amethyst',
       testing: true,
     });
@@ -272,7 +272,7 @@ describe('Color Picker Page', () => {
   });
 
   it('Snapshot - Color Picker - Alexandrite Selection', async () => {
-    general.mutations.setBackgroundColor(state, {
+    general.mutations.setThemeColor(state, {
       color: 'alexandrite',
       testing: true,
     });
@@ -284,7 +284,7 @@ describe('Color Picker Page', () => {
   });
 
   it('Snapshot - Color Picker - Rose Quartz Selection', async () => {
-    general.mutations.setBackgroundColor(state, {
+    general.mutations.setThemeColor(state, {
       color: 'roseQuartz',
       testing: true,
     });
@@ -296,7 +296,7 @@ describe('Color Picker Page', () => {
   });
 
   it('Snapshot - Color Picker - Tourmaline Selection', async () => {
-    general.mutations.setBackgroundColor(state, {
+    general.mutations.setThemeColor(state, {
       color: 'tourmaline',
       testing: true,
     });
@@ -308,7 +308,7 @@ describe('Color Picker Page', () => {
   });
 
   it("Snapshot - Color Picker - Tiger's Eye Selection", async () => {
-    general.mutations.setBackgroundColor(state, {
+    general.mutations.setThemeColor(state, {
       color: 'tigersEye',
       testing: true,
     });
@@ -320,7 +320,7 @@ describe('Color Picker Page', () => {
   });
 
   it('Snapshot - Color Picker - Bronzite Selection', async () => {
-    general.mutations.setBackgroundColor(state, {
+    general.mutations.setThemeColor(state, {
       color: 'bronzite',
       testing: true,
     });
@@ -332,7 +332,7 @@ describe('Color Picker Page', () => {
   });
 
   it('Snapshot - Color Picker - Cacholong Selection', async () => {
-    general.mutations.setBackgroundColor(state, {
+    general.mutations.setThemeColor(state, {
       color: 'cacholong',
       testing: true,
     });
@@ -344,7 +344,7 @@ describe('Color Picker Page', () => {
   });
 
   it('Snapshot - Color Picker - Cabochon Selection', async () => {
-    general.mutations.setBackgroundColor(state, {
+    general.mutations.setThemeColor(state, {
       color: 'cabochon',
       testing: true,
     });
@@ -356,7 +356,7 @@ describe('Color Picker Page', () => {
   });
 
   it('Snapshot - Color Picker - Onyx Selection', async () => {
-    general.mutations.setBackgroundColor(state, {
+    general.mutations.setThemeColor(state, {
       color: 'onyx',
       testing: true,
     });
@@ -368,7 +368,7 @@ describe('Color Picker Page', () => {
   });
 
   it('Snapshot - Color Picker - Obsidian Selection', async () => {
-    general.mutations.setBackgroundColor(state, {
+    general.mutations.setThemeColor(state, {
       color: 'obsidian',
       testing: true,
     });
