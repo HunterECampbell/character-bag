@@ -1,309 +1,314 @@
-<template>
-  <div class="modal">
-    <section id="nav-menu-component" v-on-clickaway="closeMenu" class="card">
-      <div id="nav-header-area">
-        <h1 id="navigation-header" class="card-header">
-          {{ $t('header.nav_accessibility.character_apps') }}
-        </h1>
+<script lang="ts" setup>
+import { useRoute, useRouter } from 'vue-router';
+import { mdiClose, mdiCogOutline } from '@mdi/js';
+import {
+  BagLogoIcon,
+  NavMenuArmorIcon,
+  NavMenuDefeatedCreaturesIcon,
+  NavMenuFeaturesAndTraitsIcon,
+  NavMenuInventoryIcon,
+  NavMenuJournalIcon,
+  NavMenuNotesIcon,
+  NavMenuSpellLibraryIcon,
+  NavMenuSpellsIcon,
+  NavMenuStatsIcon,
+  NavMenuTreasureIcon,
+  NavMenuWeaponsIcon,
+} from '@/assets/svg-components';
 
-        <button
-          class="close-modal-button icon-button"
-          :title="$t('header.nav_accessibility.close')"
-          @click="closeMenu"
-        >
-          <mdicon name="close" />
-        </button>
-      </div>
+const emit = defineEmits(['close-menu']);
+const navBtnSize = '225px';
+const route = useRoute();
+const router = useRouter();
 
-      <div id="nav-buttons-area">
-        <nav
-          id="character-bag-button"
-          class="nav-button card"
-          :class="{ active: $route.name === 'CharacterBagView' }"
-          tabindex="0"
-          :title="$t('header.nav_accessibility.character_bag')"
-          @click="routeTo('CharacterBagView')"
-        >
-          <BagLogoIcon class="nav-icon" />
-          <p class="icon-title">
-            {{ $t('page_titles.character_bag') }}
-          </p>
-        </nav>
-
-        <nav
-          id="stats-button"
-          class="nav-button card"
-          :class="{ active: $route.name === 'StatsView' }"
-          tabindex="0"
-          :title="$t('header.nav_accessibility.stats')"
-          @click="routeTo('StatsView')"
-        >
-          <StatsIcon class="nav-icon" />
-          <p class="icon-title">
-            {{ $t('page_titles.stats') }}
-          </p>
-        </nav>
-
-        <nav
-          id="features-and-traits-button"
-          class="nav-button card"
-          :class="{ active: $route.name === 'FeaturesAndTraitsView' }"
-          tabindex="0"
-          :title="$t('header.nav_accessibility.features_and_traits')"
-          @click="routeTo('FeaturesAndTraitsView')"
-        >
-          <FeaturesAndTraitsIcon class="nav-icon" />
-          <p class="icon-title">
-            {{ $t('page_titles.features_and_traits') }}
-          </p>
-        </nav>
-
-        <nav
-          id="treasure-button"
-          class="nav-button card"
-          :class="{ active: $route.name === 'TreasureView' }"
-          tabindex="0"
-          :title="$t('header.nav_accessibility.treasure')"
-          @click="routeTo('TreasureView')"
-        >
-          <TreasureIcon class="nav-icon" />
-          <p class="icon-title">
-            {{ $t('page_titles.treasure') }}
-          </p>
-        </nav>
-
-        <nav
-          id="inventory-button"
-          class="nav-button card"
-          :class="{ active: $route.name === 'InventoryView' }"
-          tabindex="0"
-          :title="$t('header.nav_accessibility.inventory')"
-          @click="routeTo('InventoryView')"
-        >
-          <InventoryIcon class="nav-icon" />
-          <p class="icon-title">
-            {{ $t('page_titles.inventory') }}
-          </p>
-        </nav>
-
-        <nav
-          id="weapons-button"
-          class="nav-button card"
-          :class="{ active: $route.name === 'WeaponsView' }"
-          tabindex="0"
-          :title="$t('header.nav_accessibility.weapons')"
-          @click="routeTo('WeaponsView')"
-        >
-          <WeaponsIcon class="nav-icon" />
-          <p class="icon-title">
-            {{ $t('page_titles.weapons') }}
-          </p>
-        </nav>
-
-        <nav
-          id="armor-button"
-          class="nav-button card"
-          :class="{ active: $route.name === 'ArmorView' }"
-          tabindex="0"
-          :title="$t('header.nav_accessibility.armor')"
-          @click="routeTo('ArmorView')"
-        >
-          <ArmorIcon class="nav-icon" />
-          <p class="icon-title">
-            {{ $t('page_titles.armor') }}
-          </p>
-        </nav>
-
-        <nav
-          id="spells-button"
-          class="nav-button card"
-          :class="{ active: $route.name === 'SpellsView' }"
-          tabindex="0"
-          :title="$t('header.nav_accessibility.spells')"
-          @click="routeTo('SpellsView')"
-        >
-          <SpellsIcon class="nav-icon" />
-          <p class="icon-title">
-            {{ $t('page_titles.spells') }}
-          </p>
-        </nav>
-
-        <nav
-          id="spell-library-button"
-          class="nav-button card"
-          :class="{ active: $route.name === 'SpellLibrary' }"
-          tabindex="0"
-          :title="$t('header.nav_accessibility.spell_library')"
-          @click="routeTo('SpellLibrary')"
-        >
-          <SpellLibraryIcon class="nav-icon" />
-          <p class="icon-title">
-            {{ $t('page_titles.spell_library') }}
-          </p>
-        </nav>
-
-        <nav
-          id="defeated-creatures-button"
-          class="nav-button card"
-          :class="{ active: $route.name === 'DefeatedCreaturesView' }"
-          tabindex="0"
-          :title="$t('header.nav_accessibility.defeated_creatures')"
-          @click="routeTo('DefeatedCreaturesView')"
-        >
-          <DefeatedCreaturesIcon class="nav-icon" />
-          <p class="icon-title">
-            {{ $t('page_titles.defeated_creatures') }}
-          </p>
-        </nav>
-
-        <nav
-          id="notes-button"
-          class="nav-button card"
-          :class="{ active: $route.name === 'NotesView' }"
-          tabindex="0"
-          :title="$t('header.nav_accessibility.notes')"
-          @click="routeTo('NotesView')"
-        >
-          <NotesIcon class="nav-icon" />
-          <p class="icon-title">
-            {{ $t('page_titles.notes') }}
-          </p>
-        </nav>
-
-        <nav
-          id="journal-button"
-          class="nav-button card"
-          :class="{ active: $route.name === 'JournalView' }"
-          tabindex="0"
-          :title="$t('header.nav_accessibility.journal')"
-          @click="routeTo('JournalView')"
-        >
-          <JournalIcon class="nav-icon" />
-          <p class="icon-title">
-            {{ $t('page_titles.journal') }}
-          </p>
-        </nav>
-
-        <nav
-          id="settings-button"
-          class="nav-button card"
-          :class="{ active: $route.name === 'Settings' }"
-          tabindex="0"
-          :title="$t('header.nav_accessibility.settings')"
-          @click="routeTo('Settings')"
-        >
-          <mdicon name="cog-outline" class="nav-icon" />
-          <p class="icon-title">
-            {{ $t('page_titles.settings') }}
-          </p>
-        </nav>
-      </div>
-    </section>
-  </div>
-</template>
-
-<script>
-import { mixin as clickaway } from 'vue-clickaway';
-
-export default {
-  name: 'NavMenu',
-  mixins: [clickaway],
-  methods: {
-    closeMenu() {
-      this.$emit('closeMenu');
-    },
-    routeTo(routeName) {
-      this.closeMenu();
-      if (this.$route.name !== routeName) this.$router.push({ name: routeName });
-      else window.location.reload();
-    },
-  },
+const closeMenu = () => {
+  emit('close-menu');
+};
+const routeTo = (routeName: string) => {
+  closeMenu();
+  if (route.name !== routeName) router.push({ name: routeName });
+  else closeMenu();
 };
 </script>
 
+<template>
+  <!-- <section id="nav-menu-component" v-on-clickaway="closeMenu" class="card"> -->
+  <v-card id="nav-menu-component" color="global-white">
+    <div id="nav-header-area" class="px-6 py-4 d-flex justify-center">
+      <v-card-title id="navigation-header" class="px-0">
+        {{ $t('header.nav_accessibility.character_apps') }}
+      </v-card-title>
+
+      <v-spacer />
+
+      <v-btn
+        class="close-modal-button elevation-0"
+        :title="$t('header.nav_accessibility.close')"
+        color="primary"
+        icon
+        @click="closeMenu"
+      >
+        <v-icon :icon="mdiClose" />
+      </v-btn>
+    </div>
+
+    <div
+      id="nav-buttons-area"
+      class="pb-6 overflow-auto d-flex justify-center align-center flex-wrap"
+    >
+      <v-btn
+        id="character-bag-button"
+        class="nav-button"
+        :class="{ active: $route.name === 'CharacterBagView' }"
+        :title="$t('header.nav_accessibility.character_bag')"
+        :height="navBtnSize"
+        :width="navBtnSize"
+        color="primary"
+        @click="routeTo('CharacterBagView')"
+      >
+        <BagLogoIcon class="nav-icon" />
+        <p class="icon-title">
+          {{ $t('page_titles.character_bag') }}
+        </p>
+      </v-btn>
+
+      <v-btn
+        id="stats-button"
+        class="nav-button"
+        :class="{ active: $route.name === 'StatsView' }"
+        :title="$t('header.nav_accessibility.stats')"
+        :height="navBtnSize"
+        :width="navBtnSize"
+        color="primary"
+        @click="routeTo('StatsView')"
+      >
+        <NavMenuStatsIcon class="nav-icon" />
+        <p class="icon-title">
+          {{ $t('page_titles.stats') }}
+        </p>
+      </v-btn>
+
+      <v-btn
+        id="features-and-traits-button"
+        class="nav-button"
+        :class="{ active: $route.name === 'FeaturesAndTraitsView' }"
+        :title="$t('header.nav_accessibility.features_and_traits')"
+        :height="navBtnSize"
+        :width="navBtnSize"
+        color="primary"
+        @click="routeTo('FeaturesAndTraitsView')"
+      >
+        <NavMenuFeaturesAndTraitsIcon class="nav-icon" />
+        <p class="icon-title">
+          {{ $t('page_titles.features_and_traits') }}
+        </p>
+      </v-btn>
+
+      <v-btn
+        id="treasure-button"
+        class="nav-button"
+        :class="{ active: $route.name === 'TreasureView' }"
+        :title="$t('header.nav_accessibility.treasure')"
+        :height="navBtnSize"
+        :width="navBtnSize"
+        color="primary"
+        @click="routeTo('TreasureView')"
+      >
+        <NavMenuTreasureIcon class="nav-icon" />
+        <p class="icon-title">
+          {{ $t('page_titles.treasure') }}
+        </p>
+      </v-btn>
+
+      <v-btn
+        id="inventory-button"
+        class="nav-button"
+        :class="{ active: $route.name === 'InventoryView' }"
+        :title="$t('header.nav_accessibility.inventory')"
+        :height="navBtnSize"
+        :width="navBtnSize"
+        color="primary"
+        @click="routeTo('InventoryView')"
+      >
+        <NavMenuInventoryIcon class="nav-icon" />
+        <p class="icon-title">
+          {{ $t('page_titles.inventory') }}
+        </p>
+      </v-btn>
+
+      <v-btn
+        id="weapons-button"
+        class="nav-button"
+        :class="{ active: $route.name === 'WeaponsView' }"
+        :title="$t('header.nav_accessibility.weapons')"
+        :height="navBtnSize"
+        :width="navBtnSize"
+        color="primary"
+        @click="routeTo('WeaponsView')"
+      >
+        <NavMenuWeaponsIcon class="nav-icon" />
+        <p class="icon-title">
+          {{ $t('page_titles.weapons') }}
+        </p>
+      </v-btn>
+
+      <v-btn
+        id="armor-button"
+        class="nav-button"
+        :class="{ active: $route.name === 'ArmorView' }"
+        :title="$t('header.nav_accessibility.armor')"
+        :height="navBtnSize"
+        :width="navBtnSize"
+        color="primary"
+        @click="routeTo('ArmorView')"
+      >
+        <NavMenuArmorIcon class="nav-icon" />
+        <p class="icon-title">
+          {{ $t('page_titles.armor') }}
+        </p>
+      </v-btn>
+
+      <v-btn
+        id="spells-button"
+        class="nav-button"
+        :class="{ active: $route.name === 'SpellsView' }"
+        :title="$t('header.nav_accessibility.spells')"
+        :height="navBtnSize"
+        :width="navBtnSize"
+        color="primary"
+        @click="routeTo('SpellsView')"
+      >
+        <NavMenuSpellsIcon class="nav-icon" />
+        <p class="icon-title">
+          {{ $t('page_titles.spells') }}
+        </p>
+      </v-btn>
+
+      <v-btn
+        id="spell-library-button"
+        class="nav-button"
+        :class="{ active: $route.name === 'SpellLibrary' }"
+        :title="$t('header.nav_accessibility.spell_library')"
+        :height="navBtnSize"
+        :width="navBtnSize"
+        color="primary"
+        @click="routeTo('SpellLibrary')"
+      >
+        <NavMenuSpellLibraryIcon class="nav-icon" />
+        <p class="icon-title">
+          {{ $t('page_titles.spell_library') }}
+        </p>
+      </v-btn>
+
+      <v-btn
+        id="defeated-creatures-button"
+        class="nav-button"
+        :class="{ active: $route.name === 'DefeatedCreaturesView' }"
+        :title="$t('header.nav_accessibility.defeated_creatures')"
+        :height="navBtnSize"
+        :width="navBtnSize"
+        color="primary"
+        @click="routeTo('DefeatedCreaturesView')"
+      >
+        <NavMenuDefeatedCreaturesIcon class="nav-icon" />
+        <p class="icon-title">
+          {{ $t('page_titles.defeated_creatures') }}
+        </p>
+      </v-btn>
+
+      <v-btn
+        id="notes-button"
+        class="nav-button"
+        :class="{ active: $route.name === 'NotesView' }"
+        :title="$t('header.nav_accessibility.notes')"
+        :height="navBtnSize"
+        :width="navBtnSize"
+        color="primary"
+        @click="routeTo('NotesView')"
+      >
+        <NavMenuNotesIcon class="nav-icon" />
+        <p class="icon-title">
+          {{ $t('page_titles.notes') }}
+        </p>
+      </v-btn>
+
+      <v-btn
+        id="journal-button"
+        class="nav-button"
+        :class="{ active: $route.name === 'JournalView' }"
+        :title="$t('header.nav_accessibility.journal')"
+        :height="navBtnSize"
+        :width="navBtnSize"
+        color="primary"
+        @click="routeTo('JournalView')"
+      >
+        <NavMenuJournalIcon class="nav-icon" />
+        <p class="icon-title">
+          {{ $t('page_titles.journal') }}
+        </p>
+      </v-btn>
+
+      <v-btn
+        id="settings-button"
+        class="nav-button"
+        :class="{ active: $route.name === 'SettingsView' }"
+        :title="$t('header.nav_accessibility.settings')"
+        :height="navBtnSize"
+        :width="navBtnSize"
+        color="primary"
+        @click="routeTo('SettingsView')"
+      >
+        <v-icon :icon="mdiCogOutline" class="nav-icon" />
+        <p class="icon-title">
+          {{ $t('page_titles.settings') }}
+        </p>
+      </v-btn>
+    </div>
+  </v-card>
+</template>
+
 <style lang="scss" scoped>
-#nav-menu-component {
-  position: absolute;
-  top: 0px;
-  bottom: 0px;
-  left: 0px;
-  right: 0px;
-  margin: auto;
-  max-width: 80%;
-  max-height: 60%;
-  z-index: 10000;
+@import '@/styles/index.scss';
 
-  #nav-header-area {
-    display: flex;
-    justify-content: center;
+#navigation-header {
+  font-size: 32px;
+}
 
-    .close-modal-button {
-      position: absolute;
-      right: 16px;
-    }
+::v-deep(.v-btn__content) {
+  flex-direction: column;
+}
+
+#character-bag-button .nav-icon {
+  fill: none;
+  stroke: var(--primary-text-color);
+}
+
+.nav-button {
+  border: solid 5px transparent;
+  border-radius: 8px;
+  margin: 8px;
+  padding: 16px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+
+  $icon-size: 125px;
+  .nav-icon {
+    height: $icon-size;
+    width: $icon-size;
+    margin: 0 auto;
+    fill: var(--primary-text-color);
   }
 
-  #nav-buttons-area {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    overflow: auto;
-
-    .nav-button {
-      height: 200px;
-      width: 200px;
-      margin: 16px;
-      display: flex;
-      justify-content: center;
-      text-align: center;
-      padding: 16px !important;
-      background: var(--primary-color);
-      border: solid 5px transparent;
-      transition-duration: 0.3s;
-      cursor: pointer;
-
-      &:hover,
-      &:focus {
-        border: solid 5px var(--secondary-color);
-      }
-
-      .nav-icon {
-        height: 150px;
-        width: 150px;
-        margin: 0 auto;
-        fill: var(--primary-text-color);
-      }
-
-      .icon-title {
-        width: 100%;
-        font-size: 24px;
-        margin: 0;
-        margin-top: 16px;
-        white-space: nowrap;
-      }
-    }
-    .active {
-      border: solid 5px var(--secondary-color);
-    }
-
-    #character-bag-button .nav-icon {
-      fill: none;
-      stroke: var(--primary-text-color);
-    }
-
-    #defeated-creatures-button .icon-title {
-      font-size: 22px;
-    }
-
-    #settings-button .nav-icon {
-      padding-left: 0;
-
-      ::v-deep svg {
-        height: 150px;
-        width: 150px;
-      }
-    }
+  .icon-title {
+    width: 100%;
+    margin: 0;
+    margin-top: 16px;
+    font-size: 16px;
+    white-space: nowrap;
   }
+}
+.active {
+  border: solid 5px $global-dark;
 }
 </style>

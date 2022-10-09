@@ -1,441 +1,442 @@
 <script lang="ts" setup>
 import { useGeneralStore } from '@/stores/general';
 
+const btnSize = '100px';
 const generalStore = useGeneralStore();
 </script>
 
 <template>
   <section class="color-picker-component d-flex justify-center flex-wrap">
     <!-- RED -->
-    <div class="color-div-area ma-6 d-flex align-center flex-column">
-      <p class="color-div-label text-center mb-1">
+    <div class="color-div-area">
+      <p class="color-div-label">
         {{ $t('settings.colors.jasper') }}
       </p>
       <v-btn
         id="jasper"
-        class="color-div rounded-circle d-flex justify-center align-center"
-        height="100px"
-        width="100px"
+        class="color-div"
+        :height="btnSize"
+        :width="btnSize"
         @click="generalStore.setThemeColor({ color: 'jasper' })"
       >
         <div
           v-if="generalStore.currentColorGetter === 'jasper'"
           id="jasper-selected"
-          class="selected"
+          class="selected rounded-circle"
         />
       </v-btn>
     </div>
-    <div class="color-div-area ma-6 d-flex align-center flex-column">
-      <p class="color-div-label text-center mb-1">
+    <div class="color-div-area">
+      <p class="color-div-label">
         {{ $t('settings.colors.ruby') }}
       </p>
       <v-btn
         id="ruby"
-        class="color-div rounded-circle d-flex justify-center align-center"
-        height="100px"
-        width="100px"
+        class="color-div"
+        :height="btnSize"
+        :width="btnSize"
         @click="generalStore.setThemeColor({ color: 'ruby' })"
       >
         <div
           v-if="generalStore.currentColorGetter === 'ruby'"
           id="ruby-selected"
-          class="selected"
+          class="selected rounded-circle"
         />
       </v-btn>
     </div>
 
     <!-- ORANGE -->
-    <div class="color-div-area ma-6 d-flex align-center flex-column">
-      <p class="color-div-label text-center mb-1">
+    <div class="color-div-area">
+      <p class="color-div-label">
         {{ $t('settings.colors.amber') }}
       </p>
       <v-btn
         id="amber"
-        class="color-div rounded-circle d-flex justify-center align-center"
-        height="100px"
-        width="100px"
+        class="color-div"
+        :height="btnSize"
+        :width="btnSize"
         @click="generalStore.setThemeColor({ color: 'amber' })"
       >
         <div
           v-if="generalStore.currentColorGetter === 'amber'"
           id="amber-selected"
-          class="selected"
+          class="selected rounded-circle"
         />
       </v-btn>
     </div>
-    <div class="color-div-area ma-6 d-flex align-center flex-column">
-      <p class="color-div-label text-center mb-1">
+    <div class="color-div-area">
+      <p class="color-div-label">
         {{ $t('settings.colors.carnelian') }}
       </p>
       <v-btn
         id="carnelian"
-        class="color-div rounded-circle d-flex justify-center align-center"
-        height="100px"
-        width="100px"
+        class="color-div"
+        :height="btnSize"
+        :width="btnSize"
         @click="generalStore.setThemeColor({ color: 'carnelian' })"
       >
         <div
           v-if="generalStore.currentColorGetter === 'carnelian'"
           id="carnelian-selected"
-          class="selected"
+          class="selected rounded-circle"
         />
       </v-btn>
     </div>
-    <div class="color-div-area ma-6 d-flex align-center flex-column">
-      <p class="color-div-label text-center mb-10 mt-n9">
+    <div class="color-div-area">
+      <p class="color-div-label two-line-label">
         {{ $t('settings.colors.dissonant_diamond') }}
       </p>
       <v-btn
         id="dissonant-diamond"
-        class="color-div rounded-circle d-flex justify-center align-center"
-        height="100px"
-        width="100px"
+        class="color-div"
+        :height="btnSize"
+        :width="btnSize"
         @click="generalStore.setThemeColor({ color: 'dissonantDiamond' })"
       >
         <div
           v-if="generalStore.currentColorGetter === 'dissonantDiamond'"
           id="dissonant-diamond-selected"
-          class="selected"
+          class="selected rounded-circle"
         />
       </v-btn>
     </div>
 
     <!-- YELLOW -->
-    <div class="color-div-area ma-6 d-flex align-center flex-column">
-      <p class="color-div-label text-center mb-1">
+    <div class="color-div-area">
+      <p class="color-div-label">
         {{ $t('settings.colors.agate') }}
       </p>
       <v-btn
         id="agate"
-        class="color-div rounded-circle d-flex justify-center align-center"
-        height="100px"
-        width="100px"
+        class="color-div"
+        :height="btnSize"
+        :width="btnSize"
         @click="generalStore.setThemeColor({ color: 'agate' })"
       >
         <div
           v-if="generalStore.currentColorGetter === 'agate'"
           id="agate-selected"
-          class="selected"
+          class="selected rounded-circle"
         />
       </v-btn>
     </div>
-    <div class="color-div-area ma-6 d-flex align-center flex-column">
-      <p class="color-div-label text-center mb-10 mt-n9">
+    <div class="color-div-area">
+      <p class="color-div-label two-line-label">
         {{ $t('settings.colors.citrine_amethyst') }}
       </p>
       <v-btn
         id="citrine-amethyst"
-        class="color-div rounded-circle d-flex justify-center align-center"
-        height="100px"
-        width="100px"
+        class="color-div"
+        :height="btnSize"
+        :width="btnSize"
         @click="generalStore.setThemeColor({ color: 'citrineAmethyst' })"
       >
         <div
           v-if="generalStore.currentColorGetter === 'citrineAmethyst'"
           id="citrine-amethyst-selected"
-          class="selected"
+          class="selected rounded-circle"
         />
       </v-btn>
     </div>
 
     <!-- GREEN -->
-    <div class="color-div-area ma-6 d-flex align-center flex-column">
-      <p class="color-div-label text-center mb-1">
+    <div class="color-div-area">
+      <p class="color-div-label">
         {{ $t('settings.colors.emerald') }}
       </p>
       <v-btn
         id="emerald"
-        class="color-div rounded-circle d-flex justify-center align-center"
-        height="100px"
-        width="100px"
+        class="color-div"
+        :height="btnSize"
+        :width="btnSize"
         @click="generalStore.setThemeColor({ color: 'emerald' })"
       >
         <div
           v-if="generalStore.currentColorGetter === 'emerald'"
           id="emerald-selected"
-          class="selected"
+          class="selected rounded-circle"
         />
       </v-btn>
     </div>
-    <div class="color-div-area ma-6 d-flex align-center flex-column">
-      <p class="color-div-label text-center mb-1">
+    <div class="color-div-area">
+      <p class="color-div-label">
         {{ $t('settings.colors.opal') }}
       </p>
       <v-btn
         id="opal"
-        class="color-div rounded-circle d-flex justify-center align-center"
-        height="100px"
-        width="100px"
+        class="color-div"
+        :height="btnSize"
+        :width="btnSize"
         @click="generalStore.setThemeColor({ color: 'opal' })"
       >
         <div
           v-if="generalStore.currentColorGetter === 'opal'"
           id="opal-selected"
-          class="selected"
+          class="selected rounded-circle"
         />
       </v-btn>
     </div>
 
     <!-- BLUE -->
-    <div class="color-div-area ma-6 d-flex align-center flex-column">
-      <p class="color-div-label text-center mb-1">
+    <div class="color-div-area">
+      <p class="color-div-label">
         {{ $t('settings.colors.blue_topaz') }}
       </p>
       <v-btn
         id="blue-topaz"
-        class="color-div rounded-circle d-flex justify-center align-center"
-        height="100px"
-        width="100px"
+        class="color-div"
+        :height="btnSize"
+        :width="btnSize"
         @click="generalStore.setThemeColor({ color: 'blueTopaz' })"
       >
         <div
           v-if="generalStore.currentColorGetter === 'blueTopaz'"
           id="blue-topaz-selected"
-          class="selected"
+          class="selected rounded-circle"
         />
       </v-btn>
     </div>
-    <div class="color-div-area ma-6 d-flex align-center flex-column">
-      <p class="color-div-label text-center mb-1">
+    <div class="color-div-area">
+      <p class="color-div-label">
         {{ $t('settings.colors.lapis_lazuli') }}
       </p>
       <v-btn
         id="lapis-lazuli"
-        class="color-div rounded-circle d-flex justify-center align-center"
-        height="100px"
-        width="100px"
+        class="color-div"
+        :height="btnSize"
+        :width="btnSize"
         @click="generalStore.setThemeColor({ color: 'lapisLazuli' })"
       >
         <div
           v-if="generalStore.currentColorGetter === 'lapisLazuli'"
           id="lapis-lazuli-selected"
-          class="selected"
+          class="selected rounded-circle"
         />
       </v-btn>
     </div>
-    <div class="color-div-area ma-6 d-flex align-center flex-column">
-      <p class="color-div-label text-center mb-1">
+    <div class="color-div-area">
+      <p class="color-div-label">
         {{ $t('settings.colors.sapphire') }}
       </p>
       <v-btn
         id="sapphire"
-        class="color-div rounded-circle d-flex justify-center align-center"
-        height="100px"
-        width="100px"
+        class="color-div"
+        :height="btnSize"
+        :width="btnSize"
         @click="generalStore.setThemeColor({ color: 'sapphire' })"
       >
         <div
           v-if="generalStore.currentColorGetter === 'sapphire'"
           id="sapphire-selected"
-          class="selected"
+          class="selected rounded-circle"
         />
       </v-btn>
     </div>
 
     <!-- PURPLE -->
-    <div class="color-div-area ma-6 d-flex align-center flex-column">
-      <p class="color-div-label text-center mb-1">
+    <div class="color-div-area">
+      <p class="color-div-label">
         {{ $t('settings.colors.moonstone') }}
       </p>
       <v-btn
         id="moonstone"
-        class="color-div rounded-circle d-flex justify-center align-center"
-        height="100px"
-        width="100px"
+        class="color-div"
+        :height="btnSize"
+        :width="btnSize"
         @click="generalStore.setThemeColor({ color: 'moonstone' })"
       >
         <div
           v-if="generalStore.currentColorGetter === 'moonstone'"
           id="moonstone-selected"
-          class="selected"
+          class="selected rounded-circle"
         />
       </v-btn>
     </div>
-    <div class="color-div-area ma-6 d-flex align-center flex-column">
-      <p class="color-div-label text-center mb-1">
+    <div class="color-div-area">
+      <p class="color-div-label">
         {{ $t('settings.colors.amethyst') }}
       </p>
       <v-btn
         id="amethyst"
-        class="color-div rounded-circle d-flex justify-center align-center"
-        height="100px"
-        width="100px"
+        class="color-div"
+        :height="btnSize"
+        :width="btnSize"
         @click="generalStore.setThemeColor({ color: 'amethyst' })"
       >
         <div
           v-if="generalStore.currentColorGetter === 'amethyst'"
           id="amethyst-selected"
-          class="selected"
+          class="selected rounded-circle"
         />
       </v-btn>
     </div>
-    <div class="color-div-area ma-6 d-flex align-center flex-column">
-      <p class="color-div-label text-center mb-1">
+    <div class="color-div-area">
+      <p class="color-div-label">
         {{ $t('settings.colors.alexandrite') }}
       </p>
       <v-btn
         id="alexandrite"
-        class="color-div rounded-circle d-flex justify-center align-center"
-        height="100px"
-        width="100px"
+        class="color-div"
+        :height="btnSize"
+        :width="btnSize"
         @click="generalStore.setThemeColor({ color: 'alexandrite' })"
       >
         <div
           v-if="generalStore.currentColorGetter === 'alexandrite'"
           id="alexandrite-selected"
-          class="selected"
+          class="selected rounded-circle"
         />
       </v-btn>
     </div>
 
     <!-- PINK -->
-    <div class="color-div-area ma-6 d-flex align-center flex-column">
-      <p class="color-div-label text-center mb-10 mt-n9">
+    <div class="color-div-area">
+      <p class="color-div-label two-line-label">
         {{ $t('settings.colors.rose_quartz') }}
       </p>
       <v-btn
         id="rose-quartz"
-        class="color-div rounded-circle d-flex justify-center align-center"
-        height="100px"
-        width="100px"
+        class="color-div"
+        :height="btnSize"
+        :width="btnSize"
         @click="generalStore.setThemeColor({ color: 'roseQuartz' })"
       >
         <div
           v-if="generalStore.currentColorGetter === 'roseQuartz'"
           id="rose-quartz-selected"
-          class="selected"
+          class="selected rounded-circle"
         />
       </v-btn>
     </div>
-    <div class="color-div-area ma-6 d-flex align-center flex-column">
-      <p class="color-div-label text-center mb-1">
+    <div class="color-div-area">
+      <p class="color-div-label">
         {{ $t('settings.colors.tourmaline') }}
       </p>
       <v-btn
         id="tourmaline"
-        class="color-div rounded-circle d-flex justify-center align-center"
-        height="100px"
-        width="100px"
+        class="color-div"
+        :height="btnSize"
+        :width="btnSize"
         @click="generalStore.setThemeColor({ color: 'tourmaline' })"
       >
         <div
           v-if="generalStore.currentColorGetter === 'tourmaline'"
           id="tourmaline-selected"
-          class="selected"
+          class="selected rounded-circle"
         />
       </v-btn>
     </div>
 
     <!-- BROWN -->
-    <div class="color-div-area ma-6 d-flex align-center flex-column">
-      <p class="color-div-label text-center mb-1">
+    <div class="color-div-area">
+      <p class="color-div-label">
         {{ $t('settings.colors.tigers_eye') }}
       </p>
       <v-btn
         id="tigers-eye"
-        class="color-div rounded-circle d-flex justify-center align-center"
-        height="100px"
-        width="100px"
+        class="color-div"
+        :height="btnSize"
+        :width="btnSize"
         @click="generalStore.setThemeColor({ color: 'tigersEye' })"
       >
         <div
           v-if="generalStore.currentColorGetter === 'tigersEye'"
           id="tigers-eye-selected"
-          class="selected"
+          class="selected rounded-circle"
         />
       </v-btn>
     </div>
-    <div class="color-div-area ma-6 d-flex align-center flex-column">
-      <p class="color-div-label text-center mb-1">
+    <div class="color-div-area">
+      <p class="color-div-label">
         {{ $t('settings.colors.bronzite') }}
       </p>
       <v-btn
         id="bronzite"
-        class="color-div rounded-circle d-flex justify-center align-center"
-        height="100px"
-        width="100px"
+        class="color-div"
+        :height="btnSize"
+        :width="btnSize"
         @click="generalStore.setThemeColor({ color: 'bronzite' })"
       >
         <div
           v-if="generalStore.currentColorGetter === 'bronzite'"
           id="bronzite-selected"
-          class="selected"
+          class="selected rounded-circle"
         />
       </v-btn>
     </div>
 
     <!-- GREY -->
-    <div class="color-div-area ma-6 d-flex align-center flex-column">
-      <p class="color-div-label text-center mb-1">
+    <div class="color-div-area">
+      <p class="color-div-label">
         {{ $t('settings.colors.cacholong') }}
       </p>
       <v-btn
         id="cacholong"
-        class="color-div rounded-circle d-flex justify-center align-center"
-        height="100px"
-        width="100px"
+        class="color-div"
+        :height="btnSize"
+        :width="btnSize"
         @click="generalStore.setThemeColor({ color: 'cacholong' })"
       >
         <div
           v-if="generalStore.currentColorGetter === 'cacholong'"
           id="cacholong-selected"
-          class="selected"
+          class="selected rounded-circle"
         />
       </v-btn>
     </div>
-    <div class="color-div-area ma-6 d-flex align-center flex-column">
-      <p class="color-div-label text-center mb-1">
+    <div class="color-div-area">
+      <p class="color-div-label">
         {{ $t('settings.colors.cabochon') }}
       </p>
       <v-btn
         id="cabochon"
-        class="color-div rounded-circle d-flex justify-center align-center"
-        height="100px"
-        width="100px"
+        class="color-div"
+        :height="btnSize"
+        :width="btnSize"
         @click="generalStore.setThemeColor({ color: 'cabochon' })"
       >
         <div
           v-if="generalStore.currentColorGetter === 'cabochon'"
           id="cabochon-selected"
-          class="selected"
+          class="selected rounded-circle"
         />
       </v-btn>
     </div>
 
     <!-- BLACK -->
-    <div class="color-div-area ma-6 d-flex align-center flex-column">
-      <p class="color-div-label text-center mb-1">
+    <div class="color-div-area">
+      <p class="color-div-label">
         {{ $t('settings.colors.onyx') }}
       </p>
       <v-btn
         id="onyx"
-        class="color-div rounded-circle d-flex justify-center align-center"
-        height="100px"
-        width="100px"
+        class="color-div"
+        :height="btnSize"
+        :width="btnSize"
         @click="generalStore.setThemeColor({ color: 'onyx' })"
       >
         <div
           v-if="generalStore.currentColorGetter === 'onyx'"
           id="onyx-selected"
-          class="selected"
+          class="selected rounded-circle"
         />
       </v-btn>
     </div>
-    <div class="color-div-area ma-6 d-flex align-center flex-column">
-      <p class="color-div-label text-center mb-1">
+    <div class="color-div-area">
+      <p class="color-div-label">
         {{ $t('settings.colors.obsidian') }}
       </p>
       <v-btn
         id="obsidian"
-        class="color-div rounded-circle d-flex justify-center align-center"
-        height="100px"
-        width="100px"
+        class="color-div"
+        :height="btnSize"
+        :width="btnSize"
         @click="generalStore.setThemeColor({ color: 'obsidian' })"
       >
         <div
           v-if="generalStore.currentColorGetter === 'obsidian'"
           id="obsidian-selected"
-          class="selected"
+          class="selected rounded-circle"
         />
       </v-btn>
     </div>
@@ -446,22 +447,36 @@ const generalStore = useGeneralStore();
 .color-picker-component {
   .color-div-area {
     width: 150px;
+    margin: 24px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
 
     .color-div {
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
       $selected-size: 50px;
       .selected {
         height: $selected-size;
         width: $selected-size;
-        border-radius: 50%;
         background: white;
         opacity: 0.6;
       }
     }
 
     .color-div-label {
+      text-align: center;
+      margin-bottom: 4px;
       height: 38px;
       font-size: 28px;
       line-height: 1.25;
+    }
+    .two-line-label {
+      margin-bottom: 40px;
+      margin-top: -36px;
     }
   }
 

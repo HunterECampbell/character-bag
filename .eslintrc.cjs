@@ -25,5 +25,12 @@ module.exports = {
         endOfLine: 'auto',
       },
     ],
+    'vue/attribute-hyphenation': [
+      'error',
+      'never',
+      {
+        ignore: ['item-key', 'scroll-sensitivity', 'scroll-speed'],
+      },
+    ],
   },
 };

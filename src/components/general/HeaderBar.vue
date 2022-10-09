@@ -1,9 +1,7 @@
 <!-- <script>
 import { mapGetters, mapMutations } from 'vuex';
-import { mixin as clickaway } from 'vue-clickaway';
 
 export default {
-  mixins: [clickaway],
   computed: {
     ...mapGetters('users', ['isSignedIn']),
   },
@@ -23,7 +21,7 @@ import { useUserStore } from '@/stores/user';
 import { useRoute, useRouter } from 'vue-router';
 
 import { BagLogoIcon } from '@/assets/svg-components';
-// import NavMenu from '@/components/general/NavMenu.vue';
+import NavMenu from '@/components/general/NavMenu.vue';
 
 const generalStore = useGeneralStore();
 const route = useRoute();
@@ -37,14 +35,14 @@ const currentPageTitle = computed(() => {
 
   if (route.name === 'ArmorView') pageTitle = t('page_titles.armor');
   if (route.name === 'CharacterBagView') pageTitle = t('page_titles.character_bag');
-  if (route.name === 'CharacterCreation') pageTitle = t('page_titles.character_creation');
+  // if (route.name === 'CharacterCreation') pageTitle = t('page_titles.character_creation');
   if (route.name === 'DefeatedCreaturesView') pageTitle = t('page_titles.defeated_creatures');
-  if (route.name === 'FeaturesAndTraits') pageTitle = t('page_titles.features_and_traits');
+  if (route.name === 'FeaturesAndTraitsView') pageTitle = t('page_titles.features_and_traits');
   if (route.name === 'InventoryView') pageTitle = t('page_titles.inventory');
   if (route.name === 'JournalView') pageTitle = t('page_titles.journal');
   if (route.name === 'NotesView') pageTitle = t('page_titles.notes');
   if (route.name === 'SettingsView') pageTitle = t('page_titles.settings');
-  if (route.name === 'SpellLibrary') pageTitle = t('page_titles.spell_library');
+  // if (route.name === 'SpellLibrary') pageTitle = t('page_titles.spell_library');
   if (route.name === 'SpellsView') pageTitle = t('page_titles.spells');
   if (route.name === 'StatsView') pageTitle = t('page_titles.stats');
   if (route.name === 'TreasureView') pageTitle = t('page_titles.treasure');
@@ -53,9 +51,6 @@ const currentPageTitle = computed(() => {
   return pageTitle;
 });
 
-// const closeIfOpen = () => {
-//   if (showNavMenu.value) showNavMenu.value = false;
-// };
 // const logout = async () => {
 //   await this.$gapi.logout();
 
@@ -78,20 +73,28 @@ const routeTo = (routeName: string) => {
   <div id="header-area">
     <v-toolbar id="header" class="px-4 elevation-4" color="global-white">
       <div v-if="route.name !== 'Login'" id="header-left" class="d-flex align-center">
-        <v-btn
-          v-if="route.name !== 'CharacterCreation'"
-          id="nav-menu-button"
-          :title="$t('header.buttons.titles.apps')"
-          icon
-          @click="showNavMenu = !showNavMenu"
-        >
-          <v-icon :icon="mdiMenu" color="primary-text-color" />
-        </v-btn>
+        <v-dialog v-model="showNavMenu" @click:outside="showNavMenu = false">
+          <template #activator="{ props }">
+            <v-btn
+              v-if="route.name !== 'CharacterCreation'"
+              id="nav-menu-button"
+              v-bind="props"
+              :title="$t('header.buttons.titles.apps')"
+              width="48px"
+              icon
+            >
+              <v-icon :icon="mdiMenu" color="primary-text-color" />
+            </v-btn>
+          </template>
+
+          <NavMenu id="nav-menu-modal" class="mx-auto" @close-menu="showNavMenu = false" />
+        </v-dialog>
 
         <v-btn
           v-if="route.name === 'CharacterCreation'"
           id="back-button"
           :title="$t('header.buttons.titles.close')"
+          width="48px"
           icon
           @click="routeTo('CharacterBagView')"
         >
@@ -109,6 +112,7 @@ const routeTo = (routeName: string) => {
         <v-btn
           id="header-logo-button"
           :title="$t('header.buttons.titles.logo')"
+          width="48px"
           icon
           @click="routeTo('CharacterBagView')"
         >
@@ -119,23 +123,15 @@ const routeTo = (routeName: string) => {
       <v-spacer />
 
       <div v-if="route.name !== 'Login'" id="header-right">
-        <v-btn
+        <!-- <v-btn
           id="header-logout-button"
           :title="$t('header.buttons.titles.logout')"
           @click="logout"
         >
           {{ $t('header.buttons.logout') }}
-        </v-btn>
+        </v-btn> -->
       </div>
     </v-toolbar>
-
-    <!-- <NavMenu
-      v-if="showNavMenu"
-      id="nav-menu-modal"
-      v-on-clickaway="closeIfOpen"
-      @closeMenu="showNavMenu = false"
-      @routeChange="showNavMenu = false"
-    /> -->
   </div>
 </template>
 
@@ -149,6 +145,8 @@ const routeTo = (routeName: string) => {
   }
 
   #header-left {
+    z-index: 1;
+
     #page-header {
       font-size: 24px;
     }
@@ -157,13 +155,19 @@ const routeTo = (routeName: string) => {
   #header-center {
     position: absolute;
 
+    $logo-size: 32px;
     #header-bag-logo-icon {
       stroke: var(--primary-text-color);
       stroke-width: 2px;
-      height: 32px;
-      width: 32px;
+      height: $logo-size;
+      width: $logo-size;
     }
   }
+}
+
+#nav-menu-modal {
+  height: 60vh;
+  width: 80vw;
 }
 
 @media (max-width: $phone) {

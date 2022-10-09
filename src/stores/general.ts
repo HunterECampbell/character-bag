@@ -1,4 +1,5 @@
 import { defineStore } from 'pinia';
+// @ts-expect-error @types/trianglify isn't fully supported yet (Oct. 9, 2022)
 import trianglify from 'trianglify';
 
 export const useGeneralStore = defineStore('general', {
@@ -75,8 +76,7 @@ export const useGeneralStore = defineStore('general', {
 
   actions: {
     setThemeColor(
-      args: { color: string; testing?: boolean; forceUpdate?: boolean } = {
-        color: 'emerald',
+      args: { color?: string; forceUpdate?: boolean } = {
         forceUpdate: false,
       },
     ) {
@@ -104,8 +104,9 @@ export const useGeneralStore = defineStore('general', {
       }
       if (oldCanvasChild === null) document.body.appendChild(pattern.toCanvas());
 
-      document.documentElement.className = args.color;
-      this.currentColor = args.color ?? 'emerald';
+      if (args.color) localStorage.setItem('currentTheme', args.color);
+      document.documentElement.className = localStorage.getItem('currentTheme') || 'emerald';
+      this.currentColor = localStorage.getItem('currentTheme') || 'emerald';
     },
     setIsLoading(value: boolean) {
       this.isLoading = value;
