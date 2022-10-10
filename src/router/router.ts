@@ -2,20 +2,20 @@ import { createRouter, createWebHistory } from 'vue-router';
 
 // import Login from '@/views/Login.vue';
 
-import ArmorView from '../views/ArmorView.vue';
-import CharacterBagView from '../views/CharacterBagView.vue';
-// import CharacterCreation from "../views/CharacterCreation.vue";
-import DefeatedCreaturesView from '../views/DefeatedCreaturesView.vue';
-import FeaturesAndTraitsView from '../views/FeaturesAndTraitsView.vue';
-import InventoryView from '../views/InventoryView.vue';
-import JournalView from '../views/JournalView.vue';
-import NotesView from '../views/NotesView.vue';
-import SettingsView from '../views/SettingsView.vue';
-// import SpellLibrary from "../views/SpellLibrary.vue";
-import SpellsView from '../views/SpellsView.vue';
-import StatsView from '../views/StatsView.vue';
-import TreasureView from '../views/TreasureView.vue';
-import WeaponsView from '../views/WeaponsView.vue';
+import ArmorView from '@/views/ArmorView.vue';
+import CharacterBagView from '@/views/CharacterBagView.vue';
+// import CharacterCreation from "@/views/CharacterCreation.vue";
+import DefeatedCreaturesView from '@/views/DefeatedCreaturesView.vue';
+import FeaturesAndTraitsView from '@/views/FeaturesAndTraitsView.vue';
+import InventoryView from '@/views/InventoryView.vue';
+import JournalView from '@/views/JournalView.vue';
+import NotesView from '@/views/NotesView.vue';
+import SettingsView from '@/views/SettingsView.vue';
+import SpellLibraryView from '@/views/SpellLibraryView.vue';
+import SpellsView from '@/views/SpellsView.vue';
+import StatsView from '@/views/StatsView.vue';
+import TreasureView from '@/views/TreasureView.vue';
+import WeaponsView from '@/views/WeaponsView.vue';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -70,11 +70,11 @@ const router = createRouter({
       name: 'SettingsView',
       component: SettingsView,
     },
-    // {
-    //   path: "/SpellLibrary",
-    //   name: "SpellLibrary",
-    //   component: SpellLibrary,
-    // },
+    {
+      path: '/SpellLibrary',
+      name: 'SpellLibraryView',
+      component: SpellLibraryView,
+    },
     {
       path: '/Spells',
       name: 'SpellsView',

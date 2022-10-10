@@ -187,12 +187,12 @@ const routeTo = (routeName: string) => {
       <v-btn
         id="spell-library-button"
         class="nav-button"
-        :class="{ active: $route.name === 'SpellLibrary' }"
+        :class="{ active: $route.name === 'SpellLibraryView' }"
         :title="$t('header.nav_accessibility.spell_library')"
         :height="navBtnSize"
         :width="navBtnSize"
         color="primary"
-        @click="routeTo('SpellLibrary')"
+        @click="routeTo('SpellLibraryView')"
       >
         <NavMenuSpellLibraryIcon class="nav-icon" />
         <p class="icon-title">

@@ -17,14 +17,15 @@ export type Skills = {
 };
 
 export type Spell = {
-  id: string;
-  name: string;
-  school: string;
-  damage: string;
-  components: string[];
-  range: string | { description: string };
-  duration: string | { description: string };
-  description: string;
+  id?: string;
+  name?: string;
+  school?: string;
+  damage?: string;
+  healing?: string;
+  components?: string[];
+  range?: string | { description: string };
+  duration?: string | { description: string };
+  description?: string;
 };
 
 export type UserData = { username?: string; email?: string; token?: string };

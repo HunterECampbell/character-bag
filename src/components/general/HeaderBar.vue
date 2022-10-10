@@ -42,7 +42,7 @@ const currentPageTitle = computed(() => {
   if (route.name === 'JournalView') pageTitle = t('page_titles.journal');
   if (route.name === 'NotesView') pageTitle = t('page_titles.notes');
   if (route.name === 'SettingsView') pageTitle = t('page_titles.settings');
-  // if (route.name === 'SpellLibrary') pageTitle = t('page_titles.spell_library');
+  if (route.name === 'SpellLibraryView') pageTitle = t('page_titles.spell_library');
   if (route.name === 'SpellsView') pageTitle = t('page_titles.spells');
   if (route.name === 'StatsView') pageTitle = t('page_titles.stats');
   if (route.name === 'TreasureView') pageTitle = t('page_titles.treasure');
