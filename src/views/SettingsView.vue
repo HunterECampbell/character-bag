@@ -9,7 +9,7 @@ import ColorPicker from '@/components/general/ColorPicker.vue';
   >
     <v-card
       id="settings-area"
-      class="pa-8 pa-sm-2 ma-6 h-80 w-80 elevation-4 overflow-auto d-flex"
+      class="pa-8 ma-6 h-80 w-80 elevation-4 overflow-auto d-flex"
       color="global-white"
     >
       <section id="color-picker-area">
@@ -22,4 +22,12 @@ import ColorPicker from '@/components/general/ColorPicker.vue';
   </div>
 </template>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+@import '@/styles/index.scss';
+
+@media (max-width: $phone) {
+  #settings-area {
+    padding: 8px !important;
+  }
+}
+</style>

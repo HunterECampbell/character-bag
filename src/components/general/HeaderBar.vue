@@ -101,7 +101,7 @@ const routeTo = (routeName: string) => {
           <v-icon :icon="mdiClose" color="primary-text-color" />
         </v-btn>
 
-        <v-toolbar-title id="page-header" class="pl-4 pl-sm-2" color="global-dark">
+        <v-toolbar-title id="page-header" class="pl-4" color="global-dark">
           {{ currentPageTitle }}
         </v-toolbar-title>
       </div>
@@ -173,6 +173,7 @@ const routeTo = (routeName: string) => {
 @media (max-width: $phone) {
   #page-header {
     font-size: 20px !important;
+    padding-left: 8px !important;
     max-width: 100px;
   }
 }

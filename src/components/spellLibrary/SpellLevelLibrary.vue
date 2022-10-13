@@ -12,7 +12,7 @@ import level7JSON from '@/dataJSON/spellsJSON/level7JSON';
 import level8JSON from '@/dataJSON/spellsJSON/level8JSON';
 import level9JSON from '@/dataJSON/spellsJSON/level9JSON';
 // import SpellData from '@/components/spellLibrary/SpellData.vue';
-// import SpellDisplay from '@/components/general/SpellDisplay.vue';
+import SpellDisplay from '@/components/general/SpellDisplay.vue';
 
 import type { Spell } from '@/global-types';
 
@@ -32,7 +32,7 @@ const learnedSpellIDs = computed(() => {
   const spellIDs = spellsStore.learnedSpells[componentProps.spellLevel as learnedSpellsKey].map(
     (spell: Spell) => spell.id,
   );
-  return spellIDs;
+  return spellIDs as string[];
 });
 
 onMounted(() => {
@@ -64,7 +64,7 @@ const getSpellsJSON = () => {
     level9: level9JSON,
   };
   type spellsJSONsKey = keyof typeof spellJSONs;
-  return spellJSONs[componentProps.spellLevel as spellsJSONsKey];
+  return spellJSONs[componentProps.spellLevel as spellsJSONsKey] as Spell[];
 };
 const openModalWithSpellData = (spellIndex: number) => {
   displayedSpellData.value = getSpellsJSON()[spellIndex];
@@ -74,13 +74,15 @@ const openModalWithSpellData = (spellIndex: number) => {
 
 <template>
   <div id="spell-library-level-area">
-    <section id="spell-library-level" class="card">
-      <h1 id="library-level-header" class="card-header">
+    <v-card id="spell-library-level" class="pa-4" color="global-white">
+      <h1 id="library-level-header" class="text-center pb-4">
         {{ $t(`spell_library.titles.${spellLevel}`) }}
       </h1>
 
-      <section class="spells-cards-area">
-        <button
+      <section
+        class="spells-cards-area px-4 pb-12 overflow-auto d-flex flex-row justify-center text-center flex-wrap"
+      >
+        <!-- <button
           v-for="(spell, index) in spells"
           :id="`${spell.id}-button`"
           :key="spell.id"
@@ -90,13 +92,19 @@ const openModalWithSpellData = (spellIndex: number) => {
           }"
           :title="`${spell.name} ${$t('spell_library.buttons.titles.default')}`"
           @click="openModalWithSpellData(index)"
-        >
-          <!-- <SpellDisplay :spell="spell" :learnedSpellIDs="learnedSpellIDs" hasWrapper /> -->
-        </button>
+        > -->
+        <SpellDisplay
+          v-for="(spell, index) in spells"
+          :key="spell.id"
+          :spell="spell"
+          :learnedSpellIDs="learnedSpellIDs"
+          @click="openModalWithSpellData(index)"
+        />
+        <!-- </button> -->
       </section>
-    </section>
+    </v-card>
 
-    <div v-if="showSpellData" id="spell-data-modal" class="modal">
+    <!-- <div v-if="showSpellData" id="spell-data-modal" class="modal">
       <div id="spell-data-card" v-on-clickaway="closeModal" class="card">
         <div id="spell-data-header-area">
           <h1 id="spell-data-header" class="card-header">
@@ -113,7 +121,7 @@ const openModalWithSpellData = (spellIndex: number) => {
         </div>
 
         <div id="spell-data-body-area">
-          <!-- <SpellData :spellData="displayedSpellData" /> -->
+          <SpellData :spellData="displayedSpellData" />
         </div>
 
         <div id="spell-data-footer-area" class="card-footer">
@@ -146,64 +154,44 @@ const openModalWithSpellData = (spellIndex: number) => {
           </button>
         </div>
       </div>
-    </div>
+    </div> -->
   </div>
 </template>
 
 <style lang="scss" scoped>
-// #spell-library-level-area {
-//   height: 94%;
-//   margin-top: -42px;
+@import '@/styles/index.scss';
 
-//   #spell-library-level {
-//     overflow: auto;
-//     height: 100%;
+#spell-library-level {
+  height: 80vh;
+}
 
-//     .spells-cards-area {
-//       display: flex;
-//       flex-direction: row;
-//       justify-content: center;
-//       text-align: center;
-//       flex-wrap: wrap;
-//       padding: 0 16px;
-//       overflow: auto;
+.spells-cards-area {
+  max-height: 70vh;
+  //       display: flex;
+  //       flex-direction: row;
+  //       justify-content: center;
+  //       text-align: center;
+  //       flex-wrap: wrap;
+  //       padding: 0 16px;
+  //       overflow: auto;
 
-//       .spells-card {
-//         height: 175px;
-//         width: 175px;
-//         display: flex;
-//         justify-content: center;
-//         align-items: center;
-//         align-self: center;
-//         border: solid 4px transparent;
-//         background: var(--primary-color);
-//         margin: 16px;
-//         padding: 0;
-//         position: relative;
-//         transition-duration: 0.3s;
-//         cursor: pointer;
+  //       .spells-card {
+  //         align-self: center;
 
-//         &:hover {
-//           background: var(--primary-color-lighter);
-//           border: solid 4px var(--secondary-text-color);
-//         }
+  //         &:disabled {
+  //           background: $disabled;
+  //           cursor: default !important;
+  //           border: solid 4px transparent !important;
+  //           box-shadow: none !important;
 
-//         &:disabled {
-//           background: $disabled;
-//           cursor: default !important;
-//           border: solid 4px transparent !important;
-//           box-shadow: none !important;
-
-//           ::v-deep .spell-name {
-//             color: var(--secondary-text-color);
-//           }
-//         }
-//       }
+  //           ::v-deep .spell-name {
+  //             color: var(--secondary-text-color);
+  //           }
+  //         }
+}
 //       .learned {
 //         border: solid 4px var(--secondary-text-color);
 //       }
-//     }
-//   }
 
 //   #spell-data-card {
 //     width: 70%;
@@ -229,4 +217,10 @@ const openModalWithSpellData = (spellIndex: number) => {
 //     }
 //   }
 // }
+
+@media (max-width: $phone) {
+  .spells-cards-area {
+    max-height: 65vh !important;
+  }
+}
 </style>

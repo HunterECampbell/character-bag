@@ -20,12 +20,18 @@ export type Spell = {
   id?: string;
   name?: string;
   school?: string;
-  damage?: string;
-  healing?: string;
+  damage?: string | { description: string };
+  healing?: string | { description: string };
   components?: string[];
+  ritual?: string;
+  castingTime?: string | { description: string[] };
   range?: string | { description: string };
   duration?: string | { description: string };
   description?: string;
+  descriptionList?: string[];
+  descriptionAfter?: string;
+  descriptionTableHeaders?: string[];
+  descriptionTableValues?: string[];
 };
 
 export type UserData = { username?: string; email?: string; token?: string };

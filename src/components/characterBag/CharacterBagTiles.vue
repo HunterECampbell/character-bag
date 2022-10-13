@@ -33,7 +33,7 @@ const openCharacter = (uuid: string) => {
 <template>
   <v-card
     id="character-bag-tile-view"
-    class="pa-8 pa-sm-2 ma-6 h-100 elevation-4 overflow-auto d-flex justify-center align-center flex-wrap"
+    class="pa-8 ma-6 h-100 elevation-4 overflow-auto d-flex justify-center align-center flex-wrap"
     color="global-white"
   >
     <draggable
@@ -48,7 +48,7 @@ const openCharacter = (uuid: string) => {
       <template #item="{ element }">
         <v-btn
           :key="element.uuid"
-          class="character-card ma-6 ma-sm-2 text-center elevation-4 rounded-lg"
+          class="character-card ma-6 text-center elevation-4 rounded-lg"
           :class="[`${element.color}`, { dragging: charactersStore.draggingGetter }]"
           :title="`${$t('character_bag.buttons.titles.character_start')} ${element.name} ${$t(
             'character_bag.buttons.titles.character_end',
@@ -114,6 +114,7 @@ const openCharacter = (uuid: string) => {
 @media (max-width: $phone) {
   #character-bag-tile-view {
     max-height: 60%;
+    margin: 8px !important;
   }
 }
 </style>
