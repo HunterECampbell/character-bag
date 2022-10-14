@@ -11,7 +11,6 @@ import level6JSON from '@/dataJSON/spellsJSON/level6JSON';
 import level7JSON from '@/dataJSON/spellsJSON/level7JSON';
 import level8JSON from '@/dataJSON/spellsJSON/level8JSON';
 import level9JSON from '@/dataJSON/spellsJSON/level9JSON';
-// import SpellData from '@/components/spellLibrary/SpellData.vue';
 import SpellDisplay from '@/components/general/SpellDisplay.vue';
 
 import type { Spell } from '@/global-types';
@@ -21,12 +20,14 @@ export interface Props {
 }
 const componentProps = withDefaults(defineProps<Props>(), {});
 
-const displayedSpellData = ref<Spell>({});
 const spells = ref<Spell[]>([]);
 const spellsStore = useSpellsStore();
-const showSpellData = ref(false);
 
 type learnedSpellsKey = keyof typeof spellsStore.learnedSpells;
+
+onMounted(() => {
+  spells.value = getSpellsJSON().map((spell) => spell);
+});
 
 const learnedSpellIDs = computed(() => {
   const spellIDs = spellsStore.learnedSpells[componentProps.spellLevel as learnedSpellsKey].map(
@@ -35,21 +36,6 @@ const learnedSpellIDs = computed(() => {
   return spellIDs as string[];
 });
 
-onMounted(() => {
-  spells.value = getSpellsJSON().map((spell) => {
-    return {
-      id: spell.id,
-      name: spell.name,
-      damage: spell.damage,
-      healing: spell.healing,
-    };
-  });
-});
-
-const closeModal = () => {
-  showSpellData.value = false;
-  displayedSpellData.value = {};
-};
 const getSpellsJSON = () => {
   const spellJSONs = {
     cantrips: cantripsJSON,
@@ -65,10 +51,6 @@ const getSpellsJSON = () => {
   };
   type spellsJSONsKey = keyof typeof spellJSONs;
   return spellJSONs[componentProps.spellLevel as spellsJSONsKey] as Spell[];
-};
-const openModalWithSpellData = (spellIndex: number) => {
-  displayedSpellData.value = getSpellsJSON()[spellIndex];
-  showSpellData.value = true;
 };
 </script>
 
@@ -94,67 +76,15 @@ const openModalWithSpellData = (spellIndex: number) => {
           @click="openModalWithSpellData(index)"
         > -->
         <SpellDisplay
-          v-for="(spell, index) in spells"
+          v-for="spell in spells"
           :key="spell.id"
           :spell="spell"
+          :spellLevel="componentProps.spellLevel"
           :learnedSpellIDs="learnedSpellIDs"
-          @click="openModalWithSpellData(index)"
         />
         <!-- </button> -->
       </section>
     </v-card>
-
-    <!-- <div v-if="showSpellData" id="spell-data-modal" class="modal">
-      <div id="spell-data-card" v-on-clickaway="closeModal" class="card">
-        <div id="spell-data-header-area">
-          <h1 id="spell-data-header" class="card-header">
-            {{ displayedSpellData.name }}
-          </h1>
-
-          <button
-            class="close-modal-button icon-button"
-            :title="$t('spell_library.buttons.titles.close')"
-            @click="closeModal"
-          >
-            <mdicon name="close" />
-          </button>
-        </div>
-
-        <div id="spell-data-body-area">
-          <SpellData :spellData="displayedSpellData" />
-        </div>
-
-        <div id="spell-data-footer-area" class="card-footer">
-          <button
-            v-if="
-              spellsStore.learnedSpells[spellLevel as learnedSpellsKey] &&
-              !spellsStore.learnedSpells[spellLevel as learnedSpellsKey].includes(displayedSpellData)
-            "
-            id="learn-cantrip-button"
-            class="primary-button"
-            :title="$t('spell_library.buttons.titles.learn_spell')"
-            @click="
-              spellsStore.learnSpell({ level: spellLevel, payload: displayedSpellData });
-              showSpellData = false;
-            "
-          >
-            {{ $t('spell_library.buttons.learn_spell') }}
-          </button>
-          <button
-            v-else
-            id="unlearn-cantrip-button"
-            class="red-button"
-            :title="$t('spell_library.buttons.titles.forget_spell')"
-            @click="
-              spellsStore.forgetSpell({ level: spellLevel, payload: displayedSpellData });
-              showSpellData = false;
-            "
-          >
-            {{ $t('spell_library.buttons.forget_spell') }}
-          </button>
-        </div>
-      </div>
-    </div> -->
   </div>
 </template>
 
@@ -167,13 +97,6 @@ const openModalWithSpellData = (spellIndex: number) => {
 
 .spells-cards-area {
   max-height: 70vh;
-  //       display: flex;
-  //       flex-direction: row;
-  //       justify-content: center;
-  //       text-align: center;
-  //       flex-wrap: wrap;
-  //       padding: 0 16px;
-  //       overflow: auto;
 
   //       .spells-card {
   //         align-self: center;
@@ -189,34 +112,6 @@ const openModalWithSpellData = (spellIndex: number) => {
   //           }
   //         }
 }
-//       .learned {
-//         border: solid 4px var(--secondary-text-color);
-//       }
-
-//   #spell-data-card {
-//     width: 70%;
-//     max-height: 80%;
-
-//     #spell-data-header-area {
-//       display: flex;
-//       justify-content: flex-end;
-//       align-items: center;
-
-//       .card-header {
-//         width: 100%;
-//         margin-right: -48px;
-//       }
-
-//       .close-modal-button {
-//         align-self: flex-start;
-//       }
-//     }
-
-//     #spell-data-body-area {
-//       overflow: auto;
-//     }
-//   }
-// }
 
 @media (max-width: $phone) {
   .spells-cards-area {

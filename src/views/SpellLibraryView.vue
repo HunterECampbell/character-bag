@@ -80,11 +80,7 @@ const updateTabIndexes = (newIndex: number) => {
     >
       <v-carousel v-model="currentTabIndex" class="rounded-xl" height="100%" color="primary">
         <v-carousel-item v-for="(spellLevel, index) in spellLevels" :key="index">
-          <SpellLevelLibrary
-            v-show="currentTabIndex === index"
-            :key="index"
-            :spellLevel="spellLevel"
-          />
+          <SpellLevelLibrary :key="index" :spellLevel="spellLevel" />
         </v-carousel-item>
       </v-carousel>
     </div>
@@ -124,6 +120,13 @@ const updateTabIndexes = (newIndex: number) => {
 
   ::v-deep(.v-window__controls .v-btn) {
     background: var(--primary-color);
+
+    &:first-child {
+      margin-left: 16px;
+    }
+    &:last-child {
+      margin-right: 24px;
+    }
   }
 
   ::v-deep(.v-carousel__controls) {
