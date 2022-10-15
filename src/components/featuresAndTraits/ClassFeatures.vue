@@ -1,6 +1,6 @@
 <template>
   <section v-if="classData.id !== 'custom'" class="class-features-area">
-    <DescriptionArea
+    <DescriptionDisplay
       :description="classData.description"
       :descriptionList="classData.descriptionList"
       :descriptionAfter="classData.descriptionAfter"
@@ -158,7 +158,7 @@
 <script>
 import { mapGetters } from 'vuex';
 import ArmorDisplay from '@/components/general/ArmorDisplay.vue';
-import DescriptionArea from '@/components/general/DescriptionArea.vue';
+import DescriptionDisplay from '@/components/general/DescriptionDisplay.vue';
 import GeneralDisplay from '@/components/general/GeneralDisplay.vue';
 import LanguageDisplay from '@/components/general/LanguageDisplay.vue';
 import PackDisplay from '@/components/general/PackDisplay.vue';
@@ -171,7 +171,7 @@ export default {
   name: 'ClassFeatures',
   components: {
     ArmorDisplay,
-    DescriptionArea,
+    DescriptionDisplay,
     GeneralDisplay,
     LanguageDisplay,
     PackDisplay,

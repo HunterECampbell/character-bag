@@ -149,7 +149,7 @@ const updateTabIndexes = (newIndex: number) => {
 
 @media (max-width: $phone) {
   #spell-library-page {
-    padding: 0 8px !important;
+    padding: 8px !important;
 
     .tab-button,
     .next-icon {
@@ -157,7 +157,7 @@ const updateTabIndexes = (newIndex: number) => {
     }
 
     #spell-library-body {
-      padding-top: 24px;
+      margin-top: 24px;
     }
   }
 }

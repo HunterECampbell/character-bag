@@ -64,17 +64,6 @@ const getSpellsJSON = () => {
       <section
         class="spells-cards-area px-4 pb-12 overflow-auto d-flex flex-row justify-center text-center flex-wrap"
       >
-        <!-- <button
-          v-for="(spell, index) in spells"
-          :id="`${spell.id}-button`"
-          :key="spell.id"
-          class="spells-card card"
-          :class="{
-            learned: learnedSpellIDs && learnedSpellIDs.includes(spell.id),
-          }"
-          :title="`${spell.name} ${$t('spell_library.buttons.titles.default')}`"
-          @click="openModalWithSpellData(index)"
-        > -->
         <SpellDisplay
           v-for="spell in spells"
           :key="spell.id"
@@ -82,7 +71,6 @@ const getSpellsJSON = () => {
           :spellLevel="componentProps.spellLevel"
           :learnedSpellIDs="learnedSpellIDs"
         />
-        <!-- </button> -->
       </section>
     </v-card>
   </div>
@@ -97,20 +85,6 @@ const getSpellsJSON = () => {
 
 .spells-cards-area {
   max-height: 70vh;
-
-  //       .spells-card {
-  //         align-self: center;
-
-  //         &:disabled {
-  //           background: $disabled;
-  //           cursor: default !important;
-  //           border: solid 4px transparent !important;
-  //           box-shadow: none !important;
-
-  //           ::v-deep .spell-name {
-  //             color: var(--secondary-text-color);
-  //           }
-  //         }
 }
 
 @media (max-width: $phone) {

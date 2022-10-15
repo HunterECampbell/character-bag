@@ -39,7 +39,7 @@
 
 <script>
 export default {
-  name: 'DescriptionArea',
+  name: 'DescriptionDisplay',
   props: {
     description: {
       type: Object,

@@ -1,6 +1,6 @@
 <template>
   <section v-if="racialData.racialTraits" class="racial-traits-area">
-    <DescriptionArea
+    <DescriptionDisplay
       :description="racialData.description"
       :descriptionList="racialData.descriptionList"
       :descriptionAfter="racialData.descriptionAfter"
@@ -70,13 +70,13 @@
 </template>
 
 <script>
-import DescriptionArea from '@/components/general/DescriptionArea.vue';
+import DescriptionDisplay from '@/components/general/DescriptionDisplay.vue';
 import GeneralDisplay from '@/components/general/GeneralDisplay.vue';
 
 export default {
   name: 'RacialTraits',
   components: {
-    DescriptionArea,
+    DescriptionDisplay,
     GeneralDisplay,
   },
   props: {

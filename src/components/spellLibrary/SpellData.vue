@@ -1,4 +1,7 @@
 <script lang="ts" setup>
+import GeneralTitleTextbodyDisplay from '@/components/general/generalDisplays/GeneralTitleTextbodyDisplay.vue';
+import GeneralTitleListbodyDisplay from '@/components/general/generalDisplays/GeneralTitleListbodyDisplay.vue';
+
 import type { Spell } from '@/global-types';
 
 export interface Props {
@@ -8,122 +11,83 @@ const componentProps = withDefaults(defineProps<Props>(), {});
 </script>
 
 <template>
-  <section class="spell-data-area">
-    <div class="spell-data card">
-      <p class="spell-data-title">
-        {{ $t('spells.magic_school') }}
-      </p>
-      <p class="spell-data-text">
-        {{ componentProps.spellData.school }}
-      </p>
-    </div>
+  <section class="spell-data-area d-flex justify-center flex-wrap">
+    <GeneralTitleTextbodyDisplay
+      class="spell-data"
+      :title="$t('spells.magic_school')"
+      :textbody="(componentProps.spellData.school as string)"
+    />
 
-    <div v-if="componentProps.spellData.ritual" class="spell-data card">
-      <p class="spell-data-title">
-        {{ $t('spells.ritual_spell.name') }}
-      </p>
-      <p class="spell-data-value-number-string spell-data-description">
-        {{ $t('spells.ritual_spell.description') }}
-      </p>
-    </div>
+    <GeneralTitleTextbodyDisplay
+      v-if="componentProps.spellData.ritual"
+      class="spell-data"
+      :title="$t('spells.ritual_spell.name')"
+      :textbody="$t('spells.ritual_spell.description')"
+    />
 
-    <div class="spell-data card">
-      <p class="spell-data-title">
-        {{ $t('spells.casting_time') }}
-      </p>
-      <p
-        class="spell-data-value-number-string"
-        :class="{ 'spell-data-description': componentProps.spellData?.castingTime?.description }"
-      >
-        {{
-          componentProps.spellData.castingTime.description
-            ? componentProps.spellData.castingTime.description
-            : componentProps.spellData.castingTime
-        }}
-      </p>
-    </div>
+    <GeneralTitleTextbodyDisplay
+      class="spell-data"
+      :title="$t('spells.casting_time')"
+      :textbody="
+        (componentProps.spellData.castingTime?.description
+          ? componentProps.spellData.castingTime.description
+          : componentProps.spellData.castingTime) as string
+      "
+      :textbodyAsDescription="!!componentProps.spellData.castingTime?.description"
+    />
 
-    <div v-if="componentProps.spellData.damage" class="spell-data card">
-      <p class="spell-data-title">
-        {{ $t('spells.damage') }}
-      </p>
-      <p
-        class="spell-data-value-number-string"
-        :class="{ 'spell-data-description': componentProps.spellData.damage.description }"
-      >
-        {{
-          componentProps.spellData.damage.description
-            ? componentProps.spellData.damage.description
-            : componentProps.spellData.damage
-        }}
-      </p>
-    </div>
+    <GeneralTitleTextbodyDisplay
+      v-if="componentProps.spellData.damage"
+      class="spell-data"
+      :title="$t('spells.damage')"
+      :textbody="
+        (componentProps.spellData.damage?.description
+          ? componentProps.spellData.damage.description
+          : componentProps.spellData.damage) as string
+      "
+      :textbodyAsDescription="!!componentProps.spellData.damage?.description"
+    />
 
-    <div v-if="componentProps.spellData.healing" class="spell-data card">
-      <p class="spell-data-title">
-        {{ $t('spells.healing') }}
-      </p>
-      <p
-        class="spell-data-value-number-string"
-        :class="{ 'spell-data-description': componentProps.spellData.healing.description }"
-      >
-        {{
-          componentProps.spellData.healing.description
-            ? componentProps.spellData.healing.description
-            : componentProps.spellData.healing
-        }}
-      </p>
-    </div>
+    <GeneralTitleTextbodyDisplay
+      v-if="componentProps.spellData.healing"
+      class="spell-data"
+      :title="$t('spells.healing')"
+      :textbody="
+        (componentProps.spellData.healing?.description
+          ? componentProps.spellData.healing.description
+          : componentProps.spellData.healing) as string
+      "
+      :textbodyAsDescription="!!componentProps.spellData.healing?.description"
+    />
 
-    <div
+    <GeneralTitleListbodyDisplay
       v-if="componentProps.spellData.components && componentProps.spellData.components.length > 0"
-      class="spell-data card"
-    >
-      <p class="spell-data-title">
-        {{ $t('spells.components.title') }}
-      </p>
-      <div class="components-area">
-        <li
-          v-for="(component, componentsIndex) in componentProps.spellData.components"
-          :key="componentsIndex"
-          class="spell-data-value-list"
-        >
-          {{ component }}
-        </li>
-      </div>
-    </div>
+      class="spell-data"
+      :title="$t('spells.components.title')"
+      :list="componentProps.spellData.components"
+    />
 
-    <div class="spell-data card">
-      <p class="spell-data-title">
-        {{ $t('spells.range') }}
-      </p>
-      <p
-        class="spell-data-value-number-string"
-        :class="{ 'spell-data-description': componentProps.spellData.range.description }"
-      >
-        {{
-          componentProps.spellData.range.description
-            ? componentProps.spellData.range.description
-            : componentProps.spellData.range
-        }}
-      </p>
-    </div>
+    <GeneralTitleTextbodyDisplay
+      class="spell-data"
+      :title="$t('spells.range')"
+      :textbody="
+        (componentProps.spellData.range?.description
+          ? componentProps.spellData.range.description
+          : componentProps.spellData.range) as string
+      "
+      :textbodyAsDescription="!!componentProps.spellData.range?.description"
+    />
 
-    <div class="spell-data card">
-      <p class="spell-data-title">
-        {{ $t('spells.duration') }}
-      </p>
-      <p
-        class="spell-data-value-number-string"
-        :class="{ 'spell-data-description': componentProps.spellData.duration.description }"
-      >
-        {{
-          componentProps.spellData.duration.description
-            ? componentProps.spellData.duration.description
-            : componentProps.spellData.duration
-        }}
-      </p>
-    </div>
+    <GeneralTitleTextbodyDisplay
+      class="spell-data"
+      :title="$t('spells.duration')"
+      :textbody="
+        (componentProps.spellData.duration?.description
+          ? componentProps.spellData.duration.description
+          : componentProps.spellData.duration) as string
+      "
+      :textbodyAsDescription="!!componentProps.spellData.duration?.description"
+    />
 
     <div class="spell-description-area">
       <p
@@ -209,48 +173,9 @@ const componentProps = withDefaults(defineProps<Props>(), {});
 </template>
 
 <style lang="scss" scoped>
-// .spell-data-area {
-//   display: flex;
-//   justify-content: center;
-//   flex-wrap: wrap;
-
-//   .spell-data {
-//     display: flex;
-//     flex-direction: column;
-//     text-align: center;
-//     background: var(--primary-color);
-//     height: 175px;
-//     width: 175px;
-//     margin: 12px;
-
-//     .spell-data-title {
-//       font-size: 28px;
-//       margin-top: 0;
-//       margin-bottom: 4px;
-//     }
-
-//     .components-area {
-//       overflow: auto;
-//     }
-
-//     .spell-data-description {
-//       font-size: 24px !important;
-//     }
-//     .spell-data-text {
-//       font-size: 28px;
-//       margin: auto;
-//     }
-//     .spell-data-value-number-string {
-//       font-size: 36px;
-//       margin: auto;
-//       overflow: auto;
-//     }
-//     .spell-data-value-list {
-//       font-size: 20px;
-//       text-align: left;
-//       padding-right: 4px;
-//     }
-//   }
+.spell-data {
+  margin: 12px;
+}
 
 //   .spell-description-area {
 //     height: 250px;
@@ -313,7 +238,6 @@ const componentProps = withDefaults(defineProps<Props>(), {});
 //   ::-webkit-scrollbar-thumb {
 //     background: rgba(white, 0.7);
 //   }
-// }
 
 // @media (max-width: $phone) {
 //   .spell-description-area {

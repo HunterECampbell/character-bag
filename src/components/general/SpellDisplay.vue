@@ -2,7 +2,7 @@
 import { ref } from 'vue';
 import { mdiBottleTonicPlus, mdiCheckBold, mdiClose, mdiSwordCross } from '@mdi/js';
 import { useSpellsStore } from '@/stores/spells';
-// import SpellData from '@/components/spellLibrary/SpellData.vue';
+import SpellData from '@/components/spellLibrary/SpellData.vue';
 
 import type { Spell } from '@/global-types';
 
@@ -99,8 +99,14 @@ const openModalWithSpellData = () => {
     width="100%"
     height="100%"
   >
-    <v-card id="spell-data-card" class="pa-4" color="global-white" location="center">
-      <div id="spell-data-header-area">
+    <v-card
+      id="spell-data-card"
+      v-click-outside="closeModal"
+      class="pa-4 rounded-lg"
+      color="global-white"
+      location="center"
+    >
+      <div id="spell-data-header-area" class="pb-4">
         <h1 id="spell-data-header" class="text-center">
           {{ componentProps.spell.name }}
         </h1>
@@ -116,11 +122,11 @@ const openModalWithSpellData = () => {
         </v-btn>
       </div>
 
-      <div id="spell-data-body-area" class="py-4 overflow-auto">
-        <!-- <SpellData :spellData="componentProps.spell" /> -->
+      <div id="spell-data-body-area" class="overflow-auto">
+        <SpellData :spellData="componentProps.spell" />
       </div>
 
-      <div id="spell-data-footer-area" class="d-flex justify-end">
+      <div id="spell-data-footer-area" class="pt-6 d-flex justify-end">
         <v-btn
           v-if="!componentProps.learnedSpellIDs.includes(componentProps.spell.id as string)"
           id="learn-cantrip-button"
@@ -157,6 +163,8 @@ const openModalWithSpellData = () => {
 </template>
 
 <style lang="scss" scoped>
+@import '@/styles/index.scss';
+
 .spell-display {
   position: relative;
   border: solid 4px transparent;
@@ -183,12 +191,27 @@ const openModalWithSpellData = () => {
 
 #spell-data-card {
   width: 70%;
+  height: 80%;
   max-height: 80%;
 
   .close-modal-button {
     position: absolute;
-    top: 12px;
+    top: 15px;
     right: 16px;
+  }
+
+  #spell-data-body-area {
+    height: 85%;
+  }
+}
+
+@media (max-width: $phone) {
+  #spell-data-card {
+    width: 90%;
+
+    #spell-data-body-area {
+      height: 80%;
+    }
   }
 }
 </style>

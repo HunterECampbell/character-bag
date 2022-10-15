@@ -20,13 +20,13 @@ export type Spell = {
   id?: string;
   name?: string;
   school?: string;
-  damage?: string | { description: string };
-  healing?: string | { description: string };
+  damage?: { description: string };
+  healing?: { description: string };
   components?: string[];
   ritual?: string;
-  castingTime?: string | { description: string[] };
-  range?: string | { description: string };
-  duration?: string | { description: string };
+  castingTime?: { description: string };
+  range?: { description: string };
+  duration?: { description: string };
   description?: string;
   descriptionList?: string[];
   descriptionAfter?: string;

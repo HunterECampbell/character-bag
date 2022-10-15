@@ -41,13 +41,12 @@ body {
   position: relative;
 }
 
-.v-btn {
+.v-btn:not(.v-btn--icon) {
   width: fit-content;
-
-  .v-btn__content {
-    font-weight: bold;
-    color: var(--primary-text-color);
-  }
+}
+.v-btn__content {
+  font-weight: bold;
+  color: var(--primary-text-color);
 }
 
 // button {
