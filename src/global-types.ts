@@ -27,9 +27,9 @@ export type Spell = {
   castingTime?: { description: string };
   range?: { description: string };
   duration?: { description: string };
-  description?: string;
+  description?: string[];
   descriptionList?: string[];
-  descriptionAfter?: string;
+  descriptionAfter?: string[];
   descriptionTableHeaders?: string[];
   descriptionTableValues?: string[];
 };
