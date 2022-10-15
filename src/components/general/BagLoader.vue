@@ -2,6 +2,8 @@
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
+import BagLogoIcon from '@/assets/svg-components/bag-logo-icon.vue';
+
 export interface Props {
   isLoading: boolean;
   loadingText?: string;
@@ -21,37 +23,31 @@ const calculatedLoadingText = computed(() => {
 </script>
 
 <template>
-  <section v-if="isLoading" class="loader-component">
-    <BagLogoIcon class="logo-loader" />
-    <p class="loading-text">
-      {{ calculatedLoadingText }}
-    </p>
-  </section>
+  <v-overlay
+    :modelValue="componentProps.isLoading"
+    class="loader-component d-flex justify-center align-center flex-column"
+    persistent
+  >
+    <div class="d-flex justify-center align-center flex-column">
+      <BagLogoIcon class="logo-loader" />
+      <p class="loading-text">
+        {{ calculatedLoadingText }}
+      </p>
+    </div>
+  </v-overlay>
 </template>
 
 <style lang="scss" scoped>
-.loader-component {
-  height: 100%;
-  width: 100%;
-  position: absolute;
-  z-index: 100;
-  background: rgba(black, 0.25);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+$logo-size: 64px;
+.logo-loader {
+  height: $logo-size;
+  width: $logo-size;
+  animation: loader 5s infinite forwards;
+}
 
-  .logo-loader {
-    stroke: white;
-    stroke-width: 1.5px;
-    height: 64px;
-    width: 64px;
-    transform-origin: center;
-    animation: loader 5s infinite forwards;
-  }
-
-  .loading-text {
-    font-size: 20px;
-  }
+.loading-text {
+  font-size: 20px;
+  font-weight: bold;
+  color: white;
 }
 </style>

@@ -11,6 +11,7 @@ import level6JSON from '@/dataJSON/spellsJSON/level6JSON';
 import level7JSON from '@/dataJSON/spellsJSON/level7JSON';
 import level8JSON from '@/dataJSON/spellsJSON/level8JSON';
 import level9JSON from '@/dataJSON/spellsJSON/level9JSON';
+
 import SpellDisplay from '@/components/general/SpellDisplay.vue';
 
 import type { Spell } from '@/global-types';
@@ -50,7 +51,7 @@ const getSpellsJSON = () => {
     level9: level9JSON,
   };
   type spellsJSONsKey = keyof typeof spellJSONs;
-  return spellJSONs[componentProps.spellLevel as spellsJSONsKey] as Spell[];
+  return spellJSONs[componentProps.spellLevel as spellsJSONsKey] as unknown as Spell[];
 };
 </script>
 

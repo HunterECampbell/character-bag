@@ -59,9 +59,7 @@ const updateBackground = () => {
   </main>
 </template>
 
-<!-- The trianglify background won't work if this is scoped -->
-<!-- eslint-disable-next-line vue-scoped-css/enforce-style-type -->
-<style lang="scss">
+<style lang="scss" scoped>
 @import '@/styles/index.scss';
 
 #app {
