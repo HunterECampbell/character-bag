@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router';
 
-// import Login from '@/views/Login.vue';
+import LoginView from '@/views/LoginView.vue';
 
 import ArmorView from '@/views/ArmorView.vue';
 import CharacterBagView from '@/views/CharacterBagView.vue';
@@ -20,11 +20,11 @@ import WeaponsView from '@/views/WeaponsView.vue';
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
-    // {
-    //   path: '/',
-    //   name: 'Login',
-    //   component: Login,
-    // },
+    {
+      path: '/',
+      name: 'LoginView',
+      component: LoginView,
+    },
     {
       path: '/Armor',
       name: 'ArmorView',
