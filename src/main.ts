@@ -1,10 +1,9 @@
 import { createPinia } from 'pinia';
 import { createApp } from 'vue';
 import App from '@/App.vue';
+import GoogleSignInPlugin from 'vue3-google-signin';
 import i18n from '@/i18n';
 import router from '@/router/router';
-// import vue3GoogleLogin from 'vue3-google-login';
-// import VueGapi from 'vue-gapi';
 import vuetify from '@/plugins/vuetify';
 import '@/axios';
 import '@/styles/index.scss';
@@ -14,12 +13,8 @@ app
   .use(createPinia())
   .use(i18n)
   .use(router)
-  // .use(vue3GoogleLogin, { clientId: process.env.VUE_APP_GOOGLE_CLIENT_ID })
-  // .use(VueGapi, {
-  //   apiKey: process.env.VUE_APP_GOOGLE_API_KEY,
-  //   clientId: process.env.VUE_APP_GOOGLE_CLIENT_ID,
-  //   discoveryDocs: [],
-  //   scope: '',
-  // })
+  .use(GoogleSignInPlugin, {
+    clientId: import.meta.env.VITE_GOOGLE_CLIENT_ID,
+  })
   .use(vuetify)
   .mount('#app');

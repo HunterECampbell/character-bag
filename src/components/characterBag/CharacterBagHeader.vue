@@ -16,7 +16,6 @@ onMounted(() => {
 
 const routeTo = (routeName: string) => {
   if (route.name !== routeName) router.push({ name: routeName });
-  else window.location.reload();
 };
 </script>
 

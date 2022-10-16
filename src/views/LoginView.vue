@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
+import { useOneTap, type CredentialResponse } from 'vue3-google-signin';
 import { useGeneralStore } from '@/stores/general';
 import { useUserStore } from '@/stores/user';
 
@@ -9,46 +10,28 @@ import BagLoginIcon from '@/assets/svg-components/bag-login-icon.vue';
 const { t } = useI18n();
 
 const generalStore = useGeneralStore();
-// const googleAuthParams = {
-//   client_id: process.env.VUE_APP_GOOGLE_CLIENT_ID,
-// };
-// const googleRenderParams = {
-//   height: 48,
-//   width: 250,
-// };
 const router = useRouter();
 const userStore = useUserStore();
 
-// const onFailure = () => {
-//   generalStore.showAlertError(t('login.login_error'));
-// };
-const signIn = async () => {
-  // const loginData = await this.$gapi.login();
-  // const authData = await loginData.currentUser.getAuthResponse();
+useOneTap({
+  onSuccess: (response: CredentialResponse) => loginSucceeded(response),
+  onError: () => loginFailed(),
+});
 
-  generalStore.setIsLoading(true);
+const loginFailed = () => {
+  console.error('Google Login Failed');
+  generalStore.showAlertError(t('login.login_error'));
+};
+const loginSucceeded = (response: CredentialResponse) => {
+  const token = response.credential;
+  sessionStorage.setItem('jwt', token as string);
 
-  // sessionStorage.setItem('isSignedIn', loginData.currentUser.isSignedIn());
-  if (sessionStorage.getItem('isSignedIn')) {
-    // const user = await this.$gapi.getCurrentUser();
-    // const userInfo = await user.getBasicProfile();
+  if (sessionStorage.getItem('jwt')) {
+    // TODO: Send jwt to BE to process user data (username, email)
+    // Probably: userStore.setUserData(token);
 
-    // const [username, email, token] = await Promise.all([
-    //   userInfo.getGivenName(),
-    //   userInfo.getEmail(),
-    //   authData.id_token,
-    // ]);
-
-    // const payload = {
-    //   username,
-    //   email,
-    //   token,
-    // };
-    // userStore.setUserData(payload);
     router.push({ name: 'CharacterBagView' });
   }
-
-  generalStore.setIsLoading(false);
 };
 </script>
 
@@ -67,23 +50,7 @@ const signIn = async () => {
       {{ $t('login.subheader') }}
     </p>
 
-    <v-btn
-      id="google-sign-in-button"
-      class="mt-8 px-8"
-      :title="$t('login.buttons.titles.sign_in')"
-      color="primary"
-      @click="signIn"
-    >
-      <img
-        id="google-icon"
-        class="mr-4 pa-2 rounded-circle"
-        src="@/assets/pngs/GoogleIcon.png"
-        alt="Google Icon"
-      />
-      <p id="login-button-text">
-        {{ $t('login.buttons.sign_in') }}
-      </p>
-    </v-btn>
+    <GoogleSignInButton class="mt-6" @success="loginSucceeded" @error="loginFailed" />
   </v-card>
 </template>
 
@@ -108,25 +75,6 @@ const signIn = async () => {
 
   #login-subheader {
     font-size: 24px;
-  }
-}
-
-#google-sign-in-button {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 64px;
-  font-size: 18px;
-
-  $google-icon-size: 40px;
-  #google-icon {
-    background: var(--secondary-color);
-    height: $google-icon-size;
-    width: $google-icon-size;
-  }
-
-  #login-button-text {
-    margin-top: 3px;
   }
 }
 

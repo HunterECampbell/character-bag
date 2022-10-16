@@ -27,7 +27,6 @@ const closeMenu = () => {
 const routeTo = (routeName: string) => {
   closeMenu();
   if (route.name !== routeName) router.push({ name: routeName });
-  else closeMenu();
 };
 </script>
 

@@ -99,7 +99,7 @@ const router = createRouter({
 });
 
 router.beforeEach((to, from, next) => {
-  const loggedIn = sessionStorage.getItem('isSignedIn') === 'true';
+  const loggedIn = sessionStorage.getItem('jwt');
 
   if ((!to.name || to.name === 'LoginView') && loggedIn) next({ name: 'CharacterBagView' });
   else if ((!to.name || to.name !== 'LoginView') && !loggedIn) next({ name: 'LoginView' });

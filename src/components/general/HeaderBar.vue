@@ -51,21 +51,14 @@ const currentPageTitle = computed(() => {
   return pageTitle;
 });
 
-// const logout = async () => {
-//   await this.$gapi.logout();
+const logout = async () => {
+  sessionStorage.removeItem('jwt');
 
-//   sessionStorage.setItem('isSignedIn', await this.$gapi.isSignedIn());
-
-//   if (sessionStorage.getItem('isSignedIn') === 'false') {
-//     userStore.setUserData({});
-//     generalStore.setThemeColor();
-
-//     routeTo('Login');
-//   } else generalStore.showAlertError(t('header.logout_error'));
-// };
+  if (!sessionStorage.getItem('jwt')) routeTo('LoginView');
+  else generalStore.showAlertError(t('header.logout_error'));
+};
 const routeTo = (routeName: string) => {
   if (route.name !== routeName) router.push({ name: routeName });
-  else window.location.reload();
 };
 </script>
 
@@ -124,13 +117,13 @@ const routeTo = (routeName: string) => {
       <v-spacer />
 
       <div v-if="route.name !== 'LoginView'" id="header-right">
-        <!-- <v-btn
+        <v-btn
           id="header-logout-button"
           :title="$t('header.buttons.titles.logout')"
           @click="logout"
         >
           {{ $t('header.buttons.logout') }}
-        </v-btn> -->
+        </v-btn>
       </div>
     </v-toolbar>
   </div>
