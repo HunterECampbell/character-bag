@@ -1,3 +1,5 @@
+export type AlertType = 'error' | 'success' | 'warning' | 'info' | undefined;
+
 export type SimpleCharacterData = {
   uuid: string;
   name: string;

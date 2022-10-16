@@ -4,7 +4,6 @@ import { useRouter } from 'vue-router';
 import { useGeneralStore } from '@/stores/general';
 import { useUserStore } from '@/stores/user';
 
-import BagLoader from '@/components/general/BagLoader.vue';
 import BagLoginIcon from '@/assets/svg-components/bag-login-icon.vue';
 
 const { t } = useI18n();
@@ -46,7 +45,7 @@ const signIn = async () => {
     //   token,
     // };
     // userStore.setUserData(payload);
-    router.push({ name: 'CharacterBag' });
+    router.push({ name: 'CharacterBagView' });
   }
 
   generalStore.setIsLoading(false);
@@ -54,12 +53,9 @@ const signIn = async () => {
 </script>
 
 <template>
-  <BagLoader :isLoading="generalStore.isLoadingGetter" />
-
   <v-card
-    v-show="!generalStore.isLoadingGetter"
     id="login-card"
-    class="mx-auto mt-16 py-12 px-8 text-center d-flex justify-center align-center flex-column"
+    class="mx-auto mt-16 py-12 px-8 text-center rounded-lg elevation-4 d-flex justify-center align-center flex-column"
     color="global-white"
   >
     <BagLoginIcon id="bag-logo-login-icon" class="my-2 mx-auto" />

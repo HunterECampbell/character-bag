@@ -6,6 +6,7 @@ export const useGeneralStore = defineStore('general', {
   state: () => {
     return {
       alertMessage: '',
+      alertType: '',
       colorArrays: {
         // RED
         jasper: ['#D9A3AC', '#A63737', '#730202', '#BF2011'],
@@ -61,17 +62,16 @@ export const useGeneralStore = defineStore('general', {
       },
       currentColor: '',
       isLoading: false,
-      showAlertErrorState: false,
-      showAlertSuccess: false,
+      showAlert: false,
     };
   },
 
   getters: {
     alertMessageGetter: (state) => state.alertMessage,
+    alertTypeGetter: (state) => state.alertType,
     currentColorGetter: (state) => state.currentColor,
     isLoadingGetter: (state) => state.isLoading,
-    showAlertErrorGetter: (state) => state.showAlertErrorState,
-    showAlertSuccessGetter: (state) => state.showAlertSuccess,
+    showAlertGetter: (state) => state.showAlert,
   },
 
   actions: {
@@ -113,18 +113,20 @@ export const useGeneralStore = defineStore('general', {
     },
     showAlertError(message: string) {
       this.alertMessage = message;
-      this.showAlertErrorState = true;
+      this.alertType = 'error';
+      this.showAlert = true;
 
       setTimeout(() => {
-        this.showAlertErrorState = false;
+        this.showAlert = false;
       }, 7000);
     },
     showAlertSuccess(message: string) {
       this.alertMessage = message;
-      this.showAlertErrorState = true;
+      this.alertType = 'success';
+      this.showAlert = true;
 
       setTimeout(() => {
-        this.showAlertErrorState = false;
+        this.showAlert = false;
       }, 7000);
     },
   },
