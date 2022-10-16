@@ -2,11 +2,13 @@ import { defineStore } from 'pinia';
 // @ts-expect-error @types/trianglify isn't fully supported yet (Oct. 9, 2022)
 import trianglify from 'trianglify';
 
+import type { AlertType, Color } from '@/global-types';
+
 export const useGeneralStore = defineStore('general', {
   state: () => {
     return {
       alertMessage: '',
-      alertType: '',
+      alertType: undefined as AlertType,
       colorArrays: {
         // RED
         jasper: ['#D9A3AC', '#A63737', '#730202', '#BF2011'],
@@ -60,7 +62,7 @@ export const useGeneralStore = defineStore('general', {
         onyx: ['#364959', '#171F26', '#070B0D'],
         obsidian: ['#3E1F6C', '#201736', '#100B16', '#020103'],
       },
-      currentColor: '',
+      currentColor: undefined as Color,
       isLoading: false,
       showAlert: false,
     };
@@ -104,9 +106,9 @@ export const useGeneralStore = defineStore('general', {
       }
       if (oldCanvasChild === null) document.body.appendChild(pattern.toCanvas());
 
-      if (args.color) localStorage.setItem('currentTheme', args.color);
-      document.documentElement.className = localStorage.getItem('currentTheme') || 'emerald';
-      this.currentColor = localStorage.getItem('currentTheme') || 'emerald';
+      if (args.color) sessionStorage.setItem('currentTheme', args.color);
+      document.documentElement.className = sessionStorage.getItem('currentTheme') || 'emerald';
+      this.currentColor = (sessionStorage.getItem('currentTheme') as Color) || 'emerald';
     },
     setIsLoading(value: boolean) {
       this.isLoading = value;

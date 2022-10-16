@@ -28,8 +28,8 @@ const signIn = async () => {
 
   generalStore.setIsLoading(true);
 
-  // localStorage.setItem('isSignedIn', loginData.currentUser.isSignedIn());
-  if (localStorage.getItem('isSignedIn')) {
+  // sessionStorage.setItem('isSignedIn', loginData.currentUser.isSignedIn());
+  if (sessionStorage.getItem('isSignedIn')) {
     // const user = await this.$gapi.getCurrentUser();
     // const userInfo = await user.getBasicProfile();
 

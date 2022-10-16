@@ -54,9 +54,9 @@ const currentPageTitle = computed(() => {
 // const logout = async () => {
 //   await this.$gapi.logout();
 
-//   localStorage.setItem('isSignedIn', await this.$gapi.isSignedIn());
+//   sessionStorage.setItem('isSignedIn', await this.$gapi.isSignedIn());
 
-//   if (localStorage.getItem('isSignedIn') === 'false') {
+//   if (sessionStorage.getItem('isSignedIn') === 'false') {
 //     userStore.setUserData({});
 //     generalStore.setThemeColor();
 
@@ -72,7 +72,7 @@ const routeTo = (routeName: string) => {
 <template>
   <div id="header-area">
     <v-toolbar id="header" class="px-4 elevation-4" color="global-white">
-      <div v-if="route.name !== 'Login'" id="header-left" class="d-flex align-center">
+      <div v-if="route.name !== 'LoginView'" id="header-left" class="d-flex align-center">
         <v-dialog v-model="showNavMenu" @click:outside="showNavMenu = false">
           <template #activator="{ props }">
             <v-btn
@@ -91,7 +91,7 @@ const routeTo = (routeName: string) => {
         </v-dialog>
 
         <v-btn
-          v-if="route.name === 'CharacterCreation'"
+          v-if="route.name === 'CharacterCreationView'"
           id="back-button"
           :title="$t('header.buttons.titles.close')"
           width="48px"
@@ -111,6 +111,7 @@ const routeTo = (routeName: string) => {
       <div id="header-center" class="d-flex justify-center align-center w-100">
         <v-btn
           id="header-logo-button"
+          :class="{ 'unclickable-button': route.name === 'LoginView' }"
           :title="$t('header.buttons.titles.logo')"
           width="48px"
           icon
@@ -122,7 +123,7 @@ const routeTo = (routeName: string) => {
 
       <v-spacer />
 
-      <div v-if="route.name !== 'Login'" id="header-right">
+      <div v-if="route.name !== 'LoginView'" id="header-right">
         <!-- <v-btn
           id="header-logout-button"
           :title="$t('header.buttons.titles.logout')"

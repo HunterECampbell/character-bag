@@ -1,5 +1,31 @@
 export type AlertType = 'error' | 'success' | 'warning' | 'info' | undefined;
 
+export type Color =
+  | 'jasper'
+  | 'ruby'
+  | 'amber'
+  | 'carnelian'
+  | 'dissonantDiamond'
+  | 'agate'
+  | 'citrineAmethyst'
+  | 'emerald'
+  | 'opal'
+  | 'blueTopaz'
+  | 'lapisLazuli'
+  | 'sapphire'
+  | 'moonstone'
+  | 'amethyst'
+  | 'alexandrite'
+  | 'roseQuartz'
+  | 'tourmaline'
+  | 'tigersEye'
+  | 'bronzite'
+  | 'cacholong'
+  | 'cabochon'
+  | 'onyx'
+  | 'obsidian'
+  | undefined;
+
 export type SimpleCharacterData = {
   uuid: string;
   name: string;

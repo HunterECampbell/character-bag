@@ -7,8 +7,6 @@ import { useGeneralStore } from '@/stores/general';
 import BagLoader from '@/components/general/BagLoader.vue';
 import HeaderBar from '@/components/general/HeaderBar.vue';
 
-import type { AlertType } from '@/global-types';
-
 const generalStore = useGeneralStore();
 // const userStore = useUserStore();
 const vuetifyTheme = useTheme();
@@ -58,13 +56,12 @@ const updateBackground = () => {
 
     <router-view />
 
-    <!-- GLOBAL COMPONENTS -->
     <BagLoader :isLoading="generalStore.isLoadingGetter" />
     <v-alert
       id="global-alert"
       v-model="generalStore.showAlert"
       class="elevation-4 rounded-lg"
-      :type="(generalStore.alertTypeGetter as AlertType)"
+      :type="generalStore.alertTypeGetter"
       width="fit-content"
       max-height="64px"
       location="bottom center"

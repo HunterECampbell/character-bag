@@ -22,7 +22,7 @@ export const useCharactersStore = defineStore('characters', {
           race: 'Lizardfolk',
           icon: 'LizardfolkIcon',
         },
-      ],
+      ] as SimpleCharacterData[],
       dragging: false,
     };
   },

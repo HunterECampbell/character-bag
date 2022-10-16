@@ -98,12 +98,12 @@ const router = createRouter({
   ],
 });
 
-// router.beforeEach((to, from, next) => {
-//   const loggedIn = localStorage.getItem('isSignedIn') === 'true';
+router.beforeEach((to, from, next) => {
+  const loggedIn = sessionStorage.getItem('isSignedIn') === 'true';
 
-//   if ((!to.name || to.name === 'Login') && loggedIn) next({ name: 'CharacterBag' });
-//   else if ((!to.name || to.name !== 'Login') && !loggedIn) next({ name: 'Login' });
-//   else next();
-// });
+  if ((!to.name || to.name === 'LoginView') && loggedIn) next({ name: 'CharacterBagView' });
+  else if ((!to.name || to.name !== 'LoginView') && !loggedIn) next({ name: 'LoginView' });
+  else next();
+});
 
 export default router;
