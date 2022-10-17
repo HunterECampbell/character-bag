@@ -2,14 +2,13 @@
 import { onMounted, watch } from 'vue';
 import { useTheme } from 'vuetify';
 import { useGeneralStore } from '@/stores/general';
-// import { useUserStore } from '@/stores/user';
 
 import BagLoader from '@/components/general/BagLoader.vue';
 import HeaderBar from '@/components/general/HeaderBar.vue';
 
-const generalStore = useGeneralStore();
-// const userStore = useUserStore();
 const vuetifyTheme = useTheme();
+
+const generalStore = useGeneralStore();
 
 onMounted(async () => {
   generalStore.setIsLoading(true);
@@ -17,23 +16,7 @@ onMounted(async () => {
   window.addEventListener('resize', updateBackground);
   generalStore.setThemeColor();
 
-  // const user = await this.$gapi.getCurrentUser();
-  // const [userInfo, authData] = await Promise.all([user.getBasicProfile(), user.getAuthResponse()]);
-
-  // if (userInfo && Object.entries(authData).length > 0) {
-  //   const [username, email, token] = await Promise.all([
-  //     userInfo.getGivenName(),
-  //     userInfo.getEmail(),
-  //     authData.id_token,
-  //   ]);
-
-  //   const payload = {
-  //     username,
-  //     email,
-  //     token,
-  //   };
-  //   userStore.setUserData(payload);
-  // } else userStore.setUserData({});
+  // TODO: Call backend to see if user is already authenticated
 
   generalStore.setIsLoading(false);
 });

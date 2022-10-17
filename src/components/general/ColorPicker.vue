@@ -1,8 +1,9 @@
 <script lang="ts" setup>
 import { useGeneralStore } from '@/stores/general';
 
-const btnSize = '100px';
 const generalStore = useGeneralStore();
+
+const btnSize = '100px';
 </script>
 
 <template>

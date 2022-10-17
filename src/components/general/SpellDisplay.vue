@@ -13,10 +13,11 @@ export interface Props {
 }
 const componentProps = withDefaults(defineProps<Props>(), {});
 
+const spellsStore = useSpellsStore();
+
 const iconSize = '24px';
 const showSpellData = ref(false);
 const spellDisplaySize = '175px';
-const spellsStore = useSpellsStore();
 
 const closeModal = () => {
   showSpellData.value = false;

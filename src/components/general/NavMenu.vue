@@ -17,9 +17,11 @@ import {
 } from '@/assets/svg-components';
 
 const emit = defineEmits(['close-menu']);
-const navBtnSize = '225px';
+
 const route = useRoute();
 const router = useRouter();
+
+const navBtnSize = '225px';
 
 const closeMenu = () => {
   emit('close-menu');

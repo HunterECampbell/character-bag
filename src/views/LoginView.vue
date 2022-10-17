@@ -9,8 +9,9 @@ import BagLoginIcon from '@/assets/svg-components/bag-login-icon.vue';
 
 const { t } = useI18n();
 
-const generalStore = useGeneralStore();
 const router = useRouter();
+
+const generalStore = useGeneralStore();
 const userStore = useUserStore();
 
 useOneTap({

@@ -21,8 +21,9 @@ export interface Props {
 }
 const componentProps = withDefaults(defineProps<Props>(), {});
 
-const spells = ref<Spell[]>([]);
 const spellsStore = useSpellsStore();
+
+const spells = ref<Spell[]>([]);
 
 type learnedSpellsKey = keyof typeof spellsStore.learnedSpells;
 

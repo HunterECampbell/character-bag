@@ -4,7 +4,7 @@ import LoginView from '@/views/LoginView.vue';
 
 import ArmorView from '@/views/ArmorView.vue';
 import CharacterBagView from '@/views/CharacterBagView.vue';
-// import CharacterCreation from "@/views/CharacterCreation.vue";
+import CharacterCreationView from '@/views/CharacterCreationView.vue';
 import DefeatedCreaturesView from '@/views/DefeatedCreaturesView.vue';
 import FeaturesAndTraitsView from '@/views/FeaturesAndTraitsView.vue';
 import InventoryView from '@/views/InventoryView.vue';
@@ -35,11 +35,11 @@ const router = createRouter({
       name: 'CharacterBagView',
       component: CharacterBagView,
     },
-    // {
-    //   path: "/CharacterCreation",
-    //   name: "CharacterCreation",
-    //   component: CharacterCreation,
-    // },
+    {
+      path: '/CharacterCreation',
+      name: 'CharacterCreationView',
+      component: CharacterCreationView,
+    },
     {
       path: '/DefeatedCreatures',
       name: 'DefeatedCreaturesView',

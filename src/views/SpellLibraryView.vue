@@ -1,12 +1,17 @@
 <script lang="ts" setup>
 import { onMounted, ref } from 'vue';
-import { mdiChevronRight } from '@mdi/js';
+import { useI18n } from 'vue-i18n';
 
+import HeaderTabs from '@/components/general/HeaderTabs.vue';
 import SpellLevelLibrary from '@/components/spellLibrary/SpellLevelLibrary.vue';
 
-const chevronIconSize = '32px';
+import type { Tab } from '@/global-types';
+
+const { t } = useI18n();
+
+type TabIndex = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+
 const currentTabIndex = ref(0);
-const previousTabIndex = ref(0);
 const screenSize = ref(0);
 const spellLevels = [
   'cantrips',
@@ -21,57 +26,35 @@ const spellLevels = [
   'level9',
 ];
 const tabs = [
-  { nameValue: 'cantrips', tabIndex: 0 },
-  { nameValue: 'level_1', tabIndex: 1 },
-  { nameValue: 'level_2', tabIndex: 2 },
-  { nameValue: 'level_3', tabIndex: 3 },
-  { nameValue: 'level_4', tabIndex: 4 },
-  { nameValue: 'level_5', tabIndex: 5 },
-  { nameValue: 'level_6', tabIndex: 6 },
-  { nameValue: 'level_7', tabIndex: 7 },
-  { nameValue: 'level_8', tabIndex: 8 },
-  { nameValue: 'level_9', tabIndex: 9 },
+  { nameValue: t('spell_library.buttons.cantrips'), tabIndex: 0 } as Tab,
+  { nameValue: t('spell_library.buttons.level_1'), tabIndex: 1 } as Tab,
+  { nameValue: t('spell_library.buttons.level_2'), tabIndex: 2 } as Tab,
+  { nameValue: t('spell_library.buttons.level_3'), tabIndex: 3 } as Tab,
+  { nameValue: t('spell_library.buttons.level_4'), tabIndex: 4 } as Tab,
+  { nameValue: t('spell_library.buttons.level_5'), tabIndex: 5 } as Tab,
+  { nameValue: t('spell_library.buttons.level_6'), tabIndex: 6 } as Tab,
+  { nameValue: t('spell_library.buttons.level_7'), tabIndex: 7 } as Tab,
+  { nameValue: t('spell_library.buttons.level_8'), tabIndex: 8 } as Tab,
+  { nameValue: t('spell_library.buttons.level_9'), tabIndex: 9 } as Tab,
 ];
 
 onMounted(() => {
   screenSize.value = window.innerWidth;
 });
 
-const updateTabIndexes = (newIndex: number) => {
-  previousTabIndex.value = currentTabIndex.value;
+const updateTabIndexes = (newIndex: TabIndex) => {
   currentTabIndex.value = newIndex;
 };
 </script>
 
 <template>
-  <div id="spell-library-page" class="overflow-auto px-8 pb-2 d-flex flex-column">
+  <div id="spell-library-page" class="px-8 pb-2 d-flex flex-column">
     <div
       v-if="screenSize > 450"
       id="spell-library-header"
       class="py-4 d-flex justify-center align-center"
     >
-      <section id="tabs-area" class="d-flex justify-center align-center flex-wrap">
-        <div v-for="tab in tabs" :key="tab.nameValue">
-          <v-btn
-            :id="`${tab.nameValue}-section-button`"
-            class="tab-button ma-2 py-1 px-2"
-            :class="{ 'active-tab': currentTabIndex === tab.tabIndex }"
-            :title="$t(`spell_library.buttons.titles.${tab.nameValue}`)"
-            :elevation="currentTabIndex === tab.tabIndex ? 4 : 0"
-            @click="updateTabIndexes(tab.tabIndex)"
-          >
-            {{ $t(`spell_library.buttons.${tab.nameValue}`) }}
-          </v-btn>
-
-          <v-icon
-            v-if="tab.tabIndex !== tabs.length - 1"
-            class="next-icon my-2"
-            :icon="mdiChevronRight"
-            :size="chevronIconSize"
-            color="global-dark"
-          />
-        </div>
-      </section>
+      <HeaderTabs :tabs="tabs" :currentTabIndex="currentTabIndex" @tab-change="updateTabIndexes" />
     </div>
 
     <div
@@ -90,31 +73,6 @@ const updateTabIndexes = (newIndex: number) => {
 <style lang="scss" scoped>
 @import '@/styles/index.scss';
 
-.tab-button {
-  background: transparent;
-
-  &:hover {
-    background: var(--primary-color);
-    color: var(--primary-text-color);
-
-    ::v-deep(.v-btn__content) {
-      color: var(--primary-text-color);
-    }
-  }
-
-  ::v-deep(.v-btn__content) {
-    color: $global-dark;
-  }
-}
-.active-tab {
-  background: var(--primary-color);
-  color: var(--primary-text-color);
-
-  ::v-deep(.v-btn__content) {
-    color: var(--primary-text-color);
-  }
-}
-
 #spell-library-body {
   height: 80vh;
 
@@ -125,7 +83,7 @@ const updateTabIndexes = (newIndex: number) => {
       margin-left: 16px;
     }
     &:last-child {
-      margin-right: 24px;
+      margin-right: 16px;
     }
   }
 
@@ -135,26 +93,9 @@ const updateTabIndexes = (newIndex: number) => {
   }
 }
 
-@media (max-width: 1500px) {
-  .tab-button {
-    font-size: 16px;
-  }
-}
-
-@media (max-width: $tablet) {
-  .tab-button {
-    font-size: 18px;
-  }
-}
-
 @media (max-width: $phone) {
   #spell-library-page {
     padding: 8px !important;
-
-    .tab-button,
-    .next-icon {
-      margin-top: 0 !important;
-    }
 
     #spell-library-body {
       margin-top: 24px;

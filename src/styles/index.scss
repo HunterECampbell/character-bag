@@ -41,14 +41,6 @@ body {
   position: relative;
 }
 
-.v-btn:not(.v-btn--icon) {
-  width: fit-content;
-}
-.v-btn__content {
-  font-weight: bold;
-  color: var(--primary-text-color);
-}
-
 canvas {
   position: absolute;
   z-index: -1;
@@ -68,4 +60,24 @@ canvas {
 
 .unclickable-button {
   pointer-events: none;
+}
+
+.v-btn:not(.v-btn--icon) {
+  width: fit-content;
+}
+
+.v-btn__content {
+  font-weight: bold;
+  color: var(--primary-text-color);
+}
+
+.v-btn--disabled {
+  background: $disabled !important;
+
+  .v-btn__content {
+    color: $global-dark !important;
+  }
+}
+.v-btn--disabled.bg-primary {
+  color: transparent !important;
 }

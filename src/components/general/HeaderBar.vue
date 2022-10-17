@@ -23,19 +23,21 @@ import { useRoute, useRouter } from 'vue-router';
 import { BagLogoIcon } from '@/assets/svg-components';
 import NavMenu from '@/components/general/NavMenu.vue';
 
-const generalStore = useGeneralStore();
 const route = useRoute();
 const router = useRouter();
+
+const generalStore = useGeneralStore();
+const userStore = useUserStore();
+
 const showNavMenu = ref(false);
 const { t } = useI18n();
-const userStore = useUserStore();
 
 const currentPageTitle = computed(() => {
   let pageTitle = '';
 
   if (route.name === 'ArmorView') pageTitle = t('page_titles.armor');
   if (route.name === 'CharacterBagView') pageTitle = t('page_titles.character_bag');
-  // if (route.name === 'CharacterCreation') pageTitle = t('page_titles.character_creation');
+  if (route.name === 'CharacterCreationView') pageTitle = t('page_titles.character_creation');
   if (route.name === 'DefeatedCreaturesView') pageTitle = t('page_titles.defeated_creatures');
   if (route.name === 'FeaturesAndTraitsView') pageTitle = t('page_titles.features_and_traits');
   if (route.name === 'InventoryView') pageTitle = t('page_titles.inventory');
@@ -69,7 +71,7 @@ const routeTo = (routeName: string) => {
         <v-dialog v-model="showNavMenu" @click:outside="showNavMenu = false">
           <template #activator="{ props }">
             <v-btn
-              v-if="route.name !== 'CharacterCreation'"
+              v-if="route.name !== 'CharacterCreationView'"
               id="nav-menu-button"
               v-bind="props"
               :title="$t('header.buttons.titles.apps')"

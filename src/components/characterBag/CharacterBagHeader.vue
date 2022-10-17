@@ -5,9 +5,11 @@ import { useCharactersStore } from '@/stores/characters';
 
 import { BagAddCharacterIcon, GeneralDragAndDropIcon } from '@/assets/svg-components';
 
-const charactersStore = useCharactersStore();
 const route = useRoute();
 const router = useRouter();
+
+const charactersStore = useCharactersStore();
+
 const screenSize = ref(0);
 
 onMounted(() => {

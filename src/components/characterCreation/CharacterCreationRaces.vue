@@ -1,49 +1,137 @@
+<!-- <script>
+import { mapGetters, mapMutations } from 'vuex';
+
+export default {
+  computed: {
+    ...mapGetters('characterCreation', ['selectedRace']),
+  },
+};
+</script> -->
+
+<script lang="ts" setup>
+import { onMounted, ref } from 'vue';
+import { useCharacterCreationStore } from '@/stores/characterCreation';
+import { mdiHelp } from '@mdi/js';
+import racesJSON from '@/dataJSON/racesJSON';
+
+// import RaceBonusSelections from '@/components/featuresAndTraits/RaceBonusSelections.vue';
+// import RacialTraits from '@/components/featuresAndTraits/RacialTraits.vue';
+
+import type { Race } from '@/global-types';
+
+import * as icons from '@/assets/svg-components';
+
+// This is actually used below in the HTML <component>
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+type iconsKey = keyof typeof icons;
+
+type AbbreviatedRace = { id: string; name: string; icon: string };
+
+const emit = defineEmits(['update-race']);
+
+const characterCreation = useCharacterCreationStore();
+
+const bonusesAreValid = ref(false);
+const displayedRaceData = ref<Race>();
+const raceCardSize = '250px';
+const races = ref<AbbreviatedRace[]>([]);
+const showRaceData = ref(false);
+
+onMounted(() => {
+  races.value = racesJSON.map((race) => {
+    return { id: race.id, name: race.name, icon: race.icon };
+  });
+});
+
+const closeModal = () => {
+  showRaceData.value = false;
+};
+const deselectRace = () => {
+  characterCreation.setSelectedRace(undefined);
+  closeModal();
+  emit('update-race', false);
+};
+const openModalWithRaceData = (index: number) => {
+  displayedRaceData.value = racesJSON[index] as Race;
+  showRaceData.value = true;
+};
+const selectRace = () => {
+  characterCreation.setSelectedRace(displayedRaceData.value as Race);
+  closeModal();
+  emit('update-race', true);
+};
+// const setBonusesAreValid = (value: boolean) => {
+//   bonusesAreValid.value = value;
+// };
+</script>
+
 <template>
   <div id="character-creation-races-area">
-    <section id="character-creation-races" class="card">
-      <h1 id="creation-races-header" class="card-header">
-        {{ $t('character_creation.races.title') }}
-      </h1>
-
-      <button
-        v-if="selectedRace.id || selectedRace.id === 0"
-        id="deselect-character-button-top"
-        class="red-button"
-        :title="$t('character_creation.races.modal.buttons.titles.deselect_race')"
-        @click="deselectRace"
+    <v-card id="character-creation-races" class="pa-4" color="global-white">
+      <section
+        id="creation-races-header-area"
+        class="d-flex flex-column justify-center align-center"
       >
-        {{ $t('character_creation.races.modal.buttons.deselect_race') }}
-      </button>
+        <h1 id="creation-races-header" class="text-center pb-4">
+          {{ $t('character_creation.races.title') }}
+        </h1>
 
-      <section id="race-cards-area">
-        <button
+        <v-btn
+          v-if="characterCreation.selectedRaceGetter?.id"
+          id="deselect-character-button-top"
+          class="mb-4"
+          :title="$t('character_creation.races.modal.buttons.titles.deselect_race')"
+          color="error"
+          @click="deselectRace"
+        >
+          {{ $t('character_creation.races.modal.buttons.deselect_race') }}
+        </v-btn>
+      </section>
+
+      <section
+        id="creation-races-cards-area"
+        class="px-4 overflow-auto d-flex flex-wrap justify-center align-center"
+      >
+        <v-btn
           v-for="(race, index) in races"
           :id="`${race.id}-button`"
           :key="race.id"
-          class="race-card card"
+          class="race-card pa-0 ma-2 d-flex justify-center align-center"
           :class="{
-            'selected-race': selectedRace.id === race.id || selectedRace.id === 0,
+            'selected-race': characterCreation.selectedRaceGetter?.id === race.id,
           }"
           :title="`${
             race.name ? race.name : $t('character_creation.races.buttons.titles.custom')
           } ${$t('character_creation.races.buttons.titles.default')}`"
-          :disabled="selectedRace.id && selectedRace.id !== race.id"
+          :disabled="
+            !!characterCreation.selectedRaceGetter?.id &&
+            characterCreation.selectedRaceGetter?.id !== race.id
+          "
+          color="primary"
+          :height="raceCardSize"
+          :width="raceCardSize"
           @click="openModalWithRaceData(index)"
         >
-          <p class="race-name">
-            {{ race.name ? race.name : $t('races.custom') }}
-          </p>
-          <component :is="race.icon" v-if="race.icon" class="race-icon" />
-          <mdicon v-else class="custom-icon" name="help" width="187px" height="187px" />
-        </button>
+          <div class="race-card-details d-flex justify-start align-center flex-column">
+            <p class="race-name my-2">
+              {{ race.name ? race.name : $t('races.custom') }}
+            </p>
+            <component
+              :is="icons[`Race${race.icon}` as iconsKey]"
+              v-if="race.icon"
+              class="race-icon"
+            />
+            <v-icon v-else class="custom-icon" :icon="mdiHelp" size="187px" />
+          </div>
+        </v-btn>
       </section>
-    </section>
+    </v-card>
 
     <div v-if="showRaceData" id="race-data-modal" class="modal">
       <div id="race-data-card" v-on-clickaway="closeModal" class="card">
         <div id="race-data-header-area">
           <h1 id="race-data-header" class="card-header">
-            {{ displayedRaceData.name ? displayedRaceData.name : $t('races.custom') }}
+            {{ characterCreation.selectedRaceGetter?.name || $t('races.custom') }}
           </h1>
 
           <button
@@ -55,7 +143,7 @@
           </button>
         </div>
 
-        <div id="race-data-body-area">
+        <!-- <div id="race-data-body-area">
           <RacialTraits :racialData="displayedRaceData" />
 
           <div
@@ -68,15 +156,15 @@
             :racialData="displayedRaceData"
             @allBonusesSelected="setBonusesAreValid"
           />
-        </div>
+        </div> -->
 
         <div id="race-data-footer-area" class="card-footer">
           <button
-            v-if="selectedRace.id !== displayedRaceData.id"
+            v-if="characterCreation.selectedRaceGetter?.id !== displayedRaceData?.id"
             id="select-character-button"
             class="primary-button"
             :title="$t('character_creation.races.modal.buttons.titles.select_race')"
-            :disabled="displayedRaceData.bonuses && !bonusesAreValid"
+            :disabled="displayedRaceData?.bonuses && !bonusesAreValid"
             @click="selectRace"
           >
             {{ $t('character_creation.races.modal.buttons.select_race') }}
@@ -97,164 +185,75 @@
   </div>
 </template>
 
-<script>
-import { mapGetters, mapMutations } from 'vuex';
-import { mixin as clickaway } from 'vue-clickaway';
-import racesJSON from '@/dataJSON/racesJSON';
-import RaceBonusSelections from '@/components/featuresAndTraits/RaceBonusSelections.vue';
-import RacialTraits from '@/components/featuresAndTraits/RacialTraits.vue';
-
-export default {
-  name: 'CharacterCreationRaces',
-  components: {
-    RaceBonusSelections,
-    RacialTraits,
-  },
-  mixins: [clickaway],
-  data() {
-    return {
-      bonusesAreValid: false,
-      displayedRaceData: {},
-      races: [],
-      showRaceData: false,
-    };
-  },
-  computed: {
-    ...mapGetters('characterCreation', ['selectedRace']),
-  },
-  created() {
-    this.races = racesJSON.map((race) => {
-      return { id: race.id, name: race.name, icon: race.icon };
-    });
-  },
-  methods: {
-    ...mapMutations('characterCreation', ['setSelectedRace']),
-    closeModal() {
-      this.showRaceData = false;
-      this.displayedRaceData = {};
-    },
-    deselectRace() {
-      this.setSelectedRace({});
-      this.closeModal();
-      this.$emit('updateRace', false);
-    },
-    openModalWithRaceData(index) {
-      this.displayedRaceData = racesJSON[index];
-      this.showRaceData = true;
-    },
-    selectRace() {
-      this.setSelectedRace(this.displayedRaceData);
-      this.closeModal();
-      this.$emit('updateRace', true);
-    },
-    setBonusesAreValid(e) {
-      this.bonusesAreValid = e;
-    },
-  },
-};
-</script>
-
 <style lang="scss" scoped>
+@import '@/styles/index.scss';
+
 #character-creation-races-area {
-  height: 94%;
-  margin-top: -42px;
+  height: 100%;
 
   #character-creation-races {
-    overflow: auto;
-    height: 100%;
+    height: inherit;
 
-    #deselect-character-button-top {
-      margin: 0 auto;
-      margin-bottom: 16px;
+    #creation-races-header {
+      font-size: 2em;
     }
 
-    #race-cards-area {
-      display: flex;
-      flex-direction: row;
-      justify-content: center;
-      text-align: center;
-      flex-wrap: wrap;
-      padding: 0 16px;
-      overflow: auto;
+    .race-card {
+      border: solid 4px transparent;
 
-      .race-card {
-        height: 250px;
-        width: 250px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        align-self: center;
-        border: solid 4px transparent;
-        background: var(--primary-color);
-        margin: 16px;
-        padding: 0;
-        transition-duration: 0.3s;
-        cursor: pointer;
-
-        &:hover {
-          background: var(--primary-color-lighter);
-          border: solid 4px var(--secondary-text-color);
-        }
-
-        &:disabled {
-          background: $disabled;
-          cursor: default !important;
-          border: solid 4px transparent !important;
-          box-shadow: none !important;
-
-          .race-name {
-            color: var(--secondary-text-color);
-          }
-
-          .race-icon {
-            fill: var(--secondary-text-color);
-          }
-
-          .custom-icon {
-            color: var(--secondary-text-color);
-          }
-        }
-
-        .race-name {
-          font-size: 32px;
-          color: var(--primary-text-color);
-          margin: 8px 0;
-        }
-
-        .race-icon {
-          padding: 8px 0;
-          fill: var(--primary-text-color);
-          height: 70%;
-        }
+      &:disabled {
+        background: $disabled;
+        border: solid 4px transparent !important;
       }
-      .selected-race {
-        border: solid 4px var(--secondary-text-color);
+
+      .race-name {
+        font-size: 24px;
       }
+
+      $icon-size: 187px;
+      .race-icon {
+        fill: var(--primary-text-color);
+        height: $icon-size;
+        width: $icon-size;
+      }
+    }
+    .selected-race {
+      border: solid 4px var(--secondary-text-color);
     }
   }
 
-  #race-data-card {
-    width: 70%;
-    max-height: 80%;
+  #creation-races-cards-area {
+    max-height: 52vh;
+  }
 
-    #race-data-header-area {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
+  //   #race-data-card {
+  //     width: 70%;
+  //     max-height: 80%;
 
-      .card-header {
-        width: 100%;
-        margin-right: -48px;
-      }
+  //     #race-data-header-area {
+  //       display: flex;
+  //       justify-content: flex-end;
+  //       align-items: center;
 
-      .close-modal-button {
-        align-self: flex-start;
-      }
-    }
+  //       .card-header {
+  //         width: 100%;
+  //         margin-right: -48px;
+  //       }
 
-    #race-data-body-area {
-      overflow: auto;
-    }
+  //       .close-modal-button {
+  //         align-self: flex-start;
+  //       }
+  //     }
+
+  //     #race-data-body-area {
+  //       overflow: auto;
+  //     }
+  //   }
+}
+
+@media (max-width: $phone) {
+  #creation-races-cards-area {
+    max-height: 48vh !important;
   }
 }
 </style>
