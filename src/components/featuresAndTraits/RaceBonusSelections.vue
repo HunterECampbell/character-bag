@@ -14,11 +14,7 @@
       <h1 class="card-subheader">
         {{ $t('general_labels.choose') }}
         {{ generalTraits.amount > 0 ? generalTraits.amount : $t('general_labels.your') }}
-        {{
-          generalTraits.amount === 1
-            ? $t('general_labels.racial_trait')
-            : $t('general_labels.racial_traits')
-        }}
+        {{ $t('general_labels.racial_trait', generalTraits.amount) }}
       </h1>
       <div class="bonus-item-area">
         <button
@@ -57,7 +53,7 @@
       <h1 class="card-subheader">
         {{ $t('general_labels.choose') }}
         {{ sizes.amount }}
-        {{ sizes.amount === 1 ? $t('general_labels.size') : $t('general_labels.sizes') }}
+        {{ $t('general_labels.size', sizes.amount) }}
       </h1>
       <div class="bonus-item-area">
         <button
@@ -79,7 +75,7 @@
       <h1 class="card-subheader">
         {{ $t('general_labels.choose') }}
         {{ speeds.amount }}
-        {{ speeds.amount === 1 ? $t('general_labels.speed') : $t('general_labels.speeds') }}
+        {{ $t('general_labels.speed', speeds.amount) }}
       </h1>
       <div class="bonus-item-area">
         <button
@@ -103,9 +99,7 @@
         {{
           racialData.id !== 'custom' ? stats.amount - statUpdateCount : $t('general_labels.your')
         }}
-        {{
-          stats.amount === 1 ? $t('general_labels.stat_bonus') : $t('general_labels.stat_bonuses')
-        }}
+        {{ $t('general_labels.stat_bonus', stats.amount) }}
       </h1>
       <div :key="updateStats" class="bonus-item-area">
         <div
@@ -145,11 +139,7 @@
         {{
           racialData.id !== 'custom' ? skills.amount - skillUpdateCount : $t('general_labels.your')
         }}
-        {{
-          skills.amount === 1
-            ? $t('general_labels.skill_bonus')
-            : $t('general_labels.skill_bonuses')
-        }}
+        {{ $t('general_labels.skill_bonus', skills.amount) }}
       </h1>
       <div :key="updateSkills" class="bonus-item-area">
         <div
@@ -187,11 +177,7 @@
       <h1 class="card-subheader">
         {{ $t('general_labels.choose') }}
         {{ racialData.id !== 'custom' ? proficiencies.amount : $t('general_labels.your') }}
-        {{
-          proficiencies.amount === 1
-            ? $t('general_labels.proficiency')
-            : $t('general_labels.proficiencies')
-        }}
+        {{ $t('general_labels.proficiency', proficiencies.amount) }}
       </h1>
       <div class="bonus-item-area">
         <button
@@ -255,11 +241,7 @@
       <h1 class="card-subheader">
         {{ $t('general_labels.choose') }}
         {{ artisanTools.amount }}
-        {{
-          artisanTools.amount === 1
-            ? $t('general_labels.artisan_tool_proficiency')
-            : $t('general_labels.artisan_tool_proficiencies')
-        }}
+        {{ $t('general_labels.artisan_tool_proficiency', artisanTools.amount) }}
       </h1>
       <div class="bonus-item-area">
         <button
@@ -293,11 +275,7 @@
       <h1 class="card-subheader">
         {{ $t('general_labels.choose') }}
         {{ gamingSets.amount }}
-        {{
-          gamingSets.amount === 1
-            ? $t('general_labels.gaming_set_proficiency')
-            : $t('general_labels.gaming_set_proficiencies')
-        }}
+        {{ $t('general_labels.gaming_set_proficiency', gamingSets.amount) }}
       </h1>
       <div class="bonus-item-area">
         <button
@@ -330,11 +308,7 @@
       <h1 class="card-subheader">
         {{ $t('general_labels.choose') }}
         {{ racialData.id !== 'custom' ? resistances.amount : $t('general_labels.your') }}
-        {{
-          resistances.amount === 1
-            ? $t('general_labels.resistance')
-            : $t('general_labels.resistances')
-        }}
+        {{ $t('general_labels.resistance', resistances.amount) }}
       </h1>
       <div class="bonus-item-area">
         <button
@@ -364,9 +338,7 @@
       <h1 class="card-subheader">
         {{ $t('general_labels.choose') }}
         {{ racialData.id !== 'custom' ? languages.amount : $t('general_labels.your') }}
-        {{
-          languages.amount === 1 ? $t('general_labels.language') : $t('general_labels.languages')
-        }}
+        {{ $t('general_labels.language', languages.amount) }}
       </h1>
       <div class="bonus-item-area">
         <button

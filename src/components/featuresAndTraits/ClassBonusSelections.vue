@@ -15,7 +15,7 @@
       <h1 class="card-subheader">
         {{ $t('general_labels.choose') }}
         {{ lands.amount }}
-        {{ lands.amount === 1 ? $t('general_labels.land') : $t('general_labels.lands') }}
+        {{ $t('general_labels.land', lands.amount) }}
       </h1>
       <h2 class="mini-subheader">
         {{ $t('character_creation.classes.druid.land') }}
@@ -56,11 +56,7 @@
       <h1 class="card-subheader">
         {{ $t('general_labels.choose') }}
         {{ fightingStyles.amount }}
-        {{
-          fightingStyles.amount === 1
-            ? $t('general_labels.fighting_style')
-            : $t('general_labels.fighting_styles')
-        }}
+        {{ $t('general_labels.fighting_style', fightingStyles.amount) }}
       </h1>
       <h2 class="mini-subheader">
         {{ $t('character_creation.classes.fighter.fighting_style') }}
@@ -99,11 +95,7 @@
       <h1 class="card-subheader">
         {{ $t('general_labels.choose') }}
         {{ favoredEnemies.amount }}
-        {{
-          favoredEnemies.amount === 1
-            ? $t('general_labels.favored_enemy')
-            : $t('general_labels.favored_enemies')
-        }}
+        {{ $t('general_labels.favored_enemy', favoredEnemies.amount) }}
       </h1>
       <h2 class="mini-subheader">
         {{ $t('character_creation.classes.ranger.favored_enemy.subheader') }}
@@ -137,11 +129,7 @@
       <h1 class="card-subheader">
         {{ $t('general_labels.choose') }}
         {{ enemyLanguages.amount }}
-        {{
-          enemyLanguages.amount === 1
-            ? $t('general_labels.enemy_language')
-            : $t('general_labels.enemy_languages')
-        }}
+        {{ $t('general_labels.enemy_language', enemyLanguages.amount) }}
       </h1>
       <h2 class="mini-subheader">
         {{ $t('character_creation.classes.ranger.enemy_languages') }}
@@ -178,11 +166,7 @@
       <h1 class="card-subheader">
         {{ $t('general_labels.choose') }}
         {{ favoredTerrains.amount }}
-        {{
-          favoredTerrains.amount === 1
-            ? $t('general_labels.favored_terrain')
-            : $t('general_labels.favored_terrains')
-        }}
+        {{ $t('general_labels.favored_terrain', favoredTerrains.amount) }}
       </h1>
       <h2 class="mini-subheader">
         {{ $t('character_creation.classes.ranger.favored_terrain.subheader') }}
@@ -216,11 +200,7 @@
       <h1 class="card-subheader">
         {{ $t('general_labels.choose') }}
         {{ dragonAncestors.amount }}
-        {{
-          dragonAncestors.amount === 1
-            ? $t('general_labels.dragon_ancestor')
-            : $t('general_labels.dragon_ancestors')
-        }}
+        {{ $t('general_labels.dragon_ancestor', dragonAncestors.amount) }}
       </h1>
       <h2 class="mini-subheader">
         {{ $t('character_creation.classes.sorcerer.dragon_ancestor.subheader') }}
@@ -288,11 +268,7 @@
       <h1 class="card-subheader">
         {{ $t('general_labels.choose') }}
         {{ stats.amount }}
-        {{
-          stats.amount === 1
-            ? $t('general_labels.stat_proficiency')
-            : $t('general_labels.stat_proficiencies')
-        }}
+        {{ $t('general_labels.stat_proficiency', stats.amount) }}
       </h1>
       <div class="bonus-item-area">
         <button
@@ -316,11 +292,7 @@
       <h1 class="card-subheader">
         {{ $t('general_labels.choose') }}
         {{ skills.amount }}
-        {{
-          skills.amount === 1
-            ? $t('general_labels.skill_proficiency')
-            : $t('general_labels.skill_proficiencies')
-        }}
+        {{ $t('general_labels.skill_proficiency', skills.amount) }}
       </h1>
       <div class="bonus-item-area">
         <button
@@ -344,9 +316,7 @@
       <h1 class="card-subheader">
         {{ $t('general_labels.choose') }}
         {{ expertises.amount }}
-        {{
-          expertises.amount === 1 ? $t('general_labels.expertise') : $t('general_labels.expertises')
-        }}
+        {{ $t('general_labels.expertise', expertises.amount) }}
       </h1>
       <h2 class="mini-subheader">
         {{ $t('character_creation.classes.rogue.expertise.subheader_1') }}
@@ -381,11 +351,7 @@
       <h1 class="card-subheader">
         {{ $t('general_labels.choose') }}
         {{ spellModifiers.amount }}
-        {{
-          spellModifiers.amount === 1
-            ? $t('general_labels.spell_modifier')
-            : $t('general_labels.spell_modifiers')
-        }}
+        {{ $t('general_labels.spell_modifier', spellModifiers.amount) }}
       </h1>
       <h2 class="mini-subheader">
         {{ $t('character_creation.classes.labels.spell_modifier') }}
@@ -419,7 +385,7 @@
       <h1 class="card-subheader">
         {{ $t('general_labels.choose') }}
         {{ cantrips.amount }}
-        {{ cantrips.amount === 1 ? $t('general_labels.cantrip') : $t('general_labels.cantrips') }}
+        {{ $t('general_labels.cantrip', cantrips.amount) }}
       </h1>
       <div class="bonus-item-area">
         <button
@@ -443,11 +409,7 @@
       <h1 class="card-subheader">
         {{ $t('general_labels.choose') }}
         {{ level1Spells.amount }}
-        {{
-          level1Spells.amount === 1
-            ? $t('general_labels.level_1_spell')
-            : $t('general_labels.level_1_spells')
-        }}
+        {{ $t('general_labels.level_1_spell', level1Spells.amount) }}
       </h1>
       <div class="bonus-item-area">
         <button
@@ -476,11 +438,7 @@
       <h1 class="card-subheader">
         {{ $t('general_labels.choose') }}
         {{ tools.amount }}
-        {{
-          tools.amount === 1
-            ? $t('general_labels.tool_proficiency')
-            : $t('general_labels.tool_proficiencies')
-        }}
+        {{ $t('general_labels.tool_proficiency', tools.amount) }}
       </h1>
       <div class="bonus-item-area">
         <button
@@ -502,11 +460,7 @@
       <h1 class="card-subheader">
         {{ $t('general_labels.choose') }}
         {{ armors.amount }}
-        {{
-          armors.amount === 1
-            ? $t('general_labels.armor_proficiency')
-            : $t('general_labels.armor_proficiencies')
-        }}
+        {{ $t('general_labels.armor_proficiency', armors.amount) }}
       </h1>
       <div class="bonus-item-area">
         <button
@@ -530,11 +484,7 @@
       <h1 class="card-subheader">
         {{ $t('general_labels.choose') }}
         {{ weapons.amount }}
-        {{
-          weapons.amount === 1
-            ? $t('general_labels.weapon_proficiency')
-            : $t('general_labels.weapon_proficiencies')
-        }}
+        {{ $t('general_labels.weapon_proficiency', weapons.amount) }}
       </h1>
       <div class="bonus-item-area">
         <button
@@ -563,11 +513,7 @@
         <h1 class="card-subheader">
           {{ $t('general_labels.choose') }}
           {{ choice.amount }}
-          {{
-            choice.amount === 1
-              ? $t('general_labels.equipment_item')
-              : $t('general_labels.equipment_items')
-          }}
+          {{ $t('general_labels.equipment_item', choice.amount) }}
         </h1>
         <div
           v-for="(itemGroup, choiceIndex) in choice.choices"

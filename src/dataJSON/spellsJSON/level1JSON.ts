@@ -12,9 +12,9 @@ const level1 = [
       i18n.global.t('spells.components.alarm_1'),
       i18n.global.t('spells.components.alarm_2'),
     ],
-    castingTime: `1 ${i18n.global.t('durations.minute')}`,
-    range: `6 ${i18n.global.t('general_labels.squares')}`,
-    duration: `8 ${i18n.global.t('durations.hours')}`,
+    castingTime: i18n.global.t('durations.minute', 1),
+    range: i18n.global.t('general_labels.square', 6),
+    duration: i18n.global.t('durations.hour', 8),
     description: i18n.global.tm('spells.level_1.alarm.description'),
   },
 
@@ -28,8 +28,8 @@ const level1 = [
       i18n.global.t('spells.components.animal_friendship'),
     ],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
-    range: `6 ${i18n.global.t('general_labels.squares')}`,
-    duration: `24 ${i18n.global.t('durations.hours')}`,
+    range: i18n.global.t('general_labels.square', 6),
+    duration: i18n.global.t('durations.hour', 24),
     description: i18n.global.tm('spells.level_1.animal_friendship.description'),
   },
 
@@ -43,10 +43,11 @@ const level1 = [
       i18n.global.t('spells.components.bane'),
     ],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
-    range: `6 ${i18n.global.t('general_labels.squares')}`,
+    range: i18n.global.t('general_labels.square', 6),
     duration: {
-      description: `${i18n.global.t('durations.concentration')} 1 ${i18n.global.t(
+      description: `${i18n.global.t('durations.concentration')} ${i18n.global.t(
         'durations.minute',
+        1,
       )}`,
     },
     description: i18n.global.tm('spells.level_1.bane.description'),
@@ -62,10 +63,11 @@ const level1 = [
       i18n.global.t('spells.components.bless'),
     ],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
-    range: `6 ${i18n.global.t('general_labels.squares')}`,
+    range: i18n.global.t('general_labels.square', 6),
     duration: {
-      description: `${i18n.global.t('durations.concentration')} 1 ${i18n.global.t(
+      description: `${i18n.global.t('durations.concentration')} ${i18n.global.t(
         'durations.minute',
+        1,
       )}`,
     },
     description: i18n.global.tm('spells.level_1.bless.description'),
@@ -95,8 +97,8 @@ const level1 = [
       i18n.global.t('spells.components.hand_movement'),
     ],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
-    range: `6 ${i18n.global.t('general_labels.squares')}`,
-    duration: `1 ${i18n.global.t('durations.hour')}`,
+    range: i18n.global.t('general_labels.square', 6),
+    duration: i18n.global.t('durations.hour', 1),
     description: i18n.global.tm('spells.level_1.charm_person.description'),
   },
 
@@ -118,7 +120,7 @@ const level1 = [
       i18n.global.t('spells.components.hand_movement'),
     ],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
-    range: `18 ${i18n.global.t('general_labels.squares')}`,
+    range: i18n.global.t('general_labels.square', 18),
     duration: { description: i18n.global.t('durations.instantaneous') },
     description: i18n.global.tm('spells.level_1.chromatic_orb.description'),
   },
@@ -135,7 +137,7 @@ const level1 = [
     ],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
     range: `3 ${i18n.global.t('damage_types.cone')}`,
-    duration: `1 ${i18n.global.t('durations.round')}`,
+    duration: i18n.global.t('durations.round', 1),
     description: i18n.global.tm('spells.level_1.color_spray.description'),
   },
 
@@ -145,8 +147,8 @@ const level1 = [
     school: i18n.global.t('spells.schools.enchantment'),
     components: [i18n.global.t('spells.components.verbal')],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
-    range: `12 ${i18n.global.t('general_labels.squares')}`,
-    duration: `1 ${i18n.global.t('durations.round')}`,
+    range: i18n.global.t('general_labels.square', 12),
+    duration: i18n.global.t('durations.round', 1),
     description: i18n.global.tm('spells.level_1.command.description'),
     descriptionList: i18n.global.tm('spells.level_1.command.description_list'),
     descriptionAfter: i18n.global.tm('spells.level_1.command.description_after'),
@@ -164,7 +166,7 @@ const level1 = [
     ],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
     range: i18n.global.t('general_labels.self'),
-    duration: `1 ${i18n.global.t('durations.hour')}`,
+    duration: i18n.global.t('durations.hour', 1),
     description: i18n.global.tm('spells.level_1.comprehend_languages.description'),
   },
 
@@ -179,7 +181,7 @@ const level1 = [
       i18n.global.t('spells.components.destroy_water'),
     ],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
-    range: `6 ${i18n.global.t('general_labels.squares')}`,
+    range: i18n.global.t('general_labels.square', 6),
     duration: { description: i18n.global.t('durations.instantaneous') },
     description: i18n.global.tm('spells.level_1.create_or_destroy_water.description'),
     descriptionList: i18n.global.tm('spells.level_1.create_or_destroy_water.description_list'),
@@ -214,8 +216,9 @@ const level1 = [
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
     range: i18n.global.t('general_labels.self'),
     duration: {
-      description: `${i18n.global.t('durations.concentration')} 10 ${i18n.global.t(
-        'durations.minutes',
+      description: `${i18n.global.t('durations.concentration')} ${i18n.global.t(
+        'durations.minute',
+        10,
       )}`,
     },
     description: i18n.global.tm('spells.level_1.detect_evil_and_good.description'),
@@ -233,8 +236,9 @@ const level1 = [
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
     range: i18n.global.t('general_labels.self'),
     duration: {
-      description: `${i18n.global.t('durations.concentration')} 10 ${i18n.global.t(
-        'durations.minutes',
+      description: `${i18n.global.t('durations.concentration')} ${i18n.global.t(
+        'durations.minute',
+        10,
       )}`,
     },
     description: i18n.global.tm('spells.level_1.detect_magic.description'),
@@ -253,8 +257,9 @@ const level1 = [
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
     range: i18n.global.t('general_labels.self'),
     duration: {
-      description: `${i18n.global.t('durations.concentration')} 10 ${i18n.global.t(
-        'durations.minutes',
+      description: `${i18n.global.t('durations.concentration')} ${i18n.global.t(
+        'durations.minute',
+        10,
       )}`,
     },
     description: i18n.global.tm('spells.level_1.detect_poison_and_disease.description'),
@@ -271,7 +276,7 @@ const level1 = [
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
     range: i18n.global.t('general_labels.self'),
     duration: {
-      description: `1 ${i18n.global.t('durations.hour')}`,
+      description: i18n.global.t('durations.hour', 1),
     },
     description: i18n.global.tm('spells.level_1.disguise_self.description'),
   },
@@ -288,8 +293,9 @@ const level1 = [
     castingTime: `1 ${i18n.global.t('general_labels.bonus_action')}`,
     range: i18n.global.t('general_labels.self'),
     duration: {
-      description: `${i18n.global.t('durations.concentration')} 1 ${i18n.global.t(
+      description: `${i18n.global.t('durations.concentration')} ${i18n.global.t(
         'durations.minute',
+        1,
       )}`,
     },
     description: i18n.global.tm('spells.level_1.divine_favor.description'),
@@ -304,10 +310,11 @@ const level1 = [
       i18n.global.t('spells.components.hand_movement'),
     ],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
-    range: `18 ${i18n.global.t('general_labels.squares')}`,
+    range: i18n.global.t('general_labels.square', 18),
     duration: {
-      description: `${i18n.global.t('durations.concentration')} 1 ${i18n.global.t(
+      description: `${i18n.global.t('durations.concentration')} ${i18n.global.t(
         'durations.minute',
+        1,
       )}`,
     },
     description: i18n.global.tm('spells.level_1.entangle.description'),
@@ -324,8 +331,9 @@ const level1 = [
     castingTime: `1 ${i18n.global.t('general_labels.bonus_action')}`,
     range: i18n.global.t('general_labels.self'),
     duration: {
-      description: `${i18n.global.t('durations.concentration')} 10 ${i18n.global.t(
-        'durations.minutes',
+      description: `${i18n.global.t('durations.concentration')} ${i18n.global.t(
+        'durations.minute',
+        10,
       )}`,
     },
     description: i18n.global.tm('spells.level_1.expeditious_retreat.description'),
@@ -337,10 +345,11 @@ const level1 = [
     school: i18n.global.t('spells.schools.evocation'),
     components: [i18n.global.t('spells.components.verbal')],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
-    range: `12 ${i18n.global.t('general_labels.squares')}`,
+    range: i18n.global.t('general_labels.square', 12),
     duration: {
-      description: `${i18n.global.t('durations.concentration')} 1 ${i18n.global.t(
+      description: `${i18n.global.t('durations.concentration')} ${i18n.global.t(
         'durations.minute',
+        1,
       )}`,
     },
     description: i18n.global.tm('spells.level_1.faerie_fire.description'),
@@ -362,7 +371,7 @@ const level1 = [
     ],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
     range: i18n.global.t('general_labels.self'),
-    duration: `1 ${i18n.global.t('durations.hour')}`,
+    duration: i18n.global.t('durations.hour', 1),
     description: i18n.global.tm('spells.level_1.false_life.description'),
   },
 
@@ -379,8 +388,8 @@ const level1 = [
         'spells.reactions.feather_fall',
       )}`,
     },
-    range: `12 ${i18n.global.t('general_labels.squares')}`,
-    duration: `1 ${i18n.global.t('durations.minute')}`,
+    range: i18n.global.t('general_labels.square', 12),
+    duration: i18n.global.t('durations.minute', 1),
     description: i18n.global.tm('spells.level_1.feather_fall.description'),
   },
 
@@ -394,8 +403,8 @@ const level1 = [
       i18n.global.t('spells.components.hand_movement'),
       i18n.global.t('spells.components.find_familiar'),
     ],
-    castingTime: `1 ${i18n.global.t('durations.hour')}`,
-    range: `2 ${i18n.global.t('general_labels.squares')}`,
+    castingTime: i18n.global.t('durations.hour', 1),
+    range: i18n.global.t('general_labels.square', 2),
     duration: { description: i18n.global.t('durations.instantaneous') },
     description: i18n.global.tm('spells.level_1.find_familiar.description'),
     descriptionList: i18n.global.tm('spells.level_1.find_familiar.description_list'),
@@ -412,8 +421,8 @@ const level1 = [
       i18n.global.t('spells.components.floating_disk'),
     ],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
-    range: `6 ${i18n.global.t('general_labels.squares')}`,
-    duration: `1 ${i18n.global.t('durations.hour')}`,
+    range: i18n.global.t('general_labels.square', 6),
+    duration: i18n.global.t('durations.hour', 1),
     description: i18n.global.tm('spells.level_1.floating_disk.description'),
   },
 
@@ -426,10 +435,11 @@ const level1 = [
       i18n.global.t('spells.components.hand_movement'),
     ],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
-    range: `24 ${i18n.global.t('general_labels.squares')}`,
+    range: i18n.global.t('general_labels.square', 24),
     duration: {
-      description: `${i18n.global.t('durations.concentration')} 1 ${i18n.global.t(
+      description: `${i18n.global.t('durations.concentration')} ${i18n.global.t(
         'durations.hour',
+        1,
       )}`,
     },
     description: i18n.global.tm('spells.level_1.fog_cloud.description'),
@@ -463,8 +473,8 @@ const level1 = [
       i18n.global.t('spells.components.grease'),
     ],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
-    range: `12 ${i18n.global.t('general_labels.squares')}`,
-    duration: `1 ${i18n.global.t('durations.minute')}`,
+    range: i18n.global.t('general_labels.square', 12),
+    duration: i18n.global.t('durations.minute', 1),
     description: i18n.global.tm('spells.level_1.grease.description'),
   },
 
@@ -478,8 +488,8 @@ const level1 = [
       i18n.global.t('spells.components.hand_movement'),
     ],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
-    range: `24 ${i18n.global.t('general_labels.squares')}`,
-    duration: `1 ${i18n.global.t('durations.round')}`,
+    range: i18n.global.t('general_labels.square', 24),
+    duration: i18n.global.t('durations.round', 1),
     description: i18n.global.tm('spells.level_1.guiding_bolt.description'),
   },
 
@@ -492,7 +502,7 @@ const level1 = [
     },
     components: [i18n.global.t('spells.components.verbal')],
     castingTime: `1 ${i18n.global.t('general_labels.bonus_action')}`,
-    range: `12 ${i18n.global.t('general_labels.squares')}`,
+    range: i18n.global.t('general_labels.square', 12),
     duration: { description: i18n.global.t('durations.instantaneous') },
     description: i18n.global.tm('spells.level_1.healing_word.description'),
   },
@@ -511,7 +521,7 @@ const level1 = [
         'spells.reactions.hellish_rebuke',
       )}`,
     },
-    range: `12 ${i18n.global.t('general_labels.squares')}`,
+    range: i18n.global.t('general_labels.square', 12),
     duration: { description: i18n.global.t('durations.instantaneous') },
     description: i18n.global.tm('spells.level_1.hellish_rebuke.description'),
   },
@@ -527,8 +537,9 @@ const level1 = [
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
     range: i18n.global.t('general_labels.touch'),
     duration: {
-      description: `${i18n.global.t('durations.concentration')} 1 ${i18n.global.t(
+      description: `${i18n.global.t('durations.concentration')} ${i18n.global.t(
         'durations.minute',
+        1,
       )}`,
     },
     description: i18n.global.tm('spells.level_1.heroism.description'),
@@ -545,10 +556,11 @@ const level1 = [
       i18n.global.t('spells.components.hideous_laughter_2'),
     ],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
-    range: `6 ${i18n.global.t('general_labels.squares')}`,
+    range: i18n.global.t('general_labels.square', 6),
     duration: {
-      description: `${i18n.global.t('durations.concentration')} 1 ${i18n.global.t(
+      description: `${i18n.global.t('durations.concentration')} ${i18n.global.t(
         'durations.minute',
+        1,
       )}`,
     },
     description: i18n.global.tm('spells.level_1.hideous_laughter.description'),
@@ -561,10 +573,11 @@ const level1 = [
     damage: '+1d6',
     components: [i18n.global.t('spells.components.verbal')],
     castingTime: `1 ${i18n.global.t('general_labels.bonus_action')}`,
-    range: `18 ${i18n.global.t('general_labels.squares')}`,
+    range: i18n.global.t('general_labels.square', 18),
     duration: {
-      description: `${i18n.global.t('durations.concentration')} 1 ${i18n.global.t(
+      description: `${i18n.global.t('durations.concentration')} ${i18n.global.t(
         'durations.hour',
+        1,
       )}`,
     },
     description: i18n.global.tm('spells.level_1.hunters_mark.description'),
@@ -581,7 +594,7 @@ const level1 = [
       i18n.global.t('spells.components.identify_1'),
       i18n.global.t('spells.components.identify_2'),
     ],
-    castingTime: `1 ${i18n.global.t('durations.minute')}`,
+    castingTime: i18n.global.t('durations.minute', 1),
     range: i18n.global.t('general_labels.touch'),
     duration: { description: i18n.global.t('durations.instantaneous') },
     description: i18n.global.tm('spells.level_1.identify.description'),
@@ -596,9 +609,9 @@ const level1 = [
       i18n.global.t('spells.components.hand_movement'),
       i18n.global.t('spells.components.illusory_script'),
     ],
-    castingTime: `1 ${i18n.global.t('durations.minute')}`,
+    castingTime: i18n.global.t('durations.minute', 1),
     range: i18n.global.t('general_labels.touch'),
-    duration: `10 ${i18n.global.t('durations.days')}`,
+    duration: i18n.global.t('durations.day', 10),
     description: i18n.global.tm('spells.level_1.illusory_script.description'),
   },
 
@@ -628,7 +641,7 @@ const level1 = [
     ],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
     range: i18n.global.t('general_labels.touch'),
-    duration: `1 ${i18n.global.t('durations.minute')}`,
+    duration: i18n.global.t('durations.minute', 1),
     description: i18n.global.tm('spells.level_1.jump.description'),
   },
 
@@ -643,7 +656,7 @@ const level1 = [
     ],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
     range: i18n.global.t('general_labels.touch'),
-    duration: `1 ${i18n.global.t('durations.hour')}`,
+    duration: i18n.global.t('durations.hour', 1),
     description: i18n.global.tm('spells.level_1.longstrider.description'),
   },
 
@@ -658,7 +671,7 @@ const level1 = [
     ],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
     range: i18n.global.t('general_labels.touch'),
-    duration: `8 ${i18n.global.t('durations.hours')}`,
+    duration: i18n.global.t('durations.hour', 8),
     description: i18n.global.tm('spells.level_1.mage_armor.description'),
   },
 
@@ -676,7 +689,7 @@ const level1 = [
       i18n.global.t('spells.components.hand_movement'),
     ],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
-    range: `24 ${i18n.global.t('general_labels.squares')}`,
+    range: i18n.global.t('general_labels.square', 24),
     duration: { description: i18n.global.t('durations.instantaneous') },
     description: i18n.global.tm('spells.level_1.magic_missile.description'),
   },
@@ -693,8 +706,9 @@ const level1 = [
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
     range: i18n.global.t('general_labels.touch'),
     duration: {
-      description: `${i18n.global.t('durations.concentration')} 10 ${i18n.global.t(
-        'durations.minutes',
+      description: `${i18n.global.t('durations.concentration')} ${i18n.global.t(
+        'durations.minute',
+        10,
       )}`,
     },
     description: i18n.global.tm('spells.level_1.protection_from_evil_and_good.description'),
@@ -710,7 +724,7 @@ const level1 = [
       i18n.global.t('spells.components.hand_movement'),
     ],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
-    range: `2 ${i18n.global.t('general_labels.squares')}`,
+    range: i18n.global.t('general_labels.square', 2),
     duration: { description: i18n.global.t('durations.instantaneous') },
     description: i18n.global.tm('spells.level_1.purify_food_and_drink.description'),
   },
@@ -725,8 +739,8 @@ const level1 = [
       i18n.global.t('spells.components.sanctuary'),
     ],
     castingTime: `1 ${i18n.global.t('general_labels.bonus_action')}`,
-    range: `6 ${i18n.global.t('general_labels.squares')}`,
-    duration: `1 ${i18n.global.t('durations.minute')}`,
+    range: i18n.global.t('general_labels.square', 6),
+    duration: i18n.global.t('durations.minute', 1),
     description: i18n.global.tm('spells.level_1.sanctuary.description'),
   },
 
@@ -744,7 +758,7 @@ const level1 = [
       )}`,
     },
     range: i18n.global.t('general_labels.self'),
-    duration: `1 ${i18n.global.t('durations.round')}`,
+    duration: i18n.global.t('durations.round', 1),
     description: i18n.global.tm('spells.level_1.shield.description'),
   },
 
@@ -758,10 +772,11 @@ const level1 = [
       i18n.global.t('spells.components.shield_of_faith'),
     ],
     castingTime: `1 ${i18n.global.t('general_labels.bonus_action')}`,
-    range: `12 ${i18n.global.t('general_labels.squares')}`,
+    range: i18n.global.t('general_labels.square', 12),
     duration: {
-      description: `${i18n.global.t('durations.concentration')} 10 ${i18n.global.t(
-        'durations.minutes',
+      description: `${i18n.global.t('durations.concentration')} ${i18n.global.t(
+        'durations.minute',
+        10,
       )}`,
     },
     description: i18n.global.tm('spells.level_1.shield_of_faith.description'),
@@ -777,10 +792,11 @@ const level1 = [
       i18n.global.t('spells.components.silent_image'),
     ],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
-    range: `12 ${i18n.global.t('general_labels.squares')}`,
+    range: i18n.global.t('general_labels.square', 12),
     duration: {
-      description: `${i18n.global.t('durations.concentration')} 10 ${i18n.global.t(
-        'durations.minutes',
+      description: `${i18n.global.t('durations.concentration')} ${i18n.global.t(
+        'durations.minute',
+        10,
       )}`,
     },
     description: i18n.global.tm('spells.level_1.silent_image.description'),
@@ -797,8 +813,8 @@ const level1 = [
       i18n.global.t('spells.components.sleep'),
     ],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
-    range: `18 ${i18n.global.t('general_labels.squares')}`,
-    duration: `1 ${i18n.global.t('durations.minute')}`,
+    range: i18n.global.t('general_labels.square', 18),
+    duration: i18n.global.t('durations.minute', 1),
     description: i18n.global.tm('spells.level_1.sleep.description'),
   },
 
@@ -813,7 +829,7 @@ const level1 = [
     ],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
     range: i18n.global.t('general_labels.self'),
-    duration: `10 ${i18n.global.t('durations.minutes')}`,
+    duration: i18n.global.t('durations.minute', 10),
     description: i18n.global.tm('spells.level_1.speak_with_animals.description'),
   },
 
@@ -848,8 +864,8 @@ const level1 = [
       i18n.global.t('spells.components.unseen_servant_2'),
     ],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
-    range: `12 ${i18n.global.t('general_labels.squares')}`,
-    duration: `1 ${i18n.global.t('durations.hour')}`,
+    range: i18n.global.t('general_labels.square', 12),
+    duration: i18n.global.t('durations.hour', 1),
     description: i18n.global.tm('spells.level_1.unseen_servant.description'),
   },
 ];

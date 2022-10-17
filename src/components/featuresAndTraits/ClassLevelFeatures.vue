@@ -192,11 +192,7 @@
 
           <div v-if="feature.bonuses && feature.bonuses.length > 0" class="feature-data card">
             <p class="feature-data-title">
-              {{
-                feature.bonuses.length === 1
-                  ? $t('character_creation.classes.labels.bonus')
-                  : $t('character_creation.classes.labels.bonuses')
-              }}
+              {{ $t('character_creation.classes.labels.bonus', feature.bonuses.length) }}
             </p>
             <div
               class="list-area"

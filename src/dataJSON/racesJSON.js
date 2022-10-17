@@ -65,12 +65,12 @@ const races = [
         wisdom: 1,
       },
       size: i18n.t('sizes.medium'),
-      speed: `5 ${i18n.t('general_labels.squares')}`,
+      speed: i18n.t('general_labels.square', 5),
       languages: [i18n.t('languages.common')],
       general: [
         {
           title: i18n.t('racial_traits.flight'),
-          value: `10 ${i18n.t('general_labels.squares')}`,
+          value: i18n.t('general_labels.square', 10),
         },
         {
           title: i18n.t('racial_traits.talons'),
@@ -93,11 +93,11 @@ const races = [
       languages: [i18n.t('languages.common')],
       resistances: [i18n.t('damage_types.radiant')],
       size: i18n.t('sizes.medium'),
-      speed: `6 ${i18n.t('general_labels.squares')}`,
+      speed: i18n.t('general_labels.square', 6),
       general: [
         {
           title: i18n.t('racial_traits.dark_vision'),
-          value: `12 ${i18n.t('general_labels.squares')}`,
+          value: i18n.t('general_labels.square', 12),
         },
         {
           title: i18n.t('racial_traits.radiant_flux.title'),
@@ -126,13 +126,13 @@ const races = [
         strength: 2,
       },
       size: i18n.t('sizes.medium'),
-      speed: `6 ${i18n.t('general_labels.squares')}`,
+      speed: i18n.t('general_labels.square', 6),
       languages: [i18n.t('languages.common'), i18n.t('languages.goblin')],
       proficiencies: [i18n.t('skills.stealth')],
       general: [
         {
           title: i18n.t('racial_traits.dark_vision'),
-          value: `12 ${i18n.t('general_labels.squares')}`,
+          value: i18n.t('general_labels.square', 12),
         },
         {
           title: i18n.t('racial_traits.long_limbed.title'),
@@ -160,7 +160,7 @@ const races = [
         wisdom: 1,
       },
       size: i18n.t('sizes.medium'),
-      speed: `8 ${i18n.t('general_labels.squares')}`,
+      speed: i18n.t('general_labels.square', 8),
       languages: [i18n.t('languages.common'), i18n.t('languages.sylvan')],
       general: [
         {
@@ -209,13 +209,13 @@ const races = [
         dexterity: 1,
       },
       size: i18n.t('sizes.medium'),
-      speed: `6 ${i18n.t('general_labels.squares')}`,
+      speed: i18n.t('general_labels.square', 6),
       languages: [i18n.t('languages.common')],
       advantages: [i18n.t('effects.charmed')],
       general: [
         {
           title: i18n.t('racial_traits.dark_vision'),
-          value: `12 ${i18n.t('general_labels.squares')}`,
+          value: i18n.t('general_labels.square', 12),
         },
         {
           title: i18n.t('racial_traits.fey_ancestry.title'),
@@ -248,13 +248,13 @@ const races = [
         strength: 2,
       },
       size: i18n.t('sizes.medium'),
-      speed: `6 ${i18n.t('general_labels.squares')}`,
+      speed: i18n.t('general_labels.square', 6),
       languages: [i18n.t('languages.common'), i18n.t('languages.draconic')],
       resistances: [i18n.t('racial_traits.draconic_ancestry.resistance')],
       general: [
         {
           title: i18n.t('racial_traits.dark_vision'),
-          value: `12 ${i18n.t('general_labels.squares')}`,
+          value: i18n.t('general_labels.square', 12),
         },
       ],
     },
@@ -349,7 +349,7 @@ const races = [
         constitution: 2,
       },
       size: i18n.t('sizes.medium'),
-      speed: `5 ${i18n.t('general_labels.squares')}`,
+      speed: i18n.t('general_labels.square', 5),
       languages: [i18n.t('languages.common'), i18n.t('languages.dwarvish')],
       advantages: [i18n.t('damage_types.poison')],
       resistances: [i18n.t('damage_types.poison')],
@@ -362,7 +362,7 @@ const races = [
       general: [
         {
           title: i18n.t('racial_traits.dark_vision'),
-          value: `12 ${i18n.t('general_labels.squares')}`,
+          value: i18n.t('general_labels.square', 12),
         },
       ],
     },
@@ -389,7 +389,7 @@ const races = [
         dexterity: 2,
       },
       size: i18n.t('sizes.medium'),
-      speed: `6 ${i18n.t('general_labels.squares')}`,
+      speed: i18n.t('general_labels.square', 6),
       languages: [i18n.t('languages.common'), i18n.t('languages.elvish')],
       advantages: [i18n.t('effects.charmed')],
       proficiencies: [i18n.t('skills.perception')],
@@ -420,7 +420,7 @@ const races = [
         strength: -6,
       },
       size: i18n.t('sizes.tiny'),
-      speed: `4 ${i18n.t('general_labels.squares')}`,
+      speed: i18n.t('general_labels.square', 4),
       languages: [i18n.t('languages.common'), i18n.t('languages.sylvan')],
       disadvantages: [i18n.t('stats.strength')],
       proficiencies: [i18n.t('skills.perception'), i18n.t('skills.stealth')],
@@ -447,7 +447,7 @@ const races = [
         },
         {
           title: i18n.t('racial_traits.flight'),
-          value: `8 ${i18n.t('general_labels.squares')}`,
+          value: i18n.t('general_labels.square', 8),
         },
         {
           title: i18n.t('racial_traits.fragile.title'),
@@ -479,7 +479,7 @@ const races = [
         dexterity: 1,
       },
       size: i18n.t('sizes.medium'),
-      speed: `6 ${i18n.t('general_labels.squares')}`,
+      speed: i18n.t('general_labels.square', 6),
       languages: [i18n.t('languages.common'), i18n.t('languages.primordial')],
       spells: [{ id: 'levitate', name: i18n.t('spells.level_2.levitate.name') }],
       general: [
@@ -503,7 +503,7 @@ const races = [
         strength: 1,
       },
       size: i18n.t('sizes.medium'),
-      speed: `6 ${i18n.t('general_labels.squares')}`,
+      speed: i18n.t('general_labels.square', 6),
       languages: [i18n.t('languages.common'), i18n.t('languages.primordial')],
       spells: [
         {
@@ -532,7 +532,7 @@ const races = [
         intelligence: 1,
       },
       size: i18n.t('sizes.medium'),
-      speed: `6 ${i18n.t('general_labels.squares')}`,
+      speed: i18n.t('general_labels.square', 6),
       languages: [i18n.t('languages.common'), i18n.t('languages.primordial')],
       resistances: [i18n.t('damage_types.fire')],
       levels: {
@@ -554,7 +554,7 @@ const races = [
       general: [
         {
           title: i18n.t('racial_traits.dark_vision'),
-          value: `12 ${i18n.t('general_labels.squares')}`,
+          value: i18n.t('general_labels.square', 12),
         },
       ],
     },
@@ -571,7 +571,7 @@ const races = [
         wisdom: 1,
       },
       size: i18n.t('sizes.medium'),
-      speed: `6 ${i18n.t('general_labels.squares')}`,
+      speed: i18n.t('general_labels.square', 6),
       languages: [i18n.t('languages.common'), i18n.t('languages.primordial')],
       resistances: [i18n.t('damage_types.acid')],
       spells: [
@@ -598,7 +598,7 @@ const races = [
         },
         {
           title: i18n.t('racial_traits.swim'),
-          value: `6 ${i18n.t('general_labels.squares')}`,
+          value: i18n.t('general_labels.square', 6),
         },
       ],
     },
@@ -614,12 +614,12 @@ const races = [
         intelligence: 2,
       },
       size: i18n.t('sizes.small'),
-      speed: `5 ${i18n.t('general_labels.squares')}`,
+      speed: i18n.t('general_labels.square', 5),
       languages: [i18n.t('languages.common'), i18n.t('languages.gnomish')],
       general: [
         {
           title: i18n.t('racial_traits.dark_vision'),
-          value: `12 ${i18n.t('general_labels.squares')}`,
+          value: i18n.t('general_labels.square', 12),
         },
         {
           title: i18n.t('racial_traits.gnomish_cunning.title'),
@@ -641,7 +641,7 @@ const races = [
         intelligence: 2,
       },
       size: i18n.t('sizes.small'),
-      speed: `5 ${i18n.t('general_labels.squares')}`,
+      speed: i18n.t('general_labels.square', 5),
       languages: [i18n.t('languages.common'), i18n.t('languages.goblin')],
       proficiencies: [
         i18n.t('skills.history'),
@@ -652,7 +652,7 @@ const races = [
       general: [
         {
           title: i18n.t('racial_traits.dark_vision'),
-          value: `12 ${i18n.t('general_labels.squares')}`,
+          value: i18n.t('general_labels.square', 12),
         },
         {
           title: i18n.t('racial_traits.goblin_inspiration.title'),
@@ -699,13 +699,13 @@ const races = [
         charisma: 2,
       },
       size: i18n.t('sizes.medium'),
-      speed: `6 ${i18n.t('general_labels.squares')}`,
+      speed: i18n.t('general_labels.square', 6),
       languages: [i18n.t('languages.common'), i18n.t('languages.elvish')],
       advantages: [i18n.t('effects.charmed')],
       general: [
         {
           title: i18n.t('racial_traits.dark_vision'),
-          value: `12 ${i18n.t('general_labels.squares')}`,
+          value: i18n.t('general_labels.square', 12),
         },
         {
           title: i18n.t('racial_traits.fey_ancestry.title'),
@@ -744,13 +744,13 @@ const races = [
         strength: 2,
       },
       size: i18n.t('sizes.medium'),
-      speed: `6 ${i18n.t('general_labels.squares')}`,
+      speed: i18n.t('general_labels.square', 6),
       languages: [i18n.t('languages.common'), i18n.t('languages.orc')],
       advantages: [i18n.t('skills.intimidation')],
       general: [
         {
           title: i18n.t('racial_traits.dark_vision'),
-          value: `12 ${i18n.t('general_labels.squares')}`,
+          value: i18n.t('general_labels.square', 12),
         },
         {
           title: i18n.t('racial_traits.relentless_endurance.title'),
@@ -776,7 +776,7 @@ const races = [
         dexterity: 2,
       },
       size: i18n.t('sizes.small'),
-      speed: `5 ${i18n.t('general_labels.squares')}`,
+      speed: i18n.t('general_labels.square', 5),
       languages: [i18n.t('languages.common'), i18n.t('languages.halfling')],
       advantages: [i18n.t('effects.frightened')],
       general: [
@@ -805,7 +805,7 @@ const races = [
         strength: 2,
       },
       size: i18n.t('sizes.medium'),
-      speed: `6 ${i18n.t('general_labels.squares')}`,
+      speed: i18n.t('general_labels.square', 6),
       languages: [i18n.t('languages.common'), i18n.t('languages.goblin')],
       proficiencies: [
         i18n.t('weapons.longbow'),
@@ -815,7 +815,7 @@ const races = [
       general: [
         {
           title: i18n.t('racial_traits.dark_vision'),
-          value: `12 ${i18n.t('general_labels.squares')}`,
+          value: i18n.t('general_labels.square', 12),
         },
         {
           title: i18n.t('racial_traits.martial_cooperation.title'),
@@ -833,7 +833,7 @@ const races = [
     description: i18n.t('racial_traits.descriptions.human.description'),
     racialTraits: {
       size: i18n.t('sizes.medium'),
-      speed: `6 ${i18n.t('general_labels.squares')}`,
+      speed: i18n.t('general_labels.square', 6),
       languages: [i18n.t('languages.common')],
       general: [
         {
@@ -868,7 +868,7 @@ const races = [
         intelligence: 1,
       },
       size: i18n.t('sizes.small'),
-      speed: `6 ${i18n.t('general_labels.squares')}`,
+      speed: i18n.t('general_labels.square', 6),
       languages: [i18n.t('languages.common'), i18n.t('languages.draconic')],
       general: [
         {
@@ -878,7 +878,7 @@ const races = [
         },
         {
           title: i18n.t('racial_traits.dark_vision'),
-          value: `12 ${i18n.t('general_labels.squares')}`,
+          value: i18n.t('general_labels.square', 12),
         },
         {
           title: i18n.t('racial_traits.sunlight_sensitivity.title'),
@@ -912,7 +912,7 @@ const races = [
         strength: 1,
       },
       size: i18n.t('sizes.medium'),
-      speed: `6 ${i18n.t('general_labels.squares')}`,
+      speed: i18n.t('general_labels.square', 6),
       languages: [i18n.t('languages.common')],
       proficiencies: [i18n.t('skills.survival')],
       general: [
@@ -926,7 +926,7 @@ const races = [
         },
         {
           title: i18n.t('racial_traits.dark_vision'),
-          value: `12 ${i18n.t('general_labels.squares')}`,
+          value: i18n.t('general_labels.square', 12),
         },
         {
           title: i18n.t('racial_traits.mighty_roar.title'),
@@ -948,7 +948,7 @@ const races = [
         dexterity: 1,
       },
       size: i18n.t('sizes.medium'),
-      speed: `6 ${i18n.t('general_labels.squares')}`,
+      speed: i18n.t('general_labels.square', 6),
       languages: [i18n.t('languages.common')],
       proficiencies: [i18n.t('skills.religion')],
       general: [
@@ -991,7 +991,7 @@ const races = [
         strength: 2,
       },
       size: i18n.t('sizes.medium'),
-      speed: `6 ${i18n.t('general_labels.squares')}`,
+      speed: i18n.t('general_labels.square', 6),
       languages: [i18n.t('languages.common')],
       general: [
         {
@@ -1001,7 +1001,7 @@ const races = [
         },
         {
           title: i18n.t('racial_traits.dark_vision'),
-          value: `12 ${i18n.t('general_labels.squares')}`,
+          value: i18n.t('general_labels.square', 12),
         },
         {
           title: i18n.t('racial_traits.horns'),
@@ -1034,13 +1034,13 @@ const races = [
         strength: 2,
       },
       size: i18n.t('sizes.medium'),
-      speed: `6 ${i18n.t('general_labels.squares')}`,
+      speed: i18n.t('general_labels.square', 6),
       proficiencies: [i18n.t('skills.intimidation')],
       languages: [i18n.t('languages.common'), i18n.t('languages.orc')],
       general: [
         {
           title: i18n.t('racial_traits.dark_vision'),
-          value: `12 ${i18n.t('general_labels.squares')}`,
+          value: i18n.t('general_labels.square', 12),
         },
         {
           title: i18n.t('racial_traits.powerful_attacks.title'),
@@ -1067,7 +1067,7 @@ const races = [
         wisdom: 2,
       },
       size: i18n.t('sizes.small'),
-      speed: `6 ${i18n.t('general_labels.squares')}`,
+      speed: i18n.t('general_labels.square', 6),
       proficiencies: [i18n.t('skills.stealth')],
       languages: [i18n.t('languages.common')],
       spells: [
@@ -1079,11 +1079,11 @@ const races = [
       general: [
         {
           title: i18n.t('racial_traits.dark_vision'),
-          value: `12 ${i18n.t('general_labels.squares')}`,
+          value: i18n.t('general_labels.square', 12),
         },
         {
           title: i18n.t('racial_traits.flight'),
-          value: `6 ${i18n.t('general_labels.squares')}`,
+          value: i18n.t('general_labels.square', 6),
         },
         {
           title: i18n.t('racial_traits.magic_sight.title'),
@@ -1112,7 +1112,7 @@ const races = [
         dexterity: 2,
       },
       size: i18n.t('sizes.small'),
-      speed: `6 ${i18n.t('general_labels.squares')}`,
+      speed: i18n.t('general_labels.square', 6),
       proficiencies: [i18n.t('skills.perception')],
       languages: [i18n.t('languages.common')],
       general: [
@@ -1148,7 +1148,7 @@ const races = [
         dexterity: 2,
       },
       size: i18n.t('sizes.medium'),
-      speed: `8 ${i18n.t('general_labels.squares')}`,
+      speed: i18n.t('general_labels.square', 8),
       resistances: [i18n.t('damage_types.magic')],
       languages: [i18n.t('languages.common'), i18n.t('languages.sylvan')],
     },
@@ -1165,7 +1165,7 @@ const races = [
         intelligence: 1,
       },
       size: i18n.t('sizes.medium'),
-      speed: `6 ${i18n.t('general_labels.squares')}`,
+      speed: i18n.t('general_labels.square', 6),
       resistances: [i18n.t('damage_types.fire')],
       languages: [i18n.t('languages.common'), i18n.t('languages.infernal')],
       levels: {
@@ -1185,7 +1185,7 @@ const races = [
       general: [
         {
           title: i18n.t('racial_traits.dark_vision'),
-          value: `12 ${i18n.t('general_labels.squares')}`,
+          value: i18n.t('general_labels.square', 12),
         },
       ],
     },
@@ -1203,7 +1203,7 @@ const races = [
         strength: 1,
       },
       size: i18n.t('sizes.medium'),
-      speed: `6 ${i18n.t('general_labels.squares')}`,
+      speed: i18n.t('general_labels.square', 6),
       resistances: [i18n.t('damage_types.cold')],
       languages: [i18n.t('languages.common')],
       levels: {
@@ -1233,7 +1233,7 @@ const races = [
         },
         {
           title: i18n.t('racial_traits.dark_vision'),
-          value: `12 ${i18n.t('general_labels.squares')}`,
+          value: i18n.t('general_labels.square', 12),
         },
         {
           title: i18n.t('racial_traits.emissary_of_the_sea.title'),
@@ -1242,7 +1242,7 @@ const races = [
         },
         {
           title: i18n.t('racial_traits.swim'),
-          value: `6 ${i18n.t('general_labels.squares')}`,
+          value: i18n.t('general_labels.square', 6),
         },
       ],
     },

@@ -28,7 +28,7 @@
             characterClass.name
               ? characterClass.name
               : $t('character_creation.classes.buttons.titles.custom')
-          } ${$t('character_creation.classes.buttons.titles.default')}`"
+          } ${$t('general_labels.button')}`"
           :disabled="selectedClass.id && selectedClass.id !== characterClass.id"
           @click="openModalWithClassData(index)"
         >

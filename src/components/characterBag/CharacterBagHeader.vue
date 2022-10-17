@@ -20,7 +20,7 @@ const routeTo = (routeName: string) => {
 </script>
 
 <template>
-  <div id="character-bag-header" class="d-flex justify-center mt-8">
+  <div id="character-bag-header" class="d-flex justify-center mt-6">
     <div id="character-bag-left-area" class="w-33" />
 
     <div id="character-bag-center-area" class="w-33 d-flex justify-center align-center">

@@ -27,7 +27,7 @@ const loginSucceeded = (response: CredentialResponse) => {
   sessionStorage.setItem('jwt', token as string);
 
   if (sessionStorage.getItem('jwt')) {
-    // TODO: Send jwt to BE to process user data (username, email)
+    // TODO: Send jwt to Backend to process user data
     // Probably: userStore.setUserData(token);
 
     router.push({ name: 'CharacterBagView' });

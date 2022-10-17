@@ -32,7 +32,7 @@ const openModalWithSpellData = () => {
     :class="{
       learned: componentProps.learnedSpellIDs && componentProps.learnedSpellIDs.includes(componentProps.spell.id as string),
     }"
-    :title="`${componentProps.spell.name} ${$t('spell_library.buttons.titles.default')}`"
+    :title="`${componentProps.spell.name} ${$t('general_labels.button')}`"
     :height="spellDisplaySize"
     :width="spellDisplaySize"
     color="primary"

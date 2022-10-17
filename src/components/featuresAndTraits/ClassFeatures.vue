@@ -65,7 +65,7 @@
       class="feature-section"
     >
       <h2 class="card-subheader">
-        {{ $t('general_labels.stat_proficiencies') }}
+        {{ $t('general_labels.stat_proficiency', 2) }}
       </h2>
 
       <section class="class-features-subarea">

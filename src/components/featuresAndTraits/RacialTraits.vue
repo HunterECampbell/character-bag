@@ -6,7 +6,7 @@
       :descriptionAfter="racialData.descriptionAfter"
     />
 
-    <GeneralDisplay :label="$t('general_labels.size')" :message="racialData.racialTraits.size" />
+    <GeneralDisplay :label="$t('general_labels.size', 1)" :message="racialData.racialTraits.size" />
 
     <GeneralDisplay
       v-for="(stat, index) in stats"
@@ -24,7 +24,10 @@
       messageLarge
     />
 
-    <GeneralDisplay :label="$t('general_labels.speed')" :message="racialData.racialTraits.speed" />
+    <GeneralDisplay
+      :label="$t('general_labels.speed', 1)"
+      :message="racialData.racialTraits.speed"
+    />
 
     <GeneralDisplay
       v-for="(item, index) in generalTraits"
@@ -35,7 +38,7 @@
     />
 
     <GeneralDisplay
-      :label="$t('general_labels.proficiencies')"
+      :label="$t('general_labels.proficiency', 2)"
       :messageList="proficiencies"
       :messageListNA="!proficiencies.length"
     />
@@ -53,12 +56,12 @@
     />
 
     <GeneralDisplay
-      :label="$t('general_labels.resistances')"
+      :label="$t('general_labels.resistance', 2)"
       :messageList="resistances"
       :messageListNA="!resistances.length"
     />
 
-    <GeneralDisplay :label="$t('general_labels.languages')" :messageList="languages" />
+    <GeneralDisplay :label="$t('general_labels.language', 2)" :messageList="languages" />
 
     <GeneralDisplay
       v-if="spells.length"

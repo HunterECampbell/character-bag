@@ -51,7 +51,7 @@ const openCharacter = (uuid: string) => {
           class="character-card ma-6 text-center elevation-4 rounded-lg"
           :class="[`${element.color}`, { dragging: charactersStore.draggingGetter }]"
           :title="`${$t('character_bag.buttons.titles.character_start')} ${element.name} ${$t(
-            'character_bag.buttons.titles.character_end',
+            'general_labels.button',
           )}`"
           height="275px"
           width="275px"

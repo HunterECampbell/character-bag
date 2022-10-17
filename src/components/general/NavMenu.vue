@@ -31,7 +31,6 @@ const routeTo = (routeName: string) => {
 </script>
 
 <template>
-  <!-- <section id="nav-menu-component" v-on-clickaway="closeMenu" class="card"> -->
   <v-card id="nav-menu-component" color="global-white">
     <div id="nav-header-area" class="px-6 py-4 d-flex justify-center">
       <v-card-title id="navigation-header" class="px-0">

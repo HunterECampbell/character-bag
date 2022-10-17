@@ -245,7 +245,7 @@ const classes = [
         i18n.t('armors.types.shields'),
       ],
       weapons: ['martial_weapons', 'simple_weapons'],
-      equipment: [{ pack: 'explorers_pack' }, `4 ${i18n.t('weapons.javelins')}`],
+      equipment: [{ pack: 'explorers_pack' }, i18n.t('weapons.javelins', 4)],
       levels: {
         level1: {
           proficiencyBonus: 2,
@@ -262,7 +262,7 @@ const classes = [
                 i18n.t('damage_types.slashing'),
               ],
               duration: {
-                description: `1 ${i18n.t('durations.minute')} (10 ${i18n.t('durations.turns')})`,
+                description: `${i18n.t('durations.minute', 1)} (${i18n.t('durations.turn', 10)})`,
               },
               description: i18n.t('character_creation.classes.barbarian.rage.description'),
               descriptionList: i18n.t('character_creation.classes.barbarian.rage.description_list'),
@@ -542,7 +542,7 @@ const classes = [
             selected: [],
           },
           {
-            choices: [[`2 ${i18n.t('weapons.handaxes')}`], ['simple_weapons']],
+            choices: [[i18n.t('weapons.handaxes', 2)], ['simple_weapons']],
             amount: 1,
             selected: [],
           },
@@ -731,8 +731,8 @@ const classes = [
             },
             {
               name: i18n.t('character_creation.classes.bard.bardic_inspiration.name_1'),
-              range: `12 ${i18n.t('general_labels.squares')}`,
-              duration: `10 ${i18n.t('durations.minutes')}`,
+              range: i18n.t('general_labels.square', 12),
+              duration: i18n.t('durations.minute', 10),
               bonuses: [i18n.t('character_creation.classes.bard.bardic_inspiration.bonus_1')],
               description: i18n.t('character_creation.classes.bard.bardic_inspiration.description'),
             },
@@ -775,7 +775,7 @@ const classes = [
             },
             {
               name: i18n.t('character_creation.classes.bard.cutting_words.name'),
-              range: `12 ${i18n.t('general_labels.squares')}`,
+              range: i18n.t('general_labels.square', 12),
               bonuses: [i18n.t('character_creation.classes.bard.cutting_words.bonus')],
               description: i18n.t('character_creation.classes.bard.cutting_words.description'),
             },
@@ -832,8 +832,8 @@ const classes = [
           features: [
             {
               name: i18n.t('character_creation.classes.bard.bardic_inspiration.name_2'),
-              range: `12 ${i18n.t('general_labels.squares')}`,
-              duration: `10 ${i18n.t('durations.minutes')}`,
+              range: i18n.t('general_labels.square', 12),
+              duration: i18n.t('durations.minute', 10),
               bonuses: [i18n.t('character_creation.classes.bard.bardic_inspiration.bonus_2')],
             },
             {
@@ -861,7 +861,7 @@ const classes = [
           features: [
             {
               name: i18n.t('character_creation.classes.bard.countercharm.name'),
-              range: `6 ${i18n.t('general_labels.squares')}`,
+              range: i18n.t('general_labels.square', 6),
               duration: i18n.t('durations.end_of_next_turn'),
               advantages: [i18n.t('effects.charmed'), i18n.t('effects.frightened')],
               description: i18n.t('character_creation.classes.bard.countercharm.description'),
@@ -948,8 +948,8 @@ const classes = [
           features: [
             {
               name: i18n.t('character_creation.classes.bard.bardic_inspiration.name_3'),
-              range: `12 ${i18n.t('general_labels.squares')}`,
-              duration: `10 ${i18n.t('durations.minutes')}`,
+              range: i18n.t('general_labels.square', 12),
+              duration: i18n.t('durations.minute', 10),
               bonuses: [i18n.t('character_creation.classes.bard.bardic_inspiration.bonus_3')],
             },
           ],
@@ -1084,8 +1084,8 @@ const classes = [
           features: [
             {
               name: i18n.t('character_creation.classes.bard.bardic_inspiration.name_4'),
-              range: `12 ${i18n.t('general_labels.squares')}`,
-              duration: `10 ${i18n.t('durations.minutes')}`,
+              range: i18n.t('general_labels.square', 12),
+              duration: i18n.t('durations.minute', 10),
               bonuses: [i18n.t('character_creation.classes.bard.bardic_inspiration.bonus_4')],
             },
           ],
@@ -1442,12 +1442,12 @@ const classes = [
             },
             {
               name: i18n.t('character_creation.classes.cleric.turn_undead.name'),
-              range: `6 ${i18n.t('general_labels.squares')}`,
+              range: i18n.t('general_labels.square', 6),
               description: i18n.t('character_creation.classes.cleric.turn_undead.description'),
             },
             {
               name: i18n.t('character_creation.classes.cleric.preserve_life.name'),
-              range: `6 ${i18n.t('general_labels.squares')}`,
+              range: i18n.t('general_labels.square', 6),
               bonuses: [i18n.t('character_creation.classes.cleric.preserve_life.bonus')],
               description: i18n.t('character_creation.classes.cleric.preserve_life.description'),
             },
@@ -1492,7 +1492,7 @@ const classes = [
           features: [
             {
               name: i18n.t('character_creation.classes.cleric.destroy_undead.name_1'),
-              range: `6 ${i18n.t('general_labels.squares')}`,
+              range: i18n.t('general_labels.square', 6),
               bonuses: [i18n.t('character_creation.classes.cleric.destroy_undead.bonus_1')],
               description: i18n.t('character_creation.classes.cleric.destroy_undead.description'),
             },
@@ -1547,7 +1547,7 @@ const classes = [
             },
             {
               name: i18n.t('character_creation.classes.cleric.destroy_undead.name_2'),
-              range: `6 ${i18n.t('general_labels.squares')}`,
+              range: i18n.t('general_labels.square', 6),
               bonuses: [i18n.t('character_creation.classes.cleric.destroy_undead.bonus_2')],
             },
             {
@@ -1608,7 +1608,7 @@ const classes = [
           features: [
             {
               name: i18n.t('character_creation.classes.cleric.destroy_undead.name_3'),
-              range: `6 ${i18n.t('general_labels.squares')}`,
+              range: i18n.t('general_labels.square', 6),
               bonuses: [i18n.t('character_creation.classes.cleric.destroy_undead.bonus_3')],
             },
           ],
@@ -1656,7 +1656,7 @@ const classes = [
           features: [
             {
               name: i18n.t('character_creation.classes.cleric.destroy_undead.name_4'),
-              range: `6 ${i18n.t('general_labels.squares')}`,
+              range: i18n.t('general_labels.square', 6),
               bonuses: [i18n.t('character_creation.classes.cleric.destroy_undead.bonus_4')],
             },
           ],
@@ -1709,7 +1709,7 @@ const classes = [
           features: [
             {
               name: i18n.t('character_creation.classes.cleric.destroy_undead.name_5'),
-              range: `6 ${i18n.t('general_labels.squares')}`,
+              range: i18n.t('general_labels.square', 6),
               bonuses: [i18n.t('character_creation.classes.cleric.destroy_undead.bonus_5')],
             },
             {
@@ -2719,8 +2719,8 @@ const classes = [
         )}`,
       },
       savingThrows: [STATS.dexterity, STATS.strength],
-      weapons: [i18n.t('weapons.shortswords'), 'simple_weapons'],
-      equipment: [`10 ${i18n.t('weapons.darts')}`],
+      weapons: [i18n.t('weapons.shortsword'), 'simple_weapons'],
+      equipment: [i18n.t('weapons.darts', 10)],
       levels: {
         level1: {
           proficiencyBonus: 2,
@@ -2835,7 +2835,7 @@ const classes = [
             {
               name: i18n.t('character_creation.classes.monk.stunning_strike.name'),
               kiPointsNeeded: 1,
-              duration: `1 ${i18n.t('durations.turn')}`,
+              duration: i18n.t('durations.turn', 1),
               bonuses: [i18n.t('character_creation.classes.monk.stunning_strike.bonus')],
               description: i18n.t('character_creation.classes.monk.stunning_strike.description'),
             },
@@ -3167,7 +3167,7 @@ const classes = [
                 description: i18n.t('character_creation.classes.paladin.divine_sense.uses'),
               },
               activationTime: `1 ${i18n.t('general_labels.action')}`,
-              range: `12 ${i18n.t('general_labels.squares')}`,
+              range: i18n.t('general_labels.square', 12),
               duration: {
                 description: i18n.t('general_labels.end_of_your_next_turn'),
               },
@@ -3246,7 +3246,7 @@ const classes = [
               uses: i18n.t('character_creation.classes.paladin.sacred_weapon.uses'),
               activationTime: `1 ${i18n.t('general_labels.action')}`,
               duration: {
-                description: `1 ${i18n.t('durations.minute')} (10 ${i18n.t('durations.turns')})`,
+                description: `${i18n.t('durations.minute', 1)} (${i18n.t('durations.turn', 10)})`,
               },
               bonuses: [i18n.t('character_creation.classes.paladin.sacred_weapon.bonus')],
               description: i18n.t('character_creation.classes.paladin.sacred_weapon.description'),
@@ -3255,9 +3255,9 @@ const classes = [
               name: i18n.t('character_creation.classes.paladin.turn_the_unholy.name'),
               uses: i18n.t('character_creation.classes.paladin.turn_the_unholy.uses'),
               activationTime: `1 ${i18n.t('general_labels.action')}`,
-              range: `6 ${i18n.t('general_labels.squares')}`,
+              range: i18n.t('general_labels.square', 6),
               duration: {
-                description: `1 ${i18n.t('durations.minute')} (10 ${i18n.t('durations.turns')})`,
+                description: `${i18n.t('durations.minute', 1)} (${i18n.t('durations.turn', 10)})`,
               },
               description: i18n.t('character_creation.classes.paladin.turn_the_unholy.description'),
             },
@@ -3303,7 +3303,7 @@ const classes = [
           features: [
             {
               name: i18n.t('character_creation.classes.paladin.aura_of_protection.name_1'),
-              range: `2 ${i18n.t('general_labels.squares')}`,
+              range: i18n.t('general_labels.square', 2),
               bonuses: [i18n.t('character_creation.classes.paladin.aura_of_protection.bonus')],
               description: i18n.t(
                 'character_creation.classes.paladin.aura_of_protection.description',
@@ -3320,7 +3320,7 @@ const classes = [
           features: [
             {
               name: i18n.t('character_creation.classes.paladin.aura_of_devotion.name_1'),
-              range: `2 ${i18n.t('general_labels.squares')}`,
+              range: i18n.t('general_labels.square', 2),
               immunities: [i18n.t('character_creation.classes.paladin.aura_of_devotion.immunity')],
               description: i18n.t(
                 'character_creation.classes.paladin.aura_of_devotion.description',
@@ -3362,7 +3362,7 @@ const classes = [
           features: [
             {
               name: i18n.t('character_creation.classes.paladin.aura_of_courage.name_1'),
-              range: `2 ${i18n.t('general_labels.squares')}`,
+              range: i18n.t('general_labels.square', 2),
               immunities: [i18n.t('character_creation.classes.paladin.aura_of_courage.immunity')],
               description: i18n.t('character_creation.classes.paladin.aura_of_courage.description'),
             },
@@ -3495,17 +3495,17 @@ const classes = [
           features: [
             {
               name: i18n.t('character_creation.classes.paladin.aura_of_protection.name_2'),
-              range: `6 ${i18n.t('general_labels.squares')}`,
+              range: i18n.t('general_labels.square', 6),
               bonuses: [i18n.t('character_creation.classes.paladin.aura_of_protection.bonus')],
             },
             {
               name: i18n.t('character_creation.classes.paladin.aura_of_devotion.name_2'),
-              range: `6 ${i18n.t('general_labels.squares')}`,
+              range: i18n.t('general_labels.square', 6),
               immunities: [i18n.t('character_creation.classes.paladin.aura_of_devotion.immunity')],
             },
             {
               name: i18n.t('character_creation.classes.paladin.aura_of_courage.name_2'),
-              range: `6 ${i18n.t('general_labels.squares')}`,
+              range: i18n.t('general_labels.square', 6),
               immunities: [i18n.t('character_creation.classes.paladin.aura_of_courage.immunity')],
             },
           ],
@@ -3538,11 +3538,11 @@ const classes = [
           features: [
             {
               name: i18n.t('character_creation.classes.paladin.holy_nimbus.name'),
-              range: `6 ${i18n.t('general_labels.squares')}`,
+              range: i18n.t('general_labels.square', 6),
               damage: `10 ${i18n.t('damage_types.radiant')}`,
               activationTime: `1 ${i18n.t('general_labels.action')}`,
               duration: {
-                description: `1 ${i18n.t('durations.minute')} (10 ${i18n.t('durations.turns')})`,
+                description: `${i18n.t('durations.minute', 1)} (${i18n.t('durations.turn', 10)})`,
               },
               advantages: [i18n.t('character_creation.classes.paladin.holy_nimbus.advantage')],
               description: i18n.t('character_creation.classes.paladin.holy_nimbus.description'),
@@ -3572,10 +3572,7 @@ const classes = [
             selected: [],
           },
           {
-            choices: [
-              [i18n.t('character_creation.classes.paladin.javelins')],
-              ['simple_melee_weapons'],
-            ],
+            choices: [[i18n.t('weapons.javelins', 5)], ['simple_melee_weapons']],
             amount: 1,
             selected: [],
           },
@@ -3680,7 +3677,7 @@ const classes = [
             },
             {
               name: i18n.t('character_creation.classes.ranger.favored_terrain.name_1'),
-              activationTime: `1 ${i18n.t('durations.hour')}`,
+              activationTime: i18n.t('durations.hour', 1),
               advantages: [i18n.t('character_creation.classes.ranger.favored_terrain.advantage')],
               description: i18n.t('character_creation.classes.ranger.favored_terrain.description'),
               descriptionList: i18n.t(
@@ -3736,7 +3733,7 @@ const classes = [
             },
             {
               name: i18n.t('character_creation.classes.ranger.primeval_awareness.name'),
-              uses: `1 ${i18n.t('general_labels.spell_slot')}`,
+              uses: i18n.t('general_labels.spell_slot', 1),
               range: {
                 description: i18n.t('character_creation.classes.ranger.primeval_awareness.range'),
               },
@@ -3878,7 +3875,7 @@ const classes = [
             },
             {
               name: i18n.t('character_creation.classes.ranger.hide_in_plain_sight.name'),
-              activationTime: `1 ${i18n.t('durations.minute')}`,
+              activationTime: i18n.t('durations.minute', 1),
               bonuses: [i18n.t('character_creation.classes.ranger.hide_in_plain_sight.bonus')],
               description: i18n.t(
                 'character_creation.classes.ranger.hide_in_plain_sight.description',
@@ -4033,7 +4030,7 @@ const classes = [
           features: [
             {
               name: i18n.t('character_creation.classes.ranger.feral_senses.name'),
-              range: `6 ${i18n.t('general_labels.squares')}`,
+              range: i18n.t('general_labels.square', 6),
               bonuses: [
                 i18n.t('character_creation.classes.ranger.feral_senses.bonus_1'),
                 i18n.t('character_creation.classes.ranger.feral_senses.bonus_2'),
@@ -4162,10 +4159,10 @@ const classes = [
       armor: [i18n.t('armors.types.light_armor')],
       weapons: [
         'simple_weapons',
-        i18n.t('weapons.hand_crossbows'),
-        i18n.t('weapons.longswords'),
-        i18n.t('weapons.rapiers'),
-        i18n.t('weapons.shortswords'),
+        i18n.t('weapons.hand_crossbow'),
+        i18n.t('weapons.longsword'),
+        i18n.t('weapons.rapier'),
+        i18n.t('weapons.shortsword'),
       ],
       tools: [i18n.t('tool_kits.thieves_tools')],
       equipment: [
@@ -4184,7 +4181,7 @@ const classes = [
             },
             {
               name: i18n.t('character_creation.classes.rogue.sneak_attack.name_1'),
-              activationTime: `1 ${i18n.t('durations.turn')}`,
+              activationTime: i18n.t('durations.turn', 1),
               damage: i18n.t('character_creation.classes.rogue.sneak_attack.damage_1'),
               description: i18n.t('character_creation.classes.rogue.sneak_attack.description'),
             },
@@ -4213,7 +4210,7 @@ const classes = [
           features: [
             {
               name: i18n.t('character_creation.classes.rogue.sneak_attack.name_2'),
-              activationTime: `1 ${i18n.t('durations.turn')}`,
+              activationTime: i18n.t('durations.turn', 1),
               damage: i18n.t('character_creation.classes.rogue.sneak_attack.damage_2'),
             },
             {
@@ -4237,7 +4234,7 @@ const classes = [
           features: [
             {
               name: i18n.t('character_creation.classes.rogue.sneak_attack.name_3'),
-              activationTime: `1 ${i18n.t('durations.turn')}`,
+              activationTime: i18n.t('durations.turn', 1),
               damage: i18n.t('character_creation.classes.rogue.sneak_attack.damage_3'),
             },
             {
@@ -4261,7 +4258,7 @@ const classes = [
           features: [
             {
               name: i18n.t('character_creation.classes.rogue.sneak_attack.name_4'),
-              activationTime: `1 ${i18n.t('durations.turn')}`,
+              activationTime: i18n.t('durations.turn', 1),
               damage: i18n.t('character_creation.classes.rogue.sneak_attack.damage_4'),
             },
             {
@@ -4284,7 +4281,7 @@ const classes = [
           features: [
             {
               name: i18n.t('character_creation.classes.rogue.sneak_attack.name_5'),
-              activationTime: `1 ${i18n.t('durations.turn')}`,
+              activationTime: i18n.t('durations.turn', 1),
               damage: i18n.t('character_creation.classes.rogue.sneak_attack.damage_5'),
             },
             {
@@ -4307,7 +4304,7 @@ const classes = [
           features: [
             {
               name: i18n.t('character_creation.classes.rogue.sneak_attack.name_6'),
-              activationTime: `1 ${i18n.t('durations.turn')}`,
+              activationTime: i18n.t('durations.turn', 1),
               damage: i18n.t('character_creation.classes.rogue.sneak_attack.damage_6'),
             },
             {
@@ -4331,7 +4328,7 @@ const classes = [
           features: [
             {
               name: i18n.t('character_creation.classes.rogue.sneak_attack.name_7'),
-              activationTime: `1 ${i18n.t('durations.turn')}`,
+              activationTime: i18n.t('durations.turn', 1),
               damage: i18n.t('character_creation.classes.rogue.sneak_attack.damage_7'),
             },
             {
@@ -4354,7 +4351,7 @@ const classes = [
           features: [
             {
               name: i18n.t('character_creation.classes.rogue.sneak_attack.name_8'),
-              activationTime: `1 ${i18n.t('durations.turn')}`,
+              activationTime: i18n.t('durations.turn', 1),
               damage: i18n.t('character_creation.classes.rogue.sneak_attack.damage_8'),
             },
             {
@@ -4377,7 +4374,7 @@ const classes = [
           features: [
             {
               name: i18n.t('character_creation.classes.rogue.sneak_attack.name_9'),
-              activationTime: `1 ${i18n.t('durations.turn')}`,
+              activationTime: i18n.t('durations.turn', 1),
               damage: i18n.t('character_creation.classes.rogue.sneak_attack.damage_9'),
             },
             {
@@ -4404,7 +4401,7 @@ const classes = [
             },
             {
               name: i18n.t('character_creation.classes.rogue.sneak_attack.name_10'),
-              activationTime: `1 ${i18n.t('durations.turn')}`,
+              activationTime: i18n.t('durations.turn', 1),
               damage: i18n.t('character_creation.classes.rogue.sneak_attack.damage_10'),
             },
           ],
@@ -4515,7 +4512,7 @@ const classes = [
         i18n.t('weapons.light_crossbow'),
       ],
       languages: [i18n.t('languages.draconic')],
-      equipment: [`2 ${i18n.t('weapons.daggers')}`],
+      equipment: [i18n.t('weapons.daggers', 2)],
       spellcastingAbility: i18n.t('stats.charisma'),
       spellSaveDC: i18n.t('character_creation.classes.sorcerer.spell_save_dc'),
       spellAttackModifier: i18n.t('character_creation.classes.sorcerer.spell_attack_modifier'),
@@ -5074,8 +5071,8 @@ const classes = [
               name: i18n.t('character_creation.classes.sorcerer.draconic_presence.name'),
               activationTime: `1 ${i18n.t('general_labels.action')}`,
               sorceryPointsNeeded: 5,
-              range: `12 ${i18n.t('general_labels.squares')}`,
-              duration: `1 ${i18n.t('durations.minute')}`,
+              range: i18n.t('general_labels.square', 12),
+              duration: i18n.t('durations.minute', 1),
               description: i18n.t(
                 'character_creation.classes.sorcerer.draconic_presence.description',
               ),
@@ -5271,7 +5268,7 @@ const classes = [
       savingThrows: [STATS.charisma, STATS.wisdom],
       weapons: ['simple_weapons'],
       armor: [i18n.t('armors.types.light_armor')],
-      equipment: [`2 ${i18n.t('weapons.daggers')}`, i18n.t('armors.leather')],
+      equipment: [i18n.t('weapons.daggers', 2), i18n.t('armors.leather')],
       spellcastingAbility: i18n.t('stats.charisma'),
       spellSaveDC: i18n.t('character_creation.classes.warlock.spell_save_dc'),
       spellAttackModifier: i18n.t('character_creation.classes.warlock.spell_attack_modifier'),
@@ -5737,7 +5734,7 @@ const classes = [
           features: [
             {
               name: i18n.t('character_creation.classes.warlock.eldritch_master.name'),
-              activationTime: `1 ${i18n.t('durations.minute')}`,
+              activationTime: i18n.t('durations.minute', 1),
               bonuses: [i18n.t('character_creation.classes.warlock.eldritch_master.bonus')],
               description: i18n.t('character_creation.classes.warlock.eldritch_master.description'),
             },
@@ -6088,7 +6085,7 @@ const classes = [
               ),
             },
             {
-              name: `2 ${i18n.t('general_labels.arcane_tradition_features')}`,
+              name: i18n.t('general_labels.arcane_tradition_feature', 2),
             },
           ],
           bonuses: {
@@ -6165,7 +6162,7 @@ const classes = [
           },
           features: [
             {
-              name: `1 ${i18n.t('general_labels.arcane_tradition_feature')}`,
+              name: i18n.t('general_labels.arcane_tradition_feature', 1),
             },
           ],
           bonuses: {
@@ -6242,7 +6239,7 @@ const classes = [
           },
           features: [
             {
-              name: `1 ${i18n.t('general_labels.arcane_tradition_feature')}`,
+              name: i18n.t('general_labels.arcane_tradition_feature', 1),
             },
           ],
           bonuses: {
@@ -6331,7 +6328,7 @@ const classes = [
           },
           features: [
             {
-              name: `1 ${i18n.t('general_labels.arcane_tradition_feature')}`,
+              name: i18n.t('general_labels.arcane_tradition_feature', 1),
             },
           ],
           bonuses: {

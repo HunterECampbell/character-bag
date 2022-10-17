@@ -17,7 +17,7 @@ const generalTraits = [
   },
   {
     trait: 'dark_vision',
-    value: `12 ${i18n.t('general_labels.squares')}`,
+    value: i18n.t('general_labels.square', 12),
   },
   { trait: 'earth_walk' },
   { trait: 'emissary_of_the_sea' },
@@ -27,7 +27,7 @@ const generalTraits = [
   { trait: 'fey' },
   {
     trait: 'flight',
-    value: `6 ${i18n.t('general_labels.squares')}`,
+    value: i18n.t('general_labels.square', 6),
   },
   { trait: 'foresight' },
   { trait: 'fragile' },
@@ -56,7 +56,7 @@ const generalTraits = [
   { trait: 'shape_changer' },
   { trait: 'sunlight_sensitivity' },
   { trait: 'surprise_attack', value: '+2d6' },
-  { trait: 'swim', value: `6 ${i18n.t('general_labels.squares')}` },
+  { trait: 'swim', value: i18n.t('general_labels.square', 6) },
   {
     trait: 'tail_whip',
     value: `1d4 + ${i18n.t('stats.abbreviated.strength')}`,
