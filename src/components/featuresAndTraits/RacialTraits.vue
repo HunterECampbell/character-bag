@@ -1,87 +1,5 @@
-<template>
-  <section v-if="racialData.racialTraits" class="racial-traits-area">
-    <DescriptionDisplay
-      :description="racialData.description"
-      :descriptionList="racialData.descriptionList"
-      :descriptionAfter="racialData.descriptionAfter"
-    />
-
-    <GeneralDisplay :label="$t('general_labels.size', 1)" :message="racialData.racialTraits.size" />
-
-    <GeneralDisplay
-      v-for="(stat, index) in stats"
-      :key="`stats-${index}`"
-      :label="$t(`stats.${stat[0]}`)"
-      :message="`${stat[1] > 0 ? '+' : ''}${stat[1]}`"
-      messageLarge
-    />
-
-    <GeneralDisplay
-      v-for="(skill, index) in skills"
-      :key="`skills-${index}`"
-      :label="$t(`skills.${skill[0]}`)"
-      :message="`+${skill[1]}`"
-      messageLarge
-    />
-
-    <GeneralDisplay
-      :label="$t('general_labels.speed', 1)"
-      :message="racialData.racialTraits.speed"
-    />
-
-    <GeneralDisplay
-      v-for="(item, index) in generalTraits"
-      :key="`general-items-${index}`"
-      :label="item[1].title"
-      :message="item[1].value"
-      :messageDescription="item[1].description"
-    />
-
-    <GeneralDisplay
-      :label="$t('general_labels.proficiency', 2)"
-      :messageList="proficiencies"
-      :messageListNA="!proficiencies.length"
-    />
-
-    <GeneralDisplay
-      :label="$t('general_labels.advantages')"
-      :messageList="advantages"
-      :messageListNA="!advantages.length"
-    />
-
-    <GeneralDisplay
-      :label="$t('general_labels.disadvantages')"
-      :messageList="disadvantages"
-      :messageListNA="!disadvantages.length"
-    />
-
-    <GeneralDisplay
-      :label="$t('general_labels.resistance', 2)"
-      :messageList="resistances"
-      :messageListNA="!resistances.length"
-    />
-
-    <GeneralDisplay :label="$t('general_labels.language', 2)" :messageList="languages" />
-
-    <GeneralDisplay
-      v-if="spells.length"
-      :label="$t('general_labels.spells')"
-      :messageList="spells"
-      messageListDisplayValue="name"
-    />
-  </section>
-</template>
-
-<script>
-import DescriptionDisplay from '@/components/general/DescriptionDisplay.vue';
-import GeneralDisplay from '@/components/general/GeneralDisplay.vue';
-
+<!-- <script>
 export default {
-  name: 'RacialTraits',
-  components: {
-    DescriptionDisplay,
-    GeneralDisplay,
-  },
   props: {
     racialData: {
       type: Object,
@@ -124,16 +42,103 @@ export default {
     },
   },
 };
+</script> -->
+
+<script lang="ts" setup>
+import DescriptionDisplay from '@/components/general/DescriptionDisplay.vue';
+import GeneralTitleTextbodyDisplay from '@/components/general/generalDisplays/GeneralTitleTextbodyDisplay.vue';
+// import GeneralDisplay from '@/components/general/GeneralDisplay.vue';
+
+import type { Race } from '@/global-types';
+
+export interface Props {
+  racialData: Race;
+}
+const componentProps = withDefaults(defineProps<Props>(), {});
 </script>
 
-<style lang="scss" scoped>
-.racial-traits-area {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
+<template>
+  <section v-if="componentProps.racialData?.racialTraits" class="racial-traits-area">
+    <DescriptionDisplay :description="(componentProps.racialData?.description as string)" />
 
-  ::v-deep div {
-    margin: 12px;
-  }
-}
+    <!-- <GeneralDisplay :label="$t('general_labels.size', 1)" :message="componentProps.racialData.racialTraits.size" /> -->
+    <GeneralTitleTextbodyDisplay
+      :title="$t('general_labels.size', 1)"
+      :textbody="(componentProps.racialData.racialTraits.size as string)"
+    />
+
+    <!-- <GeneralDisplay
+      v-for="(stat, index) in stats"
+      :key="`stats-${index}`"
+      :label="$t(`stats.${stat[0]}`)"
+      :message="`${stat[1] > 0 ? '+' : ''}${stat[1]}`"
+      messageLarge
+    />
+
+    <GeneralDisplay
+      v-for="(skill, index) in skills"
+      :key="`skills-${index}`"
+      :label="$t(`skills.${skill[0]}`)"
+      :message="`+${skill[1]}`"
+      messageLarge
+    />
+
+    <GeneralDisplay
+      :label="$t('general_labels.speed', 1)"
+      :message="componentProps.racialData.racialTraits.speed"
+    />
+
+    <GeneralDisplay
+      v-for="(item, index) in generalTraits"
+      :key="`general-items-${index}`"
+      :label="item[1].title"
+      :message="item[1].value"
+      :messageDescription="item[1].description"
+    />
+
+    <GeneralDisplay
+      :label="$t('general_labels.proficiency', 2)"
+      :messageList="proficiencies"
+      :messageListNA="!proficiencies.length"
+    />
+
+    <GeneralDisplay
+      :label="$t('general_labels.advantages')"
+      :messageList="advantages"
+      :messageListNA="!advantages.length"
+    />
+
+    <GeneralDisplay
+      :label="$t('general_labels.disadvantages')"
+      :messageList="disadvantages"
+      :messageListNA="!disadvantages.length"
+    />
+
+    <GeneralDisplay
+      :label="$t('general_labels.resistance', 2)"
+      :messageList="resistances"
+      :messageListNA="!resistances.length"
+    />
+
+    <GeneralDisplay :label="$t('general_labels.language', 2)" :messageList="languages" />
+
+    <GeneralDisplay
+      v-if="spells.length"
+      :label="$t('general_labels.spells')"
+      :messageList="spells"
+      messageListDisplayValue="name"
+    /> -->
+  </section>
+</template>
+
+<style lang="scss" scoped>
+// .racial-traits-area {
+//   display: flex;
+//   justify-content: center;
+//   flex-wrap: wrap;
+
+//   ::v-deep div {
+//     margin: 12px;
+//   }
+// }
 </style>

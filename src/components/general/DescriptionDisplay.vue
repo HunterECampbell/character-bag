@@ -26,7 +26,7 @@ export default {
 
 <script lang="ts" setup>
 export interface Props {
-  description: object;
+  description: object | string;
   descriptionAfter?: object;
   descriptionList?: object;
   descriptionTableHeaders?: object;
@@ -61,7 +61,7 @@ const componentProps = withDefaults(defineProps<Props>(), {
   >
     <p
       v-for="(descriptionValue, descriptionIndex) in componentProps.description"
-      :key="`description-value-${descriptionIndex}`"
+      :key="`description-value-${descriptionIndex as number}`"
       class="description"
     >
       {{ descriptionValue }}

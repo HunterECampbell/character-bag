@@ -36,15 +36,15 @@ export type Color =
 
 export type Race =
   | {
-      id: string;
-      name: string;
-      icon: string;
-      description: string;
-      racialTraits: {
-        stats: Skills;
-        size: string;
-        speed: string;
-        languages: string[];
+      id?: string;
+      name?: string;
+      icon?: string;
+      description?: string;
+      racialTraits?: {
+        stats?: Skills;
+        size?: string;
+        speed?: string;
+        languages?: string[];
         proficiencies?: string[];
         advantages?: string[];
         disadvantages?: string[];
@@ -61,7 +61,7 @@ export type Race =
           '8th'?: { spells: AbbreviatedSpell[] };
           '9th'?: { spells: AbbreviatedSpell[] };
         };
-        general: { title: string; value: string; description?: boolean }[];
+        general?: { title: string; value: string; description?: boolean }[];
       };
       bonuses?: {
         artisanTools?: Bonus;

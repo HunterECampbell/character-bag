@@ -1,21 +1,11 @@
-<!-- <script>
-import { mapGetters, mapMutations } from 'vuex';
-
-export default {
-  computed: {
-    ...mapGetters('characterCreation', ['selectedRace']),
-  },
-};
-</script> -->
-
 <script lang="ts" setup>
 import { onMounted, ref } from 'vue';
 import { useCharacterCreationStore } from '@/stores/characterCreation';
-import { mdiHelp } from '@mdi/js';
+import { mdiClose, mdiHelp } from '@mdi/js';
 import racesJSON from '@/dataJSON/racesJSON';
 
 // import RaceBonusSelections from '@/components/featuresAndTraits/RaceBonusSelections.vue';
-// import RacialTraits from '@/components/featuresAndTraits/RacialTraits.vue';
+import RacialTraits from '@/components/featuresAndTraits/RacialTraits.vue';
 
 import type { Race } from '@/global-types';
 
@@ -23,7 +13,7 @@ import * as icons from '@/assets/svg-components';
 
 // This is actually used below in the HTML <component>
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-type iconsKey = keyof typeof icons;
+type IconsKey = keyof typeof icons;
 
 type AbbreviatedRace = { id: string; name: string; icon: string };
 
@@ -52,7 +42,7 @@ const deselectRace = () => {
   emit('update-race', false);
 };
 const openModalWithRaceData = (index: number) => {
-  displayedRaceData.value = racesJSON[index] as Race;
+  displayedRaceData.value = racesJSON[index] as unknown as Race;
   showRaceData.value = true;
 };
 const selectRace = () => {
@@ -96,7 +86,7 @@ const selectRace = () => {
           v-for="(race, index) in races"
           :id="`${race.id}-button`"
           :key="race.id"
-          class="race-card pa-0 ma-2 d-flex justify-center align-center"
+          class="race-card pa-0 ma-2 d-flex rounded-lg justify-center align-center"
           :class="{
             'selected-race': characterCreation.selectedRaceGetter?.id === race.id,
           }"
@@ -117,7 +107,7 @@ const selectRace = () => {
               {{ race.name ? race.name : $t('races.custom') }}
             </p>
             <component
-              :is="icons[`Race${race.icon}` as iconsKey]"
+              :is="icons[`Race${race.icon}` as IconsKey]"
               v-if="race.icon"
               class="race-icon"
             />
@@ -127,26 +117,40 @@ const selectRace = () => {
       </section>
     </v-card>
 
-    <div v-if="showRaceData" id="race-data-modal" class="modal">
-      <div id="race-data-card" v-on-clickaway="closeModal" class="card">
-        <div id="race-data-header-area">
-          <h1 id="race-data-header" class="card-header">
-            {{ characterCreation.selectedRaceGetter?.name || $t('races.custom') }}
+    <v-overlay
+      id="race-data-modal"
+      v-model="showRaceData"
+      class="d-flex justify-center align-center"
+      width="100%"
+      height="100%"
+    >
+      <v-card
+        id="race-data-card"
+        v-click-outside="closeModal"
+        class="pa-4 rounded-lg"
+        color="global-white"
+        location="center"
+      >
+        <div id="race-data-header-area" class="pb-4">
+          <h1 id="race-data-header" class="text-center">
+            {{ displayedRaceData?.name || $t('races.custom') }}
           </h1>
 
-          <button
-            class="close-modal-button icon-button"
+          <v-btn
+            class="close-modal-button"
             :title="$t('character_creation.races.modal.buttons.titles.close')"
+            color="primary"
+            icon
             @click="closeModal"
           >
-            <mdicon name="close" />
-          </button>
+            <v-icon :icon="mdiClose" />
+          </v-btn>
         </div>
 
-        <!-- <div id="race-data-body-area">
+        <div id="race-data-body-area">
           <RacialTraits :racialData="displayedRaceData" />
 
-          <div
+          <!-- <div
             v-if="displayedRaceData.id !== 'custom' && displayedRaceData.bonuses"
             class="divider"
           />
@@ -155,33 +159,33 @@ const selectRace = () => {
             v-if="displayedRaceData.bonuses"
             :racialData="displayedRaceData"
             @allBonusesSelected="setBonusesAreValid"
-          />
-        </div> -->
+          /> -->
+        </div>
 
-        <div id="race-data-footer-area" class="card-footer">
-          <button
+        <div id="race-data-footer-area" class="pt-6 d-flex justify-end">
+          <v-btn
             v-if="characterCreation.selectedRaceGetter?.id !== displayedRaceData?.id"
             id="select-character-button"
-            class="primary-button"
             :title="$t('character_creation.races.modal.buttons.titles.select_race')"
             :disabled="displayedRaceData?.bonuses && !bonusesAreValid"
+            color="primary"
             @click="selectRace"
           >
             {{ $t('character_creation.races.modal.buttons.select_race') }}
-          </button>
+          </v-btn>
 
-          <button
+          <v-btn
             v-else
             id="deselect-character-button"
-            class="red-button"
             :title="$t('character_creation.races.modal.buttons.titles.deselect_race')"
+            color="error"
             @click="deselectRace"
           >
             {{ $t('character_creation.races.modal.buttons.deselect_race') }}
-          </button>
+          </v-btn>
         </div>
-      </div>
-    </div>
+      </v-card>
+    </v-overlay>
   </div>
 </template>
 
@@ -204,6 +208,10 @@ const selectRace = () => {
       &:disabled {
         background: $disabled;
         border: solid 4px transparent !important;
+
+        .race-icon {
+          fill: $global-dark !important;
+        }
       }
 
       .race-name {
@@ -225,30 +233,18 @@ const selectRace = () => {
   #creation-races-cards-area {
     max-height: 52vh;
   }
+}
 
-  //   #race-data-card {
-  //     width: 70%;
-  //     max-height: 80%;
+#race-data-card {
+  width: 70%;
+  height: 80%;
+  max-height: 80%;
 
-  //     #race-data-header-area {
-  //       display: flex;
-  //       justify-content: flex-end;
-  //       align-items: center;
-
-  //       .card-header {
-  //         width: 100%;
-  //         margin-right: -48px;
-  //       }
-
-  //       .close-modal-button {
-  //         align-self: flex-start;
-  //       }
-  //     }
-
-  //     #race-data-body-area {
-  //       overflow: auto;
-  //     }
-  //   }
+  .close-modal-button {
+    position: absolute;
+    top: 15px;
+    right: 16px;
+  }
 }
 
 @media (max-width: $phone) {

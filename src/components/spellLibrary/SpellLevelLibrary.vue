@@ -25,14 +25,14 @@ const spellsStore = useSpellsStore();
 
 const spells = ref<Spell[]>([]);
 
-type learnedSpellsKey = keyof typeof spellsStore.learnedSpells;
+type LearnedSpellsKey = keyof typeof spellsStore.learnedSpells;
 
 onMounted(() => {
   spells.value = getSpellsJSON().map((spell) => spell);
 });
 
 const learnedSpellIDs = computed(() => {
-  const spellIDs = spellsStore.learnedSpells[componentProps.spellLevel as learnedSpellsKey].map(
+  const spellIDs = spellsStore.learnedSpells[componentProps.spellLevel as LearnedSpellsKey].map(
     (spell: Spell) => spell.id,
   );
   return spellIDs as string[];
@@ -51,8 +51,8 @@ const getSpellsJSON = () => {
     level8: level8JSON,
     level9: level9JSON,
   };
-  type spellsJSONsKey = keyof typeof spellJSONs;
-  return spellJSONs[componentProps.spellLevel as spellsJSONsKey] as unknown as Spell[];
+  type SpellsJSONsKey = keyof typeof spellJSONs;
+  return spellJSONs[componentProps.spellLevel as SpellsJSONsKey] as unknown as Spell[];
 };
 </script>
 

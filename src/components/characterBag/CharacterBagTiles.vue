@@ -9,7 +9,7 @@ import * as icons from '@/assets/svg-components';
 
 // This is actually used below in the HTML <component>
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-type iconsKey = keyof typeof icons;
+type IconsKey = keyof typeof icons;
 
 const charactersStore = useCharactersStore();
 
@@ -39,16 +39,16 @@ const openCharacter = (uuid: string) => {
     <draggable
       id="characters-area"
       v-model="charactersList"
+      class="d-flex justify-center align-center flex-wrap"
       :scroll-sensitivity="150"
       :scroll-speed="50"
-      class="d-flex"
       item-key="uuid"
       :disabled="!charactersStore.draggingGetter"
     >
       <template #item="{ element }">
         <v-btn
           :key="element.uuid"
-          class="character-card ma-6 text-center elevation-4 rounded-lg"
+          class="character-card ma-2 text-center elevation-4 rounded-lg"
           :class="[`${element.color}`, { dragging: charactersStore.draggingGetter }]"
           :title="`${$t('character_bag.buttons.titles.character_start')} ${element.name} ${$t(
             'general_labels.button',
@@ -61,7 +61,7 @@ const openCharacter = (uuid: string) => {
             {{ element.name }}
           </h2>
           <p class="character-subheader">({{ element.race }} | {{ element.class }})</p>
-          <component :is="icons[`Race${element.icon}` as iconsKey]" class="race-icon" />
+          <component :is="icons[`Race${element.icon}` as IconsKey]" class="race-icon" />
         </v-btn>
       </template>
     </draggable>

@@ -56,7 +56,7 @@ const races = [
     id: 'aarakocra',
     name: i18n.global.t('races.aarakocra'),
     icon: 'AarakocraIcon',
-    description: i18n.global.t('racial_traits.descriptions.aarakocra.description'),
+    description: i18n.global.tm('racial_traits.descriptions.aarakocra.description'),
     racialTraits: {
       stats: {
         dexterity: 2,
@@ -82,7 +82,7 @@ const races = [
     id: 'aasimar',
     name: i18n.global.t('races.aasimar'),
     icon: 'AasimarIcon',
-    description: i18n.global.t('racial_traits.descriptions.aasimar.description'),
+    description: i18n.global.tm('racial_traits.descriptions.aasimar.description'),
     racialTraits: {
       stats: {
         charisma: 1,
@@ -117,7 +117,7 @@ const races = [
     id: 'bugbear',
     name: i18n.global.t('races.bugbear'),
     icon: 'BugbearIcon',
-    description: i18n.global.t('racial_traits.descriptions.bugbear.description'),
+    description: i18n.global.tm('racial_traits.descriptions.bugbear.description'),
     racialTraits: {
       stats: {
         dexterity: 1,
@@ -151,7 +151,7 @@ const races = [
     id: 'centaur',
     name: i18n.global.t('races.centaur'),
     icon: 'CentaurIcon',
-    description: i18n.global.t('racial_traits.descriptions.centaur.description'),
+    description: i18n.global.tm('racial_traits.descriptions.centaur.description'),
     racialTraits: {
       stats: {
         strength: 2,
@@ -200,7 +200,7 @@ const races = [
     id: 'changeling',
     name: i18n.global.t('races.changeling'),
     icon: 'ChangelingIcon',
-    description: i18n.global.t('racial_traits.descriptions.changeling.description'),
+    description: i18n.global.tm('racial_traits.descriptions.changeling.description'),
     racialTraits: {
       stats: {
         charisma: 2,
@@ -240,7 +240,7 @@ const races = [
     id: 'dragonborn',
     name: i18n.global.t('races.dragonborn'),
     icon: 'DragonbornIcon',
-    description: i18n.global.t('racial_traits.descriptions.dragonborn.description'),
+    description: i18n.global.tm('racial_traits.descriptions.dragonborn.description'),
     racialTraits: {
       stats: {
         strength: 2,
@@ -341,7 +341,7 @@ const races = [
     id: 'dwarf',
     name: i18n.global.t('races.dwarf'),
     icon: 'DwarfIcon',
-    description: i18n.global.t('racial_traits.descriptions.dwarf.description'),
+    description: i18n.global.tm('racial_traits.descriptions.dwarf.description'),
     racialTraits: {
       stats: {
         constitution: 2,
@@ -381,7 +381,7 @@ const races = [
     id: 'elf',
     name: i18n.global.t('races.elf'),
     icon: 'ElfIcon',
-    description: i18n.global.t('racial_traits.descriptions.elf.description'),
+    description: i18n.global.tm('racial_traits.descriptions.elf.description'),
     racialTraits: {
       stats: {
         dexterity: 2,
@@ -410,7 +410,7 @@ const races = [
     id: 'fairy',
     name: i18n.global.t('races.fairy'),
     icon: 'FairyIcon',
-    description: i18n.global.t('racial_traits.descriptions.fairy.description'),
+    description: i18n.global.tm('racial_traits.descriptions.fairy.description'),
     racialTraits: {
       stats: {
         charisma: 2,
@@ -470,7 +470,7 @@ const races = [
     id: 'genasi_air',
     name: i18n.global.t('races.genasi_air'),
     icon: 'GenasiIcon',
-    description: i18n.global.t('racial_traits.descriptions.genasi_air.description'),
+    description: i18n.global.tm('racial_traits.descriptions.genasi_air.description'),
     racialTraits: {
       stats: {
         constitution: 2,
@@ -494,7 +494,7 @@ const races = [
     id: 'genasi_earth',
     name: i18n.global.t('races.genasi_earth'),
     icon: 'GenasiIcon',
-    description: i18n.global.t('racial_traits.descriptions.genasi_earth.description'),
+    description: i18n.global.tm('racial_traits.descriptions.genasi_earth.description'),
     racialTraits: {
       stats: {
         constitution: 2,
@@ -523,7 +523,7 @@ const races = [
     id: 'genasi_fire',
     name: i18n.global.t('races.genasi_fire'),
     icon: 'GenasiIcon',
-    description: i18n.global.t('racial_traits.descriptions.genasi_fire.description'),
+    description: i18n.global.tm('racial_traits.descriptions.genasi_fire.description'),
     racialTraits: {
       stats: {
         constitution: 2,
@@ -562,7 +562,7 @@ const races = [
     id: 'genasi_water',
     name: i18n.global.t('races.genasi_water'),
     icon: 'GenasiIcon',
-    description: i18n.global.t('racial_traits.descriptions.genasi_water.description'),
+    description: i18n.global.tm('racial_traits.descriptions.genasi_water.description'),
     racialTraits: {
       stats: {
         constitution: 2,
@@ -606,7 +606,7 @@ const races = [
     id: 'gnome',
     name: i18n.global.t('races.gnome'),
     icon: 'GnomeIcon',
-    description: i18n.global.t('racial_traits.descriptions.gnome.description'),
+    description: i18n.global.tm('racial_traits.descriptions.gnome.description'),
     racialTraits: {
       stats: {
         intelligence: 2,
@@ -632,7 +632,7 @@ const races = [
     id: 'goblin',
     name: i18n.global.t('races.goblin'),
     icon: 'GoblinIcon',
-    description: i18n.global.t('racial_traits.descriptions.goblin.description'),
+    description: i18n.global.tm('racial_traits.descriptions.goblin.description'),
     racialTraits: {
       stats: {
         dexterity: 1,
@@ -691,7 +691,7 @@ const races = [
     id: 'half_elf',
     name: i18n.global.t('races.half_elf'),
     icon: 'HalfElfIcon',
-    description: i18n.global.t('racial_traits.descriptions.half_elf.description'),
+    description: i18n.global.tm('racial_traits.descriptions.half_elf.description'),
     racialTraits: {
       stats: {
         charisma: 2,
@@ -735,7 +735,7 @@ const races = [
     id: 'half_orc',
     name: i18n.global.t('races.half_orc'),
     icon: 'HalfOrcIcon',
-    description: i18n.global.t('racial_traits.descriptions.half_orc.description'),
+    description: i18n.global.tm('racial_traits.descriptions.half_orc.description'),
     racialTraits: {
       stats: {
         constitution: 1,
@@ -768,7 +768,7 @@ const races = [
     id: 'halfling',
     name: i18n.global.t('races.halfling'),
     icon: 'HalflingIcon',
-    description: i18n.global.t('racial_traits.descriptions.halfling.description'),
+    description: i18n.global.tm('racial_traits.descriptions.halfling.description'),
     racialTraits: {
       stats: {
         dexterity: 2,
@@ -796,7 +796,7 @@ const races = [
     id: 'hobgoblin',
     name: i18n.global.t('races.hobgoblin'),
     icon: 'HobgoblinIcon',
-    description: i18n.global.t('racial_traits.descriptions.hobgoblin.description'),
+    description: i18n.global.tm('racial_traits.descriptions.hobgoblin.description'),
     racialTraits: {
       stats: {
         intelligence: 1,
@@ -828,7 +828,7 @@ const races = [
     id: 'human',
     name: i18n.global.t('races.human'),
     icon: 'HumanIcon',
-    description: i18n.global.t('racial_traits.descriptions.human.description'),
+    description: i18n.global.tm('racial_traits.descriptions.human.description'),
     racialTraits: {
       size: i18n.global.t('sizes.medium'),
       speed: i18n.global.t('general_labels.square', 6),
@@ -859,7 +859,7 @@ const races = [
     id: 'kobold',
     name: i18n.global.t('races.kobold'),
     icon: 'KoboldIcon',
-    description: i18n.global.t('racial_traits.descriptions.kobold.description'),
+    description: i18n.global.tm('racial_traits.descriptions.kobold.description'),
     racialTraits: {
       stats: {
         dexterity: 2,
@@ -903,7 +903,7 @@ const races = [
     id: 'leonin',
     name: i18n.global.t('races.leonin'),
     icon: 'LeoninIcon',
-    description: i18n.global.t('racial_traits.descriptions.leonin.description'),
+    description: i18n.global.tm('racial_traits.descriptions.leonin.description'),
     racialTraits: {
       stats: {
         constitution: 2,
@@ -939,7 +939,7 @@ const races = [
     id: 'lizardfolk',
     name: i18n.global.t('races.lizardfolk'),
     icon: 'LizardfolkIcon',
-    description: i18n.global.t('racial_traits.descriptions.lizardfolk.description'),
+    description: i18n.global.tm('racial_traits.descriptions.lizardfolk.description'),
     racialTraits: {
       stats: {
         constitution: 2,
@@ -982,7 +982,7 @@ const races = [
     id: 'minotaur',
     name: i18n.global.t('races.minotaur'),
     icon: 'MinotaurIcon',
-    description: i18n.global.t('racial_traits.descriptions.minotaur.description'),
+    description: i18n.global.tm('racial_traits.descriptions.minotaur.description'),
     racialTraits: {
       stats: {
         constitution: 1,
@@ -1025,7 +1025,7 @@ const races = [
     id: 'orc',
     name: i18n.global.t('races.orc'),
     icon: 'OrcIcon',
-    description: i18n.global.t('racial_traits.descriptions.orc.description'),
+    description: i18n.global.tm('racial_traits.descriptions.orc.description'),
     racialTraits: {
       stats: {
         constitution: 1,
@@ -1058,7 +1058,7 @@ const races = [
     id: 'owlfolk',
     name: i18n.global.t('races.owlfolk'),
     icon: 'OwlfolkIcon',
-    description: i18n.global.t('racial_traits.descriptions.owlfolk.description'),
+    description: i18n.global.tm('racial_traits.descriptions.owlfolk.description'),
     racialTraits: {
       stats: {
         intelligence: 1,
@@ -1103,7 +1103,7 @@ const races = [
     id: 'rabbitfolk',
     name: i18n.global.t('races.rabbitfolk'),
     icon: 'RabbitfolkIcon',
-    description: i18n.global.t('racial_traits.descriptions.rabbitfolk.description'),
+    description: i18n.global.tm('racial_traits.descriptions.rabbitfolk.description'),
     racialTraits: {
       stats: {
         charisma: 1,
@@ -1139,7 +1139,7 @@ const races = [
     id: 'satyr',
     name: i18n.global.t('races.satyr'),
     icon: 'SatyrIcon',
-    description: i18n.global.t('racial_traits.descriptions.satyr.description'),
+    description: i18n.global.tm('racial_traits.descriptions.satyr.description'),
     racialTraits: {
       stats: {
         charisma: 1,
@@ -1156,7 +1156,7 @@ const races = [
     id: 'tiefling',
     name: i18n.global.t('races.tiefling'),
     icon: 'TieflingIcon',
-    description: i18n.global.t('racial_traits.descriptions.tiefling.description'),
+    description: i18n.global.tm('racial_traits.descriptions.tiefling.description'),
     racialTraits: {
       stats: {
         charisma: 2,
@@ -1193,7 +1193,7 @@ const races = [
     id: 'triton',
     name: i18n.global.t('races.triton'),
     icon: 'TritonIcon',
-    description: i18n.global.t('racial_traits.descriptions.triton.description'),
+    description: i18n.global.tm('racial_traits.descriptions.triton.description'),
     racialTraits: {
       stats: {
         charisma: 1,

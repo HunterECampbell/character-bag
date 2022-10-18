@@ -72,15 +72,6 @@ const updateTabIndexes = (newIndex: TabIndex) => {
     </div>
 
     <!-- <div id="character-creation-body">
-      <transition-group
-        id="creation-transition-area"
-        :name="previousTabIndex < currentTabIndex ? 'slide-left' : 'slide-right'"
-      >
-        <CharacterCreationRaces
-          v-show="currentTabIndex === 0"
-          key="0"
-          @updateRace="racesAreValid = $event"
-        />
         <CharacterCreationClasses
           v-show="currentTabIndex === 1"
           key="1"
@@ -102,7 +93,6 @@ const updateTabIndexes = (newIndex: TabIndex) => {
           @goldIsValid="goldIsValid = $event"
         />
         <CharacterCreationTheme v-show="currentTabIndex === 5" key="5" />
-      </transition-group>
     </div> -->
     <div
       id="character-creation-body"
@@ -141,22 +131,10 @@ const updateTabIndexes = (newIndex: TabIndex) => {
 <style lang="scss" scoped>
 @import '@/styles/index.scss';
 
+$body-height: 65vh;
 #character-creation-body {
-  height: 65vh;
-  max-height: 65vh;
-
-  //     #creation-transition-area {
-  //       height: 95%;
-  //       margin-top: 85px;
-  //       width: 100%;
-  //       display: grid;
-
-  //       div {
-  //         grid-column: 1;
-  //         grid-row: 1;
-  //         padding: 0 16px;
-  //         height: 53vh;
-  //       }
+  height: $body-height;
+  max-height: $body-height;
 
   ::v-deep(.v-window__controls .v-btn) {
     background: var(--primary-color);
@@ -170,9 +148,10 @@ const updateTabIndexes = (newIndex: TabIndex) => {
   }
 }
 
+$footer-height: 20%;
 #character-creation-footer {
-  height: 20%;
-  max-height: 20%;
+  height: $footer-height;
+  max-height: $footer-height;
 
   $btn-size: 175px;
   #finish-button {
@@ -221,12 +200,12 @@ const updateTabIndexes = (newIndex: TabIndex) => {
   //     #character-creation-body {
   //       padding-bottom: 0;
   //     }
+  //   }
 
   $btn-size: 150px;
   #finish-button {
     height: $btn-size !important;
     width: $btn-size !important;
   }
-  //   }
 }
 </style>

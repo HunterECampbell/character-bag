@@ -65,15 +65,15 @@ export const useSpellsStore = defineStore('spells', {
 
   actions: {
     forgetSpell(args: { level: string; payload: Spell }) {
-      type learnedSpellsKey = keyof typeof this.learnedSpells;
-      this.learnedSpells[args.level as learnedSpellsKey].splice(
-        this.learnedSpells[args.level as learnedSpellsKey].indexOf(args.payload),
+      type LearnedSpellsKey = keyof typeof this.learnedSpells;
+      this.learnedSpells[args.level as LearnedSpellsKey].splice(
+        this.learnedSpells[args.level as LearnedSpellsKey].indexOf(args.payload),
         1,
       );
     },
     learnSpell(args: { level: string; payload: Spell }) {
-      type learnedSpellsKey = keyof typeof this.learnedSpells;
-      this.learnedSpells[args.level as learnedSpellsKey].push(args.payload);
+      type LearnedSpellsKey = keyof typeof this.learnedSpells;
+      this.learnedSpells[args.level as LearnedSpellsKey].push(args.payload);
     },
   },
 });
