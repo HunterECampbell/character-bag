@@ -19,7 +19,7 @@ const weapons = [
     weaponType: i18n.global.t('weapons.types.martial_ranged'),
     weight: i18n.global.t('weapons.weights.1_lb'),
     cost: `10 ${i18n.global.t('currencies.abbreviated.gold')}`,
-    range: i18n.global.t('general_labels.square', '5/20'),
+    range: `5/20 ${i18n.global.t('general_labels.squares')}`,
     properties: [
       i18n.global.t('weapons.properties.ammunition'),
       i18n.global.t('weapons.properties.loading'),
@@ -43,7 +43,7 @@ const weapons = [
     weaponType: i18n.global.t('weapons.types.simple_melee'),
     weight: i18n.global.t('weapons.weights.1_lb'),
     cost: `2 ${i18n.global.t('currencies.abbreviated.gold')}`,
-    range: i18n.global.t('general_labels.square', '4/12'),
+    range: `4/12 ${i18n.global.t('general_labels.squares')}`,
     properties: [
       i18n.global.t('weapons.properties.finesse'),
       i18n.global.t('weapons.properties.light'),
@@ -58,7 +58,7 @@ const weapons = [
     weaponType: i18n.global.t('weapons.types.simple_melee'),
     weight: i18n.global.t('weapons.weights.1_lb'),
     cost: `2 ${i18n.global.t('currencies.abbreviated.gold')}`,
-    range: i18n.global.t('general_labels.square', '4/12'),
+    range: `4/12 ${i18n.global.t('general_labels.squares')}`,
     properties: [
       i18n.global.t('weapons.properties.finesse'),
       i18n.global.t('weapons.properties.light'),
@@ -73,7 +73,7 @@ const weapons = [
     weaponType: i18n.global.t('weapons.types.simple_ranged'),
     weight: i18n.global.t('weapons.weights.1/4_lb'),
     cost: `5 ${i18n.global.t('currencies.abbreviated.copper')}`,
-    range: i18n.global.t('general_labels.square', '4/12'),
+    range: `4/12 ${i18n.global.t('general_labels.squares')}`,
     properties: [
       i18n.global.t('weapons.properties.finesse'),
       i18n.global.t('weapons.properties.thrown'),
@@ -87,7 +87,7 @@ const weapons = [
     weaponType: i18n.global.t('weapons.types.simple_ranged'),
     weight: i18n.global.t('weapons.weights.1/4_lb'),
     cost: `5 ${i18n.global.t('currencies.abbreviated.copper')}`,
-    range: i18n.global.t('general_labels.square', '4/12'),
+    range: `4/12 ${i18n.global.t('general_labels.squares')}`,
     properties: [
       i18n.global.t('weapons.properties.finesse'),
       i18n.global.t('weapons.properties.thrown'),
@@ -175,7 +175,7 @@ const weapons = [
     weaponType: i18n.global.t('weapons.types.simple_melee'),
     weight: i18n.global.t('weapons.weights.2_lb'),
     cost: `5 ${i18n.global.t('currencies.abbreviated.gold')}`,
-    range: i18n.global.t('general_labels.square', '4/12'),
+    range: `4/12 ${i18n.global.t('general_labels.squares')}`,
     properties: [
       i18n.global.t('weapons.properties.light'),
       i18n.global.t('weapons.properties.thrown'),
@@ -189,7 +189,7 @@ const weapons = [
     weaponType: i18n.global.t('weapons.types.simple_melee'),
     weight: i18n.global.t('weapons.weights.2_lb'),
     cost: `5 ${i18n.global.t('currencies.abbreviated.gold')}`,
-    range: i18n.global.t('general_labels.square', '4/12'),
+    range: `4/12 ${i18n.global.t('general_labels.squares')}`,
     properties: [
       i18n.global.t('weapons.properties.light'),
       i18n.global.t('weapons.properties.thrown'),
@@ -203,7 +203,7 @@ const weapons = [
     weaponType: i18n.global.t('weapons.types.martial_ranged'),
     weight: i18n.global.t('weapons.weights.3_lb'),
     cost: `75 ${i18n.global.t('currencies.abbreviated.gold')}`,
-    range: i18n.global.t('general_labels.square', '6/24'),
+    range: `6/24 ${i18n.global.t('general_labels.squares')}`,
     properties: [
       i18n.global.t('weapons.properties.ammunition'),
       i18n.global.t('weapons.properties.light'),
@@ -218,7 +218,7 @@ const weapons = [
     weaponType: i18n.global.t('weapons.types.martial_ranged'),
     weight: i18n.global.t('weapons.weights.18_lb'),
     cost: `50 ${i18n.global.t('currencies.abbreviated.gold')}`,
-    range: i18n.global.t('general_labels.square', '20/80'),
+    range: `20/80 ${i18n.global.t('general_labels.squares')}`,
     properties: [
       i18n.global.t('weapons.properties.2_handed'),
       i18n.global.t('weapons.properties.ammunition'),
@@ -234,7 +234,7 @@ const weapons = [
     weaponType: i18n.global.t('weapons.types.simple_melee'),
     weight: i18n.global.t('weapons.weights.2_lb'),
     cost: `5 ${i18n.global.t('currencies.abbreviated.silver')}`,
-    range: i18n.global.t('general_labels.square', '6/24'),
+    range: `6/24 ${i18n.global.t('general_labels.squares')}`,
     properties: [i18n.global.t('weapons.properties.thrown')],
   },
   {
@@ -245,7 +245,7 @@ const weapons = [
     weaponType: i18n.global.t('weapons.types.simple_melee'),
     weight: i18n.global.t('weapons.weights.2_lb'),
     cost: `5 ${i18n.global.t('currencies.abbreviated.silver')}`,
-    range: i18n.global.t('general_labels.square', '6/24'),
+    range: `6/24 ${i18n.global.t('general_labels.squares')}`,
     properties: [i18n.global.t('weapons.properties.thrown')],
   },
   {
@@ -256,7 +256,7 @@ const weapons = [
     weaponType: i18n.global.t('weapons.types.simple_melee'),
     weight: i18n.global.t('weapons.weights.2_lb'),
     cost: `5 ${i18n.global.t('currencies.abbreviated.silver')}`,
-    range: i18n.global.t('general_labels.square', '6/24'),
+    range: `6/24 ${i18n.global.t('general_labels.squares')}`,
     properties: [i18n.global.t('weapons.properties.thrown')],
   },
   {
@@ -280,7 +280,7 @@ const weapons = [
     weaponType: i18n.global.t('weapons.types.simple_ranged'),
     weight: i18n.global.t('weapons.weights.5_lb'),
     cost: `25 ${i18n.global.t('currencies.abbreviated.gold')}`,
-    range: i18n.global.t('general_labels.square', '16/64'),
+    range: `16/64 ${i18n.global.t('general_labels.squares')}`,
     properties: [
       i18n.global.t('weapons.properties.2_handed'),
       i18n.global.t('weapons.properties.ammunition'),
@@ -295,7 +295,7 @@ const weapons = [
     weaponType: i18n.global.t('weapons.types.simple_ranged'),
     weight: i18n.global.t('weapons.weights.5_lb'),
     cost: `25 ${i18n.global.t('currencies.abbreviated.gold')}`,
-    range: i18n.global.t('general_labels.square', '16/64'),
+    range: `16/64 ${i18n.global.t('general_labels.squares')}`,
     properties: [
       i18n.global.t('weapons.properties.2_handed'),
       i18n.global.t('weapons.properties.ammunition'),
@@ -310,7 +310,7 @@ const weapons = [
     weaponType: i18n.global.t('weapons.types.simple_melee'),
     weight: i18n.global.t('weapons.weights.2_lb'),
     cost: `2 ${i18n.global.t('currencies.abbreviated.gold')}`,
-    range: i18n.global.t('general_labels.square', '4/12'),
+    range: `4/12 ${i18n.global.t('general_labels.squares')}`,
     properties: [
       i18n.global.t('weapons.properties.light'),
       i18n.global.t('weapons.properties.thrown'),
@@ -324,7 +324,7 @@ const weapons = [
     weaponType: i18n.global.t('weapons.types.martial_ranged'),
     weight: i18n.global.t('weapons.weights.2_lb'),
     cost: `50 ${i18n.global.t('currencies.abbreviated.gold')}`,
-    range: i18n.global.t('general_labels.square', '30/120'),
+    range: `30/120 ${i18n.global.t('general_labels.squares')}`,
     properties: [
       i18n.global.t('weapons.properties.2_handed'),
       i18n.global.t('weapons.properties.ammunition'),
@@ -339,7 +339,7 @@ const weapons = [
     weaponType: i18n.global.t('weapons.types.martial_ranged'),
     weight: i18n.global.t('weapons.weights.2_lb'),
     cost: `50 ${i18n.global.t('currencies.abbreviated.gold')}`,
-    range: i18n.global.t('general_labels.square', '30/120'),
+    range: `30/120 ${i18n.global.t('general_labels.squares')}`,
     properties: [
       i18n.global.t('weapons.properties.2_handed'),
       i18n.global.t('weapons.properties.ammunition'),
@@ -397,7 +397,7 @@ const weapons = [
     weaponType: i18n.global.t('weapons.types.martial_ranged'),
     weight: i18n.global.t('weapons.weights.3_lb'),
     cost: `1 ${i18n.global.t('currencies.abbreviated.gold')}`,
-    range: i18n.global.t('general_labels.square', '1/3'),
+    range: `1/3 ${i18n.global.t('general_labels.squares')}`,
     properties: [
       i18n.global.t('weapons.properties.special'),
       i18n.global.t('weapons.properties.thrown'),
@@ -458,7 +458,7 @@ const weapons = [
     weaponType: i18n.global.t('weapons.types.simple_ranged'),
     weight: i18n.global.t('weapons.weights.2_lb'),
     cost: `25 ${i18n.global.t('currencies.abbreviated.gold')}`,
-    range: i18n.global.t('general_labels.square', '16/64'),
+    range: `16/64 ${i18n.global.t('general_labels.squares')}`,
     properties: [
       i18n.global.t('weapons.properties.2_handed'),
       i18n.global.t('weapons.properties.ammunition'),
@@ -472,7 +472,7 @@ const weapons = [
     weaponType: i18n.global.t('weapons.types.simple_ranged'),
     weight: i18n.global.t('weapons.weights.2_lb'),
     cost: `25 ${i18n.global.t('currencies.abbreviated.gold')}`,
-    range: i18n.global.t('general_labels.square', '16/64'),
+    range: `16/64 ${i18n.global.t('general_labels.squares')}`,
     properties: [
       i18n.global.t('weapons.properties.2_handed'),
       i18n.global.t('weapons.properties.ammunition'),
@@ -535,7 +535,7 @@ const weapons = [
     weaponType: i18n.global.t('weapons.types.simple_ranged'),
     weight: '0',
     cost: `1 ${i18n.global.t('currencies.abbreviated.silver')}`,
-    range: i18n.global.t('general_labels.square', '6/24'),
+    range: `6/24 ${i18n.global.t('general_labels.squares')}`,
     properties: [i18n.global.t('weapons.properties.ammunition')],
   },
   {
@@ -546,7 +546,7 @@ const weapons = [
     weaponType: i18n.global.t('weapons.types.simple_melee'),
     weight: i18n.global.t('weapons.weights.3_lb'),
     cost: `1 ${i18n.global.t('currencies.abbreviated.gold')}`,
-    range: i18n.global.t('general_labels.square', '4/12'),
+    range: `4/12 ${i18n.global.t('general_labels.squares')}`,
     properties: [
       i18n.global.t('weapons.properties.thrown'),
       `${i18n.global.t('weapons.properties.versatile')} (1d8)`,
@@ -560,7 +560,7 @@ const weapons = [
     weaponType: i18n.global.t('weapons.types.martial_melee'),
     weight: i18n.global.t('weapons.weights.4_lb'),
     cost: `5 ${i18n.global.t('currencies.abbreviated.gold')}`,
-    range: i18n.global.t('general_labels.square', '4/12'),
+    range: `4/12 ${i18n.global.t('general_labels.squares')}`,
     properties: [
       i18n.global.t('weapons.properties.thrown'),
       `${i18n.global.t('weapons.properties.versatile')} (1d8)`,

@@ -17,15 +17,15 @@ const size = '200px';
   <v-card
     v-if="!componentProps.isButton"
     color="primary"
-    class="pa-3 elevation-4 rounded-lg d-flex justify-center align-center"
+    class="pa-3 elevation-4 rounded-lg d-flex justify-start align-center flex-column"
     :height="size"
     :width="size"
   >
-    <p class="title mb-1 text-uppercase">
+    <p class="title mb-3 text-uppercase">
       {{ componentProps.title }}
     </p>
 
-    <ul class="listbody-ul pl-4 overflow-auto">
+    <ul class="listbody-ul pl-4 overflow-auto flex-grow-1">
       <li
         v-for="(item, index) in componentProps.list"
         :key="index"
@@ -60,11 +60,6 @@ const size = '200px';
 @import '@/styles/index.scss';
 
 .title,
-.listbody-ul {
-  position: absolute;
-}
-
-.title,
 .listbody-li {
   font-size: 16px;
   letter-spacing: 1px;
@@ -78,7 +73,6 @@ const size = '200px';
 }
 
 .listbody-ul {
-  top: 48px;
   width: 90%;
   max-height: 65%;
 

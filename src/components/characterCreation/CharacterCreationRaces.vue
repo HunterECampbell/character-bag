@@ -38,7 +38,6 @@ const closeModal = () => {
 };
 const deselectRace = () => {
   characterCreation.setSelectedRace(undefined);
-  closeModal();
   emit('update-race', false);
 };
 const openModalWithRaceData = (index: number) => {

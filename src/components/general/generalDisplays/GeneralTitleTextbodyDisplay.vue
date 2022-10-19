@@ -21,7 +21,7 @@ const size = '200px';
   <v-card
     v-if="!componentProps.isButton"
     color="primary"
-    class="pa-3 elevation-4 rounded-lg text-uppercase d-flex justify-center align-center"
+    class="pa-3 elevation-4 rounded-lg text-uppercase d-flex justify-center align-center flex-column"
     :height="size"
     :width="size"
   >
@@ -30,7 +30,7 @@ const size = '200px';
     </p>
 
     <p
-      class="textbody"
+      class="textbody flex-grow-1 d-flex align-center"
       :class="{ 'textbody-as-description': textbodyAsDescription, 'textbody-large': textbodyLarge }"
     >
       {{ componentProps.textbody }}
@@ -60,8 +60,6 @@ const size = '200px';
 @import '@/styles/index.scss';
 
 .title {
-  position: absolute;
-  top: 12px;
   font-size: 16px;
 }
 

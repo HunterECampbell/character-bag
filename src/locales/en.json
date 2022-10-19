@@ -2545,6 +2545,7 @@
     "spell_save_dc": "Spell Save DC",
     "spell_slot": "{count} Spell Slot | {count} Spell Slots",
     "square": "{count} Square | {count} Squares",
+    "squares": "Squares",
     "stat_proficiency": "Stat Proficiency | Stat Proficiencies",
     "stat_bonus": "Stat Bonus | Stat Bonuses",
     "swimming_speed": "Swimming Speed",

@@ -24,123 +24,6 @@ export default {
       }
       return choices;
     },
-    proficiencies() {
-      let choices = [];
-      if (this.bonuses?.proficiencies) {
-        if (this.bonuses.proficiencies?.choices?.[0] === 'all') {
-          // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-          this.bonuses.proficiencies.choices = this.racialData.racialTraits?.proficiencies
-            ? skillsJSON
-                .map((skill) => skill.name)
-                .concat(
-                  weaponsJSON
-                    .filter(
-                      (weapon) =>
-                        weapon.id !== 'shortsword_right' &&
-                        weapon.id !== 'shortsword_left' &&
-                        weapon.id !== '2_daggers' &&
-                        weapon.id !== '10_darts' &&
-                        weapon.id !== '2_handaxes' &&
-                        weapon.id !== 'light_crossbow_20_bolts' &&
-                        weapon.id !== '4_javelins' &&
-                        weapon.id !== '5_javelins' &&
-                        weapon.id !== 'shortbow_20_arrows' &&
-                        weapon.id !== 'longbow_20_arrows',
-                    )
-                    .map((weapon) => {
-                      weapon.bonusType = this.CONSTS.WEAPON;
-                      return weapon;
-                    }),
-                  armorTypesJSON.map((armor) => armor.name),
-                  artisanToolsJSON.map((tool) => tool.name),
-                  gamingSetsJSON.map((set) => set.name),
-                )
-                .filter(
-                  (proficiency) =>
-                    !this.racialData.racialTraits.proficiencies.includes(proficiency),
-                )
-            : skillsJSON
-                .map((skill) => skill.name)
-                .concat(
-                  weaponsJSON
-                    .filter(
-                      (weapon) =>
-                        weapon.id !== 'shortsword_right' &&
-                        weapon.id !== 'shortsword_left' &&
-                        weapon.id !== '2_daggers' &&
-                        weapon.id !== '10_darts' &&
-                        weapon.id !== '2_handaxes' &&
-                        weapon.id !== 'light_crossbow_20_bolts' &&
-                        weapon.id !== '4_javelins' &&
-                        weapon.id !== '5_javelins' &&
-                        weapon.id !== 'shortbow_20_arrows' &&
-                        weapon.id !== 'longbow_20_arrows',
-                    )
-                    .map((weapon) => {
-                      weapon.bonusType = this.CONSTS.WEAPON;
-                      return weapon;
-                    }),
-                  armorTypesJSON.map((armor) => armor.name),
-                  artisanToolsJSON.map((tool) => tool.name),
-                  gamingSetsJSON.map((set) => set.name),
-                );
-        } else if (
-          this.bonuses.proficiencies?.choices?.[0] === 'all weapons, skills, and artisan tools'
-        ) {
-          // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-          this.bonuses.proficiencies.choices = this.racialData.racialTraits?.proficiencies
-            ? skillsJSON
-                .map((skill) => skill.name)
-                .concat(
-                  weaponsJSON
-                    .filter(
-                      (weapon) =>
-                        weapon.id !== 'shortsword_right' &&
-                        weapon.id !== 'shortsword_left' &&
-                        weapon.id !== '2_daggers' &&
-                        weapon.id !== '10_darts' &&
-                        weapon.id !== '2_handaxes' &&
-                        weapon.id !== 'light_crossbow_20_bolts' &&
-                        weapon.id !== '4_javelins' &&
-                        weapon.id !== '5_javelins' &&
-                        weapon.id !== 'shortbow_20_arrows' &&
-                        weapon.id !== 'longbow_20_arrows',
-                    )
-                    .map((weapon) => {
-                      weapon.bonusType = this.CONSTS.WEAPON;
-                      return weapon;
-                    }),
-                  artisanToolsJSON.map((tool) => tool.name),
-                )
-                .filter(
-                  (proficiency) =>
-                    !this.racialData.racialTraits.proficiencies.includes(proficiency),
-                )
-            : armorTypesJSON.concat(
-                weaponsJSON
-                  .filter(
-                    (weapon) =>
-                      weapon.id !== 'shortsword_right' &&
-                      weapon.id !== 'shortsword_left' &&
-                      weapon.id !== '2_daggers' &&
-                      weapon.id !== '10_darts' &&
-                      weapon.id !== '2_handaxes' &&
-                      weapon.id !== 'light_crossbow_20_bolts' &&
-                      weapon.id !== '4_javelins' &&
-                      weapon.id !== '5_javelins' &&
-                      weapon.id !== 'shortbow_20_arrows' &&
-                      weapon.id !== 'longbow_20_arrows',
-                  )
-                  .map((weapon) => {
-                    weapon.bonusType = this.CONSTS.WEAPON;
-                    return weapon;
-                  }),
-              );
-        }
-        choices = this.bonuses.proficiencies;
-      }
-      return choices;
-    },
     skills() {
       let choices = [];
       if (this.bonuses?.skills) {
@@ -193,25 +76,13 @@ export default {
       this.updateStats = !this.updateStats;
       this.checkIsValid();
     },
-    updateProficiencySelections(proficiency) {
-      if (this.bonuses.proficiencies.selected.includes(proficiency)) {
-        this.bonuses.proficiencies.selected.splice(
-          this.bonuses.proficiencies.selected.indexOf(proficiency),
-          1,
-        );
-        this.bonuses.proficiencies.amount++;
-      } else {
-        this.bonuses.proficiencies.selected.push(proficiency);
-        this.bonuses.proficiencies.amount--;
-      }
-      this.checkIsValid();
-    },
   },
 };
 </script> -->
 
 <script lang="ts" setup>
 import { computed, onBeforeMount, ref } from 'vue';
+import { find } from 'lodash';
 import { useCharacterCreationStore } from '@/stores/characterCreation';
 
 import armorTypesJSON from '@/dataJSON/armorTypesJSON';
@@ -223,14 +94,13 @@ import skillsJSON from '@/dataJSON/skillsJSON';
 import statsJSON from '@/dataJSON/statsJSON';
 import weaponsJSON from '@/dataJSON/weaponsJSON';
 
-// import GeneralDisplay from '@/components/general/GeneralDisplay.vue';
 import GeneralTitleDisplay from '@/components/general/generalDisplays/GeneralTitleDisplay.vue';
 import GeneralTitleListbodyDisplay from '@/components/general/generalDisplays/GeneralTitleListbodyDisplay.vue';
 import LanguageDisplay from '@/components/general/LanguageDisplay.vue';
 // import SkillUpdater from '@/components/general/SkillUpdater.vue';
-// import WeaponDisplay from '@/components/general/WeaponDisplay.vue';
+import WeaponDisplay from '@/components/general/WeaponDisplay.vue';
 
-import type { Race } from '@/global-types';
+import type { Race, Weapon } from '@/global-types';
 
 export interface Props {
   racialData: Race;
@@ -246,6 +116,9 @@ const CONSTS = {
 };
 const updateSkills = ref(false);
 const updateStats = ref(false);
+const weaponsJSONAdditionalData = weaponsJSON.map((weap) => {
+  return { ...weap, bonusType: 'weapon' };
+});
 
 const bonuses = computed(() => {
   return componentProps.racialData?.bonuses || {};
@@ -260,6 +133,117 @@ onBeforeMount(() => {
 
   if (bonuses.value?.languages?.choices[0] === 'all')
     bonuses.value.languages.choices = languagesJSON.map((set) => set.id);
+
+  if (bonuses.value?.proficiencies) {
+    if (bonuses.value.proficiencies?.choices?.[0] === 'all') {
+      bonuses.value.proficiencies.choices = componentProps.racialData?.racialTraits?.proficiencies
+        ? skillsJSON
+            .map((skill) => skill.name)
+            .concat(
+              weaponsJSONAdditionalData
+                .filter(
+                  (weapon) =>
+                    weapon.id !== 'shortsword_right' &&
+                    weapon.id !== 'shortsword_left' &&
+                    weapon.id !== '2_daggers' &&
+                    weapon.id !== '10_darts' &&
+                    weapon.id !== '2_handaxes' &&
+                    weapon.id !== 'light_crossbow_20_bolts' &&
+                    weapon.id !== '4_javelins' &&
+                    weapon.id !== '5_javelins' &&
+                    weapon.id !== 'shortbow_20_arrows' &&
+                    weapon.id !== 'longbow_20_arrows',
+                )
+                .map((weapon) => {
+                  weapon.bonusType = CONSTS.WEAPON;
+                  return weapon;
+                }) as unknown as string[],
+              armorTypesJSON.map((armor) => armor.name),
+              artisanToolsJSON.map((tool) => tool.name),
+              gamingSetsJSON.map((set) => set.name),
+            )
+            .filter(
+              (proficiency) =>
+                !componentProps.racialData?.racialTraits?.proficiencies?.includes(proficiency),
+            )
+        : skillsJSON
+            .map((skill) => skill.name)
+            .concat(
+              weaponsJSONAdditionalData
+                .filter(
+                  (weapon) =>
+                    weapon.id !== 'shortsword_right' &&
+                    weapon.id !== 'shortsword_left' &&
+                    weapon.id !== '2_daggers' &&
+                    weapon.id !== '10_darts' &&
+                    weapon.id !== '2_handaxes' &&
+                    weapon.id !== 'light_crossbow_20_bolts' &&
+                    weapon.id !== '4_javelins' &&
+                    weapon.id !== '5_javelins' &&
+                    weapon.id !== 'shortbow_20_arrows' &&
+                    weapon.id !== 'longbow_20_arrows',
+                )
+                .map((weapon) => {
+                  weapon.bonusType = CONSTS.WEAPON;
+                  return weapon;
+                }) as unknown as string[],
+              armorTypesJSON.map((armor) => armor.name),
+              artisanToolsJSON.map((tool) => tool.name),
+              gamingSetsJSON.map((set) => set.name),
+            );
+    } else if (
+      bonuses.value.proficiencies?.choices?.[0] === 'all weapons, skills, and artisan tools'
+    ) {
+      bonuses.value.proficiencies.choices = componentProps.racialData?.racialTraits?.proficiencies
+        ? (skillsJSON
+            .map((skill) => skill.name)
+            .concat(
+              weaponsJSONAdditionalData
+                .filter(
+                  (weapon) =>
+                    weapon.id !== 'shortsword_right' &&
+                    weapon.id !== 'shortsword_left' &&
+                    weapon.id !== '2_daggers' &&
+                    weapon.id !== '10_darts' &&
+                    weapon.id !== '2_handaxes' &&
+                    weapon.id !== 'light_crossbow_20_bolts' &&
+                    weapon.id !== '4_javelins' &&
+                    weapon.id !== '5_javelins' &&
+                    weapon.id !== 'shortbow_20_arrows' &&
+                    weapon.id !== 'longbow_20_arrows',
+                )
+                .map((weapon) => {
+                  weapon.bonusType = CONSTS.WEAPON;
+                  return weapon;
+                }) as unknown as string[],
+              artisanToolsJSON.map((tool) => tool.name),
+            )
+            .filter(
+              (proficiency) =>
+                !componentProps.racialData?.racialTraits?.proficiencies?.includes(proficiency),
+            ) as string[])
+        : (armorTypesJSON.concat(
+            weaponsJSONAdditionalData
+              .filter(
+                (weapon) =>
+                  weapon.id !== 'shortsword_right' &&
+                  weapon.id !== 'shortsword_left' &&
+                  weapon.id !== '2_daggers' &&
+                  weapon.id !== '10_darts' &&
+                  weapon.id !== '2_handaxes' &&
+                  weapon.id !== 'light_crossbow_20_bolts' &&
+                  weapon.id !== '4_javelins' &&
+                  weapon.id !== '5_javelins' &&
+                  weapon.id !== 'shortbow_20_arrows' &&
+                  weapon.id !== 'longbow_20_arrows',
+              )
+              .map((weapon) => {
+                weapon.bonusType = CONSTS.WEAPON;
+                return weapon;
+              }),
+          ) as unknown as string[]);
+    }
+  }
 
   if (bonuses.value?.skills?.selected && Object.values(bonuses.value?.skills?.selected).length > 0)
     bonuses.value.skills.amount -= Object.values(bonuses.value?.skills?.selected).length;
@@ -375,6 +359,21 @@ const updateLanguageSelections = (language: string) => {
   }
   checkIsValid();
 };
+const updateProficiencySelections = (proficiency: string) => {
+  if (bonuses.value?.proficiencies?.selected && bonuses.value?.proficiencies?.amount >= 0) {
+    if (bonuses.value.proficiencies.selected.includes(proficiency)) {
+      bonuses.value.proficiencies.selected.splice(
+        bonuses.value.proficiencies.selected.indexOf(proficiency),
+        1,
+      );
+      bonuses.value.proficiencies.amount++;
+    } else {
+      bonuses.value.proficiencies.selected.push(proficiency);
+      bonuses.value.proficiencies.amount--;
+    }
+  }
+  checkIsValid();
+};
 </script>
 
 <template>
@@ -466,69 +465,59 @@ const updateLanguageSelections = (language: string) => {
       </div>
     </div> -->
 
-    <!-- <div v-if="proficiencies && proficiencies.choices" class="bonus-section">
+    <div v-if="bonuses.proficiencies && bonuses.proficiencies.choices" class="bonus-section">
       <h2 class="subheader">
         {{ $t('general_labels.choose') }}
-        {{ racialData.id !== 'custom' ? proficiencies.amount : $t('general_labels.your') }}
-        {{ $t('general_labels.proficiency', proficiencies.amount) }}
+        {{ bonuses.proficiencies.amount }}
+        {{ $t('general_labels.proficiency', bonuses.proficiencies.amount) }}
       </h2>
       <div class="bonus-item-area">
-        <button
-          v-for="(proficiency, index) in proficiencies.choices"
-          v-if="!proficiency.bonusType"
+        <div
+          v-for="(proficiency, index) in bonuses.proficiencies.choices"
           :id="`proficiency-bonus-${index}`"
           :key="`proficiency-bonus-${index}`"
-          class="bonus-item bonus-item-large card"
-          :class="{
-            selected: bonuses.proficiencies.selected.includes(proficiency),
-          }"
-          :title="`${proficiency} ${$t(
-            'character_creation.races.modal.buttons.titles.proficiency_bonus',
-          )}`"
-          :disabled="
-            racialData.id !== 'custom' &&
-            !bonuses.proficiencies.selected.includes(proficiency) &&
-            bonuses.proficiencies.amount === 0
-          "
-          @click="updateProficiencySelections(proficiency)"
         >
-          <GeneralDisplay
-            :label="proficiency"
-            :proficient="bonuses.proficiencies.selected.includes(proficiency)"
-            hasWrapper
-            small
+          <GeneralTitleDisplay
+            v-if="typeof proficiency === 'string'"
+            class="bonus-item"
+            :class="{
+              selected: bonuses.proficiencies.selected.includes(proficiency),
+            }"
+            :disabled="
+              !bonuses.proficiencies.selected.includes(proficiency) &&
+              bonuses.proficiencies.amount === 0
+            "
+            :title="proficiency"
+            :proficient="bonuses?.proficiencies?.selected.includes(proficiency)"
+            isButton
+            @click="updateProficiencySelections(proficiency)"
           />
-        </button>
+        </div>
       </div>
-      <div class="bonus-item-area weapon-bonus-item-area">
-        <button
-          v-for="(proficiency, index) in proficiencies.choices"
-          v-if="proficiency.bonusType === CONSTS.WEAPON"
+      <div class="bonus-item-area weapon-bonus-item-area order-1">
+        <div
+          v-for="(proficiency, index) in bonuses.proficiencies.choices"
           :id="`proficiency-bonus-${index}`"
           :key="`proficiency-bonus-${index}`"
-          class="bonus-item card"
-          :class="{
-            selected: bonuses.proficiencies.selected.includes(proficiency),
-            'weapon-proficiency': proficiency.bonusType === CONSTS.WEAPON,
-          }"
-          :title="`${proficiency.name} ${$t(
-            'character_creation.races.modal.buttons.titles.proficiency_bonus',
-          )}`"
-          :disabled="
-            racialData.id !== 'custom' &&
-            !bonuses.proficiencies.selected.includes(proficiency) &&
-            bonuses.proficiencies.amount === 0
-          "
-          @click="updateProficiencySelections(proficiency)"
         >
           <WeaponDisplay
-            :weaponData="proficiency"
-            :proficient="bonuses.proficiencies.selected.includes(proficiency)"
-            hasWrapper
+            v-if="typeof proficiency === 'object'"
+            class="bonus-item"
+            :class="{
+              selected: find(bonuses.proficiencies.selected, proficiency),
+            }"
+            :disabled="
+              !bonuses.proficiencies.selected.includes(proficiency) &&
+              bonuses.proficiencies.amount === 0
+            "
+            :proficient="bonuses?.proficiencies?.selected.includes(proficiency)"
+            :weapon="(proficiency as unknown as Weapon)"
+            isButton
+            @click="updateProficiencySelections(proficiency)"
           />
-        </button>
+        </div>
       </div>
-    </div> -->
+    </div>
 
     <div v-if="bonuses.artisanTools && bonuses.artisanTools.choices" class="bonus-section">
       <h2 class="subheader">
@@ -567,7 +556,7 @@ const updateLanguageSelections = (language: string) => {
         <GeneralTitleDisplay
           v-for="(gamingSet, index) in bonuses.gamingSets.choices"
           :id="`gaming-set-bonus-${index}`"
-          :key="`artisan-tools-bonus-${index}`"
+          :key="`gaming-set-bonus-${index}`"
           class="bonus-item"
           :class="{
             selected: bonuses.gamingSets.selected.includes(gamingSet),
@@ -576,7 +565,7 @@ const updateLanguageSelections = (language: string) => {
             !bonuses.gamingSets.selected.includes(gamingSet) && bonuses.gamingSets.amount === 0
           "
           :title="gamingSet"
-          :proficient="bonuses?.artisanTools?.selected.includes(gamingSet)"
+          :proficient="bonuses?.gamingSets?.selected.includes(gamingSet)"
           isButton
           @click="updateGamingSetsSelections(gamingSet)"
         />
@@ -590,32 +579,6 @@ const updateLanguageSelections = (language: string) => {
         {{ $t('general_labels.language', bonuses.languages.amount) }}
       </h2>
       <div class="bonus-item-area">
-        <!-- <button
-          v-for="(language, index) in languages.choices"
-          :id="`language-bonus-${index}`"
-          :key="`language-bonus-${index}`"
-          class="bonus-item bonus-item-large card"
-          :class="{ selected: bonuses.languages.selected.includes(language) }"
-          :title="`${language} ${$t(
-            'character_creation.races.modal.buttons.titles.languages_bonus',
-          )}`"
-          :disabled="
-            racialData.id !== 'custom' &&
-            !bonuses.languages.selected.includes(language) &&
-            bonuses.languages.amount === 0
-          "
-          @click="updateLanguageSelections(language)"
-        >
-          <LanguageDisplay
-            :language="language"
-            :disabled="
-              racialData.id !== 'custom' &&
-              !bonuses.languages.selected.includes(language) &&
-              bonuses.languages.amount === 0
-            "
-            hasWrapper
-          />
-        </button> -->
         <LanguageDisplay
           v-for="(language, index) in bonuses.languages.choices"
           :id="`language-bonus-${index}`"

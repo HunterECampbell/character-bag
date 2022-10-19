@@ -1,73 +1,138 @@
-<template>
-  <div class="weapon-display" :class="{ 'no-wrapper card': !hasWrapper }">
-    <div class="icons-area">
-      <div class="left-icon-area">
-        <mdicon v-if="proficient" class="proficient-icon" name="star" />
-        <div v-if="proficient" class="tooltip">
-          {{ $t('general_labels.proficient') }}
-        </div>
+<script lang="ts" setup>
+import { mdiCheckBold, mdiStar } from '@mdi/js';
 
-        <mdicon v-if="equipped" class="equipped-icon" name="check-bold" />
-        <div v-if="equipped" class="tooltip">
-          {{ $t('general_labels.equipped') }}
-        </div>
+import MartialMeleeIcon from '@/assets/svg-components/weapon-martial-melee-icon.vue';
+import MartialRangedIcon from '@/assets/svg-components/weapon-martial-ranged-icon.vue';
+import SimpleMeleeIcon from '@/assets/svg-components/weapon-simple-melee-icon.vue';
+import SimpleRangedIcon from '@/assets/svg-components/weapon-simple-ranged-icon.vue';
+
+import type { Weapon } from '@/global-types';
+
+export interface Props {
+  disabled?: boolean;
+  equipped?: boolean;
+  isButton?: boolean;
+  proficient?: boolean;
+  weapon: Weapon;
+}
+const componentProps = withDefaults(defineProps<Props>(), {
+  disabled: false,
+  equipped: false,
+  isButton: false,
+  proficient: false,
+});
+
+const iconSize = '24px';
+</script>
+
+<template>
+  <v-card
+    v-if="!componentProps.isButton"
+    color="primary"
+    class="weapon-display pa-3 elevation-4 rounded-lg text-uppercase d-flex justify-center align-center flex-column"
+    height="250px"
+    width="210px"
+  >
+    <div class="icons-area mb-2 d-flex justify-space-between">
+      <div class="left-icon-area d-flex text-left">
+        <v-tooltip location="bottom">
+          <template #activator="{ props }">
+            <v-icon
+              v-if="componentProps.proficient"
+              v-bind="props"
+              class="proficient-icon"
+              color="primary-text-color"
+              :icon="mdiStar"
+              :size="iconSize"
+            />
+          </template>
+          <span>{{ $t('general_labels.proficient') }}</span>
+        </v-tooltip>
+
+        <v-tooltip location="bottom">
+          <template #activator="{ props }">
+            <v-icon
+              v-if="componentProps.equipped"
+              v-bind="props"
+              class="equipped-icon"
+              color="primary-text-color"
+              :icon="mdiCheckBold"
+              :size="iconSize"
+            />
+          </template>
+          <span>{{ $t('general_labels.equipped') }}</span>
+        </v-tooltip>
       </div>
 
-      <div class="right-icon-area">
-        <SimpleMeleeIcon
-          v-if="weaponData.weaponType === $t('weapons.types.simple_melee')"
-          class="simple-melee-icon custom-weapon-icon"
-        />
-        <div v-if="weaponData.weaponType === $t('weapons.types.simple_melee')" class="tooltip">
-          {{ $t('weapons.types.simple_melee') }}
-        </div>
+      <div class="right-icon-area mr-2 d-flex text-right">
+        <v-tooltip location="bottom">
+          <template #activator="{ props }">
+            <SimpleMeleeIcon
+              v-if="componentProps.weapon.weaponType === $t('weapons.types.simple_melee')"
+              v-bind="props"
+              class="simple-melee-icon custom-weapon-icon"
+            />
+          </template>
+          <span>{{ $t('weapons.types.simple_melee') }}</span>
+        </v-tooltip>
 
-        <MartialMeleeIcon
-          v-if="weaponData.weaponType === $t('weapons.types.martial_melee')"
-          class="martial-melee-icon custom-weapon-icon"
-        />
-        <div v-if="weaponData.weaponType === $t('weapons.types.martial_melee')" class="tooltip">
-          {{ $t('weapons.types.martial_melee') }}
-        </div>
+        <v-tooltip location="bottom">
+          <template #activator="{ props }">
+            <MartialMeleeIcon
+              v-if="componentProps.weapon.weaponType === $t('weapons.types.martial_melee')"
+              v-bind="props"
+              class="simple-melee-icon custom-weapon-icon"
+            />
+          </template>
+          <span>{{ $t('weapons.types.martial_melee') }}</span>
+        </v-tooltip>
 
-        <SimpleRangedIcon
-          v-if="weaponData.weaponType === $t('weapons.types.simple_ranged')"
-          class="simple-ranged-icon custom-weapon-icon"
-        />
-        <div v-if="weaponData.weaponType === $t('weapons.types.simple_ranged')" class="tooltip">
-          {{ $t('weapons.types.simple_ranged') }}
-        </div>
+        <v-tooltip location="bottom">
+          <template #activator="{ props }">
+            <SimpleRangedIcon
+              v-if="componentProps.weapon.weaponType === $t('weapons.types.simple_ranged')"
+              v-bind="props"
+              class="simple-melee-icon custom-weapon-icon"
+            />
+          </template>
+          <span>{{ $t('weapons.types.simple_ranged') }}</span>
+        </v-tooltip>
 
-        <MartialRangedIcon
-          v-if="weaponData.weaponType === $t('weapons.types.martial_ranged')"
-          class="martial-ranged-icon custom-weapon-icon"
-        />
-        <div v-if="weaponData.weaponType === $t('weapons.types.martial_ranged')" class="tooltip">
-          {{ $t('weapons.types.martial_ranged') }}
-        </div>
+        <v-tooltip location="bottom">
+          <template #activator="{ props }">
+            <MartialRangedIcon
+              v-if="componentProps.weapon.weaponType === $t('weapons.types.martial_ranged')"
+              v-bind="props"
+              class="simple-melee-icon custom-weapon-icon"
+            />
+          </template>
+          <span>{{ $t('weapons.types.martial_ranged') }}</span>
+        </v-tooltip>
       </div>
     </div>
 
-    <div class="scroll-area">
-      <div class="main-details-area">
-        <h1 class="weapon-name">{{ weaponData.name }}</h1>
-        <h2 class="weapon-damage">{{ weaponData.damage }}</h2>
-        <p class="weapon-damage-type">({{ weaponData.damageType }})</p>
+    <div class="scroll-area px-2 overflow-auto flex-grow-1">
+      <div class="main-details-area mb-4">
+        <h1 class="weapon-name">{{ componentProps.weapon.name }}</h1>
+        <h2 class="weapon-damage">{{ componentProps.weapon.damage }}</h2>
+        <p class="weapon-damage-type mt-n3 text-capitalize">
+          ({{ componentProps.weapon.damageType }})
+        </p>
       </div>
 
-      <div v-if="weaponData.range" class="range-area">
-        <p class="range-title">{{ $t('general_labels.range') }}</p>
-        <p class="range-value">{{ weaponData.range }}</p>
+      <div v-if="componentProps.weapon.range" class="range-area mb-4 text-center">
+        <p class="range-title ma-0">{{ $t('general_labels.range') }}</p>
+        <p class="range-value ma-0">{{ componentProps.weapon.range }}</p>
       </div>
 
       <div class="properties-area">
-        <p class="properties-title">{{ $t('weapons.properties.title') }}:</p>
-        <ul class="properties-list">
-          <li v-if="weaponData.properties.length === 0" class="properties-item">
+        <p class="properties-title text-left">{{ $t('weapons.properties.title') }}:</p>
+        <ul class="properties-list py-0 px-6 ma-0">
+          <li v-if="componentProps.weapon?.properties?.length === 0" class="properties-item">
             {{ $t('general_labels.none') }}
           </li>
           <li
-            v-for="(item, key) in weaponData.properties"
+            v-for="(item, key) in componentProps.weapon.properties"
             v-else
             :key="key"
             class="properties-item"
@@ -77,289 +142,198 @@
         </ul>
       </div>
     </div>
-  </div>
+  </v-card>
+
+  <v-btn
+    v-else
+    class="weapon-display pa-3 elevation-4 rounded-lg"
+    color="primary"
+    :elevation="disabled ? 0 : 4"
+    :disabled="disabled"
+    height="250px"
+    width="210px"
+  >
+    <div class="d-flex justify-center align-center flex-column">
+      <div class="icons-area mb-2 d-flex justify-space-between">
+        <div class="left-icon-area d-flex text-left">
+          <v-tooltip location="bottom">
+            <template #activator="{ props }">
+              <v-icon
+                v-if="componentProps.proficient"
+                v-bind="props"
+                class="proficient-icon"
+                color="primary-text-color"
+                :icon="mdiStar"
+                :size="iconSize"
+              />
+            </template>
+            <span>{{ $t('general_labels.proficient') }}</span>
+          </v-tooltip>
+
+          <v-tooltip location="bottom">
+            <template #activator="{ props }">
+              <v-icon
+                v-if="componentProps.equipped"
+                v-bind="props"
+                class="equipped-icon"
+                color="primary-text-color"
+                :icon="mdiCheckBold"
+                :size="iconSize"
+              />
+            </template>
+            <span>{{ $t('general_labels.equipped') }}</span>
+          </v-tooltip>
+        </div>
+
+        <div class="right-icon-area mr-2 d-flex text-right">
+          <v-tooltip location="bottom">
+            <template #activator="{ props }">
+              <SimpleMeleeIcon
+                v-if="componentProps.weapon.weaponType === $t('weapons.types.simple_melee')"
+                v-bind="props"
+                class="simple-melee-icon custom-weapon-icon"
+              />
+            </template>
+            <span>{{ $t('weapons.types.simple_melee') }}</span>
+          </v-tooltip>
+
+          <v-tooltip location="bottom">
+            <template #activator="{ props }">
+              <MartialMeleeIcon
+                v-if="componentProps.weapon.weaponType === $t('weapons.types.martial_melee')"
+                v-bind="props"
+                class="simple-melee-icon custom-weapon-icon"
+              />
+            </template>
+            <span>{{ $t('weapons.types.martial_melee') }}</span>
+          </v-tooltip>
+
+          <v-tooltip location="bottom">
+            <template #activator="{ props }">
+              <SimpleRangedIcon
+                v-if="componentProps.weapon.weaponType === $t('weapons.types.simple_ranged')"
+                v-bind="props"
+                class="simple-melee-icon custom-weapon-icon"
+              />
+            </template>
+            <span>{{ $t('weapons.types.simple_ranged') }}</span>
+          </v-tooltip>
+
+          <v-tooltip location="bottom">
+            <template #activator="{ props }">
+              <MartialRangedIcon
+                v-if="componentProps.weapon.weaponType === $t('weapons.types.martial_ranged')"
+                v-bind="props"
+                class="simple-melee-icon custom-weapon-icon"
+              />
+            </template>
+            <span>{{ $t('weapons.types.martial_ranged') }}</span>
+          </v-tooltip>
+        </div>
+      </div>
+
+      <div class="scroll-area px-2 overflow-auto flex-grow-1">
+        <div class="main-details-area mb-4">
+          <h1 class="weapon-name">{{ componentProps.weapon.name }}</h1>
+          <h2 class="weapon-damage">{{ componentProps.weapon.damage }}</h2>
+          <p class="weapon-damage-type mt-n3 text-capitalize">
+            ({{ componentProps.weapon.damageType }})
+          </p>
+        </div>
+
+        <div v-if="componentProps.weapon.range" class="range-area mb-4 text-center">
+          <p class="range-title ma-0">{{ $t('general_labels.range') }}</p>
+          <p class="range-value ma-0">{{ componentProps.weapon.range }}</p>
+        </div>
+
+        <div class="properties-area">
+          <p class="properties-title text-left">{{ $t('weapons.properties.title') }}:</p>
+          <ul class="properties-list py-0 px-6 ma-0">
+            <li v-if="componentProps.weapon?.properties?.length === 0" class="properties-item">
+              {{ $t('general_labels.none') }}
+            </li>
+            <li
+              v-for="(item, key) in componentProps.weapon.properties"
+              v-else
+              :key="key"
+              class="properties-item"
+            >
+              {{ item }}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </v-btn>
 </template>
-
-<script>
-import MartialMeleeIcon from '@/assets/icons/WeaponIcons/MartialMeleeIcon.vue';
-import MartialRangedIcon from '@/assets/icons/WeaponIcons/MartialRangedIcon.vue';
-import SimpleMeleeIcon from '@/assets/icons/WeaponIcons/SimpleMeleeIcon.vue';
-import SimpleRangedIcon from '@/assets/icons/WeaponIcons/SimpleRangedIcon.vue';
-
-export default {
-  name: 'WeaponDisplay',
-  components: {
-    MartialMeleeIcon,
-    MartialRangedIcon,
-    SimpleMeleeIcon,
-    SimpleRangedIcon,
-  },
-  props: {
-    equipped: {
-      type: Boolean,
-      required: false,
-      default: false,
-    },
-    hasWrapper: {
-      type: Boolean,
-      required: false,
-      default: false,
-    },
-    proficient: {
-      type: Boolean,
-      required: false,
-      default: false,
-    },
-    weaponData: {
-      type: Object,
-      required: true,
-    },
-  },
-};
-</script>
 
 <style lang="scss" scoped>
 .weapon-display {
-  height: 250px !important;
-  max-height: 250px !important;
-  min-height: 250px !important;
-  width: 210px !important;
-  max-width: 210px !important;
-  min-width: 210px !important;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: center;
   position: relative;
 
+  * {
+    color: var(--primary-text-color);
+    font-weight: bold;
+  }
+
   .icons-area {
-    position: absolute;
     width: 100%;
     top: 8px;
 
-    .left-icon-area {
-      text-align: left;
-      margin-left: 8px;
-      display: flex;
+    .custom-weapon-icon {
+      height: 24px;
 
-      .tooltip {
-        width: 100px;
-        position: absolute;
-        margin-top: 28px;
-        margin-left: 2px;
-      }
-      .proficient-icon {
-        cursor: pointer;
-        padding-right: 4px;
-
-        &:hover + .tooltip {
-          visibility: visible;
-          animation: fade-in 0.3s;
-          animation-fill-mode: forwards;
-        }
-        &:not(:hover) + .tooltip {
-          animation: fade-out 0.3s;
-          animation-fill-mode: forwards;
-        }
-
-        ~ .equipped-icon {
-          + .tooltip {
-            margin-left: 29px;
-          }
-        }
-      }
-      .equipped-icon {
-        cursor: pointer;
-
-        &:hover + .tooltip {
-          visibility: visible;
-          animation: fade-in 0.3s;
-          animation-fill-mode: forwards;
-        }
-        &:not(:hover) + .tooltip {
-          animation: fade-out 0.3s;
-          animation-fill-mode: forwards;
-        }
-      }
-    }
-
-    .right-icon-area {
-      margin-right: 10px;
-      display: flex;
-      position: absolute;
-      right: 0;
-      top: 4px;
-
-      .tooltip {
-        width: 175px;
-        position: absolute;
-        margin-top: 28px;
-        right: -9px;
-      }
-
-      .custom-weapon-icon {
-        cursor: pointer;
-        height: 24px;
-
-        ::v-deep path {
-          fill: var(--primary-text-color);
-        }
-      }
-
-      .simple-melee-icon {
-        cursor: pointer;
-
-        &:hover + .tooltip {
-          visibility: visible;
-          animation: fade-in 0.3s;
-          animation-fill-mode: forwards;
-        }
-        &:not(:hover) + .tooltip {
-          animation: fade-out 0.3s;
-          animation-fill-mode: forwards;
-        }
-      }
-      .simple-ranged-icon {
-        cursor: pointer;
-
-        &:hover + .tooltip {
-          visibility: visible;
-          animation: fade-in 0.3s;
-          animation-fill-mode: forwards;
-        }
-        &:not(:hover) + .tooltip {
-          animation: fade-out 0.3s;
-          animation-fill-mode: forwards;
-        }
-      }
-      .martial-melee-icon {
-        cursor: pointer;
-
-        &:hover + .tooltip {
-          visibility: visible;
-          animation: fade-in 0.3s;
-          animation-fill-mode: forwards;
-        }
-        &:not(:hover) + .tooltip {
-          animation: fade-out 0.3s;
-          animation-fill-mode: forwards;
-        }
-      }
-      .martial-ranged-icon {
-        cursor: pointer;
-
-        &:hover + .tooltip {
-          visibility: visible;
-          animation: fade-in 0.3s;
-          animation-fill-mode: forwards;
-        }
-        &:not(:hover) + .tooltip {
-          animation: fade-out 0.3s;
-          animation-fill-mode: forwards;
-        }
-      }
-      .martial-melee-icon {
-        cursor: pointer;
-
-        &:hover + .tooltip {
-          visibility: visible;
-          animation: fade-in 0.3s;
-          animation-fill-mode: forwards;
-        }
-        &:not(:hover) + .tooltip {
-          animation: fade-out 0.3s;
-          animation-fill-mode: forwards;
-        }
+      ::v-deep(path) {
+        fill: var(--primary-text-color);
       }
     }
   }
 
   .scroll-area {
-    overflow: auto;
-    margin-top: 30%;
-    padding: 0 8px;
+    width: 100%;
 
-    .main-details-area {
-      margin-bottom: 16px;
-
-      .weapon-name,
-      .weapon-damage,
-      .weapon-damage-type {
-        text-align: center;
-        color: var(--primary-text-color);
-        margin: 0;
-      }
-
-      .weapon-name {
-        font-size: 28px;
-      }
-
-      .weapon-damage {
-        font-size: 36px;
-      }
-
-      .weapon-damage-type {
-        font-size: 16px;
-      }
+    .weapon-name,
+    .weapon-damage,
+    .weapon-damage-type {
+      text-align: center;
+      margin: 0;
     }
 
-    .range-area {
-      margin-bottom: 16px;
-      text-align: center;
-      font-weight: bold;
+    .weapon-name {
+      font-size: 24px;
+    }
 
-      .range-title {
-        font-size: 20px;
-        margin: 0;
-      }
+    .weapon-damage {
+      font-size: 36px;
+    }
 
-      .range-value {
-        font-size: 24px;
-        margin: 0;
-      }
+    .weapon-damage-type {
+      font-size: 16px;
+    }
+
+    .range-title {
+      font-size: 16px;
+    }
+
+    .range-value {
+      font-size: 18px;
     }
 
     .properties-area {
-      width: 190px;
+      width: 100%;
 
       .properties-title {
-        font-size: 20px;
-        font-weight: bold;
-        text-align: left;
-        margin-bottom: 8px;
-        margin-top: 0;
+        font-size: 14px;
       }
 
-      .properties-list {
-        padding: 0 24px;
-        margin: 0;
-
-        .properties-item {
-          font-size: 18px;
-          text-align: left;
-          color: var(--primary-text-color);
-        }
+      .properties-item {
+        font-size: 16px;
+        text-align: left;
       }
     }
   }
   ::-webkit-scrollbar-thumb {
     background: rgba(white, 0.7);
-  }
-}
-
-.no-wrapper {
-  background: var(--primary-color) !important;
-}
-
-@media (max-width: $phone) {
-  .weapon-display {
-    width: 200px !important;
-    max-width: 200px !important;
-    min-width: 200px !important;
-
-    .scroll-area {
-      padding: 0;
-    }
   }
 }
 </style>

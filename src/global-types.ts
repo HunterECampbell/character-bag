@@ -135,3 +135,15 @@ export type Spell = {
 export type Tab = { nameValue: string; tabIndex: number };
 
 export type UserData = { username?: string; email?: string; token?: string };
+
+export type Weapon = {
+  id: string;
+  name: string;
+  damage: string | number;
+  damageType: string;
+  weaponType: string;
+  weight?: string;
+  cost?: string;
+  range?: string;
+  properties?: string[];
+};
