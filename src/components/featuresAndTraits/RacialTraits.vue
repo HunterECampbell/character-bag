@@ -1,53 +1,9 @@
-<!-- <script>
-export default {
-  props: {
-    racialData: {
-      type: Object,
-      required: true,
-    },
-  },
-  computed: {
-    advantages() {
-      return this.racialData.racialTraits.advantages ?? [];
-    },
-    disadvantages() {
-      return this.racialData.racialTraits.disadvantages ?? [];
-    },
-    generalTraits() {
-      return this.racialData.racialTraits.general
-        ? Object.entries(this.racialData.racialTraits.general)
-        : [];
-    },
-    languages() {
-      return this.racialData.racialTraits.languages ?? [];
-    },
-    proficiencies() {
-      return this.racialData.racialTraits.proficiencies ?? [];
-    },
-    resistances() {
-      return this.racialData.racialTraits.resistances ?? [];
-    },
-    skills() {
-      return this.racialData.racialTraits.skills
-        ? Object.entries(this.racialData.racialTraits.skills)
-        : [];
-    },
-    spells() {
-      return this.racialData.racialTraits.spells || [];
-    },
-    stats() {
-      return this.racialData.racialTraits.stats
-        ? Object.entries(this.racialData.racialTraits.stats)
-        : [];
-    },
-  },
-};
-</script> -->
-
 <script lang="ts" setup>
+import { computed } from 'vue';
+
 import DescriptionDisplay from '@/components/general/DescriptionDisplay.vue';
+import GeneralTitleListbodyDisplay from '@/components/general/generalDisplays/GeneralTitleListbodyDisplay.vue';
 import GeneralTitleTextbodyDisplay from '@/components/general/generalDisplays/GeneralTitleTextbodyDisplay.vue';
-// import GeneralDisplay from '@/components/general/GeneralDisplay.vue';
 
 import type { Race } from '@/global-types';
 
@@ -55,90 +11,108 @@ export interface Props {
   racialData: Race;
 }
 const componentProps = withDefaults(defineProps<Props>(), {});
+
+const advantages = computed(() => {
+  return componentProps.racialData?.racialTraits?.advantages || [];
+});
+const disadvantages = computed(() => {
+  return componentProps.racialData?.racialTraits?.disadvantages || [];
+});
+const generalTraits = computed(() => {
+  return componentProps.racialData?.racialTraits?.general
+    ? Object.entries(componentProps.racialData.racialTraits.general)
+    : [];
+});
+const languages = computed(() => {
+  return componentProps.racialData?.racialTraits?.languages || [];
+});
+const proficiencies = computed(() => {
+  return componentProps.racialData?.racialTraits?.proficiencies || [];
+});
+const resistances = computed(() => {
+  return componentProps.racialData?.racialTraits?.resistances || [];
+});
+const spells = computed(() => {
+  return componentProps.racialData?.racialTraits?.spells || [];
+});
+const stats = computed(() => {
+  return componentProps.racialData?.racialTraits?.stats
+    ? Object.entries(componentProps.racialData.racialTraits.stats)
+    : [];
+});
 </script>
 
 <template>
-  <section v-if="componentProps.racialData?.racialTraits" class="racial-traits-area">
+  <section v-if="componentProps.racialData?.racialTraits" class="racial-traits-area overflow-auto">
     <DescriptionDisplay :description="(componentProps.racialData?.description as string)" />
 
-    <!-- <GeneralDisplay :label="$t('general_labels.size', 1)" :message="componentProps.racialData.racialTraits.size" /> -->
-    <GeneralTitleTextbodyDisplay
-      :title="$t('general_labels.size', 1)"
-      :textbody="(componentProps.racialData.racialTraits.size as string)"
-    />
+    <div id="racial-traits-display-area" class="pt-4 d-flex justify-center flex-wrap">
+      <GeneralTitleTextbodyDisplay
+        class="display-item"
+        :title="$t('general_labels.size', 1)"
+        :textbody="(componentProps.racialData.racialTraits.size as string)"
+      />
 
-    <!-- <GeneralDisplay
-      v-for="(stat, index) in stats"
-      :key="`stats-${index}`"
-      :label="$t(`stats.${stat[0]}`)"
-      :message="`${stat[1] > 0 ? '+' : ''}${stat[1]}`"
-      messageLarge
-    />
+      <GeneralTitleTextbodyDisplay
+        v-for="(stat, index) in stats"
+        :key="`stats-${index}`"
+        class="display-item"
+        :title="$t(`stats.${stat[0]}`)"
+        :textbody="`${stat[1] > 0 ? '+' : ''}${stat[1]}`"
+        textbodyLarge
+      />
 
-    <GeneralDisplay
-      v-for="(skill, index) in skills"
-      :key="`skills-${index}`"
-      :label="$t(`skills.${skill[0]}`)"
-      :message="`+${skill[1]}`"
-      messageLarge
-    />
+      <GeneralTitleTextbodyDisplay
+        v-for="(item, index) in generalTraits"
+        :key="`general-items-${index}`"
+        class="display-item"
+        :title="item[1].title"
+        :textbody="item[1].value"
+        :textbodyAsDescription="item[1].description"
+      />
 
-    <GeneralDisplay
-      :label="$t('general_labels.speed', 1)"
-      :message="componentProps.racialData.racialTraits.speed"
-    />
+      <GeneralTitleListbodyDisplay
+        class="display-item"
+        :title="$t('general_labels.proficiency', 2)"
+        :list="proficiencies.length ? proficiencies : [$t('general_labels.na')]"
+      />
 
-    <GeneralDisplay
-      v-for="(item, index) in generalTraits"
-      :key="`general-items-${index}`"
-      :label="item[1].title"
-      :message="item[1].value"
-      :messageDescription="item[1].description"
-    />
+      <GeneralTitleListbodyDisplay
+        class="display-item"
+        :title="$t('general_labels.advantages')"
+        :list="advantages.length ? advantages : [$t('general_labels.na')]"
+      />
 
-    <GeneralDisplay
-      :label="$t('general_labels.proficiency', 2)"
-      :messageList="proficiencies"
-      :messageListNA="!proficiencies.length"
-    />
+      <GeneralTitleListbodyDisplay
+        class="display-item"
+        :title="$t('general_labels.disadvantages')"
+        :list="disadvantages.length ? disadvantages : [$t('general_labels.na')]"
+      />
 
-    <GeneralDisplay
-      :label="$t('general_labels.advantages')"
-      :messageList="advantages"
-      :messageListNA="!advantages.length"
-    />
+      <GeneralTitleListbodyDisplay
+        class="display-item"
+        :title="$t('general_labels.resistance', 2)"
+        :list="resistances.length ? resistances : [$t('general_labels.na')]"
+      />
 
-    <GeneralDisplay
-      :label="$t('general_labels.disadvantages')"
-      :messageList="disadvantages"
-      :messageListNA="!disadvantages.length"
-    />
+      <GeneralTitleListbodyDisplay
+        class="display-item"
+        :title="$t('general_labels.language', 2)"
+        :list="languages"
+      />
 
-    <GeneralDisplay
-      :label="$t('general_labels.resistance', 2)"
-      :messageList="resistances"
-      :messageListNA="!resistances.length"
-    />
-
-    <GeneralDisplay :label="$t('general_labels.language', 2)" :messageList="languages" />
-
-    <GeneralDisplay
-      v-if="spells.length"
-      :label="$t('general_labels.spells')"
-      :messageList="spells"
-      messageListDisplayValue="name"
-    /> -->
+      <GeneralTitleListbodyDisplay
+        v-if="spells.length"
+        class="display-item"
+        :title="$t('general_labels.spells')"
+        :list="spells.map((spell) => spell.name)"
+      />
+    </div>
   </section>
 </template>
 
 <style lang="scss" scoped>
-// .racial-traits-area {
-//   display: flex;
-//   justify-content: center;
-//   flex-wrap: wrap;
-
-//   ::v-deep div {
-//     margin: 12px;
-//   }
-// }
+.display-item {
+  margin: 8px;
+}
 </style>

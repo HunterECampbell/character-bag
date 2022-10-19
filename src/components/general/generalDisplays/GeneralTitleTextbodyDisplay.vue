@@ -1,13 +1,17 @@
 <script lang="ts" setup>
 export interface Props {
+  disabled?: boolean;
   isButton?: boolean;
   textbody: string;
   textbodyAsDescription?: boolean;
+  textbodyLarge?: boolean;
   title: string;
 }
 const componentProps = withDefaults(defineProps<Props>(), {
+  disabled: false,
   isButton: false,
   textbodyAsDescription: false,
+  textbodyLarge: false,
 });
 
 const size = '200px';
@@ -15,7 +19,7 @@ const size = '200px';
 
 <template>
   <v-card
-    v-if="!isButton"
+    v-if="!componentProps.isButton"
     color="primary"
     class="pa-3 elevation-4 rounded-lg text-uppercase d-flex justify-center align-center"
     :height="size"
@@ -25,7 +29,10 @@ const size = '200px';
       {{ componentProps.title }}
     </p>
 
-    <p class="textbody" :class="{ 'textbody-as-description': textbodyAsDescription }">
+    <p
+      class="textbody"
+      :class="{ 'textbody-as-description': textbodyAsDescription, 'textbody-large': textbodyLarge }"
+    >
       {{ componentProps.textbody }}
     </p>
   </v-card>
@@ -33,7 +40,10 @@ const size = '200px';
   <v-btn
     v-else
     color="primary"
-    class="pa-3 elevation-4 rounded-lg d-flex justify-center align-center"
+    class="pa-3 rounded-lg d-flex justify-center align-center"
+    :title="`${componentProps.title} ${$t('general_labels.button')}`"
+    :elevation="disabled ? 0 : 4"
+    :disabled="disabled"
     :size="size"
   >
     <p class="title mt-0 mb-1">
@@ -47,6 +57,8 @@ const size = '200px';
 </template>
 
 <style lang="scss" scoped>
+@import '@/styles/index.scss';
+
 .title {
   position: absolute;
   top: 12px;
@@ -63,10 +75,13 @@ const size = '200px';
 }
 
 .textbody {
-  font-size: 18px;
+  font-size: 20px;
   white-space: pre-line;
 }
 .textbody-as-description {
   font-size: 16px !important;
+}
+.textbody-large {
+  font-size: 40px;
 }
 </style>

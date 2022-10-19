@@ -1061,9 +1061,9 @@ exports[`Race Bonus Selections Component Snapshot - Goblin 1`] = `
         <p class="bonus-item-label">
           artisan_tools.jewelers_tools
         </p>
-      </button><button id="artisan-tool-bonus-9" title="artisan_tools.leatherworkers_tools character_creation.races.modal.buttons.titles.artisan_tools_bonus" class="bonus-item card">
+      </button><button id="artisan-tool-bonus-9" title="artisan_tools.leather_workers_tools character_creation.races.modal.buttons.titles.artisan_tools_bonus" class="bonus-item card">
         <p class="bonus-item-label">
-          artisan_tools.leatherworkers_tools
+          artisan_tools.leather_workers_tools
         </p>
       </button><button id="artisan-tool-bonus-10" title="artisan_tools.masons_tools character_creation.races.modal.buttons.titles.artisan_tools_bonus" class="bonus-item card">
         <p class="bonus-item-label">
@@ -2430,9 +2430,9 @@ exports[`Race Bonus Selections Component Snapshot - Lizardfolk 1`] = `
         <p class="bonus-item-label">
           artisan_tools.jewelers_tools
         </p>
-      </button><button id="proficiency-bonus-63" title="artisan_tools.leatherworkers_tools character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
+      </button><button id="proficiency-bonus-63" title="artisan_tools.leather_workers_tools character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
         <p class="bonus-item-label">
-          artisan_tools.leatherworkers_tools
+          artisan_tools.leather_workers_tools
         </p>
       </button><button id="proficiency-bonus-64" title="artisan_tools.masons_tools character_creation.races.modal.buttons.titles.proficiency_bonus" class="bonus-item card">
         <p class="bonus-item-label">

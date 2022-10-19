@@ -1,3 +1,5 @@
+import i18n from '@/i18n';
+
 export type AbbreviatedSpell = { id: string; name: string };
 
 export type AlertType = 'error' | 'success' | 'warning' | 'info' | undefined;
@@ -33,6 +35,14 @@ export type Color =
   | 'onyx'
   | 'obsidian'
   | undefined;
+
+export type Language = {
+  id: string;
+  name: string;
+  script: string;
+  type: string;
+  speakers: string[];
+};
 
 export type Race =
   | {

@@ -1,23 +1,21 @@
 import i18n from '@/i18n';
 
-i18n.silentTranslationWarn = true;
-
 // i18n will handle the display values based on the trait
 const generalTraits = [
   { trait: 'amphibious' },
   {
     trait: 'bite',
-    value: `1d6 + ${i18n.t('stats.abbreviated.strength')}`,
+    value: `1d6 + ${i18n.global.t('stats.abbreviated.strength')}`,
   },
   { trait: 'blindsider' },
   { trait: 'charge' },
   {
     trait: 'claws',
-    value: `1d4 + ${i18n.t('stats.abbreviated.strength')}`,
+    value: `1d4 + ${i18n.global.t('stats.abbreviated.strength')}`,
   },
   {
     trait: 'dark_vision',
-    value: i18n.t('general_labels.square', 12),
+    value: i18n.global.t('general_labels.square', 12),
   },
   { trait: 'earth_walk' },
   { trait: 'emissary_of_the_sea' },
@@ -27,17 +25,17 @@ const generalTraits = [
   { trait: 'fey' },
   {
     trait: 'flight',
-    value: i18n.t('general_labels.square', 6),
+    value: i18n.global.t('general_labels.square', 6),
   },
   { trait: 'foresight' },
   { trait: 'fragile' },
   {
     trait: 'hooves',
-    value: `1d4 + ${i18n.t('stats.abbreviated.strength')}`,
+    value: `1d4 + ${i18n.global.t('stats.abbreviated.strength')}`,
   },
   {
     trait: 'horns',
-    value: `1d6 + ${i18n.t('stats.abbreviated.strength')}`,
+    value: `1d6 + ${i18n.global.t('stats.abbreviated.strength')}`,
   },
   { trait: 'jumper' },
   { trait: 'labyrinth_sense' },
@@ -56,14 +54,14 @@ const generalTraits = [
   { trait: 'shape_changer' },
   { trait: 'sunlight_sensitivity' },
   { trait: 'surprise_attack', value: '+2d6' },
-  { trait: 'swim', value: i18n.t('general_labels.square', 6) },
+  { trait: 'swim', value: i18n.global.t('general_labels.square', 6) },
   {
     trait: 'tail_whip',
-    value: `1d4 + ${i18n.t('stats.abbreviated.strength')}`,
+    value: `1d4 + ${i18n.global.t('stats.abbreviated.strength')}`,
   },
   {
     trait: 'talons',
-    value: `1d4 + ${i18n.t('stats.abbreviated.strength')}`,
+    value: `1d4 + ${i18n.global.t('stats.abbreviated.strength')}`,
   },
   { trait: 'trance' },
   { trait: 'unending_breath' },

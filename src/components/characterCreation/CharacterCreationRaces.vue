@@ -4,7 +4,7 @@ import { useCharacterCreationStore } from '@/stores/characterCreation';
 import { mdiClose, mdiHelp } from '@mdi/js';
 import racesJSON from '@/dataJSON/racesJSON';
 
-// import RaceBonusSelections from '@/components/featuresAndTraits/RaceBonusSelections.vue';
+import RaceBonusSelections from '@/components/featuresAndTraits/RaceBonusSelections.vue';
 import RacialTraits from '@/components/featuresAndTraits/RacialTraits.vue';
 
 import type { Race } from '@/global-types';
@@ -50,9 +50,9 @@ const selectRace = () => {
   closeModal();
   emit('update-race', true);
 };
-// const setBonusesAreValid = (value: boolean) => {
-//   bonusesAreValid.value = value;
-// };
+const setBonusesAreValid = (value: boolean) => {
+  bonusesAreValid.value = value;
+};
 </script>
 
 <template>
@@ -147,19 +147,20 @@ const selectRace = () => {
           </v-btn>
         </div>
 
-        <div id="race-data-body-area">
+        <div id="race-data-body-area" class="overflow-auto">
           <RacialTraits :racialData="displayedRaceData" />
 
-          <!-- <div
-            v-if="displayedRaceData.id !== 'custom' && displayedRaceData.bonuses"
-            class="divider"
+          <v-divider
+            v-if="displayedRaceData?.id !== 'custom' && displayedRaceData?.bonuses"
+            class="my-4 mx-4 rounded-lg"
+            thickness="4px"
           />
 
           <RaceBonusSelections
-            v-if="displayedRaceData.bonuses"
+            v-if="displayedRaceData?.bonuses"
             :racialData="displayedRaceData"
-            @allBonusesSelected="setBonusesAreValid"
-          /> -->
+            @all-bonuses-selected="setBonusesAreValid"
+          />
         </div>
 
         <div id="race-data-footer-area" class="pt-6 d-flex justify-end">
@@ -208,10 +209,6 @@ const selectRace = () => {
       &:disabled {
         background: $disabled;
         border: solid 4px transparent !important;
-
-        .race-icon {
-          fill: $global-dark !important;
-        }
       }
 
       .race-name {
@@ -235,6 +232,10 @@ const selectRace = () => {
   }
 }
 
+#race-data-body-area {
+  height: 85%;
+}
+
 #race-data-card {
   width: 70%;
   height: 80%;
@@ -250,6 +251,14 @@ const selectRace = () => {
 @media (max-width: $phone) {
   #creation-races-cards-area {
     max-height: 48vh !important;
+  }
+
+  #race-data-card {
+    width: 95%;
+  }
+
+  #race-data-body-area {
+    height: 80%;
   }
 }
 </style>

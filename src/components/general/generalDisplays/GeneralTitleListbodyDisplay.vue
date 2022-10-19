@@ -1,10 +1,12 @@
 <script lang="ts" setup>
 export interface Props {
+  disabled?: boolean;
   isButton?: boolean;
   list: string[];
   title: string;
 }
 const componentProps = withDefaults(defineProps<Props>(), {
+  disabled: false,
   isButton: false,
 });
 
@@ -13,7 +15,7 @@ const size = '200px';
 
 <template>
   <v-card
-    v-if="!isButton"
+    v-if="!componentProps.isButton"
     color="primary"
     class="pa-3 elevation-4 rounded-lg d-flex justify-center align-center"
     :height="size"
@@ -37,7 +39,9 @@ const size = '200px';
   <v-btn
     v-else
     color="primary"
-    class="pa-3 elevation-4 rounded-lg d-flex justify-center align-center"
+    class="pa-3 rounded-lg d-flex justify-center align-center"
+    :elevation="disabled ? 0 : 4"
+    :disabled="disabled"
     :size="size"
   >
     <p class="title mt-0 mb-1">
@@ -53,6 +57,8 @@ const size = '200px';
 </template>
 
 <style lang="scss" scoped>
+@import '@/styles/index.scss';
+
 .title,
 .listbody-ul {
   position: absolute;

@@ -73,10 +73,6 @@ canvas {
 
 .v-btn--disabled {
   background: $disabled !important;
-
-  .v-btn__content {
-    color: $global-dark !important;
-  }
 }
 .v-btn--disabled.bg-primary {
   color: transparent !important;

@@ -3,7 +3,8 @@
   "exclude": [],
   "compilerOptions": {
     "composite": true,
-    "lib": [],
+    "target": "ESNext",
+    "lib": ["ESNext", "dom"],
     "types": ["node", "jsdom"]
   }
 }

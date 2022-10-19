@@ -5,53 +5,6 @@ import i18n from '@/i18n';
 // ^^^ THIS WILL BE DONE ON THE FEATURES & TRAITS PAGE
 
 const races = [
-  // {
-  //   id: "custom",
-  //   name: "",
-  //   bonuses: {
-  //     sizes: {
-  //       choices: ["all"],
-  //       amount: 1,
-  //       selected: [],
-  //     },
-  //     speeds: {
-  //       choices: ["all"],
-  //       amount: 1,
-  //       selected: [],
-  //     },
-  //     stats: {
-  //       choices: ["all"],
-  //       amount: 0,
-  //       selected: {},
-  //     },
-  //     skills: {
-  //       choices: ["all"],
-  //       amount: 0,
-  //       selected: {},
-  //     },
-  //     generalTraits: {
-  //       choices: ["all"],
-  //       amount: 0,
-  //       selected: [],
-  //     },
-  //     proficiencies: {
-  //       choices: ["all"],
-  //       amount: 0,
-  //       selected: [],
-  //     },
-  //     resistances: {
-  //       choices: ["all"],
-  //       amount: 0,
-  //       selected: [],
-  //     },
-  //     languages: {
-  //       choices: ["all"],
-  //       amount: 0,
-  //       selected: [],
-  //     },
-  //   },
-  // },
-
   {
     id: 'aarakocra',
     name: i18n.global.t('races.aarakocra'),
@@ -808,7 +761,7 @@ const races = [
       proficiencies: [
         i18n.global.t('weapons.longbow'),
         i18n.global.t('weapons.longsword'),
-        i18n.global.t('weapons.shields'),
+        i18n.global.t('armors.types.shields'),
       ],
       general: [
         {

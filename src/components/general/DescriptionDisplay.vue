@@ -56,7 +56,7 @@ const componentProps = withDefaults(defineProps<Props>(), {
       Object.keys(componentProps?.descriptionTableHeaders).length &&
       Object.keys(componentProps?.descriptionTableValues).length
         ? '450px'
-        : '300px'
+        : '250px'
     "
   >
     <p

@@ -16,6 +16,7 @@ export default {
 <script lang="ts" setup>
 import { onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { mdiCheckBold } from '@mdi/js';
 
 import CharacterCreationRaces from '@/components/characterCreation/CharacterCreationRaces.vue';
 // import CharacterCreationClasses from '@/components/characterCreation/CharacterCreationClasses.vue';
@@ -98,7 +99,14 @@ const updateTabIndexes = (newIndex: TabIndex) => {
       id="character-creation-body"
       class="overflow-hidden d-flex align-center flex-grow-1 elevation-4 rounded-xl"
     >
-      <v-carousel v-model="currentTabIndex" class="rounded-xl" height="100%" color="primary">
+      <!-- ! TODO: Setup Check Icons and Progress Bar (Progress should be working already) -->
+      <v-carousel
+        v-model="currentTabIndex"
+        class="rounded-xl"
+        height="100%"
+        color="primary"
+        progress="primary"
+      >
         <v-carousel-item>
           <CharacterCreationRaces
             v-show="currentTabIndex === 0"
