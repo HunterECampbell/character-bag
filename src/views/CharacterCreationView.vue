@@ -99,14 +99,8 @@ const updateTabIndexes = (newIndex: TabIndex) => {
       id="character-creation-body"
       class="overflow-hidden d-flex align-center flex-grow-1 elevation-4 rounded-xl"
     >
-      <!-- ! TODO: Setup Check Icons and Progress Bar (Progress should be working already) -->
-      <v-carousel
-        v-model="currentTabIndex"
-        class="rounded-xl"
-        height="100%"
-        color="primary"
-        progress="primary"
-      >
+      <!-- ! TODO: Setup Check Icons and Progress Bar -->
+      <v-carousel v-model="currentTabIndex" class="rounded-xl" height="100%" color="primary">
         <v-carousel-item>
           <CharacterCreationRaces
             v-show="currentTabIndex === 0"

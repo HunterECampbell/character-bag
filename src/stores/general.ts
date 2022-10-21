@@ -1,5 +1,4 @@
 import { defineStore } from 'pinia';
-// @ts-expect-error @types/trianglify isn't fully supported yet (Oct. 9, 2022)
 import trianglify from 'trianglify';
 
 import type { AlertType, Color } from '@/global-types';

@@ -153,7 +153,7 @@ const iconSize = '24px';
     height="250px"
     width="210px"
   >
-    <div class="d-flex justify-center align-center flex-column">
+    <div class="weapon-display-area d-flex justify-center align-center flex-column">
       <div class="icons-area mb-2 d-flex justify-space-between">
         <div class="left-icon-area d-flex text-left">
           <v-tooltip location="bottom">
@@ -248,7 +248,7 @@ const iconSize = '24px';
 
         <div class="properties-area">
           <p class="properties-title text-left">{{ $t('weapons.properties.title') }}:</p>
-          <ul class="properties-list py-0 px-6 ma-0">
+          <ul class="properties-list py-0 pl-6 ma-0">
             <li v-if="componentProps.weapon?.properties?.length === 0" class="properties-item">
               {{ $t('general_labels.none') }}
             </li>
@@ -268,6 +268,8 @@ const iconSize = '24px';
 </template>
 
 <style lang="scss" scoped>
+@import '@/styles/index.scss';
+
 .weapon-display {
   position: relative;
 
@@ -334,6 +336,21 @@ const iconSize = '24px';
   }
   ::-webkit-scrollbar-thumb {
     background: rgba(white, 0.7);
+  }
+}
+
+// Button Displays
+$weapon-display-height: 200px;
+$weapon-display-width: 175px;
+.weapon-display-area {
+  height: $weapon-display-height;
+  max-height: $weapon-display-height;
+  width: $weapon-display-width;
+  max-width: $weapon-display-width;
+  white-space: pre-line;
+
+  .weapon-damage-type {
+    margin-top: -4px !important;
   }
 }
 </style>

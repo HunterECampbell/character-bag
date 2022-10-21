@@ -2228,6 +2228,7 @@
         "forget_spell": "Forget Spell Button"
       }
     },
+    "loading": "Opening Spell Book...",
     "tooltips": {
       "learned_spell": "Learned",
       "attack_spell": "Attack Spell",

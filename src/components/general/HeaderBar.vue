@@ -66,7 +66,7 @@ const routeTo = (routeName: string) => {
 
 <template>
   <div id="header-area">
-    <v-toolbar id="header" class="px-4 elevation-4" color="global-white">
+    <v-app-bar id="header" class="px-4 elevation-4" color="global-white">
       <div v-if="route.name !== 'LoginView'" id="header-left" class="d-flex align-center">
         <v-dialog v-model="showNavMenu" @click:outside="showNavMenu = false">
           <template #activator="{ props }">
@@ -127,7 +127,7 @@ const routeTo = (routeName: string) => {
           {{ $t('header.buttons.logout') }}
         </v-btn>
       </div>
-    </v-toolbar>
+    </v-app-bar>
   </div>
 </template>
 

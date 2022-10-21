@@ -34,26 +34,28 @@ const updateBackground = () => {
 </script>
 
 <template>
-  <main id="app" class="h-screen overflow-auto d-flex flex-column">
+  <v-app id="app" class="h-screen overflow-auto d-flex flex-column">
     <HeaderBar />
 
-    <router-view />
+    <v-main>
+      <router-view />
 
-    <BagLoader :isLoading="generalStore.isLoadingGetter" />
-    <v-alert
-      id="global-alert"
-      v-model="generalStore.showAlert"
-      class="elevation-4 rounded-lg"
-      :type="generalStore.alertTypeGetter"
-      width="fit-content"
-      max-height="64px"
-      location="bottom center"
-      position="absolute"
-      closable
-    >
-      {{ generalStore.alertMessageGetter }}
-    </v-alert>
-  </main>
+      <BagLoader :isLoading="generalStore.isLoadingGetter" />
+      <v-alert
+        id="global-alert"
+        v-model="generalStore.showAlert"
+        class="elevation-4 rounded-lg"
+        :type="generalStore.alertTypeGetter"
+        width="fit-content"
+        max-height="64px"
+        location="bottom center"
+        position="absolute"
+        closable
+      >
+        {{ generalStore.alertMessageGetter }}
+      </v-alert>
+    </v-main>
+  </v-app>
 </template>
 
 <style lang="scss" scoped>
@@ -63,6 +65,7 @@ const updateBackground = () => {
   font-family: Avenir, Helvetica, Arial, sans-serif;
   width: 100vw;
   color: $global-dark;
+  background: transparent;
 
   #global-alert {
     bottom: 32px !important;

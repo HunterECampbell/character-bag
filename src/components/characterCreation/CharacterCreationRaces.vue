@@ -23,6 +23,7 @@ const characterCreation = useCharacterCreationStore();
 
 const bonusesAreValid = ref(false);
 const displayedRaceData = ref<Race>();
+const raceBonuses = ref();
 const raceCardSize = '250px';
 const races = ref<AbbreviatedRace[]>([]);
 const showRaceData = ref(false);
@@ -34,6 +35,7 @@ onMounted(() => {
 });
 
 const closeModal = () => {
+  raceBonuses.value?.turnOffLazy();
   showRaceData.value = false;
 };
 const deselectRace = () => {
@@ -157,6 +159,7 @@ const setBonusesAreValid = (value: boolean) => {
 
           <RaceBonusSelections
             v-if="displayedRaceData?.bonuses"
+            ref="raceBonuses"
             :racialData="displayedRaceData"
             @all-bonuses-selected="setBonusesAreValid"
           />

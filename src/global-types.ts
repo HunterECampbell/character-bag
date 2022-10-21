@@ -1,6 +1,11 @@
 import i18n from '@/i18n';
 
-export type AbbreviatedSpell = { id: string; name: string };
+export type AbbreviatedSpell = {
+  id: string;
+  name: string;
+  damage?: boolean;
+  healing?: boolean;
+};
 
 export type AlertType = 'error' | 'success' | 'warning' | 'info' | undefined;
 
