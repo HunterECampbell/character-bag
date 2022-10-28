@@ -86,7 +86,7 @@ const setBonusesAreValid = (value: boolean) => {
           v-for="(race, index) in races"
           :id="`${race.id}-button`"
           :key="race.id"
-          class="race-card pa-0 ma-2 d-flex rounded-lg justify-center align-center"
+          class="race-card pa-0 ma-2 elevation-4 rounded-lg d-flex justify-center align-center"
           :class="{
             'selected-race': characterCreation.selectedRaceGetter?.id === race.id,
           }"

@@ -29,7 +29,7 @@ const openModalWithSpellData = () => {
 
 <template>
   <v-btn
-    class="spell-display ma-2 pa-0 rounded-lg d-flex justify-center align-center text-center"
+    class="spell-display ma-2 pa-0 elevation-4 rounded-lg d-flex justify-center align-center text-center"
     :class="{
       learned: componentProps.learnedSpellIDs && componentProps.learnedSpellIDs.includes(componentProps.spell.id as string),
     }"
@@ -103,7 +103,7 @@ const openModalWithSpellData = () => {
     <v-card
       id="spell-data-card"
       v-click-outside="closeModal"
-      class="pa-4 rounded-lg"
+      class="pa-4 elevation-4 rounded-lg"
       color="global-white"
       location="center"
     >

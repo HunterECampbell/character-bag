@@ -39,7 +39,7 @@ const loginSucceeded = (response: CredentialResponse) => {
 <template>
   <v-card
     id="login-card"
-    class="mx-auto mt-16 py-12 px-8 text-center rounded-lg elevation-4 d-flex justify-center align-center flex-column"
+    class="mx-auto mt-16 py-12 px-8 text-center elevation-4 rounded-lg d-flex justify-center align-center flex-column"
     color="global-white"
   >
     <BagLoginIcon id="bag-logo-login-icon" class="my-2 mx-auto" />
