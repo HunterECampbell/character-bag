@@ -19,7 +19,7 @@ import { useI18n } from 'vue-i18n';
 import { mdiCheckBold } from '@mdi/js';
 
 import CharacterCreationRaces from '@/components/characterCreation/CharacterCreationRaces.vue';
-// import CharacterCreationClasses from '@/components/characterCreation/CharacterCreationClasses.vue';
+import CharacterCreationClasses from '@/components/characterCreation/CharacterCreationClasses.vue';
 // import CharacterCreationAbilities from '@/components/characterCreation/CharacterCreationAbilities.vue';
 // import CharacterCreationDescription from '@/components/characterCreation/CharacterCreationDescription.vue';
 // import CharacterCreationGold from '@/components/characterCreation/CharacterCreationGold.vue';
@@ -115,29 +115,6 @@ const updateTabIndexes = (newIndex: TabIndex) => {
       roundedBar
     />
 
-    <!-- <div id="character-creation-body">
-        <CharacterCreationClasses
-          v-show="currentTabIndex === 1"
-          key="1"
-          @updateClass="classesAreValid = $event"
-        />
-        <CharacterCreationAbilities
-          v-show="currentTabIndex === 2"
-          key="2"
-          @abilitiesAreValid="abilitiesAreValid = $event"
-        />
-        <CharacterCreationDescription
-          v-show="currentTabIndex === 3"
-          key="3"
-          @descriptionIsValid="descriptionIsValid = $event"
-        />
-        <CharacterCreationGold
-          v-show="currentTabIndex === 4"
-          key="4"
-          @goldIsValid="goldIsValid = $event"
-        />
-        <CharacterCreationTheme v-show="currentTabIndex === 5" key="5" />
-    </div> -->
     <div
       id="character-creation-body"
       class="overflow-hidden d-flex align-center flex-grow-1 elevation-4 rounded-xl"
@@ -148,6 +125,33 @@ const updateTabIndexes = (newIndex: TabIndex) => {
             v-show="currentTabIndex === 0"
             @update-race="racesAreValid = $event"
           />
+        </v-carousel-item>
+        <v-carousel-item>
+          <CharacterCreationClasses
+            v-show="currentTabIndex === 1"
+            @update-class="classesAreValid = $event"
+          />
+        </v-carousel-item>
+        <v-carousel-item>
+          <!-- <CharacterCreationAbilities
+            v-show="currentTabIndex === 2"
+            @abilitiesAreValid="abilitiesAreValid = $event"
+          /> -->
+        </v-carousel-item>
+        <v-carousel-item>
+          <!-- <CharacterCreationDescription
+            v-show="currentTabIndex === 3"
+            @descriptionIsValid="descriptionIsValid = $event"
+          /> -->
+        </v-carousel-item>
+        <v-carousel-item>
+          <!-- <CharacterCreationGold
+            v-show="currentTabIndex === 4"
+            @goldIsValid="goldIsValid = $event"
+          /> -->
+        </v-carousel-item>
+        <v-carousel-item>
+          <!-- <CharacterCreationTheme v-show="currentTabIndex === 5" /> -->
         </v-carousel-item>
       </v-carousel>
     </div>

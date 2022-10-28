@@ -1,47 +1,130 @@
+<script lang="ts" setup>
+import { onMounted, ref } from 'vue';
+import { useCharacterCreationStore } from '@/stores/characterCreation';
+import { mdiClose, mdiHelp } from '@mdi/js';
+
+import classesJSON from '@/dataJSON/classesJSON';
+
+// import ClassBonusSelections from '@/components/featuresAndTraits/ClassBonusSelections.vue';
+// import ClassFeatures from '@/components/featuresAndTraits/ClassFeatures.vue';
+// import ClassLevelFeatures from '@/components/featuresAndTraits/ClassLevelFeatures.vue';
+
+import type { Class } from '@/global-types';
+
+import * as icons from '@/assets/svg-components';
+
+type AbbreviatedClass = { id: string; name: string; icon: string };
+// This is actually used below in the HTML <component>
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+type IconsKey = keyof typeof icons;
+
+const emit = defineEmits(['update-class']);
+
+const characterCreation = useCharacterCreationStore();
+
+const bonusesAreValid = ref(false);
+const displayedClassData = ref<Class>({});
+const classes = ref<AbbreviatedClass[]>([]);
+const classCardSize = '250px';
+const showClassData = ref(false);
+const spellModalOpen = ref(false);
+
+onMounted(() => {
+  classes.value = classesJSON.map((characterClass) => {
+    return {
+      id: characterClass.id,
+      name: characterClass.name,
+      icon: characterClass.icon,
+    };
+  });
+});
+
+const closeModal = () => {
+  showClassData.value = false;
+};
+const deselectClass = () => {
+  characterCreation.setSelectedClass(undefined);
+  emit('update-class', false);
+};
+const openModalWithClassData = (index: number) => {
+  displayedClassData.value = classesJSON[index] as unknown as Class;
+  showClassData.value = true;
+};
+const selectClass = () => {
+  characterCreation.setSelectedClass(displayedClassData.value as Class);
+  closeModal();
+  emit('update-class', true);
+};
+const setBonusesAreValid = (value: boolean) => {
+  bonusesAreValid.value = value;
+};
+</script>
+
 <template>
   <div id="character-creation-classes-area">
-    <section id="character-creation-classes" class="card">
-      <h1 id="creation-classes-header" class="card-header">
-        {{ $t('character_creation.classes.title') }}
-      </h1>
-
-      <button
-        v-if="selectedClass.id || selectedClass.id === 0"
-        id="deselect-character-button-top"
-        class="red-button"
-        :title="$t('character_creation.classes.modal.buttons.titles.deselect_class')"
-        @click="deselectClass"
+    <v-card id="character-creation-classes" class="pa-4" color="global-white">
+      <section
+        id="creation-classes-header-area"
+        class="d-flex flex-column justify-center align-center"
       >
-        {{ $t('character_creation.classes.modal.buttons.deselect_class') }}
-      </button>
+        <h1 id="creation-classes-header" class="text-center pb-4">
+          {{ $t('character_creation.classes.title') }}
+        </h1>
 
-      <section id="classes-cards-area">
-        <button
+        <v-btn
+          v-if="characterCreation.selectedClassGetter?.id"
+          id="deselect-character-button-top"
+          class="mb-4"
+          :title="$t('character_creation.classes.modal.buttons.titles.deselect_class')"
+          color="error"
+          @click="deselectClass"
+        >
+          {{ $t('character_creation.classes.modal.buttons.deselect_class') }}
+        </v-btn>
+      </section>
+
+      <section
+        id="creation-classes-cards-area"
+        class="px-4 overflow-auto d-flex flex-wrap justify-center align-center"
+      >
+        <v-btn
           v-for="(characterClass, index) in classes"
           :id="`${characterClass.id}-button`"
           :key="characterClass.id"
-          class="class-card card"
+          class="class-card pa-0 ma-2 elevation-4 rounded-lg d-flex justify-center align-center"
           :class="{
-            'selected-class': selectedClass.id === characterClass.id || selectedClass.id === 0,
+            'selected-class': characterCreation.selectedClassGetter?.id === characterClass.id,
           }"
           :title="`${
             characterClass.name
               ? characterClass.name
               : $t('character_creation.classes.buttons.titles.custom')
           } ${$t('general_labels.button')}`"
-          :disabled="selectedClass.id && selectedClass.id !== characterClass.id"
+          :disabled="
+            !!characterCreation.selectedClassGetter?.id &&
+            characterCreation.selectedClassGetter?.id !== characterClass.id
+          "
+          color="primary"
+          :height="classCardSize"
+          :width="classCardSize"
           @click="openModalWithClassData(index)"
         >
-          <p class="class-name">
-            {{ characterClass.name ? characterClass.name : $t('classes.custom') }}
-          </p>
-          <component :is="characterClass.icon" v-if="characterClass.icon" class="class-icon" />
-          <mdicon v-else class="custom-icon" name="help" width="187px" height="187px" />
-        </button>
+          <div class="class-card-details d-flex justify-start align-center flex-column">
+            <p class="class-name my-2">
+              {{ characterClass.name ? characterClass.name : $t('classes.custom') }}
+            </p>
+            <component
+              :is="icons[`Class${characterClass.icon}` as IconsKey]"
+              v-if="characterClass.icon"
+              class="class-icon"
+            />
+            <v-icon v-else class="custom-icon" :icon="mdiHelp" size="187px" />
+          </div>
+        </v-btn>
       </section>
-    </section>
+    </v-card>
 
-    <div
+    <!-- <div
       v-if="showClassData"
       id="class-data-modal"
       class="modal"
@@ -81,7 +164,7 @@
 
         <div id="class-data-footer-area" class="card-footer">
           <button
-            v-if="selectedClass.id !== displayedClassData.id"
+            v-if="characterCreation.selectedClassGetter.id !== displayedClassData.id"
             id="select-character-button"
             class="primary-button"
             :title="$t('character_creation.classes.modal.buttons.titles.select_class')"
@@ -102,209 +185,181 @@
           </button>
         </div>
       </div>
-    </div>
+    </div> -->
   </div>
 </template>
 
-<script>
-import { mapGetters, mapMutations } from 'vuex';
-import { mixin as clickaway } from 'vue-clickaway';
-import classesJSON from '@/dataJSON/classesJSON';
-import ClassBonusSelections from '@/components/featuresAndTraits/ClassBonusSelections.vue';
-import ClassFeatures from '@/components/featuresAndTraits/ClassFeatures.vue';
-import ClassLevelFeatures from '@/components/featuresAndTraits/ClassLevelFeatures.vue';
-
-export default {
-  name: 'CharacterCreationClasses',
-  components: {
-    ClassBonusSelections,
-    ClassFeatures,
-    ClassLevelFeatures,
-  },
-  mixins: [clickaway],
-  data() {
-    return {
-      bonusesAreValid: false,
-      displayedClassData: {},
-      classes: [],
-      showClassData: false,
-      spellModalOpen: false,
-    };
-  },
-  computed: {
-    ...mapGetters('characterCreation', ['selectedClass']),
-  },
-  created() {
-    this.classes = classesJSON.map((characterClass) => {
-      return {
-        id: characterClass.id,
-        name: characterClass.name,
-        icon: characterClass.icon,
-      };
-    });
-  },
-  methods: {
-    ...mapMutations('characterCreation', ['setSelectedClass']),
-    closeModal() {
-      this.showClassData = false;
-      this.displayedClassData = {};
-    },
-    deselectClass() {
-      this.setSelectedClass({});
-      this.closeModal();
-      this.$emit('updateClass', false);
-    },
-    openModalWithClassData(index) {
-      this.displayedClassData = classesJSON[index];
-      this.showClassData = true;
-    },
-    selectClass() {
-      this.setSelectedClass(this.displayedClassData);
-      this.closeModal();
-      this.$emit('updateClass', true);
-    },
-    setBonusesAreValid(e) {
-      this.bonusesAreValid = e;
-    },
-  },
-};
-</script>
-
 <style lang="scss" scoped>
 #character-creation-classes-area {
-  height: 94%;
-  margin-top: -42px;
+  height: 100%;
 
   #character-creation-classes {
-    overflow: auto;
-    height: 100%;
+    height: inherit;
 
-    #deselect-character-button-top {
-      margin: 0 auto;
-      margin-bottom: 16px;
+    #creation-classes-header {
+      font-size: 2em;
     }
 
-    #classes-cards-area {
-      display: flex;
-      flex-direction: row;
-      justify-content: center;
-      text-align: center;
-      flex-wrap: wrap;
-      padding: 0 16px;
-      overflow: auto;
+    .class-card {
+      border: solid 4px transparent;
 
-      .class-card {
-        height: 250px;
-        width: 250px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        align-self: center;
-        border: solid 4px transparent;
-        background: var(--primary-color);
-        margin: 16px;
-        padding: 0;
-        transition-duration: 0.3s;
-        cursor: pointer;
-
-        &:hover {
-          background: var(--primary-color-lighter);
-          border: solid 4px var(--secondary-text-color);
-        }
-
-        &:disabled {
-          background: $disabled;
-          cursor: default !important;
-          border: solid 4px transparent !important;
-          box-shadow: none !important;
-
-          .class-name {
-            color: var(--secondary-text-color);
-          }
-
-          .class-icon {
-            fill: var(--secondary-text-color);
-
-            ::v-deep .cls-1,
-            ::v-deep .cls-2,
-            ::v-deep .cls-3,
-            ::v-deep .cls-4 {
-              stroke: var(--secondary-text-color);
-            }
-          }
-
-          .custom-icon {
-            color: var(--secondary-text-color);
-          }
-        }
-
-        .class-name {
-          font-size: 32px;
-          color: var(--primary-text-color);
-          margin: 8px 0;
-        }
-
-        .class-icon {
-          padding: 8px 0;
-          fill: var(--primary-text-color);
-          height: 70%;
-
-          ::v-deep .cls-1,
-          ::v-deep .cls-2,
-          ::v-deep .cls-3,
-          ::v-deep .cls-4 {
-            stroke: var(--primary-text-color);
-          }
-        }
+      &:disabled {
+        background: $disabled;
+        border: solid 4px transparent !important;
       }
-      .selected-class {
-        border: solid 4px var(--secondary-text-color);
+
+      .class-name {
+        font-size: 24px;
+      }
+
+      $icon-size: 187px;
+      .class-icon {
+        fill: var(--primary-text-color);
+        height: $icon-size;
+        width: $icon-size;
+
+        ::v-deep(.cls-1),
+        ::v-deep(.cls-2),
+        ::v-deep(.cls-3),
+        ::v-deep(.cls-4) {
+          stroke: var(--primary-text-color) !important;
+        }
       }
     }
+    .selected-class {
+      border: solid 4px var(--secondary-text-color);
+    }
+
+    #creation-classes-cards-area {
+      max-height: 52vh;
+    }
+
+    //     #deselect-character-button-top {
+    //       margin: 0 auto;
+    //       margin-bottom: 16px;
+    //     }
+
+    //     #classes-cards-area {
+    //       display: flex;
+    //       flex-direction: row;
+    //       justify-content: center;
+    //       text-align: center;
+    //       flex-wrap: wrap;
+    //       padding: 0 16px;
+    //       overflow: auto;
+
+    //       .class-card {
+    //         height: 250px;
+    //         width: 250px;
+    //         display: flex;
+    //         justify-content: center;
+    //         align-items: center;
+    //         align-self: center;
+    //         border: solid 4px transparent;
+    //         background: var(--primary-color);
+    //         margin: 16px;
+    //         padding: 0;
+    //         transition-duration: 0.3s;
+    //         cursor: pointer;
+
+    //         &:hover {
+    //           background: var(--primary-color-lighter);
+    //           border: solid 4px var(--secondary-text-color);
+    //         }
+
+    //         &:disabled {
+    //           background: $disabled;
+    //           cursor: default !important;
+    //           border: solid 4px transparent !important;
+    //           box-shadow: none !important;
+
+    //           .class-name {
+    //             color: var(--secondary-text-color);
+    //           }
+
+    //           .class-icon {
+    //             fill: var(--secondary-text-color);
+
+    //             ::v-deep .cls-1,
+    //             ::v-deep .cls-2,
+    //             ::v-deep .cls-3,
+    //             ::v-deep .cls-4 {
+    //               stroke: var(--secondary-text-color);
+    //             }
+    //           }
+
+    //           .custom-icon {
+    //             color: var(--secondary-text-color);
+    //           }
+    //         }
+
+    //         .class-name {
+    //           font-size: 32px;
+    //           color: var(--primary-text-color);
+    //           margin: 8px 0;
+    //         }
+
+    //         .class-icon {
+    //           padding: 8px 0;
+    //           fill: var(--primary-text-color);
+    //           height: 70%;
+
+    //           ::v-deep .cls-1,
+    //           ::v-deep .cls-2,
+    //           ::v-deep .cls-3,
+    //           ::v-deep .cls-4 {
+    //             stroke: var(--primary-text-color);
+    //           }
+    //         }
+    //       }
+    //       .selected-class {
+    //         border: solid 4px var(--secondary-text-color);
+    //       }
+    //     }
   }
 
-  #class-data-card {
-    width: 70%;
-    max-height: 80%;
+  //   #class-data-card {
+  //     width: 70%;
+  //     max-height: 80%;
 
-    #class-data-header-area {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
+  //     #class-data-header-area {
+  //       display: flex;
+  //       justify-content: flex-end;
+  //       align-items: center;
 
-      .card-header {
-        width: 100%;
-        margin-right: -48px;
-      }
+  //       .card-header {
+  //         width: 100%;
+  //         margin-right: -48px;
+  //       }
 
-      .close-modal-button {
-        align-self: flex-start;
-      }
-    }
+  //       .close-modal-button {
+  //         align-self: flex-start;
+  //       }
+  //     }
 
-    #class-data-body-area {
-      overflow: auto;
-    }
-  }
+  //     #class-data-body-area {
+  //       overflow: auto;
+  //     }
+  //   }
 
-  .spell-modal-open {
-    visibility: hidden;
+  //   .spell-modal-open {
+  //     visibility: hidden;
 
-    ::v-deep .bonus-selections {
-      visibility: visible;
-    }
+  //     ::v-deep .bonus-selections {
+  //       visibility: visible;
+  //     }
 
-    #class-data-footer-area,
-    #class-data-header-area,
-    ::v-deep .bonus-section,
-    ::v-deep .bonus-header,
-    ::v-deep .input-area {
-      opacity: 0;
-    }
+  //     #class-data-footer-area,
+  //     #class-data-header-area,
+  //     ::v-deep .bonus-section,
+  //     ::v-deep .bonus-header,
+  //     ::v-deep .input-area {
+  //       opacity: 0;
+  //     }
 
-    ::v-deep .spell-data-modal {
-      visibility: visible;
-    }
-  }
+  //     ::v-deep .spell-data-modal {
+  //       visibility: visible;
+  //     }
+  //   }
 }
 </style>

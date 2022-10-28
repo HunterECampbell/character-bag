@@ -15,6 +15,95 @@ export type Bonus = {
   selected: string[];
 };
 
+export type Class =
+  | {
+      id?: string;
+      name?: string;
+      icon?: string;
+      description?: string;
+      classFeatures?: {
+        hitDice?: { description: string };
+        hitPointsAtFirstLevel?: { description: string };
+        hitPointsAtHigherLevels?: { description: string };
+        savingThrows?: keyof Skills[];
+        languages?: string[];
+        armor?: string[];
+        weapons?: string[];
+        tools?: string[];
+        equipment?: (string | { pack: string })[];
+        spellcastingAbility?: string;
+        spellSaveDC?: string;
+        spellAttackModifier?: string;
+        availableSpells?: {
+          cantrips?: string[];
+          level1Spells?: string[];
+          level2Spells?: string[];
+          level3Spells?: string[];
+          level4Spells?: string[];
+          level5Spells?: string[];
+          level6Spells?: string[];
+          level7Spells?: string[];
+          level8Spells?: string[];
+          level9Spells?: string[];
+        };
+        levels?: Record<
+          string,
+          {
+            proficiencyBonus?: number;
+            spellSlots?: {
+              level1?: number;
+              level2?: number;
+              level3?: number;
+              level4?: number;
+              level5?: number;
+              level6?: number;
+              level7?: number;
+              level8?: number;
+              level9?: number;
+            };
+            rages?: number;
+            rageDamage?: number;
+            kiPoints?: number;
+            sorceryPoints?: number;
+            invocationsKnown?: number;
+            features?: {
+              name?: string;
+              abilityScore?: number;
+              activationTime?: string;
+              advantages?: string[];
+              resistances?: string[];
+              immunities?: string[];
+              range?: string;
+              uses?: string;
+              duration?: string | { description: string };
+              armorClass?: string | { description: string };
+              penalties?: string[];
+              description?: string[];
+              descriptionList?: string[];
+              descriptionAfter?: string[];
+              bonuses?:
+                | string[]
+                | {
+                    cantrips?: { amount: number; selected: string[] };
+                    spells?: Bonus;
+                    proficiencies?: Bonus;
+                    doubleProficiencies?: Bonus;
+                  };
+            }[];
+          }
+        >;
+      };
+      bonuses?: {
+        equipment?: {
+          choices?: Bonus[];
+        };
+        cantrips?: { amount: number; selected: string[] };
+        level1Spells?: { amount: number; selected: string[] };
+        skills?: Bonus;
+      };
+    }
+  | undefined;
+
 export type Color =
   | 'jasper'
   | 'ruby'

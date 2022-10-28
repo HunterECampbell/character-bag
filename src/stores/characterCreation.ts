@@ -1,12 +1,12 @@
 import { defineStore } from 'pinia';
 
-import type { Race, Skills } from '@/global-types';
+import type { Class, Race, Skills } from '@/global-types';
 
 export const useCharacterCreationStore = defineStore('characterCreation', {
   state: () => {
     return {
       selectedAbilities: {},
-      selectedClass: {},
+      selectedClass: undefined as Class,
       selectedDescription: {},
       selectedRace: undefined as Race,
       startingGold: 0,
@@ -22,7 +22,7 @@ export const useCharacterCreationStore = defineStore('characterCreation', {
     setSelectedAbilities(payload: Skills) {
       this.selectedAbilities = payload;
     },
-    setSelectedClass(payload: object) {
+    setSelectedClass(payload: Class) {
       this.selectedClass = payload;
     },
     setSelectedDescription(payload: object) {

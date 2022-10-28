@@ -2,6 +2,7 @@
 import { onMounted, ref } from 'vue';
 import { useCharacterCreationStore } from '@/stores/characterCreation';
 import { mdiClose, mdiHelp } from '@mdi/js';
+
 import racesJSON from '@/dataJSON/racesJSON';
 
 import RaceBonusSelections from '@/components/featuresAndTraits/RaceBonusSelections.vue';
@@ -11,11 +12,10 @@ import type { Race } from '@/global-types';
 
 import * as icons from '@/assets/svg-components';
 
+type AbbreviatedRace = { id: string; name: string; icon: string };
 // This is actually used below in the HTML <component>
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 type IconsKey = keyof typeof icons;
-
-type AbbreviatedRace = { id: string; name: string; icon: string };
 
 const emit = defineEmits(['update-race']);
 
