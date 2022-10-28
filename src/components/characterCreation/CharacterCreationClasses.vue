@@ -6,7 +6,7 @@ import { mdiClose, mdiHelp } from '@mdi/js';
 import classesJSON from '@/dataJSON/classesJSON';
 
 // import ClassBonusSelections from '@/components/featuresAndTraits/ClassBonusSelections.vue';
-// import ClassFeatures from '@/components/featuresAndTraits/ClassFeatures.vue';
+import ClassFeatures from '@/components/featuresAndTraits/ClassFeatures.vue';
 // import ClassLevelFeatures from '@/components/featuresAndTraits/ClassLevelFeatures.vue';
 
 import type { Class } from '@/global-types';
@@ -124,68 +124,76 @@ const setBonusesAreValid = (value: boolean) => {
       </section>
     </v-card>
 
-    <!-- <div
-      v-if="showClassData"
+    <v-overlay
       id="class-data-modal"
-      class="modal"
+      v-model="showClassData"
+      class="d-flex justify-center align-center"
       :class="{ 'spell-modal-open': spellModalOpen }"
+      width="100%"
+      height="100%"
     >
-      <div id="class-data-card" v-on-clickaway="closeModal" class="card">
-        <div id="class-data-header-area">
-          <h1 id="class-data-header" class="card-header">
-            {{ displayedClassData.name ? displayedClassData.name : $t('classes.custom') }}
+      <v-card
+        id="class-data-card"
+        v-click-outside="closeModal"
+        class="pa-4 rounded-lg"
+        color="global-white"
+        location="center"
+      >
+        <div id="class-data-header-area" class="pb-4">
+          <h1 id="class-data-header" class="text-center">
+            {{ displayedClassData?.name || $t('classes.custom') }}
           </h1>
 
-          <button
-            class="close-modal-button icon-button"
+          <v-btn
+            class="close-modal-button"
             :title="$t('character_creation.classes.modal.buttons.titles.close')"
+            color="primary"
+            :icon="mdiClose"
             @click="closeModal"
-          >
-            <mdicon name="close" />
-          </button>
+          />
         </div>
 
-        <div id="class-data-body-area">
+        <div id="class-data-body-area" class="overflow-auto">
           <ClassFeatures :classData="displayedClassData" />
 
-          <div v-if="displayedClassData.id !== 'custom'" class="divider" />
+          <!-- <div v-if="displayedClassData.id !== 'custom'" class="divider" /> -->
 
-          <ClassBonusSelections
+          <!-- <ClassBonusSelections
             v-if="displayedClassData.bonuses"
             :classData="displayedClassData"
             @allBonusesSelected="setBonusesAreValid"
             @updateSpellModalIsOpen="spellModalOpen = $event"
-          />
+          /> -->
 
-          <div v-if="displayedClassData.id !== 'custom'" class="divider" />
+          <!-- <div v-if="displayedClassData.id !== 'custom'" class="divider" /> -->
 
-          <ClassLevelFeatures :classData="displayedClassData" />
+          <!-- <ClassLevelFeatures :classData="displayedClassData" /> -->
         </div>
 
-        <div id="class-data-footer-area" class="card-footer">
-          <button
-            v-if="characterCreation.selectedClassGetter.id !== displayedClassData.id"
+        <div id="class-data-footer-area" class="pt-6 d-flex justify-end">
+          <v-btn
+            v-if="characterCreation.selectedClassGetter?.id !== displayedClassData?.id"
             id="select-character-button"
-            class="primary-button"
             :title="$t('character_creation.classes.modal.buttons.titles.select_class')"
-            :disabled="displayedClassData.bonuses && !bonusesAreValid"
+            :disabled="displayedClassData?.bonuses && !bonusesAreValid"
+            color="primary"
             @click="selectClass"
           >
             {{ $t('character_creation.classes.modal.buttons.select_class') }}
-          </button>
+          </v-btn>
 
-          <button
+          <v-btn
             v-else
             id="deselect-character-button"
-            class="red-button"
             :title="$t('character_creation.classes.modal.buttons.titles.deselect_class')"
+            color="error"
             @click="deselectClass"
           >
             {{ $t('character_creation.classes.modal.buttons.deselect_class') }}
-          </button>
+          </v-btn>
         </div>
-      </div>
-    </div> -->
+      </v-card>
+    </v-overlay>
   </div>
 </template>
 
@@ -233,133 +241,163 @@ const setBonusesAreValid = (value: boolean) => {
     #creation-classes-cards-area {
       max-height: 52vh;
     }
+  }
+}
 
-    //     #deselect-character-button-top {
-    //       margin: 0 auto;
-    //       margin-bottom: 16px;
-    //     }
+#class-data-card {
+  width: 70%;
+  height: 80%;
+  max-height: 80%;
 
-    //     #classes-cards-area {
-    //       display: flex;
-    //       flex-direction: row;
-    //       justify-content: center;
-    //       text-align: center;
-    //       flex-wrap: wrap;
-    //       padding: 0 16px;
-    //       overflow: auto;
+  .close-modal-button {
+    position: absolute;
+    top: 15px;
+    right: 16px;
+  }
+}
 
-    //       .class-card {
-    //         height: 250px;
-    //         width: 250px;
-    //         display: flex;
-    //         justify-content: center;
-    //         align-items: center;
-    //         align-self: center;
-    //         border: solid 4px transparent;
-    //         background: var(--primary-color);
-    //         margin: 16px;
-    //         padding: 0;
-    //         transition-duration: 0.3s;
-    //         cursor: pointer;
+#class-data-body-area {
+  height: 85%;
+}
 
-    //         &:hover {
-    //           background: var(--primary-color-lighter);
-    //           border: solid 4px var(--secondary-text-color);
-    //         }
-
-    //         &:disabled {
-    //           background: $disabled;
-    //           cursor: default !important;
-    //           border: solid 4px transparent !important;
-    //           box-shadow: none !important;
-
-    //           .class-name {
-    //             color: var(--secondary-text-color);
-    //           }
-
-    //           .class-icon {
-    //             fill: var(--secondary-text-color);
-
-    //             ::v-deep .cls-1,
-    //             ::v-deep .cls-2,
-    //             ::v-deep .cls-3,
-    //             ::v-deep .cls-4 {
-    //               stroke: var(--secondary-text-color);
-    //             }
-    //           }
-
-    //           .custom-icon {
-    //             color: var(--secondary-text-color);
-    //           }
-    //         }
-
-    //         .class-name {
-    //           font-size: 32px;
-    //           color: var(--primary-text-color);
-    //           margin: 8px 0;
-    //         }
-
-    //         .class-icon {
-    //           padding: 8px 0;
-    //           fill: var(--primary-text-color);
-    //           height: 70%;
-
-    //           ::v-deep .cls-1,
-    //           ::v-deep .cls-2,
-    //           ::v-deep .cls-3,
-    //           ::v-deep .cls-4 {
-    //             stroke: var(--primary-text-color);
-    //           }
-    //         }
-    //       }
-    //       .selected-class {
-    //         border: solid 4px var(--secondary-text-color);
-    //       }
-    //     }
+@media (max-width: $phone) {
+  #creation-classes-cards-area {
+    max-height: 48vh !important;
   }
 
-  //   #class-data-card {
-  //     width: 70%;
-  //     max-height: 80%;
+  #class-data-card {
+    width: 95%;
+  }
 
-  //     #class-data-header-area {
-  //       display: flex;
-  //       justify-content: flex-end;
-  //       align-items: center;
-
-  //       .card-header {
-  //         width: 100%;
-  //         margin-right: -48px;
-  //       }
-
-  //       .close-modal-button {
-  //         align-self: flex-start;
-  //       }
-  //     }
-
-  //     #class-data-body-area {
-  //       overflow: auto;
-  //     }
-  //   }
-
-  //   .spell-modal-open {
-  //     visibility: hidden;
-
-  //     ::v-deep .bonus-selections {
-  //       visibility: visible;
-  //     }
-
-  //     #class-data-footer-area,
-  //     #class-data-header-area,
-  //     ::v-deep .bonus-section,
-  //     ::v-deep .bonus-header,
-  //     ::v-deep .input-area {
-  //       opacity: 0;
-  //     }
-
-  //     ::v-deep .spell-data-modal {
-  //       visibility: visible;
-  //     }
-  //   }
+  #class-data-body-area {
+    height: 80%;
+  }
 }
+
+//     #deselect-character-button-top {
+//       margin: 0 auto;
+//       margin-bottom: 16px;
+//     }
+
+//     #classes-cards-area {
+//       display: flex;
+//       flex-direction: row;
+//       justify-content: center;
+//       text-align: center;
+//       flex-wrap: wrap;
+//       padding: 0 16px;
+//       overflow: auto;
+
+//       .class-card {
+//         height: 250px;
+//         width: 250px;
+//         display: flex;
+//         justify-content: center;
+//         align-items: center;
+//         align-self: center;
+//         border: solid 4px transparent;
+//         background: var(--primary-color);
+//         margin: 16px;
+//         padding: 0;
+//         transition-duration: 0.3s;
+//         cursor: pointer;
+
+//         &:hover {
+//           background: var(--primary-color-lighter);
+//           border: solid 4px var(--secondary-text-color);
+//         }
+
+//         &:disabled {
+//           background: $disabled;
+//           cursor: default !important;
+//           border: solid 4px transparent !important;
+//           box-shadow: none !important;
+
+//           .class-name {
+//             color: var(--secondary-text-color);
+//           }
+
+//           .class-icon {
+//             fill: var(--secondary-text-color);
+
+//             ::v-deep .cls-1,
+//             ::v-deep .cls-2,
+//             ::v-deep .cls-3,
+//             ::v-deep .cls-4 {
+//               stroke: var(--secondary-text-color);
+//             }
+//           }
+
+//           .custom-icon {
+//             color: var(--secondary-text-color);
+//           }
+//         }
+
+//         .class-name {
+//           font-size: 32px;
+//           color: var(--primary-text-color);
+//           margin: 8px 0;
+//         }
+
+//         .class-icon {
+//           padding: 8px 0;
+//           fill: var(--primary-text-color);
+//           height: 70%;
+
+//           ::v-deep .cls-1,
+//           ::v-deep .cls-2,
+//           ::v-deep .cls-3,
+//           ::v-deep .cls-4 {
+//             stroke: var(--primary-text-color);
+//           }
+//         }
+//       }
+//       .selected-class {
+//         border: solid 4px var(--secondary-text-color);
+//       }
+//     }
+
+//   #class-data-card {
+//     width: 70%;
+//     max-height: 80%;
+
+//     #class-data-header-area {
+//       display: flex;
+//       justify-content: flex-end;
+//       align-items: center;
+
+//       .card-header {
+//         width: 100%;
+//         margin-right: -48px;
+//       }
+
+//       .close-modal-button {
+//         align-self: flex-start;
+//       }
+//     }
+
+//     #class-data-body-area {
+//       overflow: auto;
+//     }
+//   }
+
+//   .spell-modal-open {
+//     visibility: hidden;
+
+//     ::v-deep .bonus-selections {
+//       visibility: visible;
+//     }
+
+//     #class-data-footer-area,
+//     #class-data-header-area,
+//     ::v-deep .bonus-section,
+//     ::v-deep .bonus-header,
+//     ::v-deep .input-area {
+//       opacity: 0;
+//     }
+
+//     ::v-deep .spell-data-modal {
+//       visibility: visible;
+//     }
+//   }
 </style>

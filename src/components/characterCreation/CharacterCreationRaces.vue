@@ -140,11 +140,9 @@ const setBonusesAreValid = (value: boolean) => {
             class="close-modal-button"
             :title="$t('character_creation.races.modal.buttons.titles.close')"
             color="primary"
-            icon
+            :icon="mdiClose"
             @click="closeModal"
-          >
-            <v-icon :icon="mdiClose" />
-          </v-btn>
+          />
         </div>
 
         <div id="race-data-body-area" class="overflow-auto">

@@ -9,6 +9,21 @@ export type AbbreviatedSpell = {
 
 export type AlertType = 'error' | 'success' | 'warning' | 'info' | undefined;
 
+export type Armor = {
+  id: string;
+  name: string;
+  armorType: string;
+  armorClass: number;
+  armorClassWithDex: boolean;
+  stealthDisadvantage: boolean;
+  weight: string;
+  cost: string;
+  donTime: string;
+  doffTime: string;
+  dexMax?: number;
+  requiredStrength?: number;
+};
+
 export type Bonus = {
   choices: string[];
   amount: number;
