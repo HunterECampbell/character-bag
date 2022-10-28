@@ -1,93 +1,10 @@
-<!-- <script>
-export default {
-  computed: {
-    general() {
-      return this.bonuses?.general;
-    },
-    languages() {
-      let choices = [];
-      if (this.bonuses?.languages) {
-        if (this.bonuses.languages?.choices?.[0] === 'all') {
-          // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-          this.bonuses.languages.choices = this.racialData.racialTraits?.languages
-            ? languagesJSON
-                .filter(
-                  (lang) =>
-                    !this.racialData.racialTraits.languages.includes(lang.name) &&
-                    lang.id !== 'druidic' &&
-                    lang.id !== 'thieves_cant',
-                )
-                .map((lang) => lang.name)
-            : languagesJSON.map((lang) => lang.name);
-        }
-        choices = this.bonuses.languages;
-      }
-      return choices;
-    },
-    skills() {
-      let choices = [];
-      if (this.bonuses?.skills) {
-        if (this.bonuses.skills?.choices?.[0] === 'all') {
-          // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-          this.bonuses.skills.choices = skillsJSON.map((skill) => skill.name);
-        }
-        choices = this.bonuses.skills;
-      }
-      return choices;
-    },
-    stats() {
-      let choices = [];
-      if (this.bonuses?.stats) {
-        if (this.bonuses.stats?.choices?.[0] === 'all') {
-          // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-          this.bonuses.stats.choices = statsJSON.map((stat) => stat.name);
-        }
-        choices = this.bonuses.stats;
-      }
-      return choices;
-    },
-  },
-  methods: {
-    decreaseSkillValue(skill) {
-      if (!this.skills.selected[skill]) this.skills.selected[skill] = 0;
-      this.skills.selected[skill]--;
-      this.bonuses.value.skills.amount--;
-      this.updateSkills = !this.updateSkills;
-      this.checkIsValid();
-    },
-    increaseSkillValue(skill) {
-      if (!this.skills.selected[skill]) this.skills.selected[skill] = 0;
-      this.skills.selected[skill]++;
-      this.bonuses.value.skills.amount++;
-      this.updateSkills = !this.updateSkills;
-      this.checkIsValid();
-    },
-    decreaseStatValue(stat) {
-      if (!this.stats.selected[stat]) this.stats.selected[stat] = 0;
-      this.stats.selected[stat]--;
-      this.bonuses.value?.stats.amount--;
-      this.updateStats = !this.updateStats;
-      this.checkIsValid();
-    },
-    increaseStatValue(stat) {
-      if (!this.stats.selected[stat]) this.stats.selected[stat] = 0;
-      this.stats.selected[stat]++;
-      this.bonuses.value?.stats.amount++;
-      this.updateStats = !this.updateStats;
-      this.checkIsValid();
-    },
-  },
-};
-</script> -->
-
 <script lang="ts" setup>
-import { computed, onBeforeMount, ref } from 'vue';
+import { computed, onBeforeMount } from 'vue';
 import { find } from 'lodash';
 import { useCharacterCreationStore } from '@/stores/characterCreation';
 
 import armorTypesJSON from '@/dataJSON/armorTypesJSON';
 import artisanToolsJSON from '@/dataJSON/artisanToolsJSON';
-import damageTypesJSON from '@/dataJSON/damageTypesJSON';
 import gamingSetsJSON from '@/dataJSON/gamingSetsJSON';
 import languagesJSON from '@/dataJSON/languagesJSON';
 import skillsJSON from '@/dataJSON/skillsJSON';
@@ -97,7 +14,7 @@ import weaponsJSON from '@/dataJSON/weaponsJSON';
 import GeneralTitleDisplay from '@/components/general/generalDisplays/GeneralTitleDisplay.vue';
 import GeneralTitleListbodyDisplay from '@/components/general/generalDisplays/GeneralTitleListbodyDisplay.vue';
 import LanguageDisplay from '@/components/general/LanguageDisplay.vue';
-// import SkillUpdater from '@/components/general/SkillUpdater.vue';
+import SkillUpdater from '@/components/general/SkillUpdater.vue';
 import WeaponDisplay from '@/components/general/WeaponDisplay.vue';
 
 import type { Race, Weapon } from '@/global-types';
@@ -114,8 +31,6 @@ const emit = defineEmits(['all-bonuses-selected']);
 const CONSTS = {
   WEAPON: 'weapon',
 };
-const updateSkills = ref(false);
-const updateStats = ref(false);
 const weaponsJSONAdditionalData = weaponsJSON.map((weap) => {
   return { ...weap, bonusType: 'weapon' };
 });
@@ -245,11 +160,11 @@ onBeforeMount(() => {
     }
   }
 
-  if (bonuses.value?.skills?.selected && Object.values(bonuses.value?.skills?.selected).length > 0)
-    bonuses.value.skills.amount -= Object.values(bonuses.value?.skills?.selected).length;
+  if (bonuses.value?.skills?.choices[0] === 'all')
+    bonuses.value.skills.choices = skillsJSON.map((skill) => skill.name);
 
-  if (bonuses.value?.stats?.selected && Object.values(bonuses.value?.stats?.selected).length > 0)
-    bonuses.value.stats.amount -= Object.values(bonuses.value?.stats?.selected).length;
+  if (bonuses.value?.stats?.choices[0] === 'all')
+    bonuses.value.stats.choices = statsJSON.map((stat) => stat.name);
 
   checkIsValid();
 });
@@ -301,6 +216,72 @@ const checkIsValid = () => {
       languagesAreValid &&
       generalSelectionsAreValid,
   );
+};
+const currentSkillValue = (skill: string): number => {
+  let val = 0;
+
+  if (bonuses.value?.skills?.selected) {
+    bonuses.value?.skills?.selected.forEach((currentSkill) => {
+      if (currentSkill === skill.toLowerCase()) val++;
+    });
+  }
+
+  return val;
+};
+const currentStatValue = (stat: string): number => {
+  let val = 0;
+
+  if (bonuses.value?.stats?.selected) {
+    bonuses.value?.stats?.selected.forEach((currentStat) => {
+      if (currentStat === stat.toLowerCase()) val++;
+    });
+  }
+
+  return val;
+};
+const decreaseSkillValue = (skill: string) => {
+  if (
+    bonuses.value?.skills?.selected &&
+    bonuses.value.skills.selected.indexOf(skill.toLowerCase()) >= 0
+  ) {
+    bonuses.value.skills.selected.splice(
+      bonuses.value.skills.selected.indexOf(skill.toLowerCase()),
+      1,
+    );
+    // Increasing because a skill was deselected
+    bonuses.value.skills.amount++;
+  }
+  checkIsValid();
+};
+const decreaseStatValue = (stat: string) => {
+  if (
+    bonuses.value?.stats?.selected &&
+    bonuses.value.stats.selected.indexOf(stat.toLowerCase()) >= 0
+  ) {
+    bonuses.value.stats.selected.splice(
+      bonuses.value.stats.selected.indexOf(stat.toLowerCase()),
+      1,
+    );
+    // Increasing because a stat was deselected
+    bonuses.value.stats.amount++;
+  }
+  checkIsValid();
+};
+const increaseSkillValue = (skill: string) => {
+  if (bonuses.value?.skills?.amount && bonuses.value?.skills?.selected) {
+    bonuses.value.skills.selected.push(skill.toLowerCase());
+    // Decreasing because a skill was selected
+    bonuses.value.skills.amount--;
+  }
+  checkIsValid();
+};
+const increaseStatValue = (stat: string) => {
+  if (bonuses.value?.stats?.amount && bonuses.value?.stats?.selected) {
+    bonuses.value.stats.selected.push(stat.toLowerCase());
+    // Decreasing because a stat was selected
+    bonuses.value.stats.amount--;
+  }
+  checkIsValid();
 };
 const updateArtisanToolsSelections = (artisanTool: string) => {
   if (bonuses.value?.artisanTools?.selected && bonuses.value?.artisanTools?.amount >= 0) {
@@ -384,86 +365,59 @@ const updateProficiencySelections = (proficiency: string) => {
     <h1 class="bonus-header text-center">
       {{ $t('general_labels.select_bonus') }}
     </h1>
+    <h2 v-if="characterCreationStore.selectedRace?.id" class="bonus-deselect-subheader text-center">
+      {{ $t('character_creation.races.selected_race_subtitle') }}
+    </h2>
 
-    <!-- <div v-if="stats && stats.choices" class="bonus-section">
+    <div v-if="bonuses.stats && bonuses.stats.choices" class="bonus-section">
       <h2 class="subheader">
         {{ $t('general_labels.choose') }}
-        {{
-          racialData.id !== 'custom' ? stats.amount - bonuses.value?.stats.amount : $t('general_labels.your')
-        }}
-        {{ $t('general_labels.stat_bonus', stats.amount) }}
+        {{ bonuses.stats.amount }}
+        {{ $t('general_labels.stat_bonus', bonuses.stats.amount) }}
       </h2>
-      <div :key="updateStats" class="bonus-item-area">
-        <div
-          v-for="(stat, index) in stats.choices"
+      <div class="bonus-item-area">
+        <SkillUpdater
+          v-for="(stat, index) in bonuses.stats.choices"
           :id="`stat-bonus-${index}`"
           :key="`stat-bonus-${index}`"
-          class="bonus-item-counter card"
-          :class="{
-            selected: stats.selected[stat.toLowerCase()] > 0,
-            disabled:
-              !stats.selected[stat.toLowerCase()] &&
-              bonuses.value?.stats.amount === stats.amount &&
-              racialData.id !== 'custom',
-          }"
-        >
-          <SkillUpdater
-            :skill="stat"
-            :value="stats.selected[stat.toLowerCase()] || 0"
-            :disabled="!stats.selected[stat.toLowerCase()] && bonuses.value?.stats.amount === stats.amount"
-            :disabledMinus="
-              stats.selected[stat.toLowerCase()] === -10 || !stats.selected[stat.toLowerCase()]
-            "
-            :disabledPlus="
-              stats.selected[stat.toLowerCase()] === 10 || bonuses.value?.stats.amount === stats.amount
-            "
-            hasWrapper
-            @decrement="decreaseStatValue(stat.toLowerCase())"
-            @increment="increaseStatValue(stat.toLowerCase())"
-          />
-        </div>
+          class="bonus-item"
+          :skill="stat"
+          :value="currentStatValue(stat)"
+          :disabled="
+            bonuses.stats.amount === 0 && !bonuses.stats.selected.includes(stat.toLowerCase())
+          "
+          :disabledMinus="currentStatValue(stat) === 0"
+          :disabledPlus="bonuses.stats.amount === 0"
+          @decremented="decreaseStatValue(stat)"
+          @incremented="increaseStatValue(stat)"
+        />
       </div>
-    </div> -->
+    </div>
 
-    <!-- <div v-if="skills && skills.choices" class="bonus-section">
+    <div v-if="bonuses.skills && bonuses.skills.choices" class="bonus-section">
       <h2 class="subheader">
         {{ $t('general_labels.choose') }}
-        {{
-          racialData.id !== 'custom' ? skills.amount - bonuses.value.skills.amount : $t('general_labels.your')
-        }}
-        {{ $t('general_labels.skill_bonus', skills.amount) }}
+        {{ bonuses.skills.amount }}
+        {{ $t('general_labels.skill_bonus', bonuses.skills.amount) }}
       </h2>
-      <div :key="updateSkills" class="bonus-item-area">
-        <div
-          v-for="(skill, index) in skills.choices"
+      <div class="bonus-item-area">
+        <SkillUpdater
+          v-for="(skill, index) in bonuses.skills.choices"
           :id="`skill-bonus-${index}`"
           :key="`skill-bonus-${index}`"
-          class="bonus-item-counter card"
-          :class="{
-            selected: skills.selected[skill.toLowerCase()] > 0,
-            disabled:
-              !skills.selected[skill.toLowerCase()] &&
-              bonuses.value.skills.amount === skills.amount &&
-              racialData.id !== 'custom',
-          }"
-        >
-          <SkillUpdater
-            :skill="skill"
-            :value="skills.selected[skill.toLowerCase()] || 0"
-            :disabled="!skills.selected[skill.toLowerCase()] && skillUpdateCount === skills.amount"
-            :disabledMinus="
-              skills.selected[skill.toLowerCase()] === -10 || !skills.selected[skill.toLowerCase()]
-            "
-            :disabledPlus="
-              skills.selected[skill.toLowerCase()] === 10 || skillUpdateCount === skills.amount
-            "
-            hasWrapper
-            @decrement="decreaseSkillValue(skill.toLowerCase())"
-            @increment="increaseSkillValue(skill.toLowerCase())"
-          />
-        </div>
+          class="bonus-item"
+          :skill="skill"
+          :value="currentSkillValue(skill)"
+          :disabled="
+            bonuses.skills.amount === 0 && !bonuses.skills.selected.includes(skill.toLowerCase())
+          "
+          :disabledMinus="currentSkillValue(skill) === 0"
+          :disabledPlus="bonuses.skills.amount === 0"
+          @decremented="decreaseSkillValue(skill)"
+          @incremented="increaseSkillValue(skill)"
+        />
       </div>
-    </div> -->
+    </div>
 
     <div v-if="bonuses.proficiencies && bonuses.proficiencies.choices" class="bonus-section">
       <h2 class="subheader">
@@ -639,84 +593,17 @@ const updateProficiencySelections = (proficiency: string) => {
   }
 }
 
-// .input-area {
-//   width: 90%;
-//   padding: 0 32px;
-// }
-
-// .bonus-item-area {
-//   display: flex;
-//   flex-wrap: wrap;
-//   justify-content: center;
-//   padding-bottom: 24px;
-
-//   .bonus-item {
-//     margin: 8px;
-//     display: flex;
-//     justify-content: center;
-//     align-items: center;
-//     background: var(--primary-color);
-//     border: solid 4px transparent;
-//     transition-duration: 0.3s;
-//     cursor: pointer;
-
-//     &:disabled {
-//       background: $disabled;
-//       color: var(--secondary-text-color);
-//       cursor: default !important;
-//       border: solid 4px transparent !important;
-//       box-shadow: none !important;
-//     }
-
-//     &:hover:not(:disabled) {
-//       background: var(--primary-color-lighter);
-//       border: solid 4px var(--secondary-text-color);
-//     }
-//   }
-
 .selected {
   border: solid 4px var(--secondary-text-color) !important;
 }
 
-//   .bonus-item-large {
-//     height: 207px !important;
-//     width: 207px !important;
-//     margin: 12px;
-//   }
-
-//   .bonus-item-counter {
-//     margin: 12px;
-//     border: solid 4px transparent;
-//     background: var(--primary-color);
-//   }
-//   .bonus-item-counter.selected {
-//     border: solid 4px var(--secondary-text-color);
-//   }
-//   .bonus-item-counter.disabled {
-//     background: $disabled;
-//     color: var(--secondary-text-color);
-//     box-shadow: none !important;
-//   }
-// }
-// .weapon-bonus-item-area {
-//   order: 1;
-//   margin-top: -24px;
-
-//   .weapon-proficiency {
-//     padding-top: 0;
-//   }
-// }
+.bonus-deselect-subheader {
+  color: $error;
+}
 
 .race-selected {
   .bonus-item {
     pointer-events: none;
   }
 }
-
-// @media (max-width: $phone) {
-//   .input-area {
-//     width: 70%;
-//     padding: 0 16px;
-//   }
-// }
 </style>

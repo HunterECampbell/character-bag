@@ -105,6 +105,7 @@
     },
     "races": {
       "title": "Choose a Race",
+      "selected_race_subtitle": "If you want to change any bonuses, please deselect your race first.",
       "buttons": {
         "titles": {
           "default": "Button",

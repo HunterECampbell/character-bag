@@ -35,7 +35,6 @@ onMounted(() => {
 });
 
 const closeModal = () => {
-  raceBonuses.value?.turnOffLazy();
   showRaceData.value = false;
 };
 const deselectRace = () => {

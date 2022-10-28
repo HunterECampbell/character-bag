@@ -669,12 +669,12 @@ const races = [
       stats: {
         choices: ['all'],
         amount: 2,
-        selected: {},
+        selected: [],
       },
       skills: {
         choices: ['all'],
         amount: 2,
-        selected: {},
+        selected: [],
       },
       languages: {
         choices: ['all'],
