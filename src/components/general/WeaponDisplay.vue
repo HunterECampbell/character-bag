@@ -268,8 +268,6 @@ const iconSize = '24px';
 </template>
 
 <style lang="scss" scoped>
-@import '@/styles/index.scss';
-
 .weapon-display {
   position: relative;
 

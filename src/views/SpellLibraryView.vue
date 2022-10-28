@@ -71,8 +71,6 @@ const updateTabIndexes = (newIndex: TabIndex) => {
 </template>
 
 <style lang="scss" scoped>
-@import '@/styles/index.scss';
-
 #spell-library-body {
   height: 80vh;
 

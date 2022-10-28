@@ -63,8 +63,6 @@ const routeTo = (routeName: string) => {
 </template>
 
 <style lang="scss" scoped>
-@import '@/styles/index.scss';
-
 #character-bag-header {
   height: 170px;
 

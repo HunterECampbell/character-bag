@@ -59,8 +59,6 @@ const updateBackground = () => {
 </template>
 
 <style lang="scss" scoped>
-@import '@/styles/index.scss';
-
 #app {
   font-family: Avenir, Helvetica, Arial, sans-serif;
   width: 100vw;

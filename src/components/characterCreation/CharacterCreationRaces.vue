@@ -193,8 +193,6 @@ const setBonusesAreValid = (value: boolean) => {
 </template>
 
 <style lang="scss" scoped>
-@import '@/styles/index.scss';
-
 #character-creation-races-area {
   height: 100%;
 

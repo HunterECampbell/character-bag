@@ -56,8 +56,6 @@ const loginSucceeded = (response: CredentialResponse) => {
 </template>
 
 <style lang="scss" scoped>
-@import '@/styles/index.scss';
-
 #login-card {
   width: 40%;
 

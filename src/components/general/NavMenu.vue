@@ -268,8 +268,6 @@ const routeTo = (routeName: string) => {
 </template>
 
 <style lang="scss" scoped>
-@import '@/styles/index.scss';
-
 #navigation-header {
   font-size: 32px;
 }

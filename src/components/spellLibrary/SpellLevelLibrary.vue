@@ -81,8 +81,6 @@ const getSpellsJSON = () => {
 </template>
 
 <style lang="scss" scoped>
-@import '@/styles/index.scss';
-
 #spell-library-level {
   height: 80vh;
 }

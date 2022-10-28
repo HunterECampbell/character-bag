@@ -81,8 +81,6 @@ const getLanguageData = () => {
 </template>
 
 <style lang="scss" scoped>
-@import '@/styles/index.scss';
-
 .language-item * {
   color: var(--primary-text-color);
   font-weight: bold;

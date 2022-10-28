@@ -22,6 +22,17 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  css: {
+    preprocessorOptions: {
+      scss: {
+        additionalData(source: string, fp: string) {
+          // will not re-import files ending in "".scss"
+          if (fp.endsWith('.scss')) return source;
+          return `@import "@/styles/index.scss"; ${source}`;
+        },
+      },
+    },
+  },
   test: {
     environment: 'jsdom',
     setupFiles: 'vuetify.config.js',

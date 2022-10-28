@@ -132,8 +132,6 @@ const routeTo = (routeName: string) => {
 </template>
 
 <style lang="scss" scoped>
-@import '@/styles/index.scss';
-
 #header {
   ::v-deep(.v-btn),
   ::v-deep(.v-btn--icon) {

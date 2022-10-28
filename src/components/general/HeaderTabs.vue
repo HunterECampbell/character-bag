@@ -40,8 +40,6 @@ const emit = defineEmits(['tab-change']);
 </template>
 
 <style lang="scss" scoped>
-@import '@/styles/index.scss';
-
 .tab-button {
   background: transparent;
 

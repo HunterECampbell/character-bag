@@ -23,8 +23,6 @@ import ColorPicker from '@/components/general/ColorPicker.vue';
 </template>
 
 <style lang="scss" scoped>
-@import '@/styles/index.scss';
-
 @media (max-width: $phone) {
   #settings-area {
     padding: 8px !important;

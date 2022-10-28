@@ -164,8 +164,6 @@ const openModalWithSpellData = () => {
 </template>
 
 <style lang="scss" scoped>
-@import '@/styles/index.scss';
-
 .spell-display {
   position: relative;
   border: solid 4px transparent;

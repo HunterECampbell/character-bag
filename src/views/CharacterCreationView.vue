@@ -131,8 +131,6 @@ const updateTabIndexes = (newIndex: TabIndex) => {
 </template>
 
 <style lang="scss" scoped>
-@import '@/styles/index.scss';
-
 $body-height: 65vh;
 #character-creation-body {
   height: $body-height;

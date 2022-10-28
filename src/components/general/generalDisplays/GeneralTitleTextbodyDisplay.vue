@@ -57,8 +57,6 @@ const size = '200px';
 </template>
 
 <style lang="scss" scoped>
-@import '@/styles/index.scss';
-
 .title {
   font-size: 16px;
 }
