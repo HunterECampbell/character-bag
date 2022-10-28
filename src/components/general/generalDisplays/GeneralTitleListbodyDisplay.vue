@@ -72,7 +72,6 @@ const size = '200px';
 
 .listbody-ul {
   width: 90%;
-  max-height: 65%;
 
   .listbody-li {
     white-space: pre-line;

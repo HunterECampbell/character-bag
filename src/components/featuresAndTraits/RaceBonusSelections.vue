@@ -114,7 +114,6 @@ const emit = defineEmits(['all-bonuses-selected']);
 const CONSTS = {
   WEAPON: 'weapon',
 };
-const isActive = ref(false);
 const updateSkills = ref(false);
 const updateStats = ref(false);
 const weaponsJSONAdditionalData = weaponsJSON.map((weap) => {
@@ -303,9 +302,6 @@ const checkIsValid = () => {
       generalSelectionsAreValid,
   );
 };
-const turnOffLazy = () => {
-  isActive.value = false;
-};
 const updateArtisanToolsSelections = (artisanTool: string) => {
   if (bonuses.value?.artisanTools?.selected && bonuses.value?.artisanTools?.amount >= 0) {
     if (bonuses.value.artisanTools.selected.includes(artisanTool)) {
@@ -378,8 +374,6 @@ const updateProficiencySelections = (proficiency: string) => {
   }
   checkIsValid();
 };
-
-defineExpose({ turnOffLazy });
 </script>
 
 <template>
@@ -391,9 +385,7 @@ defineExpose({ turnOffLazy });
       {{ $t('general_labels.select_bonus') }}
     </h1>
 
-    <h2 v-if="!isActive" class="text-center">Loading Bonuses...</h2>
-    <v-lazy v-model="isActive">
-      <!-- <div v-if="stats && stats.choices" class="bonus-section">
+    <!-- <div v-if="stats && stats.choices" class="bonus-section">
       <h2 class="subheader">
         {{ $t('general_labels.choose') }}
         {{
@@ -433,7 +425,7 @@ defineExpose({ turnOffLazy });
       </div>
     </div> -->
 
-      <!-- <div v-if="skills && skills.choices" class="bonus-section">
+    <!-- <div v-if="skills && skills.choices" class="bonus-section">
       <h2 class="subheader">
         {{ $t('general_labels.choose') }}
         {{
@@ -473,158 +465,156 @@ defineExpose({ turnOffLazy });
       </div>
     </div> -->
 
-      <div v-if="bonuses.proficiencies && bonuses.proficiencies.choices" class="bonus-section">
-        <h2 class="subheader">
-          {{ $t('general_labels.choose') }}
-          {{ bonuses.proficiencies.amount }}
-          {{ $t('general_labels.proficiency', bonuses.proficiencies.amount) }}
-        </h2>
-        <div class="bonus-item-area">
-          <div
-            v-for="(proficiency, index) in bonuses.proficiencies.choices"
-            :id="`proficiency-bonus-${index}`"
-            :key="`proficiency-bonus-${index}`"
-          >
-            <GeneralTitleDisplay
-              v-if="typeof proficiency === 'string'"
-              class="bonus-item"
-              :class="{
-                selected: bonuses.proficiencies.selected.includes(proficiency),
-              }"
-              :disabled="
-                !bonuses.proficiencies.selected.includes(proficiency) &&
-                bonuses.proficiencies.amount === 0
-              "
-              :title="proficiency"
-              :proficient="bonuses?.proficiencies?.selected.includes(proficiency)"
-              isButton
-              @click="updateProficiencySelections(proficiency)"
-            />
-          </div>
-        </div>
-        <div class="bonus-item-area weapon-bonus-item-area order-1">
-          <div
-            v-for="(proficiency, index) in bonuses.proficiencies.choices"
-            :id="`proficiency-bonus-${index}`"
-            :key="`proficiency-bonus-${index}`"
-          >
-            <WeaponDisplay
-              v-if="typeof proficiency === 'object'"
-              class="bonus-item"
-              :class="{
-                selected: find(bonuses.proficiencies.selected, proficiency),
-              }"
-              :disabled="
-                !bonuses.proficiencies.selected.includes(proficiency) &&
-                bonuses.proficiencies.amount === 0
-              "
-              :proficient="bonuses?.proficiencies?.selected.includes(proficiency)"
-              :weapon="(proficiency as unknown as Weapon)"
-              isButton
-              @click="updateProficiencySelections(proficiency)"
-            />
-          </div>
-        </div>
-      </div>
-
-      <div v-if="bonuses.artisanTools && bonuses.artisanTools.choices" class="bonus-section">
-        <h2 class="subheader">
-          {{ $t('general_labels.choose') }}
-          {{ bonuses.artisanTools.amount }}
-          {{ $t('general_labels.artisan_tool_proficiency', bonuses.artisanTools.amount) }}
-        </h2>
-        <div class="bonus-item-area">
+    <div v-if="bonuses.proficiencies && bonuses.proficiencies.choices" class="bonus-section">
+      <h2 class="subheader">
+        {{ $t('general_labels.choose') }}
+        {{ bonuses.proficiencies.amount }}
+        {{ $t('general_labels.proficiency', bonuses.proficiencies.amount) }}
+      </h2>
+      <div class="bonus-item-area">
+        <div
+          v-for="(proficiency, index) in bonuses.proficiencies.choices"
+          :id="`proficiency-bonus-${index}`"
+          :key="`proficiency-bonus-${index}`"
+        >
           <GeneralTitleDisplay
-            v-for="(artisanTool, index) in bonuses.artisanTools.choices"
-            :id="`artisan-tool-bonus-${index}`"
-            :key="`artisan-tools-bonus-${index}`"
+            v-if="typeof proficiency === 'string'"
             class="bonus-item"
             :class="{
-              selected: bonuses.artisanTools.selected.includes(artisanTool),
+              selected: bonuses.proficiencies.selected.includes(proficiency),
             }"
             :disabled="
-              !bonuses.artisanTools.selected.includes(artisanTool) &&
-              bonuses.artisanTools.amount === 0
+              !bonuses.proficiencies.selected.includes(proficiency) &&
+              bonuses.proficiencies.amount === 0
             "
-            :title="artisanTool"
-            :proficient="bonuses?.artisanTools?.selected.includes(artisanTool)"
+            :title="proficiency"
+            :proficient="bonuses?.proficiencies?.selected.includes(proficiency)"
             isButton
-            @click="updateArtisanToolsSelections(artisanTool)"
+            @click="updateProficiencySelections(proficiency)"
           />
         </div>
       </div>
-
-      <div v-if="bonuses.gamingSets && bonuses.gamingSets.choices" class="bonus-section">
-        <h2 class="subheader">
-          {{ $t('general_labels.choose') }}
-          {{ bonuses.gamingSets.amount }}
-          {{ $t('general_labels.gaming_set_proficiency', bonuses.gamingSets.amount) }}
-        </h2>
-        <div class="bonus-item-area">
-          <GeneralTitleDisplay
-            v-for="(gamingSet, index) in bonuses.gamingSets.choices"
-            :id="`gaming-set-bonus-${index}`"
-            :key="`gaming-set-bonus-${index}`"
+      <div class="bonus-item-area weapon-bonus-item-area order-1">
+        <div
+          v-for="(proficiency, index) in bonuses.proficiencies.choices"
+          :id="`proficiency-bonus-${index}`"
+          :key="`proficiency-bonus-${index}`"
+        >
+          <WeaponDisplay
+            v-if="typeof proficiency === 'object'"
             class="bonus-item"
             :class="{
-              selected: bonuses.gamingSets.selected.includes(gamingSet),
+              selected: find(bonuses.proficiencies.selected, proficiency),
             }"
             :disabled="
-              !bonuses.gamingSets.selected.includes(gamingSet) && bonuses.gamingSets.amount === 0
+              !bonuses.proficiencies.selected.includes(proficiency) &&
+              bonuses.proficiencies.amount === 0
             "
-            :title="gamingSet"
-            :proficient="bonuses?.gamingSets?.selected.includes(gamingSet)"
-            isButton
-            @click="updateGamingSetsSelections(gamingSet)"
+            :proficient="bonuses?.proficiencies?.selected.includes(proficiency)"
+            :weapon="(proficiency as unknown as Weapon)"
+            @click="updateProficiencySelections(proficiency)"
           />
         </div>
       </div>
+    </div>
 
-      <div v-if="bonuses.languages && bonuses.languages.choices" class="bonus-section">
-        <h2 class="subheader">
-          {{ $t('general_labels.choose') }}
-          {{ bonuses.languages.amount }}
-          {{ $t('general_labels.language', bonuses.languages.amount) }}
-        </h2>
-        <div class="bonus-item-area">
-          <LanguageDisplay
-            v-for="(language, index) in bonuses.languages.choices"
-            :id="`language-bonus-${index}`"
-            :key="`language-bonus-${index}`"
-            class="bonus-item"
-            :class="{ selected: bonuses.languages.selected.includes(language) }"
-            :languageID="language"
-            :disabled="
-              !bonuses.languages.selected.includes(language) && bonuses.languages.amount === 0
-            "
-            isButton
-            @click="updateLanguageSelections(language)"
-          />
-        </div>
+    <div v-if="bonuses.artisanTools && bonuses.artisanTools.choices" class="bonus-section">
+      <h2 class="subheader">
+        {{ $t('general_labels.choose') }}
+        {{ bonuses.artisanTools.amount }}
+        {{ $t('general_labels.artisan_tool_proficiency', bonuses.artisanTools.amount) }}
+      </h2>
+      <div class="bonus-item-area">
+        <GeneralTitleDisplay
+          v-for="(artisanTool, index) in bonuses.artisanTools.choices"
+          :id="`artisan-tool-bonus-${index}`"
+          :key="`artisan-tools-bonus-${index}`"
+          class="bonus-item"
+          :class="{
+            selected: bonuses.artisanTools.selected.includes(artisanTool),
+          }"
+          :disabled="
+            !bonuses.artisanTools.selected.includes(artisanTool) &&
+            bonuses.artisanTools.amount === 0
+          "
+          :title="artisanTool"
+          :proficient="bonuses?.artisanTools?.selected.includes(artisanTool)"
+          isButton
+          @click="updateArtisanToolsSelections(artisanTool)"
+        />
       </div>
+    </div>
 
-      <div v-if="bonuses.general && bonuses.general.choices" class="bonus-section">
-        <h2 class="subheader">
-          {{ $t('general_labels.choose') }}
-          {{ bonuses.general.amount }}
-          {{ bonuses.general.label }}
-        </h2>
-        <div class="bonus-item-area">
-          <GeneralTitleListbodyDisplay
-            v-for="(choice, index) in bonuses.general.choices"
-            :id="`general-bonus-${index}`"
-            :key="`general-bonus-${index}`"
-            class="bonus-item"
-            :class="{ selected: bonuses.general.selected.includes(choice) }"
-            :disabled="!bonuses.general.selected.includes(choice) && bonuses.general.amount === 0"
-            :title="choice.title"
-            :list="choice.values"
-            isButton
-            @click="updateGeneralSelections(choice)"
-          />
-        </div>
+    <div v-if="bonuses.gamingSets && bonuses.gamingSets.choices" class="bonus-section">
+      <h2 class="subheader">
+        {{ $t('general_labels.choose') }}
+        {{ bonuses.gamingSets.amount }}
+        {{ $t('general_labels.gaming_set_proficiency', bonuses.gamingSets.amount) }}
+      </h2>
+      <div class="bonus-item-area">
+        <GeneralTitleDisplay
+          v-for="(gamingSet, index) in bonuses.gamingSets.choices"
+          :id="`gaming-set-bonus-${index}`"
+          :key="`gaming-set-bonus-${index}`"
+          class="bonus-item"
+          :class="{
+            selected: bonuses.gamingSets.selected.includes(gamingSet),
+          }"
+          :disabled="
+            !bonuses.gamingSets.selected.includes(gamingSet) && bonuses.gamingSets.amount === 0
+          "
+          :title="gamingSet"
+          :proficient="bonuses?.gamingSets?.selected.includes(gamingSet)"
+          isButton
+          @click="updateGamingSetsSelections(gamingSet)"
+        />
       </div>
-    </v-lazy>
+    </div>
+
+    <div v-if="bonuses.languages && bonuses.languages.choices" class="bonus-section">
+      <h2 class="subheader">
+        {{ $t('general_labels.choose') }}
+        {{ bonuses.languages.amount }}
+        {{ $t('general_labels.language', bonuses.languages.amount) }}
+      </h2>
+      <div class="bonus-item-area">
+        <LanguageDisplay
+          v-for="(language, index) in bonuses.languages.choices"
+          :id="`language-bonus-${index}`"
+          :key="`language-bonus-${index}`"
+          class="bonus-item"
+          :class="{ selected: bonuses.languages.selected.includes(language) }"
+          :languageID="language"
+          :disabled="
+            !bonuses.languages.selected.includes(language) && bonuses.languages.amount === 0
+          "
+          isButton
+          @click="updateLanguageSelections(language)"
+        />
+      </div>
+    </div>
+
+    <div v-if="bonuses.general && bonuses.general.choices" class="bonus-section">
+      <h2 class="subheader">
+        {{ $t('general_labels.choose') }}
+        {{ bonuses.general.amount }}
+        {{ bonuses.general.label }}
+      </h2>
+      <div class="bonus-item-area">
+        <GeneralTitleListbodyDisplay
+          v-for="(choice, index) in bonuses.general.choices"
+          :id="`general-bonus-${index}`"
+          :key="`general-bonus-${index}`"
+          class="bonus-item"
+          :class="{ selected: bonuses.general.selected.includes(choice) }"
+          :disabled="!bonuses.general.selected.includes(choice) && bonuses.general.amount === 0"
+          :title="choice.title"
+          :list="choice.values"
+          isButton
+          @click="updateGeneralSelections(choice)"
+        />
+      </div>
+    </div>
   </div>
 </template>
 

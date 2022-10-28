@@ -40,13 +40,15 @@ const openModalWithSpellData = () => {
     @click="openModalWithSpellData"
   >
     <div class="spell-icons-area d-flex justify-end">
-      <v-tooltip location="bottom">
+      <v-tooltip
+        v-if="
+          componentProps.learnedSpellIDs &&
+          componentProps.learnedSpellIDs.includes(componentProps.spell.id as string)
+        "
+        location="bottom"
+      >
         <template #activator="{ props }">
           <v-icon
-            v-if="
-              componentProps.learnedSpellIDs &&
-              componentProps.learnedSpellIDs.includes(componentProps.spell.id as string)
-            "
             v-bind="props"
             class="learned-icon"
             :icon="mdiCheckBold"
@@ -59,10 +61,9 @@ const openModalWithSpellData = () => {
 
       <v-spacer />
 
-      <v-tooltip location="bottom">
+      <v-tooltip v-if="componentProps.spell.damage" location="bottom">
         <template #activator="{ props }">
           <v-icon
-            v-if="componentProps.spell.damage"
             v-bind="props"
             class="attack-icon"
             :icon="mdiSwordCross"
@@ -73,10 +74,9 @@ const openModalWithSpellData = () => {
         <span>{{ $t('spell_library.tooltips.attack_spell') }}</span>
       </v-tooltip>
 
-      <v-tooltip location="bottom">
+      <v-tooltip v-if="componentProps.spell.healing" location="bottom">
         <template #activator="{ props }">
           <v-icon
-            v-if="componentProps.spell.healing"
             v-bind="props"
             class="heal-icon ml-1"
             :icon="mdiBottleTonicPlus"

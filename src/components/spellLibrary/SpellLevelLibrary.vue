@@ -23,7 +23,6 @@ const componentProps = withDefaults(defineProps<Props>(), {});
 
 const spellsStore = useSpellsStore();
 
-const isActive = ref(false);
 const spells = ref<Spell[]>([]);
 
 type LearnedSpellsKey = keyof typeof spellsStore.learnedSpells;
@@ -67,14 +66,13 @@ const getSpellsJSON = () => {
       <section
         class="spells-cards-area px-10 pb-12 overflow-auto d-flex flex-row justify-center text-center flex-wrap"
       >
-        <h1 v-if="!isActive">{{ $t('spell_library.loading') }}</h1>
-        <v-lazy v-for="spell in spells" :key="spell.id" v-model="isActive">
-          <SpellDisplay
-            :spell="spell"
-            :spellLevel="componentProps.spellLevel"
-            :learnedSpellIDs="learnedSpellIDs"
-          />
-        </v-lazy>
+        <SpellDisplay
+          v-for="spell in spells"
+          :key="spell.id"
+          :spell="spell"
+          :spellLevel="componentProps.spellLevel"
+          :learnedSpellIDs="learnedSpellIDs"
+        />
       </section>
     </v-card>
   </div>

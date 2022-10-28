@@ -26,10 +26,9 @@ const size = '200px';
   >
     <div class="icons-area">
       <div class="left-icon-area ml-2 d-flex text-left">
-        <v-tooltip location="bottom">
+        <v-tooltip v-if="componentProps.proficient" location="bottom">
           <template #activator="{ props }">
             <v-icon
-              v-if="componentProps.proficient"
               v-bind="props"
               class="proficient-icon"
               color="primary-text-color"
