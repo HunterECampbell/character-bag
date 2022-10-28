@@ -14,7 +14,7 @@ export default {
 </script> -->
 
 <script lang="ts" setup>
-import { onMounted, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { mdiCheckBold } from '@mdi/js';
 
@@ -54,6 +54,32 @@ const tabs = [
   { nameValue: t('character_creation.buttons.theme'), tabIndex: 5 } as Tab,
 ];
 
+const creationProgress = computed(() => {
+  const allowedProgress = 6; // Total validity checks
+  let currentProgress = 0;
+
+  if (abilitiesAreValid.value) currentProgress++;
+  if (classesAreValid.value) currentProgress++;
+  if (descriptionIsValid.value) currentProgress++;
+  if (goldIsValid.value) currentProgress++;
+  if (racesAreValid.value) currentProgress++;
+  if (themeIsValid.value) currentProgress++;
+
+  return currentProgress === 0 ? 0 : (currentProgress / allowedProgress) * 100;
+});
+const completedTabs = computed(() => {
+  const validTabs = [];
+
+  if (abilitiesAreValid.value) validTabs.push(t('character_creation.buttons.abilities'));
+  if (classesAreValid.value) validTabs.push(t('character_creation.buttons.classes'));
+  if (descriptionIsValid.value) validTabs.push(t('character_creation.buttons.description'));
+  if (goldIsValid.value) validTabs.push(t('character_creation.buttons.gold'));
+  if (racesAreValid.value) validTabs.push(t('character_creation.buttons.races'));
+  if (themeIsValid.value) validTabs.push(t('character_creation.buttons.theme'));
+
+  return validTabs;
+});
+
 const createCharacter = () => {
   console.log('Create Character Click');
 };
@@ -67,10 +93,27 @@ const updateTabIndexes = (newIndex: TabIndex) => {
     <div
       v-if="screenSize > 450"
       id="character-creation-header"
-      class="py-4 d-flex justify-center align-center"
+      class="py-4 d-flex justify-center align-center flex-column"
     >
-      <HeaderTabs :tabs="tabs" :currentTabIndex="currentTabIndex" @tab-change="updateTabIndexes" />
+      <HeaderTabs
+        :tabs="tabs"
+        :completedTabs="completedTabs"
+        :currentTabIndex="currentTabIndex"
+        @tab-change="updateTabIndexes"
+      />
     </div>
+
+    <v-progress-linear
+      id="creation-progress"
+      class="mb-4"
+      :modelValue="creationProgress"
+      height="16px"
+      color="primary"
+      bgColor="disabled"
+      bgOpacity="1"
+      rounded
+      roundedBar
+    />
 
     <!-- <div id="character-creation-body">
         <CharacterCreationClasses
@@ -99,7 +142,6 @@ const updateTabIndexes = (newIndex: TabIndex) => {
       id="character-creation-body"
       class="overflow-hidden d-flex align-center flex-grow-1 elevation-4 rounded-xl"
     >
-      <!-- ! TODO: Setup Check Icons and Progress Bar -->
       <v-carousel v-model="currentTabIndex" class="rounded-xl" height="100%" color="primary">
         <v-carousel-item>
           <CharacterCreationRaces
@@ -174,6 +216,11 @@ $footer-height: 20%;
   //         padding: 0 8px;
   //       }
   //     }
+
+  #creation-progress {
+    margin-top: 8px;
+    margin-bottom: -8px !important;
+  }
 
   $btn-size: 125px;
   #finish-button {

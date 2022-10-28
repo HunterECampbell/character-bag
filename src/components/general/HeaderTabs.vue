@@ -1,13 +1,15 @@
 <script lang="ts" setup>
-import { mdiChevronRight } from '@mdi/js';
+import { mdiCheckBold, mdiChevronRight } from '@mdi/js';
 
 import type { Tab } from '@/global-types';
 
 export interface Props {
+  completedTabs: string[];
   currentTabIndex: number;
   tabs: Tab[];
 }
 const componentProps = withDefaults(defineProps<Props>(), {
+  completedTabs: () => [],
   currentTabIndex: 0,
 });
 
@@ -20,9 +22,13 @@ const emit = defineEmits(['tab-change']);
       <v-btn
         :id="`${tab.nameValue}-section-button`"
         class="tab-button ma-2 py-1 px-2"
-        :class="{ 'active-tab': componentProps.currentTabIndex === tab.tabIndex }"
+        :class="{
+          'active-tab': componentProps.currentTabIndex === tab.tabIndex,
+          'completed-tab': completedTabs.includes(tab.nameValue),
+        }"
         :title="`${tab.nameValue} ${$t('general_labels.button')}`"
         :elevation="componentProps.currentTabIndex === tab.tabIndex ? 4 : 0"
+        :prependIcon="completedTabs.includes(tab.nameValue) ? mdiCheckBold : ''"
         @click="emit('tab-change', tab.tabIndex as number)"
       >
         {{ tab.nameValue }}
@@ -40,8 +46,10 @@ const emit = defineEmits(['tab-change']);
 </template>
 
 <style lang="scss" scoped>
+$tab-btn-border-size: 3px;
 .tab-button {
   background: transparent;
+  border: solid $tab-btn-border-size transparent;
 
   &:hover {
     background: var(--primary-color);
@@ -62,6 +70,18 @@ const emit = defineEmits(['tab-change']);
 
   ::v-deep(.v-btn__content) {
     color: var(--primary-text-color);
+  }
+}
+.completed-tab:not(.active-tab):not(:hover) {
+  background: $global-white;
+  border: solid $tab-btn-border-size $success;
+
+  ::v-deep(.v-btn__content) {
+    color: $success;
+  }
+
+  ::v-deep(.v-icon__svg) {
+    fill: $success;
   }
 }
 
