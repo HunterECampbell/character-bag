@@ -30,7 +30,7 @@ const iconSize = '24px';
     :elevation="disabled ? 0 : 4"
     :disabled="disabled"
     height="250px"
-    width="210px"
+    width="225px"
   >
     <div class="weapon-display-area d-flex justify-center align-center flex-column">
       <div class="icons-area mb-2 d-flex justify-space-between">
@@ -173,7 +173,7 @@ const iconSize = '24px';
     }
 
     .weapon-name {
-      font-size: 24px;
+      font-size: 20px;
     }
 
     .weapon-damage {
@@ -212,7 +212,7 @@ const iconSize = '24px';
 
 // Button Displays
 $weapon-display-height: 200px;
-$weapon-display-width: 175px;
+$weapon-display-width: 195px;
 .weapon-display-area {
   height: $weapon-display-height;
   max-height: $weapon-display-height;
