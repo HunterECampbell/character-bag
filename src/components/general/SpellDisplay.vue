@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { ref } from 'vue';
+import { useRoute } from 'vue-router';
 import { mdiBottleTonicPlus, mdiCheckBold, mdiClose, mdiSwordCross } from '@mdi/js';
 import { useSpellsStore } from '@/stores/spells';
 import SpellData from '@/components/spellLibrary/SpellData.vue';
@@ -7,11 +8,19 @@ import SpellData from '@/components/spellLibrary/SpellData.vue';
 import type { Spell } from '@/global-types';
 
 export interface Props {
+  disableLearnForgetButton?: boolean;
   learnedSpellIDs: string[];
   spell: Spell;
-  spellLevel: string;
+  spellLevel?: string;
 }
-const componentProps = withDefaults(defineProps<Props>(), {});
+const componentProps = withDefaults(defineProps<Props>(), {
+  disableLearnForgetButton: false,
+  spellLevel: '',
+});
+
+const emit = defineEmits(['spell-modal-open']);
+
+const route = useRoute();
 
 const spellsStore = useSpellsStore();
 
@@ -21,9 +30,11 @@ const spellDisplaySize = '175px';
 
 const closeModal = () => {
   showSpellData.value = false;
+  emit('spell-modal-open', false);
 };
 const openModalWithSpellData = () => {
   showSpellData.value = true;
+  emit('spell-modal-open', true);
 };
 </script>
 
@@ -31,7 +42,7 @@ const openModalWithSpellData = () => {
   <v-btn
     class="spell-display ma-2 pa-0 elevation-4 rounded-lg d-flex justify-center align-center text-center"
     :class="{
-      learned: componentProps.learnedSpellIDs && componentProps.learnedSpellIDs.includes(componentProps.spell.id as string),
+      'learned-border': componentProps.learnedSpellIDs && componentProps.learnedSpellIDs.includes(componentProps.spell.id as string) && route.name === 'SpellLibraryView',
     }"
     :title="`${componentProps.spell.name} ${$t('general_labels.button')}`"
     :height="spellDisplaySize"
@@ -99,6 +110,7 @@ const openModalWithSpellData = () => {
     class="d-flex justify-center align-center"
     width="100%"
     height="100%"
+    :scrim="route.name !== 'CharacterCreationView'"
   >
     <v-card
       id="spell-data-card"
@@ -116,11 +128,9 @@ const openModalWithSpellData = () => {
           class="close-modal-button"
           :title="$t('spell_library.buttons.titles.close')"
           color="primary"
-          icon
+          :icon="mdiClose"
           @click="closeModal"
-        >
-          <v-icon :icon="mdiClose" />
-        </v-btn>
+        />
       </div>
 
       <div id="spell-data-body-area" class="overflow-auto">
@@ -133,6 +143,7 @@ const openModalWithSpellData = () => {
           id="learn-cantrip-button"
           :title="$t('spell_library.buttons.titles.learn_spell')"
           color="primary"
+          :disabled="disableLearnForgetButton"
           @click="
             spellsStore.learnSpell({
               level: componentProps.spellLevel,
@@ -148,6 +159,7 @@ const openModalWithSpellData = () => {
           id="unlearn-cantrip-button"
           :title="$t('spell_library.buttons.titles.forget_spell')"
           color="error"
+          :disabled="disableLearnForgetButton"
           @click="
             spellsStore.forgetSpell({
               level: componentProps.spellLevel,
@@ -178,7 +190,7 @@ const openModalWithSpellData = () => {
     top: 4px;
   }
 }
-.learned {
+.learned-border {
   border: solid 4px var(--secondary-text-color);
 }
 

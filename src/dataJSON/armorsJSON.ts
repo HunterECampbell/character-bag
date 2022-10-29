@@ -56,7 +56,7 @@ const armors = [
   {
     id: 'hide',
     name: i18n.global.t('armors.hide'),
-    armorType: i18n.global.t('armors.types.medium_armor'),
+    armorType: i18n.global.t('armors.types.nonmetal_medium_armor'),
     armorClass: 12,
     armorClassWithDex: true,
     dexMax: 2,
@@ -156,7 +156,7 @@ const armors = [
   {
     id: 'studded_leather',
     name: i18n.global.t('armors.studded_leather'),
-    armorType: i18n.global.t('armors.types.light_armor'),
+    armorType: i18n.global.t('armors.types.nonmetal_light_armor'),
     armorClass: 12,
     armorClassWithDex: true,
     stealthDisadvantage: false,

@@ -4,12 +4,14 @@ import { mdiStar } from '@mdi/js';
 export interface Props {
   disabled?: boolean;
   isButton?: boolean;
+  largeTitle?: boolean;
   proficient?: boolean;
   title: string;
 }
 const componentProps = withDefaults(defineProps<Props>(), {
   disabled: false,
   isButton: false,
+  largeTitle: false,
   proficient: false,
 });
 
@@ -41,7 +43,7 @@ const size = '200px';
       </div>
     </div>
 
-    <p class="title mt-0 mb-1">
+    <p class="title mt-0 mb-1" :class="{ 'large-title': largeTitle }">
       {{ componentProps.title }}
     </p>
   </v-card>
@@ -73,7 +75,7 @@ const size = '200px';
       </div>
     </div>
 
-    <p class="title mt-0 mb-1">
+    <p class="title mt-0 mb-1" :class="{ 'large-title': largeTitle }">
       {{ componentProps.title }}
     </p>
   </v-btn>
@@ -81,11 +83,15 @@ const size = '200px';
 
 <style lang="scss" scoped>
 .title {
-  font-size: 18px;
+  font-size: 20px;
   line-height: 1.15;
   font-weight: bold;
   text-align: center;
   white-space: normal;
+  color: var(--primary-text-color);
+}
+.large-title {
+  font-size: 40px !important;
 }
 
 .icons-area {

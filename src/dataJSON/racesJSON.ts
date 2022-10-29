@@ -17,7 +17,7 @@ const races = [
       },
       size: i18n.global.t('sizes.medium'),
       speed: i18n.global.t('general_labels.square', 5),
-      languages: [i18n.global.t('languages.common')],
+      languages: ['common'],
       general: [
         {
           title: i18n.global.t('racial_traits.flight'),
@@ -41,7 +41,7 @@ const races = [
         charisma: 1,
         wisdom: 1,
       },
-      languages: [i18n.global.t('languages.common')],
+      languages: ['common'],
       resistances: [i18n.global.t('damage_types.radiant')],
       size: i18n.global.t('sizes.medium'),
       speed: i18n.global.t('general_labels.square', 6),
@@ -78,7 +78,7 @@ const races = [
       },
       size: i18n.global.t('sizes.medium'),
       speed: i18n.global.t('general_labels.square', 6),
-      languages: [i18n.global.t('languages.common'), i18n.global.t('languages.goblin')],
+      languages: ['common', 'goblin'],
       proficiencies: [i18n.global.t('skills.stealth')],
       general: [
         {
@@ -112,7 +112,7 @@ const races = [
       },
       size: i18n.global.t('sizes.medium'),
       speed: i18n.global.t('general_labels.square', 8),
-      languages: [i18n.global.t('languages.common'), i18n.global.t('languages.sylvan')],
+      languages: ['common', 'sylvan'],
       general: [
         {
           title: i18n.global.t('racial_traits.charge.title'),
@@ -161,7 +161,7 @@ const races = [
       },
       size: i18n.global.t('sizes.medium'),
       speed: i18n.global.t('general_labels.square', 6),
-      languages: [i18n.global.t('languages.common')],
+      languages: ['common'],
       advantages: [i18n.global.t('effects.charmed')],
       general: [
         {
@@ -200,7 +200,7 @@ const races = [
       },
       size: i18n.global.t('sizes.medium'),
       speed: i18n.global.t('general_labels.square', 6),
-      languages: [i18n.global.t('languages.common'), i18n.global.t('languages.draconic')],
+      languages: ['common', 'draconic'],
       resistances: [i18n.global.t('racial_traits.draconic_ancestry.resistance')],
       general: [
         {
@@ -301,7 +301,7 @@ const races = [
       },
       size: i18n.global.t('sizes.medium'),
       speed: i18n.global.t('general_labels.square', 5),
-      languages: [i18n.global.t('languages.common'), i18n.global.t('languages.dwarvish')],
+      languages: ['common', 'dwarvish'],
       advantages: [i18n.global.t('damage_types.poison')],
       resistances: [i18n.global.t('damage_types.poison')],
       proficiencies: [
@@ -341,7 +341,7 @@ const races = [
       },
       size: i18n.global.t('sizes.medium'),
       speed: i18n.global.t('general_labels.square', 6),
-      languages: [i18n.global.t('languages.common'), i18n.global.t('languages.elvish')],
+      languages: ['common', 'elvish'],
       advantages: [i18n.global.t('effects.charmed')],
       proficiencies: [i18n.global.t('skills.perception')],
       general: [
@@ -372,7 +372,7 @@ const races = [
       },
       size: i18n.global.t('sizes.tiny'),
       speed: i18n.global.t('general_labels.square', 4),
-      languages: [i18n.global.t('languages.common'), i18n.global.t('languages.sylvan')],
+      languages: ['common', 'sylvan'],
       disadvantages: [i18n.global.t('stats.strength')],
       proficiencies: [i18n.global.t('skills.perception'), i18n.global.t('skills.stealth')],
       general: [
@@ -431,8 +431,28 @@ const races = [
       },
       size: i18n.global.t('sizes.medium'),
       speed: i18n.global.t('general_labels.square', 6),
-      languages: [i18n.global.t('languages.common'), i18n.global.t('languages.primordial')],
-      spells: [{ id: 'levitate', name: i18n.global.t('spells.level_2.levitate.name') }],
+      languages: ['common', 'primordial'],
+      spells: [
+        {
+          id: 'levitate',
+          name: i18n.global.t('spells.level_2.levitate.name'),
+          school: i18n.global.t('spells.schools.transmutation'),
+          components: [
+            i18n.global.t('spells.components.verbal'),
+            i18n.global.t('spells.components.hand_movement'),
+            i18n.global.t('spells.components.levitate'),
+          ],
+          castingTime: `1 ${i18n.global.t('general_labels.action')}`,
+          range: i18n.global.t('general_labels.square', 12),
+          duration: {
+            description: `${i18n.global.t('durations.concentration')} ${i18n.global.t(
+              'durations.minute',
+              10,
+            )}`,
+          },
+          description: i18n.global.tm('spells.level_2.levitate.description'),
+        },
+      ],
       general: [
         {
           title: i18n.global.t('racial_traits.unending_breath.title'),
@@ -455,11 +475,27 @@ const races = [
       },
       size: i18n.global.t('sizes.medium'),
       speed: i18n.global.t('general_labels.square', 6),
-      languages: [i18n.global.t('languages.common'), i18n.global.t('languages.primordial')],
+      languages: ['common', 'primordial'],
       spells: [
         {
           id: 'pass-without-trace',
           name: i18n.global.t('spells.level_2.pass_without_trace.name'),
+          school: i18n.global.t('spells.schools.abjuration'),
+          components: [
+            i18n.global.t('spells.components.verbal'),
+            i18n.global.t('spells.components.hand_movement'),
+            i18n.global.t('spells.components.pass_without_trace_1'),
+            i18n.global.t('spells.components.pass_without_trace_2'),
+          ],
+          castingTime: `1 ${i18n.global.t('general_labels.action')}`,
+          range: i18n.global.t('general_labels.self'),
+          duration: {
+            description: `${i18n.global.t('durations.concentration')} ${i18n.global.t(
+              'durations.hour',
+              1,
+            )}`,
+          },
+          description: i18n.global.tm('spells.level_2.pass_without_trace.description'),
         },
       ],
       general: [
@@ -484,7 +520,7 @@ const races = [
       },
       size: i18n.global.t('sizes.medium'),
       speed: i18n.global.t('general_labels.square', 6),
-      languages: [i18n.global.t('languages.common'), i18n.global.t('languages.primordial')],
+      languages: ['common', 'primordial'],
       resistances: [i18n.global.t('damage_types.fire')],
       levels: {
         '3rd': {
@@ -492,6 +528,16 @@ const races = [
             {
               id: 'burning-hands',
               name: i18n.global.t('spells.level_1.burning_hands.name'),
+              school: i18n.global.t('spells.schools.evocation'),
+              damage: `3d6 ${i18n.global.t('damage_types.fire')}`,
+              components: [
+                i18n.global.t('spells.components.verbal'),
+                i18n.global.t('spells.components.hand_movement'),
+              ],
+              castingTime: `1 ${i18n.global.t('general_labels.action')}`,
+              range: `3 ${i18n.global.t('damage_types.cone')}`,
+              duration: { description: i18n.global.t('durations.instantaneous') },
+              description: i18n.global.tm('spells.level_1.burning_hands.description'),
             },
           ],
         },
@@ -500,6 +546,18 @@ const races = [
         {
           id: 'produce-flame',
           name: i18n.global.t('spells.cantrips.produce_flame.name'),
+          school: i18n.global.t('spells.schools.conjuration'),
+          damage: `1d8 ${i18n.global.t('damage_types.fire')}`,
+          components: [
+            i18n.global.t('spells.components.verbal'),
+            i18n.global.t('spells.components.hand_movement'),
+          ],
+          castingTime: `1 ${i18n.global.t('general_labels.action')}`,
+          range: `${i18n.global.t('general_labels.self')} ${i18n.global.t(
+            'general_labels.or',
+          )} ${i18n.global.t('general_labels.square', 6)}`,
+          duration: i18n.global.t('durations.minute', 10),
+          description: i18n.global.tm('spells.cantrips.produce_flame.description'),
         },
       ],
       general: [
@@ -523,12 +581,22 @@ const races = [
       },
       size: i18n.global.t('sizes.medium'),
       speed: i18n.global.t('general_labels.square', 6),
-      languages: [i18n.global.t('languages.common'), i18n.global.t('languages.primordial')],
+      languages: ['common', 'primordial'],
       resistances: [i18n.global.t('damage_types.acid')],
       spells: [
         {
           id: 'ray-of-frost',
           name: i18n.global.t('spells.cantrips.ray_of_frost.name'),
+          school: i18n.global.t('spells.schools.evocation'),
+          damage: `1d8 ${i18n.global.t('damage_types.cold')}`,
+          components: [
+            i18n.global.t('spells.components.verbal'),
+            i18n.global.t('spells.components.hand_movement'),
+          ],
+          castingTime: `1 ${i18n.global.t('general_labels.action')}`,
+          range: i18n.global.t('general_labels.square', 12),
+          duration: { description: i18n.global.t('durations.instantaneous') },
+          description: i18n.global.tm('spells.cantrips.ray_of_frost.description'),
         },
       ],
       levels: {
@@ -537,6 +605,23 @@ const races = [
             {
               id: 'create-or-destroy-water',
               name: i18n.global.t('spells.level_1.create_or_destroy_water.name'),
+              school: i18n.global.t('spells.schools.transmutation'),
+              components: [
+                i18n.global.t('spells.components.verbal'),
+                i18n.global.t('spells.components.hand_movement'),
+                i18n.global.t('spells.components.create_water'),
+                i18n.global.t('spells.components.destroy_water'),
+              ],
+              castingTime: `1 ${i18n.global.t('general_labels.action')}`,
+              range: i18n.global.t('general_labels.square', 6),
+              duration: { description: i18n.global.t('durations.instantaneous') },
+              description: i18n.global.tm('spells.level_1.create_or_destroy_water.description'),
+              descriptionList: i18n.global.tm(
+                'spells.level_1.create_or_destroy_water.description_list',
+              ),
+              descriptionAfter: i18n.global.tm(
+                'spells.level_1.create_or_destroy_water.description_after',
+              ),
             },
           ],
         },
@@ -566,7 +651,7 @@ const races = [
       },
       size: i18n.global.t('sizes.small'),
       speed: i18n.global.t('general_labels.square', 5),
-      languages: [i18n.global.t('languages.common'), i18n.global.t('languages.gnomish')],
+      languages: ['common', 'gnomish'],
       general: [
         {
           title: i18n.global.t('racial_traits.dark_vision'),
@@ -593,7 +678,7 @@ const races = [
       },
       size: i18n.global.t('sizes.small'),
       speed: i18n.global.t('general_labels.square', 5),
-      languages: [i18n.global.t('languages.common'), i18n.global.t('languages.goblin')],
+      languages: ['common', 'goblin'],
       proficiencies: [
         i18n.global.t('skills.history'),
         i18n.global.t('skills.investigation'),
@@ -651,7 +736,7 @@ const races = [
       },
       size: i18n.global.t('sizes.medium'),
       speed: i18n.global.t('general_labels.square', 6),
-      languages: [i18n.global.t('languages.common'), i18n.global.t('languages.elvish')],
+      languages: ['common', 'elvish'],
       advantages: [i18n.global.t('effects.charmed')],
       general: [
         {
@@ -696,7 +781,7 @@ const races = [
       },
       size: i18n.global.t('sizes.medium'),
       speed: i18n.global.t('general_labels.square', 6),
-      languages: [i18n.global.t('languages.common'), i18n.global.t('languages.orc')],
+      languages: ['common', 'orc'],
       advantages: [i18n.global.t('skills.intimidation')],
       general: [
         {
@@ -728,7 +813,7 @@ const races = [
       },
       size: i18n.global.t('sizes.small'),
       speed: i18n.global.t('general_labels.square', 5),
-      languages: [i18n.global.t('languages.common'), i18n.global.t('languages.halfling')],
+      languages: ['common', 'halfling'],
       advantages: [i18n.global.t('effects.frightened')],
       general: [
         {
@@ -757,7 +842,7 @@ const races = [
       },
       size: i18n.global.t('sizes.medium'),
       speed: i18n.global.t('general_labels.square', 6),
-      languages: [i18n.global.t('languages.common'), i18n.global.t('languages.goblin')],
+      languages: ['common', 'goblin'],
       proficiencies: [
         i18n.global.t('weapons.longbow'),
         i18n.global.t('weapons.longsword'),
@@ -785,7 +870,7 @@ const races = [
     racialTraits: {
       size: i18n.global.t('sizes.medium'),
       speed: i18n.global.t('general_labels.square', 6),
-      languages: [i18n.global.t('languages.common')],
+      languages: ['common'],
       general: [
         {
           title: i18n.global.t('racial_traits.foresight.title'),
@@ -820,7 +905,7 @@ const races = [
       },
       size: i18n.global.t('sizes.small'),
       speed: i18n.global.t('general_labels.square', 6),
-      languages: [i18n.global.t('languages.common'), i18n.global.t('languages.draconic')],
+      languages: ['common', 'draconic'],
       general: [
         {
           title: i18n.global.t('racial_traits.blindsider.title'),
@@ -864,7 +949,7 @@ const races = [
       },
       size: i18n.global.t('sizes.medium'),
       speed: i18n.global.t('general_labels.square', 6),
-      languages: [i18n.global.t('languages.common')],
+      languages: ['common'],
       proficiencies: [i18n.global.t('skills.survival')],
       general: [
         {
@@ -900,7 +985,7 @@ const races = [
       },
       size: i18n.global.t('sizes.medium'),
       speed: i18n.global.t('general_labels.square', 6),
-      languages: [i18n.global.t('languages.common')],
+      languages: ['common'],
       proficiencies: [i18n.global.t('skills.religion')],
       general: [
         {
@@ -943,7 +1028,7 @@ const races = [
       },
       size: i18n.global.t('sizes.medium'),
       speed: i18n.global.t('general_labels.square', 6),
-      languages: [i18n.global.t('languages.common')],
+      languages: ['common'],
       general: [
         {
           title: i18n.global.t('racial_traits.charge.title'),
@@ -987,7 +1072,7 @@ const races = [
       size: i18n.global.t('sizes.medium'),
       speed: i18n.global.t('general_labels.square', 6),
       proficiencies: [i18n.global.t('skills.intimidation')],
-      languages: [i18n.global.t('languages.common'), i18n.global.t('languages.orc')],
+      languages: ['common', 'orc'],
       general: [
         {
           title: i18n.global.t('racial_traits.dark_vision'),
@@ -1020,11 +1105,26 @@ const races = [
       size: i18n.global.t('sizes.small'),
       speed: i18n.global.t('general_labels.square', 6),
       proficiencies: [i18n.global.t('skills.stealth')],
-      languages: [i18n.global.t('languages.common')],
+      languages: ['common'],
       spells: [
         {
           id: 'detect-magic',
           name: i18n.global.t('spells.level_1.detect_magic.name'),
+          school: i18n.global.t('spells.schools.divination'),
+          ritual: true,
+          components: [
+            i18n.global.t('spells.components.verbal'),
+            i18n.global.t('spells.components.hand_movement'),
+          ],
+          castingTime: `1 ${i18n.global.t('general_labels.action')}`,
+          range: i18n.global.t('general_labels.self'),
+          duration: {
+            description: `${i18n.global.t('durations.concentration')} ${i18n.global.t(
+              'durations.minute',
+              10,
+            )}`,
+          },
+          description: i18n.global.tm('spells.level_1.detect_magic.description'),
         },
       ],
       general: [
@@ -1065,7 +1165,7 @@ const races = [
       size: i18n.global.t('sizes.small'),
       speed: i18n.global.t('general_labels.square', 6),
       proficiencies: [i18n.global.t('skills.perception')],
-      languages: [i18n.global.t('languages.common')],
+      languages: ['common'],
       general: [
         {
           title: i18n.global.t('racial_traits.lucky_footwork.title'),
@@ -1101,7 +1201,7 @@ const races = [
       size: i18n.global.t('sizes.medium'),
       speed: i18n.global.t('general_labels.square', 8),
       resistances: [i18n.global.t('damage_types.magic')],
-      languages: [i18n.global.t('languages.common'), i18n.global.t('languages.sylvan')],
+      languages: ['common', 'sylvan'],
     },
   },
 
@@ -1118,21 +1218,44 @@ const races = [
       size: i18n.global.t('sizes.medium'),
       speed: i18n.global.t('general_labels.square', 6),
       resistances: [i18n.global.t('damage_types.fire')],
-      languages: [i18n.global.t('languages.common'), i18n.global.t('languages.infernal')],
+      languages: ['common', i18n.global.t('languages.infernal')],
       levels: {
         '2nd': {
           spells: [
             {
               id: 'hellish-rebuke',
               name: i18n.global.t('spells.level_1.hellish_rebuke.name'),
+              school: i18n.global.t('spells.schools.evocation'),
+              damage: `2d10 ${i18n.global.t('damage_types.fire')}`,
+              components: [
+                i18n.global.t('spells.components.verbal'),
+                i18n.global.t('spells.components.hand_movement'),
+              ],
+              castingTime: {
+                description: `1 ${i18n.global.t('general_labels.reaction')} - ${i18n.global.t(
+                  'spells.reactions.hellish_rebuke',
+                )}`,
+              },
+              range: i18n.global.t('general_labels.square', 12),
+              duration: { description: i18n.global.t('durations.instantaneous') },
+              description: i18n.global.tm('spells.level_1.hellish_rebuke.description'),
             },
           ],
         },
-        '5th': {
-          spells: [{ id: 'darkness', name: i18n.global.t('spells.level_2.darkness.name') }],
-        },
       },
-      spells: [{ id: 'thaumaturgy', name: i18n.global.t('spells.cantrips.thaumaturgy.name') }],
+      spells: [
+        {
+          id: 'thaumaturgy',
+          name: i18n.global.t('spells.cantrips.thaumaturgy.name'),
+          school: i18n.global.t('spells.schools.transmutation'),
+          components: [i18n.global.t('spells.components.verbal')],
+          castingTime: `1 ${i18n.global.t('general_labels.action')}`,
+          range: i18n.global.t('general_labels.square', 6),
+          duration: `${i18n.global.t('durations.up_to')} ${i18n.global.t('durations.minute', 1)}`,
+          description: i18n.global.tm('spells.cantrips.thaumaturgy.description'),
+          descriptionList: i18n.global.tm('spells.cantrips.thaumaturgy.description_list'),
+        },
+      ],
       general: [
         {
           title: i18n.global.t('racial_traits.dark_vision'),
@@ -1156,26 +1279,27 @@ const races = [
       size: i18n.global.t('sizes.medium'),
       speed: i18n.global.t('general_labels.square', 6),
       resistances: [i18n.global.t('damage_types.cold')],
-      languages: [i18n.global.t('languages.common')],
-      levels: {
-        '3rd': {
-          spells: [
-            {
-              id: 'gust-of-wind',
-              name: i18n.global.t('spells.level_2.gust_of_wind.name'),
-            },
+      languages: ['common'],
+      spells: [
+        {
+          id: 'fog-cloud',
+          name: i18n.global.t('spells.level_1.fog_cloud.name'),
+          school: i18n.global.t('spells.schools.conjuration'),
+          components: [
+            i18n.global.t('spells.components.verbal'),
+            i18n.global.t('spells.components.hand_movement'),
           ],
+          castingTime: `1 ${i18n.global.t('general_labels.action')}`,
+          range: i18n.global.t('general_labels.square', 24),
+          duration: {
+            description: `${i18n.global.t('durations.concentration')} ${i18n.global.t(
+              'durations.hour',
+              1,
+            )}`,
+          },
+          description: i18n.global.tm('spells.level_1.fog_cloud.description'),
         },
-        '5th': {
-          spells: [
-            {
-              id: 'sleet-storm',
-              name: i18n.global.t('spells.level_3.sleet_storm.name'),
-            },
-          ],
-        },
-      },
-      spells: [{ id: 'fog-cloud', name: i18n.global.t('spells.level_1.fog_cloud.name') }],
+      ],
       general: [
         {
           title: i18n.global.t('racial_traits.amphibious.title'),

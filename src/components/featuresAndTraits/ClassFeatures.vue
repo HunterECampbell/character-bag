@@ -7,9 +7,10 @@ import armorsJSON from '@/dataJSON/armorsJSON';
 import weaponsJSON from '@/dataJSON/weaponsJSON';
 
 // import ArmorDisplay from '@/components/general/ArmorDisplay.vue';
-// import DescriptionDisplay from '@/components/general/DescriptionDisplay.vue';
-// import GeneralDisplay from '@/components/general/GeneralDisplay.vue';
-// import LanguageDisplay from '@/components/general/LanguageDisplay.vue';
+import DescriptionDisplay from '@/components/general/DescriptionDisplay.vue';
+import GeneralTitleDisplay from '@/components/general/generalDisplays/GeneralTitleDisplay.vue';
+import GeneralTitleTextbodyDisplay from '@/components/general/generalDisplays/GeneralTitleTextbodyDisplay.vue';
+import LanguageDisplay from '@/components/general/LanguageDisplay.vue';
 // import PackDisplay from '@/components/general/PackDisplay.vue';
 // import WeaponDisplay from '@/components/general/WeaponDisplay.vue';
 
@@ -24,10 +25,10 @@ const { t } = useI18n();
 
 const characterCreation = useCharacterCreationStore();
 
-const armorProficiencies = computed(() => {
+const armorProficiencies = computed((): string[] => {
   return componentProps.classData?.classFeatures?.armor || [];
 });
-const equipment = computed(() => {
+const equipment = computed((): (Weapon | Armor | string | { pack: string })[] => {
   const equipmentArray: (Weapon | Armor | string | { pack: string })[] = [];
 
   componentProps.classData?.classFeatures?.equipment?.forEach((item: string | { pack: string }) => {
@@ -55,16 +56,16 @@ const equipment = computed(() => {
 
   return equipmentArray;
 });
-const languages = computed(() => {
+const languages = computed((): string[] => {
   return componentProps.classData?.classFeatures?.languages || [];
 });
-const savingThrowProficiencies = computed(() => {
+const savingThrowProficiencies = computed((): string[] => {
   return componentProps.classData?.classFeatures?.savingThrows || [];
 });
-const toolProficiencies = computed(() => {
+const toolProficiencies = computed((): string[] => {
   return componentProps.classData?.classFeatures?.tools || [];
 });
-const weaponProficiencies = computed(() => {
+const weaponProficiencies = computed((): string[] => {
   let weapons: string[] = [];
 
   if (componentProps.classData?.classFeatures?.weapons) {
@@ -78,7 +79,12 @@ const weaponProficiencies = computed(() => {
               w.weaponType === t('weapons.types.martial_melee') ||
               w.weaponType === t('weapons.types.martial_ranged'),
           )
-          .filter((weapon) => weapon.id !== 'shortsword_right' && weapon.id !== 'shortsword_left')
+          .filter(
+            (weapon) =>
+              weapon.id !== 'shortsword_right' &&
+              weapon.id !== 'shortsword_left' &&
+              weapon.id !== 'longbow_20_arrows',
+          )
           .map((w) => w.name);
       else if (weapon === 'simple_weapons')
         simpleWeapons = weaponsJSON
@@ -107,7 +113,7 @@ const weaponProficiencies = computed(() => {
   return weapons;
 });
 
-const isArmorProficient = (armor: Armor) => {
+const isArmorProficient = (armor: Armor): boolean => {
   let isProficient = false;
 
   componentProps.classData?.classFeatures?.armor?.forEach((arm: string) => {
@@ -116,7 +122,7 @@ const isArmorProficient = (armor: Armor) => {
 
   return isProficient;
 };
-const isWeaponProficient = (weapon: Weapon) => {
+const isWeaponProficient = (weapon: Weapon): boolean => {
   let isProficient = false;
 
   const weaponTypes = {
@@ -150,67 +156,69 @@ const isWeaponProficient = (weapon: Weapon) => {
 </script>
 
 <template>
-  <section class="class-features-area">
-    <!-- <DescriptionDisplay
-      :description="componentProps.classData.description"
-      :descriptionList="componentProps.classData.descriptionList"
-      :descriptionAfter="componentProps.classData.descriptionAfter"
-    /> -->
+  <section class="class-features-area pb-4">
+    <DescriptionDisplay
+      :description="componentProps?.classData?.description || {}"
+      :descriptionList="componentProps?.classData?.descriptionList || {}"
+      :descriptionAfter="componentProps?.classData?.descriptionAfter || {}"
+    />
 
     <div id="hp-area" class="feature-section">
-      <h2 class="card-subheader">
+      <h2>
         {{ $t('character_creation.classes.subtitles.hit_points') }}
       </h2>
 
       <section class="class-features-subarea">
-        <!-- <GeneralDisplay
-          :label="$t('general_labels.hit_dice')"
-          :message="componentProps.classData.classFeatures.hitDice.description"
-          messageSmall
+        <GeneralTitleTextbodyDisplay
+          class="display-item"
+          :title="$t('general_labels.hit_dice')"
+          :textbody="componentProps.classData?.classFeatures?.hitDice?.description as string"
         />
 
-        <GeneralDisplay
-          :label="$t('general_labels.hp_at_first_level')"
-          :message="componentProps.classData.classFeatures.hitPointsAtFirstLevel.description"
-          messageSmall
+        <GeneralTitleTextbodyDisplay
+          class="display-item"
+          :title="$t('general_labels.hp_at_first_level')"
+          :textbody="componentProps.classData?.classFeatures?.hitPointsAtFirstLevel?.description as string"
         />
 
-        <GeneralDisplay
-          :label="$t('general_labels.hp_at_higher_levels')"
-          :message="componentProps.classData.classFeatures.hitPointsAtHigherLevels.description"
-          messageSmall
-        /> -->
+        <GeneralTitleTextbodyDisplay
+          class="display-item"
+          :title="$t('general_labels.hp_at_higher_levels')"
+          :textbody="componentProps.classData?.classFeatures?.hitPointsAtHigherLevels?.description as string"
+        />
       </section>
     </div>
 
-    <!-- <div id="proficiency-bonus-area" class="feature-section">
+    <div id="proficiency-bonus-area" class="feature-section">
       <h2 class="card-subheader">
         {{ $t('character_creation.classes.subtitles.proficiency_bonus') }}
       </h2>
 
       <section class="class-features-subarea">
-        <GeneralDisplay
-          :message="`+${componentProps.classData.classFeatures.levels.level1.proficiencyBonus}`"
-          messageLarge
+        <GeneralTitleDisplay
+          class="display-item"
+          :title="`+${componentProps.classData?.classFeatures?.levels?.level1?.proficiencyBonus}`"
+          largeTitle
         />
       </section>
-    </div> -->
+    </div>
 
-    <!-- <div v-if="languages.length > 0" id="languages-area" class="feature-section">
+    <div v-if="languages.length > 0" id="languages-area" class="feature-section">
       <h2 class="card-subheader">
-        {{ $t('character_creation.classes.subtitles.languages') }}
+        {{ $t('general_labels.inherited_languages') }}
       </h2>
 
       <section class="class-features-subarea">
         <LanguageDisplay
           v-for="(language, languagesIndex) in languages"
           :key="`language-${languagesIndex}`"
-          :language="language"
+          class="display-item"
+          :languageID="language"
         />
       </section>
-    </div> -->
+    </div>
 
-    <!-- <div
+    <div
       v-if="savingThrowProficiencies.length > 0"
       id="saving-throw-proficiencies-area"
       class="feature-section"
@@ -220,31 +228,31 @@ const isWeaponProficient = (weapon: Weapon) => {
       </h2>
 
       <section class="class-features-subarea">
-        <GeneralDisplay
-          v-for="(item, savingThrowProficienciesIndex) in savingThrowProficiencies"
-          :key="`armor-proficiency-${savingThrowProficienciesIndex}`"
-          :label="$t(`stats.${item}`)"
-          small
+        <GeneralTitleDisplay
+          v-for="(savingThrow, savingThrowProficienciesIndex) in savingThrowProficiencies"
+          :key="`saving-throw-proficiency-${savingThrowProficienciesIndex}`"
+          class="display-item"
+          :title="$t(`stats.${savingThrow}`)"
         />
       </section>
-    </div> -->
+    </div>
 
-    <!-- <div v-if="armorProficiencies.length > 0" id="armor-proficiencies-area" class="feature-section">
+    <div v-if="armorProficiencies.length > 0" id="armor-proficiencies-area" class="feature-section">
       <h2 class="card-subheader">
         {{ $t('character_creation.classes.subtitles.armor_proficiencies') }}
       </h2>
 
       <section class="class-features-subarea">
-        <GeneralDisplay
-          v-for="(item, armorProficienciesIndex) in armorProficiencies"
+        <GeneralTitleDisplay
+          v-for="(armor, armorProficienciesIndex) in armorProficiencies"
           :key="`armor-proficiency-${armorProficienciesIndex}`"
-          :label="item"
-          small
+          class="display-item"
+          :title="armor"
         />
       </section>
-    </div> -->
+    </div>
 
-    <!-- <div
+    <div
       v-if="weaponProficiencies.length > 0"
       id="weapon-proficiencies-area"
       class="feature-section"
@@ -254,31 +262,31 @@ const isWeaponProficient = (weapon: Weapon) => {
       </h2>
 
       <section class="class-features-subarea">
-        <GeneralDisplay
-          v-for="(item, weaponProficienciesIndex) in weaponProficiencies"
-          :key="`weapon-proficiency-${weaponProficienciesIndex}`"
-          :label="item"
-          small
+        <GeneralTitleDisplay
+          v-for="(weapon, weaponProficienciesIndex) in weaponProficiencies"
+          :key="`armor-proficiency-${weaponProficienciesIndex}`"
+          class="display-item"
+          :title="`${weapon}s`"
         />
       </section>
-    </div> -->
+    </div>
 
-    <!-- <div v-if="toolProficiencies.length > 0" id="tool-proficiencies-area" class="feature-section">
+    <div v-if="toolProficiencies.length > 0" id="tool-proficiencies-area" class="feature-section">
       <h2 class="card-subheader">
         {{ $t('character_creation.classes.subtitles.tool_proficiencies') }}
       </h2>
 
       <section class="class-features-subarea">
-        <GeneralDisplay
-          v-for="(item, toolProficienciesIndex) in toolProficiencies"
-          :key="`tool-proficiency-${toolProficienciesIndex}`"
-          :label="item"
-          small
+        <GeneralTitleDisplay
+          v-for="(tool, toolProficienciesIndex) in toolProficiencies"
+          :key="`armor-proficiency-${toolProficienciesIndex}`"
+          class="display-item"
+          :title="tool"
         />
       </section>
-    </div> -->
+    </div>
 
-    <!-- <div v-if="equipment.length > 0" id="equipment-area" class="feature-section">
+    <div v-if="equipment.length > 0" id="equipment-area" class="feature-section">
       <h2 class="card-subheader">
         {{ $t('character_creation.classes.subtitles.starting_equipment') }}
       </h2>
@@ -288,25 +296,46 @@ const isWeaponProficient = (weapon: Weapon) => {
           v-for="(item, equipmentIndex) in equipment"
           :key="`weapon-proficiency-${equipmentIndex}`"
         >
-          <PackDisplay v-if="item.pack" :pack="item.pack" />
-          <ArmorDisplay
+          {{ item }}
+          <!-- <PackDisplay v-if="item.pack" :pack="item.pack" /> -->
+          <!-- <ArmorDisplay
             v-else-if="item.armorType"
             :armorData="item"
             :proficient="isArmorProficient(item)"
-          />
-          <WeaponDisplay
+          /> -->
+          <!-- <WeaponDisplay
             v-else-if="item.weaponType"
             :weaponData="item"
             :proficient="isWeaponProficient(item)"
-          />
-          <GeneralDisplay v-else :label="item" small />
+          /> -->
+          <!-- <GeneralDisplay v-else :label="item" small /> -->
         </div>
       </section>
-    </div> -->
+    </div>
   </section>
 </template>
 
 <style lang="scss" scoped>
+.feature-section {
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+
+  .class-features-subarea {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    .display-item {
+      margin: 8px;
+    }
+  }
+}
+
 // .class-features-area {
 //   display: flex;
 //   flex-direction: column;

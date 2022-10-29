@@ -27,6 +27,7 @@ const raceBonuses = ref();
 const raceCardSize = '250px';
 const races = ref<AbbreviatedRace[]>([]);
 const showRaceData = ref(false);
+const spellModalIsOpen = ref(false);
 
 onMounted(() => {
   races.value = racesJSON.map((race) => {
@@ -35,7 +36,7 @@ onMounted(() => {
 });
 
 const closeModal = () => {
-  showRaceData.value = false;
+  if (!spellModalIsOpen.value) showRaceData.value = false;
 };
 const deselectRace = () => {
   characterCreation.setSelectedRace(undefined);
@@ -119,7 +120,7 @@ const setBonusesAreValid = (value: boolean) => {
 
     <v-overlay
       id="race-data-modal"
-      v-model="showRaceData"
+      :modelValue="showRaceData"
       class="d-flex justify-center align-center"
       width="100%"
       height="100%"
@@ -146,10 +147,13 @@ const setBonusesAreValid = (value: boolean) => {
         </div>
 
         <div id="race-data-body-area" class="overflow-auto">
-          <RacialTraits :racialData="displayedRaceData" />
+          <RacialTraits
+            :racialData="displayedRaceData"
+            @spell-modal-open="spellModalIsOpen = $event"
+          />
 
           <v-divider
-            v-if="displayedRaceData?.id !== 'custom' && displayedRaceData?.bonuses"
+            v-if="displayedRaceData?.bonuses"
             class="my-4 mx-4 rounded-lg"
             thickness="4px"
           />

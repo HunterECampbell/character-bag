@@ -45,11 +45,9 @@ const routeTo = (routeName: string) => {
         class="close-modal-button elevation-0"
         :title="$t('header.nav_accessibility.close')"
         color="primary"
-        icon
+        :icon="mdiClose"
         @click="closeMenu"
-      >
-        <v-icon :icon="mdiClose" />
-      </v-btn>
+      />
     </div>
 
     <div

@@ -24,7 +24,7 @@ const classes = [
     id: 'barbarian',
     name: i18n.global.t('classes.barbarian'),
     icon: 'BarbarianIcon',
-    description: i18n.global.t('character_creation.classes.barbarian.description'),
+    description: i18n.global.tm('character_creation.classes.barbarian.description'),
     classFeatures: {
       hitDice: {
         description: `1d12 ${i18n.global.t('general_labels.per_level')}`,
@@ -66,22 +66,22 @@ const classes = [
                   10,
                 )})`,
               },
-              description: i18n.global.t('character_creation.classes.barbarian.rage.description'),
-              descriptionList: i18n.global.t(
+              description: i18n.global.tm('character_creation.classes.barbarian.rage.description'),
+              descriptionList: i18n.global.tm(
                 'character_creation.classes.barbarian.rage.description_list',
               ),
-              descriptionAfter: i18n.global.t(
+              descriptionAfter: i18n.global.tm(
                 'character_creation.classes.barbarian.rage.description_after',
               ),
             },
             {
               name: i18n.global.t('character_creation.classes.barbarian.unarmored_defense.name'),
               armorClass: {
-                description: i18n.global.t(
+                description: i18n.global.tm(
                   'character_creation.classes.barbarian.unarmored_defense.armor_class',
                 ),
               },
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.barbarian.unarmored_defense.description',
               ),
             },
@@ -104,7 +104,7 @@ const classes = [
                   'general_labels.against_you',
                 )}`,
               ],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.barbarian.reckless_attack.description',
               ),
             },
@@ -115,7 +115,7 @@ const classes = [
                   'general_labels.effects_you_can_see',
                 )}`,
               ],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.barbarian.danger_sense.description',
               ),
             },
@@ -130,7 +130,9 @@ const classes = [
               name: i18n.global.t('character_creation.classes.barbarian.frenzy.name'),
               bonuses: [i18n.global.t('character_creation.classes.barbarian.frenzy.advantage')],
               penalties: [`+1 ${i18n.global.t('general_labels.exhaustion_level')}`],
-              description: i18n.global.t('character_creation.classes.barbarian.frenzy.description'),
+              description: i18n.global.tm(
+                'character_creation.classes.barbarian.frenzy.description',
+              ),
             },
           ],
         },
@@ -170,7 +172,7 @@ const classes = [
               immunities: [
                 i18n.global.t('character_creation.classes.barbarian.mindless_rage.immunity'),
               ],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.barbarian.mindless_rage.description',
               ),
             },
@@ -184,7 +186,7 @@ const classes = [
             {
               name: i18n.global.t('character_creation.classes.barbarian.feral_instinct.name'),
               advantages: [i18n.global.t('general_labels.initiative')],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.barbarian.feral_instinct.description',
               ),
             },
@@ -226,7 +228,7 @@ const classes = [
               bonuses: [
                 i18n.global.t('character_creation.classes.barbarian.intimidating_presence.bonus'),
               ],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.barbarian.intimidating_presence.description',
               ),
             },
@@ -239,7 +241,7 @@ const classes = [
           features: [
             {
               name: i18n.global.t('character_creation.classes.barbarian.relentless_rage.name'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.barbarian.relentless_rage.description',
               ),
             },
@@ -353,7 +355,7 @@ const classes = [
                 i18n.global.t('character_creation.classes.barbarian.primal_champion.bonus_1'),
                 i18n.global.t('character_creation.classes.barbarian.primal_champion.bonus_2'),
               ],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.barbarian.primal_champion.description',
               ),
             },
@@ -395,7 +397,7 @@ const classes = [
     id: 'bard',
     name: i18n.global.t('classes.bard'),
     icon: 'BardIcon',
-    description: i18n.global.t('character_creation.classes.bard.description'),
+    description: i18n.global.tm('character_creation.classes.bard.description'),
     classFeatures: {
       hitDice: {
         description: `1d8 ${i18n.global.t('general_labels.per_level')}`,
@@ -552,10 +554,10 @@ const classes = [
           features: [
             {
               name: i18n.global.t('character_creation.classes.bard.spellcasting.name'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.bard.spellcasting.description',
               ),
-              descriptionList: i18n.global.t(
+              descriptionList: i18n.global.tm(
                 'character_creation.classes.bard.spellcasting.description_list',
               ),
             },
@@ -566,7 +568,7 @@ const classes = [
               bonuses: [
                 i18n.global.t('character_creation.classes.bard.bardic_inspiration.bonus_1'),
               ],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.bard.bardic_inspiration.description',
               ),
             },
@@ -580,14 +582,14 @@ const classes = [
           features: [
             {
               name: i18n.global.t('character_creation.classes.bard.jack_of_all_trades.name'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.bard.jack_of_all_trades.description',
               ),
             },
             {
               name: i18n.global.t('character_creation.classes.bard.song_of_rest.name_1'),
               bonuses: [i18n.global.t('character_creation.classes.bard.song_of_rest.bonus_1')],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.bard.song_of_rest.description',
               ),
             },
@@ -609,7 +611,7 @@ const classes = [
           features: [
             {
               name: i18n.global.t('character_creation.classes.bard.college_of_lore.name'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.bard.college_of_lore.description',
               ),
             },
@@ -617,7 +619,7 @@ const classes = [
               name: i18n.global.t('character_creation.classes.bard.cutting_words.name'),
               range: i18n.global.t('general_labels.square', 12),
               bonuses: [i18n.global.t('character_creation.classes.bard.cutting_words.bonus')],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.bard.cutting_words.description',
               ),
             },
@@ -682,7 +684,7 @@ const classes = [
             },
             {
               name: i18n.global.t('character_creation.classes.bard.font_of_inspiration.name'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.bard.font_of_inspiration.description',
               ),
             },
@@ -708,7 +710,7 @@ const classes = [
               range: i18n.global.t('general_labels.square', 6),
               duration: i18n.global.t('durations.end_of_next_turn'),
               advantages: [i18n.global.t('effects.charmed'), i18n.global.t('effects.frightened')],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.bard.countercharm.description',
               ),
             },
@@ -896,7 +898,7 @@ const classes = [
             },
             {
               name: i18n.global.t('character_creation.classes.bard.peerless_skill.name'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.bard.peerless_skill.description',
               ),
             },
@@ -1140,7 +1142,7 @@ const classes = [
     id: 'cleric',
     name: i18n.global.t('classes.cleric'),
     icon: 'ClericIcon',
-    description: i18n.global.t('character_creation.classes.cleric.description'),
+    description: i18n.global.tm('character_creation.classes.cleric.description'),
     classFeatures: {
       hitDice: {
         description: `1d8 ${i18n.global.t('general_labels.per_level')}`,
@@ -1271,17 +1273,17 @@ const classes = [
           features: [
             {
               name: i18n.global.t('character_creation.classes.cleric.spellcasting.name'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.cleric.spellcasting.description',
               ),
-              descriptionList: i18n.global.t(
+              descriptionList: i18n.global.tm(
                 'character_creation.classes.cleric.spellcasting.description_list',
               ),
             },
             {
               name: i18n.global.t('character_creation.classes.cleric.disciple_of_life.name'),
               bonuses: [i18n.global.t('character_creation.classes.cleric.disciple_of_life.bonus')],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.cleric.disciple_of_life.description',
               ),
             },
@@ -1299,14 +1301,14 @@ const classes = [
             {
               name: i18n.global.t('character_creation.classes.cleric.channel_divinity.name_1'),
               uses: i18n.global.t('character_creation.classes.cleric.channel_divinity.uses_1'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.cleric.channel_divinity.description',
               ),
             },
             {
               name: i18n.global.t('character_creation.classes.cleric.turn_undead.name'),
               range: i18n.global.t('general_labels.square', 6),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.cleric.turn_undead.description',
               ),
             },
@@ -1314,7 +1316,7 @@ const classes = [
               name: i18n.global.t('character_creation.classes.cleric.preserve_life.name'),
               range: i18n.global.t('general_labels.square', 6),
               bonuses: [i18n.global.t('character_creation.classes.cleric.preserve_life.bonus')],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.cleric.preserve_life.description',
               ),
             },
@@ -1361,7 +1363,7 @@ const classes = [
               name: i18n.global.t('character_creation.classes.cleric.destroy_undead.name_1'),
               range: i18n.global.t('general_labels.square', 6),
               bonuses: [i18n.global.t('character_creation.classes.cleric.destroy_undead.bonus_1')],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.cleric.destroy_undead.description',
               ),
             },
@@ -1385,7 +1387,7 @@ const classes = [
             {
               name: i18n.global.t('character_creation.classes.cleric.blessed_healer.name'),
               bonus: i18n.global.t('character_creation.classes.cleric.blessed_healer.bonus'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.cleric.blessed_healer.description',
               ),
             },
@@ -1424,7 +1426,7 @@ const classes = [
             {
               name: i18n.global.t('character_creation.classes.cleric.divine_strike.name'),
               bonuses: [i18n.global.t('character_creation.classes.cleric.divine_strike.bonus')],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.cleric.divine_strike.description',
               ),
             },
@@ -1458,7 +1460,7 @@ const classes = [
               bonuses: [
                 i18n.global.t('character_creation.classes.cleric.divine_intervention.bonus_1'),
               ],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.cleric.divine_intervention.description',
               ),
             },
@@ -1590,7 +1592,7 @@ const classes = [
             {
               name: i18n.global.t('character_creation.classes.cleric.supreme_healing.name'),
               bonuses: [i18n.global.t('character_creation.classes.cleric.supreme_healing.bonus')],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.cleric.supreme_healing.description',
               ),
             },
@@ -1716,7 +1718,7 @@ const classes = [
     id: 'druid',
     name: i18n.global.t('classes.druid'),
     icon: 'DruidIcon',
-    description: i18n.global.t('character_creation.classes.druid.description'),
+    description: i18n.global.tm('character_creation.classes.druid.description'),
     classFeatures: {
       hitDice: {
         description: `1d8 ${i18n.global.t('general_labels.per_level')}`,
@@ -1753,7 +1755,7 @@ const classes = [
         i18n.global.t('armors.leather'),
         i18n.global.t('character_creation.classes.druid.druidic_focus'),
       ],
-      languages: [i18n.global.t('languages.druidic')],
+      languages: ['druidic'],
       spellcastingAbility: i18n.global.t('stats.wisdom'),
       spellSaveDC: i18n.global.t('character_creation.classes.cleric.spell_save_dc'),
       spellAttackModifier: i18n.global.t('character_creation.classes.cleric.spell_attack_modifier'),
@@ -1872,14 +1874,14 @@ const classes = [
           features: [
             {
               name: i18n.global.t('character_creation.classes.druid.druidic.name'),
-              description: i18n.global.t('character_creation.classes.druid.druidic.description'),
+              description: i18n.global.tm('character_creation.classes.druid.druidic.description'),
             },
             {
               name: i18n.global.t('character_creation.classes.druid.spellcasting.name'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.druid.spellcasting.description',
               ),
-              descriptionList: i18n.global.t(
+              descriptionList: i18n.global.tm(
                 'character_creation.classes.druid.spellcasting.description_list',
               ),
             },
@@ -1895,15 +1897,17 @@ const classes = [
               name: i18n.global.t('character_creation.classes.druid.wild_shape.name_1'),
               bonuses: [i18n.global.t('character_creation.classes.druid.wild_shape.bonus_1')],
               uses: i18n.global.t('character_creation.classes.druid.wild_shape.uses'),
-              description: i18n.global.t('character_creation.classes.druid.wild_shape.description'),
-              descriptionList: i18n.global.t(
+              description: i18n.global.tm(
+                'character_creation.classes.druid.wild_shape.description',
+              ),
+              descriptionList: i18n.global.tm(
                 'character_creation.classes.druid.wild_shape.description_list',
               ),
             },
             {
               name: i18n.global.t('character_creation.classes.druid.natural_recovery.name'),
               bonuses: [i18n.global.t('character_creation.classes.druid.natural_recovery.bonus')],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.druid.natural_recovery.description',
               ),
             },
@@ -1993,7 +1997,7 @@ const classes = [
                 i18n.global.t('character_creation.classes.druid.lands_stride.bonus_1'),
                 i18n.global.t('character_creation.classes.druid.lands_stride.bonus_2'),
               ],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.druid.lands_stride.description',
               ),
             },
@@ -2141,7 +2145,7 @@ const classes = [
             {
               name: i18n.global.t('character_creation.classes.druid.natures_sanctuary.name'),
               bonuses: [i18n.global.t('character_creation.classes.druid.natures_sanctuary.bonus')],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.druid.natures_sanctuary.description',
               ),
             },
@@ -2210,14 +2214,14 @@ const classes = [
             {
               name: i18n.global.t('character_creation.classes.druid.timeless_body.name'),
               bonuses: [i18n.global.t('character_creation.classes.druid.timeless_body.bonus')],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.druid.timeless_body.description',
               ),
             },
             {
               name: i18n.global.t('character_creation.classes.druid.beast_spells.name'),
               bonuses: [i18n.global.t('character_creation.classes.druid.beast_spells.bonus')],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.druid.beast_spells.description',
               ),
             },
@@ -2263,7 +2267,7 @@ const classes = [
                 i18n.global.t('character_creation.classes.druid.archdruid.bonus_1'),
                 i18n.global.t('character_creation.classes.druid.archdruid.bonus_2'),
               ],
-              description: i18n.global.t('character_creation.classes.druid.archdruid.description'),
+              description: i18n.global.tm('character_creation.classes.druid.archdruid.description'),
             },
           ],
         },
@@ -2314,7 +2318,7 @@ const classes = [
     id: 'fighter',
     name: i18n.global.t('classes.fighter'),
     icon: 'FighterIcon',
-    description: i18n.global.t('character_creation.classes.fighter.description'),
+    description: i18n.global.tm('character_creation.classes.fighter.description'),
     classFeatures: {
       hitDice: {
         description: `1d10 ${i18n.global.t('general_labels.per_level')}`,
@@ -2343,7 +2347,7 @@ const classes = [
               name: i18n.global.t('character_creation.classes.fighter.second_wind.name'),
               activationTime: `1 ${i18n.global.t('general_labels.bonus_action')}`,
               bonuses: [i18n.global.t('character_creation.classes.fighter.second_wind.bonus')],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.fighter.second_wind.description',
               ),
             },
@@ -2356,7 +2360,7 @@ const classes = [
               name: i18n.global.t('character_creation.classes.fighter.action_surge.name_1'),
               activationTime: `1 ${i18n.global.t('general_labels.bonus_action')}`,
               bonuses: [i18n.global.t('character_creation.classes.fighter.action_surge.bonus_1')],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.fighter.action_surge.description',
               ),
             },
@@ -2405,7 +2409,7 @@ const classes = [
           features: [
             {
               name: i18n.global.t('character_creation.classes.fighter.remarkable_athlete.name'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.fighter.remarkable_athlete.description',
               ),
             },
@@ -2426,7 +2430,7 @@ const classes = [
             {
               name: i18n.global.t('character_creation.classes.fighter.indomitable.name_1'),
               bonuses: [i18n.global.t('character_creation.classes.fighter.indomitable.bonus_1')],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.fighter.indomitable.description',
               ),
             },
@@ -2521,7 +2525,9 @@ const classes = [
             {
               name: i18n.global.t('character_creation.classes.fighter.survivor.name'),
               bonuses: [i18n.global.t('character_creation.classes.fighter.survivor.bonus')],
-              description: i18n.global.t('character_creation.classes.fighter.survivor.description'),
+              description: i18n.global.tm(
+                'character_creation.classes.fighter.survivor.description',
+              ),
             },
           ],
         },
@@ -2614,7 +2620,7 @@ const classes = [
     id: 'monk',
     name: i18n.global.t('classes.monk'),
     icon: 'MonkIcon',
-    description: i18n.global.t('character_creation.classes.monk.description'),
+    description: i18n.global.tm('character_creation.classes.monk.description'),
     classFeatures: {
       hitDice: {
         description: `1d8 ${i18n.global.t('general_labels.per_level')}`,
@@ -2645,13 +2651,13 @@ const classes = [
                 i18n.global.t('character_creation.classes.monk.martial_arts.bonus_2_1'),
                 i18n.global.t('character_creation.classes.monk.martial_arts.bonus_3'),
               ],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.monk.martial_arts.description',
               ),
-              descriptionList: i18n.global.t(
+              descriptionList: i18n.global.tm(
                 'character_creation.classes.monk.martial_arts.description_list',
               ),
-              descriptionAfter: i18n.global.t(
+              descriptionAfter: i18n.global.tm(
                 'character_creation.classes.monk.martial_arts.description_after',
               ),
             },
@@ -2664,8 +2670,10 @@ const classes = [
             {
               name: i18n.global.t('character_creation.classes.monk.ki.name'),
               bonuses: [i18n.global.t('character_creation.classes.monk.ki.bonus')],
-              description: i18n.global.t('character_creation.classes.monk.ki.description'),
-              descriptionList: i18n.global.t('character_creation.classes.monk.ki.description_list'),
+              description: i18n.global.tm('character_creation.classes.monk.ki.description'),
+              descriptionList: i18n.global.tm(
+                'character_creation.classes.monk.ki.description_list',
+              ),
             },
             {
               name: i18n.global.t('character_creation.classes.monk.flurry_of_blows.name'),
@@ -2693,7 +2701,7 @@ const classes = [
               bonuses: [
                 i18n.global.t('character_creation.classes.monk.unarmored_movement.bonus_1'),
               ],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.monk.unarmored_movement.description',
               ),
             },
@@ -2705,10 +2713,10 @@ const classes = [
           features: [
             {
               name: i18n.global.t('character_creation.classes.monk.open_hand_technique.name'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.monk.open_hand_technique.description',
               ),
-              descriptionList: i18n.global.t(
+              descriptionList: i18n.global.tm(
                 'character_creation.classes.monk.open_hand_technique.description_list',
               ),
             },
@@ -2716,7 +2724,7 @@ const classes = [
               name: i18n.global.t('character_creation.classes.monk.deflect_missiles.name'),
               activationTime: `1 ${i18n.global.t('general_labels.reaction')}`,
               bonuses: [i18n.global.t('character_creation.classes.monk.deflect_missiles.bonus')],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.monk.deflect_missiles.description',
               ),
             },
@@ -2754,7 +2762,7 @@ const classes = [
               kiPointsNeeded: 1,
               duration: i18n.global.t('durations.turn', 1),
               bonuses: [i18n.global.t('character_creation.classes.monk.stunning_strike.bonus')],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.monk.stunning_strike.description',
               ),
             },
@@ -2788,7 +2796,7 @@ const classes = [
           features: [
             {
               name: i18n.global.t('character_creation.classes.monk.evasion.name'),
-              description: i18n.global.t('character_creation.classes.monk.evasion.description'),
+              description: i18n.global.tm('character_creation.classes.monk.evasion.description'),
             },
             {
               name: i18n.global.t('character_creation.classes.monk.stillness_of_mind.name'),
@@ -2849,13 +2857,15 @@ const classes = [
             {
               name: i18n.global.t('character_creation.classes.monk.tranquility.name'),
               duration: {
-                description: i18n.global.t('character_creation.classes.monk.tranquility.duration'),
+                description: i18n.global.tm('character_creation.classes.monk.tranquility.duration'),
               },
-              description: i18n.global.t('character_creation.classes.monk.tranquility.description'),
-              descriptionList: i18n.global.t(
+              description: i18n.global.tm(
+                'character_creation.classes.monk.tranquility.description',
+              ),
+              descriptionList: i18n.global.tm(
                 'character_creation.classes.monk.tranquility.description_list',
               ),
-              descriptionAfter: i18n.global.t(
+              descriptionAfter: i18n.global.tm(
                 'character_creation.classes.monk.tranquility.description_after',
               ),
             },
@@ -2940,9 +2950,11 @@ const classes = [
               name: i18n.global.t('character_creation.classes.monk.quivering_palm.name'),
               kiPointsNeeded: 3,
               damage: {
-                description: i18n.global.t('character_creation.classes.monk.quivering_palm.damage'),
+                description: i18n.global.tm(
+                  'character_creation.classes.monk.quivering_palm.damage',
+                ),
               },
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.monk.quivering_palm.description',
               ),
             },
@@ -2961,12 +2973,12 @@ const classes = [
             {
               name: i18n.global.t('character_creation.classes.monk.empty_body.name'),
               kiPointsNeeded: {
-                description: i18n.global.t(
+                description: i18n.global.tm(
                   'character_creation.classes.monk.empty_body.ki_points_needed',
                 ),
               },
-              description: i18n.global.t('character_creation.classes.monk.empty_body.description'),
-              descriptionList: i18n.global.t(
+              description: i18n.global.tm('character_creation.classes.monk.empty_body.description'),
+              descriptionList: i18n.global.tm(
                 'character_creation.classes.monk.empty_body.description_list',
               ),
             },
@@ -3033,7 +3045,7 @@ const classes = [
     id: 'paladin',
     name: i18n.global.t('classes.paladin'),
     icon: 'PaladinIcon',
-    description: i18n.global.t('character_creation.classes.paladin.description'),
+    description: i18n.global.tm('character_creation.classes.paladin.description'),
     classFeatures: {
       hitDice: {
         description: `1d10 ${i18n.global.t('general_labels.per_level')}`,
@@ -3106,25 +3118,25 @@ const classes = [
             {
               name: i18n.global.t('character_creation.classes.paladin.divine_sense.name'),
               uses: {
-                description: i18n.global.t('character_creation.classes.paladin.divine_sense.uses'),
+                description: i18n.global.tm('character_creation.classes.paladin.divine_sense.uses'),
               },
               activationTime: `1 ${i18n.global.t('general_labels.action')}`,
               range: i18n.global.t('general_labels.square', 12),
               duration: {
-                description: i18n.global.t('general_labels.end_of_your_next_turn'),
+                description: i18n.global.tm('general_labels.end_of_your_next_turn'),
               },
               bonuses: [
                 i18n.global.t('character_creation.classes.paladin.divine_sense.bonus_1'),
                 i18n.global.t('character_creation.classes.paladin.divine_sense.bonus_2'),
               ],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.paladin.divine_sense.description',
               ),
             },
             {
               name: i18n.global.t('character_creation.classes.paladin.lay_on_hands.name'),
               uses: {
-                description: i18n.global.t('character_creation.classes.paladin.lay_on_hands.uses'),
+                description: i18n.global.tm('character_creation.classes.paladin.lay_on_hands.uses'),
               },
               activationTime: `1 ${i18n.global.t('general_labels.action')}`,
               range: i18n.global.t('general_labels.touch'),
@@ -3132,7 +3144,7 @@ const classes = [
                 i18n.global.t('character_creation.classes.paladin.lay_on_hands.bonus_1'),
                 i18n.global.t('character_creation.classes.paladin.lay_on_hands.bonus_2'),
               ],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.paladin.lay_on_hands.description',
               ),
             },
@@ -3146,19 +3158,19 @@ const classes = [
           features: [
             {
               name: i18n.global.t('character_creation.classes.paladin.fighting_style.name'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.paladin.fighting_style.description',
               ),
-              descriptionList: i18n.global.t(
+              descriptionList: i18n.global.tm(
                 'character_creation.classes.paladin.fighting_style.description_list',
               ),
             },
             {
               name: i18n.global.t('character_creation.classes.paladin.spellcasting.name'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.paladin.spellcasting.description',
               ),
-              descriptionList: i18n.global.t(
+              descriptionList: i18n.global.tm(
                 'character_creation.classes.paladin.spellcasting.description_list',
               ),
             },
@@ -3166,7 +3178,7 @@ const classes = [
               name: i18n.global.t('character_creation.classes.paladin.divine_smite.name'),
               range: i18n.global.t('general_labels.touch'),
               damage: `+2d8 ${i18n.global.t('damage_types.radiant')}`,
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.paladin.divine_smite.description',
               ),
             },
@@ -3180,16 +3192,16 @@ const classes = [
           features: [
             {
               name: i18n.global.t('character_creation.classes.paladin.tenets_of_devotion.name'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.paladin.tenets_of_devotion.description',
               ),
-              descriptionList: i18n.global.t(
+              descriptionList: i18n.global.tm(
                 'character_creation.classes.paladin.tenets_of_devotion.description_list',
               ),
             },
             {
               name: i18n.global.t('character_creation.classes.paladin.breaking_your_oath.name'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.paladin.breaking_your_oath.description',
               ),
             },
@@ -3204,7 +3216,7 @@ const classes = [
                 )})`,
               },
               bonuses: [i18n.global.t('character_creation.classes.paladin.sacred_weapon.bonus')],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.paladin.sacred_weapon.description',
               ),
             },
@@ -3219,7 +3231,7 @@ const classes = [
                   10,
                 )})`,
               },
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.paladin.turn_the_unholy.description',
               ),
             },
@@ -3269,7 +3281,7 @@ const classes = [
               bonuses: [
                 i18n.global.t('character_creation.classes.paladin.aura_of_protection.bonus'),
               ],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.paladin.aura_of_protection.description',
               ),
             },
@@ -3288,7 +3300,7 @@ const classes = [
               immunities: [
                 i18n.global.t('character_creation.classes.paladin.aura_of_devotion.immunity'),
               ],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.paladin.aura_of_devotion.description',
               ),
             },
@@ -3332,7 +3344,7 @@ const classes = [
               immunities: [
                 i18n.global.t('character_creation.classes.paladin.aura_of_courage.immunity'),
               ],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.paladin.aura_of_courage.description',
               ),
             },
@@ -3352,7 +3364,7 @@ const classes = [
               bonuses: [
                 i18n.global.t('character_creation.classes.paladin.improved_divine_smite.bonus'),
               ],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.paladin.improved_divine_smite.description',
               ),
             },
@@ -3396,7 +3408,7 @@ const classes = [
             {
               name: i18n.global.t('character_creation.classes.paladin.cleansing_touch.name'),
               uses: {
-                description: i18n.global.t(
+                description: i18n.global.tm(
                   'character_creation.classes.paladin.cleansing_touch.uses',
                 ),
               },
@@ -3404,7 +3416,7 @@ const classes = [
                 'general_labels.or',
               )} ${i18n.global.t('general_labels.touch')}`,
               bonuses: [i18n.global.t('character_creation.classes.paladin.cleansing_touch.bonus')],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.paladin.cleansing_touch.description',
               ),
             },
@@ -3422,10 +3434,10 @@ const classes = [
             {
               name: i18n.global.t('character_creation.classes.paladin.purity_of_spirit.name'),
               bonuses: [i18n.global.t('character_creation.classes.paladin.purity_of_spirit.bonus')],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.paladin.purity_of_spirit.description',
               ),
-              descriptionList: i18n.global.t(
+              descriptionList: i18n.global.tm(
                 'character_creation.classes.paladin.purity_of_spirit.description_list',
               ),
             },
@@ -3532,7 +3544,7 @@ const classes = [
               advantages: [
                 i18n.global.t('character_creation.classes.paladin.holy_nimbus.advantage'),
               ],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.paladin.holy_nimbus.description',
               ),
             },
@@ -3579,7 +3591,7 @@ const classes = [
     id: 'ranger',
     name: i18n.global.t('classes.ranger'),
     icon: 'RangerIcon',
-    description: i18n.global.t('character_creation.classes.ranger.description'),
+    description: i18n.global.tm('character_creation.classes.ranger.description'),
     classFeatures: {
       hitDice: {
         description: `1d10 ${i18n.global.t('general_labels.per_level')}`,
@@ -3662,7 +3674,7 @@ const classes = [
                 i18n.global.t('character_creation.classes.ranger.favored_enemy.advantage_1'),
                 i18n.global.t('character_creation.classes.ranger.favored_enemy.advantage_2'),
               ],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.ranger.favored_enemy.description',
               ),
             },
@@ -3672,13 +3684,13 @@ const classes = [
               advantages: [
                 i18n.global.t('character_creation.classes.ranger.favored_terrain.advantage'),
               ],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.ranger.favored_terrain.description',
               ),
-              descriptionList: i18n.global.t(
+              descriptionList: i18n.global.tm(
                 'character_creation.classes.ranger.favored_terrain.description_list',
               ),
-              descriptionAfter: i18n.global.t(
+              descriptionAfter: i18n.global.tm(
                 'character_creation.classes.ranger.favored_terrain.description_after',
               ),
             },
@@ -3692,19 +3704,19 @@ const classes = [
           features: [
             {
               name: i18n.global.t('character_creation.classes.ranger.fighting_style.name'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.ranger.fighting_style.description',
               ),
-              descriptionList: i18n.global.t(
+              descriptionList: i18n.global.tm(
                 'character_creation.classes.ranger.fighting_style.description_list',
               ),
             },
             {
               name: i18n.global.t('character_creation.classes.ranger.spellcasting.name'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.ranger.spellcasting.description',
               ),
-              descriptionList: i18n.global.t(
+              descriptionList: i18n.global.tm(
                 'character_creation.classes.ranger.spellcasting.description_list',
               ),
             },
@@ -3725,10 +3737,10 @@ const classes = [
           features: [
             {
               name: i18n.global.t('character_creation.classes.ranger.hunters_prey.name'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.ranger.hunters_prey.description',
               ),
-              descriptionList: i18n.global.t(
+              descriptionList: i18n.global.tm(
                 'character_creation.classes.ranger.hunters_prey.description_list',
               ),
             },
@@ -3736,16 +3748,16 @@ const classes = [
               name: i18n.global.t('character_creation.classes.ranger.primeval_awareness.name'),
               uses: i18n.global.t('general_labels.spell_slot', 1),
               range: {
-                description: i18n.global.t(
+                description: i18n.global.tm(
                   'character_creation.classes.ranger.primeval_awareness.range',
                 ),
               },
               duration: {
-                description: i18n.global.t(
+                description: i18n.global.tm(
                   'character_creation.classes.ranger.primeval_awareness.duration',
                 ),
               },
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.ranger.primeval_awareness.description',
               ),
             },
@@ -3816,10 +3828,10 @@ const classes = [
           features: [
             {
               name: i18n.global.t('character_creation.classes.ranger.defensive_tactics.name'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.ranger.defensive_tactics.description',
               ),
-              descriptionList: i18n.global.t(
+              descriptionList: i18n.global.tm(
                 'character_creation.classes.ranger.defensive_tactics.description_list',
               ),
             },
@@ -3845,7 +3857,7 @@ const classes = [
             },
             {
               name: i18n.global.t('character_creation.classes.ranger.lands_stride.name'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.ranger.lands_stride.description',
               ),
             },
@@ -3884,7 +3896,7 @@ const classes = [
               bonuses: [
                 i18n.global.t('character_creation.classes.ranger.hide_in_plain_sight.bonus'),
               ],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.ranger.hide_in_plain_sight.description',
               ),
             },
@@ -3900,10 +3912,10 @@ const classes = [
           features: [
             {
               name: i18n.global.t('character_creation.classes.ranger.multiattack.name'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.ranger.multiattack.description',
               ),
-              descriptionList: i18n.global.t(
+              descriptionList: i18n.global.tm(
                 'character_creation.classes.ranger.multiattack.description_list',
               ),
             },
@@ -3981,10 +3993,10 @@ const classes = [
               name: i18n.global.t(
                 'character_creation.classes.ranger.superior_hunters_defense.name',
               ),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.ranger.superior_hunters_defense.description',
               ),
-              descriptionList: i18n.global.t(
+              descriptionList: i18n.global.tm(
                 'character_creation.classes.ranger.superior_hunters_defense.description_list',
               ),
             },
@@ -4085,7 +4097,7 @@ const classes = [
             {
               name: i18n.global.t('character_creation.classes.ranger.foe_slayer.name'),
               bonuses: [i18n.global.t('character_creation.classes.ranger.foe_slayer.bonus')],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.ranger.foe_slayer.description',
               ),
             },
@@ -4159,7 +4171,7 @@ const classes = [
     id: 'rogue',
     name: i18n.global.t('classes.rogue'),
     icon: 'RogueIcon',
-    description: i18n.global.t('character_creation.classes.rogue.description'),
+    description: i18n.global.tm('character_creation.classes.rogue.description'),
     classFeatures: {
       hitDice: {
         description: `1d8 ${i18n.global.t('general_labels.per_level')}`,
@@ -4187,14 +4199,14 @@ const classes = [
         i18n.global.t('character_creation.classes.rogue.daggers'),
         i18n.global.t('tool_kits.thieves_tools'),
       ],
-      languages: [i18n.global.t('languages.thieves_cant')],
+      languages: ['thieves_cant'],
       levels: {
         level1: {
           proficiencyBonus: 2,
           features: [
             {
               name: i18n.global.t('character_creation.classes.rogue.expertise.name_1'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.rogue.expertise.description_1',
               ),
             },
@@ -4202,13 +4214,13 @@ const classes = [
               name: i18n.global.t('character_creation.classes.rogue.sneak_attack.name_1'),
               activationTime: i18n.global.t('durations.turn', 1),
               damage: i18n.global.t('character_creation.classes.rogue.sneak_attack.damage_1'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.rogue.sneak_attack.description',
               ),
             },
             {
               name: i18n.global.t('character_creation.classes.rogue.thieves_cant.name'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.rogue.thieves_cant.description',
               ),
             },
@@ -4239,7 +4251,9 @@ const classes = [
             {
               name: i18n.global.t('character_creation.classes.rogue.fast_hands.name'),
               activationTime: `1 ${i18n.global.t('general_labels.bonus_action')}`,
-              description: i18n.global.t('character_creation.classes.rogue.fast_hands.description'),
+              description: i18n.global.tm(
+                'character_creation.classes.rogue.fast_hands.description',
+              ),
             },
           ],
         },
@@ -4272,7 +4286,7 @@ const classes = [
           features: [
             {
               name: i18n.global.t('character_creation.classes.rogue.expertise.name_2'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.rogue.expertise.description_2',
               ),
             },
@@ -4288,7 +4302,7 @@ const classes = [
             },
             {
               name: i18n.global.t('character_creation.classes.rogue.evasion.name'),
-              description: i18n.global.t('character_creation.classes.rogue.evasion.description'),
+              description: i18n.global.tm('character_creation.classes.rogue.evasion.description'),
             },
           ],
         },
@@ -4337,7 +4351,7 @@ const classes = [
             {
               name: i18n.global.t('character_creation.classes.rogue.reliable_talent.name'),
               bonuses: [i18n.global.t('character_creation.classes.rogue.reliable_talent.bonus')],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.rogue.reliable_talent.description',
               ),
             },
@@ -4408,7 +4422,7 @@ const classes = [
             },
             {
               name: i18n.global.t('character_creation.classes.rogue.thiefs_reflexes.name'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.rogue.thiefs_reflexes.description',
               ),
             },
@@ -4521,7 +4535,7 @@ const classes = [
     id: 'sorcerer',
     name: i18n.global.t('classes.sorcerer'),
     icon: 'SorcererIcon',
-    description: i18n.global.t('character_creation.classes.sorcerer.description'),
+    description: i18n.global.tm('character_creation.classes.sorcerer.description'),
     classFeatures: {
       hitDice: {
         description: `1d6 ${i18n.global.t('general_labels.per_level')}`,
@@ -4542,7 +4556,7 @@ const classes = [
         i18n.global.t('weapons.quarterstaff'),
         i18n.global.t('weapons.light_crossbow'),
       ],
-      languages: [i18n.global.t('languages.draconic')],
+      languages: ['draconic'],
       equipment: [i18n.global.t('weapons.daggers', 2)],
       spellcastingAbility: i18n.global.t('stats.charisma'),
       spellSaveDC: i18n.global.t('character_creation.classes.sorcerer.spell_save_dc'),
@@ -4692,10 +4706,10 @@ const classes = [
           features: [
             {
               name: i18n.global.t('character_creation.classes.sorcerer.spellcasting.name'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.sorcerer.spellcasting.description',
               ),
-              descriptionList: i18n.global.t(
+              descriptionList: i18n.global.tm(
                 'character_creation.classes.sorcerer.spellcasting.description_list',
               ),
             },
@@ -4704,21 +4718,21 @@ const classes = [
               advantages: [
                 i18n.global.t('character_creation.classes.sorcerer.dragon_ancestor.advantage'),
               ],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.sorcerer.dragon_ancestor.description',
               ),
             },
             {
               name: i18n.global.t('character_creation.classes.sorcerer.draconic_resilience.name'),
               armorClass: {
-                description: i18n.global.t(
+                description: i18n.global.tm(
                   'character_creation.classes.sorcerer.draconic_resilience.armor_class',
                 ),
               },
               bonuses: [
                 i18n.global.t('character_creation.classes.sorcerer.draconic_resilience.bonus'),
               ],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.sorcerer.draconic_resilience.description',
               ),
             },
@@ -4733,10 +4747,10 @@ const classes = [
           features: [
             {
               name: i18n.global.t('character_creation.classes.sorcerer.font_of_magic.name'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.sorcerer.font_of_magic.description',
               ),
-              descriptionList: i18n.global.t(
+              descriptionList: i18n.global.tm(
                 'character_creation.classes.sorcerer.font_of_magic.description_list',
               ),
             },
@@ -4759,13 +4773,13 @@ const classes = [
           features: [
             {
               name: i18n.global.t('character_creation.classes.sorcerer.metamagic.name_1'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.sorcerer.metamagic.description',
               ),
-              descriptionList: i18n.global.t(
+              descriptionList: i18n.global.tm(
                 'character_creation.classes.sorcerer.metamagic.description_list',
               ),
-              descriptionAfter: i18n.global.t(
+              descriptionAfter: i18n.global.tm(
                 'character_creation.classes.sorcerer.metamagic.description_after',
               ),
             },
@@ -4830,7 +4844,7 @@ const classes = [
           features: [
             {
               name: i18n.global.t('character_creation.classes.sorcerer.elemental_affinity.name'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.sorcerer.elemental_affinity.description',
               ),
             },
@@ -5003,7 +5017,7 @@ const classes = [
               name: i18n.global.t('character_creation.classes.sorcerer.dragon_wings.name'),
               activationTime: `1 ${i18n.global.t('general_labels.bonus_action')}`,
               bonuses: [i18n.global.t('character_creation.classes.sorcerer.dragon_wings.bonus')],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.sorcerer.dragon_wings.description',
               ),
             },
@@ -5118,7 +5132,7 @@ const classes = [
               sorceryPointsNeeded: 5,
               range: i18n.global.t('general_labels.square', 12),
               duration: i18n.global.t('durations.minute', 1),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.sorcerer.draconic_presence.description',
               ),
             },
@@ -5303,7 +5317,7 @@ const classes = [
     id: 'warlock',
     name: i18n.global.t('classes.warlock'),
     icon: 'WarlockIcon',
-    description: i18n.global.t('character_creation.classes.warlock.description'),
+    description: i18n.global.tm('character_creation.classes.warlock.description'),
     classFeatures: {
       hitDice: {
         description: `1d8 ${i18n.global.t('general_labels.per_level')}`,
@@ -5416,16 +5430,16 @@ const classes = [
           features: [
             {
               name: i18n.global.t('character_creation.classes.warlock.pact_magic.name'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.warlock.pact_magic.description',
               ),
-              descriptionList: i18n.global.t(
+              descriptionList: i18n.global.tm(
                 'character_creation.classes.warlock.pact_magic.description_list',
               ),
             },
             {
               name: i18n.global.t('character_creation.classes.warlock.dark_ones_blessing.name'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.warlock.dark_ones_blessing.description',
               ),
             },
@@ -5440,7 +5454,7 @@ const classes = [
           features: [
             {
               name: i18n.global.t('character_creation.classes.warlock.eldritch_invocations.name'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.warlock.eldritch_invocations.description',
               ),
             },
@@ -5462,10 +5476,10 @@ const classes = [
           features: [
             {
               name: i18n.global.t('character_creation.classes.warlock.pact_boon.name'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.warlock.pact_boon.description',
               ),
-              descriptionList: i18n.global.t(
+              descriptionList: i18n.global.tm(
                 'character_creation.classes.warlock.pact_boon.description_list',
               ),
             },
@@ -5528,7 +5542,7 @@ const classes = [
               bonuses: [
                 i18n.global.t('character_creation.classes.warlock.dark_ones_own_luck.bonus'),
               ],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.warlock.dark_ones_own_luck.description',
               ),
             },
@@ -5598,10 +5612,10 @@ const classes = [
           features: [
             {
               name: i18n.global.t('character_creation.classes.warlock.fiendish_resilience.name'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.warlock.fiendish_resilience.description',
               ),
-              descriptionList: i18n.global.t(
+              descriptionList: i18n.global.tm(
                 'character_creation.classes.warlock.fiendish_resilience.description_list',
               ),
             },
@@ -5623,7 +5637,7 @@ const classes = [
             {
               name: i18n.global.t('character_creation.classes.warlock.mystic_arcanum.name_1'),
               bonuses: [i18n.global.t('character_creation.classes.warlock.mystic_arcanum.bonus_1')],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.warlock.mystic_arcanum.description',
               ),
             },
@@ -5687,14 +5701,14 @@ const classes = [
             {
               name: i18n.global.t('character_creation.classes.warlock.hurl_through_hell.name'),
               damage: {
-                description: i18n.global.t(
+                description: i18n.global.tm(
                   'character_creation.classes.warlock.hurl_through_hell.damage',
                 ),
               },
               duration: {
-                description: i18n.global.t('general_labels.end_of_your_next_turn'),
+                description: i18n.global.tm('general_labels.end_of_your_next_turn'),
               },
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.warlock.hurl_through_hell.description',
               ),
             },
@@ -5799,7 +5813,7 @@ const classes = [
               name: i18n.global.t('character_creation.classes.warlock.eldritch_master.name'),
               activationTime: i18n.global.t('durations.minute', 1),
               bonuses: [i18n.global.t('character_creation.classes.warlock.eldritch_master.bonus')],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.warlock.eldritch_master.description',
               ),
             },
@@ -5868,7 +5882,7 @@ const classes = [
     id: 'wizard',
     name: i18n.global.t('classes.wizard'),
     icon: 'WizardIcon',
-    description: i18n.global.t('character_creation.classes.wizard.description'),
+    description: i18n.global.tm('character_creation.classes.wizard.description'),
     classFeatures: {
       hitDice: {
         description: `1d6 ${i18n.global.t('general_labels.per_level')}`,
@@ -6120,23 +6134,23 @@ const classes = [
           features: [
             {
               name: i18n.global.t('character_creation.classes.wizard.spellcasting.name'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.wizard.spellcasting.description',
               ),
-              descriptionList: i18n.global.t(
+              descriptionList: i18n.global.tm(
                 'character_creation.classes.wizard.spellcasting.description_list',
               ),
             },
             {
               name: i18n.global.t('character_creation.classes.wizard.your_spellbook.name'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.wizard.your_spellbook.description',
               ),
             },
             {
               name: i18n.global.t('character_creation.classes.wizard.arcane_recovery.name'),
               bonuses: [i18n.global.t('character_creation.classes.wizard.arcane_recovery.bonus')],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.wizard.arcane_recovery.description',
               ),
             },
@@ -6150,10 +6164,10 @@ const classes = [
           features: [
             {
               name: i18n.global.t('character_creation.classes.wizard.arcane_tradition.name'),
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.wizard.arcane_tradition.description',
               ),
-              descriptionList: i18n.global.t(
+              descriptionList: i18n.global.tm(
                 'character_creation.classes.wizard.arcane_tradition.description_list',
               ),
             },
@@ -6524,7 +6538,7 @@ const classes = [
             {
               name: i18n.global.t('character_creation.classes.wizard.spell_mastery.name'),
               bonuses: [i18n.global.t('character_creation.classes.wizard.spell_mastery.bonus')],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.wizard.spell_mastery.description',
               ),
             },
@@ -6601,7 +6615,7 @@ const classes = [
             {
               name: i18n.global.t('character_creation.classes.wizard.signature_spells.name'),
               bonuses: [i18n.global.t('character_creation.classes.wizard.signature_spells.bonus')],
-              description: i18n.global.t(
+              description: i18n.global.tm(
                 'character_creation.classes.wizard.signature_spells.description',
               ),
             },

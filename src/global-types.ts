@@ -35,12 +35,14 @@ export type Class =
       id?: string;
       name?: string;
       icon?: string;
-      description?: string;
+      description?: string[];
+      descriptionList?: string[];
+      descriptionAfter?: string[];
       classFeatures?: {
         hitDice?: { description: string };
         hitPointsAtFirstLevel?: { description: string };
         hitPointsAtHigherLevels?: { description: string };
-        savingThrows?: keyof Skills[];
+        savingThrows?: string[];
         languages?: string[];
         armor?: string[];
         weapons?: string[];

@@ -22,7 +22,7 @@ const getLanguageData = () => {
   <v-card
     v-if="!componentProps.isButton"
     color="primary"
-    class="language-item pa-3 elevation-4 rounded-lg text-uppercase d-flex justify-center align-center flex-column"
+    class="language-item language-item-card pa-3 elevation-4 rounded-lg text-uppercase d-flex justify-center align-center flex-column"
     :height="size"
     :width="size"
   >
@@ -30,7 +30,7 @@ const getLanguageData = () => {
       {{ getLanguageData().name }}
     </p>
 
-    <p class="sub-label ma-0 text-center">
+    <p class="sub-label ma-0 text-center text-capitalize">
       ({{ getLanguageData().script }} {{ $t('languages.script') }} | {{ getLanguageData().type }})
     </p>
 
@@ -85,6 +85,10 @@ const getLanguageData = () => {
   color: var(--primary-text-color);
   font-weight: bold;
   white-space: normal;
+}
+.language-item-card {
+  letter-spacing: 1px;
+  line-height: 1.2;
 }
 
 .language-label {

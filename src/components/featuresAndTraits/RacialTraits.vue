@@ -2,117 +2,184 @@
 import { computed } from 'vue';
 
 import DescriptionDisplay from '@/components/general/DescriptionDisplay.vue';
+import GeneralTitleDisplay from '@/components/general/generalDisplays/GeneralTitleDisplay.vue';
 import GeneralTitleListbodyDisplay from '@/components/general/generalDisplays/GeneralTitleListbodyDisplay.vue';
 import GeneralTitleTextbodyDisplay from '@/components/general/generalDisplays/GeneralTitleTextbodyDisplay.vue';
+import LanguageDisplay from '@/components/general/LanguageDisplay.vue';
+import SpellDisplay from '@/components/general/SpellDisplay.vue';
 
-import type { Race } from '@/global-types';
+import type { Race, Skills } from '@/global-types';
+import type { Entries } from 'type-fest';
 
 export interface Props {
   racialData: Race;
 }
 const componentProps = withDefaults(defineProps<Props>(), {});
 
-const advantages = computed(() => {
+const emit = defineEmits(['spell-modal-open']);
+
+const advantages = computed((): string[] => {
   return componentProps.racialData?.racialTraits?.advantages || [];
 });
-const disadvantages = computed(() => {
+const disadvantages = computed((): string[] => {
   return componentProps.racialData?.racialTraits?.disadvantages || [];
 });
-const generalTraits = computed(() => {
-  return componentProps.racialData?.racialTraits?.general
-    ? Object.entries(componentProps.racialData.racialTraits.general)
-    : [];
+const generalTraits = computed((): { title: string; value: string; description?: boolean }[] => {
+  return componentProps.racialData?.racialTraits?.general || [];
 });
-const languages = computed(() => {
+const languages = computed((): string[] => {
   return componentProps.racialData?.racialTraits?.languages || [];
 });
-const proficiencies = computed(() => {
+const proficiencies = computed((): string[] => {
   return componentProps.racialData?.racialTraits?.proficiencies || [];
 });
-const resistances = computed(() => {
+const resistances = computed((): string[] => {
   return componentProps.racialData?.racialTraits?.resistances || [];
 });
-const spells = computed(() => {
+const spells = computed((): { id: string; name: string }[] => {
   return componentProps.racialData?.racialTraits?.spells || [];
 });
-const stats = computed(() => {
+const stats = computed((): Entries<Skills> => {
   return componentProps.racialData?.racialTraits?.stats
-    ? Object.entries(componentProps.racialData.racialTraits.stats)
+    ? (Object.entries(componentProps.racialData.racialTraits.stats) as Entries<Skills>)
     : [];
 });
+
+const waitAndThenEmitSpellModalIsOpen = (e: Event) => {
+  setTimeout(() => {
+    emit('spell-modal-open', e);
+  }, 10);
+};
 </script>
 
 <template>
-  <section v-if="componentProps.racialData?.racialTraits" class="racial-traits-area overflow-auto">
+  <!-- TODO: Break into sections like ClassFeatures.vue -->
+  <section
+    v-if="componentProps.racialData?.racialTraits"
+    class="pb-4 racial-traits-area overflow-auto"
+  >
     <DescriptionDisplay :description="(componentProps.racialData?.description as string)" />
 
-    <div id="racial-traits-display-area" class="pt-4 d-flex justify-center flex-wrap">
-      <GeneralTitleTextbodyDisplay
-        class="display-item"
-        :title="$t('general_labels.size', 1)"
-        :textbody="(componentProps.racialData.racialTraits.size as string)"
-      />
+    <div id="size-area" class="trait-section">
+      <h2>{{ $t('general_labels.size', 1) }}</h2>
 
-      <GeneralTitleTextbodyDisplay
-        v-for="(stat, index) in stats"
-        :key="`stats-${index}`"
-        class="display-item"
-        :title="$t(`stats.${stat[0]}`)"
-        :textbody="`${stat[1] > 0 ? '+' : ''}${stat[1]}`"
-        textbodyLarge
-      />
+      <section class="racial-traits-subarea">
+        <GeneralTitleDisplay
+          class="display-item"
+          :title="(componentProps.racialData.racialTraits.size as string)"
+        />
+      </section>
+    </div>
 
-      <GeneralTitleTextbodyDisplay
-        v-for="(item, index) in generalTraits"
-        :key="`general-items-${index}`"
-        class="display-item"
-        :title="item[1].title"
-        :textbody="item[1].value"
-        :textbodyAsDescription="item[1].description"
-      />
+    <div id="skill-area" class="trait-section">
+      <h2>{{ $t('general_labels.skill', 2) }}</h2>
 
-      <GeneralTitleListbodyDisplay
-        class="display-item"
-        :title="$t('general_labels.proficiency', 2)"
-        :list="proficiencies.length ? proficiencies : [$t('general_labels.na')]"
-      />
+      <section class="racial-traits-subarea">
+        <GeneralTitleTextbodyDisplay
+          v-for="(stat, index) in stats"
+          :key="`stats-${index}`"
+          class="display-item"
+          :title="$t(`stats.${stat[0]}`)"
+          :textbody="`${stat[1] && stat[1] > 0 ? '+' : ''}${stat[1]}`"
+          textbodyLarge
+        />
+      </section>
+    </div>
 
-      <GeneralTitleListbodyDisplay
-        class="display-item"
-        :title="$t('general_labels.advantages')"
-        :list="advantages.length ? advantages : [$t('general_labels.na')]"
-      />
+    <div id="characteristics-area" class="trait-section">
+      <h2>{{ $t('general_labels.characteristics') }}</h2>
 
-      <GeneralTitleListbodyDisplay
-        class="display-item"
-        :title="$t('general_labels.disadvantages')"
-        :list="disadvantages.length ? disadvantages : [$t('general_labels.na')]"
-      />
+      <section class="racial-traits-subarea">
+        <GeneralTitleTextbodyDisplay
+          v-for="(characteristic, index) in generalTraits"
+          :key="`general-items-${index}`"
+          class="display-item"
+          :title="characteristic.title"
+          :textbody="characteristic.value"
+          :textbodyAsDescription="characteristic?.description"
+        />
+      </section>
+    </div>
 
-      <GeneralTitleListbodyDisplay
-        class="display-item"
-        :title="$t('general_labels.resistance', 2)"
-        :list="resistances.length ? resistances : [$t('general_labels.na')]"
-      />
+    <div id="traits-area" class="trait-section">
+      <h2>{{ $t('general_labels.traits') }}</h2>
 
-      <GeneralTitleListbodyDisplay
-        class="display-item"
-        :title="$t('general_labels.language', 2)"
-        :list="languages"
-      />
+      <section class="racial-traits-subarea">
+        <GeneralTitleListbodyDisplay
+          class="display-item"
+          :title="$t('general_labels.proficiency', 2)"
+          :list="proficiencies.length ? proficiencies : [$t('general_labels.na')]"
+        />
 
-      <GeneralTitleListbodyDisplay
-        v-if="spells.length"
-        class="display-item"
-        :title="$t('general_labels.spells')"
-        :list="spells.map((spell) => spell.name)"
-      />
+        <GeneralTitleListbodyDisplay
+          class="display-item"
+          :title="$t('general_labels.advantages')"
+          :list="advantages.length ? advantages : [$t('general_labels.na')]"
+        />
+
+        <GeneralTitleListbodyDisplay
+          class="display-item"
+          :title="$t('general_labels.disadvantages')"
+          :list="disadvantages.length ? disadvantages : [$t('general_labels.na')]"
+        />
+
+        <GeneralTitleListbodyDisplay
+          class="display-item"
+          :title="$t('general_labels.resistance', 2)"
+          :list="resistances.length ? resistances : [$t('general_labels.na')]"
+        />
+      </section>
+    </div>
+
+    <div id="languages-area" class="trait-section">
+      <h2>{{ $t('general_labels.inherited_languages') }}</h2>
+
+      <section class="racial-traits-subarea">
+        <LanguageDisplay
+          v-for="(language, index) in languages"
+          :key="`language-${index}`"
+          class="display-item"
+          :languageID="language"
+        />
+      </section>
+    </div>
+
+    <div v-if="spells.length" id="spells-area" class="trait-section">
+      <h2>{{ $t('general_labels.inherited_spells') }}</h2>
+
+      <section class="racial-traits-subarea">
+        <SpellDisplay
+          v-for="(spell, index) in spells"
+          :key="`spell-${index}`"
+          class="display-item"
+          :learnedSpellIDs="spells.map((spell) => spell.id)"
+          :spell="spell"
+          disableLearnForgetButton
+          @spell-modal-open="waitAndThenEmitSpellModalIsOpen($event)"
+        />
+      </section>
     </div>
   </section>
 </template>
 
 <style lang="scss" scoped>
-.display-item {
-  margin: 8px;
+.trait-section {
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+
+  .racial-traits-subarea {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    .display-item {
+      margin: 8px;
+    }
+  }
 }
 </style>

@@ -90,11 +90,9 @@ const routeTo = (routeName: string) => {
           id="back-button"
           :title="$t('header.buttons.titles.close')"
           width="48px"
-          icon
+          :icon="mdiClose"
           @click="routeTo('CharacterBagView')"
-        >
-          <v-icon :icon="mdiClose" color="primary-text-color" />
-        </v-btn>
+        />
 
         <v-toolbar-title id="page-header" class="pl-4" color="global-dark">
           {{ currentPageTitle }}
