@@ -11,8 +11,8 @@ import DescriptionDisplay from '@/components/general/DescriptionDisplay.vue';
 import GeneralTitleDisplay from '@/components/general/generalDisplays/GeneralTitleDisplay.vue';
 import GeneralTitleTextbodyDisplay from '@/components/general/generalDisplays/GeneralTitleTextbodyDisplay.vue';
 import LanguageDisplay from '@/components/general/LanguageDisplay.vue';
-// import PackDisplay from '@/components/general/PackDisplay.vue';
-// import WeaponDisplay from '@/components/general/WeaponDisplay.vue';
+import PackDisplay from '@/components/general/PackDisplay.vue';
+import WeaponDisplay from '@/components/general/WeaponDisplay.vue';
 
 import type { Armor, Class, Weapon } from '@/global-types';
 
@@ -28,33 +28,84 @@ const characterCreation = useCharacterCreationStore();
 const armorProficiencies = computed((): string[] => {
   return componentProps.classData?.classFeatures?.armor || [];
 });
-const equipment = computed((): (Weapon | Armor | string | { pack: string })[] => {
-  const equipmentArray: (Weapon | Armor | string | { pack: string })[] = [];
+// const equipment = computed(() => {
+//   const equipmentArray = [];
 
-  componentProps.classData?.classFeatures?.equipment?.forEach((item: string | { pack: string }) => {
+//   componentProps.classData?.classFeatures?.equipment?.forEach((item: string | { pack: string }) => {
+//     let isArmor = false;
+//     let isWeapon = false;
+
+//     armorsJSON.forEach((armor) => {
+//       if (armor.name === item) {
+//         equipmentArray.push(armor);
+//         isArmor = true;
+//       }
+//     });
+
+//     if (!isArmor) {
+//       weaponsJSON.forEach((weapon) => {
+//         if (weapon.name === item) {
+//           equipmentArray.push(weapon);
+//           isWeapon = true;
+//         }
+//       });
+//     }
+
+//     if (!isArmor && !isWeapon) equipmentArray.push(item);
+//   });
+
+//   return equipmentArray;
+// });
+const equipmentArmors = computed((): Armor[] => {
+  const equipmentArmorsArray: Armor[] = [];
+
+  componentProps.classData?.classFeatures?.equipment?.forEach((item) => {
+    armorsJSON.forEach((armor) => {
+      if (armor.name === item) equipmentArmorsArray.push(armor as Armor);
+    });
+  });
+
+  return equipmentArmorsArray;
+});
+const equipmentPacks = computed((): { pack: string }[] => {
+  const equipmentPacksArray: { pack: string }[] = [];
+
+  componentProps.classData?.classFeatures?.equipment?.forEach((item) => {
+    if (typeof item === 'object' && Object.keys(item).includes('pack'))
+      equipmentPacksArray.push(item);
+  });
+
+  return equipmentPacksArray;
+});
+const equipmentStrings = computed((): string[] => {
+  const equipmentStringsArray: string[] = [];
+
+  componentProps.classData?.classFeatures?.equipment?.forEach((item) => {
     let isArmor = false;
     let isWeapon = false;
 
     armorsJSON.forEach((armor) => {
-      if (armor.name === item) {
-        equipmentArray.push(armor);
-        isArmor = true;
-      }
+      if (armor.name === item) isArmor = true;
+    });
+    weaponsJSON.forEach((weapon) => {
+      if (weapon.name === item) isWeapon = true;
     });
 
-    if (!isArmor) {
-      weaponsJSON.forEach((weapon) => {
-        if (weapon.name === item) {
-          equipmentArray.push(weapon);
-          isWeapon = true;
-        }
-      });
-    }
-
-    if (!isArmor && !isWeapon) equipmentArray.push(item);
+    if (typeof item === 'string' && !isArmor && !isWeapon) equipmentStringsArray.push(item);
   });
 
-  return equipmentArray;
+  return equipmentStringsArray;
+});
+const equipmentWeapons = computed((): Weapon[] => {
+  const equipmentWeaponsArray: Weapon[] = [];
+
+  componentProps.classData?.classFeatures?.equipment?.forEach((item) => {
+    weaponsJSON.forEach((weapon) => {
+      if (weapon.name === item) equipmentWeaponsArray.push(weapon as Weapon);
+    });
+  });
+
+  return equipmentWeaponsArray;
 });
 const languages = computed((): string[] => {
   return componentProps.classData?.classFeatures?.languages || [];
@@ -286,31 +337,85 @@ const isWeaponProficient = (weapon: Weapon): boolean => {
       </section>
     </div>
 
-    <div v-if="equipment.length > 0" id="equipment-area" class="feature-section">
+    <div
+      v-if="
+        equipmentPacks.length > 0 ||
+        equipmentWeapons.length > 0 ||
+        equipmentArmors.length > 0 ||
+        equipmentStrings.length > 0
+      "
+      id="equipment-area"
+      class="feature-section"
+    >
       <h2 class="card-subheader">
         {{ $t('character_creation.classes.subtitles.starting_equipment') }}
       </h2>
 
       <section class="class-features-subarea">
+        <div v-if="equipmentPacks.length > 0">
+          <div
+            v-for="(item, equipmentPackIndex) in equipmentPacks"
+            :key="`equipment-pack-${equipmentPackIndex}`"
+          >
+            <PackDisplay class="display-item" :packID="item.pack" />
+          </div>
+        </div>
+
+        <div v-if="equipmentWeapons.length > 0">
+          <div
+            v-for="(item, equipmentWeaponIndex) in equipmentWeapons"
+            :key="`equipment-weapon-${equipmentWeaponIndex}`"
+          >
+            <WeaponDisplay
+              class="display-item"
+              :weapon="item"
+              :proficient="isWeaponProficient(item)"
+            />
+          </div>
+        </div>
+
+        <!-- <div v-if="equipmentArmors.length > 0">
+          <div
+            v-for="(item, equipmentArmorIndex) in equipmentArmors"
+            :key="`equipment-armor-${equipmentArmorIndex}`"
+          >
+            <ArmorDisplay
+              class="display-item"
+              :armor="item"
+              :proficient="isArmorProficient(item)"
+            />
+          </div>
+        </div> -->
+
+        <div v-if="equipmentStrings.length > 0">
+          <div
+            v-for="(item, equipmentStringIndex) in equipmentStrings"
+            :key="`equipment-string-${equipmentStringIndex}`"
+          >
+            <GeneralTitleDisplay class="display-item" :title="item" />
+          </div>
+        </div>
+      </section>
+
+      <!-- <section class="class-features-subarea">
         <div
           v-for="(item, equipmentIndex) in equipment"
           :key="`weapon-proficiency-${equipmentIndex}`"
         >
-          {{ item }}
-          <!-- <PackDisplay v-if="item.pack" :pack="item.pack" /> -->
-          <!-- <ArmorDisplay
+          <PackDisplay v-if="item.pack" class="display-item" :packID="item.pack" />
+          <ArmorDisplay
             v-else-if="item.armorType"
             :armorData="item"
             :proficient="isArmorProficient(item)"
-          /> -->
-          <!-- <WeaponDisplay
+          />
+          <WeaponDisplay
             v-else-if="item.weaponType"
             :weaponData="item"
             :proficient="isWeaponProficient(item)"
-          /> -->
-          <!-- <GeneralDisplay v-else :label="item" small /> -->
+          />
+          <GeneralDisplay v-else :label="item" small />
         </div>
-      </section>
+      </section> -->
     </div>
   </section>
 </template>

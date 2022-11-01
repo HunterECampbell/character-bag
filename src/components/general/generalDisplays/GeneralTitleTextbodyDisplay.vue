@@ -20,8 +20,8 @@ const size = '200px';
 <template>
   <v-card
     v-if="!componentProps.isButton"
-    color="primary"
     class="pa-3 elevation-4 rounded-lg text-uppercase d-flex justify-center align-center flex-column"
+    color="primary"
     :height="size"
     :width="size"
   >
