@@ -6,7 +6,7 @@ import { useI18n } from 'vue-i18n';
 import armorsJSON from '@/dataJSON/armorsJSON';
 import weaponsJSON from '@/dataJSON/weaponsJSON';
 
-// import ArmorDisplay from '@/components/general/ArmorDisplay.vue';
+import ArmorDisplay from '@/components/general/ArmorDisplay.vue';
 import DescriptionDisplay from '@/components/general/DescriptionDisplay.vue';
 import GeneralTitleDisplay from '@/components/general/generalDisplays/GeneralTitleDisplay.vue';
 import GeneralTitleTextbodyDisplay from '@/components/general/generalDisplays/GeneralTitleTextbodyDisplay.vue';
@@ -28,34 +28,6 @@ const characterCreation = useCharacterCreationStore();
 const armorProficiencies = computed((): string[] => {
   return componentProps.classData?.classFeatures?.armor || [];
 });
-// const equipment = computed(() => {
-//   const equipmentArray = [];
-
-//   componentProps.classData?.classFeatures?.equipment?.forEach((item: string | { pack: string }) => {
-//     let isArmor = false;
-//     let isWeapon = false;
-
-//     armorsJSON.forEach((armor) => {
-//       if (armor.name === item) {
-//         equipmentArray.push(armor);
-//         isArmor = true;
-//       }
-//     });
-
-//     if (!isArmor) {
-//       weaponsJSON.forEach((weapon) => {
-//         if (weapon.name === item) {
-//           equipmentArray.push(weapon);
-//           isWeapon = true;
-//         }
-//       });
-//     }
-
-//     if (!isArmor && !isWeapon) equipmentArray.push(item);
-//   });
-
-//   return equipmentArray;
-// });
 const equipmentArmors = computed((): Armor[] => {
   const equipmentArmorsArray: Armor[] = [];
 
@@ -168,7 +140,19 @@ const isArmorProficient = (armor: Armor): boolean => {
   let isProficient = false;
 
   componentProps.classData?.classFeatures?.armor?.forEach((arm: string) => {
-    if (armor.armorType === arm) isProficient = true;
+    console.log(
+      'here',
+      armor,
+      armor.armorType,
+      arm,
+      armor.armorType === arm,
+      armor.armorType.includes(arm),
+    );
+    // This: armor.armorType.includes(arm) is to check if the proficiency is nonmetal and also has the armor name
+    // For Example: "Nonmetal Light Armor" should allow "Light Armor" to be proficient but not vice versa
+    // It will blocks proficiency for "Light Armor" being "Nonmetal Light Armor" if it isn't labelled as such
+    // (Because Light Armor might not be Nonmetal, but Nonmetal Light Armor will always be Light Armor)
+    if (armor.armorType === arm || armor.armorType.includes(arm)) isProficient = true;
   });
 
   return isProficient;
@@ -374,7 +358,7 @@ const isWeaponProficient = (weapon: Weapon): boolean => {
           </div>
         </div>
 
-        <!-- <div v-if="equipmentArmors.length > 0">
+        <div v-if="equipmentArmors.length > 0">
           <div
             v-for="(item, equipmentArmorIndex) in equipmentArmors"
             :key="`equipment-armor-${equipmentArmorIndex}`"
@@ -385,7 +369,7 @@ const isWeaponProficient = (weapon: Weapon): boolean => {
               :proficient="isArmorProficient(item)"
             />
           </div>
-        </div> -->
+        </div>
 
         <div v-if="equipmentStrings.length > 0">
           <div
@@ -396,26 +380,6 @@ const isWeaponProficient = (weapon: Weapon): boolean => {
           </div>
         </div>
       </section>
-
-      <!-- <section class="class-features-subarea">
-        <div
-          v-for="(item, equipmentIndex) in equipment"
-          :key="`weapon-proficiency-${equipmentIndex}`"
-        >
-          <PackDisplay v-if="item.pack" class="display-item" :packID="item.pack" />
-          <ArmorDisplay
-            v-else-if="item.armorType"
-            :armorData="item"
-            :proficient="isArmorProficient(item)"
-          />
-          <WeaponDisplay
-            v-else-if="item.weaponType"
-            :weaponData="item"
-            :proficient="isWeaponProficient(item)"
-          />
-          <GeneralDisplay v-else :label="item" small />
-        </div>
-      </section> -->
     </div>
   </section>
 </template>
@@ -440,41 +404,4 @@ const isWeaponProficient = (weapon: Weapon): boolean => {
     }
   }
 }
-
-// .class-features-area {
-//   display: flex;
-//   flex-direction: column;
-//   justify-content: center;
-//   flex-wrap: wrap;
-//   margin-bottom: -24px;
-
-//   .class-features-subarea {
-//     display: flex;
-//     justify-content: center;
-//     align-items: flex-start;
-//     flex-wrap: wrap;
-//     margin-bottom: 24px;
-
-//     div {
-//       margin: 12px;
-//     }
-
-//     ::v-deep .weapon-display .scroll-area {
-//       margin-top: 20%;
-//     }
-//   }
-// }
-
-// @media (max-width: $phone) {
-//   .class-features-area {
-//     display: block;
-//     margin: 12px;
-
-//     ::v-deep {
-//       .description-area {
-//         margin: 0;
-//       }
-//     }
-//   }
-// }
 </style>

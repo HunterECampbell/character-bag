@@ -20,15 +20,15 @@ const componentProps = withDefaults(defineProps<Props>(), {
   proficient: false,
 });
 
-const iconSize = '24px';
+const iconSize = '28px';
 </script>
 
 <template>
   <v-btn
     class="weapon-display pa-3 rounded-lg"
     color="primary"
-    :elevation="disabled ? 0 : 4"
-    :disabled="disabled"
+    :elevation="componentProps.disabled ? 0 : 4"
+    :disabled="componentProps.disabled"
     height="250px"
     width="225px"
   >
@@ -210,7 +210,6 @@ const iconSize = '24px';
   }
 }
 
-// Button Displays
 $weapon-display-height: 200px;
 $weapon-display-width: 195px;
 .weapon-display-area {
