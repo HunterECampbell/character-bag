@@ -140,14 +140,6 @@ const isArmorProficient = (armor: Armor): boolean => {
   let isProficient = false;
 
   componentProps.classData?.classFeatures?.armor?.forEach((arm: string) => {
-    console.log(
-      'here',
-      armor,
-      armor.armorType,
-      arm,
-      armor.armorType === arm,
-      armor.armorType.includes(arm),
-    );
     // This: armor.armorType.includes(arm) is to check if the proficiency is nonmetal and also has the armor name
     // For Example: "Nonmetal Light Armor" should allow "Light Armor" to be proficient but not vice versa
     // It will blocks proficiency for "Light Armor" being "Nonmetal Light Armor" if it isn't labelled as such
