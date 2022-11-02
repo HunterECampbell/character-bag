@@ -20,10 +20,12 @@ const size = '200px';
 <template>
   <v-card
     v-if="!componentProps.isButton"
-    class="pa-3 elevation-4 rounded-lg text-uppercase d-flex justify-center align-center flex-column"
+    class="general-title-textbody-display pa-3 elevation-4 rounded-lg text-uppercase d-flex justify-center align-center flex-column"
+    :class="{ 'general-title-textbody-display-only': !isButton }"
     color="primary"
     :height="size"
     :width="size"
+    :ripple="isButton"
   >
     <p class="title mt-0 mb-1">
       {{ componentProps.title }}
@@ -57,6 +59,18 @@ const size = '200px';
 </template>
 
 <style lang="scss" scoped>
+.general-title-textbody-display-only {
+  cursor: default;
+
+  &::before {
+    color: transparent;
+  }
+
+  &:hover {
+    color: var(--primary-color) !important;
+  }
+}
+
 .title {
   font-size: 16px;
 }

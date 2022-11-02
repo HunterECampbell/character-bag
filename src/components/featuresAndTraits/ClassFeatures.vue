@@ -333,7 +333,7 @@ const isWeaponProficient = (weapon: Weapon): boolean => {
             v-for="(item, equipmentPackIndex) in equipmentPacks"
             :key="`equipment-pack-${equipmentPackIndex}`"
           >
-            <PackDisplay class="display-item" :packID="item.pack" />
+            <PackDisplay class="display-item" :packID="item.pack" displayOnly />
           </div>
         </div>
 
@@ -346,6 +346,7 @@ const isWeaponProficient = (weapon: Weapon): boolean => {
               class="display-item"
               :weapon="item"
               :proficient="isWeaponProficient(item)"
+              displayOnly
             />
           </div>
         </div>
@@ -359,6 +360,7 @@ const isWeaponProficient = (weapon: Weapon): boolean => {
               class="display-item"
               :armor="item"
               :proficient="isArmorProficient(item)"
+              displayOnly
             />
           </div>
         </div>

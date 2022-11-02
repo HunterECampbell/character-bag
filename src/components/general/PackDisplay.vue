@@ -3,50 +3,27 @@ import packsJSON from '@/dataJSON/packsJSON';
 
 export interface Props {
   disabled?: boolean;
-  isButton?: boolean;
+  displayOnly?: boolean;
   packID: string;
 }
 const componentProps = withDefaults(defineProps<Props>(), {
   disabled: false,
-  isButton: false,
+  displayOnly: false,
 });
 
 const packs = packsJSON;
 </script>
 
 <template>
-  <v-card
-    v-if="!componentProps.isButton"
-    class="pa-3 elevation-4 rounded-lg text-uppercase d-flex justify-center align-center flex-column"
-    color="primary"
-    height="275px"
-    width="225px"
-  >
-    <div class="d-flex flex-column">
-      <p class="pack-title mb-3 text-center text-uppercase">
-        {{ packs.filter((p) => p.id === packID)[0].name }}
-      </p>
-
-      <ul class="pack-ul pl-4 overflow-auto flex-grow-1">
-        <li
-          v-for="(packItem, packIndex) in packs.filter((p) => p.id === packID)[0].items"
-          :key="`pack-item-${packIndex}`"
-          class="pack-li"
-        >
-          {{ packItem }}
-        </li>
-      </ul>
-    </div>
-  </v-card>
-
   <v-btn
-    v-else
-    class="pa-3 rounded-lg"
+    class="pack-display pa-3 rounded-lg"
+    :class="{ 'pack-display-only': displayOnly }"
     :elevation="disabled ? 0 : 4"
     :disabled="disabled"
     color="primary"
     height="275px"
     width="225px"
+    :ripple="!displayOnly"
   >
     <div class="d-flex flex-column">
       <p class="pack-title mt-4 mb-3">
@@ -67,6 +44,18 @@ const packs = packsJSON;
 </template>
 
 <style lang="scss" scoped>
+.pack-display-only {
+  cursor: default;
+
+  &::before {
+    color: transparent;
+  }
+
+  &:hover {
+    color: var(--primary-color) !important;
+  }
+}
+
 .pack-title,
 .pack-li {
   letter-spacing: 1px;

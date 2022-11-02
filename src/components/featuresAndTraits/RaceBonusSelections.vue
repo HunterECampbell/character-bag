@@ -542,7 +542,6 @@ const updateProficiencySelections = (proficiency: string) => {
           :disabled="
             !bonuses.languages.selected.includes(language) && bonuses.languages.amount === 0
           "
-          isButton
           @click="updateLanguageSelections(language)"
         />
       </div>

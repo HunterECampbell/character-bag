@@ -10,12 +10,14 @@ import type { Weapon } from '@/global-types';
 
 export interface Props {
   disabled?: boolean;
+  displayOnly?: boolean;
   equipped?: boolean;
   proficient?: boolean;
   weapon: Weapon;
 }
 const componentProps = withDefaults(defineProps<Props>(), {
   disabled: false,
+  displayOnly: false,
   equipped: false,
   proficient: false,
 });
@@ -26,11 +28,13 @@ const iconSize = '28px';
 <template>
   <v-btn
     class="weapon-display pa-3 rounded-lg"
+    :class="{ 'weapon-display-only': displayOnly }"
     color="primary"
     :elevation="componentProps.disabled ? 0 : 4"
     :disabled="componentProps.disabled"
     height="250px"
     width="225px"
+    :ripple="!displayOnly"
   >
     <div class="weapon-display-area d-flex justify-center align-center flex-column">
       <div class="icons-area mb-2 d-flex justify-space-between">
@@ -39,7 +43,7 @@ const iconSize = '28px';
             <template #activator="{ props }">
               <v-icon
                 v-bind="props"
-                class="proficient-icon"
+                class="proficient-icon weapon-display-icon"
                 color="primary-text-color"
                 :icon="mdiStar"
                 :size="iconSize"
@@ -52,7 +56,7 @@ const iconSize = '28px';
             <template #activator="{ props }">
               <v-icon
                 v-bind="props"
-                class="equipped-icon"
+                class="equipped-icon weapon-display-icon"
                 color="primary-text-color"
                 :icon="mdiCheckBold"
                 :size="iconSize"
@@ -68,7 +72,10 @@ const iconSize = '28px';
             location="bottom"
           >
             <template #activator="{ props }">
-              <SimpleMeleeIcon v-bind="props" class="simple-melee-icon custom-weapon-icon" />
+              <SimpleMeleeIcon
+                v-bind="props"
+                class="simple-melee-icon custom-weapon-icon weapon-display-icon"
+              />
             </template>
             <span>{{ $t('weapons.types.simple_melee') }}</span>
           </v-tooltip>
@@ -78,7 +85,10 @@ const iconSize = '28px';
             location="bottom"
           >
             <template #activator="{ props }">
-              <MartialMeleeIcon v-bind="props" class="simple-melee-icon custom-weapon-icon" />
+              <MartialMeleeIcon
+                v-bind="props"
+                class="simple-melee-icon custom-weapon-icon weapon-display-icon"
+              />
             </template>
             <span>{{ $t('weapons.types.martial_melee') }}</span>
           </v-tooltip>
@@ -88,7 +98,10 @@ const iconSize = '28px';
             location="bottom"
           >
             <template #activator="{ props }">
-              <SimpleRangedIcon v-bind="props" class="simple-melee-icon custom-weapon-icon" />
+              <SimpleRangedIcon
+                v-bind="props"
+                class="simple-melee-icon custom-weapon-icon weapon-display-icon"
+              />
             </template>
             <span>{{ $t('weapons.types.simple_ranged') }}</span>
           </v-tooltip>
@@ -98,7 +111,10 @@ const iconSize = '28px';
             location="bottom"
           >
             <template #activator="{ props }">
-              <MartialRangedIcon v-bind="props" class="simple-melee-icon custom-weapon-icon" />
+              <MartialRangedIcon
+                v-bind="props"
+                class="simple-melee-icon custom-weapon-icon weapon-display-icon"
+              />
             </template>
             <span>{{ $t('weapons.types.martial_ranged') }}</span>
           </v-tooltip>
@@ -160,6 +176,10 @@ const iconSize = '28px';
         fill: var(--primary-text-color);
       }
     }
+
+    .weapon-display-icon {
+      cursor: pointer;
+    }
   }
 
   .scroll-area {
@@ -207,6 +227,17 @@ const iconSize = '28px';
   }
   ::-webkit-scrollbar-thumb {
     background: rgba(white, 0.7);
+  }
+}
+.weapon-display-only {
+  cursor: default;
+
+  &::before {
+    color: transparent;
+  }
+
+  &:hover {
+    color: var(--primary-color) !important;
   }
 }
 

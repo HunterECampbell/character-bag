@@ -140,6 +140,7 @@ const waitAndThenEmitSpellModalIsOpen = (e: Event) => {
           :key="`language-${index}`"
           class="display-item"
           :languageID="language"
+          displayOnly
         />
       </section>
     </div>

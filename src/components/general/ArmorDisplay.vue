@@ -13,6 +13,7 @@ import type { Armor } from '@/global-types';
 export interface Props {
   armor: Armor;
   disabled?: boolean;
+  displayOnly?: boolean;
   dexterity?: number;
   equipped?: boolean;
   proficient?: boolean;
@@ -20,6 +21,7 @@ export interface Props {
 const componentProps = withDefaults(defineProps<Props>(), {
   dexterity: 0,
   disabled: false,
+  displayOnly: false,
   equipped: false,
   proficient: false,
 });
@@ -67,11 +69,13 @@ const iconSize = '28px';
 <template>
   <v-btn
     class="armor-display pa-3 rounded-lg"
+    :class="{ 'armor-display-only': displayOnly }"
     color="primary"
     :elevation="componentProps.disabled ? 0 : 4"
     :disabled="componentProps.disabled"
     height="250px"
     width="225px"
+    :ripple="!displayOnly"
   >
     <div class="armor-display-area d-flex justify-center align-center flex-column">
       <div class="icons-area mb-2 d-flex justify-space-between">
@@ -80,7 +84,7 @@ const iconSize = '28px';
             <template #activator="{ props }">
               <v-icon
                 v-bind="props"
-                class="proficient-icon"
+                class="proficient-icon armor-display-icon"
                 color="primary-text-color"
                 :icon="mdiStar"
                 :size="iconSize"
@@ -93,7 +97,7 @@ const iconSize = '28px';
             <template #activator="{ props }">
               <v-icon
                 v-bind="props"
-                class="equipped-icon"
+                class="equipped-icon armor-display-icon"
                 color="primary-text-color"
                 :icon="mdiCheckBold"
                 :size="iconSize"
@@ -108,7 +112,7 @@ const iconSize = '28px';
             <template #activator="{ props }">
               <v-icon
                 v-bind="props"
-                class="equipped-icon"
+                class="equipped-icon armor-display-icon"
                 color="primary-text-color"
                 :icon="mdiEarHearing"
                 :size="iconSize"
@@ -125,7 +129,10 @@ const iconSize = '28px';
             location="bottom"
           >
             <template #activator="{ props }">
-              <LightWeightIcon v-bind="props" class="light-armor-icon custom-armor-icon" />
+              <LightWeightIcon
+                v-bind="props"
+                class="light-armor-icon custom-armor-icon armor-display-icon"
+              />
             </template>
             <span>{{ $t('armors.types.light_armor') }}</span>
           </v-tooltip>
@@ -135,7 +142,10 @@ const iconSize = '28px';
             location="bottom"
           >
             <template #activator="{ props }">
-              <MediumWeightIcon v-bind="props" class="medium-armor-icon custom-armor-icon" />
+              <MediumWeightIcon
+                v-bind="props"
+                class="medium-armor-icon custom-armor-icon armor-display-icon"
+              />
             </template>
             <span>{{ $t('armors.types.medium_armor') }}</span>
           </v-tooltip>
@@ -145,7 +155,10 @@ const iconSize = '28px';
             location="bottom"
           >
             <template #activator="{ props }">
-              <HeavyWeightIcon v-bind="props" class="heavy-armor-icon custom-armor-icon" />
+              <HeavyWeightIcon
+                v-bind="props"
+                class="heavy-armor-icon custom-armor-icon armor-display-icon"
+              />
             </template>
             <span>{{ $t('armors.types.heavy_armor') }}</span>
           </v-tooltip>
@@ -157,7 +170,7 @@ const iconSize = '28px';
             <template #activator="{ props }">
               <v-icon
                 v-bind="props"
-                class="shield-icon"
+                class="shield-icon armor-display-icon"
                 color="primary-text-color"
                 :icon="mdiShield"
                 :size="iconSize"
@@ -171,7 +184,10 @@ const iconSize = '28px';
             location="bottom"
           >
             <template #activator="{ props }">
-              <NonmetalShieldIcon v-bind="props" class="nonmetal-shield-icon custom-armor-icon" />
+              <NonmetalShieldIcon
+                v-bind="props"
+                class="nonmetal-shield-icon custom-armor-icon armor-display-icon"
+              />
             </template>
             <span>{{ $t('armors.types.nonmetal_shields') }}</span>
           </v-tooltip>
@@ -251,6 +267,10 @@ const iconSize = '28px';
       }
     }
 
+    .armor-display-icon {
+      cursor: pointer;
+    }
+
     .shield-icon {
       padding-left: 4px;
     }
@@ -294,6 +314,17 @@ const iconSize = '28px';
   }
   ::-webkit-scrollbar-thumb {
     background: rgba(white, 0.7);
+  }
+}
+.armor-display-only {
+  cursor: default;
+
+  &::before {
+    color: transparent;
+  }
+
+  &:hover {
+    color: var(--primary-color) !important;
   }
 }
 
