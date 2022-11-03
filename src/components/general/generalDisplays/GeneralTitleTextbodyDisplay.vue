@@ -3,58 +3,43 @@ export interface Props {
   disabled?: boolean;
   isButton?: boolean;
   textbody: string;
-  textbodyAsDescription?: boolean;
   textbodyLarge?: boolean;
+  textbodySmall?: boolean;
   title: string;
 }
 const componentProps = withDefaults(defineProps<Props>(), {
   disabled: false,
   isButton: false,
-  textbodyAsDescription: false,
   textbodyLarge: false,
+  textbodySmall: false,
 });
 
 const size = '200px';
 </script>
 
 <template>
-  <v-card
-    v-if="!componentProps.isButton"
-    class="general-title-textbody-display pa-3 elevation-4 rounded-lg text-uppercase d-flex justify-center align-center flex-column"
-    :class="{ 'general-title-textbody-display-only': !isButton }"
-    color="primary"
-    :height="size"
-    :width="size"
-    :ripple="isButton"
-  >
-    <p class="title mt-0 mb-1">
-      {{ componentProps.title }}
-    </p>
-
-    <p
-      class="textbody flex-grow-1 d-flex align-center"
-      :class="{ 'textbody-as-description': textbodyAsDescription, 'textbody-large': textbodyLarge }"
-    >
-      {{ componentProps.textbody }}
-    </p>
-  </v-card>
-
   <v-btn
-    v-else
-    color="primary"
-    class="pa-3 rounded-lg d-flex justify-center align-center"
+    class="general-title-textbody-display pa-3 rounded-lg"
+    :class="{ 'general-title-textbody-display-only': !isButton }"
     :title="`${componentProps.title} ${$t('general_labels.button')}`"
+    color="primary"
     :elevation="disabled ? 0 : 4"
     :disabled="disabled"
     :size="size"
+    :ripple="isButton"
   >
-    <p class="title mt-0 mb-1">
-      {{ componentProps.title }}
-    </p>
+    <div class="btn-body d-flex flex-column align-center">
+      <p class="title mt-0 mb-1">
+        {{ componentProps.title }}
+      </p>
 
-    <p class="textbody" :class="{ 'textbody-as-description': textbodyAsDescription }">
-      {{ componentProps.textbody }}
-    </p>
+      <p
+        class="textbody flex-grow-1 d-flex align-center"
+        :class="{ 'textbody-small': textbodySmall, 'textbody-large': textbodyLarge }"
+      >
+        {{ componentProps.textbody }}
+      </p>
+    </div>
   </v-btn>
 </template>
 
@@ -71,8 +56,14 @@ const size = '200px';
   }
 }
 
+.btn-body,
+::v-deep(.v-btn__content) {
+  height: 100%;
+}
+
 .title {
   font-size: 16px;
+  white-space: pre-wrap;
 }
 
 .title,
@@ -88,7 +79,7 @@ const size = '200px';
   font-size: 20px;
   white-space: pre-line;
 }
-.textbody-as-description {
+.textbody-small {
   font-size: 16px !important;
 }
 .textbody-large {

@@ -15,15 +15,15 @@ const size = '200px';
 
 <template>
   <v-btn
-    color="primary"
     class="general-title-listbody-display pa-3 rounded-lg"
     :class="{ 'general-title-listbody-display-only': !isButton }"
+    color="primary"
     :elevation="disabled ? 0 : 4"
     :disabled="disabled"
     :size="size"
     :ripple="isButton"
   >
-    <div class="d-flex flex-column">
+    <div class="btn-body d-flex flex-column">
       <p class="title mt-0 mb-3">
         {{ componentProps.title }}
       </p>
@@ -48,6 +48,11 @@ const size = '200px';
   &:hover {
     color: var(--primary-color) !important;
   }
+}
+
+.btn-body,
+::v-deep(.v-btn__content) {
+  width: calc(200px - 24px);
 }
 
 .title,

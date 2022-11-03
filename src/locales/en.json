@@ -159,7 +159,7 @@
         "activation_time": "Activation Time",
         "range": "Range",
         "duration": "Duration",
-        "uses": "Uses",
+        "uses": "Times it can be used",
         "armor_class": "Armor Class",
         "bonus": "Bonus | Bonuses",
         "penalties": "Penalties",

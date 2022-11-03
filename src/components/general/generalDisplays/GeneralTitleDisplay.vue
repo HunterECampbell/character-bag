@@ -20,10 +20,10 @@ const size = '200px';
 
 <template>
   <v-btn
-    color="primary"
     class="general-title-display pa-3 rounded-lg d-flex justify-center align-center"
     :class="{ 'general-title-display-only': !isButton }"
     :title="`${componentProps.title} ${$t('general_labels.button')}`"
+    color="primary"
     :elevation="disabled ? 0 : 4"
     :disabled="disabled"
     :size="size"

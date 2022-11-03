@@ -34,7 +34,7 @@ const componentProps = withDefaults(defineProps<Props>(), {});
           ? componentProps.spellData.castingTime.description
           : componentProps.spellData.castingTime) as string
       "
-      :textbodyAsDescription="!!componentProps.spellData.castingTime?.description"
+      :textbodySmall="!!componentProps.spellData.castingTime?.description"
     />
 
     <GeneralTitleTextbodyDisplay
@@ -46,7 +46,7 @@ const componentProps = withDefaults(defineProps<Props>(), {});
           ? componentProps.spellData.damage.description
           : componentProps.spellData.damage) as string
       "
-      :textbodyAsDescription="!!componentProps.spellData.damage?.description"
+      :textbodySmall="!!componentProps.spellData.damage?.description"
     />
 
     <GeneralTitleTextbodyDisplay
@@ -58,7 +58,7 @@ const componentProps = withDefaults(defineProps<Props>(), {});
           ? componentProps.spellData.healing.description
           : componentProps.spellData.healing) as string
       "
-      :textbodyAsDescription="!!componentProps.spellData.healing?.description"
+      :textbodySmall="!!componentProps.spellData.healing?.description"
     />
 
     <GeneralTitleListbodyDisplay
@@ -76,7 +76,7 @@ const componentProps = withDefaults(defineProps<Props>(), {});
           ? componentProps.spellData.range.description
           : componentProps.spellData.range) as string
       "
-      :textbodyAsDescription="!!componentProps.spellData.range?.description"
+      :textbodySmall="!!componentProps.spellData.range?.description"
     />
 
     <GeneralTitleTextbodyDisplay
@@ -87,7 +87,7 @@ const componentProps = withDefaults(defineProps<Props>(), {});
           ? componentProps.spellData.duration.description
           : componentProps.spellData.duration) as string
       "
-      :textbodyAsDescription="!!componentProps.spellData.duration?.description"
+      :textbodySmall="!!componentProps.spellData.duration?.description"
     />
 
     <DescriptionDisplay

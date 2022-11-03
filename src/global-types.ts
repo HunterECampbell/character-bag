@@ -1,5 +1,3 @@
-import i18n from '@/i18n';
-
 export type AbbreviatedSpell = {
   id: string;
   name: string;
@@ -39,9 +37,9 @@ export type Class =
       descriptionList?: string[];
       descriptionAfter?: string[];
       classFeatures?: {
-        hitDice?: { description: string };
-        hitPointsAtFirstLevel?: { description: string };
-        hitPointsAtHigherLevels?: { description: string };
+        hitDice?: Description;
+        hitPointsAtFirstLevel?: Description;
+        hitPointsAtHigherLevels?: Description;
         savingThrows?: string[];
         languages?: string[];
         armor?: string[];
@@ -87,25 +85,22 @@ export type Class =
               name?: string;
               abilityScore?: number;
               activationTime?: string;
+              kiPointsNeeded?: number | Description;
+              sorceryPointsNeeded?: number;
+              damage: string | Description;
               advantages?: string[];
+              disadvantages?: string[];
               resistances?: string[];
               immunities?: string[];
-              range?: string;
-              uses?: string;
-              duration?: string | { description: string };
-              armorClass?: string | { description: string };
+              range?: string | Description;
+              uses?: string | Description;
+              duration?: string | Description;
+              armorClass?: string | Description;
               penalties?: string[];
               description?: string[];
               descriptionList?: string[];
               descriptionAfter?: string[];
-              bonuses?:
-                | string[]
-                | {
-                    cantrips?: { amount: number; selected: string[] };
-                    spells?: Bonus;
-                    proficiencies?: Bonus;
-                    doubleProficiencies?: Bonus;
-                  };
+              bonuses?: string[];
             }[];
           }
         >;
@@ -146,6 +141,8 @@ export type Color =
   | 'onyx'
   | 'obsidian'
   | undefined;
+
+export type Description = { description: string };
 
 export type Language = {
   id: string;
@@ -229,13 +226,13 @@ export type Spell = {
   id?: string;
   name?: string;
   school?: string;
-  damage?: { description: string };
-  healing?: { description: string };
+  damage?: Description;
+  healing?: Description;
   components?: string[];
   ritual?: string;
-  castingTime?: { description: string };
-  range?: { description: string };
-  duration?: { description: string };
+  castingTime?: Description;
+  range?: Description;
+  duration?: Description;
   description?: string[];
   descriptionList?: string[];
   descriptionAfter?: string[];

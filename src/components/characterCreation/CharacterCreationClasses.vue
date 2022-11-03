@@ -156,11 +156,7 @@ const setBonusesAreValid = (value: boolean) => {
         <div id="class-data-body-area" class="overflow-auto">
           <ClassFeatures :classData="displayedClassData" />
 
-          <v-divider
-            v-if="displayedClassData?.bonuses"
-            class="my-4 mx-4 rounded-lg"
-            thickness="4px"
-          />
+          <v-divider v-if="displayedClassData?.bonuses" class="ma-4 rounded-lg" thickness="4px" />
 
           <!-- <ClassBonusSelections
             v-if="displayedClassData.bonuses"
@@ -169,7 +165,7 @@ const setBonusesAreValid = (value: boolean) => {
             @updateSpellModalIsOpen="spellModalOpen = $event"
           /> -->
 
-          <v-divider class="my-4 mx-4 rounded-lg" thickness="4px" />
+          <v-divider class="ma-4 rounded-lg" thickness="4px" />
 
           <ClassLevelFeatures :classData="displayedClassData" />
         </div>

@@ -96,7 +96,7 @@ const waitAndThenEmitSpellModalIsOpen = (e: Event) => {
           class="display-item"
           :title="characteristic.title"
           :textbody="characteristic.value"
-          :textbodyAsDescription="characteristic?.description"
+          :textbodySmall="characteristic?.description"
         />
       </section>
     </div>
