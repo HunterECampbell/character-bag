@@ -7,7 +7,7 @@ import classesJSON from '@/dataJSON/classesJSON';
 
 // import ClassBonusSelections from '@/components/featuresAndTraits/ClassBonusSelections.vue';
 import ClassFeatures from '@/components/featuresAndTraits/ClassFeatures.vue';
-// import ClassLevelFeatures from '@/components/featuresAndTraits/ClassLevelFeatures.vue';
+import ClassLevelFeatures from '@/components/featuresAndTraits/ClassLevelFeatures.vue';
 
 import type { Class } from '@/global-types';
 
@@ -171,7 +171,7 @@ const setBonusesAreValid = (value: boolean) => {
 
           <v-divider class="my-4 mx-4 rounded-lg" thickness="4px" />
 
-          <!-- <ClassLevelFeatures :classData="displayedClassData" /> -->
+          <ClassLevelFeatures :classData="displayedClassData" />
         </div>
 
         <div id="class-data-footer-area" class="pt-6 d-flex justify-end">
