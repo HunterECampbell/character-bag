@@ -69,7 +69,6 @@ const size = '200px';
 }
 
 .listbody-ul {
-  width: 90%;
   max-height: 144px;
 
   .listbody-li {

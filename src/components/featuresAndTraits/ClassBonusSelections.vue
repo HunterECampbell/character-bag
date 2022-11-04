@@ -1,790 +1,9 @@
-<template>
-  <div class="bonus-selections" :class="{ 'class-selected': selectedClass.id }">
-    <div v-if="classData.id === 'custom'" class="input-area">
-      <label for="custom-class-input">{{
-        $t('character_creation.classes.modal.inputs.class')
-      }}</label>
-      <input id="custom-class-input" v-model="classData.name" @input="checkIsValid" />
-    </div>
-
-    <h1 class="bonus-header card-header">
-      {{ $t('general_labels.select_bonus') }}
-    </h1>
-
-    <div v-if="lands && lands.choices" class="bonus-section">
-      <h1 class="card-subheader">
-        {{ $t('general_labels.choose') }}
-        {{ lands.amount }}
-        {{ $t('general_labels.land', lands.amount) }}
-      </h1>
-      <h2 class="mini-subheader">
-        {{ $t('character_creation.classes.druid.land') }}
-      </h2>
-      <div class="bonus-item-area">
-        <button
-          v-for="(land, landIndex) in lands.choices"
-          :id="`land-bonus-${landIndex}`"
-          :key="`land-bonus-${landIndex}`"
-          class="bonus-item card pack-item land-item"
-          :class="{ selected: bonuses.lands.selected.includes(land) }"
-          :title="`${$t(`character_creation.classes.druid.lands.${land}.title`)} ${$t(
-            'character_creation.classes.modal.buttons.titles.land_bonus',
-          )}`"
-          :disabled="!bonuses.lands.selected.includes(land) && bonuses.lands.amount === 0"
-          @click="updateLandSelections(land)"
-        >
-          <div class="pack-div">
-            <p class="class-feature-title">
-              {{ $t(`character_creation.classes.druid.lands.${land}.title`) }}
-            </p>
-            <div class="pack-items-list">
-              <ul>
-                <li
-                  v-for="(landSpell, landSpellIndex) in availableLands[land]"
-                  :key="`land-spell-${landSpellIndex}`"
-                >
-                  {{ landSpell }}
-                </li>
-              </ul>
-            </div>
-          </div>
-        </button>
-      </div>
-    </div>
-
-    <div v-if="fightingStyles && fightingStyles.choices" class="bonus-section">
-      <h1 class="card-subheader">
-        {{ $t('general_labels.choose') }}
-        {{ fightingStyles.amount }}
-        {{ $t('general_labels.fighting_style', fightingStyles.amount) }}
-      </h1>
-      <h2 class="mini-subheader">
-        {{ $t('character_creation.classes.fighter.fighting_style') }}
-      </h2>
-      <div class="bonus-item-area">
-        <button
-          v-for="(fightingStyle, fightingStyleIndex) in fightingStyles.choices"
-          :id="`fighting-style-bonus-${fightingStyleIndex}`"
-          :key="`fighting-style-bonus-${fightingStyleIndex}`"
-          class="bonus-item card fighting-style-item"
-          :class="{
-            selected: bonuses.fightingStyles.selected.includes(fightingStyle),
-          }"
-          :title="`${$t(
-            `character_creation.classes.fighter.fighting_styles.${fightingStyle}.title`,
-          )} ${$t('character_creation.classes.modal.buttons.titles.fighting_style_bonus')}`"
-          :disabled="
-            !bonuses.fightingStyles.selected.includes(fightingStyle) &&
-            bonuses.fightingStyles.amount === 0
-          "
-          @click="updateFightingStyleSelections(fightingStyle)"
-        >
-          <p class="class-feature-title">
-            {{ $t(`character_creation.classes.fighter.fighting_styles.${fightingStyle}.title`) }}
-          </p>
-          <p class="class-feature-description">
-            {{
-              $t(`character_creation.classes.fighter.fighting_styles.${fightingStyle}.description`)
-            }}
-          </p>
-        </button>
-      </div>
-    </div>
-
-    <div v-if="favoredEnemies && favoredEnemies.choices" class="bonus-section">
-      <h1 class="card-subheader">
-        {{ $t('general_labels.choose') }}
-        {{ favoredEnemies.amount }}
-        {{ $t('general_labels.favored_enemy', favoredEnemies.amount) }}
-      </h1>
-      <h2 class="mini-subheader">
-        {{ $t('character_creation.classes.ranger.favored_enemy.subheader') }}
-      </h2>
-      <div class="bonus-item-area">
-        <button
-          v-for="(favoredEnemy, favoredEnemyIndex) in favoredEnemies.choices"
-          :id="`favored-enemy-bonus-${favoredEnemyIndex}`"
-          :key="`favored-enemy-bonus-${favoredEnemyIndex}`"
-          class="bonus-item card"
-          :class="{
-            selected: bonuses.favoredEnemies.selected.includes(favoredEnemy),
-          }"
-          :title="`${favoredEnemy} ${$t(
-            'character_creation.classes.modal.buttons.titles.favored_enemy',
-          )}`"
-          :disabled="
-            !bonuses.favoredEnemies.selected.includes(favoredEnemy) &&
-            bonuses.favoredEnemies.amount === 0
-          "
-          @click="updateFavoredEnemySelections(favoredEnemy)"
-        >
-          <p class="bonus-item-label favored-enemy-bonus-item-label">
-            {{ favoredEnemy }}
-          </p>
-        </button>
-      </div>
-    </div>
-
-    <div v-if="favoredEnemies && favoredEnemies.choices" class="bonus-section">
-      <h1 class="card-subheader">
-        {{ $t('general_labels.choose') }}
-        {{ enemyLanguages.amount }}
-        {{ $t('general_labels.enemy_language', enemyLanguages.amount) }}
-      </h1>
-      <h2 class="mini-subheader">
-        {{ $t('character_creation.classes.ranger.enemy_languages') }}
-      </h2>
-      <div class="bonus-item-area">
-        <button
-          v-for="(enemyLanguage, enemyLanguageIndex) in enemyLanguages.choices"
-          :id="`enemy-languages-bonus-${enemyLanguageIndex}`"
-          :key="`enemy-languages-bonus-${enemyLanguageIndex}`"
-          class="bonus-item bonus-item-large card"
-          :class="{
-            selected: bonuses.enemyLanguages.selected.includes(enemyLanguage),
-          }"
-          :title="`${enemyLanguage} ${$t(
-            'character_creation.classes.modal.buttons.titles.enemy_languages',
-          )}`"
-          :disabled="
-            (!bonuses.enemyLanguages.selected.includes(enemyLanguage) &&
-              bonuses.enemyLanguages.amount === 0) ||
-            !allowedEnemyLanguages.includes(enemyLanguage)
-          "
-          @click="updateEnemyLanguageSelections(enemyLanguage)"
-        >
-          <LanguageDisplay
-            class="bonus-item-label enemy-language-bonus-item-label"
-            :language="enemyLanguage"
-            hasWrapper
-          />
-        </button>
-      </div>
-    </div>
-
-    <div v-if="favoredTerrains && favoredTerrains.choices" class="bonus-section">
-      <h1 class="card-subheader">
-        {{ $t('general_labels.choose') }}
-        {{ favoredTerrains.amount }}
-        {{ $t('general_labels.favored_terrain', favoredTerrains.amount) }}
-      </h1>
-      <h2 class="mini-subheader">
-        {{ $t('character_creation.classes.ranger.favored_terrain.subheader') }}
-      </h2>
-      <div class="bonus-item-area">
-        <button
-          v-for="(favoredTerrain, favoredTerrainIndex) in favoredTerrains.choices"
-          :id="`favored-terrain-bonus-${favoredTerrainIndex}`"
-          :key="`favored-terrain-bonus-${favoredTerrainIndex}`"
-          class="bonus-item card"
-          :class="{
-            selected: bonuses.favoredTerrains.selected.includes(favoredTerrain),
-          }"
-          :title="`${favoredTerrain} ${$t(
-            'character_creation.classes.modal.buttons.titles.favored_terrain',
-          )}`"
-          :disabled="
-            !bonuses.favoredTerrains.selected.includes(favoredTerrain) &&
-            bonuses.favoredTerrains.amount === 0
-          "
-          @click="updateFavoredTerrainSelections(favoredTerrain)"
-        >
-          <p class="bonus-item-label">
-            {{ favoredTerrain }}
-          </p>
-        </button>
-      </div>
-    </div>
-
-    <div v-if="dragonAncestors && dragonAncestors.choices" class="bonus-section">
-      <h1 class="card-subheader">
-        {{ $t('general_labels.choose') }}
-        {{ dragonAncestors.amount }}
-        {{ $t('general_labels.dragon_ancestor', dragonAncestors.amount) }}
-      </h1>
-      <h2 class="mini-subheader">
-        {{ $t('character_creation.classes.sorcerer.dragon_ancestor.subheader') }}
-      </h2>
-      <div class="bonus-item-area">
-        <button
-          v-for="(dragonAncestor, dragonAncestorIndex) in dragonAncestors.choices"
-          :id="`dragon-ancestor-bonus-${dragonAncestorIndex}`"
-          :key="`dragon-ancestor-bonus-${dragonAncestorIndex}`"
-          class="bonus-item card"
-          :class="{
-            selected: bonuses.dragonAncestors.selected.includes(dragonAncestor),
-          }"
-          :title="`${dragonAncestor.dragon} ${$t(
-            'character_creation.classes.modal.buttons.titles.dragon_ancestor',
-          )}`"
-          :disabled="
-            !bonuses.dragonAncestors.selected.includes(dragonAncestor) &&
-            bonuses.dragonAncestors.amount === 0
-          "
-          @click="updateDragonAncestorSelections(dragonAncestor)"
-        >
-          <p class="bonus-item-label-large">
-            {{ dragonAncestor.dragon }}
-          </p>
-          <p class="bonus-item-label">
-            {{ dragonAncestor.damageType }}
-          </p>
-        </button>
-      </div>
-    </div>
-
-    <div v-if="hitPoints && hitPoints.choices" class="bonus-section">
-      <h1 class="card-subheader">
-        {{ $t('general_labels.choose') }}
-        {{ hitPoints.amount }}
-        {{ $t('character_creation.classes.labels.hit_points_value') }}
-      </h1>
-      <h2 class="mini-subheader">
-        {{ $t('character_creation.classes.labels.hit_points_value_subheader') }}
-      </h2>
-      <div class="bonus-item-area">
-        <button
-          v-for="(hitPoint, hitPointIndex) in hitPoints.choices"
-          :id="`hit-point-bonus-${hitPointIndex}`"
-          :key="`hit-point-bonus-${hitPointIndex}`"
-          class="bonus-item card"
-          :class="{ selected: bonuses.hitPoints.selected.includes(hitPoint) }"
-          :title="`${hitPoint} ${$t(
-            'character_creation.classes.modal.buttons.titles.hit_point_bonus',
-          )}`"
-          :disabled="
-            !bonuses.hitPoints.selected.includes(hitPoint) && bonuses.hitPoints.amount === 0
-          "
-          @click="updateHitPointSelections(hitPoint)"
-        >
-          <p class="bonus-item-number">
-            {{ hitPoint }}
-          </p>
-        </button>
-      </div>
-    </div>
-
-    <div v-if="stats && stats.choices" class="bonus-section">
-      <h1 class="card-subheader">
-        {{ $t('general_labels.choose') }}
-        {{ stats.amount }}
-        {{ $t('general_labels.stat_proficiency', stats.amount) }}
-      </h1>
-      <div class="bonus-item-area">
-        <button
-          v-for="(stat, statIndex) in stats.choices"
-          :id="`stat-bonus-${statIndex}`"
-          :key="`stat-bonus-${statIndex}`"
-          class="bonus-item card"
-          :class="{ selected: bonuses.stats.selected.includes(stat) }"
-          :title="`${stat} ${$t('character_creation.classes.modal.buttons.titles.stat_bonus')}`"
-          :disabled="!bonuses.stats.selected.includes(stat) && bonuses.stats.amount === 0"
-          @click="updateStatSelections(stat)"
-        >
-          <p class="bonus-item-label">
-            {{ stat }}
-          </p>
-        </button>
-      </div>
-    </div>
-
-    <div v-if="skills && skills.choices" class="bonus-section">
-      <h1 class="card-subheader">
-        {{ $t('general_labels.choose') }}
-        {{ skills.amount }}
-        {{ $t('general_labels.skill_proficiency', skills.amount) }}
-      </h1>
-      <div class="bonus-item-area">
-        <button
-          v-for="(skill, skillIndex) in skills.choices"
-          :id="`skill-bonus-${skillIndex}`"
-          :key="`skill-bonus-${skillIndex}`"
-          class="bonus-item card"
-          :class="{ selected: bonuses.skills.selected.includes(skill) }"
-          :title="`${skill} ${$t('character_creation.classes.modal.buttons.titles.skill_bonus')}`"
-          :disabled="!bonuses.skills.selected.includes(skill) && bonuses.skills.amount === 0"
-          @click="updateSkillSelections(skill)"
-        >
-          <p class="bonus-item-label skill-bonus-item-label">
-            {{ skill }}
-          </p>
-        </button>
-      </div>
-    </div>
-
-    <div v-if="expertises && expertises.choices" class="bonus-section">
-      <h1 class="card-subheader">
-        {{ $t('general_labels.choose') }}
-        {{ expertises.amount }}
-        {{ $t('general_labels.expertise', expertises.amount) }}
-      </h1>
-      <h2 class="mini-subheader">
-        {{ $t('character_creation.classes.rogue.expertise.subheader_1') }}
-      </h2>
-      <h2 class="mini-subheader">
-        {{ $t('character_creation.classes.rogue.expertise.subheader_2') }}
-      </h2>
-      <div class="bonus-item-area">
-        <button
-          v-for="(expertise, expertiseIndex) in expertises.choices"
-          :id="`expertise-bonus-${expertiseIndex}`"
-          :key="`expertise-bonus-${expertiseIndex}`"
-          class="bonus-item card"
-          :class="{ selected: bonuses.expertises.selected.includes(expertise) }"
-          :title="`${expertise} ${$t(
-            'character_creation.classes.modal.buttons.titles.expertise_bonus',
-          )}`"
-          :disabled="
-            (!bonuses.expertises.selected.includes(expertise) && bonuses.expertises.amount === 0) ||
-            (!bonuses.skills.selected.includes(expertise) && expertiseIndex !== 0)
-          "
-          @click="updateExpertiseSelections(expertise)"
-        >
-          <p class="bonus-item-label expertise-bonus-item-label">
-            {{ expertise }}
-          </p>
-        </button>
-      </div>
-    </div>
-
-    <div v-if="spellModifiers && spellModifiers.choices" class="bonus-section">
-      <h1 class="card-subheader">
-        {{ $t('general_labels.choose') }}
-        {{ spellModifiers.amount }}
-        {{ $t('general_labels.spell_modifier', spellModifiers.amount) }}
-      </h1>
-      <h2 class="mini-subheader">
-        {{ $t('character_creation.classes.labels.spell_modifier') }}
-      </h2>
-      <div class="bonus-item-area">
-        <button
-          v-for="(spellModifier, spellModifierIndex) in spellModifiers.choices"
-          :id="`spell-modifier-bonus-${spellModifierIndex}`"
-          :key="`spell-modifier-bonus-${spellModifierIndex}`"
-          class="bonus-item card"
-          :class="{
-            selected: bonuses.spellModifiers.selected.includes(spellModifier),
-          }"
-          :title="`${spellModifier} ${$t(
-            'character_creation.classes.modal.buttons.titles.spell_modifier_bonus',
-          )}`"
-          :disabled="
-            !bonuses.spellModifiers.selected.includes(spellModifier) &&
-            bonuses.spellModifiers.amount === 0
-          "
-          @click="updateSpellModifierSelections(spellModifier)"
-        >
-          <p class="bonus-item-label">
-            {{ spellModifier }}
-          </p>
-        </button>
-      </div>
-    </div>
-
-    <div v-if="cantrips && cantrips.choices" class="bonus-section">
-      <h1 class="card-subheader">
-        {{ $t('general_labels.choose') }}
-        {{ cantrips.amount }}
-        {{ $t('general_labels.cantrip', cantrips.amount) }}
-      </h1>
-      <div class="bonus-item-area">
-        <button
-          v-for="(cantrip, cantripIndex) in cantrips.choices"
-          :id="`cantrip-bonus-${cantripIndex}`"
-          :key="`cantrip-bonus-${cantripIndex}`"
-          class="bonus-item spell-item card"
-          :class="{ selected: bonuses.cantrips.selected.includes(cantrip) }"
-          :title="`${cantrip.name} ${$t(
-            'character_creation.classes.modal.buttons.titles.cantrip_bonus',
-          )}`"
-          :disabled="!bonuses.cantrips.selected.includes(cantrip) && bonuses.cantrips.amount === 0"
-          @click="openModalWithSpellData(cantrip)"
-        >
-          <SpellDisplay :spell="cantrip" :learnedSpellIDs="selectedCantripIDs" hasWrapper />
-        </button>
-      </div>
-    </div>
-
-    <div v-if="level1Spells && level1Spells.choices" class="bonus-section">
-      <h1 class="card-subheader">
-        {{ $t('general_labels.choose') }}
-        {{ level1Spells.amount }}
-        {{ $t('general_labels.level_1_spell', level1Spells.amount) }}
-      </h1>
-      <div class="bonus-item-area">
-        <button
-          v-for="(level1Spell, level1SpellIndex) in level1Spells.choices"
-          :id="`level-1-spell-bonus-${level1SpellIndex}`"
-          :key="`level-1-spell-bonus-${level1SpellIndex}`"
-          class="bonus-item spell-item card"
-          :class="{
-            selected: bonuses.level1Spells.selected.includes(level1Spell),
-          }"
-          :title="`${level1Spell.name} ${$t(
-            'character_creation.classes.modal.buttons.titles.level_1_spell_bonus',
-          )}`"
-          :disabled="
-            !bonuses.level1Spells.selected.includes(level1Spell) &&
-            bonuses.level1Spells.amount === 0
-          "
-          @click="openModalWithSpellData(level1Spell)"
-        >
-          <SpellDisplay :spell="level1Spell" :learnedSpellIDs="selectedLevel1SpellIDs" hasWrapper />
-        </button>
-      </div>
-    </div>
-
-    <div v-if="tools && tools.choices" class="bonus-section">
-      <h1 class="card-subheader">
-        {{ $t('general_labels.choose') }}
-        {{ tools.amount }}
-        {{ $t('general_labels.tool_proficiency', tools.amount) }}
-      </h1>
-      <div class="bonus-item-area">
-        <button
-          v-for="(tool, toolIndex) in tools.choices"
-          :id="`tool-bonus-${toolIndex}`"
-          :key="`tool-bonus-${toolIndex}`"
-          class="bonus-item card"
-          :class="{ selected: bonuses.tools.selected.includes(tool) }"
-          :title="`${tool} ${$t('character_creation.classes.modal.buttons.titles.tool_bonus')}`"
-          :disabled="!bonuses.tools.selected.includes(tool) && bonuses.tools.amount === 0"
-          @click="updateToolSelections(tool)"
-        >
-          <p class="bonus-item-label">{{ tool }}</p>
-        </button>
-      </div>
-    </div>
-
-    <div v-if="armors && armors.choices" class="bonus-section">
-      <h1 class="card-subheader">
-        {{ $t('general_labels.choose') }}
-        {{ armors.amount }}
-        {{ $t('general_labels.armor_proficiency', armors.amount) }}
-      </h1>
-      <div class="bonus-item-area">
-        <button
-          v-for="(armor, armorIndex) in armors.choices"
-          :id="`armor-bonus-${armorIndex}`"
-          :key="`armor-bonus-${armorIndex}`"
-          class="bonus-item card"
-          :class="{ selected: bonuses.armors.selected.includes(armor) }"
-          :title="`${armor} ${$t('character_creation.classes.modal.buttons.titles.armor_bonus')}`"
-          :disabled="!bonuses.armors.selected.includes(armor) && bonuses.armors.amount === 0"
-          @click="updateArmorSelections(armor)"
-        >
-          <p class="bonus-item-label">
-            {{ armor }}
-          </p>
-        </button>
-      </div>
-    </div>
-
-    <div v-if="weapons && weapons.choices" class="bonus-section">
-      <h1 class="card-subheader">
-        {{ $t('general_labels.choose') }}
-        {{ weapons.amount }}
-        {{ $t('general_labels.weapon_proficiency', weapons.amount) }}
-      </h1>
-      <div class="bonus-item-area">
-        <button
-          v-for="(weapon, weaponIndex) in weapons.choices"
-          :id="`weapon-bonus-${weaponIndex}`"
-          :key="`weapon-bonus-${weaponIndex}`"
-          class="bonus-item card"
-          :class="{ selected: bonuses.weapons.selected.includes(weapon) }"
-          :title="`${weapon} ${$t('character_creation.classes.modal.buttons.titles.weapon_bonus')}`"
-          :disabled="!bonuses.weapons.selected.includes(weapon) && bonuses.weapons.amount === 0"
-          @click="updateWeaponSelections(weapon)"
-        >
-          <p class="bonus-item-label">
-            {{ weapon }}
-          </p>
-        </button>
-      </div>
-    </div>
-
-    <div v-if="equipment && equipment.choices" class="bonus-section">
-      <div
-        v-for="(choice, equipmentIndex) in equipment.choices"
-        :key="`equipment-choice-${equipmentIndex}`"
-        class="bonus-section-loop"
-      >
-        <h1 class="card-subheader">
-          {{ $t('general_labels.choose') }}
-          {{ choice.amount }}
-          {{ $t('general_labels.equipment_item', choice.amount) }}
-        </h1>
-        <div
-          v-for="(itemGroup, choiceIndex) in choice.choices"
-          :key="`equipment-item-group-${choiceIndex}`"
-          class="bonus-item-area item-group-area"
-          :class="{
-            'item-group-area-or': choiceIndex < choice.choices.length - 1,
-          }"
-        >
-          <div class="sub-area">
-            <button
-              v-for="(item, itemIndex) in getAvailableItems(itemGroup, choice.choices)"
-              :id="`equipment-bonus-${itemIndex}`"
-              :key="`equipment-item-${itemIndex}`"
-              class="bonus-item card"
-              :class="{
-                selected: choice.selected.includes(item),
-                'armor-item': item.itemType && item.itemType === CONSTS.ARMOR,
-                'weapon-item': item.itemType && item.itemType === CONSTS.WEAPON,
-                'pack-item': checkIsAPack(itemGroup),
-              }"
-              :title="`${
-                item.pack ? $t(`packs.${item.pack}.title`) : item.name ? item.name : item
-              } ${$t('character_creation.classes.modal.buttons.titles.general')}`"
-              :disabled="!choice.selected.includes(item) && choice.amount === 0"
-              @click="updateEquipmentSelections(item, equipment.choices.indexOf(choice))"
-            >
-              <ArmorDisplay
-                v-if="item.itemType && item.itemType === CONSTS.ARMOR"
-                :armorData="item"
-                :proficient="isArmorProficient(item)"
-                hasWrapper
-              />
-              <WeaponDisplay
-                v-else-if="item.itemType && item.itemType === CONSTS.WEAPON"
-                :weaponData="item"
-                :proficient="isWeaponProficient(item)"
-                hasWrapper
-              />
-              <PackDisplay v-else-if="checkIsAPack(itemGroup)" :pack="item.pack" hasWrapper />
-              <p v-else class="bonus-item-label">
-                {{ item }}
-              </p>
-            </button>
-          </div>
-          <p v-if="choiceIndex < choice.choices.length - 1" class="equipment-or">
-            {{ $t('general_labels.or').toUpperCase() }}
-          </p>
-        </div>
-      </div>
-    </div>
-
-    <div v-if="showSpellData" id="spell-data-modal" class="modal">
-      <div id="spell-data-card" v-on-clickaway="closeModal" class="card">
-        <div id="spell-data-header-area">
-          <h1 id="spell-data-header" class="card-header">
-            {{ displayedSpellData.name }}
-          </h1>
-
-          <button
-            class="close-modal-button icon-button"
-            :title="$t('spell_library.buttons.titles.close')"
-            @click="closeModal"
-          >
-            <mdicon name="close" />
-          </button>
-        </div>
-
-        <div id="spell-data-body-area">
-          <SpellData :spellData="displayedSpellData" />
-        </div>
-
-        <div id="spell-data-footer-area" class="card-footer">
-          <button
-            v-if="!bonuses[displayedSpellData.type].selected.includes(displayedSpellData)"
-            id="learn-spell-button"
-            class="primary-button"
-            :title="$t('spell_library.buttons.titles.learn_spell')"
-            @click="updateSpellSelections(displayedSpellData.type)"
-          >
-            {{ $t('spell_library.buttons.learn_spell') }}
-          </button>
-          <button
-            v-else
-            id="unlearn-spell-button"
-            class="red-button"
-            :title="$t('spell_library.buttons.titles.forget_spell')"
-            @click="updateSpellSelections(displayedSpellData.type)"
-          >
-            {{ $t('spell_library.buttons.forget_spell') }}
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-</template>
-
-<script>
+<!-- <script>
 import { mapGetters } from 'vuex';
-import { mixin as clickaway } from 'vue-clickaway';
-import { isEqual } from 'lodash';
-import ArmorDisplay from '@/components/general/ArmorDisplay.vue';
-import LanguageDisplay from '@/components/general/LanguageDisplay.vue';
-import PackDisplay from '@/components/general/PackDisplay.vue';
-import SpellData from '@/components/spellLibrary/SpellData.vue';
-import SpellDisplay from '@/components/general/SpellDisplay.vue';
-import WeaponDisplay from '@/components/general/WeaponDisplay.vue';
-
-import armorsJSON from '@/dataJSON/armorsJSON.js';
-import cantripsJSON from '@/dataJSON/spellsJSON/cantripsJSON.js';
-import favoredEnemiesJSON from '@/dataJSON/favoredEnemiesJSON.js';
-import favoredTerrainsJSON from '@/dataJSON/favoredTerrainsJSON.js';
-import level1JSON from '@/dataJSON/spellsJSON/level1JSON.js';
-import musicalInstrumentsJSON from '@/dataJSON/musicalInstrumentsJSON.js';
-import skillsJSON from '@/dataJSON/skillsJSON.js';
-import statsJSON from '@/dataJSON/statsJSON';
-import weaponsJSON from '@/dataJSON/weaponsJSON';
 
 export default {
-  name: 'BonusSelections',
-  components: {
-    ArmorDisplay,
-    LanguageDisplay,
-    PackDisplay,
-    SpellData,
-    SpellDisplay,
-    WeaponDisplay,
-  },
-  mixins: [clickaway],
-  props: {
-    classData: {
-      type: Object,
-      required: true,
-    },
-  },
-  data() {
-    return {
-      allowedEnemyLanguages: [],
-      availableLands: {
-        arctic: [
-          this.$t('character_creation.classes.druid.lands.arctic.hold_person'),
-          this.$t('character_creation.classes.druid.lands.arctic.spike_growth'),
-          this.$t('character_creation.classes.druid.lands.arctic.sleet_storm'),
-          this.$t('character_creation.classes.druid.lands.arctic.slow'),
-          this.$t('character_creation.classes.druid.lands.arctic.freedom_of_movement'),
-          this.$t('character_creation.classes.druid.lands.arctic.ice_storm'),
-          this.$t('character_creation.classes.druid.lands.arctic.commune_with_nature'),
-          this.$t('character_creation.classes.druid.lands.arctic.cone_of_cold'),
-        ],
-        coastal: [
-          this.$t('character_creation.classes.druid.lands.coastal.mirror_image'),
-          this.$t('character_creation.classes.druid.lands.coastal.misty_step'),
-          this.$t('character_creation.classes.druid.lands.coastal.water_breathing'),
-          this.$t('character_creation.classes.druid.lands.coastal.water_walk'),
-          this.$t('character_creation.classes.druid.lands.coastal.control_water'),
-          this.$t('character_creation.classes.druid.lands.coastal.freedom_of_movement'),
-          this.$t('character_creation.classes.druid.lands.coastal.conjure_elemental'),
-          this.$t('character_creation.classes.druid.lands.coastal.scrying'),
-        ],
-        desert: [
-          this.$t('character_creation.classes.druid.lands.desert.blur'),
-          this.$t('character_creation.classes.druid.lands.desert.silence'),
-          this.$t('character_creation.classes.druid.lands.desert.create_food_and_water'),
-          this.$t('character_creation.classes.druid.lands.desert.protection_from_energy'),
-          this.$t('character_creation.classes.druid.lands.desert.blight'),
-          this.$t('character_creation.classes.druid.lands.desert.hallucinatory_terrain'),
-          this.$t('character_creation.classes.druid.lands.desert.insect_plague'),
-          this.$t('character_creation.classes.druid.lands.desert.wall_of_stone'),
-        ],
-        forest: [
-          this.$t('character_creation.classes.druid.lands.forest.barkskin'),
-          this.$t('character_creation.classes.druid.lands.forest.spider_climb'),
-          this.$t('character_creation.classes.druid.lands.forest.call_lightning'),
-          this.$t('character_creation.classes.druid.lands.forest.plant_growth'),
-          this.$t('character_creation.classes.druid.lands.forest.divination'),
-          this.$t('character_creation.classes.druid.lands.forest.freedom_of_movement'),
-          this.$t('character_creation.classes.druid.lands.forest.commune_with_nature'),
-          this.$t('character_creation.classes.druid.lands.forest.tree_stride'),
-        ],
-        grassland: [
-          this.$t('character_creation.classes.druid.lands.grassland.invisibility'),
-          this.$t('character_creation.classes.druid.lands.grassland.pass_without_trace'),
-          this.$t('character_creation.classes.druid.lands.grassland.daylight'),
-          this.$t('character_creation.classes.druid.lands.grassland.haste'),
-          this.$t('character_creation.classes.druid.lands.grassland.divination'),
-          this.$t('character_creation.classes.druid.lands.grassland.freedom_of_movement'),
-          this.$t('character_creation.classes.druid.lands.grassland.dream'),
-          this.$t('character_creation.classes.druid.lands.grassland.insect_plague'),
-        ],
-        mountain: [
-          this.$t('character_creation.classes.druid.lands.mountain.spider_climb'),
-          this.$t('character_creation.classes.druid.lands.mountain.spike_growth'),
-          this.$t('character_creation.classes.druid.lands.mountain.lightning_bolt'),
-          this.$t('character_creation.classes.druid.lands.mountain.meld_into_stone'),
-          this.$t('character_creation.classes.druid.lands.mountain.stone_shape'),
-          this.$t('character_creation.classes.druid.lands.mountain.stoneskin'),
-          this.$t('character_creation.classes.druid.lands.mountain.passwall'),
-          this.$t('character_creation.classes.druid.lands.mountain.wall_of_stone'),
-        ],
-        swamp: [
-          this.$t('character_creation.classes.druid.lands.swamp.acid_arrow'),
-          this.$t('character_creation.classes.druid.lands.swamp.darkness'),
-          this.$t('character_creation.classes.druid.lands.swamp.water_walk'),
-          this.$t('character_creation.classes.druid.lands.swamp.stinking_cloud'),
-          this.$t('character_creation.classes.druid.lands.swamp.freedom_of_movement'),
-          this.$t('character_creation.classes.druid.lands.swamp.locate_creature'),
-          this.$t('character_creation.classes.druid.lands.swamp.insect_plague'),
-          this.$t('character_creation.classes.druid.lands.swamp.scrying'),
-        ],
-      },
-      CONSTS: {
-        ARMOR: 'armor',
-        WEAPON: 'weapon',
-      },
-      showSpellData: false,
-    };
-  },
   computed: {
     ...mapGetters('characterCreation', ['selectedClass', 'selectedRace']),
-    armors() {
-      return this.bonuses?.armors ?? [];
-    },
-    bonuses() {
-      return this.classData?.bonuses;
-    },
-    cantrips() {
-      let allowedCantrips = [];
-      let filteredCantrips = {};
-
-      if (this.classData?.classFeatures?.availableSpells?.cantrips?.length > 0) {
-        cantripsJSON.forEach((cantrip) => {
-          this.classData?.classFeatures?.availableSpells?.cantrips.forEach((choice) => {
-            if (choice === cantrip.id) {
-              cantrip.type = 'cantrips';
-              allowedCantrips.push(cantrip);
-            }
-          });
-        });
-
-        filteredCantrips = {
-          choices: allowedCantrips,
-          amount: this.bonuses.cantrips.amount,
-          selected: this.bonuses.cantrips.selected,
-        };
-      }
-
-      return filteredCantrips;
-    },
-    dragonAncestors() {
-      return this.bonuses?.dragonAncestors ?? [];
-    },
-    enemyLanguages() {
-      let choices = [];
-      if (this.bonuses?.enemyLanguages) {
-        if (this.bonuses?.enemyLanguages?.choices?.[0] === 'all') {
-          let langs = favoredEnemiesJSON.map((enemy) => enemy.languages);
-          let langsConcat = [].concat.apply([], langs);
-          let uniqueLangs = [...new Set(langsConcat)];
-          // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-          this.bonuses.enemyLanguages.choices = uniqueLangs;
-        }
-        choices = this.bonuses.enemyLanguages;
-      }
-      return choices;
-    },
-    equipment() {
-      return this.bonuses?.equipment ?? [];
-    },
-    expertises() {
-      return this.bonuses?.expertises ?? [];
-    },
     favoredEnemies() {
       let choices = [];
       if (this.bonuses?.favoredEnemies) {
@@ -807,15 +26,6 @@ export default {
       }
       return choices;
     },
-    fightingStyles() {
-      return this.bonuses?.fightingStyles ?? [];
-    },
-    hitPoints() {
-      return this.bonuses?.hitPoints ?? [];
-    },
-    lands() {
-      return this.bonuses?.lands ?? [];
-    },
     level1Spells() {
       let allowedLevel1Spells = [];
       let filteredLevel1Spells = {};
@@ -827,7 +37,7 @@ export default {
         level1JSON.forEach((level1Spell) => {
           this.classData?.classFeatures?.availableSpells?.level1Spells.forEach((choice) => {
             if (choice === level1Spell.id) {
-              level1Spell.type = 'level1Spells';
+              level1Spell.level = 'level1Spell';
               allowedLevel1Spells.push(level1Spell);
             }
           });
@@ -901,9 +111,6 @@ export default {
       }
       return choices;
     },
-    weapons() {
-      return this.bonuses?.weapons ?? [];
-    },
   },
   created() {
     this.filterEnemyLanguages();
@@ -932,68 +139,68 @@ export default {
       let weaponsAreValid = false;
       let equipmentSelectionsAreValid = true;
 
-      if (this.lands && Object.entries(this.lands)?.length > 0) {
-        if (this.lands.amount === 0) landsAreValid = true;
+      if (bonuses.value?.lands && Object.entries(bonuses.value?.lands)?.length > 0) {
+        if (bonuses.value?.lands.amount === 0) landsAreValid = true;
       } else landsAreValid = true;
 
-      if (this.fightingStyles && Object.entries(this.fightingStyles)?.length > 0) {
-        if (this.fightingStyles.amount === 0) fightingStylesAreValid = true;
+      if (bonuses.value?.fightingStyles && Object.entries(bonuses.value?.fightingStyles)?.length > 0) {
+        if (bonuses.value?.fightingStyles.amount === 0) fightingStylesAreValid = true;
       } else fightingStylesAreValid = true;
 
-      if (this.favoredEnemies && Object.entries(this.favoredEnemies)?.length > 0) {
-        if (this.favoredEnemies.amount === 0) favoredEnemiesAreValid = true;
+      if (bonuses.value?.favoredEnemies && Object.entries(bonuses.value?.favoredEnemies)?.length > 0) {
+        if (bonuses.value?.favoredEnemies.amount === 0) favoredEnemiesAreValid = true;
       } else favoredEnemiesAreValid = true;
 
-      if (this.enemyLanguages && Object.entries(this.enemyLanguages)?.length > 0) {
-        if (this.enemyLanguages.amount === 0) enemyLanguagesAreValid = true;
+      if (bonuses.value?.enemyLanguages && Object.entries(bonuses.value?.enemyLanguages)?.length > 0) {
+        if (bonuses.value?.enemyLanguages.amount === 0) enemyLanguagesAreValid = true;
       } else enemyLanguagesAreValid = true;
 
-      if (this.favoredTerrains && Object.entries(this.favoredTerrains)?.length > 0) {
-        if (this.favoredTerrains.amount === 0) favoredTerrainsAreValid = true;
+      if (bonuses.value?.favoredTerrains && Object.entries(bonuses.value?.favoredTerrains)?.length > 0) {
+        if (bonuses.value?.favoredTerrains.amount === 0) favoredTerrainsAreValid = true;
       } else favoredTerrainsAreValid = true;
 
-      if (this.dragonAncestors && Object.entries(this.dragonAncestors)?.length > 0) {
-        if (this.dragonAncestors.amount === 0) dragonAncestorsAreValid = true;
+      if (bonuses.value?.dragonAncestors && Object.entries(bonuses.value?.dragonAncestors)?.length > 0) {
+        if (bonuses.value?.dragonAncestors.amount === 0) dragonAncestorsAreValid = true;
       } else dragonAncestorsAreValid = true;
 
-      if (this.hitPoints && Object.entries(this.hitPoints)?.length > 0) {
-        if (this.hitPoints.amount === 0) hitPointsAreValid = true;
+      if (bonuses.value?.hitPoints && Object.entries(bonuses.value?.hitPoints)?.length > 0) {
+        if (bonuses.value?.hitPoints.amount === 0) hitPointsAreValid = true;
       } else hitPointsAreValid = true;
 
-      if (this.stats && Object.entries(this.stats)?.length > 0) {
-        if (this.stats.amount === 0) statsAreValid = true;
+      if (bonuses.value?.stats && Object.entries(bonuses.value?.stats)?.length > 0) {
+        if (bonuses.value?.stats.amount === 0) statsAreValid = true;
       } else statsAreValid = true;
 
-      if (this.skills && Object.entries(this.skills)?.length > 0) {
-        if (this.skills.amount === 0) skillsAreValid = true;
+      if (bonuses.value?.skills && Object.entries(bonuses.value?.skills)?.length > 0) {
+        if (bonuses.value?.skills.amount === 0) skillsAreValid = true;
       } else skillsAreValid = true;
 
-      if (this.expertises && Object.entries(this.expertises)?.length > 0) {
-        if (this.expertises.amount === 0) expertisesAreValid = true;
+      if (bonuses.value?.expertises && Object.entries(bonuses.value?.expertises)?.length > 0) {
+        if (bonuses.value?.expertises.amount === 0) expertisesAreValid = true;
       } else expertisesAreValid = true;
 
-      if (this.spellModifiers && Object.entries(this.spellModifiers)?.length > 0) {
-        if (this.spellModifiers.amount === 0) spellModifiersAreValid = true;
+      if (bonuses.value?.spellModifiers && Object.entries(bonuses.value?.spellModifiers)?.length > 0) {
+        if (bonuses.value?.spellModifiers.amount === 0) spellModifiersAreValid = true;
       } else spellModifiersAreValid = true;
 
-      if (this.cantrips && Object.entries(this.cantrips)?.length > 0) {
-        if (this.cantrips.amount === 0) cantripsAreValid = true;
+      if (bonuses.value?.cantrips && Object.entries(bonuses.value?.cantrips)?.length > 0) {
+        if (bonuses.value?.cantrips.amount === 0) cantripsAreValid = true;
       } else cantripsAreValid = true;
 
-      if (this.level1Spells && Object.entries(this.level1Spells)?.length > 0) {
-        if (this.level1Spells.amount === 0) level1SpellsAreValid = true;
+      if (bonuses.value?.level1Spells && Object.entries(bonuses.value?.level1Spells)?.length > 0) {
+        if (bonuses.value?.level1Spells.amount === 0) level1SpellsAreValid = true;
       } else level1SpellsAreValid = true;
 
-      if (this.tools && Object.entries(this.tools)?.length > 0) {
-        if (this.tools.amount === 0) toolsAreValid = true;
+      if (bonuses.value?.tools && Object.entries(bonuses.value?.tools)?.length > 0) {
+        if (bonuses.value?.tools.amount === 0) toolsAreValid = true;
       } else toolsAreValid = true;
 
-      if (this.armors && Object.entries(this.armors)?.length > 0) {
-        if (this.armors.amount === 0) armorsAreValid = true;
+      if (bonuses.value?.armors && Object.entries(bonuses.value?.armors)?.length > 0) {
+        if (bonuses.value?.armors.amount === 0) armorsAreValid = true;
       } else armorsAreValid = true;
 
-      if (this.weapons && Object.entries(this.weapons)?.length > 0) {
-        if (this.weapons.amount === 0) weaponsAreValid = true;
+      if (bonuses.value?.weapons && Object.entries(bonuses.value?.weapons)?.length > 0) {
+        if (bonuses.value?.weapons.amount === 0) weaponsAreValid = true;
       } else weaponsAreValid = true;
 
       let equipmentListsValidity = [];
@@ -1081,8 +288,8 @@ export default {
         martial_weapons: weaponsJSON
           .filter(
             (weapon) =>
-              weapon.weaponType === this.$t('weapons.types.martial_melee') ||
-              weapon.weaponType === this.$t('weapons.types.martial_ranged'),
+              weapon.weaponType === t('weapons.types.martial_melee') ||
+              weapon.weaponType === t('weapons.types.martial_ranged'),
           )
           .filter((weapon) => ![].concat.apply([], choiceGroups).includes(weapon.name))
           .filter((weapon) => weapon.id !== 'shortsword_right' && weapon.id !== 'shortsword_left')
@@ -1094,7 +301,7 @@ export default {
           .filter((instrument) => ![].concat.apply([], choiceGroups).includes(instrument.name))
           .map((instrument) => instrument.name),
         simple_melee_weapons: weaponsJSON
-          .filter((weapon) => weapon.weaponType === this.$t('weapons.types.simple_melee'))
+          .filter((weapon) => weapon.weaponType === t('weapons.types.simple_melee'))
           .filter((weapon) => ![].concat.apply([], choiceGroups).includes(weapon.name))
           .filter(
             (weapon) =>
@@ -1110,8 +317,8 @@ export default {
         simple_weapons: weaponsJSON
           .filter(
             (weapon) =>
-              weapon.weaponType === this.$t('weapons.types.simple_melee') ||
-              weapon.weaponType === this.$t('weapons.types.simple_ranged'),
+              weapon.weaponType === t('weapons.types.simple_melee') ||
+              weapon.weaponType === t('weapons.types.simple_ranged'),
           )
           .filter((weapon) => ![].concat.apply([], choiceGroups).includes(weapon.name))
           .filter(
@@ -1198,17 +405,17 @@ export default {
 
       const weaponTypes = {
         simple_weapons: [
-          this.$t('weapons.types.simple_melee'),
-          this.$t('weapons.types.simple_ranged'),
+          t('weapons.types.simple_melee'),
+          t('weapons.types.simple_ranged'),
         ],
-        simple_melee: [this.$t('weapons.types.simple_melee')],
-        simple_ranged: [this.$t('weapons.types.simple_ranged')],
+        simple_melee: [t('weapons.types.simple_melee')],
+        simple_ranged: [t('weapons.types.simple_ranged')],
         martial_weapons: [
-          this.$t('weapons.types.martial_melee'),
-          this.$t('weapons.types.martial_ranged'),
+          t('weapons.types.martial_melee'),
+          t('weapons.types.martial_ranged'),
         ],
-        martial_melee: [this.$t('weapons.types.martial_melee')],
-        martial_ranged: [this.$t('weapons.types.martial_ranged')],
+        martial_melee: [t('weapons.types.martial_melee')],
+        martial_ranged: [t('weapons.types.martial_ranged')],
       };
 
       this.classData.classFeatures.weapons.forEach((weap) => {
@@ -1437,213 +644,976 @@ export default {
     },
   },
 };
+</script> -->
+
+<script lang="ts" setup>
+import { computed, onBeforeMount, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
+// import { isEqual } from 'lodash';
+
+// import armorsJSON from '@/dataJSON/armorsJSON';
+import cantripsJSON from '@/dataJSON/spellsJSON/cantripsJSON';
+import favoredEnemiesJSON from '@/dataJSON/favoredEnemiesJSON';
+// import favoredTerrainsJSON from '@/dataJSON/favoredTerrainsJSON';
+// import level1JSON from '@/dataJSON/spellsJSON/level1JSON';
+// import musicalInstrumentsJSON from '@/dataJSON/musicalInstrumentsJSON';
+// import skillsJSON from '@/dataJSON/skillsJSON';
+// import statsJSON from '@/dataJSON/statsJSON';
+// import weaponsJSON from '@/dataJSON/weaponsJSON';
+
+// import ArmorDisplay from '@/components/general/ArmorDisplay.vue';
+// import LanguageDisplay from '@/components/general/LanguageDisplay.vue';
+// import PackDisplay from '@/components/general/PackDisplay.vue';
+// import SpellData from '@/components/spellLibrary/SpellData.vue';
+// import SpellDisplay from '@/components/general/SpellDisplay.vue';
+// import WeaponDisplay from '@/components/general/WeaponDisplay.vue';
+
+import type { Class, Spell } from '@/global-types';
+
+export interface Props {
+  classData: Class;
+}
+const componentProps = withDefaults(defineProps<Props>(), {});
+
+const { t } = useI18n();
+
+const allowedEnemyLanguages = ref([]);
+const availableLands = {
+  arctic: [
+    t('character_creation.classes.druid.lands.arctic.hold_person'),
+    t('character_creation.classes.druid.lands.arctic.spike_growth'),
+    t('character_creation.classes.druid.lands.arctic.sleet_storm'),
+    t('character_creation.classes.druid.lands.arctic.slow'),
+    t('character_creation.classes.druid.lands.arctic.freedom_of_movement'),
+    t('character_creation.classes.druid.lands.arctic.ice_storm'),
+    t('character_creation.classes.druid.lands.arctic.commune_with_nature'),
+    t('character_creation.classes.druid.lands.arctic.cone_of_cold'),
+  ],
+  coastal: [
+    t('character_creation.classes.druid.lands.coastal.mirror_image'),
+    t('character_creation.classes.druid.lands.coastal.misty_step'),
+    t('character_creation.classes.druid.lands.coastal.water_breathing'),
+    t('character_creation.classes.druid.lands.coastal.water_walk'),
+    t('character_creation.classes.druid.lands.coastal.control_water'),
+    t('character_creation.classes.druid.lands.coastal.freedom_of_movement'),
+    t('character_creation.classes.druid.lands.coastal.conjure_elemental'),
+    t('character_creation.classes.druid.lands.coastal.scrying'),
+  ],
+  desert: [
+    t('character_creation.classes.druid.lands.desert.blur'),
+    t('character_creation.classes.druid.lands.desert.silence'),
+    t('character_creation.classes.druid.lands.desert.create_food_and_water'),
+    t('character_creation.classes.druid.lands.desert.protection_from_energy'),
+    t('character_creation.classes.druid.lands.desert.blight'),
+    t('character_creation.classes.druid.lands.desert.hallucinatory_terrain'),
+    t('character_creation.classes.druid.lands.desert.insect_plague'),
+    t('character_creation.classes.druid.lands.desert.wall_of_stone'),
+  ],
+  forest: [
+    t('character_creation.classes.druid.lands.forest.barkskin'),
+    t('character_creation.classes.druid.lands.forest.spider_climb'),
+    t('character_creation.classes.druid.lands.forest.call_lightning'),
+    t('character_creation.classes.druid.lands.forest.plant_growth'),
+    t('character_creation.classes.druid.lands.forest.divination'),
+    t('character_creation.classes.druid.lands.forest.freedom_of_movement'),
+    t('character_creation.classes.druid.lands.forest.commune_with_nature'),
+    t('character_creation.classes.druid.lands.forest.tree_stride'),
+  ],
+  grassland: [
+    t('character_creation.classes.druid.lands.grassland.invisibility'),
+    t('character_creation.classes.druid.lands.grassland.pass_without_trace'),
+    t('character_creation.classes.druid.lands.grassland.daylight'),
+    t('character_creation.classes.druid.lands.grassland.haste'),
+    t('character_creation.classes.druid.lands.grassland.divination'),
+    t('character_creation.classes.druid.lands.grassland.freedom_of_movement'),
+    t('character_creation.classes.druid.lands.grassland.dream'),
+    t('character_creation.classes.druid.lands.grassland.insect_plague'),
+  ],
+  mountain: [
+    t('character_creation.classes.druid.lands.mountain.spider_climb'),
+    t('character_creation.classes.druid.lands.mountain.spike_growth'),
+    t('character_creation.classes.druid.lands.mountain.lightning_bolt'),
+    t('character_creation.classes.druid.lands.mountain.meld_into_stone'),
+    t('character_creation.classes.druid.lands.mountain.stone_shape'),
+    t('character_creation.classes.druid.lands.mountain.stoneskin'),
+    t('character_creation.classes.druid.lands.mountain.passwall'),
+    t('character_creation.classes.druid.lands.mountain.wall_of_stone'),
+  ],
+  swamp: [
+    t('character_creation.classes.druid.lands.swamp.acid_arrow'),
+    t('character_creation.classes.druid.lands.swamp.darkness'),
+    t('character_creation.classes.druid.lands.swamp.water_walk'),
+    t('character_creation.classes.druid.lands.swamp.stinking_cloud'),
+    t('character_creation.classes.druid.lands.swamp.freedom_of_movement'),
+    t('character_creation.classes.druid.lands.swamp.locate_creature'),
+    t('character_creation.classes.druid.lands.swamp.insect_plague'),
+    t('character_creation.classes.druid.lands.swamp.scrying'),
+  ],
+};
+const CONSTS = {
+  ARMOR: 'armor',
+  WEAPON: 'weapon',
+};
+const showSpellData = ref(false);
+
+const bonuses = computed(() => {
+  return componentProps.classData?.bonuses || {};
+});
+
+onBeforeMount(() => {
+  // ! TODO: Remove this example
+  // if (bonuses.value?.artisanTools?.choices[0] === 'all')
+  //   bonuses.value.artisanTools.choices = artisanToolsJSON.map((tool) => tool.name);
+
+  if (bonuses.value?.enemyLanguages?.choices[0] === 'all') {
+    const langs = favoredEnemiesJSON.map((enemy) => enemy.languages);
+    const langsConcat = ([] as string[]).concat(...langs);
+    const uniqueLangs = [...new Set(langsConcat)];
+    bonuses.value.enemyLanguages.choices = uniqueLangs;
+  }
+
+  if (bonuses.value?.cantrips?.amount) {
+    const allowedCantrips: Spell[] = [];
+    if (componentProps.classData?.classFeatures?.availableSpells?.cantrips?.length) {
+      cantripsJSON.forEach((cantrip: Spell) => {
+        componentProps.classData?.classFeatures?.availableSpells?.cantrips?.forEach((choice) => {
+          if (choice === cantrip.id) {
+            cantrip.level = 'cantrip';
+            allowedCantrips.push(cantrip);
+          }
+        });
+      });
+    }
+    bonuses.value.cantrips.choices = allowedCantrips;
+  }
+});
 </script>
 
+<template>
+  <!-- <div class="bonus-selections" :class="{ 'class-selected': selectedClass.id }"> -->
+  <div class="bonus-selections">
+    <div class="input-area">
+      <label for="custom-class-input">
+        {{ $t('character_creation.classes.modal.inputs.class') }}
+      </label>
+      <!-- <input
+        id="custom-class-input"
+        v-model="componentProps.classData.name"
+        @input="checkIsValid"
+      /> -->
+    </div>
+
+    <h1 class="bonus-header card-header">
+      {{ $t('general_labels.select_bonus') }}
+    </h1>
+
+    <!-- ! TODO: Make sure there are no extra ?. -->
+    <!-- <div v-if="bonuses.value?.lands && bonuses.value?.lands.choices" class="bonus-section">
+      <h1 class="card-subheader">
+        {{ $t('general_labels.choose') }}
+        {{ bonuses.value?.lands.amount }}
+        {{ $t('general_labels.land', bonuses.value?.lands.amount) }}
+      </h1>
+      <h2 class="mini-subheader">
+        {{ $t('character_creation.classes.druid.land') }}
+      </h2>
+      <div class="bonus-item-area">
+        <button
+          v-for="(land, landIndex) in bonuses.value?.lands.choices"
+          :id="`land-bonus-${landIndex}`"
+          :key="`land-bonus-${landIndex}`"
+          class="bonus-item card pack-item land-item"
+          :class="{ selected: bonuses.value?.lands.selected.includes(land) }"
+          :title="`${$t(`character_creation.classes.druid.lands.${land}.title`)} ${$t(
+            'character_creation.classes.modal.buttons.titles.land_bonus',
+          )}`"
+          :disabled="!bonuses.value?.lands.selected.includes(land) && bonuses.value?.lands.amount === 0"
+          @click="updateLandSelections(land)"
+        >
+          <div class="pack-div">
+            <p class="class-feature-title">
+              {{ $t(`character_creation.classes.druid.lands.${land}.title`) }}
+            </p>
+            <div class="pack-items-list">
+              <ul>
+                <li
+                  v-for="(landSpell, landSpellIndex) in availableLands[land]"
+                  :key="`land-spell-${landSpellIndex}`"
+                >
+                  {{ landSpell }}
+                </li>
+              </ul>
+            </div>
+          </div>
+        </button>
+      </div>
+    </div> -->
+
+    <!-- <div v-if="bonuses.value?.fightingStyles && bonuses.value?.fightingStyles.choices" class="bonus-section">
+      <h1 class="card-subheader">
+        {{ $t('general_labels.choose') }}
+        {{ bonuses.value?.fightingStyles.amount }}
+        {{ $t('general_labels.fighting_style', bonuses.value?.fightingStyles.amount) }}
+      </h1>
+      <h2 class="mini-subheader">
+        {{ $t('character_creation.classes.fighter.fighting_style') }}
+      </h2>
+      <div class="bonus-item-area">
+        <button
+          v-for="(fightingStyle, fightingStyleIndex) in bonuses.value?.fightingStyles.choices"
+          :id="`fighting-style-bonus-${fightingStyleIndex}`"
+          :key="`fighting-style-bonus-${fightingStyleIndex}`"
+          class="bonus-item card fighting-style-item"
+          :class="{
+            selected: bonuses.value?.fightingStyles.selected.includes(fightingStyle),
+          }"
+          :title="`${$t(
+            `character_creation.classes.fighter.fighting_styles.${fightingStyle}.title`,
+          )} ${$t('character_creation.classes.modal.buttons.titles.fighting_style_bonus')}`"
+          :disabled="
+            !bonuses.value?.fightingStyles.selected.includes(fightingStyle) &&
+            bonuses.value?.fightingStyles.amount === 0
+          "
+          @click="updateFightingStyleSelections(fightingStyle)"
+        >
+          <p class="class-feature-title">
+            {{ $t(`character_creation.classes.fighter.fighting_styles.${fightingStyle}.title`) }}
+          </p>
+          <p class="class-feature-description">
+            {{
+              $t(`character_creation.classes.fighter.fighting_styles.${fightingStyle}.description`)
+            }}
+          </p>
+        </button>
+      </div>
+    </div> -->
+
+    <!-- <div v-if="bonuses.value?.favoredEnemies && bonuses.value?.favoredEnemies.choices" class="bonus-section">
+      <h1 class="card-subheader">
+        {{ $t('general_labels.choose') }}
+        {{ bonuses.value?.favoredEnemies.amount }}
+        {{ $t('general_labels.favored_enemy', bonuses.value?.favoredEnemies.amount) }}
+      </h1>
+      <h2 class="mini-subheader">
+        {{ $t('character_creation.classes.ranger.favored_enemy.subheader') }}
+      </h2>
+      <div class="bonus-item-area">
+        <button
+          v-for="(favoredEnemy, favoredEnemyIndex) in bonuses.value?.favoredEnemies.choices"
+          :id="`favored-enemy-bonus-${favoredEnemyIndex}`"
+          :key="`favored-enemy-bonus-${favoredEnemyIndex}`"
+          class="bonus-item card"
+          :class="{
+            selected: bonuses.value?.favoredEnemies.selected.includes(favoredEnemy),
+          }"
+          :title="`${favoredEnemy} ${$t(
+            'character_creation.classes.modal.buttons.titles.favored_enemy',
+          )}`"
+          :disabled="
+            !bonuses.value?.favoredEnemies.selected.includes(favoredEnemy) &&
+            bonuses.value?.favoredEnemies.amount === 0
+          "
+          @click="updateFavoredEnemySelections(favoredEnemy)"
+        >
+          <p class="bonus-item-label favored-enemy-bonus-item-label">
+            {{ favoredEnemy }}
+          </p>
+        </button>
+      </div>
+    </div> -->
+
+    <!-- ! TODO: Should this if be "enemyLanguages"? -->
+    <!-- <div v-if="bonuses.value?.favoredEnemies && bonuses.value?.favoredEnemies.choices" class="bonus-section">
+      <h1 class="card-subheader">
+        {{ $t('general_labels.choose') }}
+        {{ bonuses.value?.enemyLanguages.amount }}
+        {{ $t('general_labels.enemy_language', bonuses.value?.enemyLanguages.amount) }}
+      </h1>
+      <h2 class="mini-subheader">
+        {{ $t('character_creation.classes.ranger.enemy_languages') }}
+      </h2>
+      <div class="bonus-item-area">
+        <button
+          v-for="(enemyLanguage, enemyLanguageIndex) in bonuses.value?.enemyLanguages.choices"
+          :id="`enemy-languages-bonus-${enemyLanguageIndex}`"
+          :key="`enemy-languages-bonus-${enemyLanguageIndex}`"
+          class="bonus-item bonus-item-large card"
+          :class="{
+            selected: bonuses.value?.enemyLanguages.selected.includes(enemyLanguage),
+          }"
+          :title="`${enemyLanguage} ${$t(
+            'character_creation.classes.modal.buttons.titles.enemy_languages',
+          )}`"
+          :disabled="
+            (!bonuses.value?.enemyLanguages.selected.includes(enemyLanguage) &&
+              bonuses.value?.enemyLanguages.amount === 0) ||
+            !allowedEnemyLanguages.includes(enemyLanguage)
+          "
+          @click="updateEnemyLanguageSelections(enemyLanguage)"
+        >
+          <LanguageDisplay
+            class="bonus-item-label enemy-language-bonus-item-label"
+            :language="enemyLanguage"
+            hasWrapper
+          />
+        </button>
+      </div>
+    </div> -->
+
+    <!-- <div v-if="bonuses.value?.favoredTerrains && bonuses.value?.favoredTerrains.choices" class="bonus-section">
+      <h1 class="card-subheader">
+        {{ $t('general_labels.choose') }}
+        {{ bonuses.value?.favoredTerrains.amount }}
+        {{ $t('general_labels.favored_terrain', bonuses.value?.favoredTerrains.amount) }}
+      </h1>
+      <h2 class="mini-subheader">
+        {{ $t('character_creation.classes.ranger.favored_terrain.subheader') }}
+      </h2>
+      <div class="bonus-item-area">
+        <button
+          v-for="(favoredTerrain, favoredTerrainIndex) in bonuses.value?.favoredTerrains.choices"
+          :id="`favored-terrain-bonus-${favoredTerrainIndex}`"
+          :key="`favored-terrain-bonus-${favoredTerrainIndex}`"
+          class="bonus-item card"
+          :class="{
+            selected: bonuses.value?.favoredTerrains.selected.includes(favoredTerrain),
+          }"
+          :title="`${favoredTerrain} ${$t(
+            'character_creation.classes.modal.buttons.titles.favored_terrain',
+          )}`"
+          :disabled="
+            !bonuses.value?.favoredTerrains.selected.includes(favoredTerrain) &&
+            bonuses.value?.favoredTerrains.amount === 0
+          "
+          @click="updateFavoredTerrainSelections(favoredTerrain)"
+        >
+          <p class="bonus-item-label">
+            {{ favoredTerrain }}
+          </p>
+        </button>
+      </div>
+    </div> -->
+
+    <!-- <div v-if="bonuses.value?.dragonAncestors && bonuses.value?.dragonAncestors.choices" class="bonus-section">
+      <h1 class="card-subheader">
+        {{ $t('general_labels.choose') }}
+        {{ bonuses.value?.dragonAncestors.amount }}
+        {{ $t('general_labels.dragon_ancestor', bonuses.value?.dragonAncestors.amount) }}
+      </h1>
+      <h2 class="mini-subheader">
+        {{ $t('character_creation.classes.sorcerer.dragon_ancestor.subheader') }}
+      </h2>
+      <div class="bonus-item-area">
+        <button
+          v-for="(dragonAncestor, dragonAncestorIndex) in bonuses.value?.dragonAncestors.choices"
+          :id="`dragon-ancestor-bonus-${dragonAncestorIndex}`"
+          :key="`dragon-ancestor-bonus-${dragonAncestorIndex}`"
+          class="bonus-item card"
+          :class="{
+            selected: bonuses.value?.dragonAncestors.selected.includes(dragonAncestor),
+          }"
+          :title="`${dragonAncestor.dragon} ${$t(
+            'character_creation.classes.modal.buttons.titles.dragon_ancestor',
+          )}`"
+          :disabled="
+            !bonuses.value?.dragonAncestors.selected.includes(dragonAncestor) &&
+            bonuses.value?.dragonAncestors.amount === 0
+          "
+          @click="updateDragonAncestorSelections(dragonAncestor)"
+        >
+          <p class="bonus-item-label-large">
+            {{ dragonAncestor.dragon }}
+          </p>
+          <p class="bonus-item-label">
+            {{ dragonAncestor.damageType }}
+          </p>
+        </button>
+      </div>
+    </div> -->
+
+    <!-- <div v-if="bonuses.value?.hitPoints && bonuses.value?.hitPoints.choices" class="bonus-section">
+      <h1 class="card-subheader">
+        {{ $t('general_labels.choose') }}
+        {{ bonuses.value?.hitPoints.amount }}
+        {{ $t('character_creation.classes.labels.hit_points_value') }}
+      </h1>
+      <h2 class="mini-subheader">
+        {{ $t('character_creation.classes.labels.hit_points_value_subheader') }}
+      </h2>
+      <div class="bonus-item-area">
+        <button
+          v-for="(hitPoint, hitPointIndex) in bonuses.value?.hitPoints.choices"
+          :id="`hit-point-bonus-${hitPointIndex}`"
+          :key="`hit-point-bonus-${hitPointIndex}`"
+          class="bonus-item card"
+          :class="{ selected: bonuses.value?.hitPoints.selected.includes(hitPoint) }"
+          :title="`${hitPoint} ${$t(
+            'character_creation.classes.modal.buttons.titles.hit_point_bonus',
+          )}`"
+          :disabled="
+            !bonuses.value?.hitPoints.selected.includes(hitPoint) && bonuses.value?.hitPoints.amount === 0
+          "
+          @click="updateHitPointSelections(hitPoint)"
+        >
+          <p class="bonus-item-number">
+            {{ hitPoint }}
+          </p>
+        </button>
+      </div>
+    </div> -->
+
+    <!-- <div v-if="bonuses.value?.stats && bonuses.value?.stats.choices" class="bonus-section">
+      <h1 class="card-subheader">
+        {{ $t('general_labels.choose') }}
+        {{ bonuses.value?.stats.amount }}
+        {{ $t('general_labels.stat_proficiency', bonuses.value?.stats.amount) }}
+      </h1>
+      <div class="bonus-item-area">
+        <button
+          v-for="(stat, statIndex) in bonuses.value?.stats.choices"
+          :id="`stat-bonus-${statIndex}`"
+          :key="`stat-bonus-${statIndex}`"
+          class="bonus-item card"
+          :class="{ selected: bonuses.value?.stats.selected.includes(stat) }"
+          :title="`${stat} ${$t('character_creation.classes.modal.buttons.titles.stat_bonus')}`"
+          :disabled="!bonuses.value?.stats.selected.includes(stat) && bonuses.value?.stats.amount === 0"
+          @click="updateStatSelections(stat)"
+        >
+          <p class="bonus-item-label">
+            {{ stat }}
+          </p>
+        </button>
+      </div>
+    </div> -->
+
+    <!-- <div v-if="bonuses.value?.skills && bonuses.value?.skills.choices" class="bonus-section">
+      <h1 class="card-subheader">
+        {{ $t('general_labels.choose') }}
+        {{ bonuses.value?.skills.amount }}
+        {{ $t('general_labels.skill_proficiency', bonuses.value?.skills.amount) }}
+      </h1>
+      <div class="bonus-item-area">
+        <button
+          v-for="(skill, skillIndex) in bonuses.value?.skills.choices"
+          :id="`skill-bonus-${skillIndex}`"
+          :key="`skill-bonus-${skillIndex}`"
+          class="bonus-item card"
+          :class="{ selected: bonuses.value?.skills.selected.includes(skill) }"
+          :title="`${skill} ${$t('character_creation.classes.modal.buttons.titles.skill_bonus')}`"
+          :disabled="!bonuses.value?.skills.selected.includes(skill) && bonuses.value?.skills.amount === 0"
+          @click="updateSkillSelections(skill)"
+        >
+          <p class="bonus-item-label skill-bonus-item-label">
+            {{ skill }}
+          </p>
+        </button>
+      </div>
+    </div> -->
+
+    <!-- <div v-if="bonuses.value?.expertises && bonuses.value?.expertises.choices" class="bonus-section">
+      <h1 class="card-subheader">
+        {{ $t('general_labels.choose') }}
+        {{ bonuses.value?.expertises.amount }}
+        {{ $t('general_labels.expertise', bonuses.value?.expertises.amount) }}
+      </h1>
+      <h2 class="mini-subheader">
+        {{ $t('character_creation.classes.rogue.expertise.subheader_1') }}
+      </h2>
+      <h2 class="mini-subheader">
+        {{ $t('character_creation.classes.rogue.expertise.subheader_2') }}
+      </h2>
+      <div class="bonus-item-area">
+        <button
+          v-for="(expertise, expertiseIndex) in bonuses.value?.expertises.choices"
+          :id="`expertise-bonus-${expertiseIndex}`"
+          :key="`expertise-bonus-${expertiseIndex}`"
+          class="bonus-item card"
+          :class="{ selected: bonuses.value?.expertises.selected.includes(expertise) }"
+          :title="`${expertise} ${$t(
+            'character_creation.classes.modal.buttons.titles.expertise_bonus',
+          )}`"
+          :disabled="
+            (!bonuses.value?.expertises.selected.includes(expertise) && bonuses.value?.expertises.amount === 0) ||
+            (!bonuses.value?.skills.selected.includes(expertise) && expertiseIndex !== 0)
+          "
+          @click="updateExpertiseSelections(expertise)"
+        >
+          <p class="bonus-item-label expertise-bonus-item-label">
+            {{ expertise }}
+          </p>
+        </button>
+      </div>
+    </div> -->
+
+    <!-- <div v-if="bonuses.value?.spellModifiers && bonuses.value?.spellModifiers.choices" class="bonus-section">
+      <h1 class="card-subheader">
+        {{ $t('general_labels.choose') }}
+        {{ bonuses.value?.spellModifiers.amount }}
+        {{ $t('general_labels.spell_modifier', bonuses.value?.spellModifiers.amount) }}
+      </h1>
+      <h2 class="mini-subheader">
+        {{ $t('character_creation.classes.labels.spell_modifier') }}
+      </h2>
+      <div class="bonus-item-area">
+        <button
+          v-for="(spellModifier, spellModifierIndex) in bonuses.value?.spellModifiers.choices"
+          :id="`spell-modifier-bonus-${spellModifierIndex}`"
+          :key="`spell-modifier-bonus-${spellModifierIndex}`"
+          class="bonus-item card"
+          :class="{
+            selected: bonuses.value?.spellModifiers.selected.includes(spellModifier),
+          }"
+          :title="`${spellModifier} ${$t(
+            'character_creation.classes.modal.buttons.titles.spell_modifier_bonus',
+          )}`"
+          :disabled="
+            !bonuses.value?.spellModifiers.selected.includes(spellModifier) &&
+            bonuses.value?.spellModifiers.amount === 0
+          "
+          @click="updateSpellModifierSelections(spellModifier)"
+        >
+          <p class="bonus-item-label">
+            {{ spellModifier }}
+          </p>
+        </button>
+      </div>
+    </div> -->
+
+    <!-- <div v-if="bonuses.value?.cantrips && bonuses.value?.cantrips.choices" class="bonus-section">
+      <h1 class="card-subheader">
+        {{ $t('general_labels.choose') }}
+        {{ bonuses.value?.cantrips.amount }}
+        {{ $t('general_labels.cantrip', bonuses.value?.cantrips.amount) }}
+      </h1>
+      <div class="bonus-item-area">
+        <button
+          v-for="(cantrip, cantripIndex) in bonuses.value?.cantrips.choices"
+          :id="`cantrip-bonus-${cantripIndex}`"
+          :key="`cantrip-bonus-${cantripIndex}`"
+          class="bonus-item spell-item card"
+          :class="{ selected: bonuses.value?.cantrips.selected.includes(cantrip) }"
+          :title="`${cantrip.name} ${$t(
+            'character_creation.classes.modal.buttons.titles.cantrip_bonus',
+          )}`"
+          :disabled="!bonuses.value?.cantrips.selected.includes(cantrip) && bonuses.value?.cantrips.amount === 0"
+          @click="openModalWithSpellData(cantrip)"
+        >
+          <SpellDisplay :spell="cantrip" :learnedSpellIDs="selectedCantripIDs" hasWrapper />
+        </button>
+      </div>
+    </div> -->
+
+    <!-- <div v-if="bonuses.value?.level1Spells && bonuses.value?.level1Spells.choices" class="bonus-section">
+      <h1 class="card-subheader">
+        {{ $t('general_labels.choose') }}
+        {{ bonuses.value?.level1Spells.amount }}
+        {{ $t('general_labels.level_1_spell', bonuses.value?.level1Spells.amount) }}
+      </h1>
+      <div class="bonus-item-area">
+        <button
+          v-for="(level1Spell, level1SpellIndex) in bonuses.value?.level1Spells.choices"
+          :id="`level-1-spell-bonus-${level1SpellIndex}`"
+          :key="`level-1-spell-bonus-${level1SpellIndex}`"
+          class="bonus-item spell-item card"
+          :class="{
+            selected: bonuses.value?.level1Spells.selected.includes(level1Spell),
+          }"
+          :title="`${level1Spell.name} ${$t(
+            'character_creation.classes.modal.buttons.titles.level_1_spell_bonus',
+          )}`"
+          :disabled="
+            !bonuses.value?.level1Spells.selected.includes(level1Spell) &&
+            bonuses.value?.level1Spells.amount === 0
+          "
+          @click="openModalWithSpellData(level1Spell)"
+        >
+          <SpellDisplay :spell="level1Spell" :learnedSpellIDs="selectedLevel1SpellIDs" hasWrapper />
+        </button>
+      </div>
+    </div> -->
+
+    <!-- <div v-if="bonuses.value?.tools && bonuses.value?.tools.choices" class="bonus-section">
+      <h1 class="card-subheader">
+        {{ $t('general_labels.choose') }}
+        {{ tools.amount }}
+        {{ $t('general_labels.tool_proficiency', tools.amount) }}
+      </h1>
+      <div class="bonus-item-area">
+        <button
+          v-for="(tool, toolIndex) in tools.choices"
+          :id="`tool-bonus-${toolIndex}`"
+          :key="`tool-bonus-${toolIndex}`"
+          class="bonus-item card"
+          :class="{ selected: bonuses.tools.selected.includes(tool) }"
+          :title="`${tool} ${$t('character_creation.classes.modal.buttons.titles.tool_bonus')}`"
+          :disabled="!bonuses.tools.selected.includes(tool) && bonuses.tools.amount === 0"
+          @click="updateToolSelections(tool)"
+        >
+          <p class="bonus-item-label">{{ tool }}</p>
+        </button>
+      </div>
+    </div> -->
+
+    <!-- <div v-if="bonuses.value?.armors && bonuses.value?.armors.choices" class="bonus-section">
+      <h1 class="card-subheader">
+        {{ $t('general_labels.choose') }}
+        {{ bonuses.value?.armors.amount }}
+        {{ $t('general_labels.armor_proficiency', bonuses.value?.armors.amount) }}
+      </h1>
+      <div class="bonus-item-area">
+        <button
+          v-for="(armor, armorIndex) in bonuses.value?.armors.choices"
+          :id="`armor-bonus-${armorIndex}`"
+          :key="`armor-bonus-${armorIndex}`"
+          class="bonus-item card"
+          :class="{ selected: bonuses.value?.armors.selected.includes(armor) }"
+          :title="`${armor} ${$t('character_creation.classes.modal.buttons.titles.armor_bonus')}`"
+          :disabled="!bonuses.value?.armors.selected.includes(armor) && bonuses.value?.armors.amount === 0"
+          @click="updateArmorSelections(armor)"
+        >
+          <p class="bonus-item-label">
+            {{ armor }}
+          </p>
+        </button>
+      </div>
+    </div> -->
+
+    <!-- <div v-if="bonuses.value?.weapons && bonuses.value?.weapons.choices" class="bonus-section">
+      <h1 class="card-subheader">
+        {{ $t('general_labels.choose') }}
+        {{ bonuses.value?.weapons.amount }}
+        {{ $t('general_labels.weapon_proficiency', bonuses.value?.weapons.amount) }}
+      </h1>
+      <div class="bonus-item-area">
+        <button
+          v-for="(weapon, weaponIndex) in bonuses.value?.weapons.choices"
+          :id="`weapon-bonus-${weaponIndex}`"
+          :key="`weapon-bonus-${weaponIndex}`"
+          class="bonus-item card"
+          :class="{ selected: bonuses.value?.weapons.selected.includes(weapon) }"
+          :title="`${weapon} ${$t('character_creation.classes.modal.buttons.titles.weapon_bonus')}`"
+          :disabled="!bonuses.value?.weapons.selected.includes(weapon) && bonuses.value?.weapons.amount === 0"
+          @click="updateWeaponSelections(weapon)"
+        >
+          <p class="bonus-item-label">
+            {{ weapon }}
+          </p>
+        </button>
+      </div>
+    </div> -->
+
+    <!-- <div v-if="bonuses.value?.equipment && bonuses.value?.equipment.choices" class="bonus-section">
+      <div
+        v-for="(choice, equipmentIndex) in bonuses.value?.equipment.choices"
+        :key="`equipment-choice-${equipmentIndex}`"
+        class="bonus-section-loop"
+      >
+        <h1 class="card-subheader">
+          {{ $t('general_labels.choose') }}
+          {{ choice.amount }}
+          {{ $t('general_labels.equipment_item', choice.amount) }}
+        </h1>
+        <div
+          v-for="(itemGroup, choiceIndex) in choice.choices"
+          :key="`equipment-item-group-${choiceIndex}`"
+          class="bonus-item-area item-group-area"
+          :class="{
+            'item-group-area-or': choiceIndex < choice.choices.length - 1,
+          }"
+        >
+          <div class="sub-area">
+            <button
+              v-for="(item, itemIndex) in getAvailableItems(itemGroup, choice.choices)"
+              :id="`equipment-bonus-${itemIndex}`"
+              :key="`equipment-item-${itemIndex}`"
+              class="bonus-item card"
+              :class="{
+                selected: choice.selected.includes(item),
+                'armor-item': item.itemType && item.itemType === CONSTS.ARMOR,
+                'weapon-item': item.itemType && item.itemType === CONSTS.WEAPON,
+                'pack-item': checkIsAPack(itemGroup),
+              }"
+              :title="`${
+                item.pack ? $t(`packs.${item.pack}.title`) : item.name ? item.name : item
+              } ${$t('character_creation.classes.modal.buttons.titles.general')}`"
+              :disabled="!choice.selected.includes(item) && choice.amount === 0"
+              @click="updateEquipmentSelections(item, bonuses.value?.equipment.choices.indexOf(choice))"
+            >
+              <ArmorDisplay
+                v-if="item.itemType && item.itemType === CONSTS.ARMOR"
+                :armorData="item"
+                :proficient="isArmorProficient(item)"
+                hasWrapper
+              />
+              <WeaponDisplay
+                v-else-if="item.itemType && item.itemType === CONSTS.WEAPON"
+                :weaponData="item"
+                :proficient="isWeaponProficient(item)"
+                hasWrapper
+              />
+              <PackDisplay v-else-if="checkIsAPack(itemGroup)" :pack="item.pack" hasWrapper />
+              <p v-else class="bonus-item-label">
+                {{ item }}
+              </p>
+            </button>
+          </div>
+          <p v-if="choiceIndex < choice.choices.length - 1" class="equipment-or">
+            {{ $t('general_labels.or').toUpperCase() }}
+          </p>
+        </div>
+      </div>
+    </div> -->
+
+    <!-- <div v-if="showSpellData" id="spell-data-modal" class="modal">
+      <div id="spell-data-card" class="card">
+        <div id="spell-data-header-area">
+          <h1 id="spell-data-header" class="card-header">
+            {{ displayedSpellData.name }}
+          </h1>
+
+          <button
+            class="close-modal-button icon-button"
+            :title="$t('spell_library.buttons.titles.close')"
+            @click="closeModal"
+          >
+            <mdicon name="close" />
+          </button>
+        </div>
+
+        <div id="spell-data-body-area">
+          <SpellData :spellData="displayedSpellData" />
+        </div>
+
+        <div id="spell-data-footer-area" class="card-footer">
+          <button
+            v-if="!bonuses[displayedSpellData.level].selected.includes(displayedSpellData)"
+            id="learn-spell-button"
+            class="primary-button"
+            :title="$t('spell_library.buttons.titles.learn_spell')"
+            @click="updateSpellSelections(displayedSpellData.level)"
+          >
+            {{ $t('spell_library.buttons.learn_spell') }}
+          </button>
+          <button
+            v-else
+            id="unlearn-spell-button"
+            class="red-button"
+            :title="$t('spell_library.buttons.titles.forget_spell')"
+            @click="updateSpellSelections(displayedSpellData.level)"
+          >
+            {{ $t('spell_library.buttons.forget_spell') }}
+          </button>
+        </div>
+      </div>
+    </div> -->
+  </div>
+</template>
+
 <style lang="scss" scoped>
-.input-area {
-  width: 90%;
-  padding: 0 32px;
-}
+// .input-area {
+//   width: 90%;
+//   padding: 0 32px;
+// }
 
-.bonus-item-area {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  padding-bottom: 24px;
+// .bonus-item-area {
+//   display: flex;
+//   flex-wrap: wrap;
+//   justify-content: center;
+//   padding-bottom: 24px;
 
-  .bonus-item {
-    height: 150px;
-    width: 150px;
-    margin: 8px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: var(--primary-color);
-    border: solid 4px transparent;
-    position: relative;
-    transition-duration: 0.3s;
-    cursor: pointer;
+//   .bonus-item {
+//     height: 150px;
+//     width: 150px;
+//     margin: 8px;
+//     display: flex;
+//     justify-content: center;
+//     align-items: center;
+//     background: var(--primary-color);
+//     border: solid 4px transparent;
+//     position: relative;
+//     transition-duration: 0.3s;
+//     cursor: pointer;
 
-    &:disabled {
-      background: $disabled;
-      color: $global-white;
-      cursor: default !important;
-      border: solid 4px transparent !important;
-      box-shadow: none !important;
-      pointer-events: none;
+//     &:disabled {
+//       background: $disabled;
+//       color: $global-white;
+//       cursor: default !important;
+//       border: solid 4px transparent !important;
+//       box-shadow: none !important;
+//       pointer-events: none;
 
-      ::v-deep .spell-icon {
-        color: var(--primary-text-color);
-      }
-    }
+//       ::v-deep .spell-icon {
+//         color: var(--primary-text-color);
+//       }
+//     }
 
-    &:hover {
-      background: var(--primary-color-lighter);
-      border: solid 4px var(--secondary-text-color);
-    }
+//     &:hover {
+//       background: var(--primary-color-lighter);
+//       border: solid 4px var(--secondary-text-color);
+//     }
 
-    .bonus-item-label {
-      text-align: center;
-      font-size: 18px;
-    }
+//     .bonus-item-label {
+//       text-align: center;
+//       font-size: 18px;
+//     }
 
-    .bonus-item-label-large {
-      text-align: center;
-      font-size: 24px;
-      margin: 0;
-    }
-    .bonus-item-number {
-      text-align: center;
-      font-size: 48px;
-      margin: 0;
-    }
-  }
-  .bonus-item-large {
-    height: 207px !important;
-    width: 207px !important;
-    margin: 12px;
-  }
-  .land-item {
-    .pack-items-list {
-      overflow: auto;
-      max-height: 80% !important;
-    }
-  }
-  .fighting-style-item {
-    height: 225px;
-    width: 225px;
+//     .bonus-item-label-large {
+//       text-align: center;
+//       font-size: 24px;
+//       margin: 0;
+//     }
+//     .bonus-item-number {
+//       text-align: center;
+//       font-size: 48px;
+//       margin: 0;
+//     }
+//   }
+//   .bonus-item-large {
+//     height: 207px !important;
+//     width: 207px !important;
+//     margin: 12px;
+//   }
+//   .land-item {
+//     .pack-items-list {
+//       overflow: auto;
+//       max-height: 80% !important;
+//     }
+//   }
+//   .fighting-style-item {
+//     height: 225px;
+//     width: 225px;
 
-    .class-feature-title {
-      margin: 0;
-      padding-bottom: 16px;
-    }
+//     .class-feature-title {
+//       margin: 0;
+//       padding-bottom: 16px;
+//     }
 
-    .class-feature-description {
-      font-size: 24px;
-      font-weight: normal;
-      overflow: auto;
-      margin: auto;
-      padding-right: 8px;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(white, 0.7);
-    }
-  }
-  .spell-item {
-    height: 175px !important;
-    width: 175px !important;
-  }
-  .armor-item,
-  .weapon-item {
-    height: auto;
-    width: auto;
-    padding-top: 0;
-  }
-  .pack-item {
-    height: 282px !important;
-    width: 232px !important;
-    position: relative;
+//     .class-feature-description {
+//       font-size: 24px;
+//       font-weight: normal;
+//       overflow: auto;
+//       margin: auto;
+//       padding-right: 8px;
+//     }
+//     ::-webkit-scrollbar-thumb {
+//       background: rgba(white, 0.7);
+//     }
+//   }
+//   .spell-item {
+//     height: 175px !important;
+//     width: 175px !important;
+//   }
+//   .armor-item,
+//   .weapon-item {
+//     height: auto;
+//     width: auto;
+//     padding-top: 0;
+//   }
+//   .pack-item {
+//     height: 282px !important;
+//     width: 232px !important;
+//     position: relative;
 
-    .pack-div {
-      height: 100%;
+//     .pack-div {
+//       height: 100%;
 
-      .class-feature-title {
-        font-size: 28px;
-        margin: 0 12px 4px 12px;
-      }
+//       .class-feature-title {
+//         font-size: 28px;
+//         margin: 0 12px 4px 12px;
+//       }
 
-      .pack-items-list {
-        overflow: auto;
-        max-height: 70%;
-        margin-top: 16px;
+//       .pack-items-list {
+//         overflow: auto;
+//         max-height: 70%;
+//         margin-top: 16px;
 
-        ul {
-          margin: 0;
-          padding-left: 24px;
-          padding-right: 8px;
+//         ul {
+//           margin: 0;
+//           padding-left: 24px;
+//           padding-right: 8px;
 
-          li {
-            text-align: left;
-            font-size: 20px;
-            font-weight: normal;
-          }
-        }
-      }
-      ::-webkit-scrollbar-thumb {
-        background: rgba(white, 0.7);
-      }
-    }
-  }
-  .selected {
-    border: solid 4px var(--secondary-text-color);
-  }
-}
-.item-group-area {
-  display: flex;
-  flex-wrap: wrap;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding-bottom: 24px;
+//           li {
+//             text-align: left;
+//             font-size: 20px;
+//             font-weight: normal;
+//           }
+//         }
+//       }
+//       ::-webkit-scrollbar-thumb {
+//         background: rgba(white, 0.7);
+//       }
+//     }
+//   }
+//   .selected {
+//     border: solid 4px var(--secondary-text-color);
+//   }
+// }
+// .item-group-area {
+//   display: flex;
+//   flex-wrap: wrap;
+//   flex-direction: column;
+//   justify-content: center;
+//   align-items: center;
+//   padding-bottom: 24px;
 
-  .sub-area {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-  }
+//   .sub-area {
+//     display: flex;
+//     flex-wrap: wrap;
+//     justify-content: center;
+//     align-items: center;
+//   }
 
-  .equipment-or {
-    font-size: 22px;
-    font-weight: bold;
-    color: $global-dark;
-  }
-}
-.item-group-area-or {
-  padding-bottom: 0;
-}
+//   .equipment-or {
+//     font-size: 22px;
+//     font-weight: bold;
+//     color: $global-dark;
+//   }
+// }
+// .item-group-area-or {
+//   padding-bottom: 0;
+// }
 
-#spell-data-card {
-  width: 70%;
-  max-height: 80%;
+// #spell-data-card {
+//   width: 70%;
+//   max-height: 80%;
 
-  #spell-data-header-area {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
+//   #spell-data-header-area {
+//     display: flex;
+//     justify-content: flex-end;
+//     align-items: center;
 
-    .card-header {
-      width: 100%;
-      margin-right: -48px;
-    }
+//     .card-header {
+//       width: 100%;
+//       margin-right: -48px;
+//     }
 
-    .close-modal-button {
-      align-self: flex-start;
-    }
-  }
+//     .close-modal-button {
+//       align-self: flex-start;
+//     }
+//   }
 
-  #spell-data-body-area {
-    overflow: auto;
-  }
-}
+//   #spell-data-body-area {
+//     overflow: auto;
+//   }
+// }
 
-.mini-subheader {
-  font-size: 24px;
-  text-align: center;
-  width: 70%;
-  margin: -16px auto 24px auto;
-}
+// .mini-subheader {
+//   font-size: 24px;
+//   text-align: center;
+//   width: 70%;
+//   margin: -16px auto 24px auto;
+// }
 
-.class-selected {
-  .bonus-item {
-    pointer-events: none;
-  }
-}
+// .class-selected {
+//   .bonus-item {
+//     pointer-events: none;
+//   }
+// }
 
-@media (max-width: $phone) {
-  .input-area {
-    width: 70%;
-    padding: 0 16px;
-  }
-}
+// @media (max-width: $phone) {
+//   .input-area {
+//     width: 70%;
+//     padding: 0 16px;
+//   }
+// }
 </style>

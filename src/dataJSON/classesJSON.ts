@@ -656,6 +656,7 @@ const classes = [
           ],
           bonuses: {
             cantrips: {
+              choices: [],
               amount: 1,
               selected: [],
             },
@@ -805,6 +806,7 @@ const classes = [
           ],
           bonuses: {
             cantrips: {
+              choices: [],
               amount: 1,
               selected: [],
             },
@@ -1128,10 +1130,12 @@ const classes = [
         selected: [],
       },
       cantrips: {
+        choices: [],
         amount: 2,
         selected: [],
       },
       level1Spells: {
+        choices: [],
         amount: 4,
         selected: [],
       },
@@ -1346,6 +1350,7 @@ const classes = [
           ],
           bonuses: {
             cantrips: {
+              choices: [],
               amount: 1,
               selected: [],
             },
@@ -1467,6 +1472,7 @@ const classes = [
           ],
           bonuses: {
             cantrips: {
+              choices: [],
               amount: 1,
               selected: [],
             },
@@ -1708,6 +1714,7 @@ const classes = [
         ],
       },
       cantrips: {
+        choices: [],
         amount: 3,
         selected: [],
       },
@@ -1914,6 +1921,7 @@ const classes = [
           ],
           bonuses: {
             cantrips: {
+              choices: [],
               amount: 1,
               selected: [],
             },
@@ -1956,6 +1964,7 @@ const classes = [
           ],
           bonuses: {
             cantrips: {
+              choices: [],
               amount: 1,
               selected: [],
             },
@@ -2085,6 +2094,7 @@ const classes = [
           ],
           bonuses: {
             cantrips: {
+              choices: [],
               amount: 1,
               selected: [],
             },
@@ -2308,6 +2318,7 @@ const classes = [
         ],
       },
       cantrips: {
+        choices: [],
         amount: 2,
         selected: [],
       },
@@ -4807,6 +4818,7 @@ const classes = [
           ],
           bonuses: {
             cantrips: {
+              choices: [],
               amount: 1,
               selected: [],
             },
@@ -4933,6 +4945,7 @@ const classes = [
           ],
           bonuses: {
             cantrips: {
+              choices: [],
               amount: 1,
               selected: [],
             },
@@ -5303,10 +5316,12 @@ const classes = [
         ],
       },
       cantrips: {
+        choices: [],
         amount: 4,
         selected: [],
       },
       level1Spells: {
+        choices: [],
         amount: 2,
         selected: [],
       },
@@ -5506,6 +5521,7 @@ const classes = [
           ],
           bonuses: {
             cantrips: {
+              choices: [],
               amount: 1,
               selected: [],
             },
@@ -5622,6 +5638,7 @@ const classes = [
           ],
           bonuses: {
             cantrips: {
+              choices: [],
               amount: 1,
               selected: [],
             },
@@ -5868,10 +5885,12 @@ const classes = [
         ],
       },
       cantrips: {
+        choices: [],
         amount: 2,
         selected: [],
       },
       level1Spells: {
+        choices: [],
         amount: 2,
         selected: [],
       },
@@ -6177,6 +6196,7 @@ const classes = [
           ],
           bonuses: {
             cantrips: {
+              choices: [],
               amount: 1,
               selected: [],
             },
@@ -6215,6 +6235,7 @@ const classes = [
           ],
           bonuses: {
             cantrips: {
+              choices: [],
               amount: 1,
               selected: [],
             },
@@ -6331,6 +6352,7 @@ const classes = [
           ],
           bonuses: {
             cantrips: {
+              choices: [],
               amount: 1,
               selected: [],
             },
@@ -6678,10 +6700,12 @@ const classes = [
         ],
       },
       cantrips: {
+        choices: [],
         amount: 3,
         selected: [],
       },
       level1Spells: {
+        choices: [],
         amount: 6,
         selected: [],
       },

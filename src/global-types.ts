@@ -28,6 +28,12 @@ export type Bonus = {
   selected: string[];
 };
 
+export type BonusSpell = {
+  choices: Spell[];
+  amount: number;
+  selected: Spell[];
+};
+
 export type Class =
   | {
       id?: string;
@@ -109,8 +115,9 @@ export type Class =
         equipment?: {
           choices?: Bonus[];
         };
-        cantrips?: { amount: number; selected: string[] };
-        level1Spells?: { amount: number; selected: string[] };
+        cantrips?: BonusSpell;
+        level1Spells?: BonusSpell;
+        enemyLanguages?: Bonus;
         skills?: Bonus;
       };
     }
@@ -232,6 +239,17 @@ export type Spell = {
   ritual?: string;
   castingTime?: Description;
   range?: Description;
+  level?:
+    | 'cantrip'
+    | 'level1Spell'
+    | 'level2Spell'
+    | 'level3Spell'
+    | 'level4Spell'
+    | 'level5Spell'
+    | 'level6Spell'
+    | 'level7Spell'
+    | 'level8Spell'
+    | 'level9Spell';
   duration?: Description;
   description?: string[];
   descriptionList?: string[];

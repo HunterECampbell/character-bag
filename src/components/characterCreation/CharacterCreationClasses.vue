@@ -5,7 +5,7 @@ import { mdiClose, mdiHelp } from '@mdi/js';
 
 import classesJSON from '@/dataJSON/classesJSON';
 
-// import ClassBonusSelections from '@/components/featuresAndTraits/ClassBonusSelections.vue';
+import ClassBonusSelections from '@/components/featuresAndTraits/ClassBonusSelections.vue';
 import ClassFeatures from '@/components/featuresAndTraits/ClassFeatures.vue';
 import ClassLevelFeatures from '@/components/featuresAndTraits/ClassLevelFeatures.vue';
 
@@ -158,12 +158,12 @@ const setBonusesAreValid = (value: boolean) => {
 
           <v-divider v-if="displayedClassData?.bonuses" class="ma-4 rounded-lg" thickness="4px" />
 
-          <!-- <ClassBonusSelections
-            v-if="displayedClassData.bonuses"
+          <ClassBonusSelections
+            v-if="displayedClassData?.bonuses"
             :classData="displayedClassData"
             @allBonusesSelected="setBonusesAreValid"
             @updateSpellModalIsOpen="spellModalOpen = $event"
-          /> -->
+          />
 
           <v-divider class="ma-4 rounded-lg" thickness="4px" />
 
