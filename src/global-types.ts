@@ -20,6 +20,7 @@ export type Armor = {
   doffTime: string;
   dexMax?: number;
   requiredStrength?: number;
+  itemType?: string;
 };
 
 export type Bonus = {
@@ -116,11 +117,16 @@ export type Class =
           choices?: Bonus[];
         };
         cantrips?: BonusSpell;
-        level1Spells?: BonusSpell;
+        dragonAncestors?: Bonus;
         enemyLanguages?: Bonus;
+        expertises?: Bonus;
         favoredEnemies?: Bonus;
         favoredTerrains?: Bonus;
+        fightingStyles?: Bonus;
+        lands?: Bonus;
+        level1Spells?: BonusSpell;
         skills?: Bonus;
+        tools?: Bonus;
       };
     }
   | undefined;
@@ -274,4 +280,5 @@ export type Weapon = {
   cost?: string;
   range?: string;
   properties?: string[];
+  itemType?: string;
 };

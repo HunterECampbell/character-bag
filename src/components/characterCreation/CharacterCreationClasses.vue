@@ -161,7 +161,7 @@ const setBonusesAreValid = (value: boolean) => {
           <ClassBonusSelections
             v-if="displayedClassData?.bonuses"
             :classData="displayedClassData"
-            @allBonusesSelected="setBonusesAreValid"
+            @all-bonuses-selected="setBonusesAreValid"
             @updateSpellModalIsOpen="spellModalOpen = $event"
           />
 
