@@ -17,6 +17,7 @@ const componentProps = withDefaults(defineProps<Props>(), {});
       class="spell-data"
       :title="$t('spells.magic_school')"
       :textbody="(componentProps.spellData.school as string)"
+      textbodySmall
     />
 
     <GeneralTitleTextbodyDisplay

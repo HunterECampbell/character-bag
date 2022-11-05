@@ -432,27 +432,7 @@ const races = [
       size: i18n.global.t('sizes.medium'),
       speed: i18n.global.t('general_labels.square', 6),
       languages: ['common', 'primordial'],
-      spells: [
-        {
-          id: 'levitate',
-          name: i18n.global.t('spells.level_2.levitate.name'),
-          school: i18n.global.t('spells.schools.transmutation'),
-          components: [
-            i18n.global.t('spells.components.verbal'),
-            i18n.global.t('spells.components.hand_movement'),
-            i18n.global.t('spells.components.levitate'),
-          ],
-          castingTime: `1 ${i18n.global.t('general_labels.action')}`,
-          range: i18n.global.t('general_labels.square', 12),
-          duration: {
-            description: `${i18n.global.t('durations.concentration')} ${i18n.global.t(
-              'durations.minute',
-              10,
-            )}`,
-          },
-          description: i18n.global.tm('spells.level_2.levitate.description'),
-        },
-      ],
+      spells: ['levitate'],
       general: [
         {
           title: i18n.global.t('racial_traits.unending_breath.title'),
@@ -476,28 +456,7 @@ const races = [
       size: i18n.global.t('sizes.medium'),
       speed: i18n.global.t('general_labels.square', 6),
       languages: ['common', 'primordial'],
-      spells: [
-        {
-          id: 'pass-without-trace',
-          name: i18n.global.t('spells.level_2.pass_without_trace.name'),
-          school: i18n.global.t('spells.schools.abjuration'),
-          components: [
-            i18n.global.t('spells.components.verbal'),
-            i18n.global.t('spells.components.hand_movement'),
-            i18n.global.t('spells.components.pass_without_trace_1'),
-            i18n.global.t('spells.components.pass_without_trace_2'),
-          ],
-          castingTime: `1 ${i18n.global.t('general_labels.action')}`,
-          range: i18n.global.t('general_labels.self'),
-          duration: {
-            description: `${i18n.global.t('durations.concentration')} ${i18n.global.t(
-              'durations.hour',
-              1,
-            )}`,
-          },
-          description: i18n.global.tm('spells.level_2.pass_without_trace.description'),
-        },
-      ],
+      spells: ['pass-without-trace'],
       general: [
         {
           title: i18n.global.t('racial_traits.earth_walk.title'),
@@ -524,42 +483,10 @@ const races = [
       resistances: [i18n.global.t('damage_types.fire')],
       levels: {
         '3rd': {
-          spells: [
-            {
-              id: 'burning-hands',
-              name: i18n.global.t('spells.level_1.burning_hands.name'),
-              school: i18n.global.t('spells.schools.evocation'),
-              damage: `3d6 ${i18n.global.t('damage_types.fire')}`,
-              components: [
-                i18n.global.t('spells.components.verbal'),
-                i18n.global.t('spells.components.hand_movement'),
-              ],
-              castingTime: `1 ${i18n.global.t('general_labels.action')}`,
-              range: `3 ${i18n.global.t('damage_types.cone')}`,
-              duration: { description: i18n.global.t('durations.instantaneous') },
-              description: i18n.global.tm('spells.level_1.burning_hands.description'),
-            },
-          ],
+          spells: ['burning-hands'],
         },
       },
-      spells: [
-        {
-          id: 'produce-flame',
-          name: i18n.global.t('spells.cantrips.produce_flame.name'),
-          school: i18n.global.t('spells.schools.conjuration'),
-          damage: `1d8 ${i18n.global.t('damage_types.fire')}`,
-          components: [
-            i18n.global.t('spells.components.verbal'),
-            i18n.global.t('spells.components.hand_movement'),
-          ],
-          castingTime: `1 ${i18n.global.t('general_labels.action')}`,
-          range: `${i18n.global.t('general_labels.self')} ${i18n.global.t(
-            'general_labels.or',
-          )} ${i18n.global.t('general_labels.square', 6)}`,
-          duration: i18n.global.t('durations.minute', 10),
-          description: i18n.global.tm('spells.cantrips.produce_flame.description'),
-        },
-      ],
+      spells: ['produce-flame'],
       general: [
         {
           title: i18n.global.t('racial_traits.dark_vision'),
@@ -583,47 +510,10 @@ const races = [
       speed: i18n.global.t('general_labels.square', 6),
       languages: ['common', 'primordial'],
       resistances: [i18n.global.t('damage_types.acid')],
-      spells: [
-        {
-          id: 'ray-of-frost',
-          name: i18n.global.t('spells.cantrips.ray_of_frost.name'),
-          school: i18n.global.t('spells.schools.evocation'),
-          damage: `1d8 ${i18n.global.t('damage_types.cold')}`,
-          components: [
-            i18n.global.t('spells.components.verbal'),
-            i18n.global.t('spells.components.hand_movement'),
-          ],
-          castingTime: `1 ${i18n.global.t('general_labels.action')}`,
-          range: i18n.global.t('general_labels.square', 12),
-          duration: { description: i18n.global.t('durations.instantaneous') },
-          description: i18n.global.tm('spells.cantrips.ray_of_frost.description'),
-        },
-      ],
+      spells: ['ray-of-frost'],
       levels: {
         '3rd': {
-          spells: [
-            {
-              id: 'create-or-destroy-water',
-              name: i18n.global.t('spells.level_1.create_or_destroy_water.name'),
-              school: i18n.global.t('spells.schools.transmutation'),
-              components: [
-                i18n.global.t('spells.components.verbal'),
-                i18n.global.t('spells.components.hand_movement'),
-                i18n.global.t('spells.components.create_water'),
-                i18n.global.t('spells.components.destroy_water'),
-              ],
-              castingTime: `1 ${i18n.global.t('general_labels.action')}`,
-              range: i18n.global.t('general_labels.square', 6),
-              duration: { description: i18n.global.t('durations.instantaneous') },
-              description: i18n.global.tm('spells.level_1.create_or_destroy_water.description'),
-              descriptionList: i18n.global.tm(
-                'spells.level_1.create_or_destroy_water.description_list',
-              ),
-              descriptionAfter: i18n.global.tm(
-                'spells.level_1.create_or_destroy_water.description_after',
-              ),
-            },
-          ],
+          spells: ['create-or-destroy-water'],
         },
       },
       general: [
@@ -1106,27 +996,7 @@ const races = [
       speed: i18n.global.t('general_labels.square', 6),
       proficiencies: [i18n.global.t('skills.stealth')],
       languages: ['common'],
-      spells: [
-        {
-          id: 'detect-magic',
-          name: i18n.global.t('spells.level_1.detect_magic.name'),
-          school: i18n.global.t('spells.schools.divination'),
-          ritual: true,
-          components: [
-            i18n.global.t('spells.components.verbal'),
-            i18n.global.t('spells.components.hand_movement'),
-          ],
-          castingTime: `1 ${i18n.global.t('general_labels.action')}`,
-          range: i18n.global.t('general_labels.self'),
-          duration: {
-            description: `${i18n.global.t('durations.concentration')} ${i18n.global.t(
-              'durations.minute',
-              10,
-            )}`,
-          },
-          description: i18n.global.tm('spells.level_1.detect_magic.description'),
-        },
-      ],
+      spells: ['detect-magic'],
       general: [
         {
           title: i18n.global.t('racial_traits.dark_vision'),
@@ -1221,41 +1091,10 @@ const races = [
       languages: ['common', i18n.global.t('languages.infernal')],
       levels: {
         '2nd': {
-          spells: [
-            {
-              id: 'hellish-rebuke',
-              name: i18n.global.t('spells.level_1.hellish_rebuke.name'),
-              school: i18n.global.t('spells.schools.evocation'),
-              damage: `2d10 ${i18n.global.t('damage_types.fire')}`,
-              components: [
-                i18n.global.t('spells.components.verbal'),
-                i18n.global.t('spells.components.hand_movement'),
-              ],
-              castingTime: {
-                description: `1 ${i18n.global.t('general_labels.reaction')} - ${i18n.global.t(
-                  'spells.reactions.hellish_rebuke',
-                )}`,
-              },
-              range: i18n.global.t('general_labels.square', 12),
-              duration: { description: i18n.global.t('durations.instantaneous') },
-              description: i18n.global.tm('spells.level_1.hellish_rebuke.description'),
-            },
-          ],
+          spells: ['hellish-rebuke'],
         },
       },
-      spells: [
-        {
-          id: 'thaumaturgy',
-          name: i18n.global.t('spells.cantrips.thaumaturgy.name'),
-          school: i18n.global.t('spells.schools.transmutation'),
-          components: [i18n.global.t('spells.components.verbal')],
-          castingTime: `1 ${i18n.global.t('general_labels.action')}`,
-          range: i18n.global.t('general_labels.square', 6),
-          duration: `${i18n.global.t('durations.up_to')} ${i18n.global.t('durations.minute', 1)}`,
-          description: i18n.global.tm('spells.cantrips.thaumaturgy.description'),
-          descriptionList: i18n.global.tm('spells.cantrips.thaumaturgy.description_list'),
-        },
-      ],
+      spells: ['thaumaturgy'],
       general: [
         {
           title: i18n.global.t('racial_traits.dark_vision'),
@@ -1280,26 +1119,7 @@ const races = [
       speed: i18n.global.t('general_labels.square', 6),
       resistances: [i18n.global.t('damage_types.cold')],
       languages: ['common'],
-      spells: [
-        {
-          id: 'fog-cloud',
-          name: i18n.global.t('spells.level_1.fog_cloud.name'),
-          school: i18n.global.t('spells.schools.conjuration'),
-          components: [
-            i18n.global.t('spells.components.verbal'),
-            i18n.global.t('spells.components.hand_movement'),
-          ],
-          castingTime: `1 ${i18n.global.t('general_labels.action')}`,
-          range: i18n.global.t('general_labels.square', 24),
-          duration: {
-            description: `${i18n.global.t('durations.concentration')} ${i18n.global.t(
-              'durations.hour',
-              1,
-            )}`,
-          },
-          description: i18n.global.tm('spells.level_1.fog_cloud.description'),
-        },
-      ],
+      spells: ['fog-cloud'],
       general: [
         {
           title: i18n.global.t('racial_traits.amphibious.title'),

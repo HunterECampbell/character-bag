@@ -8,7 +8,11 @@ import GeneralTitleTextbodyDisplay from '@/components/general/generalDisplays/Ge
 import LanguageDisplay from '@/components/general/LanguageDisplay.vue';
 import SpellDisplay from '@/components/general/SpellDisplay.vue';
 
-import type { Race, Skills } from '@/global-types';
+import cantripsJSON from '@/dataJSON/spellsJSON/cantripsJSON';
+import level1JSON from '@/dataJSON/spellsJSON/level1JSON';
+import level2JSON from '@/dataJSON/spellsJSON/level2JSON';
+
+import type { Race, Skills, Spell } from '@/global-types';
 import type { Entries } from 'type-fest';
 
 export interface Props {
@@ -36,8 +40,20 @@ const proficiencies = computed((): string[] => {
 const resistances = computed((): string[] => {
   return componentProps.racialData?.racialTraits?.resistances || [];
 });
-const spells = computed((): { id: string; name: string }[] => {
-  return componentProps.racialData?.racialTraits?.spells || [];
+const spells = computed((): Spell[] => {
+  const fullSpellsData: Spell[] = [];
+  componentProps.racialData?.racialTraits?.spells?.forEach((spellID) => {
+    cantripsJSON.forEach((cantrip) => {
+      if (spellID === cantrip.id) fullSpellsData.push(cantrip as unknown as Spell);
+    });
+    level1JSON.forEach((level1Spell) => {
+      if (spellID === level1Spell.id) fullSpellsData.push(level1Spell as unknown as Spell);
+    });
+    level2JSON.forEach((level2Spell) => {
+      if (spellID === level2Spell.id) fullSpellsData.push(level2Spell as unknown as Spell);
+    });
+  });
+  return fullSpellsData;
 });
 const stats = computed((): Entries<Skills> => {
   return componentProps.racialData?.racialTraits?.stats
@@ -45,6 +61,9 @@ const stats = computed((): Entries<Skills> => {
     : [];
 });
 
+const learnedSpellIDs = (): string[] => {
+  return componentProps.racialData?.racialTraits?.spells || [];
+};
 const waitAndThenEmitSpellModalIsOpen = (e: Event) => {
   setTimeout(() => {
     emit('spell-modal-open', e);
@@ -147,13 +166,13 @@ const waitAndThenEmitSpellModalIsOpen = (e: Event) => {
 
     <div v-if="spells.length" id="spells-area" class="trait-section">
       <h2>{{ $t('general_labels.inherited_spells') }}</h2>
+      <p id="click-to-view" class="mt-n1">({{ $t('character_creation.races.spell_subtitle') }})</p>
 
       <section class="racial-traits-subarea">
         <SpellDisplay
           v-for="(spell, index) in spells"
           :key="`spell-${index}`"
           class="display-item"
-          :learnedSpellIDs="spells.map((spell) => spell.id)"
           :spell="spell"
           disableLearnForgetButton
           @spell-modal-open="waitAndThenEmitSpellModalIsOpen($event)"
@@ -182,5 +201,10 @@ const waitAndThenEmitSpellModalIsOpen = (e: Event) => {
       margin: 8px;
     }
   }
+}
+
+#click-to-view {
+  color: rgba(black, 0.6);
+  font-size: 14px;
 }
 </style>

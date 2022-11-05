@@ -3,18 +3,20 @@ import { ref } from 'vue';
 import { useRoute } from 'vue-router';
 import { mdiBottleTonicPlus, mdiCheckBold, mdiClose, mdiSwordCross } from '@mdi/js';
 import { useSpellsStore } from '@/stores/spells';
+
 import SpellData from '@/components/spellLibrary/SpellData.vue';
 
 import type { Spell } from '@/global-types';
 
 export interface Props {
   disableLearnForgetButton?: boolean;
-  learnedSpellIDs: string[];
+  learnedSpellIDs?: string[];
   spell: Spell;
   spellLevel?: string;
 }
 const componentProps = withDefaults(defineProps<Props>(), {
   disableLearnForgetButton: false,
+  learnedSpellIDs: () => [],
   spellLevel: '',
 });
 
@@ -39,140 +41,142 @@ const openModalWithSpellData = () => {
 </script>
 
 <template>
-  <v-btn
-    class="spell-display ma-2 pa-0 elevation-4 rounded-lg d-flex justify-center align-center text-center"
-    :class="{
+  <div>
+    <v-btn
+      class="spell-display ma-2 pa-0 elevation-4 rounded-lg d-flex justify-center align-center text-center"
+      :class="{
       'learned-border': componentProps.learnedSpellIDs && componentProps.learnedSpellIDs.includes(componentProps.spell.id as string) && route.name === 'SpellLibraryView',
     }"
-    :title="`${componentProps.spell.name} ${$t('general_labels.button')}`"
-    :height="spellDisplaySize"
-    :width="spellDisplaySize"
-    color="primary"
-    @click="openModalWithSpellData"
-  >
-    <div class="spell-icons-area d-flex justify-end">
-      <v-tooltip
-        v-if="
+      :title="`${componentProps.spell.name} ${$t('general_labels.button')}`"
+      :height="spellDisplaySize"
+      :width="spellDisplaySize"
+      color="primary"
+      @click="openModalWithSpellData"
+    >
+      <div class="spell-icons-area d-flex justify-end">
+        <v-tooltip
+          v-if="
           componentProps.learnedSpellIDs &&
           componentProps.learnedSpellIDs.includes(componentProps.spell.id as string)
         "
-        location="bottom"
-      >
-        <template #activator="{ props }">
-          <v-icon
-            v-bind="props"
-            class="learned-icon"
-            :icon="mdiCheckBold"
-            :size="iconSize"
-            color="primary-text-color"
-          />
-        </template>
-        <span>{{ $t('spell_library.tooltips.learned_spell') }}</span>
-      </v-tooltip>
+          location="bottom"
+        >
+          <template #activator="{ props }">
+            <v-icon
+              v-bind="props"
+              class="learned-icon"
+              :icon="mdiCheckBold"
+              :size="iconSize"
+              color="primary-text-color"
+            />
+          </template>
+          <span>{{ $t('spell_library.tooltips.learned_spell') }}</span>
+        </v-tooltip>
 
-      <v-spacer />
+        <v-spacer />
 
-      <v-tooltip v-if="componentProps.spell.damage" location="bottom">
-        <template #activator="{ props }">
-          <v-icon
-            v-bind="props"
-            class="attack-icon"
-            :icon="mdiSwordCross"
-            :size="iconSize"
-            color="primary-text-color"
-          />
-        </template>
-        <span>{{ $t('spell_library.tooltips.attack_spell') }}</span>
-      </v-tooltip>
+        <v-tooltip v-if="componentProps.spell.damage" location="bottom">
+          <template #activator="{ props }">
+            <v-icon
+              v-bind="props"
+              class="attack-icon"
+              :icon="mdiSwordCross"
+              :size="iconSize"
+              color="primary-text-color"
+            />
+          </template>
+          <span>{{ $t('spell_library.tooltips.attack_spell') }}</span>
+        </v-tooltip>
 
-      <v-tooltip v-if="componentProps.spell.healing" location="bottom">
-        <template #activator="{ props }">
-          <v-icon
-            v-bind="props"
-            class="heal-icon ml-1"
-            :icon="mdiBottleTonicPlus"
-            :size="iconSize"
-            color="primary-text-color"
-          />
-        </template>
-        <span>{{ $t('spell_library.tooltips.healing_spell') }}</span>
-      </v-tooltip>
-    </div>
+        <v-tooltip v-if="componentProps.spell.healing" location="bottom">
+          <template #activator="{ props }">
+            <v-icon
+              v-bind="props"
+              class="heal-icon ml-1"
+              :icon="mdiBottleTonicPlus"
+              :size="iconSize"
+              color="primary-text-color"
+            />
+          </template>
+          <span>{{ $t('spell_library.tooltips.healing_spell') }}</span>
+        </v-tooltip>
+      </div>
 
-    <p class="spell-name my-2 pa-1 text-center">
-      {{ componentProps.spell.name }}
-    </p>
-  </v-btn>
+      <p class="spell-name my-2 pa-1 text-center">
+        {{ componentProps.spell.name }}
+      </p>
+    </v-btn>
 
-  <v-overlay
-    id="spell-data-modal"
-    v-model="showSpellData"
-    class="d-flex justify-center align-center"
-    width="100%"
-    height="100%"
-    :scrim="route.name !== 'CharacterCreationView'"
-  >
-    <v-card
-      id="spell-data-card"
-      v-click-outside="closeModal"
-      class="pa-4 elevation-4 rounded-lg"
-      color="global-white"
-      location="center"
+    <v-overlay
+      id="spell-data-modal"
+      v-model="showSpellData"
+      class="d-flex justify-center align-center"
+      width="100%"
+      height="100%"
+      :scrim="route.name !== 'CharacterCreationView'"
     >
-      <div id="spell-data-header-area" class="pb-4">
-        <h1 id="spell-data-header" class="text-center">
-          {{ componentProps.spell.name }}
-        </h1>
+      <v-card
+        id="spell-data-card"
+        v-click-outside="closeModal"
+        class="pa-4 elevation-4 rounded-lg"
+        color="global-white"
+        location="center"
+      >
+        <div id="spell-data-header-area" class="pb-4">
+          <h1 id="spell-data-header" class="text-center">
+            {{ componentProps.spell.name }}
+          </h1>
 
-        <v-btn
-          class="close-modal-button"
-          :title="$t('spell_library.buttons.titles.close')"
-          color="primary"
-          :icon="mdiClose"
-          @click="closeModal"
-        />
-      </div>
+          <v-btn
+            class="close-modal-button"
+            :title="$t('spell_library.buttons.titles.close')"
+            color="primary"
+            :icon="mdiClose"
+            @click="closeModal"
+          />
+        </div>
 
-      <div id="spell-data-body-area" class="overflow-auto">
-        <SpellData :spellData="componentProps.spell" />
-      </div>
+        <div id="spell-data-body-area" class="overflow-auto">
+          <SpellData :spellData="componentProps.spell" />
+        </div>
 
-      <div id="spell-data-footer-area" class="pt-6 d-flex justify-end">
-        <v-btn
-          v-if="!componentProps.learnedSpellIDs.includes(componentProps.spell.id as string)"
-          id="learn-cantrip-button"
-          :title="$t('spell_library.buttons.titles.learn_spell')"
-          color="primary"
-          :disabled="disableLearnForgetButton"
-          @click="
-            spellsStore.learnSpell({
-              level: componentProps.spellLevel,
-              payload: componentProps.spell,
-            });
-            closeModal();
-          "
-        >
-          {{ $t('spell_library.buttons.learn_spell') }}
-        </v-btn>
-        <v-btn
-          v-else
-          id="unlearn-cantrip-button"
-          :title="$t('spell_library.buttons.titles.forget_spell')"
-          color="error"
-          :disabled="disableLearnForgetButton"
-          @click="
-            spellsStore.forgetSpell({
-              level: componentProps.spellLevel,
-              payload: componentProps.spell,
-            });
-            closeModal();
-          "
-        >
-          {{ $t('spell_library.buttons.forget_spell') }}
-        </v-btn>
-      </div>
-    </v-card>
-  </v-overlay>
+        <div id="spell-data-footer-area" class="pt-6 d-flex justify-end">
+          <v-btn
+            v-if="!componentProps.learnedSpellIDs.includes(componentProps.spell.id as string)"
+            id="learn-cantrip-button"
+            :title="$t('spell_library.buttons.titles.learn_spell')"
+            color="primary"
+            :disabled="disableLearnForgetButton"
+            @click="
+              spellsStore.learnSpell({
+                level: componentProps.spellLevel,
+                payload: componentProps.spell,
+              });
+              closeModal();
+            "
+          >
+            {{ $t('spell_library.buttons.learn_spell') }}
+          </v-btn>
+          <v-btn
+            v-else
+            id="unlearn-cantrip-button"
+            :title="$t('spell_library.buttons.titles.forget_spell')"
+            color="error"
+            :disabled="disableLearnForgetButton"
+            @click="
+              spellsStore.forgetSpell({
+                level: componentProps.spellLevel,
+                payload: componentProps.spell,
+              });
+              closeModal();
+            "
+          >
+            {{ $t('spell_library.buttons.forget_spell') }}
+          </v-btn>
+        </div>
+      </v-card>
+    </v-overlay>
+  </div>
 </template>
 
 <style lang="scss" scoped>

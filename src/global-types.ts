@@ -174,7 +174,7 @@ export type Race =
         advantages?: string[];
         disadvantages?: string[];
         resistances?: string[];
-        spells?: AbbreviatedSpell[];
+        spells?: string[];
         levels?: {
           '1st'?: { spells: AbbreviatedSpell[] };
           '2nd'?: { spells: AbbreviatedSpell[] };

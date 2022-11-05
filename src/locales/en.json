@@ -106,6 +106,7 @@
     "races": {
       "title": "Choose a Race",
       "selected_race_subtitle": "If you want to change any bonuses, please deselect your race first.",
+      "spell_subtitle": "Click to view spell details",
       "buttons": {
         "titles": {
           "default": "Button",

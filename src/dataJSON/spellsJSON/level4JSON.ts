@@ -4,6 +4,7 @@ const level4 = [
   {
     id: 'arcane-eye',
     name: i18n.global.t('spells.level_4.arcane_eye.name'),
+    level: 4,
     school: i18n.global.t('spells.schools.divination'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -24,6 +25,7 @@ const level4 = [
   {
     id: 'banishment',
     name: i18n.global.t('spells.level_4.banishment.name'),
+    level: 4,
     school: i18n.global.t('spells.schools.abjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -44,6 +46,7 @@ const level4 = [
   {
     id: 'black-tentacles',
     name: i18n.global.t('spells.level_4.black_tentacles.name'),
+    level: 4,
     school: i18n.global.t('spells.schools.conjuration'),
     damage: {
       description: `3d6 ${i18n.global.t('damage_types.bludgeoning')} ${i18n.global.t(
@@ -69,6 +72,7 @@ const level4 = [
   {
     id: 'blight',
     name: i18n.global.t('spells.level_4.blight.name'),
+    level: 4,
     school: i18n.global.t('spells.schools.necromancy'),
     damage: `8d8 ${i18n.global.t('damage_types.necrotic')}`,
     components: [
@@ -84,6 +88,7 @@ const level4 = [
   {
     id: 'compulsion',
     name: i18n.global.t('spells.level_4.compulsion.name'),
+    level: 4,
     school: i18n.global.t('spells.schools.enchantment'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -103,6 +108,7 @@ const level4 = [
   {
     id: 'confusion',
     name: i18n.global.t('spells.level_4.confusion.name'),
+    level: 4,
     school: i18n.global.t('spells.schools.enchantment'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -125,6 +131,7 @@ const level4 = [
   {
     id: 'conjure-minor-elementals',
     name: i18n.global.t('spells.level_4.conjure_minor_elementals.name'),
+    level: 4,
     school: i18n.global.t('spells.schools.conjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -146,6 +153,7 @@ const level4 = [
   {
     id: 'conjure-woodland-beings',
     name: i18n.global.t('spells.level_4.conjure_woodland_beings.name'),
+    level: 4,
     school: i18n.global.t('spells.schools.conjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -168,6 +176,7 @@ const level4 = [
   {
     id: 'control-water',
     name: i18n.global.t('spells.level_4.control_water.name'),
+    level: 4,
     school: i18n.global.t('spells.schools.transmutation'),
     damage: {
       description: `2d8 ${i18n.global.t('damage_types.bludgeoning')} ${i18n.global.t(
@@ -195,6 +204,7 @@ const level4 = [
   {
     id: 'death-ward',
     name: i18n.global.t('spells.level_4.death_ward.name'),
+    level: 4,
     school: i18n.global.t('spells.schools.abjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -209,6 +219,7 @@ const level4 = [
   {
     id: 'dimension-door',
     name: i18n.global.t('spells.level_4.dimension_door.name'),
+    level: 4,
     school: i18n.global.t('spells.schools.conjuration'),
     components: [i18n.global.t('spells.components.verbal')],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
@@ -220,6 +231,7 @@ const level4 = [
   {
     id: 'divination',
     name: i18n.global.t('spells.level_4.divination.name'),
+    level: 4,
     school: i18n.global.t('spells.schools.divination'),
     ritual: true,
     components: [
@@ -236,6 +248,7 @@ const level4 = [
   {
     id: 'dominate-beast',
     name: i18n.global.t('spells.level_4.dominate_beast.name'),
+    level: 4,
     school: i18n.global.t('spells.schools.enchantment'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -255,6 +268,7 @@ const level4 = [
   {
     id: 'fabricate',
     name: i18n.global.t('spells.level_4.fabricate.name'),
+    level: 4,
     school: i18n.global.t('spells.schools.transmutation'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -269,6 +283,7 @@ const level4 = [
   {
     id: 'faithful-hound',
     name: i18n.global.t('spells.level_4.faithful_hound.name'),
+    level: 4,
     school: i18n.global.t('spells.schools.conjuration'),
     damage: `4d8 ${i18n.global.t('damage_types.piercing')}`,
     components: [
@@ -287,6 +302,7 @@ const level4 = [
   {
     id: 'fire-shield',
     name: i18n.global.t('spells.level_4.fire_shield.name'),
+    level: 4,
     school: i18n.global.t('spells.schools.evocation'),
     damage: {
       description: `2d8 ${i18n.global.t('spells.general_descriptions.fire_shield')}`,
@@ -305,6 +321,7 @@ const level4 = [
   {
     id: 'freedom-of-movement',
     name: i18n.global.t('spells.level_4.freedom_of_movement.name'),
+    level: 4,
     school: i18n.global.t('spells.schools.abjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -320,6 +337,7 @@ const level4 = [
   {
     id: 'giant-insect',
     name: i18n.global.t('spells.level_4.giant_insect.name'),
+    level: 4,
     school: i18n.global.t('spells.schools.transmutation'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -339,6 +357,7 @@ const level4 = [
   {
     id: 'greater-invisibility',
     name: i18n.global.t('spells.level_4.greater_invisibility.name'),
+    level: 4,
     school: i18n.global.t('spells.schools.illusion'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -358,6 +377,7 @@ const level4 = [
   {
     id: 'guardian-of-faith',
     name: i18n.global.t('spells.level_4.guardian_of_faith.name'),
+    level: 4,
     school: i18n.global.t('spells.schools.conjuration'),
     damage: {
       description: i18n.global.t('spells.general_descriptions.guardian_of_faith'),
@@ -372,6 +392,7 @@ const level4 = [
   {
     id: 'hallucinatory-terrain',
     name: i18n.global.t('spells.level_4.hallucinatory_terrain.name'),
+    level: 4,
     school: i18n.global.t('spells.schools.illusion'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -389,6 +410,7 @@ const level4 = [
   {
     id: 'ice-storm',
     name: i18n.global.t('spells.level_4.ice_storm.name'),
+    level: 4,
     school: i18n.global.t('spells.schools.evocation'),
     damage: {
       description: i18n.global.t('spells.general_descriptions.ice_storm'),
@@ -408,6 +430,7 @@ const level4 = [
   {
     id: 'locate-creature',
     name: i18n.global.t('spells.level_4.locate_creature.name'),
+    level: 4,
     school: i18n.global.t('spells.schools.divination'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -428,6 +451,7 @@ const level4 = [
   {
     id: 'phantasmal-killer',
     name: i18n.global.t('spells.level_4.phantasmal_killer.name'),
+    level: 4,
     school: i18n.global.t('spells.schools.illusion'),
     damage: {
       description: i18n.global.t('spells.general_descriptions.phantasmal_killer'),
@@ -450,6 +474,7 @@ const level4 = [
   {
     id: 'polymorph',
     name: i18n.global.t('spells.level_4.polymorph.name'),
+    level: 4,
     school: i18n.global.t('spells.schools.transmutation'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -470,6 +495,7 @@ const level4 = [
   {
     id: 'private-sanctum',
     name: i18n.global.t('spells.level_4.private_sanctum.name'),
+    level: 4,
     school: i18n.global.t('spells.schools.abjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -490,6 +516,7 @@ const level4 = [
   {
     id: 'resilient-sphere',
     name: i18n.global.t('spells.level_4.resilient_sphere.name'),
+    level: 4,
     school: i18n.global.t('spells.schools.evocation'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -510,6 +537,7 @@ const level4 = [
   {
     id: 'secret-chest',
     name: i18n.global.t('spells.level_4.secret_chest.name'),
+    level: 4,
     school: i18n.global.t('spells.schools.conjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -525,6 +553,7 @@ const level4 = [
   {
     id: 'stone-shape',
     name: i18n.global.t('spells.level_4.stone_shape.name'),
+    level: 4,
     school: i18n.global.t('spells.schools.transmutation'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -540,6 +569,7 @@ const level4 = [
   {
     id: 'stoneskin',
     name: i18n.global.t('spells.level_4.stoneskin.name'),
+    level: 4,
     school: i18n.global.t('spells.schools.abjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -560,6 +590,7 @@ const level4 = [
   {
     id: 'wall-of-fire',
     name: i18n.global.t('spells.level_4.wall_of_fire.name'),
+    level: 4,
     school: i18n.global.t('spells.schools.evocation'),
     damage: {
       description: `5d8 ${i18n.global.t('damage_types.fire')} ${i18n.global.t(

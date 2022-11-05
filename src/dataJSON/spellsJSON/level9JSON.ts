@@ -4,6 +4,7 @@ const level9 = [
   {
     id: 'astral-projection',
     name: i18n.global.t('spells.level_9.astral_projection.name'),
+    level: 9,
     school: i18n.global.t('spells.schools.necromancy'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -21,6 +22,7 @@ const level9 = [
   {
     id: 'foresight',
     name: i18n.global.t('spells.level_9.foresight.name'),
+    level: 9,
     school: i18n.global.t('spells.schools.divination'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -36,6 +38,7 @@ const level9 = [
   {
     id: 'gate',
     name: i18n.global.t('spells.level_9.gate.name'),
+    level: 9,
     school: i18n.global.t('spells.schools.conjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -56,6 +59,7 @@ const level9 = [
   {
     id: 'imprisonment',
     name: i18n.global.t('spells.level_9.imprisonment.name'),
+    level: 9,
     school: i18n.global.t('spells.schools.abjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -74,6 +78,7 @@ const level9 = [
   {
     id: 'mass-heal',
     name: i18n.global.t('spells.level_9.mass_heal.name'),
+    level: 9,
     school: i18n.global.t('spells.schools.evocation'),
     healing: { description: i18n.global.t('spells.general_descriptions.mass_heal') },
     components: [
@@ -89,6 +94,7 @@ const level9 = [
   {
     id: 'meteor-swarm',
     name: i18n.global.t('spells.level_9.meteor_swarm.name'),
+    level: 9,
     school: i18n.global.t('spells.schools.evocation'),
     damage: {
       description: `20d6 ${i18n.global.t('damage_types.fire')} ${i18n.global.t(
@@ -112,6 +118,7 @@ const level9 = [
   {
     id: 'power-word-kill',
     name: i18n.global.t('spells.level_9.power_word_kill.name'),
+    level: 9,
     school: i18n.global.t('spells.schools.enchantment'),
     components: [i18n.global.t('spells.components.verbal')],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
@@ -123,6 +130,7 @@ const level9 = [
   {
     id: 'prismatic-wall',
     name: i18n.global.t('spells.level_9.prismatic_wall.name'),
+    level: 9,
     school: i18n.global.t('spells.schools.abjuration'),
     damage: {
       description: i18n.global.t('spells.general_descriptions.prismatic_wall'),
@@ -141,6 +149,7 @@ const level9 = [
   {
     id: 'shapechange',
     name: i18n.global.t('spells.level_9.shapechange.name'),
+    level: 9,
     school: i18n.global.t('spells.schools.transmutation'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -161,6 +170,7 @@ const level9 = [
   {
     id: 'storm-of-vengeance',
     name: i18n.global.t('spells.level_9.storm_of_vengeance.name'),
+    level: 9,
     school: i18n.global.t('spells.schools.conjuration'),
     damage: {
       description: i18n.global.t('spells.general_descriptions.storm_of_vengeance'),
@@ -184,6 +194,7 @@ const level9 = [
   {
     id: 'time-stop',
     name: i18n.global.t('spells.level_9.time_stop.name'),
+    level: 9,
     school: i18n.global.t('spells.schools.transmutation'),
     components: [i18n.global.t('spells.components.verbal')],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
@@ -195,6 +206,7 @@ const level9 = [
   {
     id: 'true-polymorph',
     name: i18n.global.t('spells.level_9.true_polymorph.name'),
+    level: 9,
     school: i18n.global.t('spells.schools.transmutation'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -218,6 +230,7 @@ const level9 = [
   {
     id: 'true-resurrection',
     name: i18n.global.t('spells.level_9.true_resurrection.name'),
+    level: 9,
     school: i18n.global.t('spells.schools.necromancy'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -233,6 +246,7 @@ const level9 = [
   {
     id: 'weird',
     name: i18n.global.t('spells.level_9.weird.name'),
+    level: 9,
     school: i18n.global.t('spells.schools.illusion'),
     damage: { description: i18n.global.t('spells.general_descriptions.weird') },
     components: [
@@ -253,6 +267,7 @@ const level9 = [
   {
     id: 'wish',
     name: i18n.global.t('spells.level_9.wish.name'),
+    level: 9,
     school: i18n.global.t('spells.schools.conjuration'),
     components: [i18n.global.t('spells.components.verbal')],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,

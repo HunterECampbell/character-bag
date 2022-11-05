@@ -775,12 +775,9 @@ onBeforeMount(() => {
   if (bonuses.value?.cantrips?.amount) {
     const allowedCantrips: Spell[] = [];
     if (componentProps.classData?.classFeatures?.availableSpells?.cantrips?.length) {
-      cantripsJSON.forEach((cantrip: Spell) => {
+      cantripsJSON.forEach((cantrip) => {
         componentProps.classData?.classFeatures?.availableSpells?.cantrips?.forEach((choice) => {
-          if (choice === cantrip.id) {
-            cantrip.level = 'cantrip';
-            allowedCantrips.push(cantrip);
-          }
+          if (choice === cantrip.id) allowedCantrips.push(cantrip as unknown as Spell);
         });
       });
     }
