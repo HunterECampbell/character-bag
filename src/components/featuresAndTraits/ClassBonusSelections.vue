@@ -4,54 +4,6 @@ import { mapGetters } from 'vuex';
 export default {
   computed: {
     ...mapGetters('characterCreation', ['selectedClass', 'selectedRace']),
-    favoredEnemies() {
-      let choices = [];
-      if (this.bonuses?.favoredEnemies) {
-        if (this.bonuses?.favoredEnemies?.choices?.[0] === 'all') {
-          // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-          this.bonuses.favoredEnemies.choices = favoredEnemiesJSON.map((enemy) => enemy.name);
-        }
-        choices = this.bonuses.favoredEnemies;
-      }
-      return choices;
-    },
-    favoredTerrains() {
-      let choices = [];
-      if (this.bonuses?.favoredTerrains) {
-        if (this.bonuses?.favoredTerrains?.choices?.[0] === 'all') {
-          // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-          this.bonuses.favoredTerrains.choices = favoredTerrainsJSON.map((terrain) => terrain.name);
-        }
-        choices = this.bonuses.favoredTerrains;
-      }
-      return choices;
-    },
-    level1Spells() {
-      let allowedLevel1Spells = [];
-      let filteredLevel1Spells = {};
-
-      if (
-        this.classData?.classFeatures?.availableSpells?.level1Spells?.length > 0 &&
-        this.classData?.bonuses?.level1Spells
-      ) {
-        level1JSON.forEach((level1Spell) => {
-          this.classData?.classFeatures?.availableSpells?.level1Spells.forEach((choice) => {
-            if (choice === level1Spell.id) {
-              level1Spell.level = 'level1Spell';
-              allowedLevel1Spells.push(level1Spell);
-            }
-          });
-        });
-
-        filteredLevel1Spells = {
-          choices: allowedLevel1Spells,
-          amount: this.bonuses.level1Spells.amount,
-          selected: this.bonuses.level1Spells.selected,
-        };
-      }
-
-      return filteredLevel1Spells;
-    },
     selectedCantripIDs() {
       const selectedCantripIDs = this.bonuses.cantrips.selected.map((cantrip) => {
         return cantrip.id;
@@ -63,39 +15,6 @@ export default {
         return level1Spell.id;
       });
       return selectedLevel1SpellIDs;
-    },
-    skills() {
-      let choices = [];
-      if (this.bonuses?.skills) {
-        if (this.bonuses?.skills?.choices?.[0] === 'all') {
-          // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-          this.bonuses.skills.choices = skillsJSON.map((skill) => skill.name);
-        }
-        choices = this.bonuses.skills;
-      }
-      return choices;
-    },
-    spellModifiers() {
-      let choices = [];
-      if (this.bonuses?.spellModifiers) {
-        if (this.bonuses?.spellModifiers?.choices?.[0] === 'all') {
-          // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-          this.bonuses.spellModifiers.choices = statsJSON.map((stat) => stat.name);
-        }
-        choices = this.bonuses.spellModifiers;
-      }
-      return choices;
-    },
-    stats() {
-      let choices = [];
-      if (this.bonuses?.stats) {
-        if (this.bonuses?.stats?.choices?.[0] === 'all') {
-          // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-          this.bonuses.stats.choices = statsJSON.map((stat) => stat.name);
-        }
-        choices = this.bonuses.stats;
-      }
-      return choices;
     },
     tools() {
       let choices = [];
@@ -654,11 +573,11 @@ import { useI18n } from 'vue-i18n';
 // import armorsJSON from '@/dataJSON/armorsJSON';
 import cantripsJSON from '@/dataJSON/spellsJSON/cantripsJSON';
 import favoredEnemiesJSON from '@/dataJSON/favoredEnemiesJSON';
-// import favoredTerrainsJSON from '@/dataJSON/favoredTerrainsJSON';
-// import level1JSON from '@/dataJSON/spellsJSON/level1JSON';
+import favoredTerrainsJSON from '@/dataJSON/favoredTerrainsJSON';
+import level1JSON from '@/dataJSON/spellsJSON/level1JSON';
 // import musicalInstrumentsJSON from '@/dataJSON/musicalInstrumentsJSON';
-// import skillsJSON from '@/dataJSON/skillsJSON';
-// import statsJSON from '@/dataJSON/statsJSON';
+import skillsJSON from '@/dataJSON/skillsJSON';
+import statsJSON from '@/dataJSON/statsJSON';
 // import weaponsJSON from '@/dataJSON/weaponsJSON';
 
 // import ArmorDisplay from '@/components/general/ArmorDisplay.vue';
@@ -761,10 +680,6 @@ const bonuses = computed(() => {
 });
 
 onBeforeMount(() => {
-  // ! TODO: Remove this example
-  // if (bonuses.value?.artisanTools?.choices[0] === 'all')
-  //   bonuses.value.artisanTools.choices = artisanToolsJSON.map((tool) => tool.name);
-
   if (bonuses.value?.enemyLanguages?.choices[0] === 'all') {
     const langs = favoredEnemiesJSON.map((enemy) => enemy.languages);
     const langsConcat = ([] as string[]).concat(...langs);
@@ -783,6 +698,30 @@ onBeforeMount(() => {
     }
     bonuses.value.cantrips.choices = allowedCantrips;
   }
+
+  if (bonuses.value?.favoredEnemies?.choices[0] === 'all')
+    bonuses.value.favoredEnemies.choices = favoredEnemiesJSON.map((enemy) => enemy.name);
+
+  if (bonuses.value?.favoredTerrains?.choices[0] === 'all')
+    bonuses.value.favoredTerrains.choices = favoredTerrainsJSON.map((terrain) => terrain.name);
+
+  if (bonuses.value?.level1Spells?.amount) {
+    const allowedLevel1Spells: Spell[] = [];
+    if (componentProps.classData?.classFeatures?.availableSpells?.level1Spells?.length) {
+      level1JSON.forEach((level1Spell) => {
+        componentProps.classData?.classFeatures?.availableSpells?.level1Spells?.forEach(
+          (choice) => {
+            if (choice === level1Spell.id)
+              allowedLevel1Spells.push(level1Spell as unknown as Spell);
+          },
+        );
+      });
+    }
+    bonuses.value.level1Spells.choices = allowedLevel1Spells;
+  }
+
+  if (bonuses.value?.skills?.choices[0] === 'all')
+    bonuses.value.skills.choices = skillsJSON.map((skill) => skill.name);
 });
 </script>
 

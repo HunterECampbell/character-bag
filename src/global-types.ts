@@ -118,6 +118,8 @@ export type Class =
         cantrips?: BonusSpell;
         level1Spells?: BonusSpell;
         enemyLanguages?: Bonus;
+        favoredEnemies?: Bonus;
+        favoredTerrains?: Bonus;
         skills?: Bonus;
       };
     }
