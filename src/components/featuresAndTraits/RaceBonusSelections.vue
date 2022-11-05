@@ -360,12 +360,15 @@ const updateProficiencySelections = (proficiency: string) => {
 <template>
   <div
     class="bonus-selections"
-    :class="{ 'race-selected': characterCreationStore.selectedRace?.id }"
+    :class="{ 'race-selected': characterCreationStore.selectedRaceGetter?.id }"
   >
     <h1 class="bonus-header text-center">
       {{ $t('general_labels.select_bonus') }}
     </h1>
-    <h2 v-if="characterCreationStore.selectedRace?.id" class="bonus-deselect-subheader text-center">
+    <h2
+      v-if="characterCreationStore.selectedRaceGetter?.id"
+      class="bonus-deselect-subheader text-center"
+    >
       {{ $t('character_creation.races.selected_race_subtitle') }}
     </h2>
 
@@ -596,13 +599,13 @@ const updateProficiencySelections = (proficiency: string) => {
   border: solid 4px var(--secondary-text-color) !important;
 }
 
-.bonus-deselect-subheader {
-  color: $error;
-}
-
 .race-selected {
   .bonus-item {
     pointer-events: none;
   }
+}
+
+.bonus-deselect-subheader {
+  color: $error;
 }
 </style>

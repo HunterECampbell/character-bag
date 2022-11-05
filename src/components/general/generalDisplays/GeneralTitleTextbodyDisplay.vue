@@ -34,7 +34,7 @@ const size = '200px';
       </p>
 
       <p
-        class="textbody flex-grow-1 d-flex align-center"
+        class="textbody mt-1 pt-2 overflow-auto flex-grow-1 d-flex justify-center align-center"
         :class="{ 'textbody-small': textbodySmall, 'textbody-large': textbodyLarge }"
       >
         {{ componentProps.textbody }}
@@ -75,14 +75,21 @@ const size = '200px';
   text-align: center;
 }
 
+$textbody-height: 76%;
 .textbody {
   font-size: 20px;
   white-space: pre-line;
+  max-height: $textbody-height;
+  height: $textbody-height;
 }
 .textbody-small {
   font-size: 16px !important;
 }
 .textbody-large {
   font-size: 40px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(white, 0.7) !important;
 }
 </style>

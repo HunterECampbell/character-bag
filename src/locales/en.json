@@ -145,6 +145,7 @@
     },
     "classes": {
       "title": "Choose a Class",
+      "selected_class_subtitle": "If you want to change any bonuses, please deselect your class first.",
       "subtitles": {
         "hit_points": "Hit Points",
         "languages": "Languages",

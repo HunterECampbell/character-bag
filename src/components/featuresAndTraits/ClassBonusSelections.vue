@@ -11,10 +11,10 @@ import favoredTerrainsJSON from '@/dataJSON/favoredTerrainsJSON';
 import level1JSON from '@/dataJSON/spellsJSON/level1JSON';
 import musicalInstrumentsJSON from '@/dataJSON/musicalInstrumentsJSON';
 import skillsJSON from '@/dataJSON/skillsJSON';
-import statsJSON from '@/dataJSON/statsJSON';
 import weaponsJSON from '@/dataJSON/weaponsJSON';
 
 // import ArmorDisplay from '@/components/general/ArmorDisplay.vue';
+import GeneralTitleTextbodyDisplay from '@/components/general/generalDisplays/GeneralTitleTextbodyDisplay.vue';
 // import LanguageDisplay from '@/components/general/LanguageDisplay.vue';
 // import PackDisplay from '@/components/general/PackDisplay.vue';
 // import SpellData from '@/components/spellLibrary/SpellData.vue';
@@ -35,7 +35,7 @@ const emit = defineEmits(['all-bonuses-selected', 'spell-modal-open']);
 const characterCreationStore = useCharacterCreationStore();
 
 const allowedEnemyLanguages = ref<string[]>([]);
-// ! TODO: Upgrade to choice modal will SpellDisplay component
+// ! TODO: Upgrade to choice modal with SpellDisplay component
 const availableLands = {
   arctic: [
     t('character_creation.classes.druid.lands.arctic.hold_person'),
@@ -482,7 +482,7 @@ const isWeaponProficient = (weapon: Weapon): boolean => {
   return isProficient;
 };
 const updateDragonAncestorSelections = (dragonAncestor: string) => {
-  if (bonuses.value?.dragonAncestors?.selected?.length) {
+  if (bonuses.value?.dragonAncestors?.selected) {
     if (bonuses.value.dragonAncestors.selected?.includes(dragonAncestor)) {
       bonuses.value.dragonAncestors.selected.splice(
         bonuses.value.dragonAncestors.selected.indexOf(dragonAncestor),
@@ -497,7 +497,7 @@ const updateDragonAncestorSelections = (dragonAncestor: string) => {
   }
 };
 const updateEnemyLanguageSelections = (enemyLanguage: string) => {
-  if (bonuses.value?.enemyLanguages?.selected?.length) {
+  if (bonuses.value?.enemyLanguages?.selected) {
     if (bonuses.value.enemyLanguages.selected?.includes(enemyLanguage)) {
       bonuses.value.enemyLanguages.selected.splice(
         bonuses.value.enemyLanguages.selected.indexOf(enemyLanguage),
@@ -512,7 +512,7 @@ const updateEnemyLanguageSelections = (enemyLanguage: string) => {
   }
 };
 const updateEquipmentSelections = (choice: string, choicesGroupIndex: number) => {
-  if (bonuses.value?.equipment?.choices?.[choicesGroupIndex]?.selected?.length) {
+  if (bonuses.value?.equipment?.choices?.[choicesGroupIndex]?.selected) {
     if (bonuses.value.equipment.choices[choicesGroupIndex].selected.includes(choice)) {
       bonuses.value.equipment.choices[choicesGroupIndex].selected.splice(
         bonuses.value.equipment.choices[choicesGroupIndex].selected.indexOf(choice),
@@ -527,7 +527,7 @@ const updateEquipmentSelections = (choice: string, choicesGroupIndex: number) =>
   }
 };
 const updateExpertiseSelections = (expertise: string) => {
-  if (bonuses.value?.expertises?.selected?.length) {
+  if (bonuses.value?.expertises?.selected) {
     if (bonuses.value.expertises.selected.includes(expertise)) {
       bonuses.value.expertises.selected.splice(
         bonuses.value.expertises.selected.indexOf(expertise),
@@ -542,7 +542,7 @@ const updateExpertiseSelections = (expertise: string) => {
   }
 };
 const updateFavoredEnemySelections = (favoredEnemy: string) => {
-  if (bonuses.value?.favoredEnemies?.selected?.length) {
+  if (bonuses.value?.favoredEnemies?.selected) {
     if (bonuses.value.favoredEnemies.selected.includes(favoredEnemy)) {
       bonuses.value.favoredEnemies.selected.splice(
         bonuses.value.favoredEnemies.selected.indexOf(favoredEnemy),
@@ -558,7 +558,7 @@ const updateFavoredEnemySelections = (favoredEnemy: string) => {
   }
 };
 const updateFavoredTerrainSelections = (favoredTerrain: string) => {
-  if (bonuses.value?.favoredTerrains?.selected?.length) {
+  if (bonuses.value?.favoredTerrains?.selected) {
     if (bonuses.value.favoredTerrains.selected.includes(favoredTerrain)) {
       bonuses.value.favoredTerrains.selected.splice(
         bonuses.value.favoredTerrains.selected.indexOf(favoredTerrain),
@@ -573,7 +573,7 @@ const updateFavoredTerrainSelections = (favoredTerrain: string) => {
   }
 };
 const updateFightingStyleSelections = (fightingStyle: string) => {
-  if (bonuses.value?.fightingStyles?.selected?.length) {
+  if (bonuses.value?.fightingStyles?.selected) {
     if (bonuses.value.fightingStyles.selected.includes(fightingStyle)) {
       bonuses.value.fightingStyles.selected.splice(
         bonuses.value.fightingStyles.selected.indexOf(fightingStyle),
@@ -588,7 +588,7 @@ const updateFightingStyleSelections = (fightingStyle: string) => {
   }
 };
 const updateLandSelections = (land: string) => {
-  if (bonuses.value?.lands?.selected?.length) {
+  if (bonuses.value?.lands?.selected) {
     if (bonuses.value.lands.selected.includes(land)) {
       bonuses.value.lands.selected.splice(bonuses.value.lands.selected.indexOf(land), 1);
       bonuses.value.lands.amount++;
@@ -600,7 +600,7 @@ const updateLandSelections = (land: string) => {
   }
 };
 const updateSkillSelections = (skill: string) => {
-  if (bonuses.value?.skills?.selected?.length) {
+  if (bonuses.value?.skills?.selected) {
     if (bonuses.value.skills.selected.includes(skill)) {
       bonuses.value.skills.selected.splice(bonuses.value.skills.selected.indexOf(skill), 1);
       bonuses.value.skills.amount++;
@@ -620,7 +620,7 @@ const updateSkillSelections = (skill: string) => {
   }
 };
 const updateSpellSelections = (type: 'cantrips' | 'level1Spells') => {
-  if (bonuses.value[type]?.selected?.length) {
+  if (bonuses.value[type]?.selected) {
     // if (bonuses.value[type].selected.includes(this.displayedSpellData)) {
     //   bonuses.value[type].selected.splice(
     //     bonuses.value[type].selected.indexOf(this.displayedSpellData),
@@ -635,7 +635,7 @@ const updateSpellSelections = (type: 'cantrips' | 'level1Spells') => {
   }
 };
 const updateToolSelections = (tool: string) => {
-  if (bonuses.value?.tools?.selected?.length) {
+  if (bonuses.value?.tools?.selected) {
     if (bonuses.value.tools.selected.includes(tool)) {
       bonuses.value.tools.selected.splice(bonuses.value.tools.selected.indexOf(tool), 1);
       bonuses.value.tools.amount++;
@@ -653,31 +653,37 @@ const updateToolSelections = (tool: string) => {
     class="bonus-selections"
     :class="{ 'class-selected': characterCreationStore.selectedClassGetter?.id }"
   >
-    <h1 class="bonus-header card-header">
+    <h1 class="bonus-header text-center">
       {{ $t('general_labels.select_bonus') }}
     </h1>
+    <h2
+      v-if="characterCreationStore.selectedClassGetter?.id"
+      class="bonus-deselect-subheader text-center"
+    >
+      {{ $t('character_creation.races.selected_race_subtitle') }}
+    </h2>
 
-    <!-- ! TODO: Make sure there are no extra ?. -->
-    <!-- <div v-if="bonuses.value?.lands && bonuses.value?.lands.choices" class="bonus-section">
-      <h1 class="card-subheader">
+    <!-- ! TODO: Upgrade so spells can be viewed -->
+    <div v-if="bonuses?.lands && bonuses?.lands.choices" class="bonus-section">
+      <h2 class="primary-subheader">
         {{ $t('general_labels.choose') }}
-        {{ bonuses.value?.lands.amount }}
-        {{ $t('general_labels.land', bonuses.value?.lands.amount) }}
-      </h1>
-      <h2 class="mini-subheader">
-        {{ $t('character_creation.classes.druid.land') }}
+        {{ bonuses.lands.amount }}
+        {{ $t('general_labels.land', bonuses.lands.amount) }}
       </h2>
+      <h3 class="secondary-subheader">
+        {{ $t('character_creation.classes.druid.land') }}
+      </h3>
       <div class="bonus-item-area">
         <button
-          v-for="(land, landIndex) in bonuses.value?.lands.choices"
+          v-for="(land, landIndex) in bonuses.lands.choices"
           :id="`land-bonus-${landIndex}`"
           :key="`land-bonus-${landIndex}`"
           class="bonus-item card pack-item land-item"
-          :class="{ selected: bonuses.value?.lands.selected.includes(land) }"
+          :class="{ selected: bonuses.lands.selected.includes(land) }"
           :title="`${$t(`character_creation.classes.druid.lands.${land}.title`)} ${$t(
             'character_creation.classes.modal.buttons.titles.land_bonus',
           )}`"
-          :disabled="!bonuses.value?.lands.selected.includes(land) && bonuses.value?.lands.amount === 0"
+          :disabled="!bonuses.lands.selected.includes(land) && bonuses.lands.amount === 0"
           @click="updateLandSelections(land)"
         >
           <div class="pack-div">
@@ -687,7 +693,7 @@ const updateToolSelections = (tool: string) => {
             <div class="pack-items-list">
               <ul>
                 <li
-                  v-for="(landSpell, landSpellIndex) in availableLands[land]"
+                  v-for="(landSpell, landSpellIndex) in availableLands[land as keyof typeof availableLands]"
                   :key="`land-spell-${landSpellIndex}`"
                 >
                   {{ landSpell }}
@@ -697,71 +703,65 @@ const updateToolSelections = (tool: string) => {
           </div>
         </button>
       </div>
-    </div> -->
+    </div>
 
-    <!-- <div v-if="bonuses.value?.fightingStyles && bonuses.value?.fightingStyles.choices" class="bonus-section">
-      <h1 class="card-subheader">
+    <div v-if="bonuses?.fightingStyles && bonuses?.fightingStyles?.choices" class="bonus-section">
+      <h2 class="primary-subheader">
         {{ $t('general_labels.choose') }}
-        {{ bonuses.value?.fightingStyles.amount }}
-        {{ $t('general_labels.fighting_style', bonuses.value?.fightingStyles.amount) }}
-      </h1>
-      <h2 class="mini-subheader">
-        {{ $t('character_creation.classes.fighter.fighting_style') }}
+        {{ bonuses.fightingStyles.amount }}
+        {{ $t('general_labels.fighting_style', bonuses.fightingStyles.amount) }}
       </h2>
+      <h3 class="secondary-subheader">
+        {{ $t('character_creation.classes.fighter.fighting_style') }}
+      </h3>
       <div class="bonus-item-area">
-        <button
-          v-for="(fightingStyle, fightingStyleIndex) in bonuses.value?.fightingStyles.choices"
+        <GeneralTitleTextbodyDisplay
+          v-for="(fightingStyle, fightingStyleIndex) in bonuses.fightingStyles.choices"
           :id="`fighting-style-bonus-${fightingStyleIndex}`"
           :key="`fighting-style-bonus-${fightingStyleIndex}`"
-          class="bonus-item card fighting-style-item"
+          class="bonus-item"
           :class="{
-            selected: bonuses.value?.fightingStyles.selected.includes(fightingStyle),
+            selected: bonuses.fightingStyles.selected.includes(fightingStyle),
           }"
-          :title="`${$t(
-            `character_creation.classes.fighter.fighting_styles.${fightingStyle}.title`,
-          )} ${$t('character_creation.classes.modal.buttons.titles.fighting_style_bonus')}`"
           :disabled="
-            !bonuses.value?.fightingStyles.selected.includes(fightingStyle) &&
-            bonuses.value?.fightingStyles.amount === 0
+            !bonuses.fightingStyles.selected.includes(fightingStyle) &&
+            bonuses.fightingStyles.amount === 0
           "
+          :title="$t(`character_creation.classes.fighter.fighting_styles.${fightingStyle}.title`)"
+          :textbody="
+            $t(`character_creation.classes.fighter.fighting_styles.${fightingStyle}.description`)
+          "
+          isButton
+          textbodySmall
           @click="updateFightingStyleSelections(fightingStyle)"
-        >
-          <p class="class-feature-title">
-            {{ $t(`character_creation.classes.fighter.fighting_styles.${fightingStyle}.title`) }}
-          </p>
-          <p class="class-feature-description">
-            {{
-              $t(`character_creation.classes.fighter.fighting_styles.${fightingStyle}.description`)
-            }}
-          </p>
-        </button>
+        />
       </div>
-    </div> -->
+    </div>
 
-    <!-- <div v-if="bonuses.value?.favoredEnemies && bonuses.value?.favoredEnemies.choices" class="bonus-section">
-      <h1 class="card-subheader">
+    <!-- <div v-if="bonuses?.favoredEnemies && bonuses?.favoredEnemies?.choices" class="bonus-section">
+      <h2 class="primary-subheader">
         {{ $t('general_labels.choose') }}
-        {{ bonuses.value?.favoredEnemies.amount }}
-        {{ $t('general_labels.favored_enemy', bonuses.value?.favoredEnemies.amount) }}
-      </h1>
-      <h2 class="mini-subheader">
-        {{ $t('character_creation.classes.ranger.favored_enemy.subheader') }}
+        {{ bonuses.favoredEnemies.amount }}
+        {{ $t('general_labels.favored_enemy', bonuses.favoredEnemies.amount) }}
       </h2>
+      <h3 class="secondary-subheader">
+        {{ $t('character_creation.classes.ranger.favored_enemy.subheader') }}
+      </h3>
       <div class="bonus-item-area">
         <button
-          v-for="(favoredEnemy, favoredEnemyIndex) in bonuses.value?.favoredEnemies.choices"
+          v-for="(favoredEnemy, favoredEnemyIndex) in bonuses.favoredEnemies.choices"
           :id="`favored-enemy-bonus-${favoredEnemyIndex}`"
           :key="`favored-enemy-bonus-${favoredEnemyIndex}`"
           class="bonus-item card"
           :class="{
-            selected: bonuses.value?.favoredEnemies.selected.includes(favoredEnemy),
+            selected: bonuses.favoredEnemies.selected.includes(favoredEnemy),
           }"
           :title="`${favoredEnemy} ${$t(
             'character_creation.classes.modal.buttons.titles.favored_enemy',
           )}`"
           :disabled="
-            !bonuses.value?.favoredEnemies.selected.includes(favoredEnemy) &&
-            bonuses.value?.favoredEnemies.amount === 0
+            !bonuses.favoredEnemies.selected.includes(favoredEnemy) &&
+            bonuses.favoredEnemies.amount === 0
           "
           @click="updateFavoredEnemySelections(favoredEnemy)"
         >
@@ -773,30 +773,30 @@ const updateToolSelections = (tool: string) => {
     </div> -->
 
     <!-- ! TODO: Should this if be "enemyLanguages"? -->
-    <!-- <div v-if="bonuses.value?.favoredEnemies && bonuses.value?.favoredEnemies.choices" class="bonus-section">
-      <h1 class="card-subheader">
+    <!-- <div v-if="bonuses?.favoredEnemies && bonuses?.favoredEnemies?.choices" class="bonus-section">
+      <h2 class="primary-subheader">
         {{ $t('general_labels.choose') }}
-        {{ bonuses.value?.enemyLanguages.amount }}
-        {{ $t('general_labels.enemy_language', bonuses.value?.enemyLanguages.amount) }}
-      </h1>
-      <h2 class="mini-subheader">
+        {{ bonuses.enemyLanguages.amount }}
+        {{ $t('general_labels.enemy_language', bonuses.enemyLanguages.amount) }}
+      </h2>
+      <h3 class="secondary-subheader">
         {{ $t('character_creation.classes.ranger.enemy_languages') }}
       </h2>
       <div class="bonus-item-area">
         <button
-          v-for="(enemyLanguage, enemyLanguageIndex) in bonuses.value?.enemyLanguages.choices"
+          v-for="(enemyLanguage, enemyLanguageIndex) in bonuses.enemyLanguages.choices"
           :id="`enemy-languages-bonus-${enemyLanguageIndex}`"
           :key="`enemy-languages-bonus-${enemyLanguageIndex}`"
           class="bonus-item bonus-item-large card"
           :class="{
-            selected: bonuses.value?.enemyLanguages.selected.includes(enemyLanguage),
+            selected: bonuses.enemyLanguages.selected.includes(enemyLanguage),
           }"
           :title="`${enemyLanguage} ${$t(
             'character_creation.classes.modal.buttons.titles.enemy_languages',
           )}`"
           :disabled="
-            (!bonuses.value?.enemyLanguages.selected.includes(enemyLanguage) &&
-              bonuses.value?.enemyLanguages.amount === 0) ||
+            (!bonuses.enemyLanguages.selected.includes(enemyLanguage) &&
+              bonuses.enemyLanguages.amount === 0) ||
             !allowedEnemyLanguages.includes(enemyLanguage)
           "
           @click="updateEnemyLanguageSelections(enemyLanguage)"
@@ -810,30 +810,30 @@ const updateToolSelections = (tool: string) => {
       </div>
     </div> -->
 
-    <!-- <div v-if="bonuses.value?.favoredTerrains && bonuses.value?.favoredTerrains.choices" class="bonus-section">
-      <h1 class="card-subheader">
+    <!-- <div v-if="bonuses?.favoredTerrains && bonuses?.favoredTerrains?.choices" class="bonus-section">
+      <h2 class="primary-subheader">
         {{ $t('general_labels.choose') }}
-        {{ bonuses.value?.favoredTerrains.amount }}
-        {{ $t('general_labels.favored_terrain', bonuses.value?.favoredTerrains.amount) }}
-      </h1>
-      <h2 class="mini-subheader">
-        {{ $t('character_creation.classes.ranger.favored_terrain.subheader') }}
+        {{ bonuses.favoredTerrains.amount }}
+        {{ $t('general_labels.favored_terrain', bonuses.favoredTerrains.amount) }}
       </h2>
+      <h3 class="secondary-subheader">
+        {{ $t('character_creation.classes.ranger.favored_terrain.subheader') }}
+      </h3>
       <div class="bonus-item-area">
         <button
-          v-for="(favoredTerrain, favoredTerrainIndex) in bonuses.value?.favoredTerrains.choices"
+          v-for="(favoredTerrain, favoredTerrainIndex) in bonuses.favoredTerrains.choices"
           :id="`favored-terrain-bonus-${favoredTerrainIndex}`"
           :key="`favored-terrain-bonus-${favoredTerrainIndex}`"
           class="bonus-item card"
           :class="{
-            selected: bonuses.value?.favoredTerrains.selected.includes(favoredTerrain),
+            selected: bonuses.favoredTerrains.selected.includes(favoredTerrain),
           }"
           :title="`${favoredTerrain} ${$t(
             'character_creation.classes.modal.buttons.titles.favored_terrain',
           )}`"
           :disabled="
-            !bonuses.value?.favoredTerrains.selected.includes(favoredTerrain) &&
-            bonuses.value?.favoredTerrains.amount === 0
+            !bonuses.favoredTerrains.selected.includes(favoredTerrain) &&
+            bonuses.favoredTerrains.amount === 0
           "
           @click="updateFavoredTerrainSelections(favoredTerrain)"
         >
@@ -844,30 +844,30 @@ const updateToolSelections = (tool: string) => {
       </div>
     </div> -->
 
-    <!-- <div v-if="bonuses.value?.dragonAncestors && bonuses.value?.dragonAncestors.choices" class="bonus-section">
-      <h1 class="card-subheader">
+    <!-- <div v-if="bonuses?.dragonAncestors && bonuses?.dragonAncestors?.choices" class="bonus-section">
+      <h2 class="primary-subheader">
         {{ $t('general_labels.choose') }}
-        {{ bonuses.value?.dragonAncestors.amount }}
-        {{ $t('general_labels.dragon_ancestor', bonuses.value?.dragonAncestors.amount) }}
-      </h1>
-      <h2 class="mini-subheader">
-        {{ $t('character_creation.classes.sorcerer.dragon_ancestor.subheader') }}
+        {{ bonuses.dragonAncestors.amount }}
+        {{ $t('general_labels.dragon_ancestor', bonuses.dragonAncestors.amount) }}
       </h2>
+      <h3 class="secondary-subheader">
+        {{ $t('character_creation.classes.sorcerer.dragon_ancestor.subheader') }}
+      </h3>
       <div class="bonus-item-area">
         <button
-          v-for="(dragonAncestor, dragonAncestorIndex) in bonuses.value?.dragonAncestors.choices"
+          v-for="(dragonAncestor, dragonAncestorIndex) in bonuses.dragonAncestors.choices"
           :id="`dragon-ancestor-bonus-${dragonAncestorIndex}`"
           :key="`dragon-ancestor-bonus-${dragonAncestorIndex}`"
           class="bonus-item card"
           :class="{
-            selected: bonuses.value?.dragonAncestors.selected.includes(dragonAncestor),
+            selected: bonuses.dragonAncestors.selected.includes(dragonAncestor),
           }"
           :title="`${dragonAncestor.dragon} ${$t(
             'character_creation.classes.modal.buttons.titles.dragon_ancestor',
           )}`"
           :disabled="
-            !bonuses.value?.dragonAncestors.selected.includes(dragonAncestor) &&
-            bonuses.value?.dragonAncestors.amount === 0
+            !bonuses.dragonAncestors.selected.includes(dragonAncestor) &&
+            bonuses.dragonAncestors.amount === 0
           "
           @click="updateDragonAncestorSelections(dragonAncestor)"
         >
@@ -881,76 +881,21 @@ const updateToolSelections = (tool: string) => {
       </div>
     </div> -->
 
-    <!-- <div v-if="bonuses.value?.hitPoints && bonuses.value?.hitPoints.choices" class="bonus-section">
-      <h1 class="card-subheader">
+    <!-- <div v-if="bonuses?.skills && bonuses?.skills.choices" class="bonus-section">
+      <h2 class="primary-subheader">
         {{ $t('general_labels.choose') }}
-        {{ bonuses.value?.hitPoints.amount }}
-        {{ $t('character_creation.classes.labels.hit_points_value') }}
-      </h1>
-      <h2 class="mini-subheader">
-        {{ $t('character_creation.classes.labels.hit_points_value_subheader') }}
+        {{ bonuses.skills.amount }}
+        {{ $t('general_labels.skill_proficiency', bonuses.skills.amount) }}
       </h2>
       <div class="bonus-item-area">
         <button
-          v-for="(hitPoint, hitPointIndex) in bonuses.value?.hitPoints.choices"
-          :id="`hit-point-bonus-${hitPointIndex}`"
-          :key="`hit-point-bonus-${hitPointIndex}`"
-          class="bonus-item card"
-          :class="{ selected: bonuses.value?.hitPoints.selected.includes(hitPoint) }"
-          :title="`${hitPoint} ${$t(
-            'character_creation.classes.modal.buttons.titles.hit_point_bonus',
-          )}`"
-          :disabled="
-            !bonuses.value?.hitPoints.selected.includes(hitPoint) && bonuses.value?.hitPoints.amount === 0
-          "
-          @click="updateHitPointSelections(hitPoint)"
-        >
-          <p class="bonus-item-number">
-            {{ hitPoint }}
-          </p>
-        </button>
-      </div>
-    </div> -->
-
-    <!-- <div v-if="bonuses.value?.stats && bonuses.value?.stats.choices" class="bonus-section">
-      <h1 class="card-subheader">
-        {{ $t('general_labels.choose') }}
-        {{ bonuses.value?.stats.amount }}
-        {{ $t('general_labels.stat_proficiency', bonuses.value?.stats.amount) }}
-      </h1>
-      <div class="bonus-item-area">
-        <button
-          v-for="(stat, statIndex) in bonuses.value?.stats.choices"
-          :id="`stat-bonus-${statIndex}`"
-          :key="`stat-bonus-${statIndex}`"
-          class="bonus-item card"
-          :class="{ selected: bonuses.value?.stats.selected.includes(stat) }"
-          :title="`${stat} ${$t('character_creation.classes.modal.buttons.titles.stat_bonus')}`"
-          :disabled="!bonuses.value?.stats.selected.includes(stat) && bonuses.value?.stats.amount === 0"
-          @click="updateStatSelections(stat)"
-        >
-          <p class="bonus-item-label">
-            {{ stat }}
-          </p>
-        </button>
-      </div>
-    </div> -->
-
-    <!-- <div v-if="bonuses.value?.skills && bonuses.value?.skills.choices" class="bonus-section">
-      <h1 class="card-subheader">
-        {{ $t('general_labels.choose') }}
-        {{ bonuses.value?.skills.amount }}
-        {{ $t('general_labels.skill_proficiency', bonuses.value?.skills.amount) }}
-      </h1>
-      <div class="bonus-item-area">
-        <button
-          v-for="(skill, skillIndex) in bonuses.value?.skills.choices"
+          v-for="(skill, skillIndex) in bonuses.skills.choices"
           :id="`skill-bonus-${skillIndex}`"
           :key="`skill-bonus-${skillIndex}`"
           class="bonus-item card"
-          :class="{ selected: bonuses.value?.skills.selected.includes(skill) }"
+          :class="{ selected: bonuses.skills.selected.includes(skill) }"
           :title="`${skill} ${$t('character_creation.classes.modal.buttons.titles.skill_bonus')}`"
-          :disabled="!bonuses.value?.skills.selected.includes(skill) && bonuses.value?.skills.amount === 0"
+          :disabled="!bonuses.skills.selected.includes(skill) && bonuses.skills.amount === 0"
           @click="updateSkillSelections(skill)"
         >
           <p class="bonus-item-label skill-bonus-item-label">
@@ -960,31 +905,31 @@ const updateToolSelections = (tool: string) => {
       </div>
     </div> -->
 
-    <!-- <div v-if="bonuses.value?.expertises && bonuses.value?.expertises.choices" class="bonus-section">
-      <h1 class="card-subheader">
+    <!-- <div v-if="bonuses?.expertises && bonuses?.expertises?.choices" class="bonus-section">
+      <h2 class="primary-subheader">
         {{ $t('general_labels.choose') }}
-        {{ bonuses.value?.expertises.amount }}
-        {{ $t('general_labels.expertise', bonuses.value?.expertises.amount) }}
-      </h1>
-      <h2 class="mini-subheader">
+        {{ bonuses.expertises.amount }}
+        {{ $t('general_labels.expertise', bonuses.expertises.amount) }}
+      </h2>
+      <h3 class="secondary-subheader">
         {{ $t('character_creation.classes.rogue.expertise.subheader_1') }}
-      </h2>
-      <h2 class="mini-subheader">
+      </h3>
+      <h3 class="secondary-subheader">
         {{ $t('character_creation.classes.rogue.expertise.subheader_2') }}
-      </h2>
+      </h3>
       <div class="bonus-item-area">
         <button
-          v-for="(expertise, expertiseIndex) in bonuses.value?.expertises.choices"
+          v-for="(expertise, expertiseIndex) in bonuses.expertises.choices"
           :id="`expertise-bonus-${expertiseIndex}`"
           :key="`expertise-bonus-${expertiseIndex}`"
           class="bonus-item card"
-          :class="{ selected: bonuses.value?.expertises.selected.includes(expertise) }"
+          :class="{ selected: bonuses.expertises.selected.includes(expertise) }"
           :title="`${expertise} ${$t(
             'character_creation.classes.modal.buttons.titles.expertise_bonus',
           )}`"
           :disabled="
-            (!bonuses.value?.expertises.selected.includes(expertise) && bonuses.value?.expertises.amount === 0) ||
-            (!bonuses.value?.skills.selected.includes(expertise) && expertiseIndex !== 0)
+            (!bonuses.expertises.selected.includes(expertise) && bonuses.expertises.amount === 0) ||
+            (!bonuses.skills.selected.includes(expertise) && expertiseIndex !== 0)
           "
           @click="updateExpertiseSelections(expertise)"
         >
@@ -995,57 +940,23 @@ const updateToolSelections = (tool: string) => {
       </div>
     </div> -->
 
-    <!-- <div v-if="bonuses.value?.spellModifiers && bonuses.value?.spellModifiers.choices" class="bonus-section">
-      <h1 class="card-subheader">
+    <!-- <div v-if="bonuses?.cantrips && bonuses?.cantrips?.choices" class="bonus-section">
+      <h2 class="primary-subheader">
         {{ $t('general_labels.choose') }}
-        {{ bonuses.value?.spellModifiers.amount }}
-        {{ $t('general_labels.spell_modifier', bonuses.value?.spellModifiers.amount) }}
-      </h1>
-      <h2 class="mini-subheader">
-        {{ $t('character_creation.classes.labels.spell_modifier') }}
+        {{ bonuses.cantrips.amount }}
+        {{ $t('general_labels.cantrip', bonuses.cantrips.amount) }}
       </h2>
       <div class="bonus-item-area">
         <button
-          v-for="(spellModifier, spellModifierIndex) in bonuses.value?.spellModifiers.choices"
-          :id="`spell-modifier-bonus-${spellModifierIndex}`"
-          :key="`spell-modifier-bonus-${spellModifierIndex}`"
-          class="bonus-item card"
-          :class="{
-            selected: bonuses.value?.spellModifiers.selected.includes(spellModifier),
-          }"
-          :title="`${spellModifier} ${$t(
-            'character_creation.classes.modal.buttons.titles.spell_modifier_bonus',
-          )}`"
-          :disabled="
-            !bonuses.value?.spellModifiers.selected.includes(spellModifier) &&
-            bonuses.value?.spellModifiers.amount === 0
-          "
-          @click="updateSpellModifierSelections(spellModifier)"
-        >
-          <p class="bonus-item-label">
-            {{ spellModifier }}
-          </p>
-        </button>
-      </div>
-    </div> -->
-
-    <!-- <div v-if="bonuses.value?.cantrips && bonuses.value?.cantrips.choices" class="bonus-section">
-      <h1 class="card-subheader">
-        {{ $t('general_labels.choose') }}
-        {{ bonuses.value?.cantrips.amount }}
-        {{ $t('general_labels.cantrip', bonuses.value?.cantrips.amount) }}
-      </h1>
-      <div class="bonus-item-area">
-        <button
-          v-for="(cantrip, cantripIndex) in bonuses.value?.cantrips.choices"
+          v-for="(cantrip, cantripIndex) in bonuses.cantrips.choices"
           :id="`cantrip-bonus-${cantripIndex}`"
           :key="`cantrip-bonus-${cantripIndex}`"
           class="bonus-item spell-item card"
-          :class="{ selected: bonuses.value?.cantrips.selected.includes(cantrip) }"
+          :class="{ selected: bonuses.cantrips.selected.includes(cantrip) }"
           :title="`${cantrip.name} ${$t(
             'character_creation.classes.modal.buttons.titles.cantrip_bonus',
           )}`"
-          :disabled="!bonuses.value?.cantrips.selected.includes(cantrip) && bonuses.value?.cantrips.amount === 0"
+          :disabled="!bonuses.cantrips.selected.includes(cantrip) && bonuses.cantrips.amount === 0"
           @click="openModalWithSpellData(cantrip)"
         >
           <SpellDisplay :spell="cantrip" :learnedSpellIDs="selectedCantripIDs" hasWrapper />
@@ -1053,27 +964,27 @@ const updateToolSelections = (tool: string) => {
       </div>
     </div> -->
 
-    <!-- <div v-if="bonuses.value?.level1Spells && bonuses.value?.level1Spells.choices" class="bonus-section">
-      <h1 class="card-subheader">
+    <!-- <div v-if="bonuses?.level1Spells && bonuses?.level1Spells?.choices" class="bonus-section">
+      <h2 class="primary-subheader">
         {{ $t('general_labels.choose') }}
-        {{ bonuses.value?.level1Spells.amount }}
-        {{ $t('general_labels.level_1_spell', bonuses.value?.level1Spells.amount) }}
-      </h1>
+        {{ bonuses.level1Spells.amount }}
+        {{ $t('general_labels.level_1_spell', bonuses.level1Spells.amount) }}
+      </h2>
       <div class="bonus-item-area">
         <button
-          v-for="(level1Spell, level1SpellIndex) in bonuses.value?.level1Spells.choices"
+          v-for="(level1Spell, level1SpellIndex) in bonuses.level1Spells.choices"
           :id="`level-1-spell-bonus-${level1SpellIndex}`"
           :key="`level-1-spell-bonus-${level1SpellIndex}`"
           class="bonus-item spell-item card"
           :class="{
-            selected: bonuses.value?.level1Spells.selected.includes(level1Spell),
+            selected: bonuses.level1Spells.selected.includes(level1Spell),
           }"
           :title="`${level1Spell.name} ${$t(
             'character_creation.classes.modal.buttons.titles.level_1_spell_bonus',
           )}`"
           :disabled="
-            !bonuses.value?.level1Spells.selected.includes(level1Spell) &&
-            bonuses.value?.level1Spells.amount === 0
+            !bonuses.level1Spells.selected.includes(level1Spell) &&
+            bonuses.level1Spells.amount === 0
           "
           @click="openModalWithSpellData(level1Spell)"
         >
@@ -1082,12 +993,12 @@ const updateToolSelections = (tool: string) => {
       </div>
     </div> -->
 
-    <!-- <div v-if="bonuses.value?.tools && bonuses.value?.tools.choices" class="bonus-section">
-      <h1 class="card-subheader">
+    <!-- <div v-if="bonuses?.tools && bonuses?.tools?.choices" class="bonus-section">
+      <h2 class="primary-subheader">
         {{ $t('general_labels.choose') }}
         {{ tools.amount }}
         {{ $t('general_labels.tool_proficiency', tools.amount) }}
-      </h1>
+      </h2>
       <div class="bonus-item-area">
         <button
           v-for="(tool, toolIndex) in tools.choices"
@@ -1104,65 +1015,17 @@ const updateToolSelections = (tool: string) => {
       </div>
     </div> -->
 
-    <!-- <div v-if="bonuses.value?.armors && bonuses.value?.armors.choices" class="bonus-section">
-      <h1 class="card-subheader">
-        {{ $t('general_labels.choose') }}
-        {{ bonuses.value?.armors.amount }}
-        {{ $t('general_labels.armor_proficiency', bonuses.value?.armors.amount) }}
-      </h1>
-      <div class="bonus-item-area">
-        <button
-          v-for="(armor, armorIndex) in bonuses.value?.armors.choices"
-          :id="`armor-bonus-${armorIndex}`"
-          :key="`armor-bonus-${armorIndex}`"
-          class="bonus-item card"
-          :class="{ selected: bonuses.value?.armors.selected.includes(armor) }"
-          :title="`${armor} ${$t('character_creation.classes.modal.buttons.titles.armor_bonus')}`"
-          :disabled="!bonuses.value?.armors.selected.includes(armor) && bonuses.value?.armors.amount === 0"
-          @click="updateArmorSelections(armor)"
-        >
-          <p class="bonus-item-label">
-            {{ armor }}
-          </p>
-        </button>
-      </div>
-    </div> -->
-
-    <!-- <div v-if="bonuses.value?.weapons && bonuses.value?.weapons.choices" class="bonus-section">
-      <h1 class="card-subheader">
-        {{ $t('general_labels.choose') }}
-        {{ bonuses.value?.weapons.amount }}
-        {{ $t('general_labels.weapon_proficiency', bonuses.value?.weapons.amount) }}
-      </h1>
-      <div class="bonus-item-area">
-        <button
-          v-for="(weapon, weaponIndex) in bonuses.value?.weapons.choices"
-          :id="`weapon-bonus-${weaponIndex}`"
-          :key="`weapon-bonus-${weaponIndex}`"
-          class="bonus-item card"
-          :class="{ selected: bonuses.value?.weapons.selected.includes(weapon) }"
-          :title="`${weapon} ${$t('character_creation.classes.modal.buttons.titles.weapon_bonus')}`"
-          :disabled="!bonuses.value?.weapons.selected.includes(weapon) && bonuses.value?.weapons.amount === 0"
-          @click="updateWeaponSelections(weapon)"
-        >
-          <p class="bonus-item-label">
-            {{ weapon }}
-          </p>
-        </button>
-      </div>
-    </div> -->
-
-    <!-- <div v-if="bonuses.value?.equipment && bonuses.value?.equipment.choices" class="bonus-section">
+    <!-- <div v-if="bonuses?.equipment && bonuses?.equipment?.choices" class="bonus-section">
       <div
-        v-for="(choice, equipmentIndex) in bonuses.value?.equipment.choices"
+        v-for="(choice, equipmentIndex) in bonuses.equipment.choices"
         :key="`equipment-choice-${equipmentIndex}`"
         class="bonus-section-loop"
       >
-        <h1 class="card-subheader">
+        <h2 class="primary-subheader">
           {{ $t('general_labels.choose') }}
           {{ choice.amount }}
           {{ $t('general_labels.equipment_item', choice.amount) }}
-        </h1>
+        </h2>
         <div
           v-for="(itemGroup, choiceIndex) in choice.choices"
           :key="`equipment-item-group-${choiceIndex}`"
@@ -1187,7 +1050,7 @@ const updateToolSelections = (tool: string) => {
                 item.pack ? $t(`packs.${item.pack}.title`) : item.name ? item.name : item
               } ${$t('character_creation.classes.modal.buttons.titles.general')}`"
               :disabled="!choice.selected.includes(item) && choice.amount === 0"
-              @click="updateEquipmentSelections(item, bonuses.value?.equipment.choices.indexOf(choice))"
+              @click="updateEquipmentSelections(item, bonuses.equipment.choices.indexOf(choice))"
             >
               <ArmorDisplay
                 v-if="item.itemType && item.itemType === CONSTS.ARMOR"
@@ -1260,6 +1123,35 @@ const updateToolSelections = (tool: string) => {
 </template>
 
 <style lang="scss" scoped>
+.class-selected {
+  .bonus-item {
+    pointer-events: none;
+  }
+}
+
+.bonus-deselect-subheader {
+  color: $error;
+}
+.bonus-section {
+  text-align: center;
+
+  .secondary-subheader {
+    width: 70%;
+    margin: 0 auto 24px auto;
+  }
+
+  .bonus-item-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    .bonus-item {
+      margin: 8px;
+      border: solid 4px transparent;
+    }
+  }
+}
 // .input-area {
 //   width: 90%;
 //   padding: 0 32px;
@@ -1445,13 +1337,6 @@ const updateToolSelections = (tool: string) => {
 //   #spell-data-body-area {
 //     overflow: auto;
 //   }
-// }
-
-// .mini-subheader {
-//   font-size: 24px;
-//   text-align: center;
-//   width: 70%;
-//   margin: -16px auto 24px auto;
 // }
 
 // .class-selected {
