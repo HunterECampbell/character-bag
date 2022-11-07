@@ -14,8 +14,9 @@ import skillsJSON from '@/dataJSON/skillsJSON';
 import weaponsJSON from '@/dataJSON/weaponsJSON';
 
 // import ArmorDisplay from '@/components/general/ArmorDisplay.vue';
+import GeneralTitleDisplay from '@/components/general/generalDisplays/GeneralTitleDisplay.vue';
 import GeneralTitleTextbodyDisplay from '@/components/general/generalDisplays/GeneralTitleTextbodyDisplay.vue';
-// import LanguageDisplay from '@/components/general/LanguageDisplay.vue';
+import LanguageDisplay from '@/components/general/LanguageDisplay.vue';
 // import PackDisplay from '@/components/general/PackDisplay.vue';
 // import SpellData from '@/components/spellLibrary/SpellData.vue';
 // import SpellDisplay from '@/components/general/SpellDisplay.vue';
@@ -136,7 +137,8 @@ onBeforeMount(() => {
     const langs = favoredEnemiesJSON.map((enemy) => enemy.languages);
     const langsConcat = ([] as string[]).concat(...langs);
     const uniqueLangs = [...new Set(langsConcat)];
-    bonuses.value.enemyLanguages.choices = uniqueLangs;
+    const uniqueLangIDs = uniqueLangs.map((lang) => lang.toLowerCase().split(' ').join('_'));
+    bonuses.value.enemyLanguages.choices = uniqueLangIDs;
   }
 
   if (bonuses.value?.cantrips?.amount) {
@@ -289,10 +291,10 @@ const checkIsValid = () => {
 const filterEnemyLanguages = () => {
   if (bonuses.value?.favoredEnemies?.selected?.length) {
     const selectedEnemy = bonuses.value.favoredEnemies.selected[0].toLowerCase();
-    allowedEnemyLanguages.value = favoredEnemiesJSON.filter(
-      (enemy) => enemy.id === selectedEnemy,
-    )[0].languages;
-    if (bonuses.value?.enemyLanguages) {
+    allowedEnemyLanguages.value = favoredEnemiesJSON
+      .filter((enemy) => enemy.id === selectedEnemy)[0]
+      .languages.map((lang) => lang.toLowerCase().split(' ').join('_'));
+    if (bonuses.value?.enemyLanguages && !bonuses.value?.enemyLanguages?.selected?.length) {
       switch (selectedEnemy) {
         case 'beasts':
         case 'constructs':
@@ -738,7 +740,7 @@ const updateToolSelections = (tool: string) => {
       </div>
     </div>
 
-    <!-- <div v-if="bonuses?.favoredEnemies && bonuses?.favoredEnemies?.choices" class="bonus-section">
+    <div v-if="bonuses?.favoredEnemies && bonuses?.favoredEnemies?.choices" class="bonus-section">
       <h2 class="primary-subheader">
         {{ $t('general_labels.choose') }}
         {{ bonuses.favoredEnemies.amount }}
@@ -748,32 +750,29 @@ const updateToolSelections = (tool: string) => {
         {{ $t('character_creation.classes.ranger.favored_enemy.subheader') }}
       </h3>
       <div class="bonus-item-area">
-        <button
+        <GeneralTitleDisplay
           v-for="(favoredEnemy, favoredEnemyIndex) in bonuses.favoredEnemies.choices"
           :id="`favored-enemy-bonus-${favoredEnemyIndex}`"
           :key="`favored-enemy-bonus-${favoredEnemyIndex}`"
-          class="bonus-item card"
+          class="bonus-item"
           :class="{
             selected: bonuses.favoredEnemies.selected.includes(favoredEnemy),
           }"
-          :title="`${favoredEnemy} ${$t(
-            'character_creation.classes.modal.buttons.titles.favored_enemy',
-          )}`"
           :disabled="
             !bonuses.favoredEnemies.selected.includes(favoredEnemy) &&
             bonuses.favoredEnemies.amount === 0
           "
+          :title="favoredEnemy"
+          isButton
           @click="updateFavoredEnemySelections(favoredEnemy)"
-        >
-          <p class="bonus-item-label favored-enemy-bonus-item-label">
-            {{ favoredEnemy }}
-          </p>
-        </button>
+        />
       </div>
-    </div> -->
+    </div>
 
-    <!-- ! TODO: Should this if be "enemyLanguages"? -->
-    <!-- <div v-if="bonuses?.favoredEnemies && bonuses?.favoredEnemies?.choices" class="bonus-section">
+    <div
+      v-if="bonuses?.favoredEnemies && bonuses?.favoredEnemies?.choices && bonuses.enemyLanguages"
+      class="bonus-section"
+    >
       <h2 class="primary-subheader">
         {{ $t('general_labels.choose') }}
         {{ bonuses.enemyLanguages.amount }}
@@ -781,36 +780,28 @@ const updateToolSelections = (tool: string) => {
       </h2>
       <h3 class="secondary-subheader">
         {{ $t('character_creation.classes.ranger.enemy_languages') }}
-      </h2>
+      </h3>
       <div class="bonus-item-area">
-        <button
+        <LanguageDisplay
           v-for="(enemyLanguage, enemyLanguageIndex) in bonuses.enemyLanguages.choices"
           :id="`enemy-languages-bonus-${enemyLanguageIndex}`"
           :key="`enemy-languages-bonus-${enemyLanguageIndex}`"
-          class="bonus-item bonus-item-large card"
+          class="bonus-item"
           :class="{
             selected: bonuses.enemyLanguages.selected.includes(enemyLanguage),
           }"
-          :title="`${enemyLanguage} ${$t(
-            'character_creation.classes.modal.buttons.titles.enemy_languages',
-          )}`"
           :disabled="
             (!bonuses.enemyLanguages.selected.includes(enemyLanguage) &&
               bonuses.enemyLanguages.amount === 0) ||
             !allowedEnemyLanguages.includes(enemyLanguage)
           "
+          :languageID="enemyLanguage"
           @click="updateEnemyLanguageSelections(enemyLanguage)"
-        >
-          <LanguageDisplay
-            class="bonus-item-label enemy-language-bonus-item-label"
-            :language="enemyLanguage"
-            hasWrapper
-          />
-        </button>
+        />
       </div>
-    </div> -->
+    </div>
 
-    <!-- <div v-if="bonuses?.favoredTerrains && bonuses?.favoredTerrains?.choices" class="bonus-section">
+    <div v-if="bonuses?.favoredTerrains && bonuses?.favoredTerrains?.choices" class="bonus-section">
       <h2 class="primary-subheader">
         {{ $t('general_labels.choose') }}
         {{ bonuses.favoredTerrains.amount }}
@@ -820,29 +811,24 @@ const updateToolSelections = (tool: string) => {
         {{ $t('character_creation.classes.ranger.favored_terrain.subheader') }}
       </h3>
       <div class="bonus-item-area">
-        <button
+        <GeneralTitleDisplay
           v-for="(favoredTerrain, favoredTerrainIndex) in bonuses.favoredTerrains.choices"
           :id="`favored-terrain-bonus-${favoredTerrainIndex}`"
           :key="`favored-terrain-bonus-${favoredTerrainIndex}`"
-          class="bonus-item card"
+          class="bonus-item"
           :class="{
             selected: bonuses.favoredTerrains.selected.includes(favoredTerrain),
           }"
-          :title="`${favoredTerrain} ${$t(
-            'character_creation.classes.modal.buttons.titles.favored_terrain',
-          )}`"
           :disabled="
             !bonuses.favoredTerrains.selected.includes(favoredTerrain) &&
             bonuses.favoredTerrains.amount === 0
           "
+          :title="favoredTerrain"
+          isButton
           @click="updateFavoredTerrainSelections(favoredTerrain)"
-        >
-          <p class="bonus-item-label">
-            {{ favoredTerrain }}
-          </p>
-        </button>
+        />
       </div>
-    </div> -->
+    </div>
 
     <!-- <div v-if="bonuses?.dragonAncestors && bonuses?.dragonAncestors?.choices" class="bonus-section">
       <h2 class="primary-subheader">
@@ -1127,6 +1113,10 @@ const updateToolSelections = (tool: string) => {
   .bonus-item {
     pointer-events: none;
   }
+}
+
+.selected {
+  border: solid 4px var(--secondary-text-color) !important;
 }
 
 .bonus-deselect-subheader {
