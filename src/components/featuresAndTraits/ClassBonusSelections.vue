@@ -390,9 +390,9 @@ const getAvailableItems = (itemList: string[], choiceGroups: string[]) => {
 
   // Filter the item choices so there are no duplicates from other choices arrays
   const fullItemList: string[] | Armor[] | Weapon[] = [];
+  type ItemListKey = keyof typeof itemLists;
   if (itemList.length) {
     itemList.forEach((itemValue) => {
-      type ItemListKey = keyof typeof itemLists;
       if (itemLists[itemValue as ItemListKey]) {
         choiceGroups.forEach((group) => {
           if (!isEqual(itemValue, group)) {
@@ -408,43 +408,50 @@ const getAvailableItems = (itemList: string[], choiceGroups: string[]) => {
       } else fullItemList.push(itemValue as string & Armor & Weapon);
     });
   } else {
-    // if (itemLists[itemList]) {
-    //   choiceGroups.forEach((group) => {
-    //     group.forEach((item) => {
-    //       for (let listItem = 0; listItem < itemLists?.[itemList].length; listItem++) {
-    //         if (isEqual(itemLists[itemList][listItem], item))
-    //           itemLists[itemList].splice(listItem, 1);
-    //       }
-    //     });
-    //   });
-    //   fullItemList.push(itemLists[itemList]);
-    // }
+    if (itemLists[itemList as unknown as ItemListKey]) {
+      choiceGroups.forEach((group) => {
+        (group as unknown as string[]).forEach((item) => {
+          for (
+            let listItem = 0;
+            listItem < itemLists?.[itemList as unknown as ItemListKey].length;
+            listItem++
+          ) {
+            if (isEqual(itemLists[itemList as unknown as ItemListKey][listItem], item))
+              itemLists[itemList as unknown as ItemListKey].splice(listItem, 1);
+          }
+        });
+      });
+      fullItemList.push(
+        itemLists[itemList as unknown as ItemListKey] as unknown as string & Armor & Weapon,
+      );
+    }
   }
 
-  // let returnList = null;
-  // if (fullItemList.flat().length > 0) returnList = fullItemList.flat();
-  // else if (itemLists[itemList]) returnList = itemLists[itemList];
-  // else returnList = itemList;
+  let returnList: (string | Armor | Weapon)[] = [];
+  if (fullItemList.flat().length > 0) returnList = fullItemList.flat();
+  else if (itemLists[itemList as unknown as ItemListKey])
+    returnList = itemLists[itemList as unknown as ItemListKey];
+  else returnList = itemList;
 
-  // for (let item = 0; item < returnList.length; item++) {
-  //   if (typeof returnList[item] === 'string') {
-  //     weaponsJSON.forEach((weapon) => {
-  //       if (returnList[item] === weapon.name) {
-  //         returnList[item] = weapon;
-  //         returnList[item].itemType = this.CONSTS.WEAPON;
-  //       }
-  //     });
+  for (let item = 0; item < returnList.length; item++) {
+    if (typeof returnList[item] === 'string') {
+      weaponsJSON.forEach((weapon) => {
+        if (returnList[item] === weapon.name) {
+          returnList[item] = weapon;
+          (returnList[item] as Armor | Weapon).itemType = CONSTS.WEAPON;
+        }
+      });
 
-  //     armorsJSON.forEach((armor) => {
-  //       if (returnList[item] === armor.name) {
-  //         returnList[item] = armor;
-  //         returnList[item].itemType = this.CONSTS.ARMOR;
-  //       }
-  //     });
-  //   }
-  // }
+      armorsJSON.forEach((armor) => {
+        if (returnList[item] === armor.name) {
+          returnList[item] = armor;
+          (returnList[item] as Armor | Weapon).itemType = CONSTS.ARMOR;
+        }
+      });
+    }
+  }
 
-  // return returnList;
+  return returnList;
 };
 const isArmorProficient = (armor: Armor): boolean => {
   let isProficient = false;
@@ -1006,8 +1013,13 @@ const waitAndThenEmitSpellModalIsOpen = (e: Event) => {
             'item-group-area-or': choiceIndex < choice.choices.length - 1,
           }"
         >
-          <div class="sub-area">
-            <button
+          <div
+            v-for="(item, itemIndex) in getAvailableItems(itemGroup as unknown as string[], choice.choices)"
+            :id="`equipment-bonus-${itemIndex}`"
+            :key="`equipment-item-${itemIndex}`"
+            class="sub-area"
+          >
+            <!-- <button
               v-for="(item, itemIndex) in getAvailableItems(itemGroup, choice.choices)"
               :id="`equipment-bonus-${itemIndex}`"
               :key="`equipment-item-${itemIndex}`"
@@ -1024,23 +1036,23 @@ const waitAndThenEmitSpellModalIsOpen = (e: Event) => {
               :disabled="!choice.selected.includes(item) && choice.amount === 0"
               @click="updateEquipmentSelections(item, bonuses.equipment.choices.indexOf(choice))"
             >
-              <!-- <ArmorDisplay
+              <ArmorDisplay
                 v-if="item.itemType && item.itemType === CONSTS.ARMOR"
                 :armorData="item"
                 :proficient="isArmorProficient(item)"
                 hasWrapper
-              /> -->
-              <!-- <WeaponDisplay
+              />
+              <WeaponDisplay
                 v-else-if="item.itemType && item.itemType === CONSTS.WEAPON"
                 :weaponData="item"
                 :proficient="isWeaponProficient(item)"
                 hasWrapper
-              /> -->
-              <!-- <PackDisplay v-else-if="checkIsAPack(itemGroup)" :pack="item.pack" hasWrapper /> -->
-              <!-- <p v-else class="bonus-item-label">
+              />
+              <PackDisplay v-else-if="checkIsAPack(itemGroup)" :pack="item.pack" hasWrapper />
+              <p v-else class="bonus-item-label">
                 {{ item }}
-              </p> -->
-            </button>
+              </p>
+            </button> -->
           </div>
           <p v-if="choiceIndex < choice.choices.length - 1" class="equipment-or">
             {{ $t('general_labels.or').toUpperCase() }}
