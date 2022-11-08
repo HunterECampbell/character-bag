@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { computed, onBeforeMount, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { difference, find, includes, indexOf, isEqual } from 'lodash';
+import { find, includes, indexOf, isEqual } from 'lodash';
 import { useCharacterCreationStore } from '@/stores/characterCreation';
 
 import armorsJSON from '@/dataJSON/armorsJSON';
@@ -697,7 +697,8 @@ const waitAndThenEmitSpellModalIsOpen = (e: Event) => {
         {{ $t('character_creation.classes.druid.land') }}
       </h3>
       <div class="bonus-item-area">
-        <button
+        <!-- ! TODO: Update this so they can look at spells before choosing a land -->
+        <!-- <button
           v-for="(land, landIndex) in bonuses.lands.choices"
           :id="`land-bonus-${landIndex}`"
           :key="`land-bonus-${landIndex}`"
@@ -724,7 +725,7 @@ const waitAndThenEmitSpellModalIsOpen = (e: Event) => {
               </ul>
             </div>
           </div>
-        </button>
+        </button> -->
       </div>
     </div>
 

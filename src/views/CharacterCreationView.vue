@@ -16,7 +16,6 @@ export default {
 <script lang="ts" setup>
 import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { mdiCheckBold } from '@mdi/js';
 
 import CharacterCreationRaces from '@/components/characterCreation/CharacterCreationRaces.vue';
 import CharacterCreationClasses from '@/components/characterCreation/CharacterCreationClasses.vue';
