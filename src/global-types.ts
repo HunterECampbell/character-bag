@@ -29,6 +29,12 @@ export type Bonus = {
   selected: string[];
 };
 
+export type BonusDragonDamageType = {
+  choices: DragonWithDamageType[];
+  amount: number;
+  selected: DragonWithDamageType[];
+};
+
 export type BonusSpell = {
   choices: Spell[];
   amount: number;
@@ -117,7 +123,7 @@ export type Class =
           choices?: Bonus[];
         };
         cantrips?: BonusSpell;
-        dragonAncestors?: Bonus;
+        dragonAncestors?: BonusDragonDamageType;
         enemyLanguages?: Bonus;
         expertises?: Bonus;
         favoredEnemies?: Bonus;
@@ -158,6 +164,8 @@ export type Color =
   | undefined;
 
 export type Description = { description: string };
+
+export type DragonWithDamageType = { dragon: string; damageType: string };
 
 export type Language = {
   id: string;

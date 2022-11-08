@@ -27,7 +27,7 @@ const displayedClassData = ref<Class>({});
 const classes = ref<AbbreviatedClass[]>([]);
 const classCardSize = '250px';
 const showClassData = ref(false);
-const spellModalOpen = ref(false);
+const spellModalIsOpen = ref(false);
 
 onMounted(() => {
   classes.value = classesJSON.map((characterClass) => {
@@ -40,7 +40,7 @@ onMounted(() => {
 });
 
 const closeModal = () => {
-  showClassData.value = false;
+  if (!spellModalIsOpen.value) showClassData.value = false;
 };
 const deselectClass = () => {
   characterCreation.setSelectedClass(undefined);
@@ -128,7 +128,7 @@ const setBonusesAreValid = (value: boolean) => {
       id="class-data-modal"
       v-model="showClassData"
       class="d-flex justify-center align-center"
-      :class="{ 'spell-modal-open': spellModalOpen }"
+      :class="{ 'spell-modal-open': spellModalIsOpen }"
       width="100%"
       height="100%"
     >
@@ -162,7 +162,7 @@ const setBonusesAreValid = (value: boolean) => {
             v-if="displayedClassData?.bonuses"
             :classData="displayedClassData"
             @all-bonuses-selected="setBonusesAreValid"
-            @updateSpellModalIsOpen="spellModalOpen = $event"
+            @spell-modal-open="spellModalIsOpen = $event"
           />
 
           <v-divider class="ma-4 rounded-lg" thickness="4px" />

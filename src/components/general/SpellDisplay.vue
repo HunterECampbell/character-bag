@@ -9,18 +9,20 @@ import SpellData from '@/components/spellLibrary/SpellData.vue';
 import type { Spell } from '@/global-types';
 
 export interface Props {
+  disabled?: boolean;
   disableLearnForgetButton?: boolean;
   learnedSpellIDs?: string[];
   spell: Spell;
   spellLevel?: string;
 }
 const componentProps = withDefaults(defineProps<Props>(), {
+  disabled: false,
   disableLearnForgetButton: false,
   learnedSpellIDs: () => [],
   spellLevel: '',
 });
 
-const emit = defineEmits(['spell-modal-open']);
+const emit = defineEmits(['spell-forgotten', 'spell-learned', 'spell-modal-open']);
 
 const route = useRoute();
 
@@ -43,10 +45,12 @@ const openModalWithSpellData = () => {
 <template>
   <div>
     <v-btn
-      class="spell-display ma-2 pa-0 elevation-4 rounded-lg d-flex justify-center align-center text-center"
+      class="spell-display ma-2 pa-0 rounded-lg d-flex justify-center align-center text-center"
       :class="{
       'learned-border': componentProps.learnedSpellIDs && componentProps.learnedSpellIDs.includes(componentProps.spell.id as string) && route.name === 'SpellLibraryView',
     }"
+      :elevation="disabled ? 0 : 4"
+      :disabled="disabled"
       :title="`${componentProps.spell.name} ${$t('general_labels.button')}`"
       :height="spellDisplaySize"
       :width="spellDisplaySize"
@@ -152,6 +156,7 @@ const openModalWithSpellData = () => {
                 level: componentProps.spellLevel,
                 payload: componentProps.spell,
               });
+              emit('spell-learned', componentProps.spell);
               closeModal();
             "
           >
@@ -168,6 +173,7 @@ const openModalWithSpellData = () => {
                 level: componentProps.spellLevel,
                 payload: componentProps.spell,
               });
+              emit('spell-forgotten', componentProps.spell);
               closeModal();
             "
           >
