@@ -30,7 +30,6 @@ export const useCharacterCreationStore = defineStore('characterCreation', {
     },
     setSelectedRace(payload: Race) {
       this.selectedRace = payload;
-      console.log('store', this.selectedRace);
     },
     setStartingGold(value: number) {
       this.startingGold = value;

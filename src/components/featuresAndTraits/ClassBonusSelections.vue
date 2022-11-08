@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { computed, onBeforeMount, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { includes, indexOf, isEqual } from 'lodash';
+import { difference, find, includes, indexOf, isEqual } from 'lodash';
 import { useCharacterCreationStore } from '@/stores/characterCreation';
 
 import armorsJSON from '@/dataJSON/armorsJSON';
@@ -13,15 +13,15 @@ import musicalInstrumentsJSON from '@/dataJSON/musicalInstrumentsJSON';
 import skillsJSON from '@/dataJSON/skillsJSON';
 import weaponsJSON from '@/dataJSON/weaponsJSON';
 
-// import ArmorDisplay from '@/components/general/ArmorDisplay.vue';
+import ArmorDisplay from '@/components/general/ArmorDisplay.vue';
 import GeneralTitleDisplay from '@/components/general/generalDisplays/GeneralTitleDisplay.vue';
 import GeneralTitleTextbodyDisplay from '@/components/general/generalDisplays/GeneralTitleTextbodyDisplay.vue';
 import LanguageDisplay from '@/components/general/LanguageDisplay.vue';
-// import PackDisplay from '@/components/general/PackDisplay.vue';
+import PackDisplay from '@/components/general/PackDisplay.vue';
 import SpellDisplay from '@/components/general/SpellDisplay.vue';
-// import WeaponDisplay from '@/components/general/WeaponDisplay.vue';
+import WeaponDisplay from '@/components/general/WeaponDisplay.vue';
 
-import type { Armor, Class, DragonWithDamageType, Spell, Weapon } from '@/global-types';
+import type { Armor, Class, DragonWithDamageType, Pack, Spell, Weapon } from '@/global-types';
 
 export interface Props {
   classData: Class;
@@ -35,7 +35,6 @@ const emit = defineEmits(['all-bonuses-selected', 'spell-modal-open']);
 const characterCreationStore = useCharacterCreationStore();
 
 const allowedEnemyLanguages = ref<string[]>([]);
-// ! TODO: Upgrade to choice modal with SpellDisplay component
 const availableLands = {
   arctic: [
     t('character_creation.classes.druid.lands.arctic.hold_person'),
@@ -198,7 +197,6 @@ onMounted(() => {
   checkIsValid();
 });
 
-const checkIsAPack = (item: string[] | { pack: string }[]): boolean => typeof item[0] === 'object';
 const checkIsValid = () => {
   let cantripsAreValid = false;
   let dragonAncestorsAreValid = false;
@@ -389,7 +387,7 @@ const getAvailableItems = (itemList: string[], choiceGroups: string[]) => {
   };
 
   // Filter the item choices so there are no duplicates from other choices arrays
-  const fullItemList: string[] | Armor[] | Weapon[] = [];
+  const fullItemList: string[] | Armor[] | Weapon[] | Pack[] = [];
   type ItemListKey = keyof typeof itemLists;
   if (itemList.length) {
     itemList.forEach((itemValue) => {
@@ -403,9 +401,9 @@ const getAvailableItems = (itemList: string[], choiceGroups: string[]) => {
           }
         });
         fullItemList.push(
-          itemLists[itemValue as ItemListKey] as unknown as string & Armor & Weapon,
+          itemLists[itemValue as ItemListKey] as unknown as string & Armor & Weapon & Pack,
         );
-      } else fullItemList.push(itemValue as string & Armor & Weapon);
+      } else fullItemList.push(itemValue as string & Armor & Weapon & Pack);
     });
   } else {
     if (itemLists[itemList as unknown as ItemListKey]) {
@@ -422,12 +420,12 @@ const getAvailableItems = (itemList: string[], choiceGroups: string[]) => {
         });
       });
       fullItemList.push(
-        itemLists[itemList as unknown as ItemListKey] as unknown as string & Armor & Weapon,
+        itemLists[itemList as unknown as ItemListKey] as unknown as string & Armor & Weapon & Pack,
       );
     }
   }
 
-  let returnList: (string | Armor | Weapon)[] = [];
+  let returnList: (string | Armor | Weapon | Pack)[] = [];
   if (fullItemList.flat().length > 0) returnList = fullItemList.flat();
   else if (itemLists[itemList as unknown as ItemListKey])
     returnList = itemLists[itemList as unknown as ItemListKey];
@@ -523,16 +521,27 @@ const updateEnemyLanguageSelections = (enemyLanguage: string) => {
     checkIsValid();
   }
 };
-const updateEquipmentSelections = (choice: string, choicesGroupIndex: number) => {
+const updateEquipmentSelections = (
+  choice: string | Armor | Weapon | Pack,
+  choicesGroupIndex: number,
+) => {
   if (bonuses.value?.equipment?.choices?.[choicesGroupIndex]?.selected) {
-    if (bonuses.value.equipment.choices[choicesGroupIndex].selected.includes(choice)) {
+    if (
+      find(
+        bonuses.value.equipment.choices[choicesGroupIndex].selected,
+        choice as string | Weapon | Armor | Pack,
+      ) ||
+      bonuses.value.equipment.choices[choicesGroupIndex].selected.includes(choice)
+    ) {
       bonuses.value.equipment.choices[choicesGroupIndex].selected.splice(
-        bonuses.value.equipment.choices[choicesGroupIndex].selected.indexOf(choice),
+        indexOf(bonuses.value.equipment.choices[choicesGroupIndex].selected, choice),
         1,
       );
       bonuses.value.equipment.choices[choicesGroupIndex].amount++;
     } else {
-      bonuses.value.equipment.choices[choicesGroupIndex].selected.push(choice);
+      bonuses.value.equipment.choices[choicesGroupIndex].selected.push(
+        choice as string | Weapon | Armor | Pack,
+      );
       bonuses.value.equipment.choices[choicesGroupIndex].amount--;
     }
     checkIsValid();
@@ -678,7 +687,6 @@ const waitAndThenEmitSpellModalIsOpen = (e: Event) => {
       {{ $t('character_creation.races.selected_race_subtitle') }}
     </h2>
 
-    <!-- ! TODO: Upgrade so spells can be viewed -->
     <div v-if="bonuses?.lands && bonuses?.lands.choices" class="bonus-section">
       <h2 class="primary-subheader">
         {{ $t('general_labels.choose') }}
@@ -1017,44 +1025,69 @@ const waitAndThenEmitSpellModalIsOpen = (e: Event) => {
             v-for="(item, itemIndex) in getAvailableItems(itemGroup as unknown as string[], choice.choices)"
             :id="`equipment-bonus-${itemIndex}`"
             :key="`equipment-item-${itemIndex}`"
-            class="sub-area"
+            class="sub-area d-flex"
           >
-            <!-- <button
-              v-for="(item, itemIndex) in getAvailableItems(itemGroup, choice.choices)"
-              :id="`equipment-bonus-${itemIndex}`"
-              :key="`equipment-item-${itemIndex}`"
-              class="bonus-item card"
+            <ArmorDisplay
+              v-if="
+                typeof item === 'object' && 'itemType' in item && item.itemType === CONSTS.ARMOR
+              "
+              class="bonus-item"
+              :class="{
+                selected: typeof find(choice.selected, item) === 'object',
+              }"
+              :disabled="!find(choice.selected, item) && choice.amount === 0"
+              :armor="(item as Armor)"
+              :proficient="isArmorProficient(item as Armor)"
+              @click="
+                updateEquipmentSelections(
+                  item as Armor,
+                  indexOf(bonuses.equipment?.choices, choice),
+                )
+              "
+            />
+            <WeaponDisplay
+              v-else-if="
+                typeof item === 'object' && 'itemType' in item && item.itemType === CONSTS.WEAPON
+              "
+              class="bonus-item"
+              :class="{
+                selected: typeof find(choice.selected, item) === 'object',
+              }"
+              :disabled="!find(choice.selected, item) && choice.amount === 0"
+              :weapon="(item as Weapon)"
+              :proficient="isWeaponProficient(item as Weapon)"
+              @click="
+                updateEquipmentSelections(
+                  item as Weapon,
+                  indexOf(bonuses.equipment?.choices, choice),
+                )
+              "
+            />
+            <PackDisplay
+              v-else-if="typeof item === 'object' && 'pack' in item"
+              class="bonus-item"
+              :class="{
+                selected: typeof find(choice.selected, item) === 'object',
+              }"
+              :disabled="!find(choice.selected, item) && choice.amount === 0"
+              :packID="item.pack"
+              @click="
+                updateEquipmentSelections(item as Pack, indexOf(bonuses.equipment?.choices, choice))
+              "
+            />
+            <GeneralTitleDisplay
+              v-else-if="typeof item === 'string'"
+              class="bonus-item"
               :class="{
                 selected: choice.selected.includes(item),
-                'armor-item': item.itemType && item.itemType === CONSTS.ARMOR,
-                'weapon-item': item.itemType && item.itemType === CONSTS.WEAPON,
-                'pack-item': checkIsAPack(itemGroup),
               }"
-              :title="`${
-                item.pack ? $t(`packs.${item.pack}.title`) : item.name ? item.name : item
-              } ${$t('character_creation.classes.modal.buttons.titles.general')}`"
               :disabled="!choice.selected.includes(item) && choice.amount === 0"
-              @click="updateEquipmentSelections(item, bonuses.equipment.choices.indexOf(choice))"
-            >
-              <ArmorDisplay
-                v-if="item.itemType && item.itemType === CONSTS.ARMOR"
-                :armorData="item"
-                :proficient="isArmorProficient(item)"
-                hasWrapper
-              />
-              <WeaponDisplay
-                v-else-if="item.itemType && item.itemType === CONSTS.WEAPON"
-                :weaponData="item"
-                :proficient="isWeaponProficient(item)"
-                hasWrapper
-              />
-              <PackDisplay v-else-if="checkIsAPack(itemGroup)" :pack="item.pack" hasWrapper />
-              <p v-else class="bonus-item-label">
-                {{ item }}
-              </p>
-            </button> -->
+              :title="item"
+              isButton
+              @click="updateEquipmentSelections(item, indexOf(bonuses.equipment?.choices, choice))"
+            />
           </div>
-          <p v-if="choiceIndex < choice.choices.length - 1" class="equipment-or">
+          <p v-if="choiceIndex < choice.choices.length - 1" class="equipment-or py-2">
             {{ $t('general_labels.or').toUpperCase() }}
           </p>
         </div>
@@ -1105,204 +1138,11 @@ const waitAndThenEmitSpellModalIsOpen = (e: Event) => {
       border: solid 4px transparent;
     }
   }
+
+  .equipment-or {
+    width: 100%;
+    font-weight: bold;
+    font-size: 20px;
+  }
 }
-// .input-area {
-//   width: 90%;
-//   padding: 0 32px;
-// }
-
-// .bonus-item-area {
-//   display: flex;
-//   flex-wrap: wrap;
-//   justify-content: center;
-//   padding-bottom: 24px;
-
-//   .bonus-item {
-//     height: 150px;
-//     width: 150px;
-//     margin: 8px;
-//     display: flex;
-//     justify-content: center;
-//     align-items: center;
-//     background: var(--primary-color);
-//     border: solid 4px transparent;
-//     position: relative;
-//     transition-duration: 0.3s;
-//     cursor: pointer;
-
-//     &:disabled {
-//       background: $disabled;
-//       color: $global-white;
-//       cursor: default !important;
-//       border: solid 4px transparent !important;
-//       box-shadow: none !important;
-//       pointer-events: none;
-
-//       ::v-deep .spell-icon {
-//         color: var(--primary-text-color);
-//       }
-//     }
-
-//     &:hover {
-//       background: var(--primary-color-lighter);
-//       border: solid 4px var(--secondary-text-color);
-//     }
-
-//     .bonus-item-label {
-//       text-align: center;
-//       font-size: 18px;
-//     }
-
-//     .bonus-item-label-large {
-//       text-align: center;
-//       font-size: 24px;
-//       margin: 0;
-//     }
-//     .bonus-item-number {
-//       text-align: center;
-//       font-size: 48px;
-//       margin: 0;
-//     }
-//   }
-//   .bonus-item-large {
-//     height: 207px !important;
-//     width: 207px !important;
-//     margin: 12px;
-//   }
-//   .land-item {
-//     .pack-items-list {
-//       overflow: auto;
-//       max-height: 80% !important;
-//     }
-//   }
-//   .fighting-style-item {
-//     height: 225px;
-//     width: 225px;
-
-//     .class-feature-title {
-//       margin: 0;
-//       padding-bottom: 16px;
-//     }
-
-//     .class-feature-description {
-//       font-size: 24px;
-//       font-weight: normal;
-//       overflow: auto;
-//       margin: auto;
-//       padding-right: 8px;
-//     }
-//     ::-webkit-scrollbar-thumb {
-//       background: rgba(white, 0.7);
-//     }
-//   }
-//   .spell-item {
-//     height: 175px !important;
-//     width: 175px !important;
-//   }
-//   .armor-item,
-//   .weapon-item {
-//     height: auto;
-//     width: auto;
-//     padding-top: 0;
-//   }
-//   .pack-item {
-//     height: 282px !important;
-//     width: 232px !important;
-//     position: relative;
-
-//     .pack-div {
-//       height: 100%;
-
-//       .class-feature-title {
-//         font-size: 28px;
-//         margin: 0 12px 4px 12px;
-//       }
-
-//       .pack-items-list {
-//         overflow: auto;
-//         max-height: 70%;
-//         margin-top: 16px;
-
-//         ul {
-//           margin: 0;
-//           padding-left: 24px;
-//           padding-right: 8px;
-
-//           li {
-//             text-align: left;
-//             font-size: 20px;
-//             font-weight: normal;
-//           }
-//         }
-//       }
-//       ::-webkit-scrollbar-thumb {
-//         background: rgba(white, 0.7);
-//       }
-//     }
-//   }
-//   .selected {
-//     border: solid 4px var(--secondary-text-color);
-//   }
-// }
-// .item-group-area {
-//   display: flex;
-//   flex-wrap: wrap;
-//   flex-direction: column;
-//   justify-content: center;
-//   align-items: center;
-//   padding-bottom: 24px;
-
-//   .sub-area {
-//     display: flex;
-//     flex-wrap: wrap;
-//     justify-content: center;
-//     align-items: center;
-//   }
-
-//   .equipment-or {
-//     font-size: 22px;
-//     font-weight: bold;
-//     color: $global-dark;
-//   }
-// }
-// .item-group-area-or {
-//   padding-bottom: 0;
-// }
-
-// #spell-data-card {
-//   width: 70%;
-//   max-height: 80%;
-
-//   #spell-data-header-area {
-//     display: flex;
-//     justify-content: flex-end;
-//     align-items: center;
-
-//     .card-header {
-//       width: 100%;
-//       margin-right: -48px;
-//     }
-
-//     .close-modal-button {
-//       align-self: flex-start;
-//     }
-//   }
-
-//   #spell-data-body-area {
-//     overflow: auto;
-//   }
-// }
-
-// .class-selected {
-//   .bonus-item {
-//     pointer-events: none;
-//   }
-// }
-
-// @media (max-width: $phone) {
-//   .input-area {
-//     width: 70%;
-//     padding: 0 16px;
-//   }
-// }
 </style>

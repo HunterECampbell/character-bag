@@ -120,7 +120,11 @@ export type Class =
       };
       bonuses?: {
         equipment?: {
-          choices?: Bonus[];
+          choices?: {
+            choices: string[];
+            amount: number;
+            selected: (string | Weapon | Armor | { pack: string })[];
+          }[];
         };
         cantrips?: BonusSpell;
         dragonAncestors?: BonusDragonDamageType;
@@ -174,6 +178,8 @@ export type Language = {
   type: string;
   speakers: string[];
 };
+
+export type Pack = { pack: string };
 
 export type Race =
   | {

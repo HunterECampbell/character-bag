@@ -17,22 +17,23 @@ const packs = packsJSON;
 <template>
   <v-btn
     class="pack-display pa-3 rounded-lg"
-    :class="{ 'pack-display-only': displayOnly }"
-    :elevation="disabled ? 0 : 4"
-    :disabled="disabled"
+    :class="{ 'pack-display-only': componentProps.displayOnly }"
+    :elevation="componentProps.disabled ? 0 : 4"
+    :disabled="componentProps.disabled"
     color="primary"
     height="275px"
     width="225px"
-    :ripple="!displayOnly"
+    :ripple="!componentProps.displayOnly"
   >
     <div class="d-flex flex-column">
-      <p class="pack-title mt-4 mb-3">
-        {{ packs.filter((p) => p.id === packID)[0].name }}
+      <p class="pack-title mb-3">
+        {{ packs.filter((p) => p.id === componentProps.packID)[0].name }}
       </p>
 
       <ul class="pack-ul pl-4 overflow-auto flex-grow-1">
         <li
-          v-for="(packItem, packIndex) in packs.filter((p) => p.id === packID)[0].items"
+          v-for="(packItem, packIndex) in packs.filter((p) => p.id === componentProps.packID)[0]
+            .items"
           :key="`pack-item-${packIndex}`"
           class="pack-li"
         >
@@ -66,10 +67,15 @@ const packs = packsJSON;
 
 .pack-title {
   font-size: 18px;
+  white-space: pre-wrap;
 }
 
-.pack-li {
-  font-size: 16px;
+.pack-ul {
+  max-height: 195px;
+
+  .pack-li {
+    font-size: 16px;
+  }
 }
 
 .pack-title {

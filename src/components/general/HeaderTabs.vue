@@ -73,7 +73,7 @@ $tab-btn-border-size: 3px;
   }
 }
 .completed-tab:not(.active-tab):not(:hover) {
-  background: $global-white;
+  background: white;
   border: solid $tab-btn-border-size $success;
 
   ::v-deep(.v-btn__content) {
