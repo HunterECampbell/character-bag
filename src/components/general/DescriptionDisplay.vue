@@ -1,48 +1,24 @@
-<!-- <script>
-export default {
-  name: 'DescriptionDisplay',
-  props: {
-    description: {
-      type: Object,
-      required: true,
-    },
-    descriptionAfter: {
-      type: Object,
-      required: false,
-      default() {
-        return {};
-      },
-    },
-    descriptionList: {
-      type: Object,
-      required: false,
-      default() {
-        return {};
-      },
-    },
-  },
-};
-</script> -->
-
 <script lang="ts" setup>
+import type { Description, DescriptionList } from '@/global-types';
+
 export interface Props {
-  description: object | string;
-  descriptionAfter?: object;
-  descriptionList?: object;
-  descriptionTableHeaders?: object;
-  descriptionTableValues?: object;
+  description: Description;
+  descriptionAfter?: Description;
+  descriptionList?: DescriptionList;
+  descriptionTableHeaders?: Description;
+  descriptionTableValues?: Description;
 }
 const componentProps = withDefaults(defineProps<Props>(), {
-  descriptionAfter: () => {
+  descriptionAfter: (): Description => {
     return {};
   },
-  descriptionList: () => {
+  descriptionList: (): DescriptionList => {
     return {};
   },
-  descriptionTableHeaders: () => {
+  descriptionTableHeaders: (): Description => {
     return {};
   },
-  descriptionTableValues: () => {
+  descriptionTableValues: (): Description => {
     return {};
   },
 });
@@ -72,7 +48,7 @@ const componentProps = withDefaults(defineProps<Props>(), {
         Object.keys(componentProps?.descriptionTableHeaders).length &&
         Object.keys(componentProps?.descriptionTableValues).length
       "
-      class="spell-description-table my-4"
+      class="description-table my-4"
     >
       <thead>
         <tr class="table-columns">
@@ -111,11 +87,11 @@ const componentProps = withDefaults(defineProps<Props>(), {
           'description-list-empty-value': !descriptionListValue,
         }"
       >
-        {{ !descriptionListValue['values'] ? descriptionListValue : '' }}
-        <span v-if="descriptionListValue['values']">
-          <b v-if="descriptionListValue['bold']">{{ descriptionListValue['bold'] }}</b>
+        {{ typeof descriptionListValue === 'string' ? descriptionListValue : '' }}
+        <span v-if="typeof descriptionListValue === 'object'">
+          <b v-if="descriptionListValue.bold">{{ descriptionListValue.bold }}</b>
           <span
-            v-for="(item, valueIndex) in descriptionListValue['values']"
+            v-for="(item, valueIndex) in descriptionListValue.values"
             :key="`sub-value-${valueIndex}`"
           >
             <span>{{ item }}</span>

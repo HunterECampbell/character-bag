@@ -2,11 +2,11 @@
 import { mdiMinus, mdiPlus } from '@mdi/js';
 
 export interface Props {
+  skill: string;
+  value: number;
   disabled?: boolean;
   disabledMinus?: boolean;
   disabledPlus?: boolean;
-  skill: string;
-  value: number;
 }
 const componentProps = withDefaults(defineProps<Props>(), {
   disabled: false,

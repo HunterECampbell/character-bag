@@ -54,9 +54,9 @@ export interface CharacterClass {
   id: string;
   name: string;
   icon: string;
-  description: string[];
-  descriptionList?: string[];
-  descriptionAfter?: string[];
+  description: Description;
+  descriptionList?: DescriptionList;
+  descriptionAfter?: Description;
   classFeatures: {
     hitDice: Description;
     hitPointsAtFirstLevel: Description;
@@ -88,9 +88,9 @@ export interface CharacterClass {
         proficiencyBonus: number;
         features: {
           name: string;
-          description: string[];
-          descriptionList?: string[];
-          descriptionAfter?: string[];
+          description: Description;
+          descriptionList?: DescriptionList;
+          descriptionAfter?: Description;
           abilityScore?: number;
           activationTime?: string;
           advantages?: string[];
@@ -152,7 +152,7 @@ export interface CharacterRace {
   id: string;
   name: string;
   icon: string;
-  description: string;
+  description: Description;
   racialTraits: {
     stats: Skills;
     size: string;
@@ -224,7 +224,11 @@ export type Color =
   | 'obsidian';
 
 export interface Description {
-  description: string;
+  [key: string]: string;
+}
+
+export interface DescriptionList {
+  [key: string]: string | { bold: string; values: { [key: string]: string } };
 }
 
 export interface DragonWithDamageType {
@@ -313,11 +317,11 @@ export interface Spell {
   range: Description;
   level: SpellLevel;
   duration: Description;
-  description: string[];
-  descriptionList?: string[];
-  descriptionAfter?: string[];
-  descriptionTableHeaders?: string[];
-  descriptionTableValues?: string[];
+  description: Description;
+  descriptionList?: DescriptionList;
+  descriptionAfter?: Description;
+  descriptionTableHeaders?: Description;
+  descriptionTableValues?: Description;
   damage?: Description;
   healing?: Description;
   ritual?: string;
@@ -334,7 +338,7 @@ export interface Spells {
   level7: Spell[];
   level8: Spell[];
   level9: Spell[];
-};
+}
 
 export type SpellLevel =
   | 'cantrip'

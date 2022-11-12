@@ -1,9 +1,9 @@
 <script lang="ts" setup>
 export interface Props {
-  disabled?: boolean;
-  isButton?: boolean;
   list: string[];
   title: string;
+  disabled?: boolean;
+  isButton?: boolean;
 }
 const componentProps = withDefaults(defineProps<Props>(), {
   disabled: false,

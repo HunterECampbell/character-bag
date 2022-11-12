@@ -2,9 +2,9 @@
 import packsJSON from '@/dataJSON/packsJSON';
 
 export interface Props {
+  packID: string;
   disabled?: boolean;
   displayOnly?: boolean;
-  packID: string;
 }
 const componentProps = withDefaults(defineProps<Props>(), {
   disabled: false,

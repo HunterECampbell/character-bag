@@ -15,7 +15,7 @@ const componentProps = withDefaults(defineProps<Props>(), {
 
 const { t } = useI18n();
 
-const calculatedLoadingText = computed(() => {
+const calculatedLoadingText = computed((): string => {
   return componentProps.loadingText.trim().length > 0
     ? componentProps.loadingText
     : t('loading.default');

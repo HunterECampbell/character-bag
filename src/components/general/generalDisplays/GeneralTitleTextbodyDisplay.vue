@@ -1,11 +1,11 @@
 <script lang="ts" setup>
 export interface Props {
+  title: string;
+  textbody: string;
   disabled?: boolean;
   isButton?: boolean;
-  textbody: string;
   textbodyLarge?: boolean;
   textbodySmall?: boolean;
-  title: string;
 }
 const componentProps = withDefaults(defineProps<Props>(), {
   disabled: false,

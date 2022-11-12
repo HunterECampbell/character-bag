@@ -2,11 +2,11 @@
 import { mdiStar } from '@mdi/js';
 
 export interface Props {
+  title: string;
   disabled?: boolean;
   isButton?: boolean;
   largeTitle?: boolean;
   proficient?: boolean;
-  title: string;
 }
 const componentProps = withDefaults(defineProps<Props>(), {
   disabled: false,

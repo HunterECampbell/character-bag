@@ -9,11 +9,11 @@ import SimpleRangedIcon from '@/assets/svg-components/weapon-simple-ranged-icon.
 import type { Weapon } from '@/global-types';
 
 export interface Props {
+  weapon: Weapon;
   disabled?: boolean;
   displayOnly?: boolean;
   equipped?: boolean;
   proficient?: boolean;
-  weapon: Weapon;
 }
 const componentProps = withDefaults(defineProps<Props>(), {
   disabled: false,

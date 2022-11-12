@@ -1,10 +1,12 @@
 <script lang="ts" setup>
 import languagesJSON from '@/dataJSON/languagesJSON.js';
 
+import type { Language } from '@/global-types';
+
 export interface Props {
+  languageID: string;
   disabled?: boolean;
   displayOnly?: boolean;
-  languageID: string;
 }
 const componentProps = withDefaults(defineProps<Props>(), {
   disabled: false,
@@ -13,7 +15,7 @@ const componentProps = withDefaults(defineProps<Props>(), {
 
 const size = '200px';
 
-const getLanguageData = () => {
+const getLanguageData = (): Language => {
   return languagesJSON.filter((lang) => lang.id === componentProps.languageID)[0];
 };
 </script>

@@ -23,10 +23,10 @@ const router = useRouter();
 
 const navBtnSize = '225px';
 
-const closeMenu = () => {
+const closeMenu = (): void => {
   emit('close-menu');
 };
-const routeTo = (routeName: string) => {
+const routeTo = (routeName: string): void => {
   closeMenu();
   if (route.name !== routeName) router.push({ name: routeName });
 };

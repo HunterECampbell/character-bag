@@ -3,7 +3,7 @@ import { useGeneralStore } from '@/stores/general';
 
 const generalStore = useGeneralStore();
 
-import type { Color } from '@/global-types'
+import type { Color } from '@/global-types';
 
 const btnSize = '100px';
 const colors: Color[] = [
@@ -29,14 +29,20 @@ const colors: Color[] = [
   'cacholong',
   'cabochon',
   'onyx',
-  'obsidian'
-]
+  'obsidian',
+];
 </script>
 
 <template>
   <section class="color-picker-component d-flex justify-center flex-wrap">
     <div v-for="color in colors" :key="color" class="color-div-area">
-      <p class="color-div-label" :class="{ 'two-line-label': color === 'dissonantDiamond' || color === 'citrineAmethyst' || color === 'roseQuartz' }">
+      <p
+        class="color-div-label"
+        :class="{
+          'two-line-label':
+            color === 'dissonantDiamond' || color === 'citrineAmethyst' || color === 'roseQuartz',
+        }"
+      >
         {{ $t(`settings.colors.${color}`) }}
       </p>
       <v-btn

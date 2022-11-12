@@ -6,20 +6,19 @@ import { useSpellsStore } from '@/stores/spells';
 
 import SpellData from '@/components/spellLibrary/SpellData.vue';
 
-import type { Spell } from '@/global-types';
+import type { Spell, SpellLevel } from '@/global-types';
 
 export interface Props {
+  spell: Spell;
+  spellLevel: SpellLevel;
   disabled?: boolean;
   disableLearnForgetButton?: boolean;
   learnedSpellIDs?: string[];
-  spell: Spell;
-  spellLevel?: string;
 }
 const componentProps = withDefaults(defineProps<Props>(), {
   disabled: false,
   disableLearnForgetButton: false,
   learnedSpellIDs: () => [],
-  spellLevel: '',
 });
 
 const emit = defineEmits(['spell-forgotten', 'spell-learned', 'spell-modal-open']);
@@ -146,7 +145,7 @@ const openModalWithSpellData = () => {
 
         <div id="spell-data-footer-area" class="pt-6 d-flex justify-end">
           <v-btn
-            v-if="!componentProps.learnedSpellIDs.includes(componentProps.spell.id as string)"
+            v-if="!componentProps.learnedSpellIDs?.includes(componentProps.spell.id as string)"
             id="learn-cantrip-button"
             :title="$t('spell_library.buttons.titles.learn_spell')"
             color="primary"

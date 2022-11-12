@@ -1,38 +1,23 @@
-<!-- <script>
-import { mapGetters, mapMutations } from 'vuex';
-
-export default {
-  computed: {
-    ...mapGetters('users', ['isSignedIn']),
-  },
-  methods: {
-    ...mapMutations('users', ['setUserData']),
-    ...mapMutations('general', ['setThemeColor', 'showAlertError']),
-  },
-};
-</script> -->
-
 <script lang="ts" setup>
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { mdiClose, mdiMenu } from '@mdi/js';
 import { useGeneralStore } from '@/stores/general';
-import { useUserStore } from '@/stores/user';
 import { useRoute, useRouter } from 'vue-router';
 
 import { BagLogoIcon } from '@/assets/svg-components';
 import NavMenu from '@/components/general/NavMenu.vue';
 
+const { t } = useI18n();
+
 const route = useRoute();
 const router = useRouter();
 
 const generalStore = useGeneralStore();
-const userStore = useUserStore();
 
 const showNavMenu = ref(false);
-const { t } = useI18n();
 
-const currentPageTitle = computed(() => {
+const currentPageTitle = computed((): string => {
   let pageTitle = '';
 
   if (route.name === 'ArmorView') pageTitle = t('page_titles.armor');
@@ -53,13 +38,13 @@ const currentPageTitle = computed(() => {
   return pageTitle;
 });
 
-const logout = async () => {
+const logout = async (): Promise<void> => {
   sessionStorage.removeItem('jwt');
 
   if (!sessionStorage.getItem('jwt')) routeTo('LoginView');
   else generalStore.showAlertError(t('header.logout_error'));
 };
-const routeTo = (routeName: string) => {
+const routeTo = (routeName: string): void => {
   if (route.name !== routeName) router.push({ name: routeName });
 };
 </script>
