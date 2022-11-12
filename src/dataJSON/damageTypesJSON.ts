@@ -1,6 +1,8 @@
 import i18n from '@/i18n';
 
-const damageTypes = [
+import type { IDAndName } from '@/global-types';
+
+const damageTypes: IDAndName[] = [
   {
     id: 'bludgeoning',
     name: i18n.global.t('damage_types.bludgeoning'),

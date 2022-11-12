@@ -61,7 +61,7 @@ export interface CharacterClass {
     hitDice: Description;
     hitPointsAtFirstLevel: Description;
     hitPointsAtHigherLevels: Description;
-    savingThrows: SkillNames[];
+    savingThrows: SkillName[];
     armor?: ArmorTypeID[];
     equipment?: EquipmentItem[];
     languages?: LanguageID[];
@@ -82,21 +82,27 @@ export interface CharacterClass {
       level8Spells: string[];
       level9Spells: string[];
     };
-    levels: Record<
-      string,
-      {
+    levels: {
+      [key: string]: {
         proficiencyBonus: number;
-        features: {
+        bonuses?: {
+          cantrips?: Bonus;
+          doubleProficiencies?: Bonus;
+          proficiencies?: Bonus;
+          spells?: Bonus;
+        };
+        features?: {
           name: string;
-          description: Description;
-          descriptionList?: DescriptionList;
-          descriptionAfter?: Description;
           abilityScore?: number;
           activationTime?: string;
           advantages?: string[];
           armorClass?: string | Description;
+          bonus?: string;
           bonuses?: string[];
           damage?: string | Description;
+          description?: Description;
+          descriptionList?: DescriptionList;
+          descriptionAfter?: Description;
           disadvantages?: string[];
           duration?: string | Description;
           immunities?: string[];
@@ -107,9 +113,12 @@ export interface CharacterClass {
           sorceryPointsNeeded?: number;
           uses?: string | Description;
         }[];
-        kiPoints?: number;
+        inheritedSpells?: {
+          [key: string]: string[] | { [key: string]: string[] };
+        };
         invocationsKnown?: number;
-        rages?: number;
+        kiPoints?: number;
+        rages?: number | string;
         rageDamage?: number;
         sorceryPoints?: number;
         spellSlots?: {
@@ -123,8 +132,8 @@ export interface CharacterClass {
           level8?: number;
           level9?: number;
         };
-      }
-    >;
+      };
+    };
   };
   bonuses: {
     cantrips?: BonusSpell;
@@ -132,7 +141,7 @@ export interface CharacterClass {
     enemyLanguages?: Bonus;
     equipment?: {
       choicesGroup: {
-        choices: EquipmentItem[];
+        choices: EquipmentItem[][];
         amount: number;
         selected: EquipmentItem[];
       }[];
@@ -143,6 +152,15 @@ export interface CharacterClass {
     fightingStyles?: Bonus;
     lands?: Bonus;
     level1Spells?: BonusSpell;
+    level2Spells?: BonusSpell;
+    level3Spells?: BonusSpell;
+    level4Spells?: BonusSpell;
+    level5Spells?: BonusSpell;
+    level6Spells?: BonusSpell;
+    level7Spells?: BonusSpell;
+    level8Spells?: BonusSpell;
+    level9Spells?: BonusSpell;
+    proficiencies?: Bonus;
     skills?: Bonus;
     tools?: Bonus;
   };
@@ -238,6 +256,11 @@ export interface DragonWithDamageType {
 
 export type EquipmentItem = string | Weapon | Armor | MusicalInstrumentID | Pack;
 
+export interface IDAndName {
+  id: string;
+  name: string;
+}
+
 export interface Language {
   id: string;
   name: string;
@@ -300,7 +323,7 @@ export interface Skills {
   wisdom: number;
 }
 
-export type SkillNames =
+export type SkillName =
   | 'charisma'
   | 'constitution'
   | 'dexterity'

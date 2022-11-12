@@ -1,6 +1,8 @@
 import i18n from '@/i18n';
 
-const STATS = {
+import type { CharacterClass, SkillName } from '@/global-types';
+
+const STATS: { [key: string]: SkillName } = {
   charisma: 'charisma',
   constitution: 'constitution',
   dexterity: 'dexterity',
@@ -19,7 +21,7 @@ const STATS = {
 // ! Filter Wizard Arcane Traditions based on their selection
 // ^^^ THIS WILL BE DONE ON THE LEVEL UP MODAL
 
-const classes = [
+const classes: CharacterClass[] = [
   {
     id: 'barbarian',
     name: i18n.global.t('classes.barbarian'),
@@ -1284,7 +1286,7 @@ const classes = [
             },
           ],
           inheritedSpells: {
-            level1Spells: ['bless', 'cure-wounds'],
+            level1: ['bless', 'cure-wounds'],
           },
         },
         level2: {
@@ -1324,7 +1326,7 @@ const classes = [
             level2: 2,
           },
           inheritedSpells: {
-            level2Spells: ['lesser-restoration', 'spiritual-weapon'],
+            level2: ['lesser-restoration', 'spiritual-weapon'],
           },
         },
         level4: {
@@ -1365,7 +1367,7 @@ const classes = [
             },
           ],
           inheritedSpells: {
-            level3Spells: ['beacon-of-hope', 'revivify'],
+            level3: ['beacon-of-hope', 'revivify'],
           },
         },
         level6: {
@@ -1398,7 +1400,7 @@ const classes = [
             level4: 1,
           },
           inheritedSpells: {
-            level4Spells: ['death-ward', 'guardian-of-faith'],
+            level4: ['death-ward', 'guardian-of-faith'],
           },
         },
         level8: {
@@ -1438,7 +1440,7 @@ const classes = [
             level5: 1,
           },
           inheritedSpells: {
-            level5Spells: ['mass-cure-wounds', 'raise-dead'],
+            level5: ['mass-cure-wounds', 'raise-dead'],
           },
         },
         level10: {
@@ -1921,7 +1923,7 @@ const classes = [
             level2: 2,
           },
           inheritedSpells: {
-            level1Spells: {
+            level1: {
               arctic: ['hold-person', 'spike-growth'],
               coastal: ['mirror-image', 'misty-step'],
               desert: ['blur', 'silence'],
@@ -1965,7 +1967,7 @@ const classes = [
             level3: 2,
           },
           inheritedSpells: {
-            level1Spells: {
+            level1: {
               arctic: ['steel-storm', 'slow'],
               coastal: ['water-breathing', 'water-walk'],
               desert: ['create-food-and-water', 'protection-from-energy'],
@@ -2008,7 +2010,7 @@ const classes = [
             level4: 1,
           },
           inheritedSpells: {
-            level1Spells: {
+            level1: {
               arctic: ['freedom-of-movement', 'ice-storm'],
               coastal: ['control-water', 'freedom-of-movement'],
               desert: ['blight', 'hallucinatory-terrain'],
@@ -2049,7 +2051,7 @@ const classes = [
             level5: 1,
           },
           inheritedSpells: {
-            level1Spells: {
+            level1: {
               arctic: ['commune-with-nature', 'cone-of-cold'],
               coastal: ['conjure-elemental', 'scrying'],
               desert: ['insect-plague', 'wall-of-stone'],
@@ -3225,7 +3227,7 @@ const classes = [
             },
           ],
           inheritedSpells: {
-            level1Spells: ['protection-from-evil-and-good', 'sanctuary'],
+            level1: ['protection-from-evil-and-good', 'sanctuary'],
           },
         },
         level4: {
@@ -3253,7 +3255,7 @@ const classes = [
             },
           ],
           inheritedSpells: {
-            level2Spells: ['lesser-restoration', 'zone-of-truth'],
+            level2: ['lesser-restoration', 'zone-of-truth'],
           },
         },
         level6: {
@@ -3315,7 +3317,7 @@ const classes = [
             level3: 2,
           },
           inheritedSpells: {
-            level3Spells: ['beacon-of-hope', 'dispel-magic'],
+            level3: ['beacon-of-hope', 'dispel-magic'],
           },
         },
         level10: {
@@ -3381,7 +3383,7 @@ const classes = [
             level4: 1,
           },
           inheritedSpells: {
-            level4Spells: ['freedom-of-movement', 'guardian-of-faith'],
+            level4: ['freedom-of-movement', 'guardian-of-faith'],
           },
         },
         level14: {
@@ -3456,7 +3458,7 @@ const classes = [
             level5: 1,
           },
           inheritedSpells: {
-            level5Spells: ['commune', 'flame-strike'],
+            level5: ['commune', 'flame-strike'],
           },
         },
         level18: {
@@ -5639,6 +5641,7 @@ const classes = [
               selected: [],
             },
             level6Spell: {
+              choices: [],
               amount: 1,
               selected: [],
             },

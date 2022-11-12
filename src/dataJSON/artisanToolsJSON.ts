@@ -1,6 +1,8 @@
 import i18n from '@/i18n';
 
-const artisanTools = [
+import type { IDAndName } from '@/global-types';
+
+const artisanTools: IDAndName[] = [
   {
     id: 'alchemists_supplies',
     name: i18n.global.t('artisan_tools.alchemists_supplies'),

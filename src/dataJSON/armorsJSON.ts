@@ -1,6 +1,8 @@
 import i18n from '@/i18n';
 
-const armors = [
+import type { Armor } from '@/global-types';
+
+const armors: Armor[] = [
   {
     id: 'breastplate',
     name: i18n.global.t('armors.breastplate'),
