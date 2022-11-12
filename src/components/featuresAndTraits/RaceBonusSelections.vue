@@ -17,10 +17,10 @@ import LanguageDisplay from '@/components/general/LanguageDisplay.vue';
 import SkillUpdater from '@/components/general/SkillUpdater.vue';
 import WeaponDisplay from '@/components/general/WeaponDisplay.vue';
 
-import type { Race, Weapon } from '@/global-types';
+import type { CharacterRace } from '@/global-types';
 
 export interface Props {
-  racialData: Race;
+  racialData: CharacterRace;
 }
 const componentProps = withDefaults(defineProps<Props>(), {});
 
@@ -72,7 +72,7 @@ onBeforeMount(() => {
                 .map((weapon) => {
                   weapon.bonusType = CONSTS.WEAPON;
                   return weapon;
-                }) as unknown as string[],
+                }),
               armorTypesJSON.map((armor) => armor.name),
               artisanToolsJSON.map((tool) => tool.name),
               gamingSetsJSON.map((set) => set.name),
@@ -101,7 +101,7 @@ onBeforeMount(() => {
                 .map((weapon) => {
                   weapon.bonusType = CONSTS.WEAPON;
                   return weapon;
-                }) as unknown as string[],
+                }),
               armorTypesJSON.map((armor) => armor.name),
               artisanToolsJSON.map((tool) => tool.name),
               gamingSetsJSON.map((set) => set.name),
@@ -110,7 +110,7 @@ onBeforeMount(() => {
       bonuses.value.proficiencies?.choices?.[0] === 'all weapons, skills, and artisan tools'
     ) {
       bonuses.value.proficiencies.choices = componentProps.racialData?.racialTraits?.proficiencies
-        ? (skillsJSON
+        ? skillsJSON
             .map((skill) => skill.name)
             .concat(
               weaponsJSONAdditionalData
@@ -130,14 +130,14 @@ onBeforeMount(() => {
                 .map((weapon) => {
                   weapon.bonusType = CONSTS.WEAPON;
                   return weapon;
-                }) as unknown as string[],
+                }),
               artisanToolsJSON.map((tool) => tool.name),
             )
             .filter(
               (proficiency) =>
                 !componentProps.racialData?.racialTraits?.proficiencies?.includes(proficiency),
-            ) as string[])
-        : (armorTypesJSON.concat(
+            )
+        : armorTypesJSON.concat(
             weaponsJSONAdditionalData
               .filter(
                 (weapon) =>
@@ -156,7 +156,7 @@ onBeforeMount(() => {
                 weapon.bonusType = CONSTS.WEAPON;
                 return weapon;
               }),
-          ) as unknown as string[]);
+          );
     }
   }
 
@@ -468,7 +468,7 @@ const updateProficiencySelections = (proficiency: string) => {
               bonuses.proficiencies.amount === 0
             "
             :proficient="bonuses?.proficiencies?.selected.includes(proficiency)"
-            :weapon="(proficiency as unknown as Weapon)"
+            :weapon="proficiency"
             @click="updateProficiencySelections(proficiency)"
           />
         </div>

@@ -1,14 +1,14 @@
 <script lang="ts" setup>
 import { onMounted, ref } from 'vue';
-import { useCharacterCreationStore } from '@/stores/characterCreation';
 import { mdiClose, mdiHelp } from '@mdi/js';
+import { useCharacterCreationStore } from '@/stores/characterCreation';
 
 import racesJSON from '@/dataJSON/racesJSON';
 
 import RaceBonusSelections from '@/components/featuresAndTraits/RaceBonusSelections.vue';
 import RacialTraits from '@/components/featuresAndTraits/RacialTraits.vue';
 
-import type { Race } from '@/global-types';
+import type { CharacterRace } from '@/global-types';
 
 import * as icons from '@/assets/svg-components';
 
@@ -22,36 +22,36 @@ const emit = defineEmits(['update-race']);
 const characterCreation = useCharacterCreationStore();
 
 const bonusesAreValid = ref(false);
-const displayedRaceData = ref<Race>();
+const displayedRaceData = ref<CharacterRace>();
 const raceBonuses = ref();
 const raceCardSize = '250px';
-const races = ref<AbbreviatedRace[]>([]);
+const races = ref<AbbreviatedRace[]>();
 const showRaceData = ref(false);
 const spellModalIsOpen = ref(false);
 
-onMounted(() => {
+onMounted((): void => {
   races.value = racesJSON.map((race) => {
     return { id: race.id, name: race.name, icon: race.icon };
   });
 });
 
-const closeModal = () => {
+const closeModal = (): void => {
   if (!spellModalIsOpen.value) showRaceData.value = false;
 };
-const deselectRace = () => {
+const deselectRace = (): void => {
   characterCreation.setSelectedRace(undefined);
   emit('update-race', false);
 };
-const openModalWithRaceData = (index: number) => {
-  displayedRaceData.value = racesJSON[index] as unknown as Race;
+const openModalWithRaceData = (index: number): void => {
+  displayedRaceData.value = racesJSON[index];
   showRaceData.value = true;
 };
-const selectRace = () => {
-  characterCreation.setSelectedRace(displayedRaceData.value as Race);
+const selectRace = (): void => {
+  characterCreation.setSelectedRace(displayedRaceData.value);
   closeModal();
   emit('update-race', true);
 };
-const setBonusesAreValid = (value: boolean) => {
+const setBonusesAreValid = (value: boolean): void => {
   bonusesAreValid.value = value;
 };
 </script>
@@ -148,6 +148,7 @@ const setBonusesAreValid = (value: boolean) => {
 
         <div id="race-data-body-area" class="overflow-auto">
           <RacialTraits
+            v-if="displayedRaceData !== undefined"
             :racialData="displayedRaceData"
             @spell-modal-open="spellModalIsOpen = $event"
           />

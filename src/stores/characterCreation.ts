@@ -2,6 +2,8 @@ import { defineStore } from 'pinia';
 
 import type { CharacterClass, CharacterRace, Skills } from '@/global-types';
 
+type ClearableCharacterRace = CharacterRace | undefined;
+
 // ! TODO: Fix Description TS typing
 export const useCharacterCreationStore = defineStore('characterCreation', {
   state: () => {
@@ -9,14 +11,14 @@ export const useCharacterCreationStore = defineStore('characterCreation', {
       selectedAbilities: {} as Skills,
       selectedClass: {} as CharacterClass,
       selectedDescription: {},
-      selectedRace: {} as CharacterRace,
+      selectedRace: {} as ClearableCharacterRace,
       startingGold: 0,
     };
   },
 
   getters: {
     selectedClassGetter: (state): CharacterClass => state.selectedClass,
-    selectedRaceGetter: (state): CharacterRace => state.selectedRace,
+    selectedRaceGetter: (state): ClearableCharacterRace => state.selectedRace,
   },
 
   actions: {
@@ -29,7 +31,7 @@ export const useCharacterCreationStore = defineStore('characterCreation', {
     setSelectedDescription(payload: object): void {
       this.selectedDescription = payload;
     },
-    setSelectedRace(payload: CharacterRace): void {
+    setSelectedRace(payload: ClearableCharacterRace): void {
       this.selectedRace = payload;
     },
     setStartingGold(value: number): void {

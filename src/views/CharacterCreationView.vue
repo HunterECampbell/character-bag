@@ -40,20 +40,20 @@ const screenSize = ref(0);
 const racesAreValid = ref(false);
 const themeIsValid = ref(false);
 
-onMounted(() => {
+onMounted((): void => {
   screenSize.value = window.innerWidth;
 });
 
-const tabs = [
-  { tabName: t('character_creation.buttons.races'), tabIndex: 0 } as Tab,
-  { tabName: t('character_creation.buttons.classes'), tabIndex: 1 } as Tab,
-  { tabName: t('character_creation.buttons.abilities'), tabIndex: 2 } as Tab,
-  { tabName: t('character_creation.buttons.description'), tabIndex: 3 } as Tab,
-  { tabName: t('character_creation.buttons.gold'), tabIndex: 4 } as Tab,
-  { tabName: t('character_creation.buttons.theme'), tabIndex: 5 } as Tab,
+const tabs: Tab[] = [
+  { tabName: t('character_creation.buttons.races'), tabIndex: 0 },
+  { tabName: t('character_creation.buttons.classes'), tabIndex: 1 },
+  { tabName: t('character_creation.buttons.abilities'), tabIndex: 2 },
+  { tabName: t('character_creation.buttons.description'), tabIndex: 3 },
+  { tabName: t('character_creation.buttons.gold'), tabIndex: 4 },
+  { tabName: t('character_creation.buttons.theme'), tabIndex: 5 },
 ];
 
-const creationProgress = computed(() => {
+const creationProgress = computed((): number => {
   const allowedProgress = 6; // Total validity checks
   let currentProgress = 0;
 
@@ -66,23 +66,29 @@ const creationProgress = computed(() => {
 
   return currentProgress === 0 ? 0 : (currentProgress / allowedProgress) * 100;
 });
-const completedTabs = computed(() => {
-  const validTabs = [];
+const completedTabs = computed((): Tab[] => {
+  const validTabs: Tab[] = [];
 
-  if (abilitiesAreValid.value) validTabs.push(t('character_creation.buttons.abilities'));
-  if (classesAreValid.value) validTabs.push(t('character_creation.buttons.classes'));
-  if (descriptionIsValid.value) validTabs.push(t('character_creation.buttons.description'));
-  if (goldIsValid.value) validTabs.push(t('character_creation.buttons.gold'));
-  if (racesAreValid.value) validTabs.push(t('character_creation.buttons.races'));
-  if (themeIsValid.value) validTabs.push(t('character_creation.buttons.theme'));
+  if (abilitiesAreValid.value)
+    validTabs.push({ tabName: t('character_creation.buttons.abilities'), tabIndex: 0 });
+  if (classesAreValid.value)
+    validTabs.push({ tabName: t('character_creation.buttons.classes'), tabIndex: 1 });
+  if (descriptionIsValid.value)
+    validTabs.push({ tabName: t('character_creation.buttons.description'), tabIndex: 2 });
+  if (goldIsValid.value)
+    validTabs.push({ tabName: t('character_creation.buttons.gold'), tabIndex: 3 });
+  if (racesAreValid.value)
+    validTabs.push({ tabName: t('character_creation.buttons.races'), tabIndex: 4 });
+  if (themeIsValid.value)
+    validTabs.push({ tabName: t('character_creation.buttons.theme'), tabIndex: 5 });
 
   return validTabs;
 });
 
-const createCharacter = () => {
+const createCharacter = (): void => {
   console.log('Create Character Click');
 };
-const updateTabIndexes = (newIndex: TabIndex) => {
+const updateTabIndexes = (newIndex: TabIndex): void => {
   currentTabIndex.value = newIndex;
 };
 </script>

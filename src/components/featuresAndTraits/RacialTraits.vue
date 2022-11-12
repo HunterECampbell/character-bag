@@ -12,11 +12,11 @@ import cantripsJSON from '@/dataJSON/spellsJSON/cantripsJSON';
 import level1JSON from '@/dataJSON/spellsJSON/level1JSON';
 import level2JSON from '@/dataJSON/spellsJSON/level2JSON';
 
-import type { Race, Skills, Spell } from '@/global-types';
-import type { Entries } from 'type-fest';
+import type { CharacterRace, Skills, Spell } from '@/global-types';
+import { Entries } from 'type-fest';
 
 export interface Props {
-  racialData: Race;
+  racialData: CharacterRace;
 }
 const componentProps = withDefaults(defineProps<Props>(), {});
 
@@ -44,13 +44,13 @@ const spells = computed((): Spell[] => {
   const fullSpellsData: Spell[] = [];
   componentProps.racialData?.racialTraits?.spells?.forEach((spellID) => {
     cantripsJSON.forEach((cantrip) => {
-      if (spellID === cantrip.id) fullSpellsData.push(cantrip as unknown as Spell);
+      if (spellID === cantrip.id) fullSpellsData.push(cantrip);
     });
     level1JSON.forEach((level1Spell) => {
-      if (spellID === level1Spell.id) fullSpellsData.push(level1Spell as unknown as Spell);
+      if (spellID === level1Spell.id) fullSpellsData.push(level1Spell);
     });
     level2JSON.forEach((level2Spell) => {
-      if (spellID === level2Spell.id) fullSpellsData.push(level2Spell as unknown as Spell);
+      if (spellID === level2Spell.id) fullSpellsData.push(level2Spell);
     });
   });
   return fullSpellsData;
@@ -61,10 +61,7 @@ const stats = computed((): Entries<Skills> => {
     : [];
 });
 
-const learnedSpellIDs = (): string[] => {
-  return componentProps.racialData?.racialTraits?.spells || [];
-};
-const waitAndThenEmitSpellModalIsOpen = (e: Event) => {
+const waitAndThenEmitSpellModalIsOpen = (e: Event): void => {
   setTimeout(() => {
     emit('spell-modal-open', e);
   }, 10);
@@ -77,7 +74,7 @@ const waitAndThenEmitSpellModalIsOpen = (e: Event) => {
     v-if="componentProps.racialData?.racialTraits"
     class="pb-4 racial-traits-area overflow-auto"
   >
-    <DescriptionDisplay :description="(componentProps.racialData?.description as string)" />
+    <DescriptionDisplay :description="componentProps.racialData?.description" />
 
     <div id="size-area" class="trait-section">
       <h2>{{ $t('general_labels.size', 1) }}</h2>
@@ -85,7 +82,7 @@ const waitAndThenEmitSpellModalIsOpen = (e: Event) => {
       <section class="racial-traits-subarea">
         <GeneralTitleDisplay
           class="display-item"
-          :title="(componentProps.racialData.racialTraits.size as string)"
+          :title="componentProps.racialData.racialTraits.size"
         />
       </section>
     </div>
@@ -174,6 +171,7 @@ const waitAndThenEmitSpellModalIsOpen = (e: Event) => {
           :key="`spell-${index}`"
           class="display-item"
           :spell="spell"
+          :spellLevel="spell.level"
           disableLearnForgetButton
           @spell-modal-open="waitAndThenEmitSpellModalIsOpen($event)"
         />
