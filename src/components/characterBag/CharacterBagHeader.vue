@@ -12,11 +12,11 @@ const charactersStore = useCharactersStore();
 
 const screenSize = ref(0);
 
-onMounted(() => {
+onMounted((): void => {
   screenSize.value = window.innerWidth;
 });
 
-const routeTo = (routeName: string) => {
+const routeTo = (routeName: string): void => {
   if (route.name !== routeName) router.push({ name: routeName });
 };
 </script>

@@ -14,15 +14,15 @@ type IconsKey = keyof typeof icons;
 const charactersStore = useCharactersStore();
 
 const charactersList = computed({
-  get() {
+  get(): SimpleCharacterData[] {
     return charactersStore.charactersGetter;
   },
-  set(payload: SimpleCharacterData[]) {
+  set(payload: SimpleCharacterData[]): void {
     charactersStore.setCharacters(payload);
   },
 });
 
-const openCharacter = (uuid: string) => {
+const openCharacter = (uuid: string): void => {
   // TODO: Open character
   if (!charactersStore.draggingGetter) {
     console.log('UUID:', uuid);
