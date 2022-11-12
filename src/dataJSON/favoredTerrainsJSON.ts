@@ -1,6 +1,8 @@
 import i18n from '@/i18n';
 
-const favoredTerrains = [
+import type { IDAndName } from '@/global-types';
+
+const favoredTerrains: IDAndName[] = [
   {
     id: 'arctic',
     name: i18n.global.t('terrains.arctic'),

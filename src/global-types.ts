@@ -88,6 +88,15 @@ export interface CharacterClass {
         bonuses?: {
           cantrips?: Bonus;
           doubleProficiencies?: Bonus;
+          level1Spells?: Bonus;
+          level2Spells?: Bonus;
+          level3Spells?: Bonus;
+          level4Spells?: Bonus;
+          level5Spells?: Bonus;
+          level6Spells?: Bonus;
+          level7Spells?: Bonus;
+          level8Spells?: Bonus;
+          level9Spells?: Bonus;
           proficiencies?: Bonus;
           spells?: Bonus;
         };
@@ -152,14 +161,6 @@ export interface CharacterClass {
     fightingStyles?: Bonus;
     lands?: Bonus;
     level1Spells?: BonusSpell;
-    level2Spells?: BonusSpell;
-    level3Spells?: BonusSpell;
-    level4Spells?: BonusSpell;
-    level5Spells?: BonusSpell;
-    level6Spells?: BonusSpell;
-    level7Spells?: BonusSpell;
-    level8Spells?: BonusSpell;
-    level9Spells?: BonusSpell;
     proficiencies?: Bonus;
     skills?: Bonus;
     tools?: Bonus;
@@ -172,7 +173,6 @@ export interface CharacterRace {
   icon: string;
   description: Description;
   racialTraits: {
-    stats: Skills;
     size: string;
     speed: string;
     advantages?: string[];
@@ -180,18 +180,19 @@ export interface CharacterRace {
     general?: { title: string; value: string; description?: boolean }[];
     languages?: LanguageID[];
     levels?: {
-      '1st'?: { spells: AbbreviatedSpell[] };
-      '2nd'?: { spells: AbbreviatedSpell[] };
-      '3rd'?: { spells: AbbreviatedSpell[] };
-      '4th'?: { spells: AbbreviatedSpell[] };
-      '5th'?: { spells: AbbreviatedSpell[] };
-      '6th'?: { spells: AbbreviatedSpell[] };
-      '7th'?: { spells: AbbreviatedSpell[] };
-      '8th'?: { spells: AbbreviatedSpell[] };
-      '9th'?: { spells: AbbreviatedSpell[] };
+      '1st'?: { spells: string[] };
+      '2nd'?: { spells: string[] };
+      '3rd'?: { spells: string[] };
+      '4th'?: { spells: string[] };
+      '5th'?: { spells: string[] };
+      '6th'?: { spells: string[] };
+      '7th'?: { spells: string[] };
+      '8th'?: { spells: string[] };
+      '9th'?: { spells: string[] };
     };
     proficiencies?: string[];
     spells?: string[];
+    stats?: Skills;
     resistances?: string[];
   };
   bonuses?: {
@@ -256,6 +257,15 @@ export interface DragonWithDamageType {
 
 export type EquipmentItem = string | Weapon | Armor | MusicalInstrumentID | Pack;
 
+export interface FavoredEnemy extends IDAndName {
+  languageIDs: LanguageID[];
+}
+
+export interface GeneralTrait {
+  trait: string;
+  value?: string;
+}
+
 export interface IDAndName {
   id: string;
   name: string;
@@ -301,8 +311,8 @@ export type MusicalInstrumentID =
   | 'shawm'
   | 'viol';
 
-export interface Pack {
-  pack: string;
+export interface Pack extends IDAndName {
+  items: string[];
 }
 
 export interface SimpleCharacterData {
@@ -314,13 +324,30 @@ export interface SimpleCharacterData {
   icon: string;
 }
 
+export interface Size {
+  id:
+    | 'fine'
+    | 'diminutive'
+    | 'tiny'
+    | 'small'
+    | 'medium'
+    | 'large'
+    | 'huge'
+    | 'gargantuan'
+    | 'colossal';
+  name: string;
+  maxHeight: string;
+  maxWeight: string;
+  space: string;
+}
+
 export interface Skills {
-  charisma: number;
-  constitution: number;
-  dexterity: number;
-  intelligence: number;
-  strength: number;
-  wisdom: number;
+  charisma?: number;
+  constitution?: number;
+  dexterity?: number;
+  intelligence?: number;
+  strength?: number;
+  wisdom?: number;
 }
 
 export type SkillName =
@@ -401,6 +428,10 @@ export interface UserData {
   username: string;
   email: string;
   token: string;
+}
+
+export interface Value {
+  value: string;
 }
 
 export interface Weapon {

@@ -1,6 +1,8 @@
 import i18n from '@/i18n';
 
-const skills = [
+import type { IDAndName } from '@/global-types';
+
+const skills: IDAndName[] = [
   {
     id: 'acrobatics',
     name: i18n.global.t('skills.acrobatics'),

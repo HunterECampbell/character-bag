@@ -1,6 +1,8 @@
 import i18n from '@/i18n';
 
-const packs = [
+import type { Pack } from '@/global-types';
+
+const packs: Pack[] = [
   {
     id: 'burglars_pack',
     name: i18n.global.t('packs.burglars_pack.title'),

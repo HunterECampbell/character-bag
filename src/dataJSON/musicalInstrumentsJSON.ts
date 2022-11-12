@@ -1,6 +1,8 @@
 import i18n from '@/i18n';
 
-const musicalInstruments = [
+import type { IDAndName } from '@/global-types';
+
+const musicalInstruments: IDAndName[] = [
   {
     id: 'bagpipes',
     name: i18n.global.t('musical_instruments.bagpipes'),

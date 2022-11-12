@@ -1,6 +1,8 @@
 import i18n from '@/i18n';
 
-const weapons = [
+import type { Weapon } from '@/global-types';
+
+const weapons: Weapon[] = [
   {
     id: 'battleaxe',
     name: i18n.global.t('weapons.battleaxe'),

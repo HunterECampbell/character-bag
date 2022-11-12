@@ -1,7 +1,8 @@
 import i18n from '@/i18n';
 
-// i18n will handle the display values based on the trait
-const generalTraits = [
+import type { GeneralTrait } from '@/global-types';
+
+const generalTraits: GeneralTrait[] = [
   { trait: 'amphibious' },
   {
     trait: 'bite',

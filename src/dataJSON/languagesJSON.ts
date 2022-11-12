@@ -1,6 +1,8 @@
 import i18n from '@/i18n';
 
-const languages = [
+import type { Language } from '@/global-types';
+
+const languages: Language[] = [
   {
     id: 'abyssal',
     name: i18n.global.t('languages.abyssal'),

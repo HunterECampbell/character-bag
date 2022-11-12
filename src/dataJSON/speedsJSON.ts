@@ -1,6 +1,8 @@
 import i18n from '@/i18n';
 
-const speeds = [
+import type { Value } from '@/global-types';
+
+const speeds: Value[] = [
   { value: i18n.global.t('general_labels.square', 1) },
   { value: i18n.global.t('general_labels.square', 2) },
   { value: i18n.global.t('general_labels.square', 3) },

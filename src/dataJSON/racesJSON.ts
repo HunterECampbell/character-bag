@@ -1,10 +1,12 @@
 import i18n from '@/i18n';
 
+import type { CharacterRace } from '@/global-types';
+
 // TODO:
 // ! Updated attacks that use "stats.abbreviated" (Import from class/stats?)  Have it say something like: "stats.abbreviated" || importedValue
 // ^^^ THIS WILL BE DONE ON THE FEATURES & TRAITS PAGE
 
-const races = [
+const races: CharacterRace[] = [
   {
     id: 'aarakocra',
     name: i18n.global.t('races.aarakocra'),
@@ -1088,7 +1090,7 @@ const races = [
       size: i18n.global.t('sizes.medium'),
       speed: i18n.global.t('general_labels.square', 6),
       resistances: [i18n.global.t('damage_types.fire')],
-      languages: ['common', i18n.global.t('languages.infernal')],
+      languages: ['common', 'infernal'],
       levels: {
         '2nd': {
           spells: ['hellish-rebuke'],

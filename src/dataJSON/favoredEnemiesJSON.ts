@@ -1,74 +1,72 @@
 import i18n from '@/i18n';
 
-const favoredEnemies = [
+import type { FavoredEnemy } from '@/global-types';
+
+const favoredEnemies: FavoredEnemy[] = [
   {
     id: 'aberrations',
     name: i18n.global.t('enemy_types.aberrations'),
-    languages: [i18n.global.t('languages.deep_speech'), i18n.global.t('languages.undercommon')],
+    languageIDs: ['deep_speech', 'undercommon'],
   },
   {
     id: 'beasts',
     name: i18n.global.t('enemy_types.beasts'),
-    languages: [],
+    languageIDs: [],
   },
   {
     id: 'celestials',
     name: i18n.global.t('enemy_types.celestials'),
-    languages: [i18n.global.t('languages.celestial')],
+    languageIDs: ['celestial'],
   },
   {
     id: 'constructs',
     name: i18n.global.t('enemy_types.constructs'),
-    languages: [],
+    languageIDs: [],
   },
   {
     id: 'dragons',
     name: i18n.global.t('enemy_types.dragons'),
-    languages: [i18n.global.t('languages.draconic')],
+    languageIDs: ['draconic'],
   },
   {
     id: 'elementals',
     name: i18n.global.t('enemy_types.elementals'),
-    languages: [i18n.global.t('languages.primordial')],
+    languageIDs: ['primordial'],
   },
   {
     id: 'fey',
     name: i18n.global.t('enemy_types.fey'),
-    languages: [i18n.global.t('languages.sylvan')],
+    languageIDs: ['sylvan'],
   },
   {
     id: 'fiends',
     name: i18n.global.t('enemy_types.fiends'),
-    languages: [i18n.global.t('languages.abyssal'), i18n.global.t('languages.infernal')],
+    languageIDs: ['abyssal', 'infernal'],
   },
   {
     id: 'giants',
     name: i18n.global.t('enemy_types.giants'),
-    languages: [i18n.global.t('languages.giant')],
+    languageIDs: ['giant'],
   },
   {
     id: 'monstrosities',
     name: i18n.global.t('enemy_types.monstrosities'),
-    languages: [
-      i18n.global.t('languages.primordial'),
-      i18n.global.t('languages.sylvan'),
-      i18n.global.t('languages.undercommon'),
-    ],
+    languageIDs: ['primordial', 'sylvan', 'undercommon'],
   },
   {
     id: 'oozes',
     name: i18n.global.t('enemy_types.oozes'),
-    languages: [],
+    languageIDs: [],
   },
   {
     id: 'plants',
     name: i18n.global.t('enemy_types.plants'),
-    languages: [],
+    languageIDs: [],
   },
   {
     id: 'undead',
     name: i18n.global.t('enemy_types.undead'),
-    languages: [],
+    languageIDs: [],
   },
 ];
 

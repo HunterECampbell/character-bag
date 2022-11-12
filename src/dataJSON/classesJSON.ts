@@ -5640,7 +5640,7 @@ const classes: CharacterClass[] = [
               amount: 1,
               selected: [],
             },
-            level6Spell: {
+            level6Spells: {
               choices: [],
               amount: 1,
               selected: [],
@@ -5678,7 +5678,8 @@ const classes: CharacterClass[] = [
               amount: 1,
               selected: [],
             },
-            level7Spell: {
+            level7Spells: {
+              choices: [],
               amount: 1,
               selected: [],
             },
@@ -5725,7 +5726,8 @@ const classes: CharacterClass[] = [
               amount: 1,
               selected: [],
             },
-            level8Spell: {
+            level8Spells: {
+              choices: [],
               amount: 1,
               selected: [],
             },
@@ -5762,7 +5764,8 @@ const classes: CharacterClass[] = [
               amount: 1,
               selected: [],
             },
-            level9Spell: {
+            level9Spells: {
+              choices: [],
               amount: 1,
               selected: [],
             },

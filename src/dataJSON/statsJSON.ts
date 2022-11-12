@@ -1,6 +1,8 @@
 import i18n from '@/i18n';
 
-const stats = [
+import type { IDAndName } from '@/global-types';
+
+const stats: IDAndName[] = [
   {
     id: 'charisma',
     name: i18n.global.t('stats.charisma'),
