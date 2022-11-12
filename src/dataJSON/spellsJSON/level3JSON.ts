@@ -4,7 +4,7 @@ const level3 = [
   {
     id: 'animate-dead',
     name: i18n.global.t('spells.level_3.animate_dead.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.necromancy'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -22,7 +22,7 @@ const level3 = [
   {
     id: 'beacon-of-hope',
     name: i18n.global.t('spells.level_3.beacon_of_hope.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.abjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -42,7 +42,7 @@ const level3 = [
   {
     id: 'bestow-curse',
     name: i18n.global.t('spells.level_3.bestow_curse.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.necromancy'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -64,7 +64,7 @@ const level3 = [
   {
     id: 'blink',
     name: i18n.global.t('spells.level_3.blink.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.transmutation'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -79,7 +79,7 @@ const level3 = [
   {
     id: 'call-lightning',
     name: i18n.global.t('spells.level_3.call_lightning.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.conjuration'),
     damage: {
       description: `3d10 ${i18n.global.t('damage_types.lightning')} or 4d10 ${i18n.global.t(
@@ -104,7 +104,7 @@ const level3 = [
   {
     id: 'clairvoyance',
     name: i18n.global.t('spells.level_3.clairvoyance.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.divination'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -130,7 +130,7 @@ const level3 = [
   {
     id: 'conjure-animals',
     name: i18n.global.t('spells.level_3.conjure_animals.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.conjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -152,7 +152,7 @@ const level3 = [
   {
     id: 'counterspell',
     name: i18n.global.t('spells.level_3.counterspell.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.abjuration'),
     components: [i18n.global.t('spells.components.verbal')],
     castingTime: {
@@ -168,7 +168,7 @@ const level3 = [
   {
     id: 'create-food-and-water',
     name: i18n.global.t('spells.level_3.create_food_and_water.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.conjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -183,7 +183,7 @@ const level3 = [
   {
     id: 'daylight',
     name: i18n.global.t('spells.level_3.daylight.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.evocation'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -198,7 +198,7 @@ const level3 = [
   {
     id: 'dispel-magic',
     name: i18n.global.t('spells.level_3.dispel_magic.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.abjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -213,7 +213,7 @@ const level3 = [
   {
     id: 'fear',
     name: i18n.global.t('spells.level_3.fear.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.illusion'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -238,7 +238,7 @@ const level3 = [
   {
     id: 'fireball',
     name: i18n.global.t('spells.level_3.fireball.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.evocation'),
     damage: `8d6 ${i18n.global.t('damage_types.fire')}`,
     components: [
@@ -256,7 +256,7 @@ const level3 = [
   {
     id: 'fly',
     name: i18n.global.t('spells.level_3.fly.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.transmutation'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -277,7 +277,7 @@ const level3 = [
   {
     id: 'gaseous-form',
     name: i18n.global.t('spells.level_3.gaseous_form.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.transmutation'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -299,7 +299,7 @@ const level3 = [
   {
     id: 'glyph-of-warding',
     name: i18n.global.t('spells.level_3.glyph_of_warding.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.abjuration'),
     damage: {
       description: `${i18n.global.t('spells.general_descriptions.glyph_of_warding')}`,
@@ -324,7 +324,7 @@ const level3 = [
   {
     id: 'haste',
     name: i18n.global.t('spells.level_3.haste.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.transmutation'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -345,7 +345,7 @@ const level3 = [
   {
     id: 'hypnotic-pattern',
     name: i18n.global.t('spells.level_3.hypnotic_pattern.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.illusion'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -366,7 +366,7 @@ const level3 = [
   {
     id: 'lightning-bolt',
     name: i18n.global.t('spells.level_3.lightning_bolt.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.evocation'),
     damage: `8d6 ${i18n.global.t('damage_types.lightning')}`,
     components: [
@@ -388,7 +388,7 @@ const level3 = [
   {
     id: 'magic-circle',
     name: i18n.global.t('spells.level_3.magic_circle.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.abjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -406,7 +406,7 @@ const level3 = [
   {
     id: 'major-image',
     name: i18n.global.t('spells.level_3.major_image.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.illusion'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -427,7 +427,7 @@ const level3 = [
   {
     id: 'mass-healing-word',
     name: i18n.global.t('spells.level_3.mass_healing_word.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.evocation'),
     healing: {
       description: `1d4 + ${i18n.global.t('general_labels.spellcasting_ability_modifier')}`,
@@ -442,7 +442,7 @@ const level3 = [
   {
     id: 'meld-into-stone',
     name: i18n.global.t('spells.level_3.meld_into_stone.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.transmutation'),
     ritual: true,
     components: [
@@ -458,7 +458,7 @@ const level3 = [
   {
     id: 'nondetection',
     name: i18n.global.t('spells.level_3.nondetection.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.abjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -474,7 +474,7 @@ const level3 = [
   {
     id: 'phantom-steed',
     name: i18n.global.t('spells.level_3.phantom_steed.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.illusion'),
     ritual: true,
     components: [
@@ -490,7 +490,7 @@ const level3 = [
   {
     id: 'plant-growth',
     name: i18n.global.t('spells.level_3.plant_growth.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.transmutation'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -510,7 +510,7 @@ const level3 = [
   {
     id: 'protection-from-energy',
     name: i18n.global.t('spells.level_3.protection_from_energy.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.abjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -531,7 +531,7 @@ const level3 = [
   {
     id: 'remove-curse',
     name: i18n.global.t('spells.level_3.remove_curse.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.abjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -546,7 +546,7 @@ const level3 = [
   {
     id: 'revivify',
     name: i18n.global.t('spells.level_3.revivify.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.necromancy'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -562,7 +562,7 @@ const level3 = [
   {
     id: 'sending',
     name: i18n.global.t('spells.level_3.sending.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.evocation'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -578,7 +578,7 @@ const level3 = [
   {
     id: 'sleet-storm',
     name: i18n.global.t('spells.level_3.sleet_storm.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.conjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -600,7 +600,7 @@ const level3 = [
   {
     id: 'slow',
     name: i18n.global.t('spells.level_3.slow.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.transmutation'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -621,7 +621,7 @@ const level3 = [
   {
     id: 'speak-with-dead',
     name: i18n.global.t('spells.level_3.speak_with_dead.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.necromancy'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -637,7 +637,7 @@ const level3 = [
   {
     id: 'speak-with-plants',
     name: i18n.global.t('spells.level_3.speak_with_plants.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.transmutation'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -657,7 +657,7 @@ const level3 = [
   {
     id: 'spirit-guardians',
     name: i18n.global.t('spells.level_3.spirit_guardians.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.conjuration'),
     damage: {
       description: `3d8 ${i18n.global.t('damage_types.radiant')} (${i18n.global.t(
@@ -690,7 +690,7 @@ const level3 = [
   {
     id: 'stinking-cloud',
     name: i18n.global.t('spells.level_3.stinking_cloud.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.conjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -711,7 +711,7 @@ const level3 = [
   {
     id: 'tiny-hut',
     name: i18n.global.t('spells.level_3.tiny_hut.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.evocation'),
     ritual: true,
     components: [
@@ -733,7 +733,7 @@ const level3 = [
   {
     id: 'tongues',
     name: i18n.global.t('spells.level_3.tongues.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.divination'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -749,7 +749,7 @@ const level3 = [
   {
     id: 'vampiric-touch',
     name: i18n.global.t('spells.level_3.vampiric_touch.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.necromancy'),
     damage: `3d8 ${i18n.global.t('damage_types.necrotic')}`,
     healing: {
@@ -773,7 +773,7 @@ const level3 = [
   {
     id: 'water-breathing',
     name: i18n.global.t('spells.level_3.water_breathing.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.transmutation'),
     ritual: true,
     components: [
@@ -790,7 +790,7 @@ const level3 = [
   {
     id: 'water-walk',
     name: i18n.global.t('spells.level_3.water_walk.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.transmutation'),
     ritual: true,
     components: [
@@ -807,7 +807,7 @@ const level3 = [
   {
     id: 'wind-wall',
     name: i18n.global.t('spells.level_3.wind_wall.name'),
-    level: 3,
+    level: 'level3',
     school: i18n.global.t('spells.schools.evocation'),
     damage: { description: `3d8 ${i18n.global.t('damage_types.bludgeoning')}` },
     components: [

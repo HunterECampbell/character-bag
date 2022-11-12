@@ -4,7 +4,7 @@ const level7 = [
   {
     id: 'conjure-celestial',
     name: i18n.global.t('spells.level_7.conjure_celestial.name'),
-    level: 7,
+    level: 'level7',
     school: i18n.global.t('spells.schools.conjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -24,7 +24,7 @@ const level7 = [
   {
     id: 'delayed-blast-fireball',
     name: i18n.global.t('spells.level_7.delayed_blast_fireball.name'),
-    level: 7,
+    level: 'level7',
     school: i18n.global.t('spells.schools.evocation'),
     damage: {
       description: i18n.global.t('spells.general_descriptions.delayed_blast_fireball'),
@@ -49,7 +49,7 @@ const level7 = [
   {
     id: 'divine-word',
     name: i18n.global.t('spells.level_7.divine_word.name'),
-    level: 7,
+    level: 'level7',
     school: i18n.global.t('spells.schools.evocation'),
     components: [i18n.global.t('spells.components.verbal')],
     castingTime: `1 ${i18n.global.t('general_labels.bonus_action')}`,
@@ -62,7 +62,7 @@ const level7 = [
   {
     id: 'etherealness',
     name: i18n.global.t('spells.level_7.etherealness.name'),
-    level: 7,
+    level: 'level7',
     school: i18n.global.t('spells.schools.transmutation'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -77,7 +77,7 @@ const level7 = [
   {
     id: 'finger-of-death',
     name: i18n.global.t('spells.level_7.finger_of_death.name'),
-    level: 7,
+    level: 'level7',
     school: i18n.global.t('spells.schools.necromancy'),
     damage: `7d8 + 30 ${i18n.global.t('damage_types.necrotic')}`,
     components: [
@@ -93,7 +93,7 @@ const level7 = [
   {
     id: 'fire-storm',
     name: i18n.global.t('spells.level_7.fire_storm.name'),
-    level: 7,
+    level: 'level7',
     school: i18n.global.t('spells.schools.evocation'),
     damage: `7d10 ${i18n.global.t('damage_types.fire')}`,
     components: [
@@ -109,7 +109,7 @@ const level7 = [
   {
     id: 'forcecage',
     name: i18n.global.t('spells.level_7.forcecage.name'),
-    level: 7,
+    level: 'level7',
     school: i18n.global.t('spells.schools.evocation'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -125,7 +125,7 @@ const level7 = [
   {
     id: 'magnificent-mansion',
     name: i18n.global.t('spells.level_7.magnificent_mansion.name'),
-    level: 7,
+    level: 'level7',
     school: i18n.global.t('spells.schools.conjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -144,7 +144,7 @@ const level7 = [
   {
     id: 'plane-shift',
     name: i18n.global.t('spells.level_7.plane_shift.name'),
-    level: 7,
+    level: 'level7',
     school: i18n.global.t('spells.schools.conjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -160,7 +160,7 @@ const level7 = [
   {
     id: 'prismatic-spray',
     name: i18n.global.t('spells.level_7.prismatic_spray.name'),
-    level: 7,
+    level: 'level7',
     school: i18n.global.t('spells.schools.evocation'),
     damage: {
       description: i18n.global.t('spells.general_descriptions.prismatic_spray'),
@@ -183,7 +183,7 @@ const level7 = [
   {
     id: 'project-image',
     name: i18n.global.t('spells.level_7.project_image.name'),
-    level: 7,
+    level: 'level7',
     school: i18n.global.t('spells.schools.illusion'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -208,7 +208,7 @@ const level7 = [
   {
     id: 'regenerate',
     name: i18n.global.t('spells.level_7.regenerate.name'),
-    level: 7,
+    level: 'level7',
     school: i18n.global.t('spells.schools.transmutation'),
     healing: { description: i18n.global.t('spells.general_descriptions.regenerate') },
     components: [
@@ -226,7 +226,7 @@ const level7 = [
   {
     id: 'resurrection',
     name: i18n.global.t('spells.level_7.resurrection.name'),
-    level: 7,
+    level: 'level7',
     school: i18n.global.t('spells.schools.necromancy'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -242,7 +242,7 @@ const level7 = [
   {
     id: 'reverse-gravity',
     name: i18n.global.t('spells.level_7.reverse_gravity.name'),
-    level: 7,
+    level: 'level7',
     school: i18n.global.t('spells.schools.transmutation'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -264,7 +264,7 @@ const level7 = [
   {
     id: 'sequester',
     name: i18n.global.t('spells.level_7.sequester.name'),
-    level: 7,
+    level: 'level7',
     school: i18n.global.t('spells.schools.transmutation'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -280,7 +280,7 @@ const level7 = [
   {
     id: 'simulacrum',
     name: i18n.global.t('spells.level_7.simulacrum.name'),
-    level: 7,
+    level: 'level7',
     school: i18n.global.t('spells.schools.illusion'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -298,7 +298,7 @@ const level7 = [
   {
     id: 'symbol',
     name: i18n.global.t('spells.level_7.symbol.name'),
-    level: 7,
+    level: 'level7',
     school: i18n.global.t('spells.schools.abjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -319,7 +319,7 @@ const level7 = [
   {
     id: 'teleport',
     name: i18n.global.t('spells.level_7.teleport.name'),
-    level: 7,
+    level: 'level7',
     school: i18n.global.t('spells.schools.conjuration'),
     components: [i18n.global.t('spells.components.verbal')],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,

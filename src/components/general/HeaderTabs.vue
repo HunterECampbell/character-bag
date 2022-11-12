@@ -20,18 +20,18 @@ const emit = defineEmits(['tab-change']);
   <section id="tabs-area" class="d-flex justify-center align-center flex-wrap">
     <div v-for="tab in componentProps.tabs" :key="tab.tabIndex">
       <v-btn
-        :id="`${tab.nameValue}-section-button`"
+        :id="`${tab.tabName}-section-button`"
         class="tab-button ma-2 py-1 px-2"
         :class="{
           'active-tab': componentProps.currentTabIndex === tab.tabIndex,
-          'completed-tab': completedTabs.includes(tab.nameValue),
+          'completed-tab': completedTabs.includes(tab.tabName),
         }"
-        :title="`${tab.nameValue} ${$t('general_labels.button')}`"
+        :title="`${tab.tabName} ${$t('general_labels.button')}`"
         :elevation="componentProps.currentTabIndex === tab.tabIndex ? 4 : 0"
-        :prependIcon="completedTabs.includes(tab.nameValue) ? mdiCheckBold : ''"
+        :prependIcon="completedTabs.includes(tab.tabName) ? mdiCheckBold : ''"
         @click="emit('tab-change', tab.tabIndex as number)"
       >
-        {{ tab.nameValue }}
+        {{ tab.tabName }}
       </v-btn>
 
       <v-icon

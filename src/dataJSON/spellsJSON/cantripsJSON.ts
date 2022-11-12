@@ -4,7 +4,7 @@ const cantrips = [
   {
     id: 'acid-splash',
     name: i18n.global.t('spells.cantrips.acid_splash.name'),
-    level: 0,
+    level: 'cantrip',
     school: i18n.global.t('spells.schools.conjuration'),
     damage: `1d6 ${i18n.global.t('damage_types.acid')}`,
     components: [
@@ -20,7 +20,7 @@ const cantrips = [
   {
     id: 'chill-touch',
     name: i18n.global.t('spells.cantrips.chill_touch.name'),
-    level: 0,
+    level: 'cantrip',
     school: i18n.global.t('spells.schools.necromancy'),
     damage: `1d8 ${i18n.global.t('damage_types.necrotic')}`,
     components: [
@@ -36,7 +36,7 @@ const cantrips = [
   {
     id: 'dancing-lights',
     name: i18n.global.t('spells.cantrips.dancing_lights.name'),
-    level: 0,
+    level: 'cantrip',
     school: i18n.global.t('spells.schools.evocation'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -57,7 +57,7 @@ const cantrips = [
   {
     id: 'druidcraft',
     name: i18n.global.t('spells.cantrips.druidcraft.name'),
-    level: 0,
+    level: 'cantrip',
     school: i18n.global.t('spells.schools.transmutation'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -78,7 +78,7 @@ const cantrips = [
   {
     id: 'eldritch-blast',
     name: i18n.global.t('spells.cantrips.eldritch_blast.name'),
-    level: 0,
+    level: 'cantrip',
     school: i18n.global.t('spells.schools.evocation'),
     damage: `1d10 ${i18n.global.t('damage_types.force')}`,
     components: [
@@ -94,7 +94,7 @@ const cantrips = [
   {
     id: 'fire-bolt',
     name: i18n.global.t('spells.cantrips.fire_bolt.name'),
-    level: 0,
+    level: 'cantrip',
     school: i18n.global.t('spells.schools.evocation'),
     damage: `1d10 ${i18n.global.t('damage_types.fire')}`,
     components: [
@@ -110,7 +110,7 @@ const cantrips = [
   {
     id: 'guidance',
     name: i18n.global.t('spells.cantrips.guidance.name'),
-    level: 0,
+    level: 'cantrip',
     school: i18n.global.t('spells.schools.divination'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -130,7 +130,7 @@ const cantrips = [
   {
     id: 'light',
     name: i18n.global.t('spells.cantrips.light.name'),
-    level: 0,
+    level: 'cantrip',
     school: i18n.global.t('spells.schools.evocation'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -145,7 +145,7 @@ const cantrips = [
   {
     id: 'mage-hand',
     name: i18n.global.t('spells.cantrips.mage_hand.name'),
-    level: 0,
+    level: 'cantrip',
     school: i18n.global.t('spells.schools.conjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -160,7 +160,7 @@ const cantrips = [
   {
     id: 'mending',
     name: i18n.global.t('spells.cantrips.mending.name'),
-    level: 0,
+    level: 'cantrip',
     school: i18n.global.t('spells.schools.transmutation'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -176,7 +176,7 @@ const cantrips = [
   {
     id: 'message',
     name: i18n.global.t('spells.cantrips.message.name'),
-    level: 0,
+    level: 'cantrip',
     school: i18n.global.t('spells.schools.transmutation'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -192,7 +192,7 @@ const cantrips = [
   {
     id: 'minor-illusion',
     name: i18n.global.t('spells.cantrips.minor_illusion.name'),
-    level: 0,
+    level: 'cantrip',
     school: i18n.global.t('spells.schools.illusion'),
     components: [
       i18n.global.t('spells.components.hand_movement'),
@@ -207,7 +207,7 @@ const cantrips = [
   {
     id: 'poison-spray',
     name: i18n.global.t('spells.cantrips.poison_spray.name'),
-    level: 0,
+    level: 'cantrip',
     school: i18n.global.t('spells.schools.conjuration'),
     damage: `1d12 ${i18n.global.t('damage_types.poison')}`,
     components: [
@@ -223,7 +223,7 @@ const cantrips = [
   {
     id: 'prestidigitation',
     name: i18n.global.t('spells.cantrips.prestidigitation.name'),
-    level: 0,
+    level: 'cantrip',
     school: i18n.global.t('spells.schools.transmutation'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -239,7 +239,7 @@ const cantrips = [
   {
     id: 'produce-flame',
     name: i18n.global.t('spells.cantrips.produce_flame.name'),
-    level: 0,
+    level: 'cantrip',
     school: i18n.global.t('spells.schools.conjuration'),
     damage: `1d8 ${i18n.global.t('damage_types.fire')}`,
     components: [
@@ -257,7 +257,7 @@ const cantrips = [
   {
     id: 'ray-of-frost',
     name: i18n.global.t('spells.cantrips.ray_of_frost.name'),
-    level: 0,
+    level: 'cantrip',
     school: i18n.global.t('spells.schools.evocation'),
     damage: `1d8 ${i18n.global.t('damage_types.cold')}`,
     components: [
@@ -273,7 +273,7 @@ const cantrips = [
   {
     id: 'resistance',
     name: i18n.global.t('spells.cantrips.resistance.name'),
-    level: 0,
+    level: 'cantrip',
     school: i18n.global.t('spells.schools.abjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -294,7 +294,7 @@ const cantrips = [
   {
     id: 'sacred-flame',
     name: i18n.global.t('spells.cantrips.sacred_flame.name'),
-    level: 0,
+    level: 'cantrip',
     school: i18n.global.t('spells.schools.evocation'),
     damage: `1d8 ${i18n.global.t('damage_types.radiant')}`,
     components: [
@@ -310,7 +310,7 @@ const cantrips = [
   {
     id: 'shillelagh',
     name: i18n.global.t('spells.cantrips.shillelagh.name'),
-    level: 0,
+    level: 'cantrip',
     school: i18n.global.t('spells.schools.transmutation'),
     damage: '1d8',
     components: [
@@ -329,7 +329,7 @@ const cantrips = [
   {
     id: 'shocking-grasp',
     name: i18n.global.t('spells.cantrips.shocking_grasp.name'),
-    level: 0,
+    level: 'cantrip',
     school: i18n.global.t('spells.schools.evocation'),
     damage: `1d8 ${i18n.global.t('damage_types.lightning')}`,
     components: [
@@ -345,7 +345,7 @@ const cantrips = [
   {
     id: 'thaumaturgy',
     name: i18n.global.t('spells.cantrips.thaumaturgy.name'),
-    level: 0,
+    level: 'cantrip',
     school: i18n.global.t('spells.schools.transmutation'),
     components: [i18n.global.t('spells.components.verbal')],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
@@ -358,7 +358,7 @@ const cantrips = [
   {
     id: 'true-strike',
     name: i18n.global.t('spells.cantrips.true_strike.name'),
-    level: 0,
+    level: 'cantrip',
     school: i18n.global.t('spells.schools.divination'),
     components: [i18n.global.t('spells.components.hand_movement')],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
@@ -370,7 +370,7 @@ const cantrips = [
   {
     id: 'vicious-mockery',
     name: i18n.global.t('spells.cantrips.vicious_mockery.name'),
-    level: 0,
+    level: 'cantrip',
     school: i18n.global.t('spells.schools.enchantment'),
     damage: `1d4 ${i18n.global.t('damage_types.psychic')}`,
     components: [i18n.global.t('spells.components.verbal')],

@@ -288,12 +288,12 @@ export interface SimpleCharacterData {
 }
 
 export interface Skills {
-  charisma?: number;
-  constitution?: number;
-  dexterity?: number;
-  intelligence?: number;
-  strength?: number;
-  wisdom?: number;
+  charisma: number;
+  constitution: number;
+  dexterity: number;
+  intelligence: number;
+  strength: number;
+  wisdom: number;
 }
 
 export type SkillNames =
@@ -305,35 +305,25 @@ export type SkillNames =
   | 'wisdom';
 
 export interface Spell {
-  id?: string;
-  name?: string;
-  school?: string;
-  damage?: Description;
-  healing?: Description;
-  components?: string[];
-  ritual?: string;
-  castingTime?: Description;
-  range?: Description;
-  level?:
-    | 'cantrip'
-    | 'level1Spell'
-    | 'level2Spell'
-    | 'level3Spell'
-    | 'level4Spell'
-    | 'level5Spell'
-    | 'level6Spell'
-    | 'level7Spell'
-    | 'level8Spell'
-    | 'level9Spell';
-  duration?: Description;
-  description?: string[];
+  id: string;
+  name: string;
+  school: string;
+  components: string[];
+  castingTime: Description;
+  range: Description;
+  level: SpellLevel;
+  duration: Description;
+  description: string[];
   descriptionList?: string[];
   descriptionAfter?: string[];
   descriptionTableHeaders?: string[];
   descriptionTableValues?: string[];
+  damage?: Description;
+  healing?: Description;
+  ritual?: string;
 }
 
-export type Spells = {
+export interface Spells {
   cantrips: Spell[];
   level1: Spell[];
   level2: Spell[];
@@ -346,8 +336,8 @@ export type Spells = {
   level9: Spell[];
 };
 
-export type SpellLevels =
-  | 'cantrips'
+export type SpellLevel =
+  | 'cantrip'
   | 'level1'
   | 'level2'
   | 'level3'
@@ -376,7 +366,7 @@ export interface SpellSlots {
 }
 
 export interface Tab {
-  nameValue: string;
+  tabName: string;
   tabIndex: number;
 }
 
@@ -392,9 +382,9 @@ export interface Weapon {
   damage: string | number;
   damageType: string;
   weaponType: string;
-  weight?: string;
-  cost?: string;
-  range?: string;
-  properties?: string[];
+  weight: string;
+  cost: string;
+  properties: string[];
   itemType?: string;
+  range?: string;
 }

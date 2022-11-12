@@ -26,16 +26,16 @@ const spellLevels = [
   'level9',
 ];
 const tabs = [
-  { nameValue: t('spell_library.buttons.cantrips'), tabIndex: 0 } as Tab,
-  { nameValue: t('spell_library.buttons.level_1'), tabIndex: 1 } as Tab,
-  { nameValue: t('spell_library.buttons.level_2'), tabIndex: 2 } as Tab,
-  { nameValue: t('spell_library.buttons.level_3'), tabIndex: 3 } as Tab,
-  { nameValue: t('spell_library.buttons.level_4'), tabIndex: 4 } as Tab,
-  { nameValue: t('spell_library.buttons.level_5'), tabIndex: 5 } as Tab,
-  { nameValue: t('spell_library.buttons.level_6'), tabIndex: 6 } as Tab,
-  { nameValue: t('spell_library.buttons.level_7'), tabIndex: 7 } as Tab,
-  { nameValue: t('spell_library.buttons.level_8'), tabIndex: 8 } as Tab,
-  { nameValue: t('spell_library.buttons.level_9'), tabIndex: 9 } as Tab,
+  { tabName: t('spell_library.buttons.cantrips'), tabIndex: 0 } as Tab,
+  { tabName: t('spell_library.buttons.level_1'), tabIndex: 1 } as Tab,
+  { tabName: t('spell_library.buttons.level_2'), tabIndex: 2 } as Tab,
+  { tabName: t('spell_library.buttons.level_3'), tabIndex: 3 } as Tab,
+  { tabName: t('spell_library.buttons.level_4'), tabIndex: 4 } as Tab,
+  { tabName: t('spell_library.buttons.level_5'), tabIndex: 5 } as Tab,
+  { tabName: t('spell_library.buttons.level_6'), tabIndex: 6 } as Tab,
+  { tabName: t('spell_library.buttons.level_7'), tabIndex: 7 } as Tab,
+  { tabName: t('spell_library.buttons.level_8'), tabIndex: 8 } as Tab,
+  { tabName: t('spell_library.buttons.level_9'), tabIndex: 9 } as Tab,
 ];
 
 onMounted(() => {

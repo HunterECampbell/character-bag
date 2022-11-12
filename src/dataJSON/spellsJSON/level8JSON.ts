@@ -4,7 +4,7 @@ const level8 = [
   {
     id: 'animal-shapes',
     name: i18n.global.t('spells.level_8.animal_shapes.name'),
-    level: 8,
+    level: 'level8',
     school: i18n.global.t('spells.schools.transmutation'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -24,7 +24,7 @@ const level8 = [
   {
     id: 'antimagic-field',
     name: i18n.global.t('spells.level_8.antimagic_field.name'),
-    level: 8,
+    level: 'level8',
     school: i18n.global.t('spells.schools.abjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -50,7 +50,7 @@ const level8 = [
   {
     id: 'antipathy-or-sympathy',
     name: i18n.global.t('spells.level_8.antipathy_or_sympathy.name'),
-    level: 8,
+    level: 'level8',
     school: i18n.global.t('spells.schools.enchantment'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -68,7 +68,7 @@ const level8 = [
   {
     id: 'clone',
     name: i18n.global.t('spells.level_8.clone.name'),
-    level: 8,
+    level: 'level8',
     school: i18n.global.t('spells.schools.necromancy'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -85,7 +85,7 @@ const level8 = [
   {
     id: 'control-weather',
     name: i18n.global.t('spells.level_8.control_weather.name'),
-    level: 8,
+    level: 'level8',
     school: i18n.global.t('spells.schools.transmutation'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -116,7 +116,7 @@ const level8 = [
   {
     id: 'demiplane',
     name: i18n.global.t('spells.level_8.demiplane.name'),
-    level: 8,
+    level: 'level8',
     school: i18n.global.t('spells.schools.conjuration'),
     components: [i18n.global.t('spells.components.hand_movement')],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
@@ -128,7 +128,7 @@ const level8 = [
   {
     id: 'dominate-monster',
     name: i18n.global.t('spells.level_8.dominate_monster.name'),
-    level: 8,
+    level: 'level8',
     school: i18n.global.t('spells.schools.enchantment'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -148,7 +148,7 @@ const level8 = [
   {
     id: 'earthquake',
     name: i18n.global.t('spells.level_8.earthquake.name'),
-    level: 8,
+    level: 'level8',
     school: i18n.global.t('spells.schools.evocation'),
     damage: { description: i18n.global.t('spells.general_descriptions.earthquake') },
     components: [
@@ -173,7 +173,7 @@ const level8 = [
   {
     id: 'feeblemind',
     name: i18n.global.t('spells.level_8.feeblemind.name'),
-    level: 8,
+    level: 'level8',
     school: i18n.global.t('spells.schools.enchantment'),
     damage: { description: i18n.global.t('spells.general_descriptions.feeblemind') },
     components: [
@@ -190,7 +190,7 @@ const level8 = [
   {
     id: 'glibness',
     name: i18n.global.t('spells.level_8.glibness.name'),
-    level: 8,
+    level: 'level8',
     school: i18n.global.t('spells.schools.transmutation'),
     components: [i18n.global.t('spells.components.verbal')],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
@@ -202,7 +202,7 @@ const level8 = [
   {
     id: 'holy-aura',
     name: i18n.global.t('spells.level_8.holy_aura.name'),
-    level: 8,
+    level: 'level8',
     school: i18n.global.t('spells.schools.abjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -223,7 +223,7 @@ const level8 = [
   {
     id: 'incendiary-cloud',
     name: i18n.global.t('spells.level_8.incendiary_cloud.name'),
-    level: 8,
+    level: 'level8',
     school: i18n.global.t('spells.schools.conjuration'),
     damage: {
       description: i18n.global.t('spells.general_descriptions.incendiary_cloud'),
@@ -246,7 +246,7 @@ const level8 = [
   {
     id: 'maze',
     name: i18n.global.t('spells.level_8.maze.name'),
-    level: 8,
+    level: 'level8',
     school: i18n.global.t('spells.schools.conjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -266,7 +266,7 @@ const level8 = [
   {
     id: 'mind-blank',
     name: i18n.global.t('spells.level_8.mind_blank.name'),
-    level: 8,
+    level: 'level8',
     school: i18n.global.t('spells.schools.abjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -281,7 +281,7 @@ const level8 = [
   {
     id: 'power-word-stun',
     name: i18n.global.t('spells.level_8.power_word_stun.name'),
-    level: 8,
+    level: 'level8',
     school: i18n.global.t('spells.schools.enchantment'),
     components: [i18n.global.t('spells.components.verbal')],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
@@ -293,7 +293,7 @@ const level8 = [
   {
     id: 'sunburst',
     name: i18n.global.t('spells.level_8.sunburst.name'),
-    level: 8,
+    level: 'level8',
     school: i18n.global.t('spells.schools.evocation'),
     damage: { description: i18n.global.t('spells.general_descriptions.sunburst') },
     components: [

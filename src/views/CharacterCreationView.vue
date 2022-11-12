@@ -45,12 +45,12 @@ onMounted(() => {
 });
 
 const tabs = [
-  { nameValue: t('character_creation.buttons.races'), tabIndex: 0 } as Tab,
-  { nameValue: t('character_creation.buttons.classes'), tabIndex: 1 } as Tab,
-  { nameValue: t('character_creation.buttons.abilities'), tabIndex: 2 } as Tab,
-  { nameValue: t('character_creation.buttons.description'), tabIndex: 3 } as Tab,
-  { nameValue: t('character_creation.buttons.gold'), tabIndex: 4 } as Tab,
-  { nameValue: t('character_creation.buttons.theme'), tabIndex: 5 } as Tab,
+  { tabName: t('character_creation.buttons.races'), tabIndex: 0 } as Tab,
+  { tabName: t('character_creation.buttons.classes'), tabIndex: 1 } as Tab,
+  { tabName: t('character_creation.buttons.abilities'), tabIndex: 2 } as Tab,
+  { tabName: t('character_creation.buttons.description'), tabIndex: 3 } as Tab,
+  { tabName: t('character_creation.buttons.gold'), tabIndex: 4 } as Tab,
+  { tabName: t('character_creation.buttons.theme'), tabIndex: 5 } as Tab,
 ];
 
 const creationProgress = computed(() => {

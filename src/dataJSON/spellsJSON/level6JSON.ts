@@ -4,7 +4,7 @@ const level6 = [
   {
     id: 'blade-barrier',
     name: i18n.global.t('spells.level_6.blade_barrier.name'),
-    level: 6,
+    level: 'level6',
     school: i18n.global.t('spells.schools.evocation'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -24,7 +24,7 @@ const level6 = [
   {
     id: 'chain-lightning',
     name: i18n.global.t('spells.level_6.chain_lightning.name'),
-    level: 6,
+    level: 'level6',
     school: i18n.global.t('spells.schools.evocation'),
     damage: `10d8 ${i18n.global.t('damage_types.lightning')}`,
     components: [
@@ -43,7 +43,7 @@ const level6 = [
   {
     id: 'circle-of-death',
     name: i18n.global.t('spells.level_6.circle_of_death.name'),
-    level: 6,
+    level: 'level6',
     school: i18n.global.t('spells.schools.necromancy'),
     damage: `8d6 ${i18n.global.t('damage_types.necrotic')}`,
     components: [
@@ -60,7 +60,7 @@ const level6 = [
   {
     id: 'conjure-fey',
     name: i18n.global.t('spells.level_6.conjure_fey.name'),
-    level: 6,
+    level: 'level6',
     school: i18n.global.t('spells.schools.conjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -80,7 +80,7 @@ const level6 = [
   {
     id: 'contingency',
     name: i18n.global.t('spells.level_6.contingency.name'),
-    level: 6,
+    level: 'level6',
     school: i18n.global.t('spells.schools.evocation'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -96,7 +96,7 @@ const level6 = [
   {
     id: 'create-undead',
     name: i18n.global.t('spells.level_6.create_undead.name'),
-    level: 6,
+    level: 'level6',
     school: i18n.global.t('spells.schools.necromancy'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -112,7 +112,7 @@ const level6 = [
   {
     id: 'disintegrate',
     name: i18n.global.t('spells.level_6.disintegrate.name'),
-    level: 6,
+    level: 'level6',
     school: i18n.global.t('spells.schools.transmutation'),
     damage: `10d6 + 40 ${i18n.global.t('damage_types.force')}`,
     components: [
@@ -130,7 +130,7 @@ const level6 = [
   {
     id: 'eyebite',
     name: i18n.global.t('spells.level_6.eyebite.name'),
-    level: 6,
+    level: 'level6',
     school: i18n.global.t('spells.schools.necromancy'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -151,7 +151,7 @@ const level6 = [
   {
     id: 'find-the-path',
     name: i18n.global.t('spells.level_6.find_the_path.name'),
-    level: 6,
+    level: 'level6',
     school: i18n.global.t('spells.schools.divination'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -173,7 +173,7 @@ const level6 = [
   {
     id: 'flesh-to-stone',
     name: i18n.global.t('spells.level_6.flesh_to_stone.name'),
-    level: 6,
+    level: 'level6',
     school: i18n.global.t('spells.schools.transmutation'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -194,7 +194,7 @@ const level6 = [
   {
     id: 'forbiddance',
     name: i18n.global.t('spells.level_6.forbiddance.name'),
-    level: 6,
+    level: 'level6',
     school: i18n.global.t('spells.schools.abjuration'),
     ritual: true,
     damage: { description: i18n.global.t('spells.general_descriptions.forbiddance') },
@@ -214,7 +214,7 @@ const level6 = [
   {
     id: 'freezing-sphere',
     name: i18n.global.t('spells.level_6.freezing_sphere.name'),
-    level: 6,
+    level: 'level6',
     school: i18n.global.t('spells.schools.evocation'),
     damage: `10d6 ${i18n.global.t('damage_types.cold')}`,
     components: [
@@ -231,7 +231,7 @@ const level6 = [
   {
     id: 'globe-of-invulnerability',
     name: i18n.global.t('spells.level_6.globe_of_invulnerability.name'),
-    level: 6,
+    level: 'level6',
     school: i18n.global.t('spells.schools.abjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -257,7 +257,7 @@ const level6 = [
   {
     id: 'guards-and-wards',
     name: i18n.global.t('spells.level_6.guards_and_wards.name'),
-    level: 6,
+    level: 'level6',
     school: i18n.global.t('spells.schools.abjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -279,7 +279,7 @@ const level6 = [
   {
     id: 'harm',
     name: i18n.global.t('spells.level_6.harm.name'),
-    level: 6,
+    level: 'level6',
     school: i18n.global.t('spells.schools.necromancy'),
     damage: {
       description: `14d6 ${i18n.global.t('damage_types.necrotic')} ${i18n.global.t(
@@ -299,7 +299,7 @@ const level6 = [
   {
     id: 'heal',
     name: i18n.global.t('spells.level_6.heal.name'),
-    level: 6,
+    level: 'level6',
     school: i18n.global.t('spells.schools.evocation'),
     healing: {
       description: `70 ${i18n.global.t('general_labels.hp')} ${i18n.global.t(
@@ -319,7 +319,7 @@ const level6 = [
   {
     id: 'heroes-feast',
     name: i18n.global.t('spells.level_6.heroes_feast.name'),
-    level: 6,
+    level: 'level6',
     school: i18n.global.t('spells.schools.conjuration'),
     healing: {
       description: i18n.global.t('spells.general_descriptions.heroes_feast'),
@@ -338,7 +338,7 @@ const level6 = [
   {
     id: 'instant-summons',
     name: i18n.global.t('spells.level_6.instant_summons.name'),
-    level: 6,
+    level: 'level6',
     school: i18n.global.t('spells.schools.conjuration'),
     ritual: true,
     components: [
@@ -355,7 +355,7 @@ const level6 = [
   {
     id: 'magic-jar',
     name: i18n.global.t('spells.level_6.magic_jar.name'),
-    level: 6,
+    level: 'level6',
     school: i18n.global.t('spells.schools.necromancy'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -371,7 +371,7 @@ const level6 = [
   {
     id: 'mass-suggestion',
     name: i18n.global.t('spells.level_6.mass_suggestion.name'),
-    level: 6,
+    level: 'level6',
     school: i18n.global.t('spells.schools.enchantment'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -388,7 +388,7 @@ const level6 = [
   {
     id: 'move-earth',
     name: i18n.global.t('spells.level_6.move_earth.name'),
-    level: 6,
+    level: 'level6',
     school: i18n.global.t('spells.schools.transmutation'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -410,7 +410,7 @@ const level6 = [
   {
     id: 'planar-ally',
     name: i18n.global.t('spells.level_6.planar_ally.name'),
-    level: 6,
+    level: 'level6',
     school: i18n.global.t('spells.schools.conjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -425,7 +425,7 @@ const level6 = [
   {
     id: 'programmed-illusion',
     name: i18n.global.t('spells.level_6.programmed_illusion.name'),
-    level: 6,
+    level: 'level6',
     school: i18n.global.t('spells.schools.illusion'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -442,7 +442,7 @@ const level6 = [
   {
     id: 'sunbeam',
     name: i18n.global.t('spells.level_6.sunbeam.name'),
-    level: 6,
+    level: 'level6',
     school: i18n.global.t('spells.schools.evocation'),
     damage: { description: i18n.global.t('spells.general_descriptions.sunbeam') },
     components: [
@@ -468,7 +468,7 @@ const level6 = [
   {
     id: 'transport-via-plants',
     name: i18n.global.t('spells.level_6.transport_via_plants.name'),
-    level: 6,
+    level: 'level6',
     school: i18n.global.t('spells.schools.conjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -483,7 +483,7 @@ const level6 = [
   {
     id: 'true-seeing',
     name: i18n.global.t('spells.level_6.true_seeing.name'),
-    level: 6,
+    level: 'level6',
     school: i18n.global.t('spells.schools.divination'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -499,7 +499,7 @@ const level6 = [
   {
     id: 'wall-of-ice',
     name: i18n.global.t('spells.level_6.wall_of_ice.name'),
-    level: 6,
+    level: 'level6',
     school: i18n.global.t('spells.schools.evocation'),
     damage: { description: i18n.global.t('spells.general_descriptions.wall_of_ice') },
     components: [
@@ -521,7 +521,7 @@ const level6 = [
   {
     id: 'wall-of-thorns',
     name: i18n.global.t('spells.level_6.wall_of_thorns.name'),
-    level: 6,
+    level: 'level6',
     school: i18n.global.t('spells.schools.conjuration'),
     damage: {
       description: i18n.global.t('spells.general_descriptions.wall_of_thorns'),
@@ -545,7 +545,7 @@ const level6 = [
   {
     id: 'wind-walk',
     name: i18n.global.t('spells.level_6.wind_walk.name'),
-    level: 6,
+    level: 'level6',
     school: i18n.global.t('spells.schools.transmutation'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -562,7 +562,7 @@ const level6 = [
   {
     id: 'word-of-recall',
     name: i18n.global.t('spells.level_6.word_of_recall.name'),
-    level: 6,
+    level: 'level6',
     school: i18n.global.t('spells.schools.conjuration'),
     components: [i18n.global.t('spells.components.verbal')],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,

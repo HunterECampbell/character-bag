@@ -4,7 +4,7 @@ const level1 = [
   {
     id: 'alarm',
     name: i18n.global.t('spells.level_1.alarm.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.abjuration'),
     ritual: true,
     components: [
@@ -22,7 +22,7 @@ const level1 = [
   {
     id: 'animal-friendship',
     name: i18n.global.t('spells.level_1.animal_friendship.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.enchantment'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -38,7 +38,7 @@ const level1 = [
   {
     id: 'bane',
     name: i18n.global.t('spells.level_1.bane.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.enchantment'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -59,7 +59,7 @@ const level1 = [
   {
     id: 'bless',
     name: i18n.global.t('spells.level_1.bless.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.enchantment'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -80,7 +80,7 @@ const level1 = [
   {
     id: 'burning-hands',
     name: i18n.global.t('spells.level_1.burning_hands.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.evocation'),
     damage: `3d6 ${i18n.global.t('damage_types.fire')}`,
     components: [
@@ -96,7 +96,7 @@ const level1 = [
   {
     id: 'charm-person',
     name: i18n.global.t('spells.level_1.charm_person.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.enchantment'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -111,7 +111,7 @@ const level1 = [
   {
     id: 'chromatic-orb',
     name: i18n.global.t('spells.level_1.chromatic_orb.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.evocation'),
     damage: {
       description: `3d8 ${i18n.global.t('damage_types.acid')}, ${i18n.global.t(
@@ -135,7 +135,7 @@ const level1 = [
   {
     id: 'color-spray',
     name: i18n.global.t('spells.level_1.color_spray.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.illusion'),
     damage: `${i18n.global.t('durations.up_to')} 6d10`,
     components: [
@@ -152,7 +152,7 @@ const level1 = [
   {
     id: 'command',
     name: i18n.global.t('spells.level_1.command.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.enchantment'),
     components: [i18n.global.t('spells.components.verbal')],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
@@ -166,7 +166,7 @@ const level1 = [
   {
     id: 'comprehend-languages',
     name: i18n.global.t('spells.level_1.comprehend_languages.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.divination'),
     ritual: true,
     components: [
@@ -183,7 +183,7 @@ const level1 = [
   {
     id: 'create-or-destroy-water',
     name: i18n.global.t('spells.level_1.create_or_destroy_water.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.transmutation'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -202,7 +202,7 @@ const level1 = [
   {
     id: 'cure-wounds',
     name: i18n.global.t('spells.level_1.cure_wounds.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.evocation'),
     healing: {
       description: `1d8 + ${i18n.global.t('general_labels.spellcasting_ability_modifier')}`,
@@ -220,7 +220,7 @@ const level1 = [
   {
     id: 'detect-evil-and-good',
     name: i18n.global.t('spells.level_1.detect_evil_and_good.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.divination'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -240,7 +240,7 @@ const level1 = [
   {
     id: 'detect-magic',
     name: i18n.global.t('spells.level_1.detect_magic.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.divination'),
     ritual: true,
     components: [
@@ -261,7 +261,7 @@ const level1 = [
   {
     id: 'detect-poison-and-disease',
     name: i18n.global.t('spells.level_1.detect_poison_and_disease.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.divination'),
     ritual: true,
     components: [
@@ -283,7 +283,7 @@ const level1 = [
   {
     id: 'disguise-self',
     name: i18n.global.t('spells.level_1.disguise_self.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.illusion'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -300,7 +300,7 @@ const level1 = [
   {
     id: 'divine-favor',
     name: i18n.global.t('spells.level_1.divine_favor.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.evocation'),
     damage: `1d4 ${i18n.global.t('damage_types.radiant')}`,
     components: [
@@ -321,7 +321,7 @@ const level1 = [
   {
     id: 'entangle',
     name: i18n.global.t('spells.level_1.entangle.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.conjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -341,7 +341,7 @@ const level1 = [
   {
     id: 'expeditious-retreat',
     name: i18n.global.t('spells.level_1.expeditious_retreat.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.transmutation'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -361,7 +361,7 @@ const level1 = [
   {
     id: 'faerie-fire',
     name: i18n.global.t('spells.level_1.faerie_fire.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.evocation'),
     components: [i18n.global.t('spells.components.verbal')],
     castingTime: `1 ${i18n.global.t('general_labels.action')}`,
@@ -378,7 +378,7 @@ const level1 = [
   {
     id: 'false-life',
     name: i18n.global.t('spells.level_1.false_life.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.necromancy'),
     healing: {
       description: `${i18n.global.t('general_labels.gain')} 1d4 + 4 ${i18n.global.t(
@@ -399,7 +399,7 @@ const level1 = [
   {
     id: 'feather-fall',
     name: i18n.global.t('spells.level_1.feather_fall.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.transmutation'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -418,7 +418,7 @@ const level1 = [
   {
     id: 'find-familiar',
     name: i18n.global.t('spells.level_1.find_familiar.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.conjuration'),
     ritual: true,
     components: [
@@ -436,7 +436,7 @@ const level1 = [
   {
     id: 'floating-disk',
     name: i18n.global.t('spells.level_1.floating_disk.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.conjuration'),
     ritual: true,
     components: [
@@ -453,7 +453,7 @@ const level1 = [
   {
     id: 'fog-cloud',
     name: i18n.global.t('spells.level_1.fog_cloud.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.conjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -473,7 +473,7 @@ const level1 = [
   {
     id: 'goodberry',
     name: i18n.global.t('spells.level_1.goodberry.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.transmutation'),
     healing: `1 ${i18n.global.t('general_labels.hp')} ${i18n.global.t(
       'spells.general_descriptions.per_berry',
@@ -492,7 +492,7 @@ const level1 = [
   {
     id: 'grease',
     name: i18n.global.t('spells.level_1.grease.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.conjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -508,7 +508,7 @@ const level1 = [
   {
     id: 'guiding-bolt',
     name: i18n.global.t('spells.level_1.guiding_bolt.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.evocation'),
     damage: `4d6 ${i18n.global.t('damage_types.radiant')}`,
     components: [
@@ -524,7 +524,7 @@ const level1 = [
   {
     id: 'healing-word',
     name: i18n.global.t('spells.level_1.healing_word.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.evocation'),
     healing: {
       description: `1d4 + ${i18n.global.t('general_labels.spellcasting_ability_modifier')}`,
@@ -539,7 +539,7 @@ const level1 = [
   {
     id: 'hellish-rebuke',
     name: i18n.global.t('spells.level_1.hellish_rebuke.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.evocation'),
     damage: `2d10 ${i18n.global.t('damage_types.fire')}`,
     components: [
@@ -559,7 +559,7 @@ const level1 = [
   {
     id: 'heroism',
     name: i18n.global.t('spells.level_1.heroism.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.enchantment'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -579,7 +579,7 @@ const level1 = [
   {
     id: 'hideous-laughter',
     name: i18n.global.t('spells.level_1.hideous_laughter.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.enchantment'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -601,7 +601,7 @@ const level1 = [
   {
     id: 'hunters-mark',
     name: i18n.global.t('spells.level_1.hunters_mark.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.divination'),
     damage: '+1d6',
     components: [i18n.global.t('spells.components.verbal')],
@@ -619,7 +619,7 @@ const level1 = [
   {
     id: 'identify',
     name: i18n.global.t('spells.level_1.identify.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.divination'),
     ritual: true,
     components: [
@@ -637,7 +637,7 @@ const level1 = [
   {
     id: 'illusory-script',
     name: i18n.global.t('spells.level_1.illusory_script.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.illusion'),
     ritual: true,
     components: [
@@ -653,7 +653,7 @@ const level1 = [
   {
     id: 'inflict-wounds',
     name: i18n.global.t('spells.level_1.inflict_wounds.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.necromancy'),
     damage: `3d10 ${i18n.global.t('damage_types.necrotic')}`,
     components: [
@@ -669,7 +669,7 @@ const level1 = [
   {
     id: 'jump',
     name: i18n.global.t('spells.level_1.jump.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.transmutation'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -685,7 +685,7 @@ const level1 = [
   {
     id: 'longstrider',
     name: i18n.global.t('spells.level_1.longstrider.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.transmutation'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -701,7 +701,7 @@ const level1 = [
   {
     id: 'mage-armor',
     name: i18n.global.t('spells.level_1.mage_armor.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.abjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -717,7 +717,7 @@ const level1 = [
   {
     id: 'magic-missile',
     name: i18n.global.t('spells.level_1.magic_missile.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.evocation'),
     damage: {
       description: `1d4 + 1 ${i18n.global.t('damage_types.force')} ${i18n.global.t(
@@ -737,7 +737,7 @@ const level1 = [
   {
     id: 'protection-from-evil-and-good',
     name: i18n.global.t('spells.level_1.protection_from_evil_and_good.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.abjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -758,7 +758,7 @@ const level1 = [
   {
     id: 'purify-food-and-drink',
     name: i18n.global.t('spells.level_1.purify_food_and_drink.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.transmutation'),
     ritual: true,
     components: [
@@ -774,7 +774,7 @@ const level1 = [
   {
     id: 'sanctuary',
     name: i18n.global.t('spells.level_1.sanctuary.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.abjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -790,7 +790,7 @@ const level1 = [
   {
     id: 'shield',
     name: i18n.global.t('spells.level_1.shield.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.abjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -809,7 +809,7 @@ const level1 = [
   {
     id: 'shield-of-faith',
     name: i18n.global.t('spells.level_1.shield_of_faith.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.abjuration'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -830,7 +830,7 @@ const level1 = [
   {
     id: 'silent-image',
     name: i18n.global.t('spells.level_1.silent_image.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.illusion'),
     components: [
       i18n.global.t('spells.components.verbal'),
@@ -851,7 +851,7 @@ const level1 = [
   {
     id: 'sleep',
     name: i18n.global.t('spells.level_1.sleep.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.enchantment'),
     damage: `${i18n.global.t('durations.up_to')} 5d8`,
     components: [
@@ -868,7 +868,7 @@ const level1 = [
   {
     id: 'speak-with-animals',
     name: i18n.global.t('spells.level_1.speak_with_animals.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.divination'),
     ritual: true,
     components: [
@@ -884,7 +884,7 @@ const level1 = [
   {
     id: 'thunderwave',
     name: i18n.global.t('spells.level_1.thunderwave.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.evocation'),
     damage: `2d8 ${i18n.global.t('damage_types.thunder')}`,
     components: [
@@ -904,7 +904,7 @@ const level1 = [
   {
     id: 'unseen-servant',
     name: i18n.global.t('spells.level_1.unseen_servant.name'),
-    level: 1,
+    level: 'level1',
     school: i18n.global.t('spells.schools.conjuration'),
     ritual: true,
     components: [
