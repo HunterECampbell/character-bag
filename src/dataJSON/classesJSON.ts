@@ -38,11 +38,7 @@ const classes = [
         )}`,
       },
       savingThrows: [STATS.constitution, STATS.strength],
-      armor: [
-        i18n.global.t('armors.types.light_armor'),
-        i18n.global.t('armors.types.medium_armor'),
-        i18n.global.t('armors.types.shields'),
-      ],
+      armor: ['light_armor', 'medium_armor', 'shields'],
       weapons: ['martial_weapons', 'simple_weapons'],
       equipment: [{ pack: 'explorers_pack' }, i18n.global.t('weapons.javelins', 4)],
       levels: {
@@ -365,7 +361,7 @@ const classes = [
     },
     bonuses: {
       equipment: {
-        choices: [
+        choicesGroup: [
           {
             choices: [[i18n.global.t('weapons.greataxe')], ['martial_weapons']],
             amount: 1,
@@ -411,7 +407,7 @@ const classes = [
         )}`,
       },
       savingThrows: [STATS.charisma, STATS.dexterity],
-      armor: [i18n.global.t('armors.types.light_armor')],
+      armor: ['light_armor'],
       weapons: [
         'simple_weapons',
         i18n.global.t('weapons.hand_crossbow'),
@@ -1097,7 +1093,7 @@ const classes = [
     },
     bonuses: {
       equipment: {
-        choices: [
+        choicesGroup: [
           {
             choices: [
               [i18n.global.t('weapons.longsword')],
@@ -1160,12 +1156,7 @@ const classes = [
         )}`,
       },
       savingThrows: [STATS.charisma, STATS.wisdom],
-      armor: [
-        i18n.global.t('armors.types.light_armor'),
-        i18n.global.t('armors.types.medium_armor'),
-        i18n.global.t('armors.types.heavy_armor'),
-        i18n.global.t('armors.types.shields'),
-      ],
+      armor: ['light_armor', 'medium_armor', 'heavy_armor', 'shields'],
       weapons: ['simple_weapons'],
       equipment: [
         i18n.global.t('armors.shield'),
@@ -1681,7 +1672,7 @@ const classes = [
         selected: [],
       },
       equipment: {
-        choices: [
+        choicesGroup: [
           {
             choices: [[i18n.global.t('weapons.mace'), i18n.global.t('weapons.warhammer')]],
             amount: 1,
@@ -1739,11 +1730,7 @@ const classes = [
         )}`,
       },
       savingThrows: [STATS.intelligence, STATS.wisdom],
-      armor: [
-        i18n.global.t('armors.types.nonmetal_light_armor'),
-        i18n.global.t('armors.types.nonmetal_medium_armor'),
-        i18n.global.t('armors.types.nonmetal_shields'),
-      ],
+      armor: ['nonmetal_light_armor', 'nonmetal_medium_armor', 'nonmetal_shields'],
       weapons: [
         i18n.global.t('weapons.club'),
         i18n.global.t('weapons.dagger'),
@@ -2304,7 +2291,7 @@ const classes = [
         selected: [],
       },
       equipment: {
-        choices: [
+        choicesGroup: [
           {
             choices: [[i18n.global.t('armors.wooden_shield')], ['simple_weapons']],
             amount: 1,
@@ -2343,12 +2330,7 @@ const classes = [
         )}`,
       },
       savingThrows: [STATS.constitution, STATS.strength],
-      armor: [
-        i18n.global.t('armors.types.light_armor'),
-        i18n.global.t('armors.types.medium_armor'),
-        i18n.global.t('armors.types.heavy_armor'),
-        i18n.global.t('armors.types.shields'),
-      ],
+      armor: ['light_armor', 'medium_armor', 'heavy_armor', 'shields'],
       weapons: ['simple_weapons', 'martial_weapons'],
       levels: {
         level1: {
@@ -2590,7 +2572,7 @@ const classes = [
         selected: [],
       },
       equipment: {
-        choices: [
+        choicesGroup: [
           {
             choices: [
               [
@@ -3036,7 +3018,7 @@ const classes = [
         selected: [],
       },
       equipment: {
-        choices: [
+        choicesGroup: [
           {
             choices: [[i18n.global.t('weapons.shortsword')], ['simple_weapons']],
             amount: 1,
@@ -3070,12 +3052,7 @@ const classes = [
         )}`,
       },
       savingThrows: [STATS.charisma, STATS.wisdom],
-      armor: [
-        i18n.global.t('armors.types.light_armor'),
-        i18n.global.t('armors.types.medium_armor'),
-        i18n.global.t('armors.types.heavy_armor'),
-        i18n.global.t('armors.types.shields'),
-      ],
+      armor: ['light_armor', 'medium_armor', 'heavy_armor', 'shields'],
       weapons: ['simple_weapons', 'martial_weapons'],
       equipment: [
         i18n.global.t('armors.chain_mail'),
@@ -3577,7 +3554,7 @@ const classes = [
         selected: [],
       },
       equipment: {
-        choices: [
+        choicesGroup: [
           {
             choices: [[i18n.global.t('armors.shield'), 'martial_weapons']],
             amount: 2,
@@ -3616,11 +3593,7 @@ const classes = [
         )}`,
       },
       savingThrows: [STATS.dexterity, STATS.strength],
-      armor: [
-        i18n.global.t('armors.types.light_armor'),
-        i18n.global.t('armors.types.medium_armor'),
-        i18n.global.t('armors.types.shields'),
-      ],
+      armor: ['light_armor', 'medium_armor', 'shields'],
       weapons: ['simple_weapons', 'martial_weapons'],
       equipment: [i18n.global.t('character_creation.classes.ranger.longbow_with_20_arrows')],
       spellcastingAbility: i18n.global.t('stats.charisma'),
@@ -4147,7 +4120,7 @@ const classes = [
         selected: [],
       },
       equipment: {
-        choices: [
+        choicesGroup: [
           {
             choices: [[i18n.global.t('armors.scale_mail'), i18n.global.t('armors.leather')]],
             amount: 1,
@@ -4196,7 +4169,7 @@ const classes = [
         )}`,
       },
       savingThrows: [STATS.dexterity, STATS.intelligence],
-      armor: [i18n.global.t('armors.types.light_armor')],
+      armor: ['light_armor'],
       weapons: [
         'simple_weapons',
         i18n.global.t('weapons.hand_crossbow'),
@@ -4514,7 +4487,7 @@ const classes = [
         selected: [],
       },
       equipment: {
-        choices: [
+        choicesGroup: [
           {
             choices: [[i18n.global.t('weapons.rapier'), i18n.global.t('weapons.shortsword')]],
             amount: 1,
@@ -5289,7 +5262,7 @@ const classes = [
         selected: [],
       },
       equipment: {
-        choices: [
+        choicesGroup: [
           {
             choices: [
               [i18n.global.t('character_creation.classes.sorcerer.light_crossbow')],
@@ -5347,7 +5320,7 @@ const classes = [
       },
       savingThrows: [STATS.charisma, STATS.wisdom],
       weapons: ['simple_weapons'],
-      armor: [i18n.global.t('armors.types.light_armor')],
+      armor: ['light_armor'],
       equipment: [i18n.global.t('weapons.daggers', 2), i18n.global.t('armors.leather')],
       spellcastingAbility: i18n.global.t('stats.charisma'),
       spellSaveDC: i18n.global.t('character_creation.classes.warlock.spell_save_dc'),
@@ -5853,7 +5826,7 @@ const classes = [
         selected: [],
       },
       equipment: {
-        choices: [
+        choicesGroup: [
           {
             choices: [
               [i18n.global.t('character_creation.classes.warlock.light_crossbow')],
@@ -6676,7 +6649,7 @@ const classes = [
         selected: [],
       },
       equipment: {
-        choices: [
+        choicesGroup: [
           {
             choices: [[i18n.global.t('weapons.dagger'), i18n.global.t('weapons.quarterstaff')]],
             amount: 1,

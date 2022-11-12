@@ -1,82 +1,117 @@
-export type AbbreviatedSpell = {
+export interface AbbreviatedSpell {
   id: string;
   name: string;
   damage?: boolean;
   healing?: boolean;
-};
+}
 
 export type AlertType = 'error' | 'success' | 'warning' | 'info';
 
-export type Armor = {
+export interface Armor {
   id: string;
   name: string;
-  armorType: string;
   armorClass: number;
   armorClassWithDex: boolean;
-  stealthDisadvantage: boolean;
-  weight: string;
+  armorType: string;
   cost: string;
   donTime: string;
   doffTime: string;
+  stealthDisadvantage: boolean;
+  weight: string;
   dexMax?: number;
+  itemType?: 'armor';
   requiredStrength?: number;
-  itemType?: string;
-};
+}
 
-export type Bonus = {
+export type ArmorTypeID =
+  | 'light_armor'
+  | 'medium_armor'
+  | 'heavy_armor'
+  | 'shields'
+  | 'nonmetal_light_armor'
+  | 'nonmetal_medium_armor'
+  | 'nonmetal_shields';
+
+export interface Bonus {
   choices: string[];
   amount: number;
   selected: string[];
-};
+}
 
-export type BonusDragonDamageType = {
+export interface BonusDragonDamageType {
   choices: DragonWithDamageType[];
   amount: number;
   selected: DragonWithDamageType[];
-};
+}
 
-export type BonusSpell = {
+export interface BonusSpell {
   choices: Spell[];
   amount: number;
   selected: Spell[];
-};
+}
 
-export type CharacterClass = {
-  id?: string;
-  name?: string;
-  icon?: string;
-  description?: string[];
+export interface CharacterClass {
+  id: string;
+  name: string;
+  icon: string;
+  description: string[];
   descriptionList?: string[];
   descriptionAfter?: string[];
-  classFeatures?: {
-    hitDice?: Description;
-    hitPointsAtFirstLevel?: Description;
-    hitPointsAtHigherLevels?: Description;
-    savingThrows?: string[];
-    languages?: string[];
-    armor?: string[];
-    weapons?: string[];
+  classFeatures: {
+    hitDice: Description;
+    hitPointsAtFirstLevel: Description;
+    hitPointsAtHigherLevels: Description;
+    savingThrows: SkillNames[];
+    armor?: ArmorTypeID[];
+    equipment?: EquipmentItem[];
+    languages?: LanguageID[];
     tools?: string[];
-    equipment?: (string | { pack: string })[];
+    spellAttackModifier?: string;
     spellcastingAbility?: string;
     spellSaveDC?: string;
-    spellAttackModifier?: string;
+    weapons?: string[];
     availableSpells?: {
-      cantrips?: string[];
-      level1Spells?: string[];
-      level2Spells?: string[];
-      level3Spells?: string[];
-      level4Spells?: string[];
-      level5Spells?: string[];
-      level6Spells?: string[];
-      level7Spells?: string[];
-      level8Spells?: string[];
-      level9Spells?: string[];
+      cantrips: string[];
+      level1Spells: string[];
+      level2Spells: string[];
+      level3Spells: string[];
+      level4Spells: string[];
+      level5Spells: string[];
+      level6Spells: string[];
+      level7Spells: string[];
+      level8Spells: string[];
+      level9Spells: string[];
     };
-    levels?: Record<
+    levels: Record<
       string,
       {
-        proficiencyBonus?: number;
+        proficiencyBonus: number;
+        features: {
+          name: string;
+          description: string[];
+          descriptionList?: string[];
+          descriptionAfter?: string[];
+          abilityScore?: number;
+          activationTime?: string;
+          advantages?: string[];
+          armorClass?: string | Description;
+          bonuses?: string[];
+          damage?: string | Description;
+          disadvantages?: string[];
+          duration?: string | Description;
+          immunities?: string[];
+          kiPointsNeeded?: number | Description;
+          penalties?: string[];
+          range?: string | Description;
+          resistances?: string[];
+          sorceryPointsNeeded?: number;
+          uses?: string | Description;
+        }[];
+        kiPoints?: number;
+        invocationsKnown?: number;
+        rages?: number;
+        rageDamage?: number;
+        sorceryPoints?: number;
         spellSlots?: {
           level1?: number;
           level2?: number;
@@ -88,46 +123,20 @@ export type CharacterClass = {
           level8?: number;
           level9?: number;
         };
-        rages?: number;
-        rageDamage?: number;
-        kiPoints?: number;
-        sorceryPoints?: number;
-        invocationsKnown?: number;
-        features?: {
-          name?: string;
-          abilityScore?: number;
-          activationTime?: string;
-          kiPointsNeeded?: number | Description;
-          sorceryPointsNeeded?: number;
-          damage: string | Description;
-          advantages?: string[];
-          disadvantages?: string[];
-          resistances?: string[];
-          immunities?: string[];
-          range?: string | Description;
-          uses?: string | Description;
-          duration?: string | Description;
-          armorClass?: string | Description;
-          penalties?: string[];
-          description?: string[];
-          descriptionList?: string[];
-          descriptionAfter?: string[];
-          bonuses?: string[];
-        }[];
       }
     >;
   };
-  bonuses?: {
+  bonuses: {
+    cantrips?: BonusSpell;
+    dragonAncestors?: BonusDragonDamageType;
+    enemyLanguages?: Bonus;
     equipment?: {
-      choices?: {
+      choicesGroup: {
         choices: EquipmentItem[];
         amount: number;
         selected: EquipmentItem[];
       }[];
     };
-    cantrips?: BonusSpell;
-    dragonAncestors?: BonusDragonDamageType;
-    enemyLanguages?: Bonus;
     expertises?: Bonus;
     favoredEnemies?: Bonus;
     favoredTerrains?: Bonus;
@@ -137,7 +146,57 @@ export type CharacterClass = {
     skills?: Bonus;
     tools?: Bonus;
   };
-};
+}
+
+export interface CharacterRace {
+  id: string;
+  name: string;
+  icon: string;
+  description: string;
+  racialTraits: {
+    stats: Skills;
+    size: string;
+    speed: string;
+    advantages?: string[];
+    disadvantages?: string[];
+    general?: { title: string; value: string; description?: boolean }[];
+    languages?: LanguageID[];
+    levels?: {
+      '1st'?: { spells: AbbreviatedSpell[] };
+      '2nd'?: { spells: AbbreviatedSpell[] };
+      '3rd'?: { spells: AbbreviatedSpell[] };
+      '4th'?: { spells: AbbreviatedSpell[] };
+      '5th'?: { spells: AbbreviatedSpell[] };
+      '6th'?: { spells: AbbreviatedSpell[] };
+      '7th'?: { spells: AbbreviatedSpell[] };
+      '8th'?: { spells: AbbreviatedSpell[] };
+      '9th'?: { spells: AbbreviatedSpell[] };
+    };
+    proficiencies?: string[];
+    spells?: string[];
+    resistances?: string[];
+  };
+  bonuses?: {
+    artisanTools?: Bonus;
+    gamingSets?: Bonus;
+    general?: {
+      label: string;
+      choices: {
+        title: string;
+        values: string[];
+      }[];
+      amount: number;
+      selected: {
+        title: string;
+        values: string[];
+      }[];
+    };
+    languages?: Bonus;
+    proficiencies?: Bonus;
+    skills?: Bonus;
+    stats?: Bonus;
+  };
+}
 
 export type Color =
   | 'jasper'
@@ -164,21 +223,45 @@ export type Color =
   | 'onyx'
   | 'obsidian';
 
-export type Description = { description: string };
+export interface Description {
+  description: string;
+}
 
-export type DragonWithDamageType = { dragon: string; damageType: string };
+export interface DragonWithDamageType {
+  dragon: string;
+  damageType: string;
+}
 
-export type EquipmentItem = string | Weapon | Armor | MusicalInstrumentID | { pack: string };
+export type EquipmentItem = string | Weapon | Armor | MusicalInstrumentID | Pack;
 
-export type Language = {
+export interface Language {
   id: string;
   name: string;
   script: string;
-  type: string;
   speakers: string[];
-};
+  type: string;
+}
 
-// TODO: Change to musical instrument object
+export type LanguageID =
+  | 'abyssal'
+  | 'celestial'
+  | 'common'
+  | 'deep_speech'
+  | 'draconic'
+  | 'druidic'
+  | 'dwarvish'
+  | 'elvish'
+  | 'giant'
+  | 'gnomish'
+  | 'goblin'
+  | 'halfling'
+  | 'infernal'
+  | 'orc'
+  | 'primordial'
+  | 'sylvan'
+  | 'thieves_cant'
+  | 'undercommon';
+
 export type MusicalInstrumentID =
   | 'bagpipes'
   | 'drum'
@@ -191,77 +274,37 @@ export type MusicalInstrumentID =
   | 'shawm'
   | 'viol';
 
-export type Pack = { pack: string };
+export interface Pack {
+  pack: string;
+}
 
-export type CharacterRace = {
-  id?: string;
-  name?: string;
-  icon?: string;
-  description?: string;
-  racialTraits?: {
-    stats?: Skills;
-    size?: string;
-    speed?: string;
-    languages?: string[];
-    proficiencies?: string[];
-    advantages?: string[];
-    disadvantages?: string[];
-    resistances?: string[];
-    spells?: string[];
-    levels?: {
-      '1st'?: { spells: AbbreviatedSpell[] };
-      '2nd'?: { spells: AbbreviatedSpell[] };
-      '3rd'?: { spells: AbbreviatedSpell[] };
-      '4th'?: { spells: AbbreviatedSpell[] };
-      '5th'?: { spells: AbbreviatedSpell[] };
-      '6th'?: { spells: AbbreviatedSpell[] };
-      '7th'?: { spells: AbbreviatedSpell[] };
-      '8th'?: { spells: AbbreviatedSpell[] };
-      '9th'?: { spells: AbbreviatedSpell[] };
-    };
-    general?: { title: string; value: string; description?: boolean }[];
-  };
-  bonuses?: {
-    artisanTools?: Bonus;
-    gamingSets?: Bonus;
-    languages?: Bonus;
-    proficiencies?: Bonus;
-    skills?: Bonus;
-    stats?: Bonus;
-    general?: {
-      label: string;
-      choices: {
-        title: string;
-        values: string[];
-      }[];
-      amount: number;
-      selected: {
-        title: string;
-        values: string[];
-      }[];
-    };
-  };
-};
-
-export type SimpleCharacterData = {
+export interface SimpleCharacterData {
   uuid: string;
   name: string;
   color: string;
   class: string;
   race: string;
   icon: string;
-};
+}
 
-export type Skills = {
+export interface Skills {
   charisma?: number;
   constitution?: number;
   dexterity?: number;
   intelligence?: number;
   strength?: number;
   wisdom?: number;
-};
+}
 
-export type Spell = {
+export type SkillNames =
+  | 'charisma'
+  | 'constitution'
+  | 'dexterity'
+  | 'intelligence'
+  | 'strength'
+  | 'wisdom';
+
+export interface Spell {
   id?: string;
   name?: string;
   school?: string;
@@ -288,7 +331,7 @@ export type Spell = {
   descriptionAfter?: string[];
   descriptionTableHeaders?: string[];
   descriptionTableValues?: string[];
-};
+}
 
 export type Spells = {
   cantrips: Spell[];
@@ -315,9 +358,12 @@ export type SpellLevels =
   | 'level8'
   | 'level9';
 
-export type SpellSlot = { used: number; total: number };
+export interface SpellSlot {
+  used: number;
+  total: number;
+}
 
-export type SpellSlots = {
+export interface SpellSlots {
   level1: SpellSlot;
   level2: SpellSlot;
   level3: SpellSlot;
@@ -327,13 +373,20 @@ export type SpellSlots = {
   level7: SpellSlot;
   level8: SpellSlot;
   level9: SpellSlot;
-};
+}
 
-export type Tab = { nameValue: string; tabIndex: number };
+export interface Tab {
+  nameValue: string;
+  tabIndex: number;
+}
 
-export type UserData = { username: string; email: string; token: string };
+export interface UserData {
+  username: string;
+  email: string;
+  token: string;
+}
 
-export type Weapon = {
+export interface Weapon {
   id: string;
   name: string;
   damage: string | number;
@@ -344,4 +397,4 @@ export type Weapon = {
   range?: string;
   properties?: string[];
   itemType?: string;
-};
+}
