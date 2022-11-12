@@ -9,7 +9,7 @@ import ColorPicker from '@/components/general/ColorPicker.vue';
   >
     <v-card
       id="settings-area"
-      class="pa-8 ma-6 h-80 w-80 elevation-4 overflow-auto d-flex"
+      class="pa-8 ma-6 h-80 w-80 elevation-4 rounded-lg overflow-auto d-flex"
       color="global-white"
     >
       <section id="color-picker-area">
