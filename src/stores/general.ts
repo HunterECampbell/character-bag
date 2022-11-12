@@ -7,7 +7,7 @@ export const useGeneralStore = defineStore('general', {
   state: () => {
     return {
       alertMessage: '',
-      alertType: undefined as AlertType,
+      alertType: '' as AlertType,
       colorArrays: {
         // RED
         jasper: ['#D9A3AC', '#A63737', '#730202', '#BF2011'],
@@ -61,26 +61,26 @@ export const useGeneralStore = defineStore('general', {
         onyx: ['#364959', '#171F26', '#070B0D'],
         obsidian: ['#3E1F6C', '#201736', '#100B16', '#020103'],
       },
-      currentColor: undefined as Color,
+      currentColor: '' as Color,
       isLoading: false,
       showAlert: false,
     };
   },
 
   getters: {
-    alertMessageGetter: (state) => state.alertMessage,
-    alertTypeGetter: (state) => state.alertType,
-    currentColorGetter: (state) => state.currentColor,
-    isLoadingGetter: (state) => state.isLoading,
-    showAlertGetter: (state) => state.showAlert,
+    alertMessageGetter: (state): string => state.alertMessage,
+    alertTypeGetter: (state): AlertType => state.alertType,
+    currentColorGetter: (state): Color => state.currentColor,
+    isLoadingGetter: (state): boolean => state.isLoading,
+    showAlertGetter: (state): boolean => state.showAlert,
   },
 
   actions: {
     setThemeColor(
-      args: { color?: string; forceUpdate?: boolean } = {
+      args: { color?: Color; forceUpdate?: boolean } = {
         forceUpdate: false,
       },
-    ) {
+    ): void {
       const pattern = trianglify({
         cellSize: 125,
         variance: 0.75,
@@ -105,28 +105,31 @@ export const useGeneralStore = defineStore('general', {
       }
       if (oldCanvasChild === null) document.body.appendChild(pattern.toCanvas());
 
-      if (args.color) sessionStorage.setItem('currentTheme', args.color);
-      document.documentElement.className = sessionStorage.getItem('currentTheme') || 'emerald';
-      this.currentColor = (sessionStorage.getItem('currentTheme') as Color) || 'emerald';
+      if (args.color) sessionStorage.setItem('currentTheme', args.color); // TS Color type is set here, but TS doesn't know the type below, so using "as Color"
+      document.documentElement.className = (sessionStorage.getItem('currentTheme') ||
+        'emerald') as Color;
+      this.currentColor = (sessionStorage.getItem('currentTheme') || 'emerald') as Color;
     },
-    setIsLoading(value: boolean) {
+    setIsLoading(value: boolean): void {
       this.isLoading = value;
     },
-    showAlertError(message: string) {
+    showAlertError(message: string): void {
       this.alertMessage = message;
       this.alertType = 'error';
       this.showAlert = true;
 
-      setTimeout(() => {
+      // Closing alert after 7 seconds
+      setTimeout((): void => {
         this.showAlert = false;
       }, 7000);
     },
-    showAlertSuccess(message: string) {
+    showAlertSuccess(message: string): void {
       this.alertMessage = message;
       this.alertType = 'success';
       this.showAlert = true;
 
-      setTimeout(() => {
+      // Closing alert after 7 seconds
+      setTimeout((): void => {
         this.showAlert = false;
       }, 7000);
     },

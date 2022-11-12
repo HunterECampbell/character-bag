@@ -1,37 +1,38 @@
 import { defineStore } from 'pinia';
 
-import type { Class, Race, Skills } from '@/global-types';
+import type { CharacterClass, CharacterRace, Skills } from '@/global-types';
 
+// ! TODO: Fix Description TS typing
 export const useCharacterCreationStore = defineStore('characterCreation', {
   state: () => {
     return {
-      selectedAbilities: {},
-      selectedClass: undefined as Class,
+      selectedAbilities: {} as Skills,
+      selectedClass: {} as CharacterClass,
       selectedDescription: {},
-      selectedRace: undefined as Race,
+      selectedRace: {} as CharacterRace,
       startingGold: 0,
     };
   },
 
   getters: {
-    selectedClassGetter: (state) => state.selectedClass,
-    selectedRaceGetter: (state) => state.selectedRace,
+    selectedClassGetter: (state): CharacterClass => state.selectedClass,
+    selectedRaceGetter: (state): CharacterRace => state.selectedRace,
   },
 
   actions: {
-    setSelectedAbilities(payload: Skills) {
+    setSelectedAbilities(payload: Skills): void {
       this.selectedAbilities = payload;
     },
-    setSelectedClass(payload: Class) {
+    setSelectedClass(payload: CharacterClass): void {
       this.selectedClass = payload;
     },
-    setSelectedDescription(payload: object) {
+    setSelectedDescription(payload: object): void {
       this.selectedDescription = payload;
     },
-    setSelectedRace(payload: Race) {
+    setSelectedRace(payload: CharacterRace): void {
       this.selectedRace = payload;
     },
-    setStartingGold(value: number) {
+    setStartingGold(value: number): void {
       this.startingGold = value;
     },
   },

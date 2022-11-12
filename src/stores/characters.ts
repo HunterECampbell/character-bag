@@ -28,15 +28,15 @@ export const useCharactersStore = defineStore('characters', {
   },
 
   getters: {
-    charactersGetter: (state) => state.characters,
-    draggingGetter: (state) => state.dragging,
+    charactersGetter: (state): SimpleCharacterData[] => state.characters,
+    draggingGetter: (state): boolean => state.dragging,
   },
 
   actions: {
-    setCharacters(payload: SimpleCharacterData[]) {
+    setCharacters(payload: SimpleCharacterData[]): void {
       this.characters = payload;
     },
-    setDragging(value: boolean) {
+    setDragging(value: boolean): void {
       this.dragging = value;
     },
   },
