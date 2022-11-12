@@ -1,6 +1,8 @@
 import i18n from '@/i18n';
 
-const level5 = [
+import type { Spell } from '@/global-types';
+
+const level5: Spell[] = [
   {
     id: 'antilife-shell',
     name: i18n.global.t('spells.level_5.antilife_shell.name'),

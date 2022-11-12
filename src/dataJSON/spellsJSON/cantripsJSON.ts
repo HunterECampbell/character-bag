@@ -1,6 +1,8 @@
 import i18n from '@/i18n';
 
-const cantrips = [
+import type { Spell } from '@/global-types';
+
+const cantrips: Spell[] = [
   {
     id: 'acid-splash',
     name: i18n.global.t('spells.cantrips.acid_splash.name'),

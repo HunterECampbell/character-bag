@@ -1,6 +1,8 @@
 import i18n from '@/i18n';
 
-const level6 = [
+import type { Spell } from '@/global-types';
+
+const level6: Spell[] = [
   {
     id: 'blade-barrier',
     name: i18n.global.t('spells.level_6.blade_barrier.name'),

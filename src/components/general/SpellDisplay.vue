@@ -18,7 +18,7 @@ export interface Props {
 const componentProps = withDefaults(defineProps<Props>(), {
   disabled: false,
   disableLearnForgetButton: false,
-  learnedSpellIDs: () => [],
+  learnedSpellIDs: (): string[] => [],
 });
 
 const emit = defineEmits(['spell-forgotten', 'spell-learned', 'spell-modal-open']);
@@ -31,11 +31,11 @@ const iconSize = '24px';
 const showSpellData = ref(false);
 const spellDisplaySize = '175px';
 
-const closeModal = () => {
+const closeModal = (): void => {
   showSpellData.value = false;
   emit('spell-modal-open', false);
 };
-const openModalWithSpellData = () => {
+const openModalWithSpellData = (): void => {
   showSpellData.value = true;
   emit('spell-modal-open', true);
 };
@@ -46,8 +46,11 @@ const openModalWithSpellData = () => {
     <v-btn
       class="spell-display ma-2 pa-0 rounded-lg d-flex justify-center align-center text-center"
       :class="{
-      'learned-border': componentProps.learnedSpellIDs && componentProps.learnedSpellIDs.includes(componentProps.spell.id as string) && route.name === 'SpellLibraryView',
-    }"
+        'learned-border':
+          componentProps.learnedSpellIDs &&
+          componentProps.learnedSpellIDs.includes(componentProps.spell.id) &&
+          route.name === 'SpellLibraryView',
+      }"
       :elevation="disabled ? 0 : 4"
       :disabled="disabled"
       :title="`${componentProps.spell.name} ${$t('general_labels.button')}`"
@@ -59,9 +62,9 @@ const openModalWithSpellData = () => {
       <div class="spell-icons-area d-flex justify-end">
         <v-tooltip
           v-if="
-          componentProps.learnedSpellIDs &&
-          componentProps.learnedSpellIDs.includes(componentProps.spell.id as string)
-        "
+            componentProps.learnedSpellIDs &&
+            componentProps.learnedSpellIDs.includes(componentProps.spell.id)
+          "
           location="bottom"
         >
           <template #activator="{ props }">
@@ -145,7 +148,7 @@ const openModalWithSpellData = () => {
 
         <div id="spell-data-footer-area" class="pt-6 d-flex justify-end">
           <v-btn
-            v-if="!componentProps.learnedSpellIDs?.includes(componentProps.spell.id as string)"
+            v-if="!componentProps.learnedSpellIDs?.includes(componentProps.spell.id)"
             id="learn-cantrip-button"
             :title="$t('spell_library.buttons.titles.learn_spell')"
             color="primary"

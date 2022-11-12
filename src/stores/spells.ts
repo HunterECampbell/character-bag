@@ -1,12 +1,12 @@
 import { defineStore } from 'pinia';
 
-import type { Spell, Spells, SpellLevels, SpellSlots } from '@/global-types';
+import type { Spell, Spells, SpellLevel, SpellSlots } from '@/global-types';
 
 export const useSpellsStore = defineStore('spells', {
   state: () => {
     return {
       learnedSpells: {
-        cantrips: [],
+        cantrip: [],
         level1: [],
         level2: [],
         level3: [],
@@ -64,13 +64,13 @@ export const useSpellsStore = defineStore('spells', {
   },
 
   actions: {
-    forgetSpell(args: { level: SpellLevels; payload: Spell }): void {
+    forgetSpell(args: { level: SpellLevel; payload: Spell }): void {
       this.learnedSpells[args.level].splice(
         this.learnedSpells[args.level].indexOf(args.payload),
         1,
       );
     },
-    learnSpell(args: { level: SpellLevels; payload: Spell }): void {
+    learnSpell(args: { level: SpellLevel; payload: Spell }): void {
       this.learnedSpells[args.level].push(args.payload);
     },
   },

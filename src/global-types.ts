@@ -313,22 +313,22 @@ export interface Spell {
   name: string;
   school: string;
   components: string[];
-  castingTime: Description;
-  range: Description;
+  castingTime: string | Description;
+  range: string | Description;
   level: SpellLevel;
-  duration: Description;
+  duration: string | Description;
   description: Description;
-  descriptionList?: DescriptionList;
+  descriptionList?: string[] | DescriptionList;
   descriptionAfter?: Description;
   descriptionTableHeaders?: Description;
   descriptionTableValues?: Description;
-  damage?: Description;
-  healing?: Description;
-  ritual?: string;
+  damage?: string | Description;
+  healing?: string | Description;
+  ritual?: boolean;
 }
 
 export interface Spells {
-  cantrips: Spell[];
+  cantrip: Spell[];
   level1: Spell[];
   level2: Spell[];
   level3: Spell[];

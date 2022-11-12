@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { computed, onMounted, ref } from 'vue';
 import { useSpellsStore } from '@/stores/spells';
+
 import cantripsJSON from '@/dataJSON/spellsJSON/cantripsJSON';
 import level1JSON from '@/dataJSON/spellsJSON/level1JSON';
 import level2JSON from '@/dataJSON/spellsJSON/level2JSON';
@@ -14,10 +15,10 @@ import level9JSON from '@/dataJSON/spellsJSON/level9JSON';
 
 import SpellDisplay from '@/components/general/SpellDisplay.vue';
 
-import type { Spell } from '@/global-types';
+import type { Spell, Spells, SpellLevel } from '@/global-types';
 
 export interface Props {
-  spellLevel: string;
+  spellLevel: SpellLevel;
 }
 const componentProps = withDefaults(defineProps<Props>(), {});
 
@@ -25,22 +26,21 @@ const spellsStore = useSpellsStore();
 
 const spells = ref<Spell[]>([]);
 
-type LearnedSpellsKey = keyof typeof spellsStore.learnedSpells;
-
-onMounted(() => {
-  spells.value = getSpellsJSON().map((spell) => spell);
+onMounted((): void => {
+  spells.value = getSpellsJSON().map((spell: Spell): Spell => spell);
 });
 
-const learnedSpellIDs = computed(() => {
-  const spellIDs = spellsStore.learnedSpells[componentProps.spellLevel as LearnedSpellsKey].map(
-    (spell: Spell) => spell.id,
+const learnedSpellIDs = computed((): string[] => {
+  const spellIDs = spellsStore.learnedSpells[componentProps.spellLevel].map(
+    (spell: Spell): string => spell.id,
   );
-  return spellIDs as string[];
+  return spellIDs;
 });
+console.log('here', cantripsJSON);
 
-const getSpellsJSON = () => {
-  const spellJSONs = {
-    cantrips: cantripsJSON,
+const getSpellsJSON = (): Spell[] => {
+  const spellsJSON: Spells = {
+    cantrip: cantripsJSON,
     level1: level1JSON,
     level2: level2JSON,
     level3: level3JSON,
@@ -51,8 +51,7 @@ const getSpellsJSON = () => {
     level8: level8JSON,
     level9: level9JSON,
   };
-  type SpellsJSONsKey = keyof typeof spellJSONs;
-  return spellJSONs[componentProps.spellLevel as SpellsJSONsKey] as unknown as Spell[];
+  return spellsJSON[componentProps.spellLevel];
 };
 </script>
 

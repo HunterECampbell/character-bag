@@ -5,7 +5,7 @@ import { useI18n } from 'vue-i18n';
 import HeaderTabs from '@/components/general/HeaderTabs.vue';
 import SpellLevelLibrary from '@/components/spellLibrary/SpellLevelLibrary.vue';
 
-import type { Tab } from '@/global-types';
+import type { SpellLevel, Tab } from '@/global-types';
 
 const { t } = useI18n();
 
@@ -13,8 +13,8 @@ type TabIndex = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
 
 const currentTabIndex = ref(0);
 const screenSize = ref(0);
-const spellLevels = [
-  'cantrips',
+const spellLevels: SpellLevel[] = [
+  'cantrip',
   'level1',
   'level2',
   'level3',
@@ -25,24 +25,24 @@ const spellLevels = [
   'level8',
   'level9',
 ];
-const tabs = [
-  { tabName: t('spell_library.buttons.cantrips'), tabIndex: 0 } as Tab,
-  { tabName: t('spell_library.buttons.level_1'), tabIndex: 1 } as Tab,
-  { tabName: t('spell_library.buttons.level_2'), tabIndex: 2 } as Tab,
-  { tabName: t('spell_library.buttons.level_3'), tabIndex: 3 } as Tab,
-  { tabName: t('spell_library.buttons.level_4'), tabIndex: 4 } as Tab,
-  { tabName: t('spell_library.buttons.level_5'), tabIndex: 5 } as Tab,
-  { tabName: t('spell_library.buttons.level_6'), tabIndex: 6 } as Tab,
-  { tabName: t('spell_library.buttons.level_7'), tabIndex: 7 } as Tab,
-  { tabName: t('spell_library.buttons.level_8'), tabIndex: 8 } as Tab,
-  { tabName: t('spell_library.buttons.level_9'), tabIndex: 9 } as Tab,
+const tabs: Tab[] = [
+  { tabName: t('spell_library.buttons.cantrips'), tabIndex: 0 },
+  { tabName: t('spell_library.buttons.level_1'), tabIndex: 1 },
+  { tabName: t('spell_library.buttons.level_2'), tabIndex: 2 },
+  { tabName: t('spell_library.buttons.level_3'), tabIndex: 3 },
+  { tabName: t('spell_library.buttons.level_4'), tabIndex: 4 },
+  { tabName: t('spell_library.buttons.level_5'), tabIndex: 5 },
+  { tabName: t('spell_library.buttons.level_6'), tabIndex: 6 },
+  { tabName: t('spell_library.buttons.level_7'), tabIndex: 7 },
+  { tabName: t('spell_library.buttons.level_8'), tabIndex: 8 },
+  { tabName: t('spell_library.buttons.level_9'), tabIndex: 9 },
 ];
 
-onMounted(() => {
+onMounted((): void => {
   screenSize.value = window.innerWidth;
 });
 
-const updateTabIndexes = (newIndex: TabIndex) => {
+const updateTabIndexes = (newIndex: TabIndex): void => {
   currentTabIndex.value = newIndex;
 };
 </script>

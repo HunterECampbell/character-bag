@@ -1,6 +1,8 @@
 import i18n from '@/i18n';
 
-const level9 = [
+import type { Spell } from '@/global-types';
+
+const level9: Spell[] = [
   {
     id: 'astral-projection',
     name: i18n.global.t('spells.level_9.astral_projection.name'),
