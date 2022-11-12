@@ -36,7 +36,6 @@ const learnedSpellIDs = computed((): string[] => {
   );
   return spellIDs;
 });
-console.log('here', cantripsJSON);
 
 const getSpellsJSON = (): Spell[] => {
   const spellsJSON: Spells = {
