@@ -21,7 +21,16 @@ import PackDisplay from '@/components/general/PackDisplay.vue';
 import SpellDisplay from '@/components/general/SpellDisplay.vue';
 import WeaponDisplay from '@/components/general/WeaponDisplay.vue';
 
-import type { Armor, Class, DragonWithDamageType, Pack, Spell, Weapon } from '@/global-types';
+import type {
+  Armor,
+  Class,
+  DragonWithDamageType,
+  EquipmentItem,
+  MusicalInstrumentID,
+  Pack,
+  Spell,
+  Weapon,
+} from '@/global-types';
 
 export interface Props {
   classData: Class;
@@ -33,6 +42,13 @@ const { t } = useI18n();
 const emit = defineEmits(['all-bonuses-selected', 'spell-modal-open']);
 
 const characterCreationStore = useCharacterCreationStore();
+
+type ItemListKey =
+  | 'musical_instruments'
+  | 'simple_melee_weapons'
+  | 'all_armors'
+  | 'martial_weapons'
+  | 'simple_weapons';
 
 const allowedEnemyLanguages = ref<string[]>([]);
 const availableLands = {
@@ -326,7 +342,7 @@ const filterEnemyLanguages = () => {
     }
   }
 };
-const getAvailableItems = (itemList: string[], choiceGroups: string[]) => {
+const getAvailableItems = (itemList: ItemListKey[], choiceGroups: string[][]) => {
   const itemLists = {
     all_armors: armorsJSON
       .filter((armor) => !([] as string[]).concat(...choiceGroups).includes(armor.name))
@@ -348,7 +364,7 @@ const getAvailableItems = (itemList: string[], choiceGroups: string[]) => {
       }),
     musical_instruments: musicalInstrumentsJSON
       .filter((instrument) => !([] as string[]).concat(...choiceGroups).includes(instrument.name))
-      .map((instrument) => instrument.name),
+      .map((instrument) => instrument.name) as MusicalInstrumentID[],
     simple_melee_weapons: weaponsJSON
       .filter((weapon) => weapon.weaponType === t('weapons.types.simple_melee'))
       .filter((weapon) => !([] as string[]).concat(...choiceGroups).includes(weapon.name))
@@ -388,21 +404,19 @@ const getAvailableItems = (itemList: string[], choiceGroups: string[]) => {
 
   // Filter the item choices so there are no duplicates from other choices arrays
   const fullItemList: string[] | Armor[] | Weapon[] | Pack[] = [];
-  type ItemListKey = keyof typeof itemLists;
+  // type ItemListKey = keyof typeof itemLists;
   if (itemList.length) {
     itemList.forEach((itemValue) => {
-      if (itemLists[itemValue as ItemListKey]) {
+      if (itemLists[itemValue]) {
         choiceGroups.forEach((group) => {
           if (!isEqual(itemValue, group)) {
-            (group as unknown as string[]).forEach((item) => {
-              if (itemLists?.[itemValue as ItemListKey]?.includes(item as string & Armor & Weapon))
-                itemLists[itemValue as ItemListKey].splice(group.indexOf(item), 1);
+            group.forEach((item) => {
+              if (itemLists?.[itemValue]?.includes(item))
+                itemLists[itemValue].splice(group.indexOf(item), 1);
             });
           }
         });
-        fullItemList.push(
-          itemLists[itemValue as ItemListKey] as unknown as string & Armor & Weapon & Pack,
-        );
+        fullItemList.push(itemLists[itemValue] as unknown as string & Armor & Weapon & Pack);
       } else fullItemList.push(itemValue as string & Armor & Weapon & Pack);
     });
   } else {

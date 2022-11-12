@@ -121,9 +121,9 @@ export type Class =
       bonuses?: {
         equipment?: {
           choices?: {
-            choices: string[];
+            choices: EquipmentItem[];
             amount: number;
-            selected: (string | Weapon | Armor | { pack: string })[];
+            selected: EquipmentItem[];
           }[];
         };
         cantrips?: BonusSpell;
@@ -171,6 +171,8 @@ export type Description = { description: string };
 
 export type DragonWithDamageType = { dragon: string; damageType: string };
 
+export type EquipmentItem = string | Weapon | Armor | MusicalInstrumentID | { pack: string };
+
 export type Language = {
   id: string;
   name: string;
@@ -178,6 +180,19 @@ export type Language = {
   type: string;
   speakers: string[];
 };
+
+// TODO: Change to musical instrument object
+export type MusicalInstrumentID =
+  | 'bagpipes'
+  | 'drum'
+  | 'dulcimer'
+  | 'flute'
+  | 'lute'
+  | 'lyre'
+  | 'horn'
+  | 'pan_flute'
+  | 'shawm'
+  | 'viol';
 
 export type Pack = { pack: string };
 

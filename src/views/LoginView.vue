@@ -3,7 +3,6 @@ import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import { useOneTap, type CredentialResponse } from 'vue3-google-signin';
 import { useGeneralStore } from '@/stores/general';
-import { useUserStore } from '@/stores/user';
 
 import BagLoginIcon from '@/assets/svg-components/bag-login-icon.vue';
 
@@ -12,20 +11,19 @@ const { t } = useI18n();
 const router = useRouter();
 
 const generalStore = useGeneralStore();
-const userStore = useUserStore();
 
 useOneTap({
-  onSuccess: (response: CredentialResponse) => loginSucceeded(response),
-  onError: () => loginFailed(),
+  onSuccess: (response: CredentialResponse): void => loginSucceeded(response),
+  onError: (): void => loginFailed(),
 });
 
-const loginFailed = () => {
+const loginFailed = (): void => {
   console.error('Google Login Failed');
   generalStore.showAlertError(t('login.login_error'));
 };
-const loginSucceeded = (response: CredentialResponse) => {
+const loginSucceeded = (response: CredentialResponse): void => {
   const token = response.credential;
-  sessionStorage.setItem('jwt', token as string);
+  if (token) sessionStorage.setItem('jwt', token);
 
   if (sessionStorage.getItem('jwt')) {
     // TODO: Send jwt to Backend to process user data
