@@ -71,7 +71,7 @@ onBeforeMount(() => {
                 )
                 .map((weapon) => {
                   weapon.bonusType = CONSTS.WEAPON;
-                  return weapon;
+                  return weapon.name;
                 }),
               armorTypesJSON.map((armor) => armor.name),
               artisanToolsJSON.map((tool) => tool.name),
@@ -100,7 +100,7 @@ onBeforeMount(() => {
                 )
                 .map((weapon) => {
                   weapon.bonusType = CONSTS.WEAPON;
-                  return weapon;
+                  return weapon.name;
                 }),
               armorTypesJSON.map((armor) => armor.name),
               artisanToolsJSON.map((tool) => tool.name),
@@ -129,7 +129,7 @@ onBeforeMount(() => {
                 )
                 .map((weapon) => {
                   weapon.bonusType = CONSTS.WEAPON;
-                  return weapon;
+                  return weapon.name;
                 }),
               artisanToolsJSON.map((tool) => tool.name),
             )
@@ -137,26 +137,28 @@ onBeforeMount(() => {
               (proficiency) =>
                 !componentProps.racialData?.racialTraits?.proficiencies?.includes(proficiency),
             )
-        : armorTypesJSON.concat(
-            weaponsJSONAdditionalData
-              .filter(
-                (weapon) =>
-                  weapon.id !== 'shortsword_right' &&
-                  weapon.id !== 'shortsword_left' &&
-                  weapon.id !== '2_daggers' &&
-                  weapon.id !== '10_darts' &&
-                  weapon.id !== '2_handaxes' &&
-                  weapon.id !== 'light_crossbow_20_bolts' &&
-                  weapon.id !== '4_javelins' &&
-                  weapon.id !== '5_javelins' &&
-                  weapon.id !== 'shortbow_20_arrows' &&
-                  weapon.id !== 'longbow_20_arrows',
-              )
-              .map((weapon) => {
-                weapon.bonusType = CONSTS.WEAPON;
-                return weapon;
-              }),
-          );
+        : armorTypesJSON
+            .map((armor) => armor.name)
+            .concat(
+              weaponsJSONAdditionalData
+                .filter(
+                  (weapon) =>
+                    weapon.id !== 'shortsword_right' &&
+                    weapon.id !== 'shortsword_left' &&
+                    weapon.id !== '2_daggers' &&
+                    weapon.id !== '10_darts' &&
+                    weapon.id !== '2_handaxes' &&
+                    weapon.id !== 'light_crossbow_20_bolts' &&
+                    weapon.id !== '4_javelins' &&
+                    weapon.id !== '5_javelins' &&
+                    weapon.id !== 'shortbow_20_arrows' &&
+                    weapon.id !== 'longbow_20_arrows',
+                )
+                .map((weapon) => {
+                  weapon.bonusType = CONSTS.WEAPON;
+                  return weapon.name;
+                }),
+            );
     }
   }
 

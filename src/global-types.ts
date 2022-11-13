@@ -247,7 +247,7 @@ export interface DragonWithDamageType {
   damageType: string;
 }
 
-export type EquipmentItem = string | Weapon | Armor | MusicalInstrumentID | Pack;
+export type EquipmentItem = string | Weapon | Armor | MusicalInstrumentID | PackID;
 
 export interface FavoredEnemy extends IDAndName {
   languageIDs: LanguageID[];
@@ -303,6 +303,10 @@ export type MusicalInstrumentID =
 
 export interface Pack extends IDAndName {
   items: string[];
+}
+
+export interface PackID {
+  pack: string;
 }
 
 export interface SimpleCharacterData {
