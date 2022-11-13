@@ -1,15 +1,11 @@
-export interface AbbreviatedSpell {
-  id: string;
-  name: string;
+export interface AbbreviatedSpell extends IDAndName {
   damage?: boolean;
   healing?: boolean;
 }
 
 export type AlertType = 'error' | 'success' | 'warning' | 'info';
 
-export interface Armor {
-  id: string;
-  name: string;
+export interface Armor extends IDAndName {
   armorClass: number;
   armorClassWithDex: boolean;
   armorType: string;
@@ -50,9 +46,7 @@ export interface BonusSpell {
   selected: Spell[];
 }
 
-export interface CharacterClass {
-  id: string;
-  name: string;
+export interface CharacterClass extends IDAndName {
   icon: string;
   description: Description;
   descriptionList?: DescriptionList;
@@ -167,9 +161,7 @@ export interface CharacterClass {
   };
 }
 
-export interface CharacterRace {
-  id: string;
-  name: string;
+export interface CharacterRace extends IDAndName {
   icon: string;
   description: Description;
   racialTraits: {
@@ -271,9 +263,7 @@ export interface IDAndName {
   name: string;
 }
 
-export interface Language {
-  id: string;
-  name: string;
+export interface Language extends IDAndName {
   script: string;
   speakers: string[];
   type: string;
@@ -324,18 +314,7 @@ export interface SimpleCharacterData {
   icon: string;
 }
 
-export interface Size {
-  id:
-    | 'fine'
-    | 'diminutive'
-    | 'tiny'
-    | 'small'
-    | 'medium'
-    | 'large'
-    | 'huge'
-    | 'gargantuan'
-    | 'colossal';
-  name: string;
+export interface Size extends IDAndName {
   maxHeight: string;
   maxWeight: string;
   space: string;
@@ -358,9 +337,7 @@ export type SkillName =
   | 'strength'
   | 'wisdom';
 
-export interface Spell {
-  id: string;
-  name: string;
+export interface Spell extends IDAndName {
   school: string;
   components: string[];
   castingTime: string | Description;
@@ -434,9 +411,7 @@ export interface Value {
   value: string;
 }
 
-export interface Weapon {
-  id: string;
-  name: string;
+export interface Weapon extends IDAndName {
   damage: string | number;
   damageType: string;
   weaponType: string;
