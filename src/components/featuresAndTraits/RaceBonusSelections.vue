@@ -17,29 +17,30 @@ import LanguageDisplay from '@/components/general/LanguageDisplay.vue';
 import SkillUpdater from '@/components/general/SkillUpdater.vue';
 import WeaponDisplay from '@/components/general/WeaponDisplay.vue';
 
-import type { CharacterRace } from '@/global-types';
+import type { CharacterRace, CharacterRaceBonuses, Weapon } from '@/global-types';
 
 export interface Props {
   racialData: CharacterRace;
 }
 const componentProps = withDefaults(defineProps<Props>(), {});
 
+interface WeaponWithBonusType extends Weapon {
+  bonusType: 'weapon';
+}
+
 const characterCreationStore = useCharacterCreationStore();
 
 const emit = defineEmits(['all-bonuses-selected']);
 
-const CONSTS = {
-  WEAPON: 'weapon',
-};
-const weaponsJSONAdditionalData = weaponsJSON.map((weap) => {
+const weaponsJSONAdditionalData = weaponsJSON.map((weap): WeaponWithBonusType => {
   return { ...weap, bonusType: 'weapon' };
 });
 
-const bonuses = computed(() => {
+const bonuses = computed((): CharacterRaceBonuses => {
   return componentProps.racialData?.bonuses || {};
 });
 
-onBeforeMount(() => {
+onBeforeMount((): void => {
   if (bonuses.value?.artisanTools?.choices[0] === 'all')
     bonuses.value.artisanTools.choices = artisanToolsJSON.map((tool) => tool.name);
 
@@ -69,10 +70,7 @@ onBeforeMount(() => {
                     weapon.id !== 'shortbow_20_arrows' &&
                     weapon.id !== 'longbow_20_arrows',
                 )
-                .map((weapon) => {
-                  weapon.bonusType = CONSTS.WEAPON;
-                  return weapon.name;
-                }),
+                .map((weapon) => weapon.name),
               armorTypesJSON.map((armor) => armor.name),
               artisanToolsJSON.map((tool) => tool.name),
               gamingSetsJSON.map((set) => set.name),
@@ -98,10 +96,7 @@ onBeforeMount(() => {
                     weapon.id !== 'shortbow_20_arrows' &&
                     weapon.id !== 'longbow_20_arrows',
                 )
-                .map((weapon) => {
-                  weapon.bonusType = CONSTS.WEAPON;
-                  return weapon.name;
-                }),
+                .map((weapon) => weapon.name),
               armorTypesJSON.map((armor) => armor.name),
               artisanToolsJSON.map((tool) => tool.name),
               gamingSetsJSON.map((set) => set.name),
@@ -127,10 +122,7 @@ onBeforeMount(() => {
                     weapon.id !== 'shortbow_20_arrows' &&
                     weapon.id !== 'longbow_20_arrows',
                 )
-                .map((weapon) => {
-                  weapon.bonusType = CONSTS.WEAPON;
-                  return weapon.name;
-                }),
+                .map((weapon) => weapon.name),
               artisanToolsJSON.map((tool) => tool.name),
             )
             .filter(
@@ -154,10 +146,7 @@ onBeforeMount(() => {
                     weapon.id !== 'shortbow_20_arrows' &&
                     weapon.id !== 'longbow_20_arrows',
                 )
-                .map((weapon) => {
-                  weapon.bonusType = CONSTS.WEAPON;
-                  return weapon.name;
-                }),
+                .map((weapon) => weapon.name),
             );
     }
   }
@@ -171,7 +160,7 @@ onBeforeMount(() => {
   checkIsValid();
 });
 
-const checkIsValid = () => {
+const checkIsValid = (): void => {
   let skillsAreValid = false;
   let statsAreValid = false;
   let proficienciesAreValid = false;
@@ -241,7 +230,7 @@ const currentStatValue = (stat: string): number => {
 
   return val;
 };
-const decreaseSkillValue = (skill: string) => {
+const decreaseSkillValue = (skill: string): void => {
   if (
     bonuses.value?.skills?.selected &&
     bonuses.value.skills.selected.indexOf(skill.toLowerCase()) >= 0
@@ -255,7 +244,7 @@ const decreaseSkillValue = (skill: string) => {
   }
   checkIsValid();
 };
-const decreaseStatValue = (stat: string) => {
+const decreaseStatValue = (stat: string): void => {
   if (
     bonuses.value?.stats?.selected &&
     bonuses.value.stats.selected.indexOf(stat.toLowerCase()) >= 0
@@ -269,7 +258,7 @@ const decreaseStatValue = (stat: string) => {
   }
   checkIsValid();
 };
-const increaseSkillValue = (skill: string) => {
+const increaseSkillValue = (skill: string): void => {
   if (bonuses.value?.skills?.amount && bonuses.value?.skills?.selected) {
     bonuses.value.skills.selected.push(skill.toLowerCase());
     // Decreasing because a skill was selected
@@ -277,7 +266,7 @@ const increaseSkillValue = (skill: string) => {
   }
   checkIsValid();
 };
-const increaseStatValue = (stat: string) => {
+const increaseStatValue = (stat: string): void => {
   if (bonuses.value?.stats?.amount && bonuses.value?.stats?.selected) {
     bonuses.value.stats.selected.push(stat.toLowerCase());
     // Decreasing because a stat was selected
@@ -285,7 +274,7 @@ const increaseStatValue = (stat: string) => {
   }
   checkIsValid();
 };
-const updateArtisanToolsSelections = (artisanTool: string) => {
+const updateArtisanToolsSelections = (artisanTool: string): void => {
   if (bonuses.value?.artisanTools?.selected && bonuses.value?.artisanTools?.amount >= 0) {
     if (bonuses.value.artisanTools.selected.includes(artisanTool)) {
       bonuses.value.artisanTools.selected.splice(
@@ -300,7 +289,7 @@ const updateArtisanToolsSelections = (artisanTool: string) => {
   }
   checkIsValid();
 };
-const updateGamingSetsSelections = (gamingSet: string) => {
+const updateGamingSetsSelections = (gamingSet: string): void => {
   if (bonuses.value?.gamingSets?.selected && bonuses.value?.gamingSets?.amount >= 0) {
     if (bonuses.value.gamingSets?.selected.includes(gamingSet)) {
       bonuses.value.gamingSets.selected.splice(
@@ -315,7 +304,7 @@ const updateGamingSetsSelections = (gamingSet: string) => {
   }
   checkIsValid();
 };
-const updateGeneralSelections = (item: { title: string; values: string[] }) => {
+const updateGeneralSelections = (item: { title: string; values: string[] }): void => {
   if (bonuses.value?.general?.selected && bonuses.value?.general?.amount >= 0) {
     if (bonuses.value.general.selected.includes(item)) {
       bonuses.value.general.selected.splice(bonuses.value?.general.selected.indexOf(item), 1);
@@ -327,7 +316,7 @@ const updateGeneralSelections = (item: { title: string; values: string[] }) => {
   }
   checkIsValid();
 };
-const updateLanguageSelections = (language: string) => {
+const updateLanguageSelections = (language: string): void => {
   if (bonuses.value?.languages?.selected && bonuses.value?.languages?.amount >= 0) {
     if (bonuses.value.languages.selected.includes(language)) {
       bonuses.value.languages.selected.splice(
@@ -342,7 +331,7 @@ const updateLanguageSelections = (language: string) => {
   }
   checkIsValid();
 };
-const updateProficiencySelections = (proficiency: string) => {
+const updateProficiencySelections = (proficiency: string): void => {
   if (bonuses.value?.proficiencies?.selected && bonuses.value?.proficiencies?.amount >= 0) {
     if (bonuses.value.proficiencies.selected.includes(proficiency)) {
       bonuses.value.proficiencies.selected.splice(

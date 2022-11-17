@@ -9,7 +9,7 @@ import ClassBonusSelections from '@/components/featuresAndTraits/ClassBonusSelec
 import ClassFeatures from '@/components/featuresAndTraits/ClassFeatures.vue';
 import ClassLevelFeatures from '@/components/featuresAndTraits/ClassLevelFeatures.vue';
 
-import type { Class } from '@/global-types';
+import type { CharacterClass } from '@/global-types';
 
 import * as icons from '@/assets/svg-components';
 
@@ -23,13 +23,13 @@ const emit = defineEmits(['update-class']);
 const characterCreation = useCharacterCreationStore();
 
 const bonusesAreValid = ref(false);
-const displayedClassData = ref<Class>({});
+const displayedClassData = ref<CharacterClass>();
 const classes = ref<AbbreviatedClass[]>([]);
 const classCardSize = '250px';
 const showClassData = ref(false);
 const spellModalIsOpen = ref(false);
 
-onMounted(() => {
+onMounted((): void => {
   classes.value = classesJSON.map((characterClass) => {
     return {
       id: characterClass.id,
@@ -39,23 +39,23 @@ onMounted(() => {
   });
 });
 
-const closeModal = () => {
+const closeModal = (): void => {
   if (!spellModalIsOpen.value) showClassData.value = false;
 };
-const deselectClass = () => {
+const deselectClass = (): void => {
   characterCreation.setSelectedClass(undefined);
   emit('update-class', false);
 };
-const openModalWithClassData = (index: number) => {
-  displayedClassData.value = classesJSON[index] as unknown as Class;
+const openModalWithClassData = (index: number): void => {
+  displayedClassData.value = classesJSON[index];
   showClassData.value = true;
 };
-const selectClass = () => {
-  characterCreation.setSelectedClass(displayedClassData.value as Class);
+const selectClass = (): void => {
+  characterCreation.setSelectedClass(displayedClassData.value);
   closeModal();
   emit('update-class', true);
 };
-const setBonusesAreValid = (value: boolean) => {
+const setBonusesAreValid = (value: boolean): void => {
   bonusesAreValid.value = value;
 };
 </script>
@@ -154,7 +154,7 @@ const setBonusesAreValid = (value: boolean) => {
         </div>
 
         <div id="class-data-body-area" class="overflow-auto">
-          <ClassFeatures :classData="displayedClassData" />
+          <ClassFeatures v-if="displayedClassData !== undefined" :classData="displayedClassData" />
 
           <v-divider v-if="displayedClassData?.bonuses" class="ma-4 rounded-lg" thickness="4px" />
 
@@ -167,7 +167,10 @@ const setBonusesAreValid = (value: boolean) => {
 
           <v-divider class="ma-4 rounded-lg" thickness="4px" />
 
-          <ClassLevelFeatures :classData="displayedClassData" />
+          <ClassLevelFeatures
+            v-if="displayedClassData !== undefined"
+            :classData="displayedClassData"
+          />
         </div>
 
         <div id="class-data-footer-area" class="pt-6 d-flex justify-end">

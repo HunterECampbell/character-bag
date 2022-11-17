@@ -13,8 +13,12 @@ const generalStore = useGeneralStore();
 onMounted(async () => {
   generalStore.setIsLoading(true);
 
-  window.addEventListener('resize', updateBackground);
-  generalStore.setThemeColor();
+  try {
+    window.addEventListener('resize', updateBackground);
+    generalStore.setThemeColor();
+  } catch {
+    generalStore.setIsLoading(false);
+  }
 
   // TODO: Call backend to see if user is already authenticated
 

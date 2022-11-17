@@ -14,10 +14,10 @@ import LanguageDisplay from '@/components/general/LanguageDisplay.vue';
 import PackDisplay from '@/components/general/PackDisplay.vue';
 import WeaponDisplay from '@/components/general/WeaponDisplay.vue';
 
-import type { Armor, Class, Weapon } from '@/global-types';
+import type { Armor, CharacterClass, LanguageID, PackID, SkillName, Weapon } from '@/global-types';
 
 export interface Props {
-  classData: Class;
+  classData: CharacterClass;
 }
 const componentProps = withDefaults(defineProps<Props>(), {});
 
@@ -33,18 +33,17 @@ const equipmentArmors = computed((): Armor[] => {
 
   componentProps.classData?.classFeatures?.equipment?.forEach((item) => {
     armorsJSON.forEach((armor) => {
-      if (armor.name === item) equipmentArmorsArray.push(armor as Armor);
+      if (armor.name === item) equipmentArmorsArray.push(armor);
     });
   });
 
   return equipmentArmorsArray;
 });
-const equipmentPacks = computed((): { pack: string }[] => {
-  const equipmentPacksArray: { pack: string }[] = [];
+const equipmentPacks = computed((): PackID[] => {
+  const equipmentPacksArray: PackID[] = [];
 
   componentProps.classData?.classFeatures?.equipment?.forEach((item) => {
-    if (typeof item === 'object' && Object.keys(item).includes('pack'))
-      equipmentPacksArray.push(item);
+    if (typeof item === 'object' && 'pack' in item) equipmentPacksArray.push(item);
   });
 
   return equipmentPacksArray;
@@ -73,16 +72,16 @@ const equipmentWeapons = computed((): Weapon[] => {
 
   componentProps.classData?.classFeatures?.equipment?.forEach((item) => {
     weaponsJSON.forEach((weapon) => {
-      if (weapon.name === item) equipmentWeaponsArray.push(weapon as Weapon);
+      if (weapon.name === item) equipmentWeaponsArray.push(weapon);
     });
   });
 
   return equipmentWeaponsArray;
 });
-const languages = computed((): string[] => {
+const languages = computed((): LanguageID[] => {
   return componentProps.classData?.classFeatures?.languages || [];
 });
-const savingThrowProficiencies = computed((): string[] => {
+const savingThrowProficiencies = computed((): SkillName[] => {
   return componentProps.classData?.classFeatures?.savingThrows || [];
 });
 const toolProficiencies = computed((): string[] => {
@@ -160,10 +159,12 @@ const isWeaponProficient = (weapon: Weapon): boolean => {
     martial_melee: [t('weapons.types.martial_melee')],
     martial_ranged: [t('weapons.types.martial_ranged')],
   };
+  type WeaponTypesKey = keyof typeof weaponTypes;
 
   componentProps.classData?.classFeatures?.weapons?.forEach((weap: string) => {
-    if (weaponTypes[weap as keyof typeof weaponTypes]) {
-      weaponTypes[weap as keyof typeof weaponTypes].forEach((weaponType: string) => {
+    if (Object.keys(weaponTypes).includes(weap)) {
+      // Using "as WeaponTypesKey" because the type is determined in the if statement, but not known by TS
+      weaponTypes[weap as WeaponTypesKey].forEach((weaponType: string) => {
         if (weapon.weaponType === weaponType) isProficient = true;
       });
     } else {
@@ -199,19 +200,19 @@ const isWeaponProficient = (weapon: Weapon): boolean => {
         <GeneralTitleTextbodyDisplay
           class="display-item"
           :title="$t('general_labels.hit_dice')"
-          :textbody="componentProps.classData?.classFeatures?.hitDice?.description as string"
+          :textbody="componentProps.classData?.classFeatures?.hitDice?.description"
         />
 
         <GeneralTitleTextbodyDisplay
           class="display-item"
           :title="$t('general_labels.hp_at_first_level')"
-          :textbody="componentProps.classData?.classFeatures?.hitPointsAtFirstLevel?.description as string"
+          :textbody="componentProps.classData?.classFeatures?.hitPointsAtFirstLevel?.description"
         />
 
         <GeneralTitleTextbodyDisplay
           class="display-item"
           :title="$t('general_labels.hp_at_higher_levels')"
-          :textbody="componentProps.classData?.classFeatures?.hitPointsAtHigherLevels?.description as string"
+          :textbody="componentProps.classData?.classFeatures?.hitPointsAtHigherLevels?.description"
         />
       </section>
     </div>

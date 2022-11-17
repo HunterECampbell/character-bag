@@ -23,17 +23,16 @@ import WeaponDisplay from '@/components/general/WeaponDisplay.vue';
 
 import type {
   Armor,
-  Class,
+  CharacterClass,
+  CharacterClassBonuses,
   DragonWithDamageType,
   EquipmentItem,
-  MusicalInstrumentID,
-  Pack,
   Spell,
   Weapon,
 } from '@/global-types';
 
 export interface Props {
-  classData: Class;
+  classData: CharacterClass;
 }
 const componentProps = withDefaults(defineProps<Props>(), {});
 
@@ -42,13 +41,6 @@ const { t } = useI18n();
 const emit = defineEmits(['all-bonuses-selected', 'spell-modal-open']);
 
 const characterCreationStore = useCharacterCreationStore();
-
-type ItemListKey =
-  | 'musical_instruments'
-  | 'simple_melee_weapons'
-  | 'all_armors'
-  | 'martial_weapons'
-  | 'simple_weapons';
 
 const allowedEnemyLanguages = ref<string[]>([]);
 const availableLands = {
@@ -123,32 +115,20 @@ const availableLands = {
     t('character_creation.classes.druid.lands.swamp.scrying'),
   ],
 };
-const CONSTS = {
-  ARMOR: 'armor',
-  WEAPON: 'weapon',
-};
 
-const bonuses = computed(() => {
+const bonuses = computed((): CharacterClassBonuses => {
   return componentProps.classData?.bonuses || {};
 });
 const selectedCantripIDs = computed((): string[] => {
-  return (
-    (bonuses.value?.cantrips?.selected?.map((cantrip: Spell) => {
-      return cantrip.id;
-    }) as string[]) || ([] as string[])
-  );
+  return bonuses.value?.cantrips?.selected?.map((spell) => spell.id) || [];
 });
 const selectedLevel1SpellIDs = computed((): string[] => {
-  return (
-    (bonuses.value?.level1Spells?.selected?.map((level1Spell: Spell) => {
-      return level1Spell.id;
-    }) as string[]) || ([] as string[])
-  );
+  return bonuses.value?.level1Spells?.selected?.map((spell) => spell.id) || [];
 });
 
-onBeforeMount(() => {
+onBeforeMount((): void => {
   if (bonuses.value?.enemyLanguages?.choices[0] === 'all') {
-    const langs = favoredEnemiesJSON.map((enemy) => enemy.languages);
+    const langs = favoredEnemiesJSON.map((enemy) => enemy.languageIDs);
     const langsConcat = ([] as string[]).concat(...langs);
     const uniqueLangs = [...new Set(langsConcat)];
     const uniqueLangIDs = uniqueLangs.map((lang) => lang.toLowerCase().split(' ').join('_'));
@@ -160,7 +140,7 @@ onBeforeMount(() => {
     if (componentProps.classData?.classFeatures?.availableSpells?.cantrips?.length) {
       cantripsJSON.forEach((cantrip) => {
         componentProps.classData?.classFeatures?.availableSpells?.cantrips?.forEach((choice) => {
-          if (choice === cantrip.id) allowedCantrips.push(cantrip as unknown as Spell);
+          if (choice === cantrip.id) allowedCantrips.push(cantrip);
         });
       });
     }
@@ -179,8 +159,7 @@ onBeforeMount(() => {
       level1JSON.forEach((level1Spell) => {
         componentProps.classData?.classFeatures?.availableSpells?.level1Spells?.forEach(
           (choice) => {
-            if (choice === level1Spell.id)
-              allowedLevel1Spells.push(level1Spell as unknown as Spell);
+            if (choice === level1Spell.id) allowedLevel1Spells.push(level1Spell);
           },
         );
       });
@@ -208,12 +187,12 @@ onBeforeMount(() => {
   checkIsValid();
 });
 
-onMounted(() => {
+onMounted((): void => {
   filterEnemyLanguages();
   checkIsValid();
 });
 
-const checkIsValid = () => {
+const checkIsValid = (): void => {
   let cantripsAreValid = false;
   let dragonAncestorsAreValid = false;
   let enemyLanguagesAreValid = false;
@@ -243,7 +222,7 @@ const checkIsValid = () => {
   } else enemyLanguagesAreValid = true;
 
   const equipmentListsValidity: boolean[] = [];
-  bonuses.value?.equipment?.choices?.forEach((choiceGroup) => {
+  bonuses.value?.equipment?.choiceGroups?.forEach((choiceGroup) => {
     equipmentListsValidity.push(choiceGroup?.amount === 0);
   });
   equipmentListsValidity.forEach((validList) => {
@@ -301,12 +280,12 @@ const checkIsValid = () => {
       equipmentSelectionsAreValid,
   );
 };
-const filterEnemyLanguages = () => {
+const filterEnemyLanguages = (): void => {
   if (bonuses.value?.favoredEnemies?.selected?.length) {
     const selectedEnemy = bonuses.value.favoredEnemies.selected[0].toLowerCase();
     allowedEnemyLanguages.value = favoredEnemiesJSON
       .filter((enemy) => enemy.id === selectedEnemy)[0]
-      .languages.map((lang) => lang.toLowerCase().split(' ').join('_'));
+      .languageIDs.map((lang) => lang.toLowerCase().split(' ').join('_'));
     if (bonuses.value?.enemyLanguages && !bonuses.value?.enemyLanguages?.selected?.length) {
       switch (selectedEnemy) {
         case 'beasts':
@@ -342,128 +321,83 @@ const filterEnemyLanguages = () => {
     }
   }
 };
-const getAvailableItems = (itemList: ItemListKey[], choiceGroups: string[][]) => {
-  const itemLists = {
-    all_armors: armorsJSON
-      .filter((armor) => !([] as string[]).concat(...choiceGroups).includes(armor.name))
-      .map((armor: Armor) => {
-        armor.itemType = CONSTS.ARMOR;
-        return armor;
-      }),
-    martial_weapons: weaponsJSON
-      .filter(
-        (weapon) =>
-          weapon.weaponType === t('weapons.types.martial_melee') ||
-          weapon.weaponType === t('weapons.types.martial_ranged'),
-      )
-      .filter((weapon) => !([] as string[]).concat(...choiceGroups).includes(weapon.name))
-      .filter((weapon) => weapon.id !== 'shortsword_right' && weapon.id !== 'shortsword_left')
-      .map((weapon: Weapon) => {
-        weapon.itemType = CONSTS.WEAPON;
-        return weapon;
-      }),
-    musical_instruments: musicalInstrumentsJSON
-      .filter((instrument) => !([] as string[]).concat(...choiceGroups).includes(instrument.name))
-      .map((instrument) => instrument.name) as MusicalInstrumentID[],
-    simple_melee_weapons: weaponsJSON
-      .filter((weapon) => weapon.weaponType === t('weapons.types.simple_melee'))
-      .filter((weapon) => !([] as string[]).concat(...choiceGroups).includes(weapon.name))
-      .filter(
-        (weapon) =>
-          weapon.id !== '2_daggers' &&
-          weapon.id !== '2_handaxes' &&
-          weapon.id !== '4_javelins' &&
-          weapon.id !== '5_javelins',
-      )
-      .map((weapon: Weapon) => {
-        weapon.itemType = CONSTS.WEAPON;
-        return weapon;
-      }),
-    simple_weapons: weaponsJSON
-      .filter(
-        (weapon) =>
-          weapon.weaponType === t('weapons.types.simple_melee') ||
-          weapon.weaponType === t('weapons.types.simple_ranged'),
-      )
-      .filter((weapon) => !([] as string[]).concat(...choiceGroups).includes(weapon.name))
-      .filter(
-        (weapon) =>
-          weapon.id !== '2_daggers' &&
-          weapon.id !== '10_darts' &&
-          weapon.id !== '2_handaxes' &&
-          weapon.id !== 'light_crossbow_20_bolts' &&
-          weapon.id !== '4_javelins' &&
-          weapon.id !== '5_javelins' &&
-          weapon.id !== 'shortbow_20_arrows',
-      )
-      .map((weapon: Weapon) => {
-        weapon.itemType = CONSTS.WEAPON;
-        return weapon;
-      }),
-  };
+const getAvailableItems = (choices: EquipmentItem[]): EquipmentItem[] => {
+  let availableItems: EquipmentItem[] = [];
 
-  // Filter the item choices so there are no duplicates from other choices arrays
-  const fullItemList: string[] | Armor[] | Weapon[] | Pack[] = [];
-  // type ItemListKey = keyof typeof itemLists;
-  if (itemList.length) {
-    itemList.forEach((itemValue) => {
-      if (itemLists[itemValue]) {
-        choiceGroups.forEach((group) => {
-          if (!isEqual(itemValue, group)) {
-            group.forEach((item) => {
-              if (itemLists?.[itemValue]?.includes(item))
-                itemLists[itemValue].splice(group.indexOf(item), 1);
-            });
-          }
-        });
-        fullItemList.push(itemLists[itemValue] as unknown as string & Armor & Weapon & Pack);
-      } else fullItemList.push(itemValue as string & Armor & Weapon & Pack);
-    });
-  } else {
-    if (itemLists[itemList as unknown as ItemListKey]) {
-      choiceGroups.forEach((group) => {
-        (group as unknown as string[]).forEach((item) => {
-          for (
-            let listItem = 0;
-            listItem < itemLists?.[itemList as unknown as ItemListKey].length;
-            listItem++
-          ) {
-            if (isEqual(itemLists[itemList as unknown as ItemListKey][listItem], item))
-              itemLists[itemList as unknown as ItemListKey].splice(listItem, 1);
-          }
-        });
-      });
-      fullItemList.push(
-        itemLists[itemList as unknown as ItemListKey] as unknown as string & Armor & Weapon & Pack,
+  choices.forEach((choice) => {
+    if (typeof choice === 'object') {
+      availableItems.push(choice);
+    }
+    if (typeof choice === 'string' && choice === 'martial_weapons') {
+      availableItems = availableItems.concat(
+        weaponsJSON.filter(
+          (weapon) =>
+            (weapon.weaponType === t('weapons.types.martial_melee') ||
+              weapon.weaponType === t('weapons.types.martial_ranged')) &&
+            weapon.id !== 'shortsword_right' &&
+            weapon.id !== 'shortsword_left',
+        ),
       );
     }
-  }
-
-  let returnList: (string | Armor | Weapon | Pack)[] = [];
-  if (fullItemList.flat().length > 0) returnList = fullItemList.flat();
-  else if (itemLists[itemList as unknown as ItemListKey])
-    returnList = itemLists[itemList as unknown as ItemListKey];
-  else returnList = itemList;
-
-  for (let item = 0; item < returnList.length; item++) {
-    if (typeof returnList[item] === 'string') {
-      weaponsJSON.forEach((weapon) => {
-        if (returnList[item] === weapon.name) {
-          returnList[item] = weapon;
-          (returnList[item] as Armor | Weapon).itemType = CONSTS.WEAPON;
-        }
-      });
-
-      armorsJSON.forEach((armor) => {
-        if (returnList[item] === armor.name) {
-          returnList[item] = armor;
-          (returnList[item] as Armor | Weapon).itemType = CONSTS.ARMOR;
-        }
+    if (typeof choice === 'string' && choice === 'musical_instruments') {
+      musicalInstrumentsJSON.forEach((instrument) => {
+        availableItems.push(instrument);
       });
     }
-  }
+    if (typeof choice === 'string' && choice === 'simple_melee_weapons') {
+      availableItems = availableItems.concat(
+        weaponsJSON.filter(
+          (weapon) =>
+            weapon.weaponType === t('weapons.types.simple_melee') &&
+            weapon.id !== '2_daggers' &&
+            weapon.id !== '10_darts' &&
+            weapon.id !== '2_handaxes' &&
+            weapon.id !== '4_javelins' &&
+            weapon.id !== '5_javelins',
+        ),
+      );
+    }
+    if (typeof choice === 'string' && choice === 'simple_weapons') {
+      availableItems = availableItems.concat(
+        weaponsJSON.filter(
+          (weapon) =>
+            (weapon.weaponType === t('weapons.types.simple_melee') ||
+              weapon.weaponType === t('weapons.types.simple_ranged')) &&
+            weapon.id !== '2_daggers' &&
+            weapon.id !== '10_darts' &&
+            weapon.id !== '2_handaxes' &&
+            weapon.id !== 'light_crossbow_20_bolts' &&
+            weapon.id !== '4_javelins' &&
+            weapon.id !== '5_javelins' &&
+            weapon.id !== 'shortbow_20_arrows',
+        ),
+      );
+    }
+    if (
+      typeof choice === 'string' &&
+      choice !== 'martial_weapons' &&
+      choice !== 'musical_instruments' &&
+      choice !== 'simple_melee_weapons' &&
+      choice !== 'simple_weapons'
+    ) {
+      const weaponAndArmorNames: string[] = [];
+      weaponsJSON.forEach((weapon) => {
+        if (weapon.name === choice) {
+          weaponAndArmorNames.push(choice);
+          availableItems.push(weapon);
+        }
+      });
+      armorsJSON.forEach((armor) => {
+        if (armor.name === choice) {
+          weaponAndArmorNames.push(choice);
+          availableItems.push(armor);
+        }
+      });
+      if (!weaponAndArmorNames.includes(choice)) availableItems.push(choice);
+    }
+  });
 
-  return returnList;
+  return availableItems;
 };
 const isArmorProficient = (armor: Armor): boolean => {
   let isProficient = false;
@@ -486,8 +420,9 @@ const isWeaponProficient = (weapon: Weapon): boolean => {
   type WeaponTypesKey = keyof typeof weaponTypes;
 
   componentProps.classData?.classFeatures?.weapons?.forEach((weap) => {
-    if (weaponTypes[weap as WeaponTypesKey]) {
-      weaponTypes[weap as WeaponTypesKey].forEach((weaponType) => {
+    if (Object.keys(weaponTypes).includes(weap)) {
+      // Using "as WeaponTypesKey" because the type is determined in the if statement, but not known by TS
+      weaponTypes[weap as WeaponTypesKey].forEach((weaponType: string) => {
         if (weapon.weaponType === weaponType) isProficient = true;
       });
     } else {
@@ -505,7 +440,7 @@ const isWeaponProficient = (weapon: Weapon): boolean => {
 
   return isProficient;
 };
-const updateDragonAncestorSelections = (dragonAncestor: DragonWithDamageType) => {
+const updateDragonAncestorSelections = (dragonAncestor: DragonWithDamageType): void => {
   if (bonuses.value?.dragonAncestors?.selected) {
     if (bonuses.value.dragonAncestors.selected?.includes(dragonAncestor)) {
       bonuses.value.dragonAncestors.selected.splice(
@@ -520,7 +455,7 @@ const updateDragonAncestorSelections = (dragonAncestor: DragonWithDamageType) =>
     checkIsValid();
   }
 };
-const updateEnemyLanguageSelections = (enemyLanguage: string) => {
+const updateEnemyLanguageSelections = (enemyLanguage: string): void => {
   if (bonuses.value?.enemyLanguages?.selected) {
     if (bonuses.value.enemyLanguages.selected?.includes(enemyLanguage)) {
       bonuses.value.enemyLanguages.selected.splice(
@@ -535,33 +470,25 @@ const updateEnemyLanguageSelections = (enemyLanguage: string) => {
     checkIsValid();
   }
 };
-const updateEquipmentSelections = (
-  choice: string | Armor | Weapon | Pack,
-  choicesGroupIndex: number,
-) => {
-  if (bonuses.value?.equipment?.choices?.[choicesGroupIndex]?.selected) {
+const updateEquipmentSelections = (choice: EquipmentItem, choicesGroupIndex: number): void => {
+  if (bonuses.value?.equipment?.choiceGroups?.[choicesGroupIndex]?.selected) {
     if (
-      find(
-        bonuses.value.equipment.choices[choicesGroupIndex].selected,
-        choice as string | Weapon | Armor | Pack,
-      ) ||
-      bonuses.value.equipment.choices[choicesGroupIndex].selected.includes(choice)
+      find(bonuses.value.equipment.choiceGroups[choicesGroupIndex].selected, choice) ||
+      bonuses.value.equipment.choiceGroups[choicesGroupIndex].selected.includes(choice)
     ) {
-      bonuses.value.equipment.choices[choicesGroupIndex].selected.splice(
-        indexOf(bonuses.value.equipment.choices[choicesGroupIndex].selected, choice),
+      bonuses.value.equipment.choiceGroups[choicesGroupIndex].selected.splice(
+        indexOf(bonuses.value.equipment.choiceGroups[choicesGroupIndex].selected, choice),
         1,
       );
-      bonuses.value.equipment.choices[choicesGroupIndex].amount++;
+      bonuses.value.equipment.choiceGroups[choicesGroupIndex].amount++;
     } else {
-      bonuses.value.equipment.choices[choicesGroupIndex].selected.push(
-        choice as string | Weapon | Armor | Pack,
-      );
-      bonuses.value.equipment.choices[choicesGroupIndex].amount--;
+      bonuses.value.equipment.choiceGroups[choicesGroupIndex].selected.push(choice);
+      bonuses.value.equipment.choiceGroups[choicesGroupIndex].amount--;
     }
     checkIsValid();
   }
 };
-const updateExpertiseSelections = (expertise: string) => {
+const updateExpertiseSelections = (expertise: string): void => {
   if (bonuses.value?.expertises?.selected) {
     if (bonuses.value.expertises.selected.includes(expertise)) {
       bonuses.value.expertises.selected.splice(
@@ -576,7 +503,7 @@ const updateExpertiseSelections = (expertise: string) => {
     checkIsValid();
   }
 };
-const updateFavoredEnemySelections = (favoredEnemy: string) => {
+const updateFavoredEnemySelections = (favoredEnemy: string): void => {
   if (bonuses.value?.favoredEnemies?.selected) {
     if (bonuses.value.favoredEnemies.selected.includes(favoredEnemy)) {
       bonuses.value.favoredEnemies.selected.splice(
@@ -592,7 +519,7 @@ const updateFavoredEnemySelections = (favoredEnemy: string) => {
     checkIsValid();
   }
 };
-const updateFavoredTerrainSelections = (favoredTerrain: string) => {
+const updateFavoredTerrainSelections = (favoredTerrain: string): void => {
   if (bonuses.value?.favoredTerrains?.selected) {
     if (bonuses.value.favoredTerrains.selected.includes(favoredTerrain)) {
       bonuses.value.favoredTerrains.selected.splice(
@@ -607,7 +534,7 @@ const updateFavoredTerrainSelections = (favoredTerrain: string) => {
     checkIsValid();
   }
 };
-const updateFightingStyleSelections = (fightingStyle: string) => {
+const updateFightingStyleSelections = (fightingStyle: string): void => {
   if (bonuses.value?.fightingStyles?.selected) {
     if (bonuses.value.fightingStyles.selected.includes(fightingStyle)) {
       bonuses.value.fightingStyles.selected.splice(
@@ -622,7 +549,7 @@ const updateFightingStyleSelections = (fightingStyle: string) => {
     checkIsValid();
   }
 };
-const updateLandSelections = (land: string) => {
+const updateLandSelections = (land: string): void => {
   if (bonuses.value?.lands?.selected) {
     if (bonuses.value.lands.selected.includes(land)) {
       bonuses.value.lands.selected.splice(bonuses.value.lands.selected.indexOf(land), 1);
@@ -634,7 +561,7 @@ const updateLandSelections = (land: string) => {
     checkIsValid();
   }
 };
-const updateSkillSelections = (skill: string) => {
+const updateSkillSelections = (skill: string): void => {
   if (bonuses.value?.skills?.selected) {
     if (bonuses.value.skills.selected.includes(skill)) {
       bonuses.value.skills.selected.splice(bonuses.value.skills.selected.indexOf(skill), 1);
@@ -654,7 +581,7 @@ const updateSkillSelections = (skill: string) => {
     checkIsValid();
   }
 };
-const updateSpellSelections = (type: 'cantrips' | 'level1Spells', spell: Spell) => {
+const updateSpellSelections = (type: 'cantrips' | 'level1Spells', spell: Spell): void => {
   const spellBonusData = bonuses.value[type];
   if (typeof spellBonusData === 'object') {
     if (includes(spellBonusData.selected, spell)) {
@@ -667,7 +594,7 @@ const updateSpellSelections = (type: 'cantrips' | 'level1Spells', spell: Spell) 
     checkIsValid();
   }
 };
-const updateToolSelections = (tool: string) => {
+const updateToolSelections = (tool: string): void => {
   if (bonuses.value?.tools?.selected) {
     if (bonuses.value.tools.selected.includes(tool)) {
       bonuses.value.tools.selected.splice(bonuses.value.tools.selected.indexOf(tool), 1);
@@ -679,7 +606,7 @@ const updateToolSelections = (tool: string) => {
     checkIsValid();
   }
 };
-const waitAndThenEmitSpellModalIsOpen = (e: Event) => {
+const waitAndThenEmitSpellModalIsOpen = (e: Event): void => {
   setTimeout(() => {
     emit('spell-modal-open', e);
   }, 10);
@@ -731,7 +658,7 @@ const waitAndThenEmitSpellModalIsOpen = (e: Event) => {
             <div class="pack-items-list">
               <ul>
                 <li
-                  v-for="(landSpell, landSpellIndex) in availableLands[land as keyof typeof availableLands]"
+                  v-for="(landSpell, landSpellIndex) in availableLands[land]"
                   :key="`land-spell-${landSpellIndex}`"
                 >
                   {{ landSpell }}
@@ -961,7 +888,7 @@ const waitAndThenEmitSpellModalIsOpen = (e: Event) => {
           :class="{ 'selected-spell': bonuses.cantrips.selected.includes(cantrip) }"
           :disabled="!includes(bonuses.cantrips.selected, cantrip) && bonuses.cantrips.amount === 0"
           :spell="cantrip"
-          spellLevel="cantrips"
+          spellLevel="cantrip"
           :learnedSpellIDs="selectedCantripIDs"
           @spell-forgotten="updateSpellSelections('cantrips', cantrip)"
           @spell-learned="updateSpellSelections('cantrips', cantrip)"
@@ -1017,64 +944,60 @@ const waitAndThenEmitSpellModalIsOpen = (e: Event) => {
       </div>
     </div>
 
-    <div v-if="bonuses?.equipment && bonuses?.equipment?.choices" class="bonus-section">
+    <div v-if="bonuses?.equipment && bonuses?.equipment?.choiceGroups" class="bonus-section">
       <div
-        v-for="(choice, equipmentIndex) in bonuses.equipment.choices"
-        :key="`equipment-choice-${equipmentIndex}`"
+        v-for="(choiceGroup, choiceGroupIndex) in bonuses.equipment.choiceGroups"
+        :key="`equipment-choice-${choiceGroupIndex}`"
         class="bonus-section-loop"
       >
         <h2 class="primary-subheader">
           {{ $t('general_labels.choose') }}
-          {{ choice.amount }}
-          {{ $t('general_labels.equipment_item', choice.amount) }}
+          {{ choiceGroup.amount }}
+          {{ $t('general_labels.equipment_item', choiceGroup.amount) }}
         </h2>
         <div
-          v-for="(itemGroup, choiceIndex) in choice.choices"
-          :key="`equipment-item-group-${choiceIndex}`"
+          v-for="(choices, choicesIndex) in choiceGroup.choices"
+          :key="`equipment-item-group-${choicesIndex}`"
           class="bonus-item-area item-group-area"
           :class="{
-            'item-group-area-or': choiceIndex < choice.choices.length - 1,
+            'item-group-area-or': choicesIndex < choiceGroup.choices.length - 1,
           }"
         >
           <div
-            v-for="(item, itemIndex) in getAvailableItems(itemGroup as unknown as string[], choice.choices)"
+            v-for="(item, itemIndex) in getAvailableItems(choices)"
             :id="`equipment-bonus-${itemIndex}`"
             :key="`equipment-item-${itemIndex}`"
             class="sub-area d-flex"
           >
             <ArmorDisplay
-              v-if="
-                typeof item === 'object' && 'itemType' in item && item.itemType === CONSTS.ARMOR
-              "
+              v-if="typeof item === 'object' && 'armorType' in item"
               class="bonus-item"
               :class="{
-                selected: typeof find(choice.selected, item) === 'object',
+                selected: typeof find(choiceGroup.selected, item) === 'object',
               }"
-              :disabled="!find(choice.selected, item) && choice.amount === 0"
-              :armor="(item as Armor)"
-              :proficient="isArmorProficient(item as Armor)"
+              :disabled="!find(choiceGroup.selected, item) && choiceGroup.amount === 0"
+              :armor="item"
+              :proficient="isArmorProficient(item)"
               @click="
                 updateEquipmentSelections(
-                  item as Armor,
-                  indexOf(bonuses.equipment?.choices, choice),
+                  item,
+                  indexOf(bonuses.equipment?.choiceGroups, choiceGroup),
                 )
               "
             />
             <WeaponDisplay
-              v-else-if="
-                typeof item === 'object' && 'itemType' in item && item.itemType === CONSTS.WEAPON
-              "
+              v-else-if="typeof item === 'object' && 'weaponType' in item"
               class="bonus-item"
               :class="{
-                selected: typeof find(choice.selected, item) === 'object',
+                selected: typeof find(choiceGroup.selected, item) === 'object',
               }"
-              :disabled="!find(choice.selected, item) && choice.amount === 0"
-              :weapon="(item as Weapon)"
-              :proficient="isWeaponProficient(item as Weapon)"
+              :disabled="!find(choiceGroup.selected, item) && choiceGroup.amount === 0"
+              :weapon="item"
+              :proficient="isWeaponProficient(item)"
               @click="
                 updateEquipmentSelections(
-                  item as Weapon,
-                  indexOf(bonuses.equipment?.choices, choice),
+                  item,
+                  indexOf(bonuses.equipment?.choiceGroups, choiceGroup),
                 )
               "
             />
@@ -1082,27 +1005,51 @@ const waitAndThenEmitSpellModalIsOpen = (e: Event) => {
               v-else-if="typeof item === 'object' && 'pack' in item"
               class="bonus-item"
               :class="{
-                selected: typeof find(choice.selected, item) === 'object',
+                selected: typeof find(choiceGroup.selected, item) === 'object',
               }"
-              :disabled="!find(choice.selected, item) && choice.amount === 0"
+              :disabled="!find(choiceGroup.selected, item) && choiceGroup.amount === 0"
               :packID="item.pack"
               @click="
-                updateEquipmentSelections(item as Pack, indexOf(bonuses.equipment?.choices, choice))
+                updateEquipmentSelections(
+                  item,
+                  indexOf(bonuses.equipment?.choiceGroups, choiceGroup),
+                )
+              "
+            />
+            <GeneralTitleDisplay
+              v-else-if="typeof item === 'object'"
+              class="bonus-item"
+              :class="{
+                selected: choiceGroup.selected.includes(item),
+              }"
+              :disabled="!choiceGroup.selected.includes(item) && choiceGroup.amount === 0"
+              :title="item.name"
+              isButton
+              @click="
+                updateEquipmentSelections(
+                  item,
+                  indexOf(bonuses.equipment?.choiceGroups, choiceGroup),
+                )
               "
             />
             <GeneralTitleDisplay
               v-else-if="typeof item === 'string'"
               class="bonus-item"
               :class="{
-                selected: choice.selected.includes(item),
+                selected: choiceGroup.selected.includes(item),
               }"
-              :disabled="!choice.selected.includes(item) && choice.amount === 0"
+              :disabled="!choiceGroup.selected.includes(item) && choiceGroup.amount === 0"
               :title="item"
               isButton
-              @click="updateEquipmentSelections(item, indexOf(bonuses.equipment?.choices, choice))"
+              @click="
+                updateEquipmentSelections(
+                  item,
+                  indexOf(bonuses.equipment?.choiceGroups, choiceGroup),
+                )
+              "
             />
           </div>
-          <p v-if="choiceIndex < choice.choices.length - 1" class="equipment-or py-2">
+          <p v-if="choicesIndex < choiceGroup.choices.length - 1" class="equipment-or py-2">
             {{ $t('general_labels.or').toUpperCase() }}
           </p>
         </div>

@@ -363,7 +363,7 @@ const classes: CharacterClass[] = [
     },
     bonuses: {
       equipment: {
-        choicesGroup: [
+        choiceGroups: [
           {
             choices: [[i18n.global.t('weapons.greataxe')], ['martial_weapons']],
             amount: 1,
@@ -1095,7 +1095,7 @@ const classes: CharacterClass[] = [
     },
     bonuses: {
       equipment: {
-        choicesGroup: [
+        choiceGroups: [
           {
             choices: [
               [i18n.global.t('weapons.longsword')],
@@ -1674,7 +1674,7 @@ const classes: CharacterClass[] = [
         selected: [],
       },
       equipment: {
-        choicesGroup: [
+        choiceGroups: [
           {
             choices: [[i18n.global.t('weapons.mace'), i18n.global.t('weapons.warhammer')]],
             amount: 1,
@@ -2293,7 +2293,7 @@ const classes: CharacterClass[] = [
         selected: [],
       },
       equipment: {
-        choicesGroup: [
+        choiceGroups: [
           {
             choices: [[i18n.global.t('armors.wooden_shield')], ['simple_weapons']],
             amount: 1,
@@ -2574,7 +2574,7 @@ const classes: CharacterClass[] = [
         selected: [],
       },
       equipment: {
-        choicesGroup: [
+        choiceGroups: [
           {
             choices: [
               [
@@ -3020,7 +3020,7 @@ const classes: CharacterClass[] = [
         selected: [],
       },
       equipment: {
-        choicesGroup: [
+        choiceGroups: [
           {
             choices: [[i18n.global.t('weapons.shortsword')], ['simple_weapons']],
             amount: 1,
@@ -3556,7 +3556,7 @@ const classes: CharacterClass[] = [
         selected: [],
       },
       equipment: {
-        choicesGroup: [
+        choiceGroups: [
           {
             choices: [[i18n.global.t('armors.shield'), 'martial_weapons']],
             amount: 2,
@@ -4122,7 +4122,7 @@ const classes: CharacterClass[] = [
         selected: [],
       },
       equipment: {
-        choicesGroup: [
+        choiceGroups: [
           {
             choices: [[i18n.global.t('armors.scale_mail'), i18n.global.t('armors.leather')]],
             amount: 1,
@@ -4489,7 +4489,7 @@ const classes: CharacterClass[] = [
         selected: [],
       },
       equipment: {
-        choicesGroup: [
+        choiceGroups: [
           {
             choices: [[i18n.global.t('weapons.rapier'), i18n.global.t('weapons.shortsword')]],
             amount: 1,
@@ -5264,7 +5264,7 @@ const classes: CharacterClass[] = [
         selected: [],
       },
       equipment: {
-        choicesGroup: [
+        choiceGroups: [
           {
             choices: [
               [i18n.global.t('character_creation.classes.sorcerer.light_crossbow')],
@@ -5832,7 +5832,7 @@ const classes: CharacterClass[] = [
         selected: [],
       },
       equipment: {
-        choicesGroup: [
+        choiceGroups: [
           {
             choices: [
               [i18n.global.t('character_creation.classes.warlock.light_crossbow')],
@@ -6655,7 +6655,7 @@ const classes: CharacterClass[] = [
         selected: [],
       },
       equipment: {
-        choicesGroup: [
+        choiceGroups: [
           {
             choices: [[i18n.global.t('weapons.dagger'), i18n.global.t('weapons.quarterstaff')]],
             amount: 1,

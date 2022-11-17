@@ -5,11 +5,13 @@
   "scripts": {
     "dev": "vite --port 9000",
     "build": "vite build",
+    "build:watch": "vite build --watch",
     "preview": "vite preview --port 8000",
-    "gen": "cd svg-component-generator && npm install && cd .. && node svg-component-generator && npm run format",
-    "gen:build": "npm run gen && npm run build",
+    "preview:watch": "run-p build:watch preview",
     "format": "prettier . --write",
     "format:check": "prettier . --check",
+    "gen": "cd svg-component-generator && npm install && cd .. && node svg-component-generator && npm run format",
+    "gen:build": "npm run gen && npm run build",
     "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix --ignore-path .gitignore",
     "lint:check": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --ignore-path .gitignore",
     "test:unit": "vitest --environment jsdom --coverage"
@@ -45,6 +47,7 @@
     "eslint-plugin-vue": "^9.6.0",
     "eslint-plugin-vue-scoped-css": "^2.2.0",
     "jsdom": "^20.0.1",
+    "npm-run-all": "^4.1.5",
     "prettier": "^2.7.1",
     "sass": "^1.55.0",
     "type-fest": "^3.1.0",

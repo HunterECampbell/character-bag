@@ -15,7 +15,6 @@ export interface Armor extends IDAndName {
   stealthDisadvantage: boolean;
   weight: string;
   dexMax?: number;
-  itemType?: 'armor';
   requiredStrength?: number;
 }
 
@@ -138,27 +137,29 @@ export interface CharacterClass extends IDAndName {
       };
     };
   };
-  bonuses: {
-    cantrips?: BonusSpell;
-    dragonAncestors?: BonusDragonDamageType;
-    enemyLanguages?: Bonus;
-    equipment?: {
-      choicesGroup: {
-        choices: EquipmentItem[][];
-        amount: number;
-        selected: EquipmentItem[];
-      }[];
-    };
-    expertises?: Bonus;
-    favoredEnemies?: Bonus;
-    favoredTerrains?: Bonus;
-    fightingStyles?: Bonus;
-    lands?: Bonus;
-    level1Spells?: BonusSpell;
-    proficiencies?: Bonus;
-    skills?: Bonus;
-    tools?: Bonus;
+  bonuses: CharacterClassBonuses;
+}
+
+export interface CharacterClassBonuses {
+  cantrips?: BonusSpell;
+  dragonAncestors?: BonusDragonDamageType;
+  enemyLanguages?: Bonus;
+  equipment?: {
+    choiceGroups: {
+      choices: EquipmentItem[][];
+      amount: number;
+      selected: EquipmentItem[];
+    }[];
   };
+  expertises?: Bonus;
+  favoredEnemies?: Bonus;
+  favoredTerrains?: Bonus;
+  fightingStyles?: Bonus;
+  lands?: Bonus;
+  level1Spells?: BonusSpell;
+  proficiencies?: Bonus;
+  skills?: Bonus;
+  tools?: Bonus;
 }
 
 export interface CharacterRace extends IDAndName {
@@ -187,26 +188,28 @@ export interface CharacterRace extends IDAndName {
     stats?: Skills;
     resistances?: string[];
   };
-  bonuses?: {
-    artisanTools?: Bonus;
-    gamingSets?: Bonus;
-    general?: {
-      label: string;
-      choices: {
-        title: string;
-        values: string[];
-      }[];
-      amount: number;
-      selected: {
-        title: string;
-        values: string[];
-      }[];
-    };
-    languages?: Bonus;
-    proficiencies?: Bonus;
-    skills?: Bonus;
-    stats?: Bonus;
+  bonuses?: CharacterRaceBonuses;
+}
+
+export interface CharacterRaceBonuses {
+  artisanTools?: Bonus;
+  gamingSets?: Bonus;
+  general?: {
+    label: string;
+    choices: {
+      title: string;
+      values: string[];
+    }[];
+    amount: number;
+    selected: {
+      title: string;
+      values: string[];
+    }[];
   };
+  languages?: Bonus;
+  proficiencies?: Bonus;
+  skills?: Bonus;
+  stats?: Bonus;
 }
 
 export type Color =
@@ -247,7 +250,7 @@ export interface DragonWithDamageType {
   damageType: string;
 }
 
-export type EquipmentItem = string | Weapon | Armor | MusicalInstrumentID | PackID;
+export type EquipmentItem = string | Weapon | Armor | IDAndName | PackID;
 
 export interface FavoredEnemy extends IDAndName {
   languageIDs: LanguageID[];
@@ -288,18 +291,6 @@ export type LanguageID =
   | 'sylvan'
   | 'thieves_cant'
   | 'undercommon';
-
-export type MusicalInstrumentID =
-  | 'bagpipes'
-  | 'drum'
-  | 'dulcimer'
-  | 'flute'
-  | 'lute'
-  | 'lyre'
-  | 'horn'
-  | 'pan_flute'
-  | 'shawm'
-  | 'viol';
 
 export interface Pack extends IDAndName {
   items: string[];
@@ -422,6 +413,5 @@ export interface Weapon extends IDAndName {
   weight: string;
   cost: string;
   properties: string[];
-  itemType?: string;
   range?: string;
 }

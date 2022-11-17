@@ -3,10 +3,10 @@ import DescriptionDisplay from '@/components/general/DescriptionDisplay.vue';
 import GeneralTitleTextbodyDisplay from '@/components/general/generalDisplays/GeneralTitleTextbodyDisplay.vue';
 import GeneralTitleListbodyDisplay from '@/components/general/generalDisplays/GeneralTitleListbodyDisplay.vue';
 
-import type { Class } from '@/global-types';
+import type { CharacterClass } from '@/global-types';
 
 export interface Props {
-  classData: Class;
+  classData: CharacterClass;
 }
 const componentProps = withDefaults(defineProps<Props>(), {});
 
@@ -65,7 +65,7 @@ const getLevel = (level: string): string => {
         class="feature-subsection py-2"
       >
         <h2 class="class-feature-title pb-2 text-center">
-          {{ $t('general_labels.level') }} {{ getLevel(levelIndex) }} -
+          {{ $t('general_labels.level') }} {{ getLevel(levelIndex.toString()) }} -
           {{ feature.name }}
         </h2>
 
@@ -252,7 +252,7 @@ const getLevel = (level: string): string => {
       <div v-if="!level.features" class="empty-feature-area py-8">
         <h2 class="class-feature-title text-center">
           {{ $t('general_labels.level') }}
-          {{ getLevel(levelIndex) }}
+          {{ getLevel(levelIndex.toString()) }}
         </h2>
         <h2 class="class-feature-subtitle">
           {{ $t('character_creation.classes.labels.no_new_features') }}

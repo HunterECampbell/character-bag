@@ -10,6 +10,17 @@ import vueI18n from '@intlify/vite-plugin-vue-i18n';
 
 // https://vitejs.dev/config/
 export default defineConfig({
+  css: {
+    preprocessorOptions: {
+      scss: {
+        additionalData(source: string, fp: string) {
+          // will not re-import files ending in "".scss"
+          if (fp.endsWith('.scss')) return source;
+          return `@import "@/styles/index.scss"; ${source}`;
+        },
+      },
+    },
+  },
   plugins: [
     vue(),
     vuetify({ autoImport: true }),
@@ -20,17 +31,6 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
-    },
-  },
-  css: {
-    preprocessorOptions: {
-      scss: {
-        additionalData(source: string, fp: string) {
-          // will not re-import files ending in "".scss"
-          if (fp.endsWith('.scss')) return source;
-          return `@import "@/styles/index.scss"; ${source}`;
-        },
-      },
     },
   },
   test: {
