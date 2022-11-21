@@ -51,8 +51,8 @@ const openModalWithSpellData = (): void => {
           componentProps.learnedSpellIDs.includes(componentProps.spell.id) &&
           route.name === 'SpellLibraryView',
       }"
-      :elevation="disabled ? 0 : 4"
-      :disabled="disabled"
+      :elevation="componentProps.disabled ? 0 : 4"
+      :disabled="componentProps.disabled"
       :title="`${componentProps.spell.name} ${$t('general_labels.button')}`"
       :height="spellDisplaySize"
       :width="spellDisplaySize"
@@ -152,7 +152,7 @@ const openModalWithSpellData = (): void => {
             id="learn-cantrip-button"
             :title="$t('spell_library.buttons.titles.learn_spell')"
             color="primary"
-            :disabled="disableLearnForgetButton"
+            :disabled="componentProps.disableLearnForgetButton"
             @click="
               spellsStore.learnSpell({
                 level: componentProps.spellLevel,
@@ -169,7 +169,7 @@ const openModalWithSpellData = (): void => {
             id="unlearn-cantrip-button"
             :title="$t('spell_library.buttons.titles.forget_spell')"
             color="error"
-            :disabled="disableLearnForgetButton"
+            :disabled="componentProps.disableLearnForgetButton"
             @click="
               spellsStore.forgetSpell({
                 level: componentProps.spellLevel,

@@ -17,10 +17,10 @@ export default {
 import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
+import CharacterCreationDescription from '@/components/characterCreation/CharacterCreationDescription.vue';
 import CharacterCreationRaces from '@/components/characterCreation/CharacterCreationRaces.vue';
 import CharacterCreationClasses from '@/components/characterCreation/CharacterCreationClasses.vue';
 // import CharacterCreationAbilities from '@/components/characterCreation/CharacterCreationAbilities.vue';
-// import CharacterCreationDescription from '@/components/characterCreation/CharacterCreationDescription.vue';
 // import CharacterCreationGold from '@/components/characterCreation/CharacterCreationGold.vue';
 // import CharacterCreationTheme from '@/components/characterCreation/CharacterCreationTheme.vue';
 import HeaderTabs from '@/components/general/HeaderTabs.vue';
@@ -45,10 +45,10 @@ onMounted((): void => {
 });
 
 const tabs: Tab[] = [
-  { tabName: t('character_creation.buttons.races'), tabIndex: 0 },
-  { tabName: t('character_creation.buttons.classes'), tabIndex: 1 },
-  { tabName: t('character_creation.buttons.abilities'), tabIndex: 2 },
-  { tabName: t('character_creation.buttons.description'), tabIndex: 3 },
+  { tabName: t('character_creation.buttons.description'), tabIndex: 0 },
+  { tabName: t('character_creation.buttons.races'), tabIndex: 1 },
+  { tabName: t('character_creation.buttons.classes'), tabIndex: 2 },
+  { tabName: t('character_creation.buttons.abilities'), tabIndex: 3 },
   { tabName: t('character_creation.buttons.gold'), tabIndex: 4 },
   { tabName: t('character_creation.buttons.theme'), tabIndex: 5 },
 ];
@@ -57,11 +57,11 @@ const creationProgress = computed((): number => {
   const allowedProgress = 6; // Total validity checks
   let currentProgress = 0;
 
-  if (abilitiesAreValid.value) currentProgress++;
-  if (classesAreValid.value) currentProgress++;
   if (descriptionIsValid.value) currentProgress++;
-  if (goldIsValid.value) currentProgress++;
   if (racesAreValid.value) currentProgress++;
+  if (classesAreValid.value) currentProgress++;
+  if (abilitiesAreValid.value) currentProgress++;
+  if (goldIsValid.value) currentProgress++;
   if (themeIsValid.value) currentProgress++;
 
   return currentProgress === 0 ? 0 : (currentProgress / allowedProgress) * 100;
@@ -69,16 +69,16 @@ const creationProgress = computed((): number => {
 const completedTabs = computed((): Tab[] => {
   const validTabs: Tab[] = [];
 
-  if (abilitiesAreValid.value)
-    validTabs.push({ tabName: t('character_creation.buttons.abilities'), tabIndex: 0 });
-  if (classesAreValid.value)
-    validTabs.push({ tabName: t('character_creation.buttons.classes'), tabIndex: 1 });
   if (descriptionIsValid.value)
-    validTabs.push({ tabName: t('character_creation.buttons.description'), tabIndex: 2 });
-  if (goldIsValid.value)
-    validTabs.push({ tabName: t('character_creation.buttons.gold'), tabIndex: 3 });
+    validTabs.push({ tabName: t('character_creation.buttons.description'), tabIndex: 0 });
   if (racesAreValid.value)
-    validTabs.push({ tabName: t('character_creation.buttons.races'), tabIndex: 4 });
+    validTabs.push({ tabName: t('character_creation.buttons.races'), tabIndex: 1 });
+  if (classesAreValid.value)
+    validTabs.push({ tabName: t('character_creation.buttons.classes'), tabIndex: 2 });
+  if (abilitiesAreValid.value)
+    validTabs.push({ tabName: t('character_creation.buttons.abilities'), tabIndex: 3 });
+  if (goldIsValid.value)
+    validTabs.push({ tabName: t('character_creation.buttons.gold'), tabIndex: 4 });
   if (themeIsValid.value)
     validTabs.push({ tabName: t('character_creation.buttons.theme'), tabIndex: 5 });
 
@@ -126,27 +126,27 @@ const updateTabIndexes = (newIndex: TabIndex): void => {
     >
       <v-carousel v-model="currentTabIndex" class="rounded-xl" height="100%" color="primary">
         <v-carousel-item>
-          <CharacterCreationRaces
+          <CharacterCreationDescription
             v-show="currentTabIndex === 0"
+            @description-is-valid="descriptionIsValid = $event"
+          />
+        </v-carousel-item>
+        <v-carousel-item>
+          <CharacterCreationRaces
+            v-show="currentTabIndex === 1"
             @update-race="racesAreValid = $event"
           />
         </v-carousel-item>
         <v-carousel-item>
           <CharacterCreationClasses
-            v-show="currentTabIndex === 1"
+            v-show="currentTabIndex === 2"
             @update-class="classesAreValid = $event"
           />
         </v-carousel-item>
         <v-carousel-item>
           <!-- <CharacterCreationAbilities
-            v-show="currentTabIndex === 2"
-            @abilitiesAreValid="abilitiesAreValid = $event"
-          /> -->
-        </v-carousel-item>
-        <v-carousel-item>
-          <!-- <CharacterCreationDescription
             v-show="currentTabIndex === 3"
-            @descriptionIsValid="descriptionIsValid = $event"
+            @abilitiesAreValid="abilitiesAreValid = $event"
           /> -->
         </v-carousel-item>
         <v-carousel-item>
@@ -166,10 +166,10 @@ const updateTabIndexes = (newIndex: TabIndex): void => {
         id="finish-button"
         :title="$t('character_creation.buttons.titles.finish')"
         :disabled="
+          !descriptionIsValid ||
           !racesAreValid ||
           !classesAreValid ||
           !abilitiesAreValid ||
-          !descriptionIsValid ||
           !goldIsValid
         "
         color="primary"

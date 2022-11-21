@@ -22,8 +22,8 @@ const size = '200px';
 <template>
   <v-card
     class="skill-updater pa-3 rounded-lg d-flex flex-column"
-    :color="disabled ? 'disabled' : 'primary'"
-    :elevation="disabled ? 0 : 4"
+    :color="componentProps.disabled ? 'disabled' : 'primary'"
+    :elevation="componentProps.disabled ? 0 : 4"
     :height="size"
     :width="size"
   >

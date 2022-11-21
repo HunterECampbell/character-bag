@@ -24,12 +24,12 @@ const getLanguageData = (): Language => {
   <v-btn
     color="primary"
     class="language-item pa-3 elevation-4 rounded-lg text-uppercase d-flex justify-center align-center flex-column"
-    :class="{ 'language-display-only': displayOnly }"
-    :elevation="disabled ? 0 : 4"
-    :disabled="disabled"
+    :class="{ 'language-display-only': componentProps.displayOnly }"
+    :elevation="componentProps.disabled ? 0 : 4"
+    :disabled="componentProps.disabled"
     :height="size"
     :width="size"
-    :ripple="!displayOnly"
+    :ripple="!componentProps.displayOnly"
   >
     <p class="language-label ma-0 text-center">
       {{ getLanguageData().name }}

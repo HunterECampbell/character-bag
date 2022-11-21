@@ -16,12 +16,12 @@ const size = '200px';
 <template>
   <v-btn
     class="general-title-listbody-display pa-3 rounded-lg"
-    :class="{ 'general-title-listbody-display-only': !isButton }"
+    :class="{ 'general-title-listbody-display-only': !componentProps.isButton }"
     color="primary"
-    :elevation="disabled ? 0 : 4"
-    :disabled="disabled"
+    :elevation="componentProps.disabled ? 0 : 4"
+    :disabled="componentProps.disabled"
     :size="size"
-    :ripple="isButton"
+    :ripple="componentProps.isButton"
   >
     <div class="btn-body d-flex flex-column">
       <p class="title mt-0 mb-3">

@@ -1,9 +1,9 @@
 <script lang="ts" setup>
 import { useGeneralStore } from '@/stores/general';
 
-const generalStore = useGeneralStore();
-
 import type { Color } from '@/global-types';
+
+const generalStore = useGeneralStore();
 
 const btnSize = '100px';
 const colors: Color[] = [

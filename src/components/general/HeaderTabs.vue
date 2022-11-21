@@ -25,11 +25,11 @@ const emit = defineEmits(['tab-change']);
         class="tab-button ma-2 py-1 px-2"
         :class="{
           'active-tab': componentProps.currentTabIndex === tab.tabIndex,
-          'completed-tab': includes(completedTabs, tab),
+          'completed-tab': includes(componentProps.completedTabs, tab),
         }"
         :title="`${tab.tabName} ${$t('general_labels.button')}`"
         :elevation="componentProps.currentTabIndex === tab.tabIndex ? 4 : 0"
-        :prependIcon="includes(completedTabs, tab) ? mdiCheckBold : ''"
+        :prependIcon="includes(componentProps.completedTabs, tab) ? mdiCheckBold : ''"
         @click="emit('tab-change', tab.tabIndex as number)"
       >
         {{ tab.tabName }}

@@ -20,13 +20,13 @@ const size = '200px';
 <template>
   <v-btn
     class="general-title-textbody-display pa-3 rounded-lg"
-    :class="{ 'general-title-textbody-display-only': !isButton }"
+    :class="{ 'general-title-textbody-display-only': !componentProps.isButton }"
     :title="`${componentProps.title} ${$t('general_labels.button')}`"
     color="primary"
-    :elevation="disabled ? 0 : 4"
-    :disabled="disabled"
+    :elevation="componentProps.disabled ? 0 : 4"
+    :disabled="componentProps.disabled"
     :size="size"
-    :ripple="isButton"
+    :ripple="componentProps.isButton"
   >
     <div class="btn-body d-flex flex-column align-center">
       <p class="title mt-0 mb-1">
@@ -35,7 +35,10 @@ const size = '200px';
 
       <p
         class="textbody mt-1 pt-2 overflow-auto flex-grow-1 d-flex justify-center align-center"
-        :class="{ 'textbody-small': textbodySmall, 'textbody-large': textbodyLarge }"
+        :class="{
+          'textbody-small': componentProps.textbodySmall,
+          'textbody-large': componentProps.textbodyLarge,
+        }"
       >
         {{ componentProps.textbody }}
       </p>

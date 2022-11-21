@@ -28,13 +28,13 @@ const iconSize = '28px';
 <template>
   <v-btn
     class="weapon-display pa-3 rounded-lg"
-    :class="{ 'weapon-display-only': displayOnly }"
+    :class="{ 'weapon-display-only': componentProps.displayOnly }"
     color="primary"
     :elevation="componentProps.disabled ? 0 : 4"
     :disabled="componentProps.disabled"
     height="250px"
     width="225px"
-    :ripple="!displayOnly"
+    :ripple="!componentProps.displayOnly"
   >
     <div class="weapon-display-area d-flex justify-center align-center flex-column">
       <div class="icons-area mb-2 d-flex justify-space-between">

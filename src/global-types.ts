@@ -3,7 +3,7 @@ export interface AbbreviatedSpell extends IDAndName {
   healing?: boolean;
 }
 
-export type AlertType = 'error' | 'success' | 'warning' | 'info';
+export type AlertType = 'error' | 'success' | 'warning' | 'info' | undefined;
 
 export interface Armor extends IDAndName {
   armorClass: number;

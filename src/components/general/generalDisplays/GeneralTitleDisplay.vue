@@ -21,13 +21,13 @@ const size = '200px';
 <template>
   <v-btn
     class="general-title-display pa-3 rounded-lg d-flex justify-center align-center"
-    :class="{ 'general-title-display-only': !isButton }"
+    :class="{ 'general-title-display-only': !componentProps.isButton }"
     :title="`${componentProps.title} ${$t('general_labels.button')}`"
     color="primary"
-    :elevation="disabled ? 0 : 4"
-    :disabled="disabled"
+    :elevation="componentProps.disabled ? 0 : 4"
+    :disabled="componentProps.disabled"
     :size="size"
-    :ripple="isButton"
+    :ripple="componentProps.isButton"
   >
     <div class="icons-area">
       <div class="left-icon-area ml-2 d-flex text-left">
@@ -47,7 +47,7 @@ const size = '200px';
       </div>
     </div>
 
-    <p class="title mt-0 mb-1" :class="{ 'large-title': largeTitle }">
+    <p class="title mt-0 mb-1" :class="{ 'large-title': componentProps.largeTitle }">
       {{ componentProps.title }}
     </p>
   </v-btn>

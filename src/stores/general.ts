@@ -7,7 +7,7 @@ export const useGeneralStore = defineStore('general', {
   state: () => {
     return {
       alertMessage: '',
-      alertType: '' as AlertType,
+      alertType: undefined as AlertType,
       colorArrays: {
         // RED
         jasper: ['#D9A3AC', '#A63737', '#730202', '#BF2011'],
