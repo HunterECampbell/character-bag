@@ -97,7 +97,7 @@ const updateStoreAndCheckIsValid = (): void => {
   };
   characterCreationStore.setSelectedDescription(payload);
 
-  const valid = characterName.value !== '' && selectedAlignment.value !== '';
+  const valid = characterName.value && selectedAlignment.value;
   emit('description-is-valid', valid);
 };
 </script>
@@ -128,6 +128,7 @@ const updateStoreAndCheckIsValid = (): void => {
           clearable
           hideDetails
           persistentClear
+          @click:clear="updateStoreAndCheckIsValid"
           @update:model-value="updateStoreAndCheckIsValid"
         />
       </section>
@@ -141,7 +142,7 @@ const updateStoreAndCheckIsValid = (): void => {
             {{ $t('character_creation.description.subheaders.alignment') }}*
           </h2>
 
-          <div id="alignments-area" class="d-flex flex-wrap">
+          <div id="alignments-area" class="d-flex flex-wrap justify-center align-center">
             <GeneralTitleIconDisplay
               v-for="alignment in alignments"
               :key="alignment.name"
@@ -158,49 +159,65 @@ const updateStoreAndCheckIsValid = (): void => {
           </div>
         </section>
 
-        <section id="description-textareas-area">
-          <section id="three-textareas">
-            <div class="textarea-area">
-              <label for="ideals-textarea">
-                {{ $t('character_creation.description.labels.ideals') }}
-              </label>
-              <textarea id="ideals-textarea" v-model="ideals" @input="updateStoreAndCheckIsValid" />
-            </div>
-            <div id="bonds-area" class="textarea-area">
-              <label for="bonds-textarea">
-                {{ $t('character_creation.description.labels.bonds') }}
-              </label>
-              <textarea id="bonds-textarea" v-model="bonds" @input="updateStoreAndCheckIsValid" />
-            </div>
-            <div class="textarea-area">
-              <label for="flaws-textarea">
-                {{ $t('character_creation.description.labels.flaws') }}
-              </label>
-              <textarea id="flaws-textarea" v-model="flaws" @input="updateStoreAndCheckIsValid" />
-            </div>
-          </section>
-
-          <div class="textarea-area">
-            <label for="physical-appearance-textarea">
-              {{ $t('character_creation.description.labels.physical_appearance') }}
-            </label>
-            <textarea
-              id="physical-appearance-textarea"
-              v-model="physicalAppearance"
-              @input="updateStoreAndCheckIsValid"
+        <section id="description-textareas-area" class="my-4">
+          <div class="d-flex flex-wrap justify-center align-center">
+            <v-textarea
+              id="ideals-textarea"
+              v-model="ideals"
+              class="description-textarea"
+              :label="$t('character_creation.description.labels.ideals')"
+              variant="outlined"
+              color="primary"
+              bgColor="white"
+              hideDetails
+              @update:model-value="updateStoreAndCheckIsValid"
+            />
+            <v-textarea
+              id="bonds-textarea"
+              v-model="bonds"
+              class="description-textarea"
+              :label="$t('character_creation.description.labels.bonds')"
+              variant="outlined"
+              color="primary"
+              bgColor="white"
+              hideDetails
+              @update:model-value="updateStoreAndCheckIsValid"
+            />
+            <v-textarea
+              id="flaws-textarea"
+              v-model="flaws"
+              class="description-textarea"
+              :label="$t('character_creation.description.labels.flaws')"
+              variant="outlined"
+              color="primary"
+              bgColor="white"
+              hideDetails
+              @update:model-value="updateStoreAndCheckIsValid"
             />
           </div>
 
-          <div class="textarea-area">
-            <label for="backstory-textarea">
-              {{ $t('character_creation.description.labels.backstory') }}
-            </label>
-            <textarea
-              id="backstory-textarea"
-              v-model="backstory"
-              @input="updateStoreAndCheckIsValid"
-            />
-          </div>
+          <v-textarea
+            id="physical-appearance-textarea"
+            v-model="physicalAppearance"
+            class="description-textarea"
+            :label="$t('character_creation.description.labels.physical_appearance')"
+            variant="outlined"
+            color="primary"
+            bgColor="white"
+            hideDetails
+            @update:model-value="updateStoreAndCheckIsValid"
+          />
+          <v-textarea
+            id="backstory-textarea"
+            v-model="backstory"
+            class="description-textarea mt-4"
+            :label="$t('character_creation.description.labels.backstory')"
+            variant="outlined"
+            color="primary"
+            bgColor="white"
+            hideDetails
+            @update:model-value="updateStoreAndCheckIsValid"
+          />
         </section>
       </div>
     </v-card>
@@ -239,13 +256,13 @@ const updateStoreAndCheckIsValid = (): void => {
   }
 
   #description-scoll-area {
-    max-height: 500px; // TODO: Fix this for all screens
+    height: 70%;
 
     #description-alignment-area {
       #alignments-area {
         // 200px is the GeneralTitleIconDisplay.vue size
         // 8px is the margin, and there are 2 per side
-        width: calc(200px * 3 + 8px * 6);
+        max-width: calc(200px * 3 + 8px * 6);
 
         .alignment-icon {
           margin: 8px;
@@ -260,136 +277,26 @@ const updateStoreAndCheckIsValid = (): void => {
         }
       }
     }
+
+    #description-textareas-area {
+      padding: 0 72px;
+
+      .description-textarea {
+        margin: 8px;
+      }
+    }
   }
 }
 
-// $alignment-size: 250px;
-// $alignment-margin: 16px;
+@media (max-width: $tablet) {
+  #description-scoll-area {
+    height: 75% !important;
+  }
+}
 
-// #character-creation-description-area {
-//   height: 94%;
-//   margin-top: -42px;
-
-//   #character-creation-description {
-//     overflow: auto;
-//     height: 100%;
-
-//     #description-character-name-area {
-//       display: flex;
-//       flex-direction: column;
-//       justify-content: center;
-
-//       #description-character-name {
-//         width: inherit;
-//       }
-//     }
-
-//     #alignment-subheader {
-//       margin-bottom: 0;
-//     }
-
-//     #alignments-area {
-//       margin: 0 auto;
-//       display: flex;
-//       flex-wrap: wrap;
-//       width: calc($alignment-size * 3 + $alignment-margin * 6);
-
-//       .description-alignment {
-//         display: flex;
-//         align-items: center;
-//         width: $alignment-size;
-//         height: $alignment-size;
-//         margin: $alignment-margin;
-//         border-radius: 8px;
-//         background: var(--primary-color);
-//         border: solid 4px transparent;
-
-//         &:hover {
-//           border: solid 4px var(--secondary-text-color);
-//         }
-
-//         &:disabled {
-//           background: $disabled;
-//           cursor: default !important;
-//           border: solid 4px transparent !important;
-//           box-shadow: none !important;
-
-//           .alignment-header {
-//             color: var(--secondary-text-color);
-//           }
-
-//           .alignment-icon {
-//             fill: var(--secondary-text-color);
-//           }
-//         }
-
-//         .alignment-header {
-//           margin-top: 0;
-//           margin-bottom: 16px;
-//           font-size: 28px;
-//         }
-
-//         .alignment-icon {
-//           padding: 8px;
-//           fill: var(--primary-text-color);
-//           height: 70%;
-//         }
-//       }
-//       .selected-alignment {
-//         border: solid 4px var(--secondary-text-color) !important;
-//       }
-//       .not-selected-alignment {
-//         background: $disabled !important;
-
-//         .alignment-header {
-//           color: var(--secondary-text-color);
-//         }
-
-//         .alignment-icon {
-//           fill: var(--secondary-text-color);
-//         }
-//       }
-//     }
-
-//     #description-textareas-area {
-//       margin-top: 32px;
-
-//       .textarea-area {
-//         display: flex;
-//         flex-direction: column;
-//         flex-grow: 1;
-
-//         textarea {
-//           width: inherit;
-//         }
-//       }
-
-//       #three-textareas {
-//         display: flex;
-//       }
-
-//       #bonds-area {
-//         padding: 0 32px;
-//       }
-//     }
-//   }
-// }
-
-// @media (max-width: $phone) {
-//   #alignments-area {
-//     width: $alignment-size !important;
-
-//     .description-alignment {
-//       margin: $alignment-margin/2 0 !important;
-//     }
-//   }
-
-//   #three-textareas {
-//     flex-direction: column;
-//   }
-
-//   #bonds-area {
-//     padding: 0 !important;
-//   }
-// }
+@media (max-width: $phone) {
+  #description-scoll-area {
+    height: 55% !important;
+  }
+}
 </style>

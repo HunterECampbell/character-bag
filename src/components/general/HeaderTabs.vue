@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-import { includes } from 'lodash';
 import { mdiCheckBold, mdiChevronRight } from '@mdi/js';
 
 import type { Tab } from '@/global-types';
@@ -15,6 +14,10 @@ const componentProps = withDefaults(defineProps<Props>(), {
 });
 
 const emit = defineEmits(['tab-change']);
+
+const tabIsCompleted = (tab: Tab): boolean => {
+  return componentProps.completedTabs.map((t) => t.tabIndex).includes(tab.tabIndex);
+};
 </script>
 
 <template>
@@ -25,11 +28,11 @@ const emit = defineEmits(['tab-change']);
         class="tab-button ma-2 py-1 px-2"
         :class="{
           'active-tab': componentProps.currentTabIndex === tab.tabIndex,
-          'completed-tab': includes(componentProps.completedTabs, tab),
+          'completed-tab': tabIsCompleted(tab),
         }"
         :title="`${tab.tabName} ${$t('general_labels.button')}`"
         :elevation="componentProps.currentTabIndex === tab.tabIndex ? 4 : 0"
-        :prependIcon="includes(componentProps.completedTabs, tab) ? mdiCheckBold : ''"
+        :prependIcon="tabIsCompleted(tab) ? mdiCheckBold : ''"
         @click="emit('tab-change', tab.tabIndex as number)"
       >
         {{ tab.tabName }}
