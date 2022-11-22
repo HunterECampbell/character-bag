@@ -1,21 +1,17 @@
 <script lang="ts" setup>
 import { onMounted, ref } from 'vue';
-import { mdiClose, mdiHelp } from '@mdi/js';
+import { mdiClose } from '@mdi/js';
 import { useCharacterCreationStore } from '@/stores/characterCreation';
 
 import racesJSON from '@/dataJSON/racesJSON';
 
+import GeneralTitleIconDisplay from '../general/generalDisplays/GeneralTitleIconDisplay.vue';
 import RaceBonusSelections from '@/components/featuresAndTraits/RaceBonusSelections.vue';
 import RacialTraits from '@/components/featuresAndTraits/RacialTraits.vue';
 
 import type { CharacterRace } from '@/global-types';
 
-import * as icons from '@/assets/svg-components';
-
 type AbbreviatedRace = { id: string; name: string; icon: string };
-// This is actually used below in the HTML <component>
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-type IconsKey = keyof typeof icons;
 
 const emit = defineEmits(['update-race']);
 
@@ -24,7 +20,6 @@ const characterCreation = useCharacterCreationStore();
 const bonusesAreValid = ref(false);
 const displayedRaceData = ref<CharacterRace>();
 const raceBonuses = ref();
-const raceCardSize = '250px';
 const races = ref<AbbreviatedRace[]>();
 const showRaceData = ref(false);
 const spellModalIsOpen = ref(false);
@@ -83,7 +78,7 @@ const setBonusesAreValid = (value: boolean): void => {
         id="creation-races-cards-area"
         class="px-4 overflow-auto d-flex flex-wrap justify-center align-center"
       >
-        <v-btn
+        <GeneralTitleIconDisplay
           v-for="(race, index) in races"
           :id="`${race.id}-button`"
           :key="race.id"
@@ -91,30 +86,16 @@ const setBonusesAreValid = (value: boolean): void => {
           :class="{
             'selected-race': characterCreation.selectedRaceGetter?.id === race.id,
           }"
-          :title="`${
-            race.name ? race.name : $t('character_creation.races.buttons.titles.custom')
-          } ${$t('character_creation.races.buttons.titles.default')}`"
+          :title="race.name ? race.name : $t('races.custom')"
+          :customIcon="race.icon ? `Race${race.icon}` : undefined"
+          :mdiIcon="!race.icon ? 'mdiHelp' : undefined"
           :disabled="
             !!characterCreation.selectedRaceGetter?.id &&
             characterCreation.selectedRaceGetter?.id !== race.id
           "
-          color="primary"
-          :height="raceCardSize"
-          :width="raceCardSize"
+          isButton
           @click="openModalWithRaceData(index)"
-        >
-          <div class="race-card-details d-flex justify-start align-center flex-column">
-            <p class="race-name my-2">
-              {{ race.name ? race.name : $t('races.custom') }}
-            </p>
-            <component
-              :is="icons[`Race${race.icon}` as IconsKey]"
-              v-if="race.icon"
-              class="race-icon"
-            />
-            <v-icon v-else class="custom-icon" :icon="mdiHelp" size="187px" />
-          </div>
-        </v-btn>
+        />
       </section>
     </v-card>
 
@@ -211,17 +192,6 @@ const setBonusesAreValid = (value: boolean): void => {
       &:disabled {
         background: $disabled;
         border: solid 4px transparent !important;
-      }
-
-      .race-name {
-        font-size: 24px;
-      }
-
-      $icon-size: 187px;
-      .race-icon {
-        fill: var(--primary-text-color);
-        height: $icon-size;
-        width: $icon-size;
       }
     }
     .selected-race {

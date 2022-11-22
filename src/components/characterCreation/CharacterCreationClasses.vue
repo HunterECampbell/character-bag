@@ -1,22 +1,18 @@
 <script lang="ts" setup>
 import { onMounted, ref } from 'vue';
 import { useCharacterCreationStore } from '@/stores/characterCreation';
-import { mdiClose, mdiHelp } from '@mdi/js';
+import { mdiClose } from '@mdi/js';
 
 import classesJSON from '@/dataJSON/classesJSON';
 
 import ClassBonusSelections from '@/components/featuresAndTraits/ClassBonusSelections.vue';
 import ClassFeatures from '@/components/featuresAndTraits/ClassFeatures.vue';
 import ClassLevelFeatures from '@/components/featuresAndTraits/ClassLevelFeatures.vue';
+import GeneralTitleIconDisplay from '../general/generalDisplays/GeneralTitleIconDisplay.vue';
 
 import type { CharacterClass } from '@/global-types';
 
-import * as icons from '@/assets/svg-components';
-
 type AbbreviatedClass = { id: string; name: string; icon: string };
-// This is actually used below in the HTML <component>
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-type IconsKey = keyof typeof icons;
 
 const emit = defineEmits(['update-class']);
 
@@ -25,7 +21,6 @@ const characterCreation = useCharacterCreationStore();
 const bonusesAreValid = ref(false);
 const displayedClassData = ref<CharacterClass>();
 const classes = ref<AbbreviatedClass[]>([]);
-const classCardSize = '250px';
 const showClassData = ref(false);
 const spellModalIsOpen = ref(false);
 
@@ -87,7 +82,7 @@ const setBonusesAreValid = (value: boolean): void => {
         id="creation-classes-cards-area"
         class="px-4 overflow-auto d-flex flex-wrap justify-center align-center"
       >
-        <v-btn
+        <GeneralTitleIconDisplay
           v-for="(characterClass, index) in classes"
           :id="`${characterClass.id}-button`"
           :key="characterClass.id"
@@ -95,32 +90,16 @@ const setBonusesAreValid = (value: boolean): void => {
           :class="{
             'selected-class': characterCreation.selectedClassGetter?.id === characterClass.id,
           }"
-          :title="`${
-            characterClass.name
-              ? characterClass.name
-              : $t('character_creation.classes.buttons.titles.custom')
-          } ${$t('general_labels.button')}`"
+          :title="characterClass.name ? characterClass.name : $t('classes.custom')"
+          :customIcon="characterClass.icon ? `Class${characterClass.icon}` : undefined"
+          :mdiIcon="!characterClass.icon ? 'mdiHelp' : undefined"
           :disabled="
             !!characterCreation.selectedClassGetter?.id &&
             characterCreation.selectedClassGetter?.id !== characterClass.id
           "
-          color="primary"
-          :height="classCardSize"
-          :width="classCardSize"
+          isButton
           @click="openModalWithClassData(index)"
-        >
-          <div class="class-card-details d-flex justify-start align-center flex-column">
-            <p class="class-name my-2">
-              {{ characterClass.name ? characterClass.name : $t('classes.custom') }}
-            </p>
-            <component
-              :is="icons[`Class${characterClass.icon}` as IconsKey]"
-              v-if="characterClass.icon"
-              class="class-icon"
-            />
-            <v-icon v-else class="custom-icon" :icon="mdiHelp" size="187px" />
-          </div>
-        </v-btn>
+        />
       </section>
     </v-card>
 
@@ -217,24 +196,6 @@ const setBonusesAreValid = (value: boolean): void => {
       &:disabled {
         background: $disabled;
         border: solid 4px transparent !important;
-      }
-
-      .class-name {
-        font-size: 24px;
-      }
-
-      $icon-size: 187px;
-      .class-icon {
-        fill: var(--primary-text-color);
-        height: $icon-size;
-        width: $icon-size;
-
-        ::v-deep(.cls-1),
-        ::v-deep(.cls-2),
-        ::v-deep(.cls-3),
-        ::v-deep(.cls-4) {
-          stroke: var(--primary-text-color) !important;
-        }
       }
     }
     .selected-class {

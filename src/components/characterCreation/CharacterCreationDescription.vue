@@ -260,9 +260,9 @@ const updateStoreAndCheckIsValid = (): void => {
 
     #description-alignment-area {
       #alignments-area {
-        // 200px is the GeneralTitleIconDisplay.vue size
+        // 250px is the GeneralTitleIconDisplay.vue size
         // 8px is the margin, and there are 2 per side
-        max-width: calc(200px * 3 + 8px * 6);
+        max-width: calc(250px * 3 + 8px * 6);
 
         .alignment-icon {
           margin: 8px;

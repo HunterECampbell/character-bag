@@ -4,11 +4,10 @@ import { mdiHelp } from '@mdi/js';
 
 export interface Props {
   title: string;
-  customIcon?: keyof typeof icons;
+  customIcon?: string;
   disabled?: boolean;
   isButton?: boolean;
-  // List of imported mdiIcons should be put here
-  mdiIcon?: 'mdiHelp';
+  mdiIcon?: string;
 }
 const componentProps = withDefaults(defineProps<Props>(), {
   customIcon: undefined,
@@ -18,7 +17,7 @@ const componentProps = withDefaults(defineProps<Props>(), {
 });
 
 const mdiIcons = { mdiHelp };
-const size = '200px';
+const size = '250px';
 </script>
 
 <template>
@@ -33,18 +32,18 @@ const size = '200px';
     :ripple="componentProps.isButton"
   >
     <div class="btn-body d-flex justify-start align-center flex-column">
-      <p class="title my-0">
+      <p class="title mt-0 mb-2">
         {{ componentProps.title }}
       </p>
       <component
-        :is="icons[componentProps.customIcon]"
+        :is="icons[componentProps.customIcon as keyof typeof icons]"
         v-if="componentProps.customIcon"
         class="custom-icon flex-grow-1"
       />
       <v-icon
         v-if="componentProps.mdiIcon"
         class="mdi-icon flex-grow-1"
-        :icon="mdiIcons[componentProps.mdiIcon]"
+        :icon="mdiIcons[componentProps.mdiIcon as keyof typeof mdiIcons]"
         size="154px"
       />
     </div>
@@ -70,11 +69,8 @@ const size = '200px';
 }
 
 .title {
-  font-size: 16px;
+  font-size: 24px;
   white-space: pre-wrap;
-  letter-spacing: 1px;
-  line-height: 1.15;
-  font-weight: bold;
   color: var(--primary-text-color);
   text-align: center;
 }
@@ -84,5 +80,13 @@ $icon-size: 174px;
   max-width: $icon-size;
   width: $icon-size;
   fill: var(--primary-text-color);
+
+  // For class icons
+  ::v-deep(.cls-1),
+  ::v-deep(.cls-2),
+  ::v-deep(.cls-3),
+  ::v-deep(.cls-4) {
+    stroke: var(--primary-text-color) !important;
+  }
 }
 </style>

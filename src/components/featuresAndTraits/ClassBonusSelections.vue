@@ -321,6 +321,7 @@ const filterEnemyLanguages = (): void => {
     }
   }
 };
+// ! TODO: Getting duplicates in body - Select Barbarian > Greataxe
 const getAvailableItems = (choices: EquipmentItem[]): EquipmentItem[] => {
   let availableItems: EquipmentItem[] = [];
 
