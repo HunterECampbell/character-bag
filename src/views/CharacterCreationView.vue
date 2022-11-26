@@ -38,7 +38,6 @@ const descriptionIsValid = ref(false);
 const goldIsValid = ref(false);
 const screenSize = ref(0);
 const racesAreValid = ref(false);
-const themeIsValid = ref(false);
 
 onMounted((): void => {
   screenSize.value = window.innerWidth;
@@ -54,7 +53,7 @@ const tabs: Tab[] = [
 ];
 
 const creationProgress = computed((): number => {
-  const allowedProgress = 6; // Total validity checks
+  const allowedProgress = 5; // Total validity checks
   let currentProgress = 0;
 
   if (descriptionIsValid.value) currentProgress++;
@@ -62,7 +61,6 @@ const creationProgress = computed((): number => {
   if (classesAreValid.value) currentProgress++;
   if (abilitiesAreValid.value) currentProgress++;
   if (goldIsValid.value) currentProgress++;
-  if (themeIsValid.value) currentProgress++;
 
   return currentProgress === 0 ? 0 : (currentProgress / allowedProgress) * 100;
 });
@@ -79,8 +77,6 @@ const completedTabs = computed((): Tab[] => {
     validTabs.push({ tabName: t('character_creation.buttons.abilities'), tabIndex: 3 });
   if (goldIsValid.value)
     validTabs.push({ tabName: t('character_creation.buttons.gold'), tabIndex: 4 });
-  if (themeIsValid.value)
-    validTabs.push({ tabName: t('character_creation.buttons.theme'), tabIndex: 5 });
 
   return validTabs;
 });
