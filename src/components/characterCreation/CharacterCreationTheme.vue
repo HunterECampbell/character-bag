@@ -24,11 +24,11 @@ import ColorPicker from '@/components/general/ColorPicker.vue';
     height: inherit;
 
     #color-picker-area {
-      margin: 0 72px;
       position: relative;
       height: 90%;
 
       #character-theme {
+        padding: 0 72px;
         height: inherit;
       }
     }

@@ -7,10 +7,6 @@ import type { SimpleCharacterData } from '@/global-types';
 
 import * as icons from '@/assets/svg-components';
 
-// This is actually used below in the HTML <component>
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-type IconsKey = keyof typeof icons;
-
 const charactersStore = useCharactersStore();
 
 const charactersList = computed({
@@ -61,7 +57,7 @@ const openCharacter = (uuid: string): void => {
             {{ element.name }}
           </h2>
           <p class="character-subheader">({{ element.race }} | {{ element.class }})</p>
-          <component :is="icons[`Race${element.icon}` as IconsKey]" class="race-icon" />
+          <component :is="icons[`Race${element.icon}` as keyof typeof icons]" class="race-icon" />
         </v-btn>
       </template>
     </draggable>

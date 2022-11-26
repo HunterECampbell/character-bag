@@ -2169,7 +2169,7 @@
     "starting_gold": {
       "empty_header_1": "Your gold is determined by your class.",
       "empty_header_2": "Please select a class first.",
-      "header": "Obtain Starting Gold",
+      "header": "Starting Gold",
       "subheaders": {
         "roll": "Roll",
         "times_by_10": "and times that by 10"

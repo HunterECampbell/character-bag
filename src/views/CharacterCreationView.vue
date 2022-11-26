@@ -1,18 +1,3 @@
-<!-- <script>
-import { mapGetters } from 'vuex';
-
-export default {
-  computed: {
-    ...mapGetters('general', ['currentColor']),
-  },
-  watch: {
-    currentColor() {
-      this.themeIsValid = this.currentColor !== '';
-    },
-  },
-};
-</script> -->
-
 <script lang="ts" setup>
 import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -21,7 +6,7 @@ import CharacterCreationDescription from '@/components/characterCreation/Charact
 import CharacterCreationRaces from '@/components/characterCreation/CharacterCreationRaces.vue';
 import CharacterCreationClasses from '@/components/characterCreation/CharacterCreationClasses.vue';
 // import CharacterCreationAbilities from '@/components/characterCreation/CharacterCreationAbilities.vue';
-// import CharacterCreationGold from '@/components/characterCreation/CharacterCreationGold.vue';
+import CharacterCreationGold from '@/components/characterCreation/CharacterCreationGold.vue';
 import CharacterCreationTheme from '@/components/characterCreation/CharacterCreationTheme.vue';
 import HeaderTabs from '@/components/general/HeaderTabs.vue';
 
@@ -146,10 +131,10 @@ const updateTabIndexes = (newIndex: TabIndex): void => {
           /> -->
         </v-carousel-item>
         <v-carousel-item>
-          <!-- <CharacterCreationGold
+          <CharacterCreationGold
             v-show="currentTabIndex === 4"
-            @goldIsValid="goldIsValid = $event"
-          /> -->
+            @gold-is-valid="goldIsValid = $event"
+          />
         </v-carousel-item>
         <v-carousel-item>
           <CharacterCreationTheme v-show="currentTabIndex === 5" />
