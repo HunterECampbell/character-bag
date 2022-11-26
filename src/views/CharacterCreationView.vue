@@ -22,7 +22,7 @@ import CharacterCreationRaces from '@/components/characterCreation/CharacterCrea
 import CharacterCreationClasses from '@/components/characterCreation/CharacterCreationClasses.vue';
 // import CharacterCreationAbilities from '@/components/characterCreation/CharacterCreationAbilities.vue';
 // import CharacterCreationGold from '@/components/characterCreation/CharacterCreationGold.vue';
-// import CharacterCreationTheme from '@/components/characterCreation/CharacterCreationTheme.vue';
+import CharacterCreationTheme from '@/components/characterCreation/CharacterCreationTheme.vue';
 import HeaderTabs from '@/components/general/HeaderTabs.vue';
 
 import type { Tab } from '@/global-types';
@@ -156,7 +156,7 @@ const updateTabIndexes = (newIndex: TabIndex): void => {
           /> -->
         </v-carousel-item>
         <v-carousel-item>
-          <!-- <CharacterCreationTheme v-show="currentTabIndex === 5" /> -->
+          <CharacterCreationTheme v-show="currentTabIndex === 5" />
         </v-carousel-item>
       </v-carousel>
     </div>
