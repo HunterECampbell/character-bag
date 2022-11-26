@@ -1111,7 +1111,10 @@ const classes: CharacterClass[] = [
             selected: [],
           },
           {
-            choices: [[i18n.global.t('musical_instruments.lute')], ['musical_instruments']],
+            choices: [
+              [{ id: 'lute', name: i18n.global.t('musical_instruments.lute') }],
+              ['musical_instruments'],
+            ],
             amount: 1,
             selected: [],
           },
