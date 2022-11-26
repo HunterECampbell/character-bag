@@ -275,7 +275,7 @@ const isWeaponProficient = (weapon: Weapon): boolean => {
           v-for="(armor, armorProficienciesIndex) in armorProficiencies"
           :key="`armor-proficiency-${armorProficienciesIndex}`"
           class="display-item"
-          :title="armor"
+          :title="$t(`armors.types.${armor}`)"
         />
       </section>
     </div>

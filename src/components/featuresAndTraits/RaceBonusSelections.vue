@@ -70,7 +70,7 @@ onBeforeMount((): void => {
                     weapon.id !== 'shortbow_20_arrows' &&
                     weapon.id !== 'longbow_20_arrows',
                 )
-                .map((weapon) => weapon.name),
+                .map((weapon) => `${weapon.name}s`),
               armorTypesJSON.map((armor) => armor.name),
               artisanToolsJSON.map((tool) => tool.name),
               gamingSetsJSON.map((set) => set.name),
@@ -96,7 +96,7 @@ onBeforeMount((): void => {
                     weapon.id !== 'shortbow_20_arrows' &&
                     weapon.id !== 'longbow_20_arrows',
                 )
-                .map((weapon) => weapon.name),
+                .map((weapon) => `${weapon.name}s`),
               armorTypesJSON.map((armor) => armor.name),
               artisanToolsJSON.map((tool) => tool.name),
               gamingSetsJSON.map((set) => set.name),
@@ -122,7 +122,7 @@ onBeforeMount((): void => {
                     weapon.id !== 'shortbow_20_arrows' &&
                     weapon.id !== 'longbow_20_arrows',
                 )
-                .map((weapon) => weapon.name),
+                .map((weapon) => `${weapon.name}s`),
               artisanToolsJSON.map((tool) => tool.name),
             )
             .filter(
@@ -146,7 +146,7 @@ onBeforeMount((): void => {
                     weapon.id !== 'shortbow_20_arrows' &&
                     weapon.id !== 'longbow_20_arrows',
                 )
-                .map((weapon) => weapon.name),
+                .map((weapon) => `${weapon.name}s`),
             );
     }
   }
