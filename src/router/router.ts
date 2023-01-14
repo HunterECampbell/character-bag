@@ -1,0 +1,109 @@
+import { createRouter, createWebHistory } from 'vue-router';
+
+import LoginView from '@/views/LoginView.vue';
+
+import ArmorView from '@/views/ArmorView.vue';
+import CharacterBagView from '@/views/CharacterBagView.vue';
+import CharacterCreationView from '@/views/CharacterCreationView.vue';
+import DefeatedCreaturesView from '@/views/DefeatedCreaturesView.vue';
+import FeaturesAndTraitsView from '@/views/FeaturesAndTraitsView.vue';
+import InventoryView from '@/views/InventoryView.vue';
+import JournalView from '@/views/JournalView.vue';
+import NotesView from '@/views/NotesView.vue';
+import SettingsView from '@/views/SettingsView.vue';
+import SpellLibraryView from '@/views/SpellLibraryView.vue';
+import SpellsView from '@/views/SpellsView.vue';
+import StatsView from '@/views/StatsView.vue';
+import TreasureView from '@/views/TreasureView.vue';
+import WeaponsView from '@/views/WeaponsView.vue';
+
+const router = createRouter({
+  history: createWebHistory(import.meta.env.BASE_URL),
+  routes: [
+    {
+      path: '/',
+      name: 'LoginView',
+      component: LoginView,
+    },
+    {
+      path: '/Armor',
+      name: 'ArmorView',
+      component: ArmorView,
+    },
+    {
+      path: '/CharacterBag',
+      name: 'CharacterBagView',
+      component: CharacterBagView,
+    },
+    {
+      path: '/CharacterCreation',
+      name: 'CharacterCreationView',
+      component: CharacterCreationView,
+    },
+    {
+      path: '/DefeatedCreatures',
+      name: 'DefeatedCreaturesView',
+      component: DefeatedCreaturesView,
+    },
+    {
+      path: '/FeaturesAndTraits',
+      name: 'FeaturesAndTraitsView',
+      component: FeaturesAndTraitsView,
+    },
+    {
+      path: '/Inventory',
+      name: 'InventoryView',
+      component: InventoryView,
+    },
+    {
+      path: '/Journal',
+      name: 'JournalView',
+      component: JournalView,
+    },
+    {
+      path: '/Notes',
+      name: 'NotesView',
+      component: NotesView,
+    },
+    {
+      path: '/Settings',
+      name: 'SettingsView',
+      component: SettingsView,
+    },
+    {
+      path: '/SpellLibrary',
+      name: 'SpellLibraryView',
+      component: SpellLibraryView,
+    },
+    {
+      path: '/Spells',
+      name: 'SpellsView',
+      component: SpellsView,
+    },
+    {
+      path: '/Stats',
+      name: 'StatsView',
+      component: StatsView,
+    },
+    {
+      path: '/Treasure',
+      name: 'TreasureView',
+      component: TreasureView,
+    },
+    {
+      path: '/Weapons',
+      name: 'WeaponsView',
+      component: WeaponsView,
+    },
+  ],
+});
+
+router.beforeEach((to, from, next) => {
+  const loggedIn = sessionStorage.getItem('jwt');
+
+  if ((!to.name || to.name === 'LoginView') && loggedIn) next({ name: 'CharacterBagView' });
+  else if ((!to.name || to.name !== 'LoginView') && !loggedIn) next({ name: 'LoginView' });
+  else next();
+});
+
+export default router;

@@ -1,0 +1,93 @@
+<script lang="ts" setup>
+import { computed, onMounted, ref } from 'vue';
+import { useSpellsStore } from '@/stores/spells';
+
+import cantripsJSON from '@/dataJSON/spellsJSON/cantripsJSON';
+import level1JSON from '@/dataJSON/spellsJSON/level1JSON';
+import level2JSON from '@/dataJSON/spellsJSON/level2JSON';
+import level3JSON from '@/dataJSON/spellsJSON/level3JSON';
+import level4JSON from '@/dataJSON/spellsJSON/level4JSON';
+import level5JSON from '@/dataJSON/spellsJSON/level5JSON';
+import level6JSON from '@/dataJSON/spellsJSON/level6JSON';
+import level7JSON from '@/dataJSON/spellsJSON/level7JSON';
+import level8JSON from '@/dataJSON/spellsJSON/level8JSON';
+import level9JSON from '@/dataJSON/spellsJSON/level9JSON';
+
+import SpellDisplay from '@/components/general/SpellDisplay.vue';
+
+import type { Spell, Spells, SpellLevel } from '@/global-types';
+
+export interface Props {
+  spellLevel: SpellLevel;
+}
+const componentProps = withDefaults(defineProps<Props>(), {});
+
+const spellsStore = useSpellsStore();
+
+const spells = ref<Spell[]>([]);
+
+onMounted((): void => {
+  spells.value = getSpellsJSON().map((spell: Spell): Spell => spell);
+});
+
+const learnedSpellIDs = computed((): string[] => {
+  const spellIDs = spellsStore.learnedSpells[componentProps.spellLevel].map(
+    (spell: Spell): string => spell.id,
+  );
+  return spellIDs;
+});
+
+const getSpellsJSON = (): Spell[] => {
+  const spellsJSON: Spells = {
+    cantrip: cantripsJSON,
+    level1: level1JSON,
+    level2: level2JSON,
+    level3: level3JSON,
+    level4: level4JSON,
+    level5: level5JSON,
+    level6: level6JSON,
+    level7: level7JSON,
+    level8: level8JSON,
+    level9: level9JSON,
+  };
+  return spellsJSON[componentProps.spellLevel];
+};
+</script>
+
+<template>
+  <div id="spell-library-level-area">
+    <v-card id="spell-library-level" class="pa-4" color="global-white">
+      <h1 id="library-level-header" class="text-center pb-4">
+        {{ $t(`spell_library.titles.${spellLevel}`) }}
+      </h1>
+
+      <section
+        class="spells-cards-area px-10 pb-12 overflow-auto d-flex flex-row justify-center text-center flex-wrap"
+      >
+        <SpellDisplay
+          v-for="spell in spells"
+          :key="spell.id"
+          :spell="spell"
+          :spellLevel="componentProps.spellLevel"
+          :learnedSpellIDs="learnedSpellIDs"
+        />
+      </section>
+    </v-card>
+  </div>
+</template>
+
+<style lang="scss" scoped>
+#spell-library-level {
+  height: 80vh;
+}
+
+.spells-cards-area {
+  max-height: 70vh;
+}
+
+@media (max-width: $phone) {
+  .spells-cards-area {
+    max-height: 65vh !important;
+  }
+}
+</style>

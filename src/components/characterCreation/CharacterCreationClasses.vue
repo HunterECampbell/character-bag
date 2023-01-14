@@ -1,310 +1,240 @@
-<template>
-  <div id="character-creation-classes-area">
-    <section id="character-creation-classes" class="card">
-      <h1 id="creation-classes-header" class="card-header">
-        {{ $t('character_creation.classes.title') }}
-      </h1>
+<script lang="ts" setup>
+import { onMounted, ref } from 'vue';
+import { useCharacterCreationStore } from '@/stores/characterCreation';
+import { mdiClose } from '@mdi/js';
 
-      <button
-        v-if="selectedClass.id || selectedClass.id === 0"
-        id="deselect-character-button-top"
-        class="red-button"
-        :title="$t('character_creation.classes.modal.buttons.titles.deselect_class')"
-        @click="deselectClass"
-      >
-        {{ $t('character_creation.classes.modal.buttons.deselect_class') }}
-      </button>
-
-      <section id="classes-cards-area">
-        <button
-          v-for="(characterClass, index) in classes"
-          :id="`${characterClass.id}-button`"
-          :key="characterClass.id"
-          class="class-card card"
-          :class="{
-            'selected-class': selectedClass.id === characterClass.id || selectedClass.id === 0,
-          }"
-          :title="`${
-            characterClass.name
-              ? characterClass.name
-              : $t('character_creation.classes.buttons.titles.custom')
-          } ${$t('character_creation.classes.buttons.titles.default')}`"
-          :disabled="selectedClass.id && selectedClass.id !== characterClass.id"
-          @click="openModalWithClassData(index)"
-        >
-          <p class="class-name">
-            {{ characterClass.name ? characterClass.name : $t('classes.custom') }}
-          </p>
-          <component :is="characterClass.icon" v-if="characterClass.icon" class="class-icon" />
-          <mdicon v-else class="custom-icon" name="help" width="187px" height="187px" />
-        </button>
-      </section>
-    </section>
-
-    <div
-      v-if="showClassData"
-      id="class-data-modal"
-      class="modal"
-      :class="{ 'spell-modal-open': spellModalOpen }"
-    >
-      <div id="class-data-card" v-on-clickaway="closeModal" class="card">
-        <div id="class-data-header-area">
-          <h1 id="class-data-header" class="card-header">
-            {{ displayedClassData.name ? displayedClassData.name : $t('classes.custom') }}
-          </h1>
-
-          <button
-            class="close-modal-button icon-button"
-            :title="$t('character_creation.classes.modal.buttons.titles.close')"
-            @click="closeModal"
-          >
-            <mdicon name="close" />
-          </button>
-        </div>
-
-        <div id="class-data-body-area">
-          <ClassFeatures :classData="displayedClassData" />
-
-          <div v-if="displayedClassData.id !== 'custom'" class="divider" />
-
-          <ClassBonusSelections
-            v-if="displayedClassData.bonuses"
-            :classData="displayedClassData"
-            @allBonusesSelected="setBonusesAreValid"
-            @updateSpellModalIsOpen="spellModalOpen = $event"
-          />
-
-          <div v-if="displayedClassData.id !== 'custom'" class="divider" />
-
-          <ClassLevelFeatures :classData="displayedClassData" />
-        </div>
-
-        <div id="class-data-footer-area" class="card-footer">
-          <button
-            v-if="selectedClass.id !== displayedClassData.id"
-            id="select-character-button"
-            class="primary-button"
-            :title="$t('character_creation.classes.modal.buttons.titles.select_class')"
-            :disabled="displayedClassData.bonuses && !bonusesAreValid"
-            @click="selectClass"
-          >
-            {{ $t('character_creation.classes.modal.buttons.select_class') }}
-          </button>
-
-          <button
-            v-else
-            id="deselect-character-button"
-            class="red-button"
-            :title="$t('character_creation.classes.modal.buttons.titles.deselect_class')"
-            @click="deselectClass"
-          >
-            {{ $t('character_creation.classes.modal.buttons.deselect_class') }}
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-</template>
-
-<script>
-import { mapGetters, mapMutations } from 'vuex';
-import { mixin as clickaway } from 'vue-clickaway';
 import classesJSON from '@/dataJSON/classesJSON';
+
 import ClassBonusSelections from '@/components/featuresAndTraits/ClassBonusSelections.vue';
 import ClassFeatures from '@/components/featuresAndTraits/ClassFeatures.vue';
 import ClassLevelFeatures from '@/components/featuresAndTraits/ClassLevelFeatures.vue';
+import GeneralTitleIconDisplay from '../general/generalDisplays/GeneralTitleIconDisplay.vue';
 
-export default {
-  name: 'CharacterCreationClasses',
-  components: {
-    ClassBonusSelections,
-    ClassFeatures,
-    ClassLevelFeatures,
-  },
-  mixins: [clickaway],
-  data() {
+import type { CharacterClass } from '@/global-types';
+
+type AbbreviatedClass = { id: string; name: string; icon: string };
+
+const emit = defineEmits(['update-class']);
+
+const characterCreation = useCharacterCreationStore();
+
+const bonusesAreValid = ref(false);
+const displayedClassData = ref<CharacterClass>();
+const classes = ref<AbbreviatedClass[]>([]);
+const showClassData = ref(false);
+const spellModalIsOpen = ref(false);
+
+onMounted((): void => {
+  classes.value = classesJSON.map((characterClass) => {
     return {
-      bonusesAreValid: false,
-      displayedClassData: {},
-      classes: [],
-      showClassData: false,
-      spellModalOpen: false,
+      id: characterClass.id,
+      name: characterClass.name,
+      icon: characterClass.icon,
     };
-  },
-  computed: {
-    ...mapGetters('characterCreation', ['selectedClass']),
-  },
-  created() {
-    this.classes = classesJSON.map((characterClass) => {
-      return {
-        id: characterClass.id,
-        name: characterClass.name,
-        icon: characterClass.icon,
-      };
-    });
-  },
-  methods: {
-    ...mapMutations('characterCreation', ['setSelectedClass']),
-    closeModal() {
-      this.showClassData = false;
-      this.displayedClassData = {};
-    },
-    deselectClass() {
-      this.setSelectedClass({});
-      this.closeModal();
-      this.$emit('updateClass', false);
-    },
-    openModalWithClassData(index) {
-      this.displayedClassData = classesJSON[index];
-      this.showClassData = true;
-    },
-    selectClass() {
-      this.setSelectedClass(this.displayedClassData);
-      this.closeModal();
-      this.$emit('updateClass', true);
-    },
-    setBonusesAreValid(e) {
-      this.bonusesAreValid = e;
-    },
-  },
+  });
+});
+
+const closeModal = (): void => {
+  if (!spellModalIsOpen.value) showClassData.value = false;
+};
+const deselectClass = (): void => {
+  characterCreation.setSelectedClass(undefined);
+  emit('update-class', false);
+};
+const openModalWithClassData = (index: number): void => {
+  displayedClassData.value = classesJSON[index];
+  showClassData.value = true;
+};
+const selectClass = (): void => {
+  characterCreation.setSelectedClass(displayedClassData.value);
+  closeModal();
+  emit('update-class', true);
+};
+const setBonusesAreValid = (value: boolean): void => {
+  bonusesAreValid.value = value;
 };
 </script>
 
+<template>
+  <div id="character-creation-classes-area">
+    <v-card id="character-creation-classes" class="pa-4" color="global-white">
+      <section
+        id="creation-classes-header-area"
+        class="d-flex flex-column justify-center align-center"
+      >
+        <h1 id="creation-classes-header" class="text-center pb-4">
+          {{ $t('character_creation.classes.title') }}
+        </h1>
+
+        <v-btn
+          v-if="characterCreation.selectedClassGetter?.id"
+          id="deselect-character-button-top"
+          class="mb-4"
+          :title="$t('character_creation.classes.modal.buttons.titles.deselect_class')"
+          color="error"
+          @click="deselectClass"
+        >
+          {{ $t('character_creation.classes.modal.buttons.deselect_class') }}
+        </v-btn>
+      </section>
+
+      <section
+        id="creation-classes-cards-area"
+        class="px-4 overflow-auto d-flex flex-wrap justify-center align-center"
+      >
+        <GeneralTitleIconDisplay
+          v-for="(characterClass, index) in classes"
+          :id="`${characterClass.id}-button`"
+          :key="characterClass.id"
+          class="class-card pa-0 ma-2 elevation-4 rounded-lg d-flex justify-center align-center"
+          :class="{
+            'selected-class': characterCreation.selectedClassGetter?.id === characterClass.id,
+          }"
+          :title="characterClass.name ? characterClass.name : $t('classes.custom')"
+          :customIcon="characterClass.icon ? `Class${characterClass.icon}` : undefined"
+          :mdiIcon="!characterClass.icon ? 'mdiHelp' : undefined"
+          :disabled="
+            !!characterCreation.selectedClassGetter?.id &&
+            characterCreation.selectedClassGetter?.id !== characterClass.id
+          "
+          isButton
+          @click="openModalWithClassData(index)"
+        />
+      </section>
+    </v-card>
+
+    <v-overlay
+      id="class-data-modal"
+      v-model="showClassData"
+      class="d-flex justify-center align-center"
+      :class="{ 'spell-modal-open': spellModalIsOpen }"
+      width="100%"
+      height="100%"
+    >
+      <v-card
+        id="class-data-card"
+        v-click-outside="closeModal"
+        class="pa-4 rounded-lg"
+        color="global-white"
+        location="center"
+      >
+        <div id="class-data-header-area" class="pb-4">
+          <h1 id="class-data-header" class="text-center">
+            {{ displayedClassData?.name || $t('classes.custom') }}
+          </h1>
+
+          <v-btn
+            class="close-modal-button"
+            :title="$t('character_creation.classes.modal.buttons.titles.close')"
+            color="primary"
+            :icon="mdiClose"
+            @click="closeModal"
+          />
+        </div>
+
+        <div id="class-data-body-area" class="overflow-auto">
+          <ClassFeatures v-if="displayedClassData !== undefined" :classData="displayedClassData" />
+
+          <v-divider v-if="displayedClassData?.bonuses" class="ma-4 rounded-lg" thickness="4px" />
+
+          <ClassBonusSelections
+            v-if="displayedClassData?.bonuses"
+            :classData="displayedClassData"
+            @all-bonuses-selected="setBonusesAreValid"
+            @spell-modal-open="spellModalIsOpen = $event"
+          />
+
+          <v-divider class="ma-4 rounded-lg" thickness="4px" />
+
+          <ClassLevelFeatures
+            v-if="displayedClassData !== undefined"
+            :classData="displayedClassData"
+          />
+        </div>
+
+        <div id="class-data-footer-area" class="pt-6 d-flex justify-end">
+          <v-btn
+            v-if="characterCreation.selectedClassGetter?.id !== displayedClassData?.id"
+            id="select-character-button"
+            :title="$t('character_creation.classes.modal.buttons.titles.select_class')"
+            :disabled="displayedClassData?.bonuses && !bonusesAreValid"
+            color="primary"
+            @click="selectClass"
+          >
+            {{ $t('character_creation.classes.modal.buttons.select_class') }}
+          </v-btn>
+
+          <v-btn
+            v-else
+            id="deselect-character-button"
+            :title="$t('character_creation.classes.modal.buttons.titles.deselect_class')"
+            color="error"
+            @click="deselectClass"
+          >
+            {{ $t('character_creation.classes.modal.buttons.deselect_class') }}
+          </v-btn>
+        </div>
+      </v-card>
+    </v-overlay>
+  </div>
+</template>
+
 <style lang="scss" scoped>
 #character-creation-classes-area {
-  height: 94%;
-  margin-top: -42px;
+  height: 100%;
 
   #character-creation-classes {
-    overflow: auto;
-    height: 100%;
+    height: inherit;
 
-    #deselect-character-button-top {
-      margin: 0 auto;
-      margin-bottom: 16px;
+    #creation-classes-header {
+      font-size: 2em;
     }
 
-    #classes-cards-area {
-      display: flex;
-      flex-direction: row;
-      justify-content: center;
-      text-align: center;
-      flex-wrap: wrap;
-      padding: 0 16px;
-      overflow: auto;
+    .class-card {
+      border: solid 4px transparent;
 
-      .class-card {
-        height: 250px;
-        width: 250px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        align-self: center;
-        border: solid 4px transparent;
-        background: var(--primary-color);
-        margin: 16px;
-        padding: 0;
-        transition-duration: 0.3s;
-        cursor: pointer;
-
-        &:hover {
-          background: var(--primary-color-lighter);
-          border: solid 4px var(--secondary-text-color);
-        }
-
-        &:disabled {
-          background: $disabled;
-          cursor: default !important;
-          border: solid 4px transparent !important;
-          box-shadow: none !important;
-
-          .class-name {
-            color: var(--secondary-text-color);
-          }
-
-          .class-icon {
-            fill: var(--secondary-text-color);
-
-            ::v-deep .cls-1,
-            ::v-deep .cls-2,
-            ::v-deep .cls-3,
-            ::v-deep .cls-4 {
-              stroke: var(--secondary-text-color);
-            }
-          }
-
-          .custom-icon {
-            color: var(--secondary-text-color);
-          }
-        }
-
-        .class-name {
-          font-size: 32px;
-          color: var(--primary-text-color);
-          margin: 8px 0;
-        }
-
-        .class-icon {
-          padding: 8px 0;
-          fill: var(--primary-text-color);
-          height: 70%;
-
-          ::v-deep .cls-1,
-          ::v-deep .cls-2,
-          ::v-deep .cls-3,
-          ::v-deep .cls-4 {
-            stroke: var(--primary-text-color);
-          }
-        }
-      }
-      .selected-class {
-        border: solid 4px var(--secondary-text-color);
+      &:disabled {
+        background: $disabled;
+        border: solid 4px transparent !important;
       }
     }
+    .selected-class {
+      border: solid 4px var(--secondary-text-color);
+    }
+
+    #creation-classes-cards-area {
+      max-height: 52vh;
+    }
+  }
+}
+
+#class-data-card {
+  width: 70%;
+  height: 80%;
+  max-height: 80%;
+
+  .close-modal-button {
+    position: absolute;
+    top: 15px;
+    right: 16px;
+  }
+}
+
+#class-data-body-area {
+  height: 85%;
+}
+
+@media (max-width: $phone) {
+  #creation-classes-cards-area {
+    max-height: 48vh !important;
   }
 
   #class-data-card {
-    width: 70%;
-    max-height: 80%;
-
-    #class-data-header-area {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-
-      .card-header {
-        width: 100%;
-        margin-right: -48px;
-      }
-
-      .close-modal-button {
-        align-self: flex-start;
-      }
-    }
-
-    #class-data-body-area {
-      overflow: auto;
-    }
+    width: 95%;
   }
 
-  .spell-modal-open {
-    visibility: hidden;
-
-    ::v-deep .bonus-selections {
-      visibility: visible;
-    }
-
-    #class-data-footer-area,
-    #class-data-header-area,
-    ::v-deep .bonus-section,
-    ::v-deep .bonus-header,
-    ::v-deep .input-area {
-      opacity: 0;
-    }
-
-    ::v-deep .spell-data-modal {
-      visibility: visible;
-    }
+  #class-data-body-area {
+    height: 80%;
   }
 }
 </style>

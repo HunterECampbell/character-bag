@@ -1,22 +1,49 @@
+<script lang="ts" setup>
+import languagesJSON from '@/dataJSON/languagesJSON.js';
+
+import type { Language } from '@/global-types';
+
+export interface Props {
+  languageID: string;
+  disabled?: boolean;
+  displayOnly?: boolean;
+}
+const componentProps = withDefaults(defineProps<Props>(), {
+  disabled: false,
+  displayOnly: false,
+});
+
+const size = '200px';
+
+const getLanguageData = (): Language => {
+  return languagesJSON.filter((lang) => lang.id === componentProps.languageID)[0];
+};
+</script>
+
 <template>
-  <div
-    class="language-display"
-    :class="{ 'no-button-wrapper card': !hasWrapper, disabled: disabled }"
+  <v-btn
+    color="primary"
+    class="language-item pa-3 elevation-4 rounded-lg text-uppercase d-flex justify-center align-center flex-column"
+    :class="{ 'language-display-only': componentProps.displayOnly }"
+    :elevation="componentProps.disabled ? 0 : 4"
+    :disabled="componentProps.disabled"
+    :height="size"
+    :width="size"
+    :ripple="!componentProps.displayOnly"
   >
-    <p class="language-label">
-      {{ language }}
+    <p class="language-label ma-0 text-center">
+      {{ getLanguageData().name }}
     </p>
 
-    <p class="sub-label">
-      ({{ getLanguageData(language).script }} {{ $t('languages.script') }} |
-      {{ getLanguageData(language).type }})
+    <p class="sub-label ma-0 text-center text-capitalize">
+      ({{ getLanguageData().script }} {{ $t('languages.script') }} | {{ getLanguageData().type }})
     </p>
 
-    <div class="speakers-area">
-      <p class="speakers-label">{{ $t('languages.speakers.label') }}:</p>
-      <ul class="language-list">
+    <div class="speakers-area flex-grow-1">
+      <p class="speakers-label mb-0 mt-3 text-left">{{ $t('languages.speakers.label') }}:</p>
+      <ul class="language-list pl-4 text-left">
         <li
-          v-for="(value, valueIndex) in getLanguageData(language).speakers"
+          v-for="(value, valueIndex) in getLanguageData().speakers"
           :key="valueIndex"
           class="language-item-list"
         >
@@ -24,86 +51,53 @@
         </li>
       </ul>
     </div>
-  </div>
+  </v-btn>
 </template>
 
-<script>
-import languagesJSON from '@/dataJSON/languagesJSON.js';
-
-export default {
-  name: 'LanguageDisplay',
-  props: {
-    disabled: {
-      type: Boolean,
-      required: false,
-      default: false,
-    },
-    hasWrapper: {
-      type: Boolean,
-      required: false,
-      default: false,
-    },
-    language: {
-      type: String,
-      required: true,
-    },
-  },
-  methods: {
-    getLanguageData(language) {
-      return languagesJSON.filter(
-        (lang) =>
-          lang.id === language.split("' ").join('_').toLowerCase() ||
-          lang.id === language.split(' ').join('_').toLowerCase(),
-      )[0];
-    },
-  },
-};
-</script>
-
 <style lang="scss" scoped>
-.language-display {
-  height: 175px !important;
-  width: 175px !important;
+.language-display-only {
+  cursor: default;
 
-  .language-label {
-    text-align: center;
-    font-size: 24px;
-    margin: 0;
+  &::before {
+    color: transparent;
   }
 
-  .sub-label {
-    text-align: center;
+  &:hover {
+    color: var(--primary-color) !important;
+  }
+}
+
+.language-item * {
+  color: var(--primary-text-color);
+  font-weight: bold;
+  white-space: normal;
+}
+
+.language-label {
+  font-size: 18px;
+}
+
+.sub-label {
+  font-size: 14px;
+}
+
+.speakers-area {
+  width: 100%;
+
+  .speakers-label {
     font-size: 14px;
-    margin: 0;
   }
 
-  .speakers-area {
-    flex-grow: 1;
-    width: 100%;
-
-    .speakers-label {
-      text-align: left;
-      font-size: 18px;
-      margin-bottom: 0;
-    }
-
-    .language-list {
-      margin-top: 4px;
-      padding-left: 16px;
-      text-align: left;
-    }
-    .language-item-list {
-      font-size: 18px;
-      font-weight: normal;
-    }
+  .language-item-list {
+    font-size: 16px;
   }
 }
-.disabled {
-  .language-list {
-    color: $global-white;
-  }
-}
-.no-button-wrapper {
-  background: var(--primary-color) !important;
+
+::v-deep(.v-btn__content) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
 }
 </style>

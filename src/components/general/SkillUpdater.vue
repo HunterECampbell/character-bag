@@ -1,119 +1,89 @@
-<template>
-  <div class="skill-updater" :class="{ 'no-wrapper card': !hasWrapper, disabled: disabled }">
-    <p class="skill-label">
-      {{ skill }}
-    </p>
-    <p :key="skill.toLowerCase()" class="skill-value">
-      {{ value }}
-    </p>
-    <div class="updater-area">
-      <button
-        class="icon-button minus-button"
-        :title="`${skill} ${$t('character_creation.races.modal.buttons.titles.skill_minus')}`"
-        :disabled="disabledMinus"
-        @click="$emit('decrement')"
-      >
-        <mdicon name="minus" />
-      </button>
-      <button
-        class="icon-button plus-button"
-        :title="`${skill} ${$t('character_creation.races.modal.buttons.titles.skill_plus')}`"
-        :disabled="disabledPlus"
-        @click="$emit('increment')"
-      >
-        <mdicon name="plus" />
-      </button>
-    </div>
-  </div>
-</template>
+<script lang="ts" setup>
+import { mdiMinus, mdiPlus } from '@mdi/js';
 
-<script>
-export default {
-  name: 'SkillUpdater',
-  props: {
-    disabled: {
-      type: Boolean,
-      required: false,
-      default: false,
-    },
-    disabledMinus: {
-      type: Boolean,
-      required: false,
-      default: false,
-    },
-    disabledPlus: {
-      type: Boolean,
-      required: false,
-      default: false,
-    },
-    hasWrapper: {
-      type: Boolean,
-      required: false,
-      default: false,
-    },
-    skill: {
-      type: String,
-      required: true,
-    },
-    value: {
-      type: Number,
-      required: true,
-    },
-  },
-};
+export interface Props {
+  skill: string;
+  value: number;
+  disabled?: boolean;
+  disabledMinus?: boolean;
+  disabledPlus?: boolean;
+}
+const componentProps = withDefaults(defineProps<Props>(), {
+  disabled: false,
+  disabledMinus: false,
+  disabledPlus: false,
+});
+
+const emit = defineEmits(['decremented', 'incremented']);
+
+const size = '200px';
 </script>
 
+<template>
+  <v-card
+    class="skill-updater pa-3 rounded-lg d-flex flex-column"
+    :color="componentProps.disabled ? 'disabled' : 'primary'"
+    :elevation="componentProps.disabled ? 0 : 4"
+    :height="size"
+    :width="size"
+  >
+    <h1 class="skill-label">
+      {{ componentProps.skill }}
+    </h1>
+    <div class="flex-grow-1 d-flex align-center justify-center">
+      <h2 class="skill-value">
+        {{ componentProps.value }}
+      </h2>
+    </div>
+
+    <div class="updater-area d-flex justify-space-between">
+      <v-btn
+        class="icon-button minus-button"
+        :title="`${componentProps.skill} ${$t(
+          'character_creation.races.modal.buttons.titles.skill_minus',
+        )}`"
+        color="secondary"
+        :icon="mdiMinus"
+        :disabled="componentProps.disabledMinus"
+        @click="emit('decremented')"
+      />
+      <v-btn
+        class="icon-button plus-button"
+        :title="`${componentProps.skill} ${$t(
+          'character_creation.races.modal.buttons.titles.skill_plus',
+        )}`"
+        color="secondary"
+        :icon="mdiPlus"
+        :disabled="componentProps.disabledPlus"
+        @click="emit('incremented')"
+      />
+    </div>
+  </v-card>
+</template>
+
 <style lang="scss" scoped>
-.skill-updater {
-  height: 150px;
-  width: 150px;
-  border: solid 4px transparent;
-  background: var(--primary-color);
+.skill-label,
+.skill-value {
+  color: var(--primary-text-color);
+}
 
-  .skill-label {
-    text-align: center;
-    font-size: 18px;
-    margin: 0;
-    font-weight: bold;
-  }
+.skill-label {
+  font-size: 18px;
+  font-weight: bold;
+}
 
-  .skill-value {
-    text-align: center;
-    font-size: 48px;
-    margin: 24px 0 8px 0;
-  }
+.skill-value {
+  font-size: 48px;
+}
 
-  .updater-area {
-    display: flex;
-    justify-content: space-between;
-
-    .minus-button,
-    .plus-button {
-      background-color: rgba(255, 255, 255, 0.3) !important;
-
-      &:disabled {
-        background: transparent !important;
-        cursor: default;
-
-        &:hover {
-          background: transparent !important;
-        }
-      }
-
-      &:hover {
-        background-color: rgba(255, 255, 255, 0.5) !important;
-      }
-    }
+.icon-button {
+  ::v-deep(svg) {
+    fill: var(--secondary-text-color);
   }
 }
-.disabled {
-  background: $disabled;
-  color: var(--secondary-text-color);
-  box-shadow: none !important;
 
-  .minus-button,
-  .plus-button {
-    color: $global-white;
-  }
+::v-deep(.v-btn--disabled) {
+  opacity: 0.26;
+  background: rgb(var(--v-theme-secondary)) !important;
 }
 </style>

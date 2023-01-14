@@ -1,396 +1,302 @@
-<template>
-  <div id="character-creation-description-area">
-    <div id="character-creation-description" class="card">
-      <h1 id="creation-description-header" class="card-header">
-        {{ $t('character_creation.description.header') }}
-      </h1>
+<script lang="ts" setup>
+import { ref, watch } from 'vue';
+import { useCharacterCreationStore } from '@/stores/characterCreation';
+import { mdiAccountCheck, mdiAccountQuestion } from '@mdi/js';
 
-      <section id="description-character-name-area">
-        <label for="description-character-name">
-          {{ $t('character_creation.description.labels.name') }}*
-        </label>
-        <input
-          id="description-character-name"
-          v-model="characterName"
-          @input="updateStoreAndCheckIsValid"
-        />
-      </section>
+import GeneralTitleIconDisplay from '@/components/general/generalDisplays/GeneralTitleIconDisplay.vue';
 
-      <section id="description-alignment-area">
-        <h2 id="alignment-subheader" class="card-subheader">
-          {{ $t('character_creation.description.subheaders.alignment') }}*
-        </h2>
+const characterCreationStore = useCharacterCreationStore();
 
-        <div id="alignments-area">
-          <button
-            id="lawful-good-alignment"
-            class="description-alignment card"
-            :class="{
-              'selected-alignment': selectedAlignment === ALIGNMENTS.lawfulGood,
-              'not-selected-alignment':
-                selectedAlignment && selectedAlignment !== ALIGNMENTS.lawfulGood,
-            }"
-            @click="selectedAlignment = ALIGNMENTS.lawfulGood"
-          >
-            <p class="alignment-header">
-              {{ $t('character_creation.description.labels.lawful_good') }}
-            </p>
-            <LawfulGoodIcon class="alignment-icon" />
-          </button>
-          <button
-            id="neutral-good-alignment"
-            class="description-alignment card"
-            :class="{
-              'selected-alignment': selectedAlignment === ALIGNMENTS.neutralGood,
-              'not-selected-alignment':
-                selectedAlignment && selectedAlignment !== ALIGNMENTS.neutralGood,
-            }"
-            @click="selectedAlignment = ALIGNMENTS.neutralGood"
-          >
-            <p class="alignment-header">
-              {{ $t('character_creation.description.labels.neutral_good') }}
-            </p>
-            <NeutralGoodIcon class="alignment-icon" />
-          </button>
-          <button
-            id="chaotic-good-alignment"
-            class="description-alignment card"
-            :class="{
-              'selected-alignment': selectedAlignment === ALIGNMENTS.chaoticGood,
-              'not-selected-alignment':
-                selectedAlignment && selectedAlignment !== ALIGNMENTS.chaoticGood,
-            }"
-            @click="selectedAlignment = ALIGNMENTS.chaoticGood"
-          >
-            <p class="alignment-header">
-              {{ $t('character_creation.description.labels.chaotic_good') }}
-            </p>
-            <ChaoticGoodIcon class="alignment-icon" />
-          </button>
+const emit = defineEmits(['description-is-valid']);
 
-          <button
-            id="lawful-neutral-alignment"
-            class="description-alignment card"
-            :class="{
-              'selected-alignment': selectedAlignment === ALIGNMENTS.lawfulNeutral,
-              'not-selected-alignment':
-                selectedAlignment && selectedAlignment !== ALIGNMENTS.lawfulNeutral,
-            }"
-            @click="selectedAlignment = ALIGNMENTS.lawfulNeutral"
-          >
-            <p class="alignment-header">
-              {{ $t('character_creation.description.labels.lawful_neutral') }}
-            </p>
-            <LawfulNeutralIcon class="alignment-icon" />
-          </button>
-          <button
-            id="neutral-alignment"
-            class="description-alignment card"
-            :class="{
-              'selected-alignment': selectedAlignment === ALIGNMENTS.neutral,
-              'not-selected-alignment':
-                selectedAlignment && selectedAlignment !== ALIGNMENTS.neutral,
-            }"
-            @click="selectedAlignment = ALIGNMENTS.neutral"
-          >
-            <p class="alignment-header">
-              {{ $t('character_creation.description.labels.neutral') }}
-            </p>
-            <NeutralIcon class="alignment-icon" />
-          </button>
-          <button
-            id="chaotic-neutral-alignment"
-            class="description-alignment card"
-            :class="{
-              'selected-alignment': selectedAlignment === ALIGNMENTS.chaoticNeutral,
-              'not-selected-alignment':
-                selectedAlignment && selectedAlignment !== ALIGNMENTS.chaoticNeutral,
-            }"
-            @click="selectedAlignment = ALIGNMENTS.chaoticNeutral"
-          >
-            <p class="alignment-header">
-              {{ $t('character_creation.description.labels.chaotic_neutral') }}
-            </p>
-            <ChaoticNeutralIcon class="alignment-icon" />
-          </button>
+type AlignmentIcon =
+  | 'AlignmentLawfulGoodIcon'
+  | 'AlignmentNeutralGoodIcon'
+  | 'AlignmentChaoticGoodIcon'
+  | 'AlignmentLawfulNeutralIcon'
+  | 'AlignmentNeutralIcon'
+  | 'AlignmentChaoticNeutralIcon'
+  | 'AlignmentLawfulEvilIcon'
+  | 'AlignmentNeutralEvilIcon'
+  | 'AlignmentChaoticEvilIcon';
+type AlignmentName =
+  | 'lawful_good'
+  | 'neutral_good'
+  | 'chaotic_good'
+  | 'lawful_neutral'
+  | 'neutral'
+  | 'chaotic_neutral'
+  | 'lawful_evil'
+  | 'neutral_evil'
+  | 'chaotic_evil';
 
-          <button
-            id="lawful-evil-alignment"
-            class="description-alignment card"
-            :class="{
-              'selected-alignment': selectedAlignment === ALIGNMENTS.lawfulEvil,
-              'not-selected-alignment':
-                selectedAlignment && selectedAlignment !== ALIGNMENTS.lawfulEvil,
-            }"
-            @click="selectedAlignment = ALIGNMENTS.lawfulEvil"
-          >
-            <p class="alignment-header">
-              {{ $t('character_creation.description.labels.lawful_evil') }}
-            </p>
-            <LawfulEvilIcon class="alignment-icon" />
-          </button>
-          <button
-            id="neutral-evil-alignment"
-            class="description-alignment card"
-            :class="{
-              'selected-alignment': selectedAlignment === ALIGNMENTS.neutralEvil,
-              'not-selected-alignment':
-                selectedAlignment && selectedAlignment !== ALIGNMENTS.neutralEvil,
-            }"
-            @click="selectedAlignment = ALIGNMENTS.neutralEvil"
-          >
-            <p class="alignment-header">
-              {{ $t('character_creation.description.labels.neutral_evil') }}
-            </p>
-            <NeutralEvilIcon class="alignment-icon" />
-          </button>
-          <button
-            id="chaotic-evil-alignment"
-            class="description-alignment card"
-            :class="{
-              'selected-alignment': selectedAlignment === ALIGNMENTS.chaoticEvil,
-              'not-selected-alignment':
-                selectedAlignment && selectedAlignment !== ALIGNMENTS.chaoticEvil,
-            }"
-            @click="selectedAlignment = ALIGNMENTS.chaoticEvil"
-          >
-            <p class="alignment-header">
-              {{ $t('character_creation.description.labels.chaotic_evil') }}
-            </p>
-            <ChaoticEvilIcon class="alignment-icon" />
-          </button>
-        </div>
-      </section>
-
-      <section id="description-textareas-area">
-        <section id="three-textareas">
-          <div class="textarea-area">
-            <label for="ideals-textarea">
-              {{ $t('character_creation.description.labels.ideals') }}
-            </label>
-            <textarea id="ideals-textarea" v-model="ideals" @input="updateStoreAndCheckIsValid" />
-          </div>
-          <div id="bonds-area" class="textarea-area">
-            <label for="bonds-textarea">
-              {{ $t('character_creation.description.labels.bonds') }}
-            </label>
-            <textarea id="bonds-textarea" v-model="bonds" @input="updateStoreAndCheckIsValid" />
-          </div>
-          <div class="textarea-area">
-            <label for="flaws-textarea">
-              {{ $t('character_creation.description.labels.flaws') }}
-            </label>
-            <textarea id="flaws-textarea" v-model="flaws" @input="updateStoreAndCheckIsValid" />
-          </div>
-        </section>
-
-        <div class="textarea-area">
-          <label for="physical-appearance-textarea">
-            {{ $t('character_creation.description.labels.physical_appearance') }}
-          </label>
-          <textarea
-            id="physical-appearance-textarea"
-            v-model="physicalAppearance"
-            @input="updateStoreAndCheckIsValid"
-          />
-        </div>
-
-        <div class="textarea-area">
-          <label for="backstory-textarea">
-            {{ $t('character_creation.description.labels.backstory') }}
-          </label>
-          <textarea
-            id="backstory-textarea"
-            v-model="backstory"
-            @input="updateStoreAndCheckIsValid"
-          />
-        </div>
-      </section>
-    </div>
-  </div>
-</template>
-
-<script>
-import { mapMutations } from 'vuex';
-
-export default {
-  name: 'CharacterCreationDescription',
-  data() {
-    return {
-      ALIGNMENTS: {
-        lawfulGood: 'lawful_good',
-        neutralGood: 'neutral_good',
-        chaoticGood: 'chaotic_good',
-        lawfulNeutral: 'lawful_neutral',
-        neutral: 'neutral',
-        chaoticNeutral: 'chaotic_neutral',
-        lawfulEvil: 'lawful_evil',
-        neutralEvil: 'neutral_evil',
-        chaoticEvil: 'chaotic_evil',
-      },
-      backstory: '',
-      bonds: '',
-      characterName: '',
-      flaws: '',
-      ideals: '',
-      physicalAppearance: '',
-      selectedAlignment: '',
-    };
+const alignments: { [key: string]: { name: AlignmentName; icon: AlignmentIcon } } = {
+  lawfulGood: {
+    name: 'lawful_good',
+    icon: 'AlignmentLawfulGoodIcon',
   },
-  watch: {
-    selectedAlignment() {
-      this.updateStoreAndCheckIsValid();
-    },
+  neutralGood: {
+    name: 'neutral_good',
+    icon: 'AlignmentNeutralGoodIcon',
   },
-  methods: {
-    ...mapMutations('characterCreation', ['setSelectedDescription']),
-    updateStoreAndCheckIsValid() {
-      const payload = {
-        alignment: this.selectedAlignment,
-        backstory: this.backstory,
-        bonds: this.bonds,
-        characterName: this.characterName,
-        flaws: this.flaws,
-        ideals: this.ideals,
-        physicalAppearance: this.physicalAppearance,
-      };
-      this.setSelectedDescription(payload);
+  chaoticGood: {
+    name: 'chaotic_good',
+    icon: 'AlignmentChaoticGoodIcon',
+  },
+  lawfulNeutral: {
+    name: 'lawful_neutral',
+    icon: 'AlignmentLawfulNeutralIcon',
+  },
+  neutral: {
+    name: 'neutral',
+    icon: 'AlignmentNeutralIcon',
+  },
+  chaoticNeutral: {
+    name: 'chaotic_neutral',
+    icon: 'AlignmentChaoticNeutralIcon',
+  },
+  lawfulEvil: {
+    name: 'lawful_evil',
+    icon: 'AlignmentLawfulEvilIcon',
+  },
+  neutralEvil: {
+    name: 'neutral_evil',
+    icon: 'AlignmentNeutralEvilIcon',
+  },
+  chaoticEvil: {
+    name: 'chaotic_evil',
+    icon: 'AlignmentChaoticEvilIcon',
+  },
+};
+const backstory = ref('');
+const bonds = ref('');
+const characterName = ref('');
+const flaws = ref('');
+const ideals = ref('');
+const physicalAppearance = ref('');
+const selectedAlignment = ref('');
 
-      const valid = this.characterName !== '' && this.selectedAlignment !== '';
-      this.$emit('descriptionIsValid', valid);
-    },
-  },
+watch(selectedAlignment, () => {
+  updateStoreAndCheckIsValid();
+});
+
+const selectAlignment = (alignment: AlignmentName): void => {
+  selectedAlignment.value === alignment
+    ? (selectedAlignment.value = '')
+    : (selectedAlignment.value = alignment);
+};
+const updateStoreAndCheckIsValid = (): void => {
+  const payload = {
+    alignment: selectedAlignment.value,
+    backstory: backstory.value,
+    bonds: bonds.value,
+    characterName: characterName.value,
+    flaws: flaws.value,
+    ideals: ideals.value,
+    physicalAppearance: physicalAppearance.value,
+  };
+  characterCreationStore.setSelectedDescription(payload);
+
+  const valid = characterName.value && selectedAlignment.value;
+  emit('description-is-valid', valid);
 };
 </script>
 
-<style lang="scss" scoped>
-$alignment-size: 250px;
-$alignment-margin: 16px;
+<template>
+  <div id="character-creation-description-area">
+    <v-card id="character-creation-description" class="pa-4" color="global-white">
+      <section
+        id="creation-description-header-area"
+        class="d-flex flex-column justify-center align-center"
+      >
+        <h1 id="creation-description-header" class="text-center pb-4">
+          {{ $t('character_creation.description.header') }}
+        </h1>
+      </section>
 
+      <section id="description-character-name-area">
+        <v-text-field
+          id="description-character-name"
+          v-model="characterName"
+          :class="{ 'empty-character-name': !characterName }"
+          :label="`${$t('character_creation.description.labels.name')}*`"
+          :prependInnerIcon="characterName ? mdiAccountCheck : mdiAccountQuestion"
+          variant="outlined"
+          color="primary"
+          bgColor="white"
+          autofocus
+          clearable
+          hideDetails
+          persistentClear
+          @click:clear="updateStoreAndCheckIsValid"
+          @update:model-value="updateStoreAndCheckIsValid"
+        />
+      </section>
+
+      <div id="description-scoll-area" class="overflow-auto my-4">
+        <section
+          id="description-alignment-area"
+          class="mt-4 d-flex flex-column justify-center align-center"
+        >
+          <h2 id="alignment-subheader" class="card-subheader">
+            {{ $t('character_creation.description.subheaders.alignment') }}*
+          </h2>
+
+          <div id="alignments-area" class="d-flex flex-wrap justify-center align-center">
+            <GeneralTitleIconDisplay
+              v-for="alignment in alignments"
+              :key="alignment.name"
+              class="alignment-icon"
+              :class="{
+                'selected-alignment': selectedAlignment === alignment.name,
+                'not-selected-alignment': selectedAlignment && selectedAlignment !== alignment.name,
+              }"
+              :title="$t(`character_creation.description.labels.${alignment.name}`)"
+              :customIcon="alignment.icon"
+              isButton
+              @click="selectAlignment(alignment.name)"
+            />
+          </div>
+        </section>
+
+        <section id="description-textareas-area" class="my-4">
+          <div class="d-flex flex-wrap justify-center align-center">
+            <v-textarea
+              id="ideals-textarea"
+              v-model="ideals"
+              class="description-textarea"
+              :label="$t('character_creation.description.labels.ideals')"
+              variant="outlined"
+              color="primary"
+              bgColor="white"
+              hideDetails
+              @update:model-value="updateStoreAndCheckIsValid"
+            />
+            <v-textarea
+              id="bonds-textarea"
+              v-model="bonds"
+              class="description-textarea"
+              :label="$t('character_creation.description.labels.bonds')"
+              variant="outlined"
+              color="primary"
+              bgColor="white"
+              hideDetails
+              @update:model-value="updateStoreAndCheckIsValid"
+            />
+            <v-textarea
+              id="flaws-textarea"
+              v-model="flaws"
+              class="description-textarea"
+              :label="$t('character_creation.description.labels.flaws')"
+              variant="outlined"
+              color="primary"
+              bgColor="white"
+              hideDetails
+              @update:model-value="updateStoreAndCheckIsValid"
+            />
+          </div>
+
+          <v-textarea
+            id="physical-appearance-textarea"
+            v-model="physicalAppearance"
+            class="description-textarea"
+            :label="$t('character_creation.description.labels.physical_appearance')"
+            variant="outlined"
+            color="primary"
+            bgColor="white"
+            hideDetails
+            @update:model-value="updateStoreAndCheckIsValid"
+          />
+          <v-textarea
+            id="backstory-textarea"
+            v-model="backstory"
+            class="description-textarea mt-4"
+            :label="$t('character_creation.description.labels.backstory')"
+            variant="outlined"
+            color="primary"
+            bgColor="white"
+            hideDetails
+            @update:model-value="updateStoreAndCheckIsValid"
+          />
+        </section>
+      </div>
+    </v-card>
+  </div>
+</template>
+
+<style lang="scss" scoped>
 #character-creation-description-area {
-  height: 94%;
-  margin-top: -42px;
+  height: 100%;
 
   #character-creation-description {
-    overflow: auto;
-    height: 100%;
+    height: inherit;
 
-    #description-character-name-area {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-
-      #description-character-name {
-        width: inherit;
-      }
+    #creation-description-header {
+      font-size: 2em;
     }
+  }
 
-    #alignment-subheader {
-      margin-bottom: 0;
+  #description-character-name-area {
+    ::v-deep(.v-field__input) {
+      font-size: 20px;
     }
+    ::v-deep(.v-field__prepend-inner) {
+      padding-right: 8px;
+    }
+    ::v-deep(.v-field .v-icon) {
+      font-size: 26px;
+      margin-top: 2px;
+    }
+    ::v-deep(.v-field--active .v-label) {
+      font-size: 12px;
+    }
+    ::v-deep(.v-label) {
+      font-size: 20px;
+    }
+  }
 
-    #alignments-area {
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      width: calc($alignment-size * 3 + $alignment-margin * 6);
+  #description-scoll-area {
+    height: 70%;
 
-      .description-alignment {
-        display: flex;
-        align-items: center;
-        width: $alignment-size;
-        height: $alignment-size;
-        margin: $alignment-margin;
-        border-radius: 8px;
-        background: var(--primary-color);
-        border: solid 4px transparent;
-
-        &:hover {
-          border: solid 4px var(--secondary-text-color);
-        }
-
-        &:disabled {
-          background: $disabled;
-          cursor: default !important;
-          border: solid 4px transparent !important;
-          box-shadow: none !important;
-
-          .alignment-header {
-            color: var(--secondary-text-color);
-          }
-
-          .alignment-icon {
-            fill: var(--secondary-text-color);
-          }
-        }
-
-        .alignment-header {
-          margin-top: 0;
-          margin-bottom: 16px;
-          font-size: 28px;
-        }
+    #description-alignment-area {
+      #alignments-area {
+        // 250px is the GeneralTitleIconDisplay.vue size
+        // 8px is the margin, and there are 2 per side
+        max-width: calc(250px * 3 + 8px * 6);
 
         .alignment-icon {
-          padding: 8px;
-          fill: var(--primary-text-color);
-          height: 70%;
-        }
-      }
-      .selected-alignment {
-        border: solid 4px var(--secondary-text-color) !important;
-      }
-      .not-selected-alignment {
-        background: $disabled !important;
-
-        .alignment-header {
-          color: var(--secondary-text-color);
+          margin: 8px;
+          border: solid 4px transparent;
         }
 
-        .alignment-icon {
-          fill: var(--secondary-text-color);
+        .selected-alignment {
+          border: solid 4px var(--secondary-text-color) !important;
+        }
+        .not-selected-alignment {
+          background: $disabled !important;
         }
       }
     }
 
     #description-textareas-area {
-      margin-top: 32px;
+      padding: 0 72px;
 
-      .textarea-area {
-        display: flex;
-        flex-direction: column;
-        flex-grow: 1;
-
-        textarea {
-          width: inherit;
-        }
-      }
-
-      #three-textareas {
-        display: flex;
-      }
-
-      #bonds-area {
-        padding: 0 32px;
+      .description-textarea {
+        margin: 8px;
       }
     }
   }
 }
 
+@media (max-width: $tablet) {
+  #description-scoll-area {
+    height: 75% !important;
+  }
+}
+
 @media (max-width: $phone) {
-  #alignments-area {
-    width: $alignment-size !important;
-
-    .description-alignment {
-      margin: $alignment-margin/2 0 !important;
-    }
-  }
-
-  #three-textareas {
-    flex-direction: column;
-  }
-
-  #bonds-area {
-    padding: 0 !important;
+  #description-scoll-area {
+    height: 55% !important;
   }
 }
 </style>

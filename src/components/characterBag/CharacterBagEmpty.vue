@@ -1,38 +1,24 @@
+<script lang="ts" setup>
+import { useUserStore } from '@/stores/user';
+
+const userStore = useUserStore();
+</script>
+
 <template>
   <div id="empty-character-bag">
-    <h1 id="empty-header-welcome">
-      {{ $t('character_bag.empty.welcome_start') }} {{ username
+    <h1 id="empty-header-welcome" class="ma-0">
+      {{ $t('character_bag.empty.welcome_start') }} {{ userStore.usernameGetter
       }}{{ $t('character_bag.empty.welcome_end') }}
     </h1>
-    <h1 id="empty-header-click">
+    <h1 id="empty-header-click" class="mt-0 mb-8">
       {{ $t('character_bag.empty.press_button') }}
     </h1>
   </div>
 </template>
 
-<script>
-import { mapGetters } from 'vuex';
-
-export default {
-  name: 'CharacterBagEmpty',
-  computed: {
-    ...mapGetters('users', ['username']),
-  },
-};
-</script>
-
 <style lang="scss" scoped>
 #empty-character-bag {
   text-align: center;
-
-  #empty-header-welcome {
-    margin: 0;
-  }
-
-  #empty-header-click {
-    margin-top: 0;
-    margin-bottom: 32px;
-  }
 }
 
 @media (max-width: $phone) {

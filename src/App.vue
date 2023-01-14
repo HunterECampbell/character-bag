@@ -1,82 +1,76 @@
-<template>
-  <main id="app">
-    <Header />
+<script lang="ts" setup>
+import { onMounted, watch } from 'vue';
+import { useTheme } from 'vuetify';
+import { useGeneralStore } from '@/stores/general';
 
-    <router-view to="/" />
+import BagLoader from '@/components/general/BagLoader.vue';
+import HeaderBar from '@/components/general/HeaderBar.vue';
 
-    <Alert :message="alertMessage" :showError="showAlertError" :showSuccess="showAlertSuccess" />
-  </main>
-</template>
+const vuetifyTheme = useTheme();
 
-<script>
-import { mapGetters, mapMutations } from 'vuex';
-import Alert from '@/components/general/Alert.vue';
-import Header from '@/components/general/Header.vue';
+const generalStore = useGeneralStore();
 
-export default {
-  name: 'App',
-  components: {
-    Alert,
-    Header,
+onMounted(async () => {
+  generalStore.setIsLoading(true);
+
+  try {
+    window.addEventListener('resize', updateBackground);
+    generalStore.setThemeColor();
+  } catch {
+    generalStore.setIsLoading(false);
+  }
+
+  // TODO: Call backend to see if user is already authenticated
+
+  generalStore.setIsLoading(false);
+});
+
+watch(
+  () => generalStore.currentColorGetter,
+  (currentColor) => {
+    vuetifyTheme.global.name.value = currentColor;
   },
-  computed: {
-    ...mapGetters('general', [
-      'alertMessage',
-      'currentColor',
-      'showAlertError',
-      'showAlertSuccess',
-    ]),
-  },
-  async created() {
-    this.setIsLoading(true);
+);
 
-    window.addEventListener('resize', this.updateBackground);
-    this.setBackgroundColor();
-
-    const user = await this.$gapi.getCurrentUser();
-    const [userInfo, authData] = await Promise.all([
-      user.getBasicProfile(),
-      user.getAuthResponse(),
-    ]);
-
-    if (userInfo && Object.entries(authData).length > 0) {
-      const [username, email, token] = await Promise.all([
-        userInfo.getGivenName(),
-        userInfo.getEmail(),
-        authData.id_token,
-      ]);
-
-      let payload = {
-        username,
-        email,
-        token,
-      };
-      this.setUserData(payload);
-    } else this.setUserData({});
-
-    this.setIsLoading(false);
-  },
-  methods: {
-    ...mapMutations('general', ['setBackgroundColor', 'setIsLoading']),
-    ...mapMutations('users', ['setUserData']),
-    updateBackground() {
-      this.setBackgroundColor({ color: this.currentColor, forceUpdate: true });
-    },
-  },
+const updateBackground = () => {
+  generalStore.setThemeColor({ color: generalStore.currentColor, forceUpdate: true });
 };
 </script>
 
-<!-- The trianglify background won't work if this is scoped -->
-<!-- eslint-disable-next-line vue-scoped-css/enforce-style-type -->
-<style lang="scss">
+<template>
+  <v-app id="app" class="h-screen overflow-auto d-flex flex-column">
+    <HeaderBar />
+
+    <v-main>
+      <router-view />
+
+      <BagLoader :isLoading="generalStore.isLoadingGetter" />
+      <v-alert
+        id="global-alert"
+        v-model="generalStore.showAlert"
+        class="elevation-4 rounded-lg"
+        :type="generalStore.alertTypeGetter"
+        width="fit-content"
+        max-height="64px"
+        location="bottom center"
+        position="absolute"
+        closable
+      >
+        {{ generalStore.alertMessageGetter }}
+      </v-alert>
+    </v-main>
+  </v-app>
+</template>
+
+<style lang="scss" scoped>
 #app {
   font-family: Avenir, Helvetica, Arial, sans-serif;
-  height: 100vh;
   width: 100vw;
-  display: flex;
-  color: var(--primary-text-color);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
+  color: $global-dark;
+  background: transparent;
+
+  #global-alert {
+    bottom: 32px !important;
+  }
 }
 </style>

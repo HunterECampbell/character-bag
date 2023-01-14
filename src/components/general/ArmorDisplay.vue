@@ -1,396 +1,286 @@
-<template>
-  <div class="armor-display" :class="{ 'no-wrapper card': !hasWrapper }">
-    <div class="icons-area">
-      <div class="left-icon-area">
-        <mdicon v-if="proficient" class="proficient-icon" name="star" />
-        <div v-if="proficient" class="tooltip">
-          {{ $t('general_labels.proficient') }}
-        </div>
+<script lang="ts" setup>
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { mdiEarHearing, mdiCheckBold, mdiShield, mdiStar } from '@mdi/js';
 
-        <mdicon v-if="equipped" class="equipped-icon" name="check-bold" />
-        <div v-if="equipped" class="tooltip">
-          {{ $t('general_labels.equipped') }}
-        </div>
-      </div>
+import HeavyWeightIcon from '@/assets/svg-components/weight-heavy-icon.vue';
+import LightWeightIcon from '@/assets/svg-components/weight-light-icon.vue';
+import MediumWeightIcon from '@/assets/svg-components/weight-medium-icon.vue';
+import NonmetalShieldIcon from '@/assets/svg-components/armor-nonmetal-shield-icon.vue';
 
-      <div class="right-icon-area">
-        <mdicon
-          v-if="armorData.stealthDisadvantage"
-          class="stealth-disadvantage-icon"
-          name="earHearing"
-        />
-        <div v-if="armorData.stealthDisadvantage" class="tooltip">
-          {{ $t('skills.stealth') }} {{ $t('general_labels.disadvantage') }}
-        </div>
+import type { Armor } from '@/global-types';
 
-        <LightWeightIcon
-          v-if="
-            armorData.armorType === $t('armors.types.light_armor') ||
-            armorData.armorType === $t('armors.types.nonmetal_light_armor')
-          "
-          class="light-armor-icon custom-armor-icon"
-        />
-        <div
-          v-if="
-            armorData.armorType === $t('armors.types.light_armor') ||
-            armorData.armorType === $t('armors.types.nonmetal_light_armor')
-          "
-          class="tooltip"
-        >
-          {{ $t('armors.types.light_armor') }}
-        </div>
+export interface Props {
+  armor: Armor;
+  disabled?: boolean;
+  displayOnly?: boolean;
+  dexterity?: number;
+  equipped?: boolean;
+  proficient?: boolean;
+}
+const componentProps = withDefaults(defineProps<Props>(), {
+  dexterity: 0,
+  disabled: false,
+  displayOnly: false,
+  equipped: false,
+  proficient: false,
+});
 
-        <MediumWeightIcon
-          v-if="armorData.armorType === $t('armors.types.medium_armor')"
-          class="medium-armor-icon custom-armor-icon"
-        />
-        <div v-if="armorData.armorType === $t('armors.types.medium_armor')" class="tooltip">
-          {{ $t('armors.types.medium_armor') }}
-        </div>
+const { t } = useI18n();
 
-        <HeavyWeightIcon
-          v-if="armorData.armorType === $t('armors.types.heavy_armor')"
-          class="heavy-armor-icon custom-armor-icon"
-        />
-        <div v-if="armorData.armorType === $t('armors.types.heavy_armor')" class="tooltip">
-          {{ $t('armors.types.heavy_armor') }}
-        </div>
+const dexterityDisplayValue = computed((): number => {
+  let dexDisplayValue = componentProps.armor.armorClassWithDex ? componentProps.dexterity : 0;
 
-        <mdicon
-          v-if="armorData.armorType === $t('armors.types.shields')"
-          class="shield-icon"
-          name="shield"
-        />
-        <div v-if="armorData.armorType === $t('armors.types.shields')" class="tooltip">
-          {{ $t('armors.types.shield') }}
-        </div>
+  if (componentProps.armor?.dexMax) {
+    dexDisplayValue =
+      componentProps.armor.dexMax && componentProps.armor.dexMax >= componentProps.dexterity
+        ? Math.abs(componentProps.dexterity)
+        : componentProps.armor.dexMax;
+  }
 
-        <NonmetalShieldIcon
-          v-if="armorData.armorType === $t('armors.types.nonmetal_shields')"
-          class="nonmetal-shield-icon custom-armor-icon"
-        />
-        <div v-if="armorData.armorType === $t('armors.types.nonmetal_shields')" class="tooltip">
-          {{ $t('armors.types.nonmetal_shield') }}
-        </div>
-      </div>
-    </div>
+  return dexDisplayValue;
+});
+const isAShield = computed((): boolean => {
+  return (
+    componentProps.armor.armorType === t('armors.types.shields') ||
+    componentProps.armor.armorType === t('armors.types.nonmetal_shields')
+  );
+});
+const totalAC = computed((): string => {
+  let AC: string | number = componentProps.armor.armorClass;
 
-    <div class="scroll-area">
-      <div class="main-details-area">
-        <h1 class="armor-name">{{ armorData.name }}</h1>
-        <h2 class="armor-total-ac">{{ TotalAC }} {{ $t('stats.abbreviated.armor_class') }}</h2>
-        <p class="armor-ac-calculation-example">
-          ({{ armorData.armorClass }} {{ dexterity >= 0 ? '+' : '-' }}
-          {{ dexterityDisplayValue }}
-          {{ $t('stats.abbreviated.dexterity') }})
-        </p>
-      </div>
+  if (componentProps.armor?.armorClassWithDex) {
+    if (componentProps.armor?.dexMax) {
+      AC +=
+        componentProps.armor.dexMax >= componentProps.dexterity
+          ? componentProps.dexterity
+          : componentProps.armor.dexMax;
+    } else AC += componentProps.dexterity;
+  }
 
-      <div v-if="armorData.requiredStrength" class="strength-area">
-        <p class="strength-title">
-          {{ $t('general_labels.required') }} {{ $t('stats.abbreviated.strength') }}
-        </p>
-        <p class="strength-value">{{ armorData.requiredStrength }}</p>
-      </div>
+  if (isAShield.value) AC = `+${AC}`;
 
-      <div class="don-doff-area">
-        <div class="don-area">
-          <p class="don-doff-title don-title">{{ $t('armors.don_time') }}</p>
-          <div class="tooltip">
-            {{ $t('armors.descriptions.don') }}
-          </div>
-          <p class="don-doff-value">{{ armorData.donTime }}</p>
-        </div>
-        <div class="vertical-divider" />
-        <div class="doff-area">
-          <p class="don-doff-title doff-title">{{ $t('armors.doff_time') }}</p>
-          <div class="tooltip">
-            {{ $t('armors.descriptions.doff') }}
-          </div>
-          <p class="don-doff-value">{{ armorData.doffTime }}</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</template>
+  return AC.toString();
+});
 
-<script>
-import HeavyWeightIcon from '@/assets/icons/WeightIcons/HeavyWeightIcon.vue';
-import LightWeightIcon from '@/assets/icons/WeightIcons/LightWeightIcon.vue';
-import MediumWeightIcon from '@/assets/icons/WeightIcons/MediumWeightIcon.vue';
-import NonmetalShieldIcon from '@/assets/icons/ArmorIcons/NonmetalShieldIcon.vue';
-
-export default {
-  name: 'ArmorDisplay',
-  components: {
-    HeavyWeightIcon,
-    LightWeightIcon,
-    MediumWeightIcon,
-    NonmetalShieldIcon,
-  },
-  props: {
-    armorData: {
-      type: Object,
-      required: true,
-    },
-    dexterity: {
-      type: Number,
-      required: false,
-      default: 0,
-    },
-    equipped: {
-      type: Boolean,
-      required: false,
-      default: false,
-    },
-    hasWrapper: {
-      type: Boolean,
-      required: false,
-      default: false,
-    },
-    proficient: {
-      type: Boolean,
-      required: false,
-      default: false,
-    },
-  },
-  computed: {
-    dexterityDisplayValue() {
-      let dexDisplayValue = this.armorData.armorClassWithDex ? this.dexterity : 0;
-
-      if (this.armorData.dexMax)
-        dexDisplayValue =
-          this.armorData.dexMax && this.armorData.dexMax >= this.dexterity
-            ? Math.abs(this.dexterity)
-            : this.armorData.dexMax;
-
-      return dexDisplayValue;
-    },
-    isAShield() {
-      return (
-        this.armorData.armorType === this.$t('armors.types.shields') ||
-        this.armorData.armorType === this.$t('armors.types.nonmetal_shields')
-      );
-    },
-    TotalAC() {
-      let AC = this.armorData.armorClass;
-
-      if (this.armorData.armorClassWithDex) {
-        if (this.armorData.dexMax)
-          AC += this.armorData.dexMax >= this.dexterity ? this.dexterity : this.armorData.dexMax;
-        else AC += this.dexterity;
-      }
-
-      if (this.isAShield) AC = `+${AC}`;
-
-      return AC;
-    },
-  },
-};
+const iconSize = '28px';
 </script>
+
+<template>
+  <v-btn
+    class="armor-display pa-3 rounded-lg"
+    :class="{ 'armor-display-only': componentProps.displayOnly }"
+    color="primary"
+    :elevation="componentProps.disabled ? 0 : 4"
+    :disabled="componentProps.disabled"
+    height="250px"
+    width="225px"
+    :ripple="!componentProps.displayOnly"
+  >
+    <div class="armor-display-area d-flex justify-center align-center flex-column">
+      <div class="icons-area mb-2 d-flex justify-space-between">
+        <div class="left-icon-area d-flex text-left">
+          <v-tooltip v-if="componentProps.proficient" location="bottom">
+            <template #activator="{ props }">
+              <v-icon
+                v-bind="props"
+                class="proficient-icon armor-display-icon"
+                color="primary-text-color"
+                :icon="mdiStar"
+                :size="iconSize"
+              />
+            </template>
+            <span>{{ $t('general_labels.proficient') }}</span>
+          </v-tooltip>
+
+          <v-tooltip v-if="componentProps.equipped" location="bottom">
+            <template #activator="{ props }">
+              <v-icon
+                v-bind="props"
+                class="equipped-icon armor-display-icon"
+                color="primary-text-color"
+                :icon="mdiCheckBold"
+                :size="iconSize"
+              />
+            </template>
+            <span>{{ $t('general_labels.equipped') }}</span>
+          </v-tooltip>
+        </div>
+
+        <div class="right-icon-area mr-2 d-flex text-right">
+          <v-tooltip v-if="componentProps.armor.stealthDisadvantage" location="bottom">
+            <template #activator="{ props }">
+              <v-icon
+                v-bind="props"
+                class="equipped-icon armor-display-icon"
+                color="primary-text-color"
+                :icon="mdiEarHearing"
+                :size="iconSize"
+              />
+            </template>
+            <span>{{ $t('skills.stealth') }} {{ $t('general_labels.disadvantage') }}</span>
+          </v-tooltip>
+
+          <v-tooltip
+            v-if="
+              componentProps.armor.armorType === $t('armors.types.light_armor') ||
+              componentProps.armor.armorType === $t('armors.types.nonmetal_light_armor')
+            "
+            location="bottom"
+          >
+            <template #activator="{ props }">
+              <LightWeightIcon
+                v-bind="props"
+                class="light-armor-icon custom-armor-icon armor-display-icon"
+              />
+            </template>
+            <span>{{ $t('armors.types.light_armor') }}</span>
+          </v-tooltip>
+
+          <v-tooltip
+            v-if="componentProps.armor.armorType === $t('armors.types.medium_armor')"
+            location="bottom"
+          >
+            <template #activator="{ props }">
+              <MediumWeightIcon
+                v-bind="props"
+                class="medium-armor-icon custom-armor-icon armor-display-icon"
+              />
+            </template>
+            <span>{{ $t('armors.types.medium_armor') }}</span>
+          </v-tooltip>
+
+          <v-tooltip
+            v-if="componentProps.armor.armorType === $t('armors.types.heavy_armor')"
+            location="bottom"
+          >
+            <template #activator="{ props }">
+              <HeavyWeightIcon
+                v-bind="props"
+                class="heavy-armor-icon custom-armor-icon armor-display-icon"
+              />
+            </template>
+            <span>{{ $t('armors.types.heavy_armor') }}</span>
+          </v-tooltip>
+
+          <v-tooltip
+            v-if="componentProps.armor.armorType === $t('armors.types.shields')"
+            location="bottom"
+          >
+            <template #activator="{ props }">
+              <v-icon
+                v-bind="props"
+                class="shield-icon armor-display-icon"
+                color="primary-text-color"
+                :icon="mdiShield"
+                :size="iconSize"
+              />
+            </template>
+            <span>{{ $t('armors.types.shield') }}</span>
+          </v-tooltip>
+
+          <v-tooltip
+            v-if="componentProps.armor.armorType === $t('armors.types.nonmetal_shields')"
+            location="bottom"
+          >
+            <template #activator="{ props }">
+              <NonmetalShieldIcon
+                v-bind="props"
+                class="nonmetal-shield-icon custom-armor-icon armor-display-icon"
+              />
+            </template>
+            <span>{{ $t('armors.types.nonmetal_shields') }}</span>
+          </v-tooltip>
+        </div>
+      </div>
+
+      <div class="scroll-area px-2 overflow-auto flex-grow-1">
+        <div class="main-details-area mb-4">
+          <h1 class="armor-name">{{ componentProps.armor.name }}</h1>
+          <h2 class="armor-total-ac">{{ totalAC }} {{ $t('stats.abbreviated.armor_class') }}</h2>
+          <p class="armor-ac-calculation-example">
+            ({{ componentProps.armor.armorClass }} {{ componentProps.dexterity >= 0 ? '+' : '-' }}
+            {{ dexterityDisplayValue }}
+            {{ $t('stats.abbreviated.dexterity') }})
+          </p>
+        </div>
+
+        <div v-if="componentProps.armor.requiredStrength" class="strength-area mb-4">
+          <p class="strength-title">
+            {{ $t('general_labels.required') }} {{ $t('stats.abbreviated.strength') }}
+          </p>
+          <p class="strength-value">{{ componentProps.armor.requiredStrength }}</p>
+        </div>
+
+        <div class="don-doff-area d-flex justify-space-between align-center">
+          <div class="don-area">
+            <v-tooltip location="bottom">
+              <template #activator="{ props }">
+                <p v-bind="props" class="don-doff-title don-title">{{ $t('armors.don_time') }}</p>
+              </template>
+              <span>{{ $t('armors.descriptions.don') }}</span>
+            </v-tooltip>
+            <p class="don-doff-value">{{ componentProps.armor.donTime }}</p>
+          </div>
+
+          <v-divider class="rounded-lg mx-1" thickness="4px" color="white" vertical />
+
+          <div class="doff-area">
+            <v-tooltip location="bottom">
+              <template #activator="{ props }">
+                <p v-bind="props" class="don-doff-title doff-title">{{ $t('armors.doff_time') }}</p>
+              </template>
+              <span>{{ $t('armors.descriptions.doff') }}</span>
+            </v-tooltip>
+            <p class="don-doff-value">{{ componentProps.armor.doffTime }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </v-btn>
+</template>
 
 <style lang="scss" scoped>
 .armor-display {
-  height: 250px !important;
-  max-height: 250px !important;
-  min-height: 250px !important;
-  width: 210px !important;
-  max-width: 210px !important;
-  min-width: 210px !important;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: center;
   position: relative;
 
+  * {
+    color: var(--primary-text-color);
+    font-weight: bold;
+  }
+
   .icons-area {
-    position: absolute;
     width: 100%;
     top: 8px;
 
-    .left-icon-area {
-      text-align: left;
-      margin-left: 8px;
-      display: flex;
+    .stealth-disadvantage-icon {
+      -webkit-transform: scaleX(-1);
+      transform: scaleX(-1);
+    }
 
-      .tooltip {
-        width: 100px;
-        position: absolute;
-        margin-top: 28px;
-        margin-left: 2px;
-      }
-      .proficient-icon {
-        cursor: pointer;
-        padding-right: 4px;
+    .custom-armor-icon {
+      height: 24px;
+      padding-left: 4px;
 
-        &:hover + .tooltip {
-          visibility: visible;
-          animation: fade-in 0.3s;
-          animation-fill-mode: forwards;
-        }
-        &:not(:hover) + .tooltip {
-          animation: fade-out 0.3s;
-          animation-fill-mode: forwards;
-        }
-
-        ~ .equipped-icon {
-          + .tooltip {
-            margin-left: 29px;
-          }
-        }
-      }
-      .equipped-icon {
-        cursor: pointer;
-
-        &:hover + .tooltip {
-          visibility: visible;
-          animation: fade-in 0.3s;
-          animation-fill-mode: forwards;
-        }
-        &:not(:hover) + .tooltip {
-          animation: fade-out 0.3s;
-          animation-fill-mode: forwards;
-        }
+      ::v-deep(path) {
+        fill: var(--primary-text-color);
       }
     }
 
-    .right-icon-area {
-      margin-right: 10px;
-      display: flex;
-      position: absolute;
-      right: 0;
-      top: 4px;
+    .armor-display-icon {
+      cursor: pointer;
+    }
 
-      .tooltip {
-        width: 175px;
-        position: absolute;
-        margin-top: 28px;
-        right: -14px;
-      }
-
-      .custom-armor-icon {
-        cursor: pointer;
-        height: 24px;
-        padding-left: 4px;
-
-        ::v-deep path {
-          fill: var(--primary-text-color);
-        }
-      }
-
-      .stealth-disadvantage-icon {
-        cursor: pointer;
-        -webkit-transform: scaleX(-1);
-        transform: scaleX(-1);
-
-        &:hover + .tooltip {
-          visibility: visible;
-          animation: fade-in 0.3s;
-          animation-fill-mode: forwards;
-        }
-        &:not(:hover) + .tooltip {
-          animation: fade-out 0.3s;
-          animation-fill-mode: forwards;
-        }
-      }
-
-      .light-armor-icon {
-        cursor: pointer;
-
-        &:hover + .tooltip {
-          visibility: visible;
-          animation: fade-in 0.3s;
-          animation-fill-mode: forwards;
-        }
-        &:not(:hover) + .tooltip {
-          animation: fade-out 0.3s;
-          animation-fill-mode: forwards;
-        }
-      }
-
-      .medium-armor-icon {
-        cursor: pointer;
-
-        &:hover + .tooltip {
-          visibility: visible;
-          animation: fade-in 0.3s;
-          animation-fill-mode: forwards;
-        }
-        &:not(:hover) + .tooltip {
-          animation: fade-out 0.3s;
-          animation-fill-mode: forwards;
-        }
-      }
-
-      .heavy-armor-icon {
-        cursor: pointer;
-
-        &:hover + .tooltip {
-          visibility: visible;
-          animation: fade-in 0.3s;
-          animation-fill-mode: forwards;
-        }
-        &:not(:hover) + .tooltip {
-          animation: fade-out 0.3s;
-          animation-fill-mode: forwards;
-        }
-      }
-
-      .shield-icon {
-        cursor: pointer;
-        padding-left: 4px;
-
-        &:hover + .tooltip {
-          visibility: visible;
-          animation: fade-in 0.3s;
-          animation-fill-mode: forwards;
-        }
-        &:not(:hover) + .tooltip {
-          animation: fade-out 0.3s;
-          animation-fill-mode: forwards;
-        }
-      }
-
-      .nonmetal-shield-icon {
-        cursor: pointer;
-
-        &:hover + .tooltip {
-          visibility: visible;
-          animation: fade-in 0.3s;
-          animation-fill-mode: forwards;
-        }
-        &:not(:hover) + .tooltip {
-          animation: fade-out 0.3s;
-          animation-fill-mode: forwards;
-        }
-      }
+    .shield-icon {
+      padding-left: 4px;
     }
   }
 
   .scroll-area {
-    overflow: auto;
-    margin-top: 15%;
-    padding: 0 8px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    flex-grow: 1;
-    margin-top: 48px;
-
+    width: 100%;
     .main-details-area {
-      margin-bottom: 16px;
-
-      .armor-name,
-      .armor-total-ac,
-      .armor-ac-calculation-example {
-        text-align: center;
-        color: var(--primary-text-color);
-        margin: 0;
-        font-size: 16px;
-      }
-
       .armor-name {
-        font-size: 28px;
+        font-size: 20px;
       }
 
       .armor-total-ac {
@@ -403,82 +293,22 @@ export default {
     }
 
     .strength-area {
-      margin-bottom: 16px;
-      text-align: center;
-      font-weight: bold;
-
       .strength-title {
-        font-size: 20px;
-        margin: 0;
+        font-size: 17px;
       }
 
       .strength-value {
         font-size: 32px;
-        margin: 0;
       }
     }
 
     .don-doff-area {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-
-      .don-doff-title,
-      .don-doff-value {
-        text-align: center;
-        margin: 0;
-      }
-
       .don-doff-title {
-        font-size: 16px;
-      }
-
-      .tooltip {
-        width: 175px;
-        position: absolute;
-        right: -4px;
-        top: 58%;
-      }
-
-      .don-title {
-        cursor: pointer;
-
-        &:hover + .tooltip {
-          visibility: visible;
-          animation: fade-in 0.3s;
-          animation-fill-mode: forwards;
-        }
-        &:not(:hover) + .tooltip {
-          animation: fade-out 0.3s;
-          animation-fill-mode: forwards;
-        }
-      }
-
-      .doff-title {
-        cursor: pointer;
-
-        &:hover + .tooltip {
-          visibility: visible;
-          animation: fade-in 0.3s;
-          animation-fill-mode: forwards;
-        }
-        &:not(:hover) + .tooltip {
-          animation: fade-out 0.3s;
-          animation-fill-mode: forwards;
-        }
+        margin-bottom: 4px;
       }
 
       .don-doff-value {
-        font-weight: bold;
-        font-size: 20px;
-      }
-
-      .vertical-divider {
-        width: 4px;
-        height: 50px;
-        border-radius: 8px;
-        background: rgba($global-white, 0.5);
-        margin: 0 12px;
+        font-size: 17px;
       }
     }
   }
@@ -486,20 +316,25 @@ export default {
     background: rgba(white, 0.7);
   }
 }
+.armor-display-only {
+  cursor: default;
 
-.no-wrapper {
-  background: var(--primary-color) !important;
+  &::before {
+    color: transparent;
+  }
+
+  &:hover {
+    color: var(--primary-color) !important;
+  }
 }
 
-@media (max-width: $phone) {
-  .armor-display {
-    width: 200px !important;
-    max-width: 200px !important;
-    min-width: 200px !important;
-
-    .scroll-area {
-      padding: 0;
-    }
-  }
+$armor-display-height: 200px;
+$armor-display-width: 195px;
+.armor-display-area {
+  height: $armor-display-height;
+  max-height: $armor-display-height;
+  width: $armor-display-width;
+  max-width: $armor-display-width;
+  white-space: pre-line;
 }
 </style>
