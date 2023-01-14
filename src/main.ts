@@ -8,7 +8,6 @@ import { worker } from '@/mocks/handlers';
 
 if (import.meta.env.MODE === 'development') {
   worker.start();
-  console.log('enter');
 }
 
 const app = createApp(App);
