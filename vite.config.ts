@@ -1,7 +1,6 @@
 import { fileURLToPath, URL } from 'node:url';
 
 import { defineConfig } from 'vite';
-import { quasar, transformAssetUrls } from '@quasar/vite-plugin';
 import vue from '@vitejs/plugin-vue';
 import vueI18nPlugin from '@intlify/unplugin-vue-i18n/vite';
 
@@ -18,15 +17,7 @@ export default defineConfig({
       },
     },
   },
-  plugins: [
-    quasar({
-      sassVariables: '@/styles/index.scss',
-    }),
-    vue({
-      template: { transformAssetUrls },
-    }),
-    vueI18nPlugin({}),
-  ],
+  plugins: [vue(), vueI18nPlugin({})],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

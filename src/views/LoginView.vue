@@ -1,7 +1,9 @@
-<script lang="ts" setup></script>
+<script lang="ts" setup>
+import MyCard from '@/components/my-components/MyCard.vue';
+</script>
 
 <template>
-  <div id="login-view" class="d-flex justify-center align-center">
+  <my-card id="login-view" height="80%" width="40%">
     Whereas disregard and contempt for human rights have resulted
-  </div>
+  </my-card>
 </template>
