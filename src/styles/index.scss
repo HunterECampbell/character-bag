@@ -1,0 +1,19 @@
+@import '@/styles/classes.scss';
+@import '@/styles/quasar-variables.scss';
+@import '@/styles/variables.scss';
+
+html {
+  height: 100vh;
+  width: 100vw;
+}
+body {
+  @extend .d-flex;
+  @extend .flex-column;
+  @extend .justify-center;
+  @extend .align-center;
+
+  height: 100%;
+  width: 100%;
+  font-family: 'Inter', sans-serif !important;
+  background: $global-white;
+}
