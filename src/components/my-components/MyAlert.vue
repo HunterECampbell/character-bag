@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { mdiCheckCircle, mdiCloseCircle } from '@mdi/js';
+import { mdiCheckCircle, mdiClose, mdiCloseCircle } from '@mdi/js';
 import { useGeneralStore } from '@/stores/general/general.store';
 
 import SvgIcon from '@jamescoyle/vue-icon';
@@ -25,19 +25,28 @@ const alertTypes = [
       'my-alert-success': generalStore.alertType === 'success',
       'my-alert-error': generalStore.alertType === 'error',
     }"
-    class="px-4"
+    class="px-4 rounded-sm"
   >
     <div v-for="alertType in alertTypes" :key="alertType.name">
       <div
         v-if="generalStore.alertType === alertType.name"
         :id="`${alertType.name}-alert`"
-        class="alert-area"
+        class="alert-area d-flex flex-column"
       >
-        <div class="alert-title-area">
-          <svg-icon :id="`${alertType.name}-icon`" type="mdi" :path="alertType.icon" />
-          <p class="alert-title">{{ $t(`alert.${alertType.name}_title`) }}</p>
+        <div class="alert-title-area d-flex justify-space-between align-center">
+          <div class="alert-icon-and-title-area d-flex align-center">
+            <svg-icon :id="`${alertType.name}-icon`" type="mdi" :path="alertType.icon" />
+            <p class="alert-title pl-2">{{ $t(`alert.${alertType.name}_title`) }}</p>
+          </div>
+
+          <button
+            class="alert-close-btn pa-0 ml-2 transition rounded-sm d-flex align-center justify-center"
+            @click="generalStore.hideAlertModal"
+          >
+            <svg-icon type="mdi" size="16px" :path="mdiClose" />
+          </button>
         </div>
-        <p class="alert-message">{{ generalStore.alertMessage }}</p>
+        <p class="alert-message pl-8 mt-n1">{{ generalStore.alertMessage }}</p>
       </div>
     </div>
   </div>
@@ -47,35 +56,29 @@ const alertTypes = [
 #my-alert {
   position: absolute;
   z-index: 1000;
-  bottom: 64px;
-  border-radius: 4px;
 
-  .alert-area {
-    @extend .d-flex;
-    @extend .flex-column;
+  #success-icon {
+    color: $success;
+  }
+  #error-icon {
+    color: $error;
+  }
 
-    .alert-title-area {
-      @extend .d-flex;
-      @extend .align-center;
+  .alert-title {
+    font-weight: bold;
+  }
 
-      #success-icon {
-        color: $success;
-      }
-      #error-icon {
-        color: $error;
-      }
-
-      .alert-title {
-        @extend .pl-2;
-
-        font-weight: bold;
-      }
+  $close-btn-size: 24px;
+  .alert-close-btn {
+    &:hover {
+      background: rgba(black, 0.1);
     }
 
-    .alert-message {
-      @extend .pl-8;
-      @extend .mt-n1;
-    }
+    cursor: pointer;
+    height: $close-btn-size;
+    width: $close-btn-size;
+    border: none;
+    background: none;
   }
 }
 .my-alert-success {

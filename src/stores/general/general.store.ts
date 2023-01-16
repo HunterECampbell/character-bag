@@ -12,11 +12,11 @@ interface GeneralStoreState {
 
 export const useGeneralStore = defineStore('general', {
   state: (): GeneralStoreState => ({
-    _alertMessage: 'There was a problem opening your Characer Bag.',
+    _alertMessage: '',
     _alertType: 'success',
     _loading: false,
     _loadingMessage: '',
-    _showAlert: true,
+    _showAlert: false,
   }),
 
   getters: {
@@ -38,19 +38,24 @@ export const useGeneralStore = defineStore('general', {
   },
 
   actions: {
-    setLoading(value: boolean, message?: string) {
+    hideAlertModal(): void {
+      this._showAlert = false;
+
+      setTimeout((): void => {
+        this._alertMessage = '';
+      }, 1000);
+    },
+    setLoading(value: boolean, message?: string): void {
       this._loading = value;
       this._loadingMessage = message || '';
-      console.log('message', this._loadingMessage);
     },
-    showAlertModal(type: AlertType, message: string) {
+    showAlertModal(type: AlertType, message: string): void {
       this._alertType = type;
       this._alertMessage = message;
       this._showAlert = true;
 
-      setTimeout(() => {
-        this._showAlert = false;
-        this._alertMessage = '';
+      setTimeout((): void => {
+        this.hideAlertModal();
       }, 7000);
     },
   },

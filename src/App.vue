@@ -11,6 +11,26 @@ const generalStore = useGeneralStore();
 <template>
   <RouterView />
 
-  <my-alert v-if="generalStore.showAlert" />
+  <my-alert
+    :class="{ 'show-alert': generalStore.showAlert, 'hide-alert': !generalStore.showAlert }"
+  />
   <my-loader v-if="generalStore.loading" />
 </template>
+
+<style lang="scss" scoped>
+$transition-duration: 0.2s;
+.show-alert {
+  visibility: visible;
+  opacity: 1;
+  bottom: 48px;
+  transition: visibility $transition-duration, opacity $transition-duration,
+    bottom $transition-duration linear;
+}
+.hide-alert {
+  display: hidden;
+  opacity: 0;
+  bottom: 32px;
+  transition: visibility $transition-duration, opacity $transition-duration,
+    bottom $transition-duration linear;
+}
+</style>

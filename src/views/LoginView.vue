@@ -14,6 +14,7 @@ const { t } = useI18n();
 const userStore = useUserStore();
 
 useOneTap({
+  cancelOnTapOutside: false,
   onSuccess: (response: CredentialResponse): Promise<void> => loginSucceeded(response),
   onError: (): void => loginFailed(),
 });
@@ -21,7 +22,7 @@ useOneTap({
 const loginFailed = (): void => {
   console.error('Google Login Failed');
   generalStore.setLoading(false);
-  // generalStore.showAlertError(t('login.login_error'));
+  generalStore.showAlertModal('error', t('login.alert_message'));
 };
 const loginSucceeded = async (response: CredentialResponse): Promise<void> => {
   generalStore.setLoading(true, t('login.loading_message'));
@@ -37,7 +38,7 @@ const loginSucceeded = async (response: CredentialResponse): Promise<void> => {
       sessionStorage.removeItem('jwt');
       sessionStorage.removeItem('loggedIn');
       generalStore.setLoading(false);
-      generalStore.showAlertModal('error', 'abcd');
+      generalStore.showAlertModal('error', t('login.alert_message'));
     }
   }
 };
@@ -58,10 +59,20 @@ const loginSucceeded = async (response: CredentialResponse): Promise<void> => {
 
 <style lang="scss" scoped>
 #login-view {
+  color: $global-dark;
+
   #login-main-top-area {
     #login-icon {
       fill: none;
       height: 300px;
+
+      ::v-deep(path) {
+        stroke: $global-dark;
+
+        &:last-child {
+          fill: $global-dark;
+        }
+      }
     }
   }
 }

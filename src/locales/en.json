@@ -1,10 +1,11 @@
 {
   "alert": {
     "success_title": "Success!",
-    "error_title": "Uh Oh!"
+    "error_title": "Looks like you rolled low."
   },
   "login": {
     "header": "Welcome to Character Bag!",
-    "loading_message": "Opening your Character Bag..."
+    "loading_message": "Opening your Character Bag...",
+    "alert_message": "There was a problem opening your Characer Bag."
   }
 }
