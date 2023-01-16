@@ -1,5 +1,6 @@
 {
   "login": {
-    "header": "Welcome to Character Bag!"
+    "header": "Welcome to Character Bag!",
+    "loading_message": "Opening your Character Bag..."
   }
 }

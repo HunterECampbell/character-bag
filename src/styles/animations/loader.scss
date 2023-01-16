@@ -1,0 +1,208 @@
+@keyframes loader {
+  0% {
+    stroke: white;
+    stroke-width: 1.5px;
+    transform: rotate(360deg) scale(0.9);
+  }
+  10% {
+    stroke: red;
+    stroke-width: 1.5px;
+    transform: rotate(720deg) scale(0.9);
+  }
+  20% {
+    stroke: orange;
+    stroke-width: 1.5px;
+    transform: rotate(1080deg) scale(0.9);
+  }
+  30% {
+    stroke: yellow;
+    stroke-width: 1.5px;
+    transform: rotate(1440deg) scale(0.9);
+  }
+  40% {
+    stroke: green;
+    stroke-width: 1.5px;
+    transform: rotate(1800deg) scale(0.9);
+  }
+  50% {
+    stroke: blue;
+    stroke-width: 1.5px;
+    transform: rotate(2160deg) scale(0.9);
+  }
+  60% {
+    stroke: indigo;
+    stroke-width: 1.5px;
+    transform: rotate(2520deg) scale(0.9);
+  }
+  70% {
+    stroke: violet;
+    stroke-width: 1.5px;
+    transform: rotate(2880deg) scale(0.9);
+  }
+  80% {
+    stroke: white;
+    stroke-width: 1.5px;
+    transform: rotate(3240deg) scale(0.9);
+  }
+  100% {
+    stroke: white;
+    stroke-width: 1.5px;
+    transform: scale(0.9);
+  }
+}
+@-webkit-keyframes loader {
+  0% {
+    stroke: white;
+    stroke-width: 1.5px;
+    transform: rotate(360deg) scale(0.9);
+  }
+  10% {
+    stroke: red;
+    stroke-width: 1.5px;
+    transform: rotate(720deg) scale(0.9);
+  }
+  20% {
+    stroke: orange;
+    stroke-width: 1.5px;
+    transform: rotate(1080deg) scale(0.9);
+  }
+  30% {
+    stroke: yellow;
+    stroke-width: 1.5px;
+    transform: rotate(1440deg) scale(0.9);
+  }
+  40% {
+    stroke: green;
+    stroke-width: 1.5px;
+    transform: rotate(1800deg) scale(0.9);
+  }
+  50% {
+    stroke: blue;
+    stroke-width: 1.5px;
+    transform: rotate(2160deg) scale(0.9);
+  }
+  60% {
+    stroke: indigo;
+    stroke-width: 1.5px;
+    transform: rotate(2520deg) scale(0.9);
+  }
+  70% {
+    stroke: violet;
+    stroke-width: 1.5px;
+    transform: rotate(2880deg) scale(0.9);
+  }
+  80% {
+    stroke: white;
+    stroke-width: 1.5px;
+    transform: rotate(3240deg) scale(0.9);
+  }
+  100% {
+    stroke: white;
+    stroke-width: 1.5px;
+    transform: scale(0.9);
+  }
+}
+@-moz-keyframes loader {
+  0% {
+    stroke: white;
+    stroke-width: 1.5px;
+    transform: rotate(360deg) scale(0.9);
+  }
+  10% {
+    stroke: red;
+    stroke-width: 1.5px;
+    transform: rotate(720deg) scale(0.9);
+  }
+  20% {
+    stroke: orange;
+    stroke-width: 1.5px;
+    transform: rotate(1080deg) scale(0.9);
+  }
+  30% {
+    stroke: yellow;
+    stroke-width: 1.5px;
+    transform: rotate(1440deg) scale(0.9);
+  }
+  40% {
+    stroke: green;
+    stroke-width: 1.5px;
+    transform: rotate(1800deg) scale(0.9);
+  }
+  50% {
+    stroke: blue;
+    stroke-width: 1.5px;
+    transform: rotate(2160deg) scale(0.9);
+  }
+  60% {
+    stroke: indigo;
+    stroke-width: 1.5px;
+    transform: rotate(2520deg) scale(0.9);
+  }
+  70% {
+    stroke: violet;
+    stroke-width: 1.5px;
+    transform: rotate(2880deg) scale(0.9);
+  }
+  80% {
+    stroke: white;
+    stroke-width: 1.5px;
+    transform: rotate(3240deg) scale(0.9);
+  }
+  100% {
+    stroke: white;
+    stroke-width: 1.5px;
+    transform: scale(0.9);
+  }
+}
+@-o-keyframes loader {
+  0% {
+    stroke: white;
+    stroke-width: 1.5px;
+    transform: rotate(360deg) scale(0.9);
+  }
+  10% {
+    stroke: red;
+    stroke-width: 1.5px;
+    transform: rotate(720deg) scale(0.9);
+  }
+  20% {
+    stroke: orange;
+    stroke-width: 1.5px;
+    transform: rotate(1080deg) scale(0.9);
+  }
+  30% {
+    stroke: yellow;
+    stroke-width: 1.5px;
+    transform: rotate(1440deg) scale(0.9);
+  }
+  40% {
+    stroke: green;
+    stroke-width: 1.5px;
+    transform: rotate(1800deg) scale(0.9);
+  }
+  50% {
+    stroke: blue;
+    stroke-width: 1.5px;
+    transform: rotate(2160deg) scale(0.9);
+  }
+  60% {
+    stroke: indigo;
+    stroke-width: 1.5px;
+    transform: rotate(2520deg) scale(0.9);
+  }
+  70% {
+    stroke: violet;
+    stroke-width: 1.5px;
+    transform: rotate(2880deg) scale(0.9);
+  }
+  80% {
+    stroke: white;
+    stroke-width: 1.5px;
+    transform: rotate(3240deg) scale(0.9);
+  }
+  100% {
+    stroke: white;
+    stroke-width: 1.5px;
+    transform: scale(0.9);
+  }
+}

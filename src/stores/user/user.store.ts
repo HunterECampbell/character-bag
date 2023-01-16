@@ -1,6 +1,5 @@
 import { defineStore } from 'pinia';
 import type { UserData } from '@/types';
-import { logout } from '@/utils';
 
 import { loginAPI } from './user.api';
 
