@@ -37,6 +37,7 @@ const loginSucceeded = async (response: CredentialResponse): Promise<void> => {
       sessionStorage.removeItem('jwt');
       sessionStorage.removeItem('loggedIn');
       generalStore.setLoading(false);
+      generalStore.showAlertModal('error', 'abcd');
     }
   }
 };

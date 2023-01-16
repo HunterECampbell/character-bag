@@ -7,7 +7,7 @@ const generalStore = useGeneralStore();
 </script>
 
 <template>
-  <div id="loader" class="flex-center-column">
+  <div id="my-loader" class="flex-center-column">
     <BagLogoIcon id="loader-icon" />
     <h1 v-if="generalStore.loadingMessage" id="loader-message">
       {{ generalStore.loadingMessage }}
@@ -16,7 +16,7 @@ const generalStore = useGeneralStore();
 </template>
 
 <style lang="scss" scoped>
-#loader {
+#my-loader {
   height: 100vh;
   width: 100vw;
   position: absolute;
