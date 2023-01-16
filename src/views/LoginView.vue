@@ -17,26 +17,26 @@ const loginFailed = (): void => {
   // generalStore.showAlertError(t('login.login_error'));
 };
 const loginSucceeded = (response: CredentialResponse): void => {
-  const token = response.credential;
-  if (token) sessionStorage.setItem('jwt', token);
+  const { credential } = response;
+  if (credential) sessionStorage.setItem('jwt', credential);
 
   if (sessionStorage.getItem('jwt')) {
     // TODO: Send jwt to Backend to process user data
-    // Probably: userStore.setUserData(token);
+    // Probably: userStore.setUserData(credential);
     router.push({ name: 'CharacterBag' });
   }
 };
 </script>
 
 <template>
-  <my-card id="login-view" height="80%" width="40%">
+  <my-card id="login-view" class="py-16" width="40%">
     <section id="login-main-top-area" class="flex-center-column">
       <BagLoginIcon id="login-icon" />
       <h1 class="h-main">{{ $t('login.header') }}</h1>
     </section>
 
-    <section id="login-main-bottom-area" class="mt-8">
-      <GoogleSignInButton @success="loginSucceeded" @error="loginFailed" />
+    <section id="login-main-bottom-area" class="mt-8 flex-center-column">
+      <GoogleSignInButton id="login-btn" @success="loginSucceeded" @error="loginFailed" />
     </section>
   </my-card>
 </template>
