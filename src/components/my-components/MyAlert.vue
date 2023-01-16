@@ -5,6 +5,17 @@ import { useGeneralStore } from '@/stores/general/general.store';
 import SvgIcon from '@jamescoyle/vue-icon';
 
 const generalStore = useGeneralStore();
+
+const alertTypes = [
+  {
+    name: 'success',
+    icon: mdiCheckCircle,
+  },
+  {
+    name: 'error',
+    icon: mdiCloseCircle,
+  },
+];
 </script>
 
 <template>
@@ -16,20 +27,18 @@ const generalStore = useGeneralStore();
     }"
     class="px-4"
   >
-    <div v-if="generalStore.alertType === 'success'" id="success-alert" class="alert-area">
-      <div class="alert-title-area">
-        <svg-icon id="success-icon" type="mdi" :path="mdiCheckCircle" />
-        <p class="alert-title">{{ $t('alert.error_title') }}</p>
+    <div v-for="alertType in alertTypes" :key="alertType.name">
+      <div
+        v-if="generalStore.alertType === alertType.name"
+        :id="`${alertType.name}-alert`"
+        class="alert-area"
+      >
+        <div class="alert-title-area">
+          <svg-icon :id="`${alertType.name}-icon`" type="mdi" :path="alertType.icon" />
+          <p class="alert-title">{{ $t(`alert.${alertType.name}_title`) }}</p>
+        </div>
+        <p class="alert-message">{{ generalStore.alertMessage }}</p>
       </div>
-      <p class="alert-message">{{ generalStore.alertMessage }}</p>
-    </div>
-
-    <div v-if="generalStore.alertType === 'error'" id="error-alert" class="alert-area">
-      <div class="alert-title-area">
-        <svg-icon id="error-icon" type="mdi" :path="mdiCloseCircle" />
-        <p class="alert-title">{{ $t('alert.error_title') }}</p>
-      </div>
-      <p class="alert-message">{{ generalStore.alertMessage }}</p>
     </div>
   </div>
 </template>
