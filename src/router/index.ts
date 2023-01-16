@@ -11,6 +11,7 @@ const router = createRouter({
       path: '/login',
       name: 'Login',
       component: LoginView,
+      alias: ['/sign-up', '/signUp', '/sign-in', '/signIn'],
     },
 
     {
