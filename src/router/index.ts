@@ -28,7 +28,7 @@ const router = createRouter({
 });
 
 router.beforeEach((to, from, next) => {
-  const loggedIn = sessionStorage.getItem('jwt'); // TODO: Is this enough of a check?
+  const loggedIn = sessionStorage.getItem('jwt');
 
   if ((!to.name || to.name === 'Login' || to.name === 'SignUp') && loggedIn)
     next({ name: 'CharacterBag' });

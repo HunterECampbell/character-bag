@@ -18,12 +18,12 @@ const loginFailed = (): void => {
 };
 const loginSucceeded = (response: CredentialResponse): void => {
   const token = response.credential;
-  console.log('response', response);
   if (token) sessionStorage.setItem('jwt', token);
+
   if (sessionStorage.getItem('jwt')) {
     // TODO: Send jwt to Backend to process user data
     // Probably: userStore.setUserData(token);
-    router.push({ name: 'CharacterBagView' });
+    router.push({ name: 'CharacterBag' });
   }
 };
 </script>
@@ -35,8 +35,8 @@ const loginSucceeded = (response: CredentialResponse): void => {
       <h1 class="h-main">{{ $t('login.header') }}</h1>
     </section>
 
-    <section id="login-main-bottom-area">
-      <GoogleSignInButton class="mt-6" @success="loginSucceeded" @error="loginFailed" />
+    <section id="login-main-bottom-area" class="mt-8">
+      <GoogleSignInButton @success="loginSucceeded" @error="loginFailed" />
     </section>
   </my-card>
 </template>
