@@ -1,7 +1,7 @@
 import { rest } from 'msw';
 
 const userHandlers = [
-  rest.post('/user/login', (req, res, ctx) => {
+  rest.post('http://localhost:300/v1/user/login', (req, res, ctx) => {
     // TODO BE: Uses Vue 3 Google Sign In's decodecredentials https://vue3-google-signin.syetalabs.io/helpers/account.html#decodecredential
     return res(
       ctx.status(200),

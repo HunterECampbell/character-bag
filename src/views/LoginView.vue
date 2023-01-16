@@ -1,14 +1,16 @@
 <script lang="ts" setup>
 import { useRouter } from 'vue-router';
+import { useUserStore } from '@/stores/user/user.store';
 import { useOneTap, type CredentialResponse } from 'vue3-google-signin';
 
 import BagLoginIcon from '@/assets/svg-components/bag-login-icon.vue';
 import MyCard from '@/components/my-components/MyCard.vue';
 
 const router = useRouter();
+const userStore = useUserStore();
 
 useOneTap({
-  onSuccess: (response: CredentialResponse): void => loginSucceeded(response),
+  onSuccess: (response: CredentialResponse): Promise<void> => loginSucceeded(response),
   onError: (): void => loginFailed(),
 });
 
@@ -16,14 +18,18 @@ const loginFailed = (): void => {
   console.error('Google Login Failed');
   // generalStore.showAlertError(t('login.login_error'));
 };
-const loginSucceeded = (response: CredentialResponse): void => {
+const loginSucceeded = async (response: CredentialResponse): Promise<void> => {
   const { credential } = response;
   if (credential) sessionStorage.setItem('jwt', credential);
 
   if (sessionStorage.getItem('jwt')) {
-    // TODO: Send jwt to Backend to process user data
-    // Probably: userStore.setUserData(credential);
-    router.push({ name: 'CharacterBag' });
+    try {
+      await userStore.login();
+      router.push({ name: 'CharacterBag' });
+    } catch (err) {
+      sessionStorage.removeItem('jwt');
+      sessionStorage.removeItem('loggedIn');
+    }
   }
 };
 </script>
