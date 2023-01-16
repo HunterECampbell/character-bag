@@ -12,8 +12,8 @@ interface GeneralStoreState {
 
 export const useGeneralStore = defineStore('general', {
   state: (): GeneralStoreState => ({
-    _alertMessage: 'There was a problem opening your Characer Bag',
-    _alertType: 'success',
+    _alertMessage: 'There was a problem opening your Characer Bag.',
+    _alertType: 'error',
     _loading: false,
     _loadingMessage: '',
     _showAlert: true,
