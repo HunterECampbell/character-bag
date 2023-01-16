@@ -11,6 +11,7 @@ export { default as ArmorNonmetalShieldIcon } from './armor-nonmetal-shield-icon
 export { default as BagAddCharacterIcon } from './bag-add-character-icon.vue';
 export { default as BagLoginIcon } from './bag-login-icon.vue';
 export { default as BagLogoIcon } from './bag-logo-icon.vue';
+export { default as BagSignupIcon } from './bag-signup-icon.vue';
 export { default as ClassBarbarianIcon } from './class-barbarian-icon.vue';
 export { default as ClassBardIcon } from './class-bard-icon.vue';
 export { default as ClassClericIcon } from './class-cleric-icon.vue';

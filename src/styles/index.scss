@@ -14,9 +14,6 @@ body {
 }
 
 #app {
-  @extend .d-flex;
-  @extend .flex-column;
-  @extend .justify-center;
-  @extend .align-center;
+  @extend .flex-center-column;
   @extend .size-100-percent;
 }

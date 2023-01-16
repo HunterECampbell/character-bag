@@ -1,1 +1,8 @@
-{}
+{
+  "login": {
+    "header": "Welcome to Character Bag!",
+    "buttons": {
+      "login": "Login"
+    }
+  }
+}
