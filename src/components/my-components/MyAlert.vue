@@ -31,6 +31,7 @@ const alertTypes = [
       <div
         v-if="generalStore.alertType === alertType.name"
         :id="`${alertType.name}-alert`"
+        :data-testid="`${alertType.name}-alert`"
         class="alert-area d-flex flex-column"
       >
         <div class="alert-title-area d-flex justify-space-between align-center">
