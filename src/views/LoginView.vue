@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router';
 import { useGeneralStore } from '@/stores/general/general.store';
 import { useUserStore } from '@/stores/user/user.store';
 import { useOneTap, type CredentialResponse } from 'vue3-google-signin';
+import { tablet, windowHeight, windowWidth } from '@/utils';
 
 import BagLoginIcon from '@/assets/svg-components/bag-login-icon.vue';
 import MyCard from '@/components/my-components/MyCard.vue';
@@ -45,7 +46,12 @@ const loginSucceeded = async (response: CredentialResponse): Promise<void> => {
 </script>
 
 <template>
-  <my-card id="login-view" class="py-16" width="40%">
+  <my-card
+    id="login-view"
+    class="py-16"
+    :width="windowWidth > tablet ? '40%' : '80%'"
+    :height="windowHeight <= tablet ? '55%' : ''"
+  >
     <section id="login-main-top-area" class="flex-center-column">
       <BagLoginIcon id="login-icon" />
       <h1 class="h-main">{{ $t('login.header') }}</h1>
@@ -74,6 +80,12 @@ const loginSucceeded = async (response: CredentialResponse): Promise<void> => {
         }
       }
     }
+  }
+}
+
+@media (max-height: $tablet) {
+  #login-icon {
+    height: 175px !important;
   }
 }
 </style>
