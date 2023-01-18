@@ -36,18 +36,28 @@ const alertTypes = [
       >
         <div class="alert-title-area d-flex justify-space-between align-center">
           <div class="alert-icon-and-title-area d-flex align-center">
-            <svg-icon :id="`${alertType.name}-icon`" type="mdi" :path="alertType.icon" />
-            <p class="alert-title pl-2">{{ $t(`alert.${alertType.name}_title`) }}</p>
+            <svg-icon
+              :id="`${alertType.name}-icon`"
+              :data-testid="`${alertType.name}-icon`"
+              type="mdi"
+              :path="alertType.icon"
+            />
+            <p data-testid="alert-title" class="alert-title pl-2">
+              {{ $t(`alert.${alertType.name}_title`) }}
+            </p>
           </div>
 
           <button
+            data-testid="alert-close-btn"
             class="alert-close-btn pa-0 ml-2 transition rounded-sm d-flex align-center justify-center"
             @click="generalStore.hideAlertModal"
           >
             <svg-icon type="mdi" size="16px" :path="mdiClose" />
           </button>
         </div>
-        <p class="alert-message pl-8 mt-n1">{{ generalStore.alertMessage }}</p>
+        <p datat-testid="alert-message" class="alert-message pl-8 mt-n1">
+          {{ generalStore.alertMessage }}
+        </p>
       </div>
     </div>
   </div>

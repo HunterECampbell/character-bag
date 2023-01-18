@@ -9,15 +9,16 @@ interface GeneralStoreState {
   _loadingMessage: string;
   _showAlert: boolean;
 }
+export const initialState: GeneralStoreState = {
+  _alertMessage: '',
+  _alertType: 'success',
+  _loading: false,
+  _loadingMessage: '',
+  _showAlert: false,
+};
 
 export const useGeneralStore = defineStore('general', {
-  state: (): GeneralStoreState => ({
-    _alertMessage: '',
-    _alertType: 'success',
-    _loading: false,
-    _loadingMessage: '',
-    _showAlert: false,
-  }),
+  state: (): GeneralStoreState => initialState,
 
   getters: {
     alertMessage: (state) => {

@@ -6,16 +6,17 @@ import { loginAPI } from './user.api';
 interface UserStoreState {
   _userData: UserData;
 }
+export const initialState: UserStoreState = {
+  _userData: {
+    email: '',
+    given_name: '',
+    id: '',
+    picture: '',
+  },
+};
 
 export const useUserStore = defineStore('user', {
-  state: (): UserStoreState => ({
-    _userData: {
-      email: '',
-      given_name: '',
-      id: '',
-      picture: '',
-    },
-  }),
+  state: (): UserStoreState => initialState,
 
   getters: {
     userData: (state) => {
