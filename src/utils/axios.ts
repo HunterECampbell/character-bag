@@ -15,42 +15,6 @@ const setupAxios = (): AxiosInstance => {
   axiosInstance.interceptors.response.use(responseInterceptors, responseErrorInterceptors);
 
   return axiosInstance;
-
-  // axios.defaults.baseURL = import.meta.env.VITE_API_BASE_URL;
-  // axios.defaults.withCredentials = true;
-
-  // axios.interceptors.request.use((config) => {
-  //   const updatedConfig = config;
-  //   console.log('axios config', config);
-
-  //   if (updatedConfig?.headers)
-  //     updatedConfig.headers.Authorization = `Bearer ${sessionStorage.getItem('jwt')}`;
-  //   else {
-  //     sessionStorage.removeItem('jwt');
-  //     console.error('Axios failed authorization setup');
-  //   }
-
-  //   return updatedConfig;
-  // });
-
-  // axios.interceptors.response.use(
-  //   function (response) {
-  //     return response;
-  //   },
-  //   function (error) {
-  //     const code = error.request.status;
-
-  //     switch (code) {
-  //       case 401:
-  //         sessionStorage.removeItem('jwt');
-  //         break;
-  //       default:
-  //         break;
-  //     }
-
-  //     return Promise.reject(error);
-  //   },
-  // );
 };
 
 function requestInterceptors<T>(config: AxiosRequestConfig<T>): AxiosRequestConfig<T> {

@@ -3,7 +3,7 @@ import type { UserData } from '@/types';
 
 import { loginAPI } from './user.api';
 
-interface UserStoreState {
+export interface UserStoreState {
   _userData: UserData;
 }
 export const initialState: UserStoreState = {

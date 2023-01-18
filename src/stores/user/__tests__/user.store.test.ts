@@ -1,0 +1,106 @@
+import { createTestingPinia } from '@pinia/testing';
+
+import { initialState, useUserStore } from '@/stores/user/user.store';
+import type { UserStoreState } from '@/stores/user/user.store';
+import { server } from '@/mocks/handlers-server';
+import { sessionStorageMock } from '@/utils';
+import type { UserData } from '@/types';
+
+Object.defineProperty(window, 'sessionStorage', {
+  value: sessionStorageMock,
+});
+
+const jwt = 'asdf';
+
+describe('stores/user/user.store', () => {
+  beforeEach(() => {
+    createTestingPinia({ initialState, stubActions: false });
+    window.sessionStorage.clear();
+  });
+  afterEach(() => server.resetHandlers());
+  beforeAll(() => server.listen({ onUnhandledRequest: 'error' }));
+  afterAll(() => server.close());
+
+  describe('#state', () => {
+    it('Initializes User Store with initialState', () => {
+      const store = useUserStore();
+      const state = store.$state;
+      const expectedInitialState: UserStoreState = {
+        _userData: {
+          email: '',
+          given_name: '',
+          id: '',
+          picture: '',
+        },
+      };
+
+      expect(state).toEqual(expectedInitialState);
+    });
+  });
+
+  describe('#getters', () => {
+    describe('#userData', () => {
+      it("Returns state's userData", () => {
+        const store = useUserStore();
+        expect(store.userData).toBe(store.$state._userData);
+      });
+    });
+  });
+
+  describe('#actions', () => {
+    describe('#login', () => {
+      it('Calls the login API', async () => {
+        const store = useUserStore();
+        const api = await import('@/stores/user/user.api');
+        const spy = vi.spyOn(api, 'loginAPI');
+
+        await store.login();
+        expect(spy).toHaveBeenCalled();
+      });
+
+      it("Sets sessionStoreage's loggedIn to 'true' if there is a jwt and user ID", async () => {
+        const store = useUserStore();
+        window.sessionStorage.setItem('jwt', jwt);
+
+        expect(window.sessionStorage.getItem('loggedIn')).toBeNull();
+
+        await store.login();
+        expect(window.sessionStorage.getItem('loggedIn')).toBe('true');
+      });
+
+      it("Clears sessionStorage's loggedIn if there is no jwt or no user ID", async () => {
+        const store = useUserStore();
+        window.sessionStorage.setItem('loggedIn', 'true');
+
+        await store.login();
+        expect(window.sessionStorage.getItem('jwt')).toBeNull();
+        expect(window.sessionStorage.getItem('loggedIn')).toBeNull();
+
+        window.sessionStorage.setItem('jwt', jwt);
+        window.sessionStorage.setItem('loggedIn', 'true');
+        const api = await import('@/stores/user/user.api');
+        vi.spyOn(api, 'loginAPI').mockReturnValue({} as Promise<UserData>);
+
+        await store.login();
+        expect(window.sessionStorage.getItem('jwt')).toBeNull();
+        expect(window.sessionStorage.getItem('loggedIn')).toBeNull();
+      });
+    });
+
+    describe('#setUserData', () => {
+      it('Sets user data', () => {
+        const store = useUserStore();
+        const state = store.$state;
+        const userData = {
+          email: 'test@test.com',
+          given_name: 'test here',
+          id: 'abc',
+          picture: 'test',
+        };
+
+        store.setUserData(userData);
+        expect(state._userData).toEqual(userData);
+      });
+    });
+  });
+});
