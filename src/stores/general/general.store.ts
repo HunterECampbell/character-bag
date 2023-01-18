@@ -2,7 +2,7 @@ import { defineStore } from 'pinia';
 
 type AlertType = 'error' | 'success';
 
-interface GeneralStoreState {
+export interface GeneralStoreState {
   _alertMessage: string;
   _alertType: AlertType;
   _loading: boolean;
