@@ -11,6 +11,7 @@ Object.defineProperty(window, 'sessionStorage', {
 });
 
 const jwt = 'asdf';
+const id = 'qwer';
 
 describe('stores/user/user.store', () => {
   beforeEach(() => {
@@ -29,8 +30,8 @@ describe('stores/user/user.store', () => {
         _userData: {
           email: '',
           given_name: '',
-          id: '',
           picture: '',
+          uuid: '',
         },
       };
 
@@ -54,25 +55,25 @@ describe('stores/user/user.store', () => {
         const api = await import('@/stores/user/user.api');
         const spy = vi.spyOn(api, 'loginAPI');
 
-        await store.login();
+        await store.login(id);
         expect(spy).toHaveBeenCalled();
       });
 
-      it("Sets sessionStoreage's loggedIn to 'true' if there is a jwt and user ID", async () => {
+      it("Sets sessionStoreage's loggedIn to 'true' if there is a jwt and user UUID", async () => {
         const store = useUserStore();
         window.sessionStorage.setItem('jwt', jwt);
 
         expect(window.sessionStorage.getItem('loggedIn')).toBeNull();
 
-        await store.login();
+        await store.login(id);
         expect(window.sessionStorage.getItem('loggedIn')).toBe('true');
       });
 
-      it("Clears sessionStorage's loggedIn if there is no jwt or no user ID", async () => {
+      it("Clears sessionStorage's loggedIn if there is no jwt or no user UUID", async () => {
         const store = useUserStore();
         window.sessionStorage.setItem('loggedIn', 'true');
 
-        await store.login();
+        await store.login(id);
         expect(window.sessionStorage.getItem('jwt')).toBeNull();
         expect(window.sessionStorage.getItem('loggedIn')).toBeNull();
 
@@ -81,7 +82,7 @@ describe('stores/user/user.store', () => {
         const api = await import('@/stores/user/user.api');
         vi.spyOn(api, 'loginAPI').mockReturnValue({} as Promise<UserData>);
 
-        await store.login();
+        await store.login(id);
         expect(window.sessionStorage.getItem('jwt')).toBeNull();
         expect(window.sessionStorage.getItem('loggedIn')).toBeNull();
       });
@@ -91,10 +92,10 @@ describe('stores/user/user.store', () => {
       it('Sets user data', () => {
         const store = useUserStore();
         const state = store.$state;
-        const userData = {
+        const userData: UserData = {
           email: 'test@test.com',
           given_name: 'test here',
-          id: 'abc',
+          uuid: 'abc',
           picture: 'test',
         };
 
