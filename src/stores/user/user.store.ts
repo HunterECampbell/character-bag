@@ -10,8 +10,8 @@ export const initialState: UserStoreState = {
   _userData: {
     email: '',
     given_name: '',
-    id: '',
     picture: '',
+    uuid: '',
   },
 };
 
@@ -25,16 +25,19 @@ export const useUserStore = defineStore('user', {
   },
 
   actions: {
-    async login() {
-      const res = await loginAPI();
-      this.setUserData(res);
+    async login(id: string): Promise<string> {
+      const res = await loginAPI(id);
+      let retVal = '';
 
-      if (this.userData.id && sessionStorage.getItem('jwt'))
+      if (res?.uuid && sessionStorage.getItem('jwt')) {
+        retVal = res.uuid;
         sessionStorage.setItem('loggedIn', 'true');
-      else {
+      } else {
         sessionStorage.removeItem('jwt');
         sessionStorage.removeItem('loggedIn');
       }
+
+      return retVal;
     },
     setUserData(payload: UserData) {
       this._userData = payload;

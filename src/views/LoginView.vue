@@ -3,7 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import { useGeneralStore } from '@/stores/general/general.store';
 import { useUserStore } from '@/stores/user/user.store';
-import { useOneTap, type CredentialResponse } from 'vue3-google-signin';
+import { decodeCredential, useOneTap, type CredentialResponse } from 'vue3-google-signin';
 import { tablet, windowHeight, windowWidth } from '@/utils';
 
 import BagLoginIcon from '@/assets/svg-components/bag-login-icon.vue';
@@ -32,7 +32,14 @@ const loginSucceeded = async (response: CredentialResponse): Promise<void> => {
 
   if (sessionStorage.getItem('jwt')) {
     try {
-      await userStore.login();
+      const userData = decodeCredential(sessionStorage.getItem('jwt') as string);
+      const uuid = await userStore.login(userData.id);
+      userStore.setUserData({
+        email: userData.email,
+        given_name: userData.given_name,
+        picture: userData.picture,
+        uuid,
+      });
       generalStore.setLoading(false);
       router.push({ name: 'CharacterBag' });
     } catch (err) {
