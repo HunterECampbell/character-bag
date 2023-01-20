@@ -2,8 +2,6 @@ import axios from 'axios';
 import type { AxiosInstance, AxiosRequestConfig, AxiosResponse } from 'axios';
 import { logout } from '@/utils';
 
-// TODO: Logout Function
-
 const setupAxios = (): AxiosInstance => {
   const axiosInstance = axios.create({
     baseURL: import.meta.env.VITE_API_BASE_URL,

@@ -17,7 +17,7 @@ body {
 }
 
 #app {
-  @extend .d-grid;
+  @extend .grid;
   @extend .size-100-percent;
 
   grid-template-rows: 64px 1fr;

@@ -15,7 +15,7 @@
   cursor: pointer;
 }
 
-.d-flex {
+.flex {
   display: flex;
 }
 .flex-column {
@@ -31,13 +31,13 @@
   align-items: center;
 }
 .flex-center-column {
-  @extend .d-flex;
+  @extend .flex;
   @extend .flex-column;
   @extend .justify-center;
   @extend .align-center;
 }
 
-.d-grid {
+.grid {
   display: grid;
 }
 

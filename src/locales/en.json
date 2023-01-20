@@ -10,7 +10,8 @@
   "header": {
     "buttons": {
       "titles": {
-        "home": "Home Button"
+        "home": "Home Button",
+        "profile": "Profile Button"
       }
     }
   },

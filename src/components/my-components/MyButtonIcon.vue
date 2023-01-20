@@ -1,7 +1,7 @@
 <script lang="ts" setup></script>
 
 <template>
-  <button class="my-button-icon" type="button">
+  <button class="my-button-icon rounded-circle flex-center-column" type="button">
     <slot />
   </button>
 </template>
@@ -9,9 +9,6 @@
 <style lang="scss" scoped>
 $size: 48px;
 .my-button-icon {
-  @extend .rounded-circle;
-  @extend .flex-center-column;
-
   &:hover {
     @extend .button-hover;
   }
