@@ -25,6 +25,6 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     globals: true,
-    setupFiles: ['testSetup/config-global-mocks.ts'],
+    setupFiles: ['/testSetup/config-global-mocks.ts'],
   },
 });
