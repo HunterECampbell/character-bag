@@ -1,0 +1,48 @@
+import axios from 'axios';
+import type { AxiosInstance, AxiosRequestConfig, AxiosResponse } from 'axios';
+import { logout } from '@/utils';
+
+// TODO: Logout Function
+
+const setupAxios = (): AxiosInstance => {
+  const axiosInstance = axios.create({
+    baseURL: import.meta.env.VITE_API_BASE_URL,
+  });
+
+  axiosInstance.defaults.withCredentials = true;
+
+  axiosInstance.interceptors.request.use(requestInterceptors);
+  axiosInstance.interceptors.response.use(responseInterceptors, responseErrorInterceptors);
+
+  return axiosInstance;
+};
+
+function requestInterceptors<T>(config: AxiosRequestConfig<T>): AxiosRequestConfig<T> {
+  return config?.headers
+    ? ({
+        ...config,
+        headers: {
+          ...config.headers,
+          Authorization: `Bearer ${sessionStorage.getItem('jwt')}`,
+        },
+      } as AxiosRequestConfig<T>)
+    : config;
+}
+
+function responseInterceptors<T>(response: AxiosResponse<T>) {
+  return response;
+}
+
+function responseErrorInterceptors<T>(error: Error & AxiosResponse<T>) {
+  const code = error.request.status;
+  switch (code) {
+    case 401:
+      logout();
+      break;
+    default:
+      break;
+  }
+  return Promise.reject(error);
+}
+
+export default setupAxios;

@@ -1,0 +1,99 @@
+<script lang="ts" setup>
+import { useI18n } from 'vue-i18n';
+import { useRouter } from 'vue-router';
+import { useGeneralStore } from '@/stores/general/general.store';
+import { useUserStore } from '@/stores/user/user.store';
+import { decodeCredential, useOneTap, type CredentialResponse } from 'vue3-google-signin';
+import { tablet, windowHeight, windowWidth } from '@/utils';
+
+import BagLoginIcon from '@/assets/svg-components/bag-login-icon.vue';
+import { GoogleSignInButton } from 'vue3-google-signin';
+import MyCard from '@/components/my-components/MyCard.vue';
+
+const router = useRouter();
+const generalStore = useGeneralStore();
+const { t } = useI18n();
+const userStore = useUserStore();
+
+useOneTap({
+  cancelOnTapOutside: false,
+  onSuccess: (response: CredentialResponse): Promise<void> => loginSucceeded(response),
+  onError: (): void => loginFailed(),
+});
+
+const loginFailed = (): void => {
+  console.error('Google Login Failed');
+  generalStore.setLoading(false);
+  generalStore.showAlertModal('error', t('login.alert_message'));
+};
+const loginSucceeded = async (response: CredentialResponse): Promise<void> => {
+  generalStore.setLoading(true, t('login.loading_message'));
+  const { credential } = response;
+  if (credential) sessionStorage.setItem('jwt', credential);
+
+  if (sessionStorage.getItem('jwt')) {
+    try {
+      const userData = decodeCredential(sessionStorage.getItem('jwt') as string);
+      const uuid = await userStore.login(userData.id);
+      userStore.setUserData({
+        email: userData.email,
+        given_name: userData.given_name,
+        picture: userData.picture,
+        uuid,
+      });
+      generalStore.setLoading(false);
+      router.push({ name: 'CharacterBag' });
+    } catch (err) {
+      sessionStorage.removeItem('jwt');
+      sessionStorage.removeItem('loggedIn');
+      generalStore.setLoading(false);
+      generalStore.showAlertModal('error', t('login.alert_message'));
+    }
+  }
+};
+</script>
+
+<template>
+  <my-card
+    id="login-view"
+    class="py-16"
+    :width="windowWidth > tablet ? '40%' : '80%'"
+    :height="windowHeight <= tablet ? '55%' : ''"
+  >
+    <section id="login-main-top-area" class="flex-center-column">
+      <BagLoginIcon id="login-icon" />
+      <h1 class="h-main">{{ $t('login.header') }}</h1>
+    </section>
+
+    <section id="login-main-bottom-area" class="mt-8 flex-center-column">
+      <GoogleSignInButton id="login-btn" @success="loginSucceeded" @error="loginFailed" />
+    </section>
+  </my-card>
+</template>
+
+<style lang="scss" scoped>
+#login-view {
+  color: $global-dark;
+
+  #login-main-top-area {
+    #login-icon {
+      fill: none;
+      height: 300px;
+
+      ::v-deep(path) {
+        stroke: $global-dark;
+
+        &:last-child {
+          fill: $global-dark;
+        }
+      }
+    }
+  }
+}
+
+@media (max-height: $tablet) {
+  #login-icon {
+    height: 175px !important;
+  }
+}
+</style>

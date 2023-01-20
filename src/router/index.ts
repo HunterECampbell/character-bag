@@ -1,8 +1,33 @@
 import { createRouter, createWebHistory } from 'vue-router';
 
+import LoginView from '@/views/LoginView.vue';
+
+import CharacterBagView from '@/views/CharacterBagView.vue';
+
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
-  routes: [],
+  routes: [
+    {
+      path: '/login',
+      name: 'Login',
+      component: LoginView,
+      alias: ['/sign-up', '/signUp', '/sign-in', '/signIn'],
+    },
+
+    {
+      path: '/character-bag',
+      name: 'CharacterBag',
+      component: CharacterBagView,
+    },
+  ],
+});
+
+router.beforeEach((to, from, next) => {
+  const loggedIn = sessionStorage.getItem('loggedIn');
+
+  if ((!to.name || to.name === 'Login') && loggedIn) next({ name: 'CharacterBag' });
+  else if ((!to.name || to.name !== 'Login') && !loggedIn) next({ name: 'Login' });
+  else next();
 });
 
 export default router;

@@ -1,12 +1,7 @@
-import { rest, setupWorker } from 'msw';
+import { setupWorker } from 'msw';
 
-const baseURL = 'http://localhost:8080/api';
+import userHandlers from '@/mocks/user';
 
-export const handlers = [
-  // Handles a GET /user request
-  rest.get(`${baseURL}/user`, (req, res, ctx) => {
-    return res(ctx.status(200));
-  }),
-];
+export const handlers = [...userHandlers];
 
 export const worker = setupWorker(...handlers);
