@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import { RouteNameOptions } from '@/types';
 
@@ -8,6 +9,7 @@ import MyButtonIcon from './my-components/MyButtonIcon.vue';
 
 const route = useRoute();
 const router = useRouter();
+const { t } = useI18n();
 
 const goHome = (): void => {
   if (!sessionStorage.getItem('loggedIn') && !onLoginPage.value)
@@ -15,6 +17,11 @@ const goHome = (): void => {
   if (sessionStorage.getItem('loggedIn') && !onCharacterBagPage.value)
     router.push({ name: RouteNameOptions.CharacterBag });
 };
+const header = computed((): string => {
+  if (onLoginPage.value) return t('pages.login');
+  else if (onCharacterBagPage.value) return t('pages.character_bag');
+  else return '';
+});
 const onCharacterBagPage = computed((): boolean => {
   return route.name === RouteNameOptions.CharacterBag;
 });
@@ -25,7 +32,9 @@ const onLoginPage = computed((): boolean => {
 
 <template>
   <div id="header-bar">
-    <div id="left-header-area" class="pl-4"></div>
+    <div id="left-header-area" class="pl-4">
+      <p id="header-text" class="ma-0">{{ header }}</p>
+    </div>
 
     <div id="center-header-area">
       <my-button-icon
@@ -57,6 +66,11 @@ const onLoginPage = computed((): boolean => {
 
     grid-column: 1;
     justify-content: start;
+
+    #header-text {
+      font-size: 24px;
+      font-weight: bold;
+    }
   }
 
   #center-header-area {

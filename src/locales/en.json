@@ -1,4 +1,8 @@
 {
+  "pages": {
+    "login": "Login",
+    "character_bag": "Character Bag"
+  },
   "alert": {
     "success_title": "Success!",
     "error_title": "Looks like you rolled low."
