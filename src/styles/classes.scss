@@ -1,6 +1,20 @@
 @import '@/styles/mixins.scss';
 @import '@/styles/variables.scss';
 
+.button-hover {
+  @extend .cursor-hover;
+  @extend .raised;
+  @extend .transition;
+}
+.button-hover-disabled {
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.cursor-hover {
+  cursor: pointer;
+}
+
 .d-flex {
   display: flex;
 }
@@ -42,6 +56,9 @@
 }
 .rounded-sm {
   border-radius: 4px;
+}
+.rounded-circle {
+  border-radius: 50%;
 }
 
 .size-100-percent {

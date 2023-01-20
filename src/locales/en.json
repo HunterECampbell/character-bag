@@ -3,6 +3,13 @@
     "success_title": "Success!",
     "error_title": "Looks like you rolled low."
   },
+  "header": {
+    "buttons": {
+      "titles": {
+        "home": "Home Button"
+      }
+    }
+  },
   "login": {
     "header": "Welcome to Character Bag!",
     "loading_message": "Opening your Character Bag...",
