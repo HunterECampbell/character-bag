@@ -50,7 +50,7 @@ const fileContents = svgFileNames.map(toFileContents).map(toTemplateComponent(ic
 const indexFileContents = vueFileNames.map(toExportLine(iconNames)).reduce(toMultilineString, '');
 // Create `icon-values.ts` contents
 const iconValuesContents = `
-import * as comps from './svg-components';
+import * as comps from './assets/svg-components';
 export const values = {
   ${iconNames.map(
     (n) => `

@@ -7,6 +7,7 @@ import { decodeCredential, useOneTap, type CredentialResponse } from 'vue3-googl
 import { tablet, windowHeight, windowWidth } from '@/utils';
 
 import BagLoginIcon from '@/assets/svg-components/bag-login-icon.vue';
+import { GoogleSignInButton } from 'vue3-google-signin';
 import MyCard from '@/components/my-components/MyCard.vue';
 
 const router = useRouter();

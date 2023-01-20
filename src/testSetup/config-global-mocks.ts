@@ -1,5 +1,5 @@
 import { config } from '@vue/test-utils';
 
 config.global.mocks = {
-  $t: (tKey: string) => tKey,
+  $t: (msg: string) => msg,
 };
