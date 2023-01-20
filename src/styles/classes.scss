@@ -23,6 +23,10 @@
   @extend .align-center;
 }
 
+.d-grid {
+  display: grid;
+}
+
 .h-main {
   font-size: 32px;
 }

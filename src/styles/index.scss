@@ -16,6 +16,9 @@ body {
 }
 
 #app {
-  @extend .flex-center-column;
+  @extend .d-grid;
   @extend .size-100-percent;
+
+  grid-template-rows: 64px 1fr;
+  place-items: center center;
 }
