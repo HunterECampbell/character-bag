@@ -1,23 +1,30 @@
 import { createRouter, createWebHistory } from 'vue-router';
+import { RouteNameOptions } from '@/types';
 
 import LoginView from '@/views/LoginView.vue';
 
 import CharacterBagView from '@/views/CharacterBagView.vue';
+import SettingsView from '@/views/SettingsView.vue';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {
-      path: '/login',
-      name: 'Login',
+      path: '/',
+      name: RouteNameOptions.Login,
       component: LoginView,
       alias: ['/sign-up', '/signUp', '/sign-in', '/signIn'],
     },
 
     {
       path: '/character-bag',
-      name: 'CharacterBag',
+      name: RouteNameOptions.CharacterBag,
       component: CharacterBagView,
+    },
+    {
+      path: '/settings',
+      name: RouteNameOptions.Settings,
+      component: SettingsView,
     },
   ],
 });
@@ -25,8 +32,10 @@ const router = createRouter({
 router.beforeEach((to, from, next) => {
   const loggedIn = sessionStorage.getItem('loggedIn');
 
-  if ((!to.name || to.name === 'Login') && loggedIn) next({ name: 'CharacterBag' });
-  else if ((!to.name || to.name !== 'Login') && !loggedIn) next({ name: 'Login' });
+  if ((!to.name || to.name === RouteNameOptions.Login) && loggedIn)
+    next({ name: RouteNameOptions.CharacterBag });
+  else if ((!to.name || to.name !== RouteNameOptions.Login) && !loggedIn)
+    next({ name: RouteNameOptions.Login });
   else next();
 });
 

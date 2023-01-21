@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router';
 import { useGeneralStore } from '@/stores/general/general.store';
 import { useUserStore } from '@/stores/user/user.store';
 import { decodeCredential, useOneTap, type CredentialResponse } from 'vue3-google-signin';
+import { RouteNameOptions } from '@/types';
 import { tablet, windowHeight, windowWidth } from '@/utils';
 
 import BagLoginIcon from '@/assets/svg-components/bag-login-icon.vue';
@@ -42,7 +43,7 @@ const loginSucceeded = async (response: CredentialResponse): Promise<void> => {
         uuid,
       });
       generalStore.setLoading(false);
-      router.push({ name: 'CharacterBag' });
+      router.push({ name: RouteNameOptions.CharacterBag });
     } catch (err) {
       sessionStorage.removeItem('jwt');
       sessionStorage.removeItem('loggedIn');
@@ -63,6 +64,7 @@ const loginSucceeded = async (response: CredentialResponse): Promise<void> => {
     <section id="login-main-top-area" class="flex-center-column">
       <BagLoginIcon id="login-icon" />
       <h1 class="h-main">{{ $t('login.header') }}</h1>
+      <!-- TODO: This should include a link to the Welcome Page. Something like "Learn More". -->
     </section>
 
     <section id="login-main-bottom-area" class="mt-8 flex-center-column">
@@ -81,10 +83,10 @@ const loginSucceeded = async (response: CredentialResponse): Promise<void> => {
       height: 300px;
 
       ::v-deep(path) {
-        stroke: $global-dark;
+        stroke: $primary;
 
         &:last-child {
-          fill: $global-dark;
+          fill: $primary;
         }
       }
     }

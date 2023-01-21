@@ -1,7 +1,21 @@
 @import '@/styles/mixins.scss';
 @import '@/styles/variables.scss';
 
-.d-flex {
+.button-hover {
+  @extend .cursor-hover;
+  @extend .raised;
+  @extend .transition;
+}
+.button-hover-disabled {
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.cursor-hover {
+  cursor: pointer;
+}
+
+.flex {
   display: flex;
 }
 .flex-column {
@@ -17,10 +31,19 @@
   align-items: center;
 }
 .flex-center-column {
-  @extend .d-flex;
+  @extend .flex;
   @extend .flex-column;
   @extend .justify-center;
   @extend .align-center;
+}
+.flex-center-row {
+  @extend .flex;
+  @extend .justify-center;
+  @extend .align-center;
+}
+
+.grid {
+  display: grid;
 }
 
 .h-main {
@@ -38,6 +61,9 @@
 }
 .rounded-sm {
   border-radius: 4px;
+}
+.rounded-circle {
+  border-radius: 50%;
 }
 
 .size-100-percent {

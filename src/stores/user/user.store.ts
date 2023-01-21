@@ -16,6 +16,10 @@ export const initialState: UserStoreState = {
 };
 
 export const useUserStore = defineStore('user', {
+  persist: {
+    storage: sessionStorage,
+  },
+
   state: (): UserStoreState => initialState,
 
   getters: {
