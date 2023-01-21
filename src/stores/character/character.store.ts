@@ -26,11 +26,11 @@ export const useCharacterStore = defineStore('character', {
   },
 
   actions: {
-    async createNewCharacter(uuid: string): Promise<void> {
-      await createNewAPI(uuid);
+    async createNewCharacter(userUUID: string, characterUUID: string): Promise<void> {
+      await createNewAPI(userUUID, characterUUID);
 
       const characterData: Character = {
-        uuid,
+        uuid: characterUUID,
       };
       this.setCharacterData(characterData);
     },

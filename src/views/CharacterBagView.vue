@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import { useCharacterStore } from '@/stores/character/character.store';
 import { useGeneralStore } from '@/stores/general/general.store';
+import { useUserStore } from '@/stores/user/user.store';
 import { RouteNameOptions } from '@/types';
 import { v4 as uuidv4 } from 'uuid';
 
@@ -14,19 +15,20 @@ const characterStore = useCharacterStore();
 const generalStore = useGeneralStore();
 const router = useRouter();
 const { t } = useI18n();
+const userStore = useUserStore();
 
 const createNewCharacter = async (): Promise<void> => {
-  const uuid = uuidv4();
+  const characterUUID = uuidv4();
   generalStore.setLoading(true, t('character_bag.loading_message'));
 
   try {
-    await characterStore.createNewCharacter(uuid);
+    await characterStore.createNewCharacter(userStore.userData.uuid, characterUUID);
     generalStore.setLoading(false);
-    router.push({ name: RouteNameOptions.CharacterSheet, params: { uuid } });
+    router.push({ name: RouteNameOptions.CharacterSheet, params: { characterUUID } });
   } catch (err) {
-    console.error('Could not create new character.', err);
     generalStore.setLoading(false);
     generalStore.showAlertModal('error', t('character_bag.alert_message'));
+    console.error('Could not create new character.', err);
   }
 };
 </script>

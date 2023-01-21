@@ -23,7 +23,7 @@ const router = createRouter({
       component: CharacterBagView,
     },
     {
-      path: '/character-sheet/:uuid',
+      path: '/character-sheet/:characterUUID',
       name: RouteNameOptions.CharacterSheet,
       component: CharacterSheetView,
     },

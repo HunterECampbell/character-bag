@@ -23,9 +23,9 @@ useOneTap({
 });
 
 const loginFailed = (): void => {
-  console.error('Google Login Failed');
   generalStore.setLoading(false);
   generalStore.showAlertModal('error', t('login.alert_message'));
+  console.error('Google Login Failed');
 };
 const loginSucceeded = async (response: CredentialResponse): Promise<void> => {
   generalStore.setLoading(true, t('login.loading_message'));
@@ -49,6 +49,7 @@ const loginSucceeded = async (response: CredentialResponse): Promise<void> => {
       sessionStorage.removeItem('loggedIn');
       generalStore.setLoading(false);
       generalStore.showAlertModal('error', t('login.alert_message'));
+      console.error('There was a problem logging in.', err);
     }
   }
 };
