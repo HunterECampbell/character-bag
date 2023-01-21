@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed, onBeforeMount } from 'vue';
+import { computed, onBeforeMount, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import { useCharacterStore } from '@/stores/character/character.store';
@@ -14,6 +14,7 @@ import GeneralDragAndDropIcon from '@/assets/svg-components/general-drag-and-dro
 import MyButton from '@/components/my-components/MyButton.vue';
 import MyButtonIcon from '@/components/my-components/MyButtonIcon.vue';
 import MyCard from '@/components/my-components/MyCard.vue';
+import draggable from 'vuedraggable';
 
 const characterStore = useCharacterStore();
 const generalStore = useGeneralStore();
@@ -34,8 +35,23 @@ onBeforeMount(async () => {
   }
 });
 
-const allCharacters = computed((): BasicCharacter[] => {
-  return characterStore.allCharacters;
+const dragging = ref(false);
+const dragOptions = {
+  animation: 200,
+  fallbackTolerance: 5,
+  forceFallback: true,
+  scrollSensitivity: 150,
+  scrollSpeed: 25,
+  touchStartThreshold: 5,
+};
+
+const allCharacters = computed({
+  get(): BasicCharacter[] {
+    return characterStore.allCharacters;
+  },
+  set(payload: BasicCharacter[]): void {
+    characterStore.setAllCharacters(payload);
+  },
 });
 
 const createNewCharacter = async (): Promise<void> => {
@@ -53,28 +69,33 @@ const createNewCharacter = async (): Promise<void> => {
   }
 };
 const getCharacter = async (userUUID: string, character: BasicCharacter): Promise<void> => {
-  generalStore.setLoading(
-    true,
-    `${t('character_bag.loading_messages.get_character.start')} ${character.name}${t(
-      'character_bag.loading_messages.get_character.end',
-    )}`,
-  );
-
-  try {
-    await characterStore.getCharacter(userUUID, character.uuid);
-    router.push({
-      name: RouteNameOptions.CharacterSheet,
-      params: { characterUUID: character.uuid },
-    });
-    generalStore.setLoading(false);
-  } catch (err) {
-    generalStore.setLoading(false);
-    generalStore.showAlertModal(
-      'error',
-      `${t('character_bag.alert_messages.get_character')} ${character.name}`,
+  if (!dragging.value) {
+    generalStore.setLoading(
+      true,
+      `${t('character_bag.loading_messages.get_character.start')} ${character.name}${t(
+        'character_bag.loading_messages.get_character.end',
+      )}`,
     );
-    console.error('Could not retrieve character.', err);
+
+    try {
+      await characterStore.getCharacter(userUUID, character.uuid);
+      router.push({
+        name: RouteNameOptions.CharacterSheet,
+        params: { characterUUID: character.uuid },
+      });
+      generalStore.setLoading(false);
+    } catch (err) {
+      generalStore.setLoading(false);
+      generalStore.showAlertModal(
+        'error',
+        `${t('character_bag.alert_messages.get_character')} ${character.name}`,
+      );
+      console.error('Could not retrieve character.', err);
+    }
   }
+};
+const toggleDragging = (): void => {
+  dragging.value = !dragging.value;
 };
 </script>
 
@@ -93,18 +114,29 @@ const getCharacter = async (userUUID: string, character: BasicCharacter): Promis
       id="reorder-characters-button"
       class="raised"
       :title="$t('character_bag.buttons.titles.reorder')"
+      @click="toggleDragging"
     >
       <GeneralDragAndDropIcon id="drag-and-drop-icon" />
     </my-button-icon>
 
-    <my-card id="characters-area" class="flex-center-row" width="80%" height="70%">
-      <ButtonBasicCharacter
-        v-for="basicCharacter in allCharacters"
-        :key="basicCharacter.uuid"
-        class="ma-3"
-        :basic-character="basicCharacter"
-        @click="getCharacter(userStore.userData.uuid, basicCharacter)"
-      />
+    <my-card id="characters-area" width="80%" height="70%">
+      <draggable
+        v-model="allCharacters"
+        v-bind="dragOptions"
+        class="draggable-step flex-center-row"
+        item-key="uuid"
+        :disabled="!dragging"
+      >
+        <template #item="{ element }">
+          <ButtonBasicCharacter
+            :key="element.uuid"
+            class="ma-3"
+            :class="{ dragging }"
+            :basic-character="element"
+            @click="getCharacter(userStore.userData.uuid, element)"
+          />
+        </template>
+      </draggable>
     </my-card>
   </div>
 </template>
@@ -136,6 +168,10 @@ const getCharacter = async (userUUID: string, character: BasicCharacter): Promis
       fill: white;
       width: 28px;
     }
+  }
+
+  .dragging:hover {
+    cursor: move;
   }
 }
 </style>
