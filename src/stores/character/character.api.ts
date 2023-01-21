@@ -1,5 +1,5 @@
 import setupAxios from '@/utils/axios';
-import type { BasicCharacter } from '@/types';
+import type { BasicCharacter, Character } from '@/types';
 
 const axiosInstance = setupAxios();
 
@@ -7,7 +7,14 @@ export async function createNewAPI(userUUID: string, characterUUID: string): Pro
   await axiosInstance.post<void>('/v1/character/new', { userUUID, characterUUID });
 }
 export async function getAllCharactersAPI(userUUID: string): Promise<BasicCharacter[]> {
-  const res = await axiosInstance.post<BasicCharacter[]>('/v1/characters', { userUUID });
-  console.log('api', res.data);
+  // @ts-expect-error Must send { userUUID: string }, not RawAxiosRequestConfig<any>
+  const res = await axiosInstance.get<BasicCharacter[]>('/v1/characters', { userUUID });
+  // @ts-expect-error Must return BasicCharacter[], not T
+  return res.data;
+}
+export async function getCharacterAPI(userUUID: string, characterUUID: string): Promise<Character> {
+  // @ts-expect-error Must send { userUUID: string }, not RawAxiosRequestConfig<any>
+  const res = await axiosInstance.get<Character>(`/v1/character/${characterUUID}`, { userUUID });
+  // @ts-expect-error Must return Character, not T
   return res.data;
 }

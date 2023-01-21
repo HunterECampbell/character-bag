@@ -20,7 +20,16 @@ const { t } = useI18n();
 const userStore = useUserStore();
 
 onBeforeMount(async () => {
-  await characterStore.getAllCharacters(userStore.userData.uuid);
+  generalStore.setLoading(true, t('character_bag.loading_messages.all_characters'));
+
+  try {
+    await characterStore.getAllCharacters(userStore.userData.uuid);
+    generalStore.setLoading(false);
+  } catch (err) {
+    generalStore.setLoading(false);
+    generalStore.showAlertModal('error', t('character_bag.alert_messages.all_characters'));
+    console.error('Could not retrieve characters.', err);
+  }
 });
 
 const allCharacters = computed((): BasicCharacter[] => {
@@ -29,7 +38,7 @@ const allCharacters = computed((): BasicCharacter[] => {
 
 const createNewCharacter = async (): Promise<void> => {
   const characterUUID = uuidv4();
-  generalStore.setLoading(true, t('character_bag.loading_message'));
+  generalStore.setLoading(true, t('character_bag.loading_messages.new_character'));
 
   try {
     await characterStore.createNewCharacter(userStore.userData.uuid, characterUUID);
@@ -37,8 +46,32 @@ const createNewCharacter = async (): Promise<void> => {
     router.push({ name: RouteNameOptions.CharacterSheet, params: { characterUUID } });
   } catch (err) {
     generalStore.setLoading(false);
-    generalStore.showAlertModal('error', t('character_bag.alert_message'));
+    generalStore.showAlertModal('error', t('character_bag.alert_messages.new_character'));
     console.error('Could not create new character.', err);
+  }
+};
+const getCharacter = async (userUUID: string, character: BasicCharacter): Promise<void> => {
+  generalStore.setLoading(
+    true,
+    `${t('character_bag.loading_messages.get_character.start')} ${character.name}${t(
+      'character_bag.loading_messages.get_character.end',
+    )}`,
+  );
+
+  try {
+    await characterStore.getCharacter(userUUID, character.uuid);
+    router.push({
+      name: RouteNameOptions.CharacterSheet,
+      params: { characterUUID: character.uuid },
+    });
+    generalStore.setLoading(false);
+  } catch (err) {
+    generalStore.setLoading(false);
+    generalStore.showAlertModal(
+      'error',
+      `${t('character_bag.alert_messages.get_character')} ${character.name}`,
+    );
+    console.error('Could not retrieve character.', err);
   }
 };
 </script>
@@ -60,6 +93,7 @@ const createNewCharacter = async (): Promise<void> => {
         :key="basicCharacter.uuid"
         class="ma-3"
         :basic-character="basicCharacter"
+        @click="getCharacter(userStore.userData.uuid, basicCharacter)"
       />
     </my-card>
   </div>
