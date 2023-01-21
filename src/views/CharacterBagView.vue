@@ -1,13 +1,15 @@
 <script lang="ts" setup>
+import { computed, onBeforeMount } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import { useCharacterStore } from '@/stores/character/character.store';
 import { useGeneralStore } from '@/stores/general/general.store';
 import { useUserStore } from '@/stores/user/user.store';
-import { RouteNameOptions } from '@/types';
+import { RouteNameOptions, type BasicCharacter } from '@/types';
 import { v4 as uuidv4 } from 'uuid';
 
 import BagAddCharacterIcon from '@/assets/svg-components/bag-add-character-icon.vue';
+import ButtonBasicCharacter from '@/components/general/ButtonBasicCharacter.vue';
 import MyButton from '@/components/my-components/MyButton.vue';
 import MyCard from '@/components/my-components/MyCard.vue';
 
@@ -16,6 +18,14 @@ const generalStore = useGeneralStore();
 const router = useRouter();
 const { t } = useI18n();
 const userStore = useUserStore();
+
+onBeforeMount(async () => {
+  await characterStore.getAllCharacters(userStore.userData.uuid);
+});
+
+const allCharacters = computed((): BasicCharacter[] => {
+  return characterStore.allCharacters;
+});
 
 const createNewCharacter = async (): Promise<void> => {
   const characterUUID = uuidv4();
@@ -43,7 +53,15 @@ const createNewCharacter = async (): Promise<void> => {
     >
       <BagAddCharacterIcon id="add-character-icon" />
     </my-button>
-    <my-card id="characters-area" width="80%" height="70%"></my-card>
+
+    <my-card id="characters-area" class="flex-center-row" width="80%" height="70%">
+      <ButtonBasicCharacter
+        v-for="basicCharacter in allCharacters"
+        :key="basicCharacter.uuid"
+        class="ma-3"
+        :basic-character="basicCharacter"
+      />
+    </my-card>
   </div>
 </template>
 

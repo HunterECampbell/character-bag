@@ -1,14 +1,19 @@
 import { defineStore } from 'pinia';
-import type { Character } from '@/types';
+import type { BasicCharacter, Character } from '@/types';
 
-import { createNewAPI } from './character.api';
+import { createNewAPI, getAllCharactersAPI } from './character.api';
 
 export interface CharacterStoreState {
+  _allCharacters: BasicCharacter[];
   _currentCharacter: Character;
 }
 export const initialState: CharacterStoreState = {
+  _allCharacters: [],
   _currentCharacter: {
     uuid: '',
+    name: '',
+    race: '',
+    characterClass: '',
   },
 };
 
@@ -20,6 +25,9 @@ export const useCharacterStore = defineStore('character', {
   state: (): CharacterStoreState => initialState,
 
   getters: {
+    allCharacters: (state) => {
+      return state._allCharacters;
+    },
     currentCharacter: (state) => {
       return state._currentCharacter;
     },
@@ -31,8 +39,18 @@ export const useCharacterStore = defineStore('character', {
 
       const characterData: Character = {
         uuid: characterUUID,
+        name: '',
+        race: '',
+        characterClass: '',
       };
       this.setCharacterData(characterData);
+    },
+    async getAllCharacters(userUUID: string): Promise<void> {
+      const res = await getAllCharactersAPI(userUUID);
+      this.setAllCharacters(res);
+    },
+    setAllCharacters(payload: BasicCharacter[]) {
+      this._allCharacters = payload;
     },
     setCharacterData(data: Character) {
       this._currentCharacter = data;

@@ -1,4 +1,7 @@
 {
+  "general": {
+    "button": "Button"
+  },
   "pages": {
     "login": "Login",
     "character_bag": "Character Bag",

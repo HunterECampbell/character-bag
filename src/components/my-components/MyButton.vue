@@ -1,7 +1,16 @@
-<script lang="ts" setup></script>
+<script lang="ts" setup>
+const props = defineProps<{
+  height?: string;
+  size?: string;
+  width?: string;
+}>();
+</script>
 
 <template>
-  <button class="my-button px-4 py-2 rounded-sm">
+  <button
+    class="my-button pa-4 rounded-sm"
+    :style="`height: ${props.size || props.height}; width: ${props.size || props.width}`"
+  >
     <slot />
   </button>
 </template>
@@ -11,7 +20,7 @@
   &:hover {
     @extend .button-hover;
 
-    background: lighten(#f0f0f0, 3%);
+    background: lighten($primary, 5%);
   }
   &:disabled {
     box-shadow: none;

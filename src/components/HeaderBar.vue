@@ -164,6 +164,13 @@ const toggleProfileOptions = (): void => {
     justify-content: right;
 
     #profile-button {
+      &:hover {
+        background: lighten(#f0f0f0, 3%);
+      }
+
+      padding-top: 8px;
+      padding-bottom: 8px;
+
       #profile-picture {
         height: 32px;
       }

@@ -21,6 +21,9 @@
 .flex-column {
   flex-direction: column;
 }
+.flex-row {
+  flex-direction: row;
+}
 .justify-center {
   justify-content: center;
 }
@@ -38,6 +41,7 @@
 }
 .flex-center-row {
   @extend .flex;
+  @extend .flex-row;
   @extend .justify-center;
   @extend .align-center;
 }

@@ -11,8 +11,8 @@ import BagLoginIcon from '@/assets/svg-components/bag-login-icon.vue';
 import { GoogleSignInButton } from 'vue3-google-signin';
 import MyCard from '@/components/my-components/MyCard.vue';
 
-const router = useRouter();
 const generalStore = useGeneralStore();
+const router = useRouter();
 const { t } = useI18n();
 const userStore = useUserStore();
 
@@ -43,6 +43,7 @@ const loginSucceeded = async (response: CredentialResponse): Promise<void> => {
         uuid,
       });
       generalStore.setLoading(false);
+
       router.push({ name: RouteNameOptions.CharacterBag });
     } catch (err) {
       sessionStorage.removeItem('jwt');
