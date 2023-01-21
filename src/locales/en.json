@@ -2,6 +2,7 @@
   "pages": {
     "login": "Login",
     "character_bag": "Character Bag",
+    "character_sheet": "Character Sheet",
     "settings": "Settings"
   },
   "alert": {
@@ -26,6 +27,8 @@
     "alert_message": "There was a problem opening your Characer Bag."
   },
   "character_bag": {
+    "loading_message": "Creating Character Sheet...",
+    "alert_message": "There was a problem creating your Character Sheet.",
     "buttons": {
       "titles": {
         "create_new": "Create New Character Button"

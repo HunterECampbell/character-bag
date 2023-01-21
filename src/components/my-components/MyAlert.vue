@@ -32,10 +32,10 @@ const alertTypes = [
         v-if="generalStore.alertType === alertType.name"
         :id="`${alertType.name}-alert`"
         :data-testid="`${alertType.name}-alert`"
-        class="alert-area d-flex flex-column"
+        class="alert-area flex flex-column"
       >
-        <div class="alert-title-area d-flex justify-space-between align-center">
-          <div class="alert-icon-and-title-area d-flex align-center">
+        <div class="alert-title-area flex justify-space-between align-center">
+          <div class="alert-icon-and-title-area flex align-center">
             <svg-icon
               :id="`${alertType.name}-icon`"
               :data-testid="`${alertType.name}-icon`"
@@ -49,7 +49,7 @@ const alertTypes = [
 
           <button
             data-testid="alert-close-btn"
-            class="alert-close-btn pa-0 ml-2 transition rounded-sm d-flex align-center justify-center"
+            class="alert-close-btn pa-0 ml-2 transition rounded-sm flex align-center justify-center"
             @click="generalStore.hideAlertModal"
           >
             <svg-icon type="mdi" size="16px" :path="mdiClose" />

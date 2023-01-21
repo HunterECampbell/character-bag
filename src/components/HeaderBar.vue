@@ -49,11 +49,15 @@ const profileOptions: ProfileOption[] = [
 const header = computed((): string => {
   if (onLoginPage.value) return t('pages.login');
   else if (onCharacterBagPage.value) return t('pages.character_bag');
+  else if (onCharacterSheetPage.value) return t('pages.character_sheet');
   else if (onSettingsPage.value) return t('pages.settings');
   else return '';
 });
 const onCharacterBagPage = computed((): boolean => {
   return route.name === RouteNameOptions.CharacterBag;
+});
+const onCharacterSheetPage = computed((): boolean => {
+  return route.name === RouteNameOptions.CharacterSheet;
 });
 const onLoginPage = computed((): boolean => {
   return route.name === RouteNameOptions.Login;

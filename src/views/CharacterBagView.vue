@@ -1,7 +1,34 @@
 <script lang="ts" setup>
+import { useI18n } from 'vue-i18n';
+import { useRouter } from 'vue-router';
+import { useCharacterStore } from '@/stores/character/character.store';
+import { useGeneralStore } from '@/stores/general/general.store';
+import { RouteNameOptions } from '@/types';
+import { v4 as uuidv4 } from 'uuid';
+
 import BagAddCharacterIcon from '@/assets/svg-components/bag-add-character-icon.vue';
 import MyButton from '@/components/my-components/MyButton.vue';
 import MyCard from '@/components/my-components/MyCard.vue';
+
+const characterStore = useCharacterStore();
+const generalStore = useGeneralStore();
+const router = useRouter();
+const { t } = useI18n();
+
+const createNewCharacter = async (): Promise<void> => {
+  const uuid = uuidv4();
+  generalStore.setLoading(true, t('character_bag.loading_message'));
+
+  try {
+    await characterStore.createNewCharacter(uuid);
+    generalStore.setLoading(false);
+    router.push({ name: RouteNameOptions.CharacterSheet, params: { uuid } });
+  } catch (err) {
+    console.error('Could not create new character.', err);
+    generalStore.setLoading(false);
+    generalStore.showAlertModal('error', t('character_bag.alert_message'));
+  }
+};
 </script>
 
 <template>
@@ -10,6 +37,7 @@ import MyCard from '@/components/my-components/MyCard.vue';
       id="create-new-character-button"
       class="rounded-circle my-4"
       :title="$t('character_bag.buttons.titles.create_new')"
+      @click="createNewCharacter"
     >
       <BagAddCharacterIcon id="add-character-icon" />
     </my-button>
