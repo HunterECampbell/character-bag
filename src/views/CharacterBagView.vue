@@ -100,7 +100,7 @@ const toggleDragging = (): void => {
 </script>
 
 <template>
-  <div id="character-bag-view" class="size-100-percent flex flex-column align-center">
+  <div id="character-bag-view" class="size-100-percent overflow flex flex-column align-center">
     <my-button
       v-if="!dragging"
       id="create-new-character-button"
@@ -116,18 +116,18 @@ const toggleDragging = (): void => {
 
     <my-button-icon
       id="reorder-characters-button"
-      class="raised"
+      class="raised mt-n16 mb-4"
       :title="$t('character_bag.buttons.titles.reorder')"
       @click="toggleDragging"
     >
       <GeneralDragAndDropIcon id="drag-and-drop-icon" />
     </my-button-icon>
 
-    <my-card id="characters-area" width="80%" height="70%">
+    <my-card id="characters-area" class="mb-4" width="80%" height="70%">
       <draggable
         v-model="allCharacters"
         v-bind="dragOptions"
-        class="draggable-step flex-center-row"
+        class="draggable-step overflow flex-center-row flex-wrap"
         item-key="uuid"
         :disabled="!dragging"
       >
@@ -163,14 +163,12 @@ const toggleDragging = (): void => {
   }
 
   #reordering-title-area {
-    height: $create-new-size;
+    min-height: $create-new-size;
   }
 
   #reorder-characters-button {
-    position: absolute;
-    right: 10%;
-    // 32px comes from margin of create new button
-    top: calc($create-new-size + 32px);
+    position: relative;
+    margin-left: 75%;
 
     #drag-and-drop-icon {
       fill: white;
@@ -180,6 +178,22 @@ const toggleDragging = (): void => {
 
   .dragging:hover {
     cursor: move;
+  }
+}
+
+@media (max-height: $phone) {
+  $create-new-size-phone: 100px;
+  #create-new-character-button {
+    height: $create-new-size-phone !important;
+    width: $create-new-size-phone !important;
+
+    #add-character-icon {
+      height: 75px !important;
+    }
+  }
+
+  #reordering-title-area {
+    min-height: $create-new-size-phone !important;
   }
 }
 </style>

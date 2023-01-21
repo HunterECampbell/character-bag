@@ -140,6 +140,7 @@ const toggleProfileOptions = (): void => {
   background: white;
   grid-template-columns: 1fr 64px 1fr;
   align-items: center;
+  z-index: 1000;
 
   #left-header-area {
     grid-column: 1;

@@ -18,8 +18,8 @@ $size: 48px;
     @extend .button-hover-disabled;
   }
 
-  height: $size;
-  width: $size;
+  min-height: $size;
+  min-width: $size;
   border: none;
   background: $primary;
 
