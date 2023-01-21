@@ -33,5 +33,6 @@ const props = defineProps<{
 
   border: none;
   font-size: 16px;
+  background: $primary;
 }
 </style>

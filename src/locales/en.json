@@ -1,8 +1,4 @@
 {
-  "general": {
-    "button": "Button"
-  },
-
   "pages": {
     "login": "Login",
     "character_bag": "Character Bag",
@@ -18,8 +14,8 @@
   "header": {
     "buttons": {
       "titles": {
-        "home": "Home Button",
-        "profile": "Profile Button"
+        "home": "Home",
+        "profile": "Profile"
       }
     },
     "profile_options": {
@@ -50,7 +46,8 @@
     },
     "buttons": {
       "titles": {
-        "create_new": "Create New Character Button"
+        "create_new": "Create New Character",
+        "reorder": "Reorder Characters"
       }
     }
   }

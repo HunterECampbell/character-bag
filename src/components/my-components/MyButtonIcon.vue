@@ -11,6 +11,8 @@ $size: 48px;
 .my-button-icon {
   &:hover {
     @extend .button-hover;
+
+    background: lighten($primary, 5%);
   }
   &:disabled:hover {
     @extend .button-hover-disabled;
@@ -19,6 +21,7 @@ $size: 48px;
   height: $size;
   width: $size;
   border: none;
+  background: $primary;
 
   ::v-deep(svg) {
     height: 32px;

@@ -10,7 +10,9 @@ import { v4 as uuidv4 } from 'uuid';
 
 import BagAddCharacterIcon from '@/assets/svg-components/bag-add-character-icon.vue';
 import ButtonBasicCharacter from '@/components/general/ButtonBasicCharacter.vue';
+import GeneralDragAndDropIcon from '@/assets/svg-components/general-drag-and-drop-icon.vue';
 import MyButton from '@/components/my-components/MyButton.vue';
+import MyButtonIcon from '@/components/my-components/MyButtonIcon.vue';
 import MyCard from '@/components/my-components/MyCard.vue';
 
 const characterStore = useCharacterStore();
@@ -87,6 +89,14 @@ const getCharacter = async (userUUID: string, character: BasicCharacter): Promis
       <BagAddCharacterIcon id="add-character-icon" />
     </my-button>
 
+    <my-button-icon
+      id="reorder-characters-button"
+      class="raised"
+      :title="$t('character_bag.buttons.titles.reorder')"
+    >
+      <GeneralDragAndDropIcon id="drag-and-drop-icon" />
+    </my-button-icon>
+
     <my-card id="characters-area" class="flex-center-row" width="80%" height="70%">
       <ButtonBasicCharacter
         v-for="basicCharacter in allCharacters"
@@ -109,11 +119,22 @@ const getCharacter = async (userUUID: string, character: BasicCharacter): Promis
 
     height: $create-new-size;
     width: $create-new-size;
-    background: $primary;
 
     #add-character-icon {
       stroke: white;
       height: 115px;
+    }
+  }
+
+  #reorder-characters-button {
+    position: absolute;
+    right: 10%;
+    // 32px comes from margin of create new button
+    top: calc($create-new-size + 32px);
+
+    #drag-and-drop-icon {
+      fill: white;
+      width: 28px;
     }
   }
 }

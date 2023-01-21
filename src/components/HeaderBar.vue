@@ -88,6 +88,7 @@ const toggleProfileOptions = (): void => {
 
     <div id="center-header-area" class="grid">
       <my-button-icon
+        id="home-button"
         :title="$t('header.buttons.titles.home')"
         :disabled="onLoginPage || onCharacterBagPage"
         @click="goHome"
@@ -154,8 +155,12 @@ const toggleProfileOptions = (): void => {
     grid-column: 2;
     justify-content: center;
 
-    #header-bag-logo {
-      fill: $primary;
+    #home-button {
+      background: $white-button;
+
+      #header-bag-logo {
+        fill: $primary;
+      }
     }
   }
 
@@ -165,11 +170,12 @@ const toggleProfileOptions = (): void => {
 
     #profile-button {
       &:hover {
-        background: lighten(#f0f0f0, 3%);
+        background: lighten($white-button, 3%);
       }
 
       padding-top: 8px;
       padding-bottom: 8px;
+      background: $white-button;
 
       #profile-picture {
         height: 32px;

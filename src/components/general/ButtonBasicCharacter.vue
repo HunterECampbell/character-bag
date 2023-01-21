@@ -9,14 +9,10 @@ const props = defineProps<{
 </script>
 
 <template>
-  <my-button
-    class="button-basic-character"
-    :title="`${props.basicCharacter.name} ${$t('general.button')}`"
-    size="200px"
-  >
+  <my-button class="button-basic-character" :title="props.basicCharacter.name" size="200px">
     <h1 class="basic-character-name ma-0">{{ props.basicCharacter.name }}</h1>
     <p class="basic-character-race-and-class mb-0 mt-1">
-      {{ props.basicCharacter.characterClass }} | {{ props.basicCharacter.race }}
+      {{ props.basicCharacter.race }} | {{ props.basicCharacter.characterClass }}
     </p>
   </my-button>
 </template>
