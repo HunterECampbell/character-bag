@@ -24,5 +24,12 @@
     "header": "Welcome to Character Bag!",
     "loading_message": "Opening your Character Bag...",
     "alert_message": "There was a problem opening your Characer Bag."
+  },
+  "character_bag": {
+    "buttons": {
+      "titles": {
+        "create_new": "Create New Character Button"
+      }
+    }
   }
 }
