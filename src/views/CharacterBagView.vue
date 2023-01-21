@@ -102,6 +102,7 @@ const toggleDragging = (): void => {
 <template>
   <div id="character-bag-view" class="size-100-percent flex flex-column align-center">
     <my-button
+      v-if="!dragging"
       id="create-new-character-button"
       class="rounded-circle my-4"
       :title="$t('character_bag.buttons.titles.create_new')"
@@ -109,6 +110,9 @@ const toggleDragging = (): void => {
     >
       <BagAddCharacterIcon id="add-character-icon" />
     </my-button>
+    <div v-else id="reordering-title-area" class="my-4 flex-center-column">
+      <h1 id="reordering-title">{{ $t('character_bag.reordering') }}</h1>
+    </div>
 
     <my-button-icon
       id="reorder-characters-button"
@@ -156,6 +160,10 @@ const toggleDragging = (): void => {
       stroke: white;
       height: 115px;
     }
+  }
+
+  #reordering-title-area {
+    height: $create-new-size;
   }
 
   #reorder-characters-button {

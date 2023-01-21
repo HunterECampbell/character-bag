@@ -31,6 +31,7 @@
   },
 
   "character_bag": {
+    "reordering": "Reordering Characters",
     "loading_messages": {
       "all_characters": "Retrieving your Characters...",
       "new_character": "Creating Character...",
