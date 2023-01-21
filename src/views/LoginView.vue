@@ -83,10 +83,10 @@ const loginSucceeded = async (response: CredentialResponse): Promise<void> => {
       height: 300px;
 
       ::v-deep(path) {
-        stroke: $global-dark;
+        stroke: $primary;
 
         &:last-child {
-          fill: $global-dark;
+          fill: $primary;
         }
       }
     }

@@ -8,6 +8,20 @@
 
 <style lang="scss" scoped>
 .my-button {
+  &:hover {
+    @extend .button-hover;
+
+    background: lighten(#f0f0f0, 3%);
+  }
+  &:disabled {
+    box-shadow: none;
+  }
+  &:disabled:hover {
+    @extend .button-hover-disabled;
+  }
+
+  @extend .raised;
+
   border: none;
   font-size: 16px;
 }

@@ -4,6 +4,7 @@ import { RouteNameOptions } from '@/types';
 import LoginView from '@/views/LoginView.vue';
 
 import CharacterBagView from '@/views/CharacterBagView.vue';
+import SettingsView from '@/views/SettingsView.vue';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -19,6 +20,11 @@ const router = createRouter({
       path: '/character-bag',
       name: RouteNameOptions.CharacterBag,
       component: CharacterBagView,
+    },
+    {
+      path: '/settings',
+      name: RouteNameOptions.Settings,
+      component: SettingsView,
     },
   ],
 });

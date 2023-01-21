@@ -1,7 +1,8 @@
 {
   "pages": {
     "login": "Login",
-    "character_bag": "Character Bag"
+    "character_bag": "Character Bag",
+    "settings": "Settings"
   },
   "alert": {
     "success_title": "Success!",
@@ -13,6 +14,10 @@
         "home": "Home Button",
         "profile": "Profile Button"
       }
+    },
+    "profile_options": {
+      "settings": "Settings",
+      "logout": "Logout"
     }
   },
   "login": {

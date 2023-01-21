@@ -36,6 +36,11 @@
   @extend .justify-center;
   @extend .align-center;
 }
+.flex-center-row {
+  @extend .flex;
+  @extend .justify-center;
+  @extend .align-center;
+}
 
 .grid {
   display: grid;
