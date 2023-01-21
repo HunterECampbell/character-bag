@@ -19,6 +19,7 @@
     "@mdi/js": "^7.1.96",
     "@types/uuid": "^9.0.0",
     "axios": "^1.2.2",
+    "click-outside-vue3": "^4.0.1",
     "pinia": "^2.0.28",
     "pinia-plugin-persistedstate": "^3.0.2",
     "uuid": "^9.0.0",

@@ -27,7 +27,7 @@ const showProfileOptions = ref(false);
 
 const goToSettings = (): void => {
   toggleProfileOptions();
-  router.push({ name: RouteNameOptions.Settings });
+  if (!onSettingsPage.value) router.push({ name: RouteNameOptions.Settings });
 };
 const logoutUser = (): void => {
   toggleProfileOptions();
@@ -108,7 +108,12 @@ const toggleProfileOptions = (): void => {
         />
         <p id="username" class="my-0 ml-3">{{ userData.given_name }}</p>
       </my-button>
-      <div v-if="showProfileOptions" id="profile-options" class="py-2 raised rounded">
+      <div
+        v-if="showProfileOptions"
+        id="profile-options"
+        v-click-outside="toggleProfileOptions"
+        class="py-2 raised rounded"
+      >
         <div
           v-for="profileOption in profileOptions"
           :key="profileOption.name"

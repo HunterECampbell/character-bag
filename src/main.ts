@@ -3,6 +3,7 @@ import { createPinia } from 'pinia';
 import '@/styles/index.scss';
 
 import App from '@/App.vue';
+import vClickOutside from 'click-outside-vue3';
 import GoogleSignInPlugin from 'vue3-google-signin';
 import i18n from '@/i18n';
 import piniaPluginPersistedState from 'pinia-plugin-persistedstate';
@@ -15,6 +16,7 @@ if (import.meta.env.MODE === 'development') {
 
 const app = createApp(App);
 app
+  .use(vClickOutside)
   .use(createPinia().use(piniaPluginPersistedState))
   .use(i18n)
   .use(GoogleSignInPlugin, {
