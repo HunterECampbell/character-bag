@@ -21,6 +21,9 @@
 .flex-column {
   flex-direction: column;
 }
+.flex-row {
+  flex-direction: row;
+}
 .justify-center {
   justify-content: center;
 }
@@ -30,6 +33,9 @@
 .align-center {
   align-items: center;
 }
+.flex-wrap {
+  flex-wrap: wrap;
+}
 .flex-center-column {
   @extend .flex;
   @extend .flex-column;
@@ -38,6 +44,7 @@
 }
 .flex-center-row {
   @extend .flex;
+  @extend .flex-row;
   @extend .justify-center;
   @extend .align-center;
 }
@@ -51,6 +58,10 @@
 }
 
 @include marginAndPaddingSizes();
+
+.overflow {
+  overflow: auto;
+}
 
 .raised {
   box-shadow: 0 2px 4px -1px #0003, 0 4px 5px #00000024, 0 1px 10px #0000001f;

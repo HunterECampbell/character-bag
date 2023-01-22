@@ -49,11 +49,15 @@ const profileOptions: ProfileOption[] = [
 const header = computed((): string => {
   if (onLoginPage.value) return t('pages.login');
   else if (onCharacterBagPage.value) return t('pages.character_bag');
+  else if (onCharacterSheetPage.value) return t('pages.character_sheet');
   else if (onSettingsPage.value) return t('pages.settings');
   else return '';
 });
 const onCharacterBagPage = computed((): boolean => {
   return route.name === RouteNameOptions.CharacterBag;
+});
+const onCharacterSheetPage = computed((): boolean => {
+  return route.name === RouteNameOptions.CharacterSheet;
 });
 const onLoginPage = computed((): boolean => {
   return route.name === RouteNameOptions.Login;
@@ -84,6 +88,7 @@ const toggleProfileOptions = (): void => {
 
     <div id="center-header-area" class="grid">
       <my-button-icon
+        id="home-button"
         :title="$t('header.buttons.titles.home')"
         :disabled="onLoginPage || onCharacterBagPage"
         @click="goHome"
@@ -135,6 +140,7 @@ const toggleProfileOptions = (): void => {
   background: white;
   grid-template-columns: 1fr 64px 1fr;
   align-items: center;
+  z-index: 1000;
 
   #left-header-area {
     grid-column: 1;
@@ -150,8 +156,12 @@ const toggleProfileOptions = (): void => {
     grid-column: 2;
     justify-content: center;
 
-    #header-bag-logo {
-      fill: $primary;
+    #home-button {
+      background: $white-button;
+
+      #header-bag-logo {
+        fill: $primary;
+      }
     }
   }
 
@@ -160,6 +170,14 @@ const toggleProfileOptions = (): void => {
     justify-content: right;
 
     #profile-button {
+      &:hover {
+        background: lighten($white-button, 3%);
+      }
+
+      padding-top: 8px;
+      padding-bottom: 8px;
+      background: $white-button;
+
       #profile-picture {
         height: 32px;
       }

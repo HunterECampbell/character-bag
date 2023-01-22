@@ -4,6 +4,7 @@ import { RouteNameOptions } from '@/types';
 import LoginView from '@/views/LoginView.vue';
 
 import CharacterBagView from '@/views/CharacterBagView.vue';
+import CharacterSheetView from '@/views/CharacterSheetView.vue';
 import SettingsView from '@/views/SettingsView.vue';
 
 const router = createRouter({
@@ -21,6 +22,12 @@ const router = createRouter({
       name: RouteNameOptions.CharacterBag,
       component: CharacterBagView,
     },
+    {
+      path: '/character-sheet/:characterUUID',
+      name: RouteNameOptions.CharacterSheet,
+      component: CharacterSheetView,
+    },
+    // TODO: Need a general settings and character settings
     {
       path: '/settings',
       name: RouteNameOptions.Settings,

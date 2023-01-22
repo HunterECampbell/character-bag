@@ -2,17 +2,20 @@
   "pages": {
     "login": "Login",
     "character_bag": "Character Bag",
+    "character_sheet": "Character Sheet",
     "settings": "Settings"
   },
+
   "alert": {
     "success_title": "Success!",
     "error_title": "Looks like you rolled low."
   },
+
   "header": {
     "buttons": {
       "titles": {
-        "home": "Home Button",
-        "profile": "Profile Button"
+        "home": "Home",
+        "profile": "Profile"
       }
     },
     "profile_options": {
@@ -20,9 +23,33 @@
       "logout": "Logout"
     }
   },
+
   "login": {
     "header": "Welcome to Character Bag!",
     "loading_message": "Opening your Character Bag...",
     "alert_message": "There was a problem opening your Characer Bag."
+  },
+
+  "character_bag": {
+    "reordering": "Reordering Characters",
+    "loading_messages": {
+      "all_characters": "Retrieving your Characters...",
+      "new_character": "Creating Character...",
+      "get_character": {
+        "start": "Retrieving",
+        "end": "..."
+      }
+    },
+    "alert_messages": {
+      "all_characters": "There was a problem retrieving your Characters.",
+      "new_character": "There was a problem creating your Character Sheet.",
+      "get_character": "There was a problem retrieving"
+    },
+    "buttons": {
+      "titles": {
+        "create_new": "Create New Character",
+        "reorder": "Reorder Characters"
+      }
+    }
   }
 }
