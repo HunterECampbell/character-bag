@@ -59,7 +59,7 @@ const loginSucceeded = async (response: CredentialResponse): Promise<void> => {
 <template>
   <my-card
     id="login-view"
-    class="py-16"
+    class="py-16 flex-center-column"
     :width="windowWidth > tablet ? '40%' : '80%'"
     :height="windowHeight <= tablet ? '55%' : ''"
   >

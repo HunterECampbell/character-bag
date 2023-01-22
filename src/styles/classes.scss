@@ -90,6 +90,10 @@
   transition-duration: 0.3s;
 }
 
+.width-100-percent {
+  width: 100%;
+}
+
 @media (max-height: $tablet) {
   .h-main {
     font-size: 24px;
