@@ -1,7 +1,8 @@
 import { setupServer } from 'msw/node';
 
+import characterHandlers from './character';
 import userHandlers from '@/mocks/user';
 
-export const handlers = [...userHandlers];
+export const handlers = [...characterHandlers, ...userHandlers];
 
-export const server = setupServer(...handlers);
+export const server = setupServer(...characterHandlers, ...handlers);

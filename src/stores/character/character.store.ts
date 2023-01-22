@@ -56,8 +56,8 @@ export const useCharacterStore = defineStore('character', {
     setAllCharacters(payload: BasicCharacter[]) {
       this._allCharacters = payload;
     },
-    setCurrentCharacterData(data: Character) {
-      this._currentCharacter = data;
+    setCurrentCharacterData(payload: Character) {
+      this._currentCharacter = payload;
     },
   },
 });

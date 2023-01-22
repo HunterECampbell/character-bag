@@ -50,7 +50,7 @@ describe('stores/user/user.store', () => {
 
   describe('#actions', () => {
     describe('#login', () => {
-      it('Calls the login API', async () => {
+      it('Calls the loginAPI', async () => {
         const store = useUserStore();
         const api = await import('@/stores/user/user.api');
         const spy = vi.spyOn(api, 'loginAPI');
