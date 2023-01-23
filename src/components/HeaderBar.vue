@@ -45,6 +45,7 @@ const profileOptions: ProfileOption[] = [
     func: logoutUser,
   },
 ];
+console.log('here', userStore.userData);
 
 const header = computed((): string => {
   if (onLoginPage.value) return t('pages.login');
@@ -137,7 +138,7 @@ const toggleProfileOptions = (): void => {
 #header-bar {
   height: 64px;
   width: 100vw;
-  background: white;
+  background: $secondary-background;
   grid-template-columns: 1fr 64px 1fr;
   align-items: center;
   z-index: 1000;
@@ -157,7 +158,7 @@ const toggleProfileOptions = (): void => {
     justify-content: center;
 
     #home-button {
-      background: $white-button;
+      background: $primary-background;
 
       #header-bag-logo {
         fill: $primary;
@@ -171,12 +172,13 @@ const toggleProfileOptions = (): void => {
 
     #profile-button {
       &:hover {
-        background: lighten($white-button, 3%);
+        background: lighten($primary-background, 3%);
       }
 
       padding-top: 8px;
       padding-bottom: 8px;
-      background: $white-button;
+      background: $primary-background;
+      color: $primary-text;
 
       #profile-picture {
         height: 32px;
@@ -184,7 +186,7 @@ const toggleProfileOptions = (): void => {
     }
 
     #profile-options {
-      background: white;
+      background: $secondary-background;
       position: absolute;
       right: 16px;
       top: 64px;
@@ -194,7 +196,7 @@ const toggleProfileOptions = (): void => {
           @extend .cursor-hover;
           @extend .transition;
 
-          background: $global-white;
+          background: $primary-background;
         }
 
         .profile-list-item-icon {

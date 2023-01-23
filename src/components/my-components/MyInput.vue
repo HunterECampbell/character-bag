@@ -40,7 +40,8 @@ const handleInput = (e: Event) => {
     font-size: 16px;
     outline: none;
     border: solid 2px #cccccc;
-    color: $secondary-text;
+    color: $primary-text;
+    background: $primary-background;
   }
 }
 

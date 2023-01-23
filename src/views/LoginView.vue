@@ -77,7 +77,7 @@ const loginSucceeded = async (response: CredentialResponse): Promise<void> => {
 
 <style lang="scss" scoped>
 #login-view {
-  color: $global-dark;
+  color: $primary-text;
 
   #login-main-top-area {
     #login-icon {

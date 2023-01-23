@@ -17,6 +17,6 @@ const props = defineProps<{
 
 <style lang="scss" scoped>
 .my-card {
-  background: white;
+  background: $secondary-background;
 }
 </style>
