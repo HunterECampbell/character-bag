@@ -16,21 +16,18 @@ export const allCharactersMock: BasicCharacter[] = [
 ];
 
 export const characterMock = (characterUUID: string): Character => {
-  let character: Character = {
-    uuid: '',
-    name: '',
-    race: '',
-    characterClass: '',
-  };
+  let character: Character = emptyCharacterMock;
 
   switch (characterUUID) {
     case allCharactersMock[0].uuid:
       character = {
+        ...emptyCharacterMock,
         ...allCharactersMock[0],
       };
       break;
     case allCharactersMock[1].uuid:
       character = {
+        ...emptyCharacterMock,
         ...allCharactersMock[1],
       };
       break;
@@ -46,4 +43,5 @@ export const emptyCharacterMock: Character = {
   name: '',
   race: '',
   characterClass: '',
+  level: 1,
 };

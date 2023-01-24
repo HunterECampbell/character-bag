@@ -34,10 +34,8 @@ export const useCharacterStore = defineStore('character', {
       await createNewAPI(userUUID, characterUUID);
 
       const characterData: Character = {
+        ...emptyCharacterMock,
         uuid: characterUUID,
-        name: '',
-        race: '',
-        characterClass: '',
       };
       this.setCurrentCharacterData(characterData);
     },

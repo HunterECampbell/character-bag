@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
 import { useCharacterStore } from '@/stores/character/character.store';
+import type { Level } from '@/types';
 
 import MyInput from '../my-components/MyInput.vue';
 import MyProgressCircular from '../my-components/MyProgressCircular.vue';
@@ -14,6 +15,14 @@ const characterClass = computed({
   set(value: string): void {
     const currentCharacter = characterStore.currentCharacter;
     currentCharacter.characterClass = value;
+  },
+});
+const characterLevel = computed({
+  get(): Level {
+    return characterStore.currentCharacter.level;
+  },
+  set(value: Level): void {
+    characterStore.currentCharacter.level = value;
   },
 });
 const characterName = computed({
@@ -65,7 +74,11 @@ const characterRace = computed({
     </div>
 
     <div id="xp-area" class="mt-8 flex">
-      <MyProgressCircular :label="$t('character_sheet.level')" :progress="50" :display-value="10" />
+      <MyProgressCircular
+        :label="$t('character_sheet.level')"
+        :progress="50"
+        :display-value="characterLevel"
+      />
     </div>
   </section>
 </template>

@@ -11,7 +11,7 @@ const props = defineProps<{
     <p class="progress-circular-label mt-0 mb-2">{{ props.label }}</p>
 
     <div class="progress-bar-area">
-      <div class="progress-bar-outer pa-4 flex-center-row">
+      <div class="progress-bar-outer pa-3 flex-center-row">
         <div class="progress-bar-inner">
           <p class="progress-display-value my-0">{{ props.displayValue }}</p>
         </div>
@@ -19,11 +19,11 @@ const props = defineProps<{
       <svg v-if="props.progress" class="circle-area">
         <circle
           class="circle"
-          cx="95"
-          cy="91"
-          r="83"
+          cx="87"
+          cy="87"
+          r="81"
           stroke-linecap="round"
-          :stroke-dashoffset="600 - 520 * (props.progress / 100)"
+          :stroke-dashoffset="600 - 506 * (props.progress / 100)"
         />
       </svg>
     </div>
@@ -63,7 +63,7 @@ const props = defineProps<{
       }
     }
 
-    $circle-area-size: 186px;
+    $circle-area-size: 174px;
     .circle-area {
       height: $circle-area-size;
       width: $circle-area-size;
@@ -75,7 +75,7 @@ const props = defineProps<{
       .circle {
         fill: none;
         stroke: $primary;
-        stroke-width: 16px;
+        stroke-width: 12px;
         stroke-dasharray: 600;
         transition: 1s linear;
       }
