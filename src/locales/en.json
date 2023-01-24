@@ -59,6 +59,9 @@
     "class": "Class",
     "level": "Level",
     "current_xp": "Current XP (Experience)",
-    "xp_to_level": "Remaining XP"
+    "xp_to_level": "Remaining XP",
+    "buttons": {
+      "add_xp": "Add XP"
+    }
   }
 }

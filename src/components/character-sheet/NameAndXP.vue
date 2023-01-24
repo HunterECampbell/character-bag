@@ -1,13 +1,17 @@
 <script lang="ts" setup>
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
+import { XPToLevel } from '@/consts';
 import { useCharacterStore } from '@/stores/character/character.store';
 import type { Level } from '@/types';
 
+import CharacterSheetExperienceIcon from '@/assets/svg-components/character-sheet-experience-icon.vue';
+import MyButtonIconWithLabel from '../my-components/MyButtonIconWithLabel.vue';
 import MyInput from '../my-components/MyInput.vue';
 import MyProgressCircular from '../my-components/MyProgressCircular.vue';
-import { XPToLevel } from '@/consts';
 
 const characterStore = useCharacterStore();
+
+const showXPModal = ref(true);
 
 const characterClass = computed({
   get(): string {
@@ -89,6 +93,9 @@ const calculateLevel = (): void => {
   characterNextLevelXP.value = XPToLevel[`Level${level + 1}` as keyof typeof XPToLevel].toString();
   characterLevel.value = level;
 };
+const toggleAddXPModal = (): void => {
+  showXPModal.value = !showXPModal.value;
+};
 </script>
 
 <template>
@@ -129,7 +136,16 @@ const calculateLevel = (): void => {
         :display-value="characterLevel"
       />
 
-      <div id="current-and-remaining-xp-area" class="mt-4 width-100-percent flex">
+      <MyButtonIconWithLabel
+        id="add-xp-button"
+        class="my-6"
+        :label="$t('character_sheet.buttons.add_xp')"
+        @click="toggleAddXPModal"
+      >
+        <CharacterSheetExperienceIcon />
+      </MyButtonIconWithLabel>
+
+      <div id="current-and-remaining-xp-area" class="width-100-percent flex">
         <my-input
           id="current-xp-input"
           v-model="characterCurrentXP"
@@ -152,4 +168,10 @@ const calculateLevel = (): void => {
   </section>
 </template>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+#add-xp-button {
+  ::v-deep(.button-label) {
+    margin-bottom: 10px;
+  }
+}
+</style>
