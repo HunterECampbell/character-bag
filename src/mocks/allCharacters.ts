@@ -1,3 +1,4 @@
+import { XPToLevel } from '@/consts';
 import type { BasicCharacter, Character } from '@/types';
 
 export const allCharactersMock: BasicCharacter[] = [
@@ -44,4 +45,6 @@ export const emptyCharacterMock: Character = {
   race: '',
   characterClass: '',
   level: 1,
+  currentXP: 0,
+  nextLevelXP: XPToLevel.Level2,
 };

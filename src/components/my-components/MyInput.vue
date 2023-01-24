@@ -2,7 +2,9 @@
 const props = defineProps<{
   name: string;
   type: 'text' | 'number';
+  disabled?: boolean;
   large?: boolean;
+  min?: string;
   modelValue?: string;
 }>();
 const emit = defineEmits(['update:modelValue']);
@@ -20,6 +22,8 @@ const handleInput = (e: Event) => {
       :title="props.name"
       :type="type"
       :value="modelValue"
+      :min="min"
+      :disabled="disabled"
       @input="handleInput"
     />
     <label :for="`my-input-${props.name}`" class="my-input-label">{{ props.name }}</label>
@@ -37,6 +41,10 @@ const handleInput = (e: Event) => {
   }
 
   .my-input {
+    &:disabled {
+      @extend .cursor-disabled;
+    }
+
     &:focus {
       border-color: $primary;
     }

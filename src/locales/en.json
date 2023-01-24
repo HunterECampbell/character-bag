@@ -57,6 +57,8 @@
     "name": "Character Name",
     "race": "Race",
     "class": "Class",
-    "level": "Level"
+    "level": "Level",
+    "current_xp": "Current XP (Experience)",
+    "xp_to_level": "XP Needed For Next Level"
   }
 }

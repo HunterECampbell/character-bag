@@ -6,6 +6,8 @@ export interface Character {
   race: string;
   characterClass: string;
   level: Level;
+  currentXP: number;
+  nextLevelXP: number;
 }
 
 export type Level =

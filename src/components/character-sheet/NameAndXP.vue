@@ -13,8 +13,17 @@ const characterClass = computed({
     return characterStore.currentCharacter.characterClass;
   },
   set(value: string): void {
-    const currentCharacter = characterStore.currentCharacter;
-    currentCharacter.characterClass = value;
+    characterStore.currentCharacter.characterClass = value;
+  },
+});
+const characterCurrentXP = computed({
+  get(): string {
+    return characterStore.currentCharacter.currentXP.toString();
+  },
+  set(value: string): void {
+    let cleanedValue = Math.round(parseInt(value));
+    if (cleanedValue < 0) cleanedValue = 0;
+    characterStore.currentCharacter.currentXP = cleanedValue;
   },
 });
 const characterLevel = computed({
@@ -30,8 +39,15 @@ const characterName = computed({
     return characterStore.currentCharacter.name;
   },
   set(value: string): void {
-    const currentCharacter = characterStore.currentCharacter;
-    currentCharacter.name = value;
+    characterStore.currentCharacter.name = value;
+  },
+});
+const characterNextLevelXP = computed({
+  get(): string {
+    return characterStore.currentCharacter.nextLevelXP.toString();
+  },
+  set(value: string): void {
+    characterStore.currentCharacter.nextLevelXP = parseInt(value);
   },
 });
 const characterRace = computed({
@@ -39,8 +55,7 @@ const characterRace = computed({
     return characterStore.currentCharacter.race;
   },
   set(value: string): void {
-    const currentCharacter = characterStore.currentCharacter;
-    currentCharacter.race = value;
+    characterStore.currentCharacter.race = value;
   },
 });
 </script>
@@ -73,12 +88,31 @@ const characterRace = computed({
       />
     </div>
 
-    <div id="xp-area" class="mt-8 flex">
+    <div id="xp-area" class="mt-8 flex-center-column">
       <MyProgressCircular
         :label="$t('character_sheet.level')"
-        :progress="50"
+        :progress="parseInt(characterCurrentXP) / parseInt(characterNextLevelXP)"
         :display-value="characterLevel"
       />
+
+      <div id="current-and-remaining-xp-area" class="mt-4 width-100-percent flex">
+        <my-input
+          id="current-xp-input"
+          v-model="characterCurrentXP"
+          class="pr-2"
+          type="number"
+          min="0"
+          :name="$t('character_sheet.current_xp')"
+        />
+        <my-input
+          id="xp-to-level-input"
+          v-model="characterNextLevelXP"
+          class="pl-2"
+          type="number"
+          :name="$t('character_sheet.xp_to_level')"
+          disabled
+        />
+      </div>
     </div>
   </section>
 </template>

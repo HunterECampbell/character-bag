@@ -23,7 +23,7 @@ const props = defineProps<{
           cy="87"
           r="81"
           stroke-linecap="round"
-          :stroke-dashoffset="600 - 506 * (props.progress / 100)"
+          :stroke-dashoffset="600 - 506 * props.progress"
         />
       </svg>
     </div>
@@ -77,7 +77,7 @@ const props = defineProps<{
         stroke: $primary;
         stroke-width: 12px;
         stroke-dasharray: 600;
-        transition: 1s linear;
+        transition: 0.5s linear;
       }
     }
   }

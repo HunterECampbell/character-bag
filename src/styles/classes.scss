@@ -7,10 +7,14 @@
   @extend .transition;
 }
 .button-hover-disabled {
-  cursor: not-allowed;
+  @extend .cursor-disabled;
+
   box-shadow: none;
 }
 
+.cursor-disabled {
+  cursor: not-allowed;
+}
 .cursor-hover {
   cursor: pointer;
 }
