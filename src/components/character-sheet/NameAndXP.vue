@@ -65,7 +65,7 @@ const characterRace = computed({
     </div>
 
     <div id="xp-area" class="mt-8 flex">
-      <MyProgressCircular :label="$t('character_sheet.level')" :progress="80" :display-value="10" />
+      <MyProgressCircular :label="$t('character_sheet.level')" :progress="50" :display-value="10" />
     </div>
   </section>
 </template>

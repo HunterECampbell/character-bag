@@ -11,25 +11,19 @@ const props = defineProps<{
     <p class="progress-circular-label mt-0 mb-2">{{ props.label }}</p>
 
     <div class="progress-bar-area">
-      <div class="progress-bar-outer flex-center-row">
+      <div class="progress-bar-outer pa-4 flex-center-row">
         <div class="progress-bar-inner">
-          <p class="progress-display-value">{{ props.displayValue }}</p>
+          <p class="progress-display-value my-0">{{ props.displayValue }}</p>
         </div>
       </div>
       <svg v-if="props.progress" class="circle-area">
-        <defs>
-          <linearGradient id="gradient-color">
-            <stop offset="0%" stop-color="red" />
-            <stop offset="100%" stop-color="orange" />
-          </linearGradient>
-        </defs>
         <circle
           class="circle"
-          cx="104"
-          cy="104"
-          r="95.5"
+          cx="95"
+          cy="91"
+          r="83"
           stroke-linecap="round"
-          :stroke-dashoffset="600 - 600 * (props.progress / 100)"
+          :stroke-dashoffset="600 - 520 * (props.progress / 100)"
         />
       </svg>
     </div>
@@ -39,20 +33,19 @@ const props = defineProps<{
 <style lang="scss" scoped>
 .my-progress-circular {
   .progress-circular-label {
-    font-size: 20px;
+    font-size: 24px;
   }
 
   .progress-bar-area {
     position: relative;
 
-    $progress-bar-size: 175px;
+    $progress-bar-size: 150px;
     .progress-bar-outer {
       @extend .rounded-circle;
 
       height: $progress-bar-size;
       width: $progress-bar-size;
       background: $primary-background;
-      padding: 16px;
 
       .progress-bar-inner {
         @extend .rounded-circle;
@@ -66,11 +59,11 @@ const props = defineProps<{
       }
 
       .progress-display-value {
-        font-size: 32px;
+        font-size: 40px;
       }
     }
 
-    $circle-area-size: 209px;
+    $circle-area-size: 186px;
     .circle-area {
       height: $circle-area-size;
       width: $circle-area-size;
@@ -84,7 +77,6 @@ const props = defineProps<{
         stroke: $primary;
         stroke-width: 16px;
         stroke-dasharray: 600;
-        // stroke-dashoffset: 600;
         transition: 1s linear;
       }
     }

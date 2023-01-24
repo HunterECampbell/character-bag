@@ -54,11 +54,11 @@ const handleInput = (e: Event) => {
 
 .large-input {
   .my-input-label {
-    font-size: 20px;
+    font-size: 24px;
   }
 
   .my-input {
-    font-size: 18px;
+    font-size: 22px;
   }
 }
 </style>
