@@ -19,4 +19,5 @@ export const XPToLevel = {
   Level18: 265000,
   Level19: 305000,
   Level20: 355000,
+  Level21: Infinity,
 };

@@ -5,6 +5,7 @@ import type { Level } from '@/types';
 
 import MyInput from '../my-components/MyInput.vue';
 import MyProgressCircular from '../my-components/MyProgressCircular.vue';
+import { XPToLevel } from '@/consts';
 
 const characterStore = useCharacterStore();
 
@@ -24,6 +25,7 @@ const characterCurrentXP = computed({
     let cleanedValue = Math.round(parseInt(value));
     if (cleanedValue < 0) cleanedValue = 0;
     characterStore.currentCharacter.currentXP = cleanedValue;
+    calculateLevel();
   },
 });
 const characterLevel = computed({
@@ -58,6 +60,35 @@ const characterRace = computed({
     characterStore.currentCharacter.race = value;
   },
 });
+
+const calculateLevel = (): void => {
+  const currentXP = parseInt(characterCurrentXP.value);
+  let level: Level = 1;
+
+  if (currentXP < XPToLevel.Level2) level = 1;
+  else if (currentXP < XPToLevel.Level3) level = 2;
+  else if (currentXP < XPToLevel.Level4) level = 3;
+  else if (currentXP < XPToLevel.Level5) level = 4;
+  else if (currentXP < XPToLevel.Level6) level = 5;
+  else if (currentXP < XPToLevel.Level7) level = 6;
+  else if (currentXP < XPToLevel.Level8) level = 7;
+  else if (currentXP < XPToLevel.Level9) level = 8;
+  else if (currentXP < XPToLevel.Level10) level = 9;
+  else if (currentXP < XPToLevel.Level11) level = 10;
+  else if (currentXP < XPToLevel.Level12) level = 11;
+  else if (currentXP < XPToLevel.Level13) level = 12;
+  else if (currentXP < XPToLevel.Level14) level = 13;
+  else if (currentXP < XPToLevel.Level15) level = 14;
+  else if (currentXP < XPToLevel.Level16) level = 15;
+  else if (currentXP < XPToLevel.Level17) level = 16;
+  else if (currentXP < XPToLevel.Level18) level = 17;
+  else if (currentXP < XPToLevel.Level19) level = 18;
+  else if (currentXP < XPToLevel.Level20) level = 19;
+  else if (currentXP >= XPToLevel.Level20) level = 20;
+
+  characterNextLevelXP.value = XPToLevel[`Level${level + 1}` as keyof typeof XPToLevel].toString();
+  characterLevel.value = level;
+};
 </script>
 
 <template>
@@ -91,7 +122,10 @@ const characterRace = computed({
     <div id="xp-area" class="mt-8 flex-center-column">
       <MyProgressCircular
         :label="$t('character_sheet.level')"
-        :progress="parseInt(characterCurrentXP) / parseInt(characterNextLevelXP)"
+        :progress="
+          (parseInt(characterCurrentXP) - XPToLevel[`Level${characterLevel}`]) /
+          (parseInt(characterNextLevelXP) - XPToLevel[`Level${characterLevel}`])
+        "
         :display-value="characterLevel"
       />
 
@@ -99,14 +133,15 @@ const characterRace = computed({
         <my-input
           id="current-xp-input"
           v-model="characterCurrentXP"
-          class="pr-2"
+          :class="{ 'pr-2': characterLevel < 20 }"
           type="number"
           min="0"
           :name="$t('character_sheet.current_xp')"
         />
         <my-input
+          v-if="characterLevel < 20"
           id="xp-to-level-input"
-          v-model="characterNextLevelXP"
+          :value="(parseInt(characterNextLevelXP) - parseInt(characterCurrentXP)).toString()"
           class="pl-2"
           type="number"
           :name="$t('character_sheet.xp_to_level')"

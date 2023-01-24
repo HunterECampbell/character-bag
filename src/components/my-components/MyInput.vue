@@ -6,6 +6,7 @@ const props = defineProps<{
   large?: boolean;
   min?: string;
   modelValue?: string;
+  value?: string;
 }>();
 const emit = defineEmits(['update:modelValue']);
 
@@ -21,7 +22,7 @@ const handleInput = (e: Event) => {
       class="my-input px-3 py-1 rounded-sm"
       :title="props.name"
       :type="type"
-      :value="modelValue"
+      :value="modelValue ?? value"
       :min="min"
       :disabled="disabled"
       @input="handleInput"
