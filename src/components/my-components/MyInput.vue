@@ -14,7 +14,6 @@ const handleInput = (e: Event) => {
 
 <template>
   <div class="my-input-area width-100-percent flex flex-column" :class="{ 'large-input': large }">
-    <label :for="`my-input-${props.name}`" class="my-input-label">{{ props.name }}</label>
     <input
       :id="`my-input-${props.name}`"
       class="my-input px-3 py-1 rounded-sm"
@@ -23,12 +22,19 @@ const handleInput = (e: Event) => {
       :value="modelValue"
       @input="handleInput"
     />
+    <label :for="`my-input-${props.name}`" class="my-input-label">{{ props.name }}</label>
   </div>
 </template>
 
 <style lang="scss" scoped>
 .my-input-area {
   text-align: left;
+
+  .my-input-label {
+    @extend .transition;
+
+    order: 1;
+  }
 
   .my-input {
     &:focus {
@@ -37,9 +43,10 @@ const handleInput = (e: Event) => {
 
     @extend .transition;
 
+    order: 2;
     font-size: 16px;
     outline: none;
-    border: solid 2px #cccccc;
+    border: solid 3px $primary-background;
     color: $primary-text;
     background: $primary-background;
   }

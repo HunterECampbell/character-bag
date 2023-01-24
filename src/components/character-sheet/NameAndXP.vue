@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import { useCharacterStore } from '@/stores/character/character.store';
 
 import MyInput from '../my-components/MyInput.vue';
+import MyProgressCircular from '../my-components/MyProgressCircular.vue';
 
 const characterStore = useCharacterStore();
 
@@ -38,21 +39,33 @@ const characterRace = computed({
 <template>
   <section id="name-and-xp-area" class="width-100-percent flex-column-center">
     {{ characterStore.currentCharacter }}
-    <my-input v-model="characterName" type="text" :name="$t('character_sheet.name')" large />
+    <my-input
+      id="character-name-input"
+      v-model="characterName"
+      type="text"
+      :name="$t('character_sheet.name')"
+      large
+    />
 
     <div id="race-and-class-area" class="mt-4 flex">
       <my-input
+        id="character-race-input"
         v-model="characterRace"
         class="pr-2"
         type="text"
         :name="$t('character_sheet.race')"
       />
       <my-input
+        id="character-class-input"
         v-model="characterClass"
         class="pl-2"
         type="text"
         :name="$t('character_sheet.class')"
       />
+    </div>
+
+    <div id="xp-area" class="mt-8 flex">
+      <MyProgressCircular :label="$t('character_sheet.level')" :progress="80" :display-value="10" />
     </div>
   </section>
 </template>

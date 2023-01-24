@@ -8,6 +8,7 @@ import { RouteNameOptions, type UserData } from '@/types';
 import { logout } from '@/utils';
 
 import BagLogoIcon from '@/assets/svg-components/bag-logo-icon.vue';
+import LeftBar from './general/LeftBar.vue';
 import MyButton from './my-components/MyButton.vue';
 import MyButtonIcon from './my-components/MyButtonIcon.vue';
 import SvgIcon from '@jamescoyle/vue-icon';
@@ -45,7 +46,6 @@ const profileOptions: ProfileOption[] = [
     func: logoutUser,
   },
 ];
-console.log('here', userStore.userData);
 
 const header = computed((): string => {
   if (onLoginPage.value) return t('pages.login');
@@ -83,7 +83,8 @@ const toggleProfileOptions = (): void => {
 
 <template>
   <div id="header-bar" class="grid raised">
-    <div id="left-header-area" class="pl-4 grid">
+    <div id="left-header-area" class="pl-6 grid">
+      <LeftBar />
       <p id="header-text" class="ma-0">{{ header }}</p>
     </div>
 
@@ -146,6 +147,8 @@ const toggleProfileOptions = (): void => {
   #left-header-area {
     grid-column: 1;
     justify-content: start;
+    height: 100%;
+    align-items: center;
 
     #header-text {
       font-size: 24px;

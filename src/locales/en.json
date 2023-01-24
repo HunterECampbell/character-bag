@@ -56,6 +56,7 @@
   "character_sheet": {
     "name": "Character Name",
     "race": "Race",
-    "class": "Class"
+    "class": "Class",
+    "level": "Level"
   }
 }
