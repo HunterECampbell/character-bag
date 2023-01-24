@@ -161,7 +161,17 @@ const toggleProfileOptions = (): void => {
     justify-content: center;
 
     #home-button {
-      background: $primary-background;
+      &:hover {
+        &:disabled {
+          #header-bag-logo {
+            fill: $primary;
+          }
+        }
+
+        #header-bag-logo {
+          fill: $primary-text;
+        }
+      }
 
       #header-bag-logo {
         fill: $primary;
@@ -174,13 +184,8 @@ const toggleProfileOptions = (): void => {
     justify-content: right;
 
     #profile-button {
-      &:hover {
-        background: lighten($primary-background, 3%);
-      }
-
       padding-top: 8px;
       padding-bottom: 8px;
-      background: $primary-background;
       color: $primary-text;
 
       #profile-picture {
@@ -199,7 +204,7 @@ const toggleProfileOptions = (): void => {
           @extend .cursor-hover;
           @extend .transition;
 
-          background: $primary-background;
+          background: lighten($primary-background, 2%);
         }
 
         .profile-list-item-icon {

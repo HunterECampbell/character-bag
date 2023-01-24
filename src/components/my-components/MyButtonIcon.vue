@@ -12,16 +12,18 @@ $size: 48px;
   &:hover {
     @extend .button-hover;
 
-    background: lighten($primary, 5%);
+    background: $primary;
   }
   &:disabled:hover {
     @extend .button-hover-disabled;
+
+    background: $secondary-background;
   }
 
   min-height: $size;
   min-width: $size;
-  border: none;
-  background: $primary;
+  border: solid 2px $primary;
+  background: $secondary-background;
 
   ::v-deep(svg) {
     height: 32px;

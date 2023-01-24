@@ -8,7 +8,7 @@ const props = defineProps<{
 
 <template>
   <button
-    class="my-button pa-4 rounded-sm"
+    class="my-button pa-4 raised rounded"
     :style="`height: ${props.size || props.height}; width: ${props.size || props.width}`"
   >
     <slot />
@@ -29,10 +29,8 @@ const props = defineProps<{
     @extend .button-hover-disabled;
   }
 
-  @extend .raised;
-
-  border: none;
+  border: solid 3px $primary;
   font-size: 16px;
-  background: $primary;
+  background: $secondary-background;
 }
 </style>
