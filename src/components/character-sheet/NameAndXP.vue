@@ -4,6 +4,7 @@ import { XPToLevel } from '@/consts';
 import { useCharacterStore } from '@/stores/character/character.store';
 import type { Level } from '@/types';
 
+import AddXPModal from './modals/AddXPModal.vue';
 import CharacterSheetExperienceIcon from '@/assets/svg-components/character-sheet-experience-icon.vue';
 import MyButtonIconWithLabel from '../my-components/MyButtonIconWithLabel.vue';
 import MyInput from '../my-components/MyInput.vue';
@@ -165,6 +166,8 @@ const toggleAddXPModal = (): void => {
         />
       </div>
     </div>
+
+    <AddXPModal v-if="showXPModal" height="40%" width="80%" @click-outside="toggleAddXPModal" />
   </section>
 </template>
 

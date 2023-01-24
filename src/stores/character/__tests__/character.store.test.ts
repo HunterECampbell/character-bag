@@ -62,10 +62,8 @@ describe('stores/character/character.store', () => {
         await store.createNewCharacter(userUUID, characterUUID);
         expect(spy).toHaveBeenCalled();
         expect(spy).toHaveBeenCalledWith({
+          ...emptyCharacterMock,
           uuid: characterUUID,
-          name: '',
-          race: '',
-          characterClass: '',
         });
       });
     });
