@@ -97,6 +97,9 @@ const maximumHealing = computed((): string =>
 const maximumShortRestRecovery = computed((): string =>
   (parseInt(totalMaxHP.value) - parseInt(characterCurrentHP.value)).toString(),
 );
+const shortRestRecoveryProgress = computed(
+  (): number => parseInt(shortRestRecovery.value) / parseInt(maximumShortRestRecovery.value),
+);
 const totalMaxHP = computed((): string =>
   (parseInt(characterMaxHP.value) + parseInt(characterTemporaryHP.value)).toString(),
 );
@@ -404,6 +407,7 @@ const toggleTakeDamageModal = (): void => {
             class="mt-6"
             :label="$t('character_sheet.health_and_rests.short_rest_modal.recovery')"
             :display-value="shortRestRecovery"
+            :progress="shortRestRecoveryProgress"
             use-input
             input-type="number"
             :max="maximumShortRestRecovery"
