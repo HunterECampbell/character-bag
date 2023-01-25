@@ -6,7 +6,7 @@
 
 <style lang="scss" scoped>
 .my-divider {
-  height: 5px;
+  min-height: 5px;
   background: $primary-background;
 }
 </style>

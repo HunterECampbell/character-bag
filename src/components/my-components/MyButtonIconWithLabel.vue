@@ -17,6 +17,14 @@ const props = defineProps<{
 
 <style lang="scss" scoped>
 .my-button-icon-with-label {
+  &:disabled {
+    border-color: transparent;
+    background: $primary-background;
+  }
+  &:disabled:hover {
+    background: $primary-background;
+  }
+
   .button-label {
     font-size: 24px;
     color: $primary-text;

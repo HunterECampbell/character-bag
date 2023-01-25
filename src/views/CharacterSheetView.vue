@@ -26,5 +26,6 @@ onUnmounted(() => {
     <NameAndXP />
     <my-divider />
     <HealthAndRests />
+    <my-divider />
   </my-card>
 </template>

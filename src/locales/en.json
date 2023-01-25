@@ -87,6 +87,13 @@
         "short_rest": "Short Rest",
         "heal": "Heal",
         "take_damage": "Take Damage"
+      },
+      "heal_modal": {
+        "title": "Heal",
+        "health_gained": "Health Gained",
+        "buttons": {
+          "add": "Add"
+        }
       }
     }
   }

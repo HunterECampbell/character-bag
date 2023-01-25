@@ -5,7 +5,6 @@ const emit = defineEmits(['update:modelValue']);
 const props = defineProps<{
   name: string;
   type: InputType;
-  autofocus?: boolean;
   disabled?: boolean;
   large?: boolean;
   max?: string;
@@ -29,7 +28,6 @@ const handleInput = (e: Event) => {
       :value="modelValue ?? value"
       :max="max"
       :min="min"
-      :autofocus="autofocus"
       :disabled="disabled"
       @input="handleInput"
     />

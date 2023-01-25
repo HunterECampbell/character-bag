@@ -9,14 +9,16 @@ import CharacterSheetShortRestIcon from '@/assets/svg-components/character-sheet
 import CharacterSheetTakeDamageIcon from '@/assets/svg-components/character-sheet-take-damage-icon.vue';
 import MyButtonIconWithLabel from '../my-components/MyButtonIconWithLabel.vue';
 import MyInput from '../my-components/MyInput.vue';
+import MyModal from '../my-components/MyModal.vue';
 import MyProgressCircular from '../my-components/MyProgressCircular.vue';
 
 const characterStore = useCharacterStore();
 
+const healthGained = ref('0');
 const showHealModal = ref(false);
 const showLongRestModal = ref(false);
 const showShortRestModal = ref(false);
-const showTakeDamageModal = ref(false);
+const showTakeDamageModal = ref(true);
 
 const characterCurrentHP = computed({
   get(): string {
@@ -46,21 +48,48 @@ const characterTemporaryHP = computed({
       characterCurrentHP.value = totalMaxHP.value;
   },
 });
+const healthGainedComputed = computed({
+  get(): string {
+    return healthGained.value;
+  },
+  set(value: string): void {
+    healthGained.value = cleanNumberInput(parseInt(value)).toString();
+  },
+});
 const HPPercent = computed((): number =>
   parseInt(characterCurrentHP.value) > 0
     ? parseInt(characterCurrentHP.value) /
       (parseInt(characterMaxHP.value) + parseInt(characterTemporaryHP.value))
     : 0,
 );
+const maximumHealing = computed((): string =>
+  (parseInt(totalMaxHP.value) - parseInt(characterCurrentHP.value)).toString(),
+);
 const totalMaxHP = computed((): string =>
   (parseInt(characterMaxHP.value) + parseInt(characterTemporaryHP.value)).toString(),
 );
 
+const cancelHeal = (): void => {
+  healthGained.value = '0';
+  toggleHealModal();
+};
+const heal = (): void => {
+  characterStore.currentCharacter.currentHP += parseInt(healthGained.value);
+  healthGained.value = '0';
+  toggleHealModal();
+};
 const setCurrentHP = (value: string): void => {
   characterCurrentHP.value = cleanNumberInput(parseInt(value)).toString();
 };
 const toggleHealModal = (): void => {
   showHealModal.value = !showHealModal.value;
+
+  if (showHealModal.value) {
+    setTimeout(() => {
+      const ele = document.getElementById('heal-input');
+      (ele?.firstChild as HTMLElement)?.focus();
+    }, 0);
+  }
 };
 const toggleLongRestModal = (): void => {
   showLongRestModal.value = !showLongRestModal.value;
@@ -75,7 +104,6 @@ const toggleTakeDamageModal = (): void => {
 
 <template>
   <section id="health-and-rests-area" class="width-100-percent flex-column-center">
-    {{ characterStore.currentCharacter }}
     <h1 id="health-title" class="my-0">{{ $t('character_sheet.health_and_rests.title') }}</h1>
 
     <div id="max-and-temporary-hp-area" class="mt-6 flex">
@@ -133,6 +161,7 @@ const toggleTakeDamageModal = (): void => {
         id="heal-button"
         class="modal-button"
         :label="$t('character_sheet.health_and_rests.buttons.heal')"
+        :disabled="parseInt(totalMaxHP) === 0"
         @click="toggleHealModal"
       >
         <CharacterSheetHealIcon />
@@ -142,11 +171,40 @@ const toggleTakeDamageModal = (): void => {
         id="take-damage-button"
         class="modal-button"
         :label="$t('character_sheet.health_and_rests.buttons.take_damage')"
+        :disabled="parseInt(characterCurrentHP) === 0"
         @click="toggleTakeDamageModal"
       >
         <CharacterSheetTakeDamageIcon />
       </my-button-icon-with-label>
     </div>
+
+    <my-modal
+      v-if="showHealModal"
+      id="heal-modal"
+      class="modal"
+      width="80%"
+      :finish-button-label="$t('character_sheet.health_and_rests.heal_modal.buttons.add')"
+      @click-outside="toggleHealModal"
+      @cancel-click="cancelHeal"
+      @finish-click="heal"
+    >
+      <CharacterSheetHealIcon />
+      <h1 id="heal-modal-title" class="modal-title ma-0">
+        {{ $t('character_sheet.health_and_rests.heal_modal.title') }}
+      </h1>
+      <my-input
+        id="heal-input"
+        v-model="healthGainedComputed"
+        class="mt-8"
+        type="number"
+        :name="$t('character_sheet.health_and_rests.heal_modal.health_gained')"
+        :max="maximumHealing"
+        min="0"
+        large
+        @keyup.esc="cancelHeal"
+        @keyup.enter="heal"
+      />
+    </my-modal>
   </section>
 </template>
 
@@ -159,6 +217,16 @@ const toggleTakeDamageModal = (): void => {
   .modal-button {
     margin-left: 16px;
     margin-right: 16px;
+  }
+
+  .modal {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    .modal-title {
+      font-size: 40px;
+    }
   }
 }
 </style>
