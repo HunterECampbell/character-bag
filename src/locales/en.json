@@ -98,6 +98,29 @@
           "rest": "Rest"
         }
       },
+      "short_rest_modal": {
+        "title": "Short Rest",
+        "no_hit_dice": {
+          "first": "You have used all your Hit Dice and cannot gain any benefits from a Short Rest.",
+          "second": "You can take a Long Rest to regain Hit Dice."
+        },
+        "max_recovery": {
+          "start": "Your Short Rest can recover a maximum of:",
+          "end": "HP"
+        },
+        "hit_dice": "How many Hit Dice would you like to use to heal?",
+        "dice": "Which die do you want to use?",
+        "roll": {
+          "start": "Roll",
+          "end": "and total them."
+        },
+        "placement": "Place your Roll in | Place your Roll Total in",
+        "recovery": "Rest Healing",
+        "buttons": {
+          "rest": "Rest",
+          "generate": "Auto Generate Roll"
+        }
+      },
       "heal_modal": {
         "title": "Heal",
         "health_gained": "Health Gained",

@@ -7,17 +7,25 @@ import CharacterSheetHealIcon from '@/assets/svg-components/character-sheet-heal
 import CharacterSheetLongRestIcon from '@/assets/svg-components/character-sheet-long-rest-icon.vue';
 import CharacterSheetShortRestIcon from '@/assets/svg-components/character-sheet-short-rest-icon.vue';
 import CharacterSheetTakeDamageIcon from '@/assets/svg-components/character-sheet-take-damage-icon.vue';
+import MyButton from '../my-components/MyButton.vue';
+import MyButtonIcon from '../my-components/MyButtonIcon.vue';
 import MyButtonIconWithLabel from '../my-components/MyButtonIconWithLabel.vue';
 import MyInput from '../my-components/MyInput.vue';
 import MyModal from '../my-components/MyModal.vue';
 import MyProgressCircular from '../my-components/MyProgressCircular.vue';
 
+type HitDiceDie = 6 | 8 | 10 | 12;
+
 const characterStore = useCharacterStore();
 
 const damageReceived = ref('0');
+const dice: HitDiceDie[] = [6, 8, 10, 12];
 const healthGained = ref('0');
+const shortRestDice = ref<HitDiceDie>(6);
+const shortRestHitDice = ref(1);
+const shortRestRecovery = ref('0');
 const showHealModal = ref(false);
-const showLongRestModal = ref(true);
+const showLongRestModal = ref(false);
 const showShortRestModal = ref(false);
 const showTakeDamageModal = ref(false);
 
@@ -31,12 +39,23 @@ const characterCurrentHP = computed({
     characterStore.currentCharacter.currentHP = cleanedValue;
   },
 });
+const characterLevel = computed((): number => {
+  return characterStore.currentCharacter.level;
+});
 const characterMaxHP = computed({
   get(): string {
     return characterStore.currentCharacter.maxHP.toString();
   },
   set(value: string): void {
     characterStore.currentCharacter.maxHP = parseInt(value);
+  },
+});
+const characterRemainingHitDice = computed({
+  get(): number {
+    return characterStore.currentCharacter.remainingHitDice;
+  },
+  set(value: number): void {
+    characterStore.currentCharacter.remainingHitDice = value;
   },
 });
 const characterTemporaryHP = computed({
@@ -75,13 +94,31 @@ const maximumDamage = computed((): string => characterCurrentHP.value);
 const maximumHealing = computed((): string =>
   (parseInt(totalMaxHP.value) - parseInt(characterCurrentHP.value)).toString(),
 );
+const maximumShortRestRecovery = computed((): string =>
+  (parseInt(totalMaxHP.value) - parseInt(characterCurrentHP.value)).toString(),
+);
 const totalMaxHP = computed((): string =>
   (parseInt(characterMaxHP.value) + parseInt(characterTemporaryHP.value)).toString(),
 );
 
+const autoRollShortRest = (): void => {
+  let value =
+    Math.floor(
+      Math.random() * (parseInt(maximumShortRestRecovery.value) - shortRestHitDice.value + 1),
+    ) + shortRestHitDice.value;
+  if (value > parseInt(totalMaxHP.value)) value = parseInt(totalMaxHP.value);
+
+  setShortRestRecovery(value.toString());
+};
 const cancelHeal = (): void => {
   healthGained.value = '0';
   toggleHealModal();
+};
+const cancelShortRest = (): void => {
+  shortRestHitDice.value = 1;
+  shortRestDice.value = 6;
+  shortRestRecovery.value = '0';
+  toggleShortRestModal();
 };
 const cancelTakeDamage = (): void => {
   damageReceived.value = '0';
@@ -92,8 +129,18 @@ const heal = (): void => {
   healthGained.value = '0';
   toggleHealModal();
 };
+const selectShortRestDice = (value: HitDiceDie): void => {
+  shortRestDice.value = value;
+};
+const selectShortRestHitDice = (value: number): void => {
+  shortRestHitDice.value = value;
+};
 const setCurrentHP = (value: string): void => {
   characterCurrentHP.value = cleanNumberInput(parseInt(value)).toString();
+};
+const setShortRestRecovery = (value: string): void => {
+  // TODO: Add constitution bonus to recovery value
+  shortRestRecovery.value = cleanNumberInput(parseInt(value)).toString();
 };
 const takeDamage = (): void => {
   characterStore.currentCharacter.currentHP -= parseInt(damageReceived.value);
@@ -103,8 +150,27 @@ const takeDamage = (): void => {
 const takeLongRest = (): void => {
   characterStore.currentCharacter.currentHP = parseInt(totalMaxHP.value);
   // TODO: Refill Spell Slots
-  // TODO: Refil 1/2 Hit Dice
+  characterRemainingHitDice.value += Math.ceil(characterLevel.value / 2);
+  if (characterRemainingHitDice.value > characterLevel.value)
+    characterRemainingHitDice.value = characterLevel.value;
   toggleLongRestModal();
+};
+const takeShortRest = (): void => {
+  if (characterRemainingHitDice.value > 0) {
+    characterCurrentHP.value = (
+      parseInt(characterCurrentHP.value) + parseInt(shortRestRecovery.value)
+    ).toString();
+    if (parseInt(characterCurrentHP.value) > parseInt(totalMaxHP.value))
+      characterCurrentHP.value = totalMaxHP.value;
+
+    characterRemainingHitDice.value -= shortRestHitDice.value;
+    if (characterRemainingHitDice.value < 0) characterRemainingHitDice.value = 0;
+  }
+
+  shortRestHitDice.value = 1;
+  shortRestDice.value = 6;
+  shortRestRecovery.value = '0';
+  toggleShortRestModal();
 };
 const toggleHealModal = (): void => {
   showHealModal.value = !showHealModal.value;
@@ -182,6 +248,7 @@ const toggleTakeDamageModal = (): void => {
         id="long-rest-button"
         class="modal-button"
         :label="$t('character_sheet.health_and_rests.buttons.long_rest')"
+        :disabled="parseInt(characterCurrentHP) === 0"
         @click="toggleLongRestModal"
       >
         <CharacterSheetLongRestIcon />
@@ -191,6 +258,7 @@ const toggleTakeDamageModal = (): void => {
         id="short-rest-button"
         class="modal-button"
         :label="$t('character_sheet.health_and_rests.buttons.short_rest')"
+        :disabled="parseInt(characterCurrentHP) === 0 || characterCurrentHP === totalMaxHP"
         @click="toggleShortRestModal"
       >
         <CharacterSheetShortRestIcon />
@@ -250,6 +318,107 @@ const toggleTakeDamageModal = (): void => {
             {{ $t('character_sheet.health_and_rests.long_rest_modal.hit_dice') }}
           </li>
         </ul>
+      </div>
+    </my-modal>
+
+    <my-modal
+      v-if="showShortRestModal"
+      id="short-rest-modal"
+      class="modal"
+      width="80%"
+      :finish-button-label="$t('character_sheet.health_and_rests.short_rest_modal.buttons.rest')"
+      :disable-finish-button="characterRemainingHitDice === 0"
+      @click-outside="cancelShortRest"
+      @cancel-click="cancelShortRest"
+      @finish-click="takeShortRest"
+    >
+      <CharacterSheetShortRestIcon />
+      <h1 id="short-rest-modal-title" class="modal-title ma-0">
+        {{ $t('character_sheet.health_and_rests.short_rest_modal.title') }}
+      </h1>
+
+      <h3 id="max-recorvery-text">
+        {{ $t('character_sheet.health_and_rests.short_rest_modal.max_recovery.start') }}
+        <span>
+          {{ maximumShortRestRecovery
+          }}{{ $t('character_sheet.health_and_rests.short_rest_modal.max_recovery.end') }}
+        </span>
+      </h3>
+
+      <div v-if="characterRemainingHitDice > 0" id="remaining-short-rest-details">
+        <div id="short-rest-hit-dice-area">
+          <h2 id="short-rest-hit-dice-title" class="short-rest-subtitle mb-4">
+            {{ $t('character_sheet.health_and_rests.short_rest_modal.hit_dice') }}
+          </h2>
+          <div id="short-rest-hit-dice-buttons-area" class="flex-center-row">
+            <my-button-icon
+              v-for="index in characterLevel"
+              :key="index"
+              class="circle-button mx-2"
+              :class="{ 'circle-button-selected': shortRestHitDice === index }"
+              :disabled="index >= characterRemainingHitDice + 1"
+              @click="selectShortRestHitDice(index)"
+            >
+              <p class="my-0">{{ index }}</p>
+            </my-button-icon>
+          </div>
+        </div>
+
+        <div id="short-rest-dice-area">
+          <h2 id="short-rest-dice-title" class="short-rest-subtitle mt-10 mb-4">
+            {{ $t('character_sheet.health_and_rests.short_rest_modal.dice') }}
+          </h2>
+          <div id="short-rest-dice-buttons-area" class="flex-center-row">
+            <my-button-icon
+              v-for="index in dice"
+              :key="index"
+              class="circle-button mx-2"
+              :class="{ 'circle-button-selected': shortRestDice === index }"
+              @click="selectShortRestDice(index)"
+            >
+              <p class="smaller-text my-0">d{{ index }}</p>
+            </my-button-icon>
+          </div>
+        </div>
+
+        <div id="short-rest-roll-area">
+          <h2 id="short-rest-roll-title-1" class="short-rest-subtitle mt-10 mb-1">
+            <!-- TODO: Add constitution bonus to labels -->
+            {{ $t('character_sheet.health_and_rests.short_rest_modal.roll.start') }}
+            {{ shortRestHitDice }}d{{ shortRestDice }}
+            <span v-if="shortRestHitDice > 1">
+              {{ $t('character_sheet.health_and_rests.short_rest_modal.roll.end') }}
+            </span>
+          </h2>
+          <h2 id="short-rest-roll-title-2" class="short-rest-subtitle mt-0 mb-4">
+            {{
+              $t('character_sheet.health_and_rests.short_rest_modal.placement', shortRestHitDice)
+            }}
+            "{{ $t('character_sheet.health_and_rests.short_rest_modal.recovery') }}".
+          </h2>
+          <my-button @click="autoRollShortRest">
+            {{ $t('character_sheet.health_and_rests.short_rest_modal.buttons.generate') }}
+          </my-button>
+          <my-progress-circular
+            id="short-rest-recovery-progress"
+            class="mt-6"
+            :label="$t('character_sheet.health_and_rests.short_rest_modal.recovery')"
+            :display-value="shortRestRecovery"
+            use-input
+            input-type="number"
+            :max="maximumShortRestRecovery"
+            min="0"
+            @input-update="setShortRestRecovery"
+          />
+        </div>
+      </div>
+      <div v-else id="empty-hit-dice-area">
+        <h2 class="mb-1">
+          {{ $t('character_sheet.health_and_rests.short_rest_modal.no_hit_dice.first') }}
+        </h2>
+        <h2 class="mt-0">
+          {{ $t('character_sheet.health_and_rests.short_rest_modal.no_hit_dice.second') }}
+        </h2>
       </div>
     </my-modal>
 
@@ -336,6 +505,36 @@ const toggleTakeDamageModal = (): void => {
     #long-rest-explain-area {
       text-align: left;
       font-size: 28px;
+    }
+
+    #max-recorvery-text {
+      span {
+        color: $primary;
+        text-decoration: underline;
+      }
+    }
+
+    .circle-button {
+      &:disabled {
+        background: lighten($primary-background, 10%);
+        color: darken($primary-text, 50%);
+      }
+
+      border-color: transparent;
+      background: $primary-background;
+      color: $primary-text;
+      font-size: 24px;
+
+      .smaller-text {
+        font-size: 20px;
+      }
+    }
+    .circle-button-selected {
+      &:hover {
+        background: lighten($primary, 5%);
+      }
+
+      background: $primary;
     }
   }
 }

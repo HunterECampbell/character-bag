@@ -5,6 +5,7 @@ import MyCard from './MyCard.vue';
 const emit = defineEmits(['cancel-click', 'click-outside', 'finish-click']);
 const props = defineProps<{
   finishButtonLabel: string;
+  disableFinishButton?: boolean;
   height?: string;
   size?: string;
   width?: string;
@@ -45,6 +46,7 @@ const emitFinishClick = (): void => {
           class="my-modal-finish-button"
           width="200px"
           :title="props.finishButtonLabel"
+          :disabled="props.disableFinishButton"
           @click="emitFinishClick"
         >
           {{ props.finishButtonLabel }}

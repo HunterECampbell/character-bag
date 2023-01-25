@@ -50,4 +50,5 @@ export const emptyCharacterMock: Character = {
   maxHP: 0,
   temporaryHP: 0,
   currentHP: 0,
+  remainingHitDice: 1,
 };

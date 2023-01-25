@@ -11,6 +11,7 @@ export interface Character {
   maxHP: number;
   temporaryHP: number;
   currentHP: number;
+  remainingHitDice: number;
 }
 
 export type Level =
