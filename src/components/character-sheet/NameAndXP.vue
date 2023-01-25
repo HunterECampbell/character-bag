@@ -30,8 +30,7 @@ const characterCurrentXP = computed({
     return characterStore.currentCharacter.currentXP.toString();
   },
   set(value: string): void {
-    const cleanedValue = cleanNumberInput(parseInt(value));
-    characterStore.currentCharacter.currentXP = cleanedValue || 0;
+    characterStore.currentCharacter.currentXP = cleanNumberInput(parseInt(value));
     calculateLevel();
   },
 });
@@ -72,8 +71,7 @@ const gainedXPComputed = computed({
     return gainedXP.value;
   },
   set(value: string): void {
-    const cleanedValue = cleanNumberInput(parseInt(value));
-    gainedXP.value = cleanedValue.toString();
+    gainedXP.value = cleanNumberInput(parseInt(value)).toString();
   },
 });
 
@@ -134,7 +132,7 @@ const toggleAddXPModal = (): void => {
       id="character-name-input"
       v-model="characterName"
       type="text"
-      :name="$t('character_sheet.name')"
+      :name="$t('character_sheet.name_and_xp.name')"
       large
     />
 
@@ -144,20 +142,20 @@ const toggleAddXPModal = (): void => {
         v-model="characterRace"
         class="pr-2"
         type="text"
-        :name="$t('character_sheet.race')"
+        :name="$t('character_sheet.name_and_xp.race')"
       />
       <my-input
         id="character-class-input"
         v-model="characterClass"
         class="pl-2"
         type="text"
-        :name="$t('character_sheet.class')"
+        :name="$t('character_sheet.name_and_xp.class')"
       />
     </div>
 
     <div id="xp-area" class="mt-8 flex-center-column">
-      <MyProgressCircular
-        :label="$t('character_sheet.level')"
+      <my-progress-circular
+        :label="$t('character_sheet.name_and_xp.level')"
         :progress="
           (parseInt(characterCurrentXP) - XPToLevel[`Level${characterLevel}`]) /
           (parseInt(characterNextLevelXP) - XPToLevel[`Level${characterLevel}`])
@@ -165,15 +163,15 @@ const toggleAddXPModal = (): void => {
         :display-value="characterLevel"
       />
 
-      <MyButtonIconWithLabel
+      <my-button-icon-with-label
         id="add-xp-button"
         class="mb-6 mt-8"
-        :label="$t('character_sheet.buttons.add_xp')"
-        :title="$t('character_sheet.buttons.add_xp')"
+        :label="$t('character_sheet.name_and_xp.buttons.add_xp')"
+        :title="$t('character_sheet.name_and_xp.buttons.add_xp')"
         @click="toggleAddXPModal"
       >
         <CharacterSheetExperienceIcon />
-      </MyButtonIconWithLabel>
+      </my-button-icon-with-label>
 
       <div id="current-and-remaining-xp-area" class="width-100-percent flex">
         <my-input
@@ -182,7 +180,7 @@ const toggleAddXPModal = (): void => {
           :class="{ 'pr-2': characterLevel < 20 }"
           type="number"
           min="0"
-          :name="$t('character_sheet.current_xp')"
+          :name="$t('character_sheet.name_and_xp.current_xp')"
         />
         <my-input
           v-if="characterLevel < 20"
@@ -190,7 +188,7 @@ const toggleAddXPModal = (): void => {
           :value="(parseInt(characterNextLevelXP) - parseInt(characterCurrentXP)).toString()"
           class="pl-2"
           type="number"
-          :name="$t('character_sheet.xp_to_level')"
+          :name="$t('character_sheet.name_and_xp.xp_to_level')"
           disabled
         />
       </div>
@@ -200,22 +198,25 @@ const toggleAddXPModal = (): void => {
       v-if="showXPModal"
       id="add-xp-modal"
       width="80%"
-      :finish-button-label="$t('character_sheet.add_xp_modal.buttons.add')"
+      :finish-button-label="$t('character_sheet.name_and_xp.add_xp_modal.buttons.add')"
       @click-outside="toggleAddXPModal"
       @cancel-click="cancelGainedXP"
       @finish-click="addXP"
     >
       <CharacterSheetExperienceIcon />
-      <h1 id="add-xp-modal-title" class="ma-0">{{ $t('character_sheet.add_xp_modal.title') }}</h1>
+      <h1 id="add-xp-modal-title" class="ma-0">
+        {{ $t('character_sheet.name_and_xp.add_xp_modal.title') }}
+      </h1>
       <my-input
         id="add-xp-input"
         v-model="gainedXPComputed"
         class="mt-8"
         type="number"
-        :name="$t('character_sheet.add_xp_modal.experience_gained')"
+        :name="$t('character_sheet.name_and_xp.add_xp_modal.experience_gained')"
         min="0"
         large
         :autofocus="autofocus"
+        @keyup.esc="cancelGainedXP"
         @keyup.enter="addXP"
       />
     </my-modal>

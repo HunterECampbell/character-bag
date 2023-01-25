@@ -59,21 +59,29 @@
   },
 
   "character_sheet": {
-    "name": "Character Name",
-    "race": "Race",
-    "class": "Class",
-    "level": "Level",
-    "current_xp": "Current XP (Experience)",
-    "xp_to_level": "XP to Next Level",
-    "buttons": {
-      "add_xp": "Add XP"
-    },
-    "add_xp_modal": {
-      "title": "Add Experience",
-      "experience_gained": "Experience Gained",
+    "name_and_xp": {
+      "name": "Character Name",
+      "race": "Race",
+      "class": "Class",
+      "level": "Level",
+      "current_xp": "Current XP (Experience)",
+      "xp_to_level": "XP to Next Level",
       "buttons": {
-        "add": "Add"
+        "add_xp": "Add XP"
+      },
+      "add_xp_modal": {
+        "title": "Add Experience",
+        "experience_gained": "Experience Gained",
+        "buttons": {
+          "add": "Add"
+        }
       }
+    },
+    "health_and_rests": {
+      "title": "Health",
+      "max_hp": "Max HP (Hit Points)",
+      "temporary_hp": "Temporary HP",
+      "current_hp": "Current HP"
     }
   }
 }
