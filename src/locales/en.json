@@ -88,6 +88,16 @@
         "heal": "Heal",
         "take_damage": "Take Damage"
       },
+      "long_rest_modal": {
+        "title": "Long Rest",
+        "restores": "A Long Rest restores:",
+        "hp": "All HP",
+        "spell_slots": "All Spell Slots",
+        "hit_dice": "Half of your Hit Dice",
+        "buttons": {
+          "rest": "Rest"
+        }
+      },
       "heal_modal": {
         "title": "Heal",
         "health_gained": "Health Gained",

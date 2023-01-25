@@ -17,9 +17,9 @@ const characterStore = useCharacterStore();
 const damageReceived = ref('0');
 const healthGained = ref('0');
 const showHealModal = ref(false);
-const showLongRestModal = ref(false);
+const showLongRestModal = ref(true);
 const showShortRestModal = ref(false);
-const showTakeDamageModal = ref(true);
+const showTakeDamageModal = ref(false);
 
 const characterCurrentHP = computed({
   get(): string {
@@ -100,6 +100,12 @@ const takeDamage = (): void => {
   damageReceived.value = '0';
   toggleTakeDamageModal();
 };
+const takeLongRest = (): void => {
+  characterStore.currentCharacter.currentHP = parseInt(totalMaxHP.value);
+  // TODO: Refill Spell Slots
+  // TODO: Refil 1/2 Hit Dice
+  toggleLongRestModal();
+};
 const toggleHealModal = (): void => {
   showHealModal.value = !showHealModal.value;
 
@@ -115,20 +121,13 @@ const toggleLongRestModal = (): void => {
 
   if (showLongRestModal.value) {
     setTimeout(() => {
-      const ele = document.getElementById('long-rest-input');
-      (ele?.firstChild as HTMLElement)?.focus();
+      const ele = document.getElementById('long-rest-modal');
+      (ele as HTMLElement)?.focus();
     }, 0);
   }
 };
 const toggleShortRestModal = (): void => {
   showShortRestModal.value = !showShortRestModal.value;
-
-  if (showShortRestModal.value) {
-    setTimeout(() => {
-      const ele = document.getElementById('short-rest-input');
-      (ele?.firstChild as HTMLElement)?.focus();
-    }, 0);
-  }
 };
 const toggleTakeDamageModal = (): void => {
   showTakeDamageModal.value = !showTakeDamageModal.value;
@@ -219,12 +218,48 @@ const toggleTakeDamageModal = (): void => {
     </div>
 
     <my-modal
+      v-if="showLongRestModal"
+      id="long-rest-modal"
+      class="modal"
+      width="80%"
+      :finish-button-label="$t('character_sheet.health_and_rests.long_rest_modal.buttons.rest')"
+      tabindex="0"
+      @click-outside="toggleLongRestModal"
+      @cancel-click="toggleLongRestModal"
+      @finish-click="takeLongRest"
+      @keyup.esc="toggleLongRestModal"
+      @keyup.enter="takeLongRest"
+    >
+      <CharacterSheetLongRestIcon />
+      <h1 id="long-rest-modal-title" class="modal-title ma-0">
+        {{ $t('character_sheet.health_and_rests.long_rest_modal.title') }}
+      </h1>
+
+      <div id="long-rest-explain-area">
+        <p id="long-rest-explain-title" class="mb-0">
+          {{ $t('character_sheet.health_and_rests.long_rest_modal.restores') }}
+        </p>
+        <ul id="long-rest-explain-ul" class="mt-0">
+          <li class="long-rest-explain-li">
+            {{ $t('character_sheet.health_and_rests.long_rest_modal.hp') }}
+          </li>
+          <li class="long-rest-explain-li">
+            {{ $t('character_sheet.health_and_rests.long_rest_modal.spell_slots') }}
+          </li>
+          <li class="long-rest-explain-li">
+            {{ $t('character_sheet.health_and_rests.long_rest_modal.hit_dice') }}
+          </li>
+        </ul>
+      </div>
+    </my-modal>
+
+    <my-modal
       v-if="showHealModal"
       id="heal-modal"
       class="modal"
       width="80%"
       :finish-button-label="$t('character_sheet.health_and_rests.heal_modal.buttons.add')"
-      @click-outside="toggleHealModal"
+      @click-outside="cancelHeal"
       @cancel-click="cancelHeal"
       @finish-click="heal"
     >
@@ -254,7 +289,7 @@ const toggleTakeDamageModal = (): void => {
       :finish-button-label="
         $t('character_sheet.health_and_rests.take_damage_modal.buttons.receive_damage')
       "
-      @click-outside="toggleTakeDamageModal"
+      @click-outside="cancelTakeDamage"
       @cancel-click="cancelTakeDamage"
       @finish-click="takeDamage"
     >
@@ -296,6 +331,11 @@ const toggleTakeDamageModal = (): void => {
 
     .modal-title {
       font-size: 40px;
+    }
+
+    #long-rest-explain-area {
+      text-align: left;
+      font-size: 28px;
     }
   }
 }
