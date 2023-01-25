@@ -3,15 +3,17 @@ import { computed, ref } from 'vue';
 import { XPToLevel } from '@/consts';
 import { useCharacterStore } from '@/stores/character/character.store';
 import type { Level } from '@/types';
+import { cleanNumberInput } from '@/utils';
 
-import AddXPModal from './modals/AddXPModal.vue';
 import CharacterSheetExperienceIcon from '@/assets/svg-components/character-sheet-experience-icon.vue';
 import MyButtonIconWithLabel from '../my-components/MyButtonIconWithLabel.vue';
 import MyInput from '../my-components/MyInput.vue';
+import MyModal from '../my-components/MyModal.vue';
 import MyProgressCircular from '../my-components/MyProgressCircular.vue';
 
 const characterStore = useCharacterStore();
 
+const gainedXP = ref('0');
 const showXPModal = ref(true);
 
 const characterClass = computed({
@@ -27,8 +29,7 @@ const characterCurrentXP = computed({
     return characterStore.currentCharacter.currentXP.toString();
   },
   set(value: string): void {
-    let cleanedValue = Math.round(parseInt(value));
-    if (cleanedValue < 0) cleanedValue = 0;
+    const cleanedValue = cleanNumberInput(parseInt(value));
     characterStore.currentCharacter.currentXP = cleanedValue;
     calculateLevel();
   },
@@ -65,6 +66,15 @@ const characterRace = computed({
     characterStore.currentCharacter.race = value;
   },
 });
+const gainedXPComputed = computed({
+  get(): string {
+    return gainedXP.value;
+  },
+  set(value: string): void {
+    const cleanedValue = cleanNumberInput(parseInt(value));
+    gainedXP.value = cleanedValue.toString();
+  },
+});
 
 const calculateLevel = (): void => {
   const currentXP = parseInt(characterCurrentXP.value);
@@ -93,6 +103,10 @@ const calculateLevel = (): void => {
 
   characterNextLevelXP.value = XPToLevel[`Level${level + 1}` as keyof typeof XPToLevel].toString();
   characterLevel.value = level;
+};
+const cancelGainedXP = (): void => {
+  gainedXP.value = '0';
+  toggleAddXPModal();
 };
 const toggleAddXPModal = (): void => {
   showXPModal.value = !showXPModal.value;
@@ -141,6 +155,7 @@ const toggleAddXPModal = (): void => {
         id="add-xp-button"
         class="my-6"
         :label="$t('character_sheet.buttons.add_xp')"
+        :title="$t('character_sheet.buttons.add_xp')"
         @click="toggleAddXPModal"
       >
         <CharacterSheetExperienceIcon />
@@ -167,7 +182,25 @@ const toggleAddXPModal = (): void => {
       </div>
     </div>
 
-    <AddXPModal v-if="showXPModal" height="40%" width="80%" @click-outside="toggleAddXPModal" />
+    <my-modal
+      v-if="showXPModal"
+      id="add-xp-modal"
+      width="80%"
+      @click-outside="toggleAddXPModal"
+      @cancel-click="cancelGainedXP"
+    >
+      <CharacterSheetExperienceIcon />
+      <h1 id="add-xp-modal-title" class="ma-0">{{ $t('character_sheet.add_xp_modal.title') }}</h1>
+      <my-input
+        id="add-xp-input"
+        v-model="gainedXPComputed"
+        class="mt-8"
+        type="number"
+        min="0"
+        :name="$t('character_sheet.add_xp_modal.experience_gained')"
+        large
+      />
+    </my-modal>
   </section>
 </template>
 
@@ -175,6 +208,16 @@ const toggleAddXPModal = (): void => {
 #add-xp-button {
   ::v-deep(.button-label) {
     margin-bottom: 10px;
+  }
+}
+
+#add-xp-modal {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  #add-xp-modal-title {
+    font-size: 40px;
   }
 }
 </style>

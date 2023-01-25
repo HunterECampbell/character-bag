@@ -1,4 +1,9 @@
 {
+  "general": {
+    "buttons": {
+      "cancel": "Cancel"
+    }
+  },
   "pages": {
     "login": "Login",
     "character_bag": "Character Bag",
@@ -62,6 +67,10 @@
     "xp_to_level": "Remaining XP",
     "buttons": {
       "add_xp": "Add XP"
+    },
+    "add_xp_modal": {
+      "title": "Add Experience",
+      "experience_gained": "Experience Gained"
     }
   }
 }

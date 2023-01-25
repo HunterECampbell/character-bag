@@ -58,6 +58,7 @@ const handleInput = (e: Event) => {
     border: solid 3px $primary-background;
     color: $primary-text;
     background: $primary-background;
+    margin-top: 2px;
   }
 }
 

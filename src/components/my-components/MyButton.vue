@@ -8,7 +8,7 @@ const props = defineProps<{
 
 <template>
   <button
-    class="my-button pa-4 raised rounded"
+    class="my-button px-4 py-2 raised rounded"
     :style="`height: ${props.size || props.height}; width: ${props.size || props.width}`"
   >
     <slot />
@@ -32,5 +32,7 @@ const props = defineProps<{
   border: solid 3px $primary;
   font-size: 16px;
   background: $secondary-background;
+  color: $primary-text;
+  font-size: 18px;
 }
 </style>
