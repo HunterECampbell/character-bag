@@ -1,4 +1,4 @@
-import * as comps from './assets/svg-components';
+import * as comps from "./assets/svg-components";
 export const values = {
   AlignmentChaoticEvilIcon: {
     component: comps.AlignmentChaoticEvilIcon,
@@ -44,6 +44,18 @@ export const values = {
   },
   CharacterSheetExperienceIcon: {
     component: comps.CharacterSheetExperienceIcon,
+  },
+  CharacterSheetHealIcon: {
+    component: comps.CharacterSheetHealIcon,
+  },
+  CharacterSheetLongRestIcon: {
+    component: comps.CharacterSheetLongRestIcon,
+  },
+  CharacterSheetShortRestIcon: {
+    component: comps.CharacterSheetShortRestIcon,
+  },
+  CharacterSheetTakeDamageIcon: {
+    component: comps.CharacterSheetTakeDamageIcon,
   },
   ClassBarbarianIcon: {
     component: comps.ClassBarbarianIcon,
