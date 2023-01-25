@@ -59,20 +59,81 @@
   },
 
   "character_sheet": {
-    "name": "Character Name",
-    "race": "Race",
-    "class": "Class",
-    "level": "Level",
-    "current_xp": "Current XP (Experience)",
-    "xp_to_level": "Remaining XP",
-    "buttons": {
-      "add_xp": "Add XP"
-    },
-    "add_xp_modal": {
-      "title": "Add Experience",
-      "experience_gained": "Experience Gained",
+    "name_and_xp": {
+      "name": "Character Name",
+      "race": "Race",
+      "class": "Class",
+      "level": "Level",
+      "current_xp": "Current XP (Experience)",
+      "xp_to_level": "XP to Next Level",
       "buttons": {
-        "add": "Add"
+        "add_xp": "Add XP"
+      },
+      "add_xp_modal": {
+        "title": "Add Experience",
+        "experience_gained": "Experience Gained",
+        "buttons": {
+          "add": "Add"
+        }
+      }
+    },
+    "health_and_rests": {
+      "title": "Health",
+      "max_hp": "Max HP (Hit Points)",
+      "temporary_hp": "Temporary HP",
+      "current_hp": "Current HP",
+      "buttons": {
+        "long_rest": "Long Rest",
+        "short_rest": "Short Rest",
+        "heal": "Heal",
+        "take_damage": "Take Damage"
+      },
+      "long_rest_modal": {
+        "title": "Long Rest",
+        "restores": "A Long Rest restores:",
+        "hp": "All HP",
+        "spell_slots": "All Spell Slots",
+        "hit_dice": "Half of your Hit Dice",
+        "buttons": {
+          "rest": "Rest"
+        }
+      },
+      "short_rest_modal": {
+        "title": "Short Rest",
+        "no_hit_dice": {
+          "first": "You have used all your Hit Dice and cannot gain any benefits from a Short Rest.",
+          "second": "You can take a Long Rest to regain Hit Dice."
+        },
+        "max_recovery": {
+          "start": "Your Short Rest can recover a maximum of:",
+          "end": "HP"
+        },
+        "hit_dice": "How many Hit Dice would you like to use to heal?",
+        "dice": "Which die do you want to use?",
+        "roll": {
+          "start": "Roll",
+          "end": "and total them."
+        },
+        "placement": "Place your Roll in | Place your Roll Total in",
+        "recovery": "Rest Healing",
+        "buttons": {
+          "rest": "Rest",
+          "generate": "Auto Generate Roll"
+        }
+      },
+      "heal_modal": {
+        "title": "Heal",
+        "health_gained": "Health Gained",
+        "buttons": {
+          "add": "Add"
+        }
+      },
+      "take_damage_modal": {
+        "title": "Take Damage",
+        "damage_received": "Damage Received",
+        "buttons": {
+          "receive_damage": "Receive Damage"
+        }
       }
     }
   }

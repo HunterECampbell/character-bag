@@ -1,11 +1,13 @@
 <script lang="ts" setup>
+import type { InputType } from '@/types';
+
 const emit = defineEmits(['update:modelValue']);
 const props = defineProps<{
   name: string;
-  type: 'text' | 'number';
-  autofocus?: boolean;
+  type: InputType;
   disabled?: boolean;
   large?: boolean;
+  max?: string;
   min?: string;
   modelValue?: string;
   value?: string;
@@ -24,8 +26,8 @@ const handleInput = (e: Event) => {
       :title="props.name"
       :type="type"
       :value="modelValue ?? value"
+      :max="max"
       :min="min"
-      :autofocus="autofocus"
       :disabled="disabled"
       @input="handleInput"
     />

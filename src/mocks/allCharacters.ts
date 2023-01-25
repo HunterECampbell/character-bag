@@ -47,4 +47,8 @@ export const emptyCharacterMock: Character = {
   level: 1,
   currentXP: 0,
   nextLevelXP: XPToLevel.Level2,
+  maxHP: 0,
+  temporaryHP: 0,
+  currentHP: 0,
+  remainingHitDice: 1,
 };

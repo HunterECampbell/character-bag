@@ -24,9 +24,14 @@ const props = defineProps<{
   }
   &:disabled {
     box-shadow: none;
+    border-color: transparent;
+    background: lighten($primary-background, 10%);
+    color: darken($primary-text, 50%);
   }
   &:disabled:hover {
     @extend .button-hover-disabled;
+
+    background: lighten($primary-background, 10%);
   }
 
   border: solid 3px $primary;

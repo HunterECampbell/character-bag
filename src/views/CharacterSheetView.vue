@@ -1,11 +1,31 @@
 <script lang="ts" setup>
+import { onUnmounted } from 'vue';
+import { emptyCharacterMock } from '@/mocks/allCharacters';
+import { useCharacterStore } from '@/stores/character/character.store';
+
 import MyCard from '@/components/my-components/MyCard.vue';
+import MyDivider from '@/components/my-components/MyDivider.vue';
 
 import NameAndXP from '@/components/character-sheet/NameAndXP.vue';
+import HealthAndRests from '@/components/character-sheet/HealthAndRests.vue';
+
+const characterStore = useCharacterStore();
+
+onUnmounted(() => {
+  characterStore.setCurrentCharacterData(emptyCharacterMock);
+});
 </script>
 
 <template>
-  <my-card id="character-sheet-view" class="pa-4 overflow flex" height="90%" width="80%">
+  <my-card
+    id="character-sheet-view"
+    class="pa-4 overflow flex flex-column"
+    height="90%"
+    width="80%"
+  >
     <NameAndXP />
+    <my-divider />
+    <HealthAndRests />
+    <my-divider />
   </my-card>
 </template>

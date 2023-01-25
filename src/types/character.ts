@@ -8,6 +8,10 @@ export interface Character {
   level: Level;
   currentXP: number;
   nextLevelXP: number;
+  maxHP: number;
+  temporaryHP: number;
+  currentHP: number;
+  remainingHitDice: number;
 }
 
 export type Level =

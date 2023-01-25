@@ -7,7 +7,7 @@ const props = defineProps<{
 </script>
 
 <template>
-  <my-button class="my-button-icon-with-label" size="150px">
+  <my-button class="my-button-icon-with-label" :title="props.label" size="150px">
     <p class="button-label mt-0 mb-2">{{ props.label }}</p>
     <div class="button-icon-area">
       <slot />
@@ -17,6 +17,14 @@ const props = defineProps<{
 
 <style lang="scss" scoped>
 .my-button-icon-with-label {
+  &:disabled {
+    border-color: transparent;
+    background: $primary-background;
+  }
+  &:disabled:hover {
+    background: $primary-background;
+  }
+
   .button-label {
     font-size: 24px;
     color: $primary-text;

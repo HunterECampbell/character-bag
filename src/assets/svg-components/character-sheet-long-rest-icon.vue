@@ -1,0 +1,89 @@
+<script lang="ts">
+export default {
+  name: 'CharacterSheetLongRestIcon',
+};
+</script>
+
+<template>
+  <svg width="87" height="65" viewBox="0 0 87 65" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line
+      x1="1.5"
+      y1="12.5"
+      x2="1.5"
+      y2="63.5"
+      stroke="white"
+      stroke-width="3"
+      stroke-linecap="round"
+    />
+    <line
+      x1="85.1748"
+      y1="24.6689"
+      x2="85.1748"
+      y2="63.4999"
+      stroke="white"
+      stroke-width="3"
+      stroke-linecap="round"
+    />
+    <line x1="2.26172" y1="51.3311" x2="85.1833" y2="51.3311" stroke="white" stroke-width="3" />
+    <line x1="2.26172" y1="39.1621" x2="85.1833" y2="39.1621" stroke="white" stroke-width="3" />
+    <path
+      d="M1.5083 28.4932H19.1386C23.5569 28.4932 27.1386 32.0749 27.1386 36.4932V39.1411"
+      stroke="white"
+      stroke-width="3"
+    />
+    <line
+      x1="24.5"
+      y1="1.5"
+      x2="24.5"
+      y2="19.5"
+      stroke="white"
+      stroke-width="3"
+      stroke-linecap="round"
+    />
+    <line
+      x1="33.5"
+      y1="10.5"
+      x2="15.5"
+      y2="10.5"
+      stroke="white"
+      stroke-width="3"
+      stroke-linecap="round"
+    />
+    <line
+      x1="50.5"
+      y1="20.5"
+      x2="50.5"
+      y2="30.5"
+      stroke="white"
+      stroke-width="3"
+      stroke-linecap="round"
+    />
+    <line
+      x1="55.5"
+      y1="25.5"
+      x2="45.5"
+      y2="25.5"
+      stroke="white"
+      stroke-width="3"
+      stroke-linecap="round"
+    />
+    <line
+      x1="72.5"
+      y1="6.5"
+      x2="72.5"
+      y2="16.5"
+      stroke="white"
+      stroke-width="3"
+      stroke-linecap="round"
+    />
+    <line
+      x1="77.5"
+      y1="11.5"
+      x2="67.5"
+      y2="11.5"
+      stroke="white"
+      stroke-width="3"
+      stroke-linecap="round"
+    />
+  </svg>
+</template>

@@ -1,19 +1,47 @@
 <script lang="ts" setup>
+import type { InputType } from '@/types';
+
+import MyInput from './MyInput.vue';
+
+const emit = defineEmits(['input-update']);
 const props = defineProps<{
-  displayValue: string | number;
   label: string;
+  displayValue?: string | number;
+  inputType?: InputType;
+  max?: string;
+  min?: string;
   progress?: number;
+  useInput?: boolean;
 }>();
+
+const emitInputUpdate = (value: Event): void => {
+  emit('input-update', (value.target as HTMLTextAreaElement).value);
+};
 </script>
 
 <template>
-  <div class="my-progress-circular">
+  <div class="my-progress-circular flex-center-column">
     <p class="progress-circular-label mt-0 mb-2">{{ props.label }}</p>
 
     <div class="progress-bar-area">
       <div class="progress-bar-outer pa-3 flex-center-row">
         <div class="progress-bar-inner">
-          <p class="progress-display-value my-0">{{ props.displayValue }}</p>
+          <p v-if="!props.useInput" class="progress-display-value my-0">{{ props.displayValue }}</p>
+          <div
+            v-if="props.useInput && props.inputType && props.displayValue"
+            class="progress-input-area"
+          >
+            <my-input
+              class="progress-input"
+              :value="props.displayValue.toString()"
+              :type="props.inputType"
+              :max="max"
+              :min="min"
+              name=""
+              large
+              @input="emitInputUpdate"
+            />
+          </div>
         </div>
       </div>
       <svg v-if="props.progress" class="circle-area">
@@ -56,10 +84,20 @@ const props = defineProps<{
         display: flex;
         align-items: center;
         justify-content: center;
+        z-index: 1;
       }
 
       .progress-display-value {
         font-size: 40px;
+      }
+
+      .progress-input-area {
+        width: calc($progress-bar-size - 32px);
+
+        .progress-input ::v-deep(.my-input) {
+          text-align: center;
+          padding-left: 27px;
+        }
       }
     }
 
