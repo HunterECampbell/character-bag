@@ -123,7 +123,7 @@ const toggleDragging = (): void => {
       <GeneralDragAndDropIcon id="drag-and-drop-icon" />
     </my-button-icon>
 
-    <my-card id="characters-area" class="mb-4" width="80%" height="70%">
+    <my-card id="characters-area" class="mb-4 flex-center-column" width="80%" height="70%">
       <draggable
         v-model="allCharacters"
         v-bind="dragOptions"

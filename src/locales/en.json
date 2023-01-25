@@ -1,4 +1,9 @@
 {
+  "general": {
+    "buttons": {
+      "cancel": "Cancel"
+    }
+  },
   "pages": {
     "login": "Login",
     "character_bag": "Character Bag",
@@ -49,6 +54,25 @@
       "titles": {
         "create_new": "Create New Character",
         "reorder": "Reorder Characters"
+      }
+    }
+  },
+
+  "character_sheet": {
+    "name": "Character Name",
+    "race": "Race",
+    "class": "Class",
+    "level": "Level",
+    "current_xp": "Current XP (Experience)",
+    "xp_to_level": "Remaining XP",
+    "buttons": {
+      "add_xp": "Add XP"
+    },
+    "add_xp_modal": {
+      "title": "Add Experience",
+      "experience_gained": "Experience Gained",
+      "buttons": {
+        "add": "Add"
       }
     }
   }

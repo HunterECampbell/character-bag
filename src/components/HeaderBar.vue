@@ -8,6 +8,7 @@ import { RouteNameOptions, type UserData } from '@/types';
 import { logout } from '@/utils';
 
 import BagLogoIcon from '@/assets/svg-components/bag-logo-icon.vue';
+import LeftBar from './general/LeftBar.vue';
 import MyButton from './my-components/MyButton.vue';
 import MyButtonIcon from './my-components/MyButtonIcon.vue';
 import SvgIcon from '@jamescoyle/vue-icon';
@@ -82,7 +83,8 @@ const toggleProfileOptions = (): void => {
 
 <template>
   <div id="header-bar" class="grid raised">
-    <div id="left-header-area" class="pl-4 grid">
+    <div id="left-header-area" class="pl-6 grid">
+      <LeftBar />
       <p id="header-text" class="ma-0">{{ header }}</p>
     </div>
 
@@ -137,7 +139,7 @@ const toggleProfileOptions = (): void => {
 #header-bar {
   height: 64px;
   width: 100vw;
-  background: white;
+  background: $secondary-background;
   grid-template-columns: 1fr 64px 1fr;
   align-items: center;
   z-index: 1000;
@@ -145,6 +147,8 @@ const toggleProfileOptions = (): void => {
   #left-header-area {
     grid-column: 1;
     justify-content: start;
+    height: 100%;
+    align-items: center;
 
     #header-text {
       font-size: 24px;
@@ -157,7 +161,17 @@ const toggleProfileOptions = (): void => {
     justify-content: center;
 
     #home-button {
-      background: $white-button;
+      &:hover {
+        &:disabled {
+          #header-bag-logo {
+            fill: $primary;
+          }
+        }
+
+        #header-bag-logo {
+          fill: $primary-text;
+        }
+      }
 
       #header-bag-logo {
         fill: $primary;
@@ -170,13 +184,9 @@ const toggleProfileOptions = (): void => {
     justify-content: right;
 
     #profile-button {
-      &:hover {
-        background: lighten($white-button, 3%);
-      }
-
       padding-top: 8px;
       padding-bottom: 8px;
-      background: $white-button;
+      color: $primary-text;
 
       #profile-picture {
         height: 32px;
@@ -184,7 +194,7 @@ const toggleProfileOptions = (): void => {
     }
 
     #profile-options {
-      background: white;
+      background: $secondary-background;
       position: absolute;
       right: 16px;
       top: 64px;
@@ -194,7 +204,7 @@ const toggleProfileOptions = (): void => {
           @extend .cursor-hover;
           @extend .transition;
 
-          background: $global-white;
+          background: lighten($primary-background, 2%);
         }
 
         .profile-list-item-icon {

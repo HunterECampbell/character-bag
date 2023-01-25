@@ -19,7 +19,7 @@ const props = defineProps<{
 
 <style lang="scss" scoped>
 .button-basic-character {
-  background: $primary;
+  // background: $primary;
   color: $primary-text;
   overflow-wrap: break-word;
 

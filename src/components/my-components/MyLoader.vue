@@ -31,7 +31,7 @@ const generalStore = useGeneralStore();
   }
 
   #loader-message {
-    color: white;
+    color: $primary-text;
   }
 }
 </style>

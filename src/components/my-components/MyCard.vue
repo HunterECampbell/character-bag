@@ -8,7 +8,7 @@ const props = defineProps<{
 
 <template>
   <div
-    class="my-card raised rounded flex-center-column"
+    class="my-card raised rounded"
     :style="`height: ${props.size || props.height}; width: ${props.size || props.width}`"
   >
     <slot />
@@ -17,6 +17,6 @@ const props = defineProps<{
 
 <style lang="scss" scoped>
 .my-card {
-  background: white;
+  background: $secondary-background;
 }
 </style>

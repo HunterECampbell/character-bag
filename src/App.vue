@@ -3,6 +3,7 @@ import { RouterView } from 'vue-router';
 import { useGeneralStore } from '@/stores/general/general.store';
 
 import HeaderBar from './components/HeaderBar.vue';
+import LeftBar from './components/general/LeftBar.vue';
 import MyAlert from './components/my-components/MyAlert.vue';
 import MyLoader from './components/my-components/MyLoader.vue';
 
@@ -10,6 +11,7 @@ const generalStore = useGeneralStore();
 </script>
 
 <template>
+  <LeftBar />
   <HeaderBar />
   <RouterView />
 
