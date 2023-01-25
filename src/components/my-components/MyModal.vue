@@ -2,8 +2,9 @@
 import MyButton from './MyButton.vue';
 import MyCard from './MyCard.vue';
 
-const emit = defineEmits(['cancel-click', 'click-outside']);
+const emit = defineEmits(['cancel-click', 'click-outside', 'finish-click']);
 const props = defineProps<{
+  finishButtonLabel: string;
   height?: string;
   size?: string;
   width?: string;
@@ -14,6 +15,9 @@ const emitCancelClick = (): void => {
 };
 const emitClickOutside = (): void => {
   emit('click-outside');
+};
+const emitFinishClick = (): void => {
+  emit('finish-click');
 };
 </script>
 
@@ -29,8 +33,21 @@ const emitClickOutside = (): void => {
       <slot />
 
       <div class="my-modal-footer mt-8 flex justify-end">
-        <my-button class="my-modal-cancel-button" width="200px" @click="emitCancelClick">
+        <my-button
+          class="my-modal-cancel-button mr-4"
+          width="200px"
+          :title="$t('general.buttons.cancel')"
+          @click="emitCancelClick"
+        >
           {{ $t('general.buttons.cancel') }}
+        </my-button>
+        <my-button
+          class="my-modal-finish-button"
+          width="200px"
+          :title="props.finishButtonLabel"
+          @click="emitFinishClick"
+        >
+          {{ props.finishButtonLabel }}
         </my-button>
       </div>
     </my-card>

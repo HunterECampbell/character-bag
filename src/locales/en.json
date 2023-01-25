@@ -70,7 +70,10 @@
     },
     "add_xp_modal": {
       "title": "Add Experience",
-      "experience_gained": "Experience Gained"
+      "experience_gained": "Experience Gained",
+      "buttons": {
+        "add": "Add"
+      }
     }
   }
 }

@@ -1,14 +1,15 @@
 <script lang="ts" setup>
+const emit = defineEmits(['update:modelValue']);
 const props = defineProps<{
   name: string;
   type: 'text' | 'number';
+  autofocus?: boolean;
   disabled?: boolean;
   large?: boolean;
   min?: string;
   modelValue?: string;
   value?: string;
 }>();
-const emit = defineEmits(['update:modelValue']);
 
 const handleInput = (e: Event) => {
   emit('update:modelValue', (e.target as HTMLInputElement).value);
@@ -24,6 +25,7 @@ const handleInput = (e: Event) => {
       :type="type"
       :value="modelValue ?? value"
       :min="min"
+      :autofocus="autofocus"
       :disabled="disabled"
       @input="handleInput"
     />

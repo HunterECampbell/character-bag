@@ -13,8 +13,9 @@ import MyProgressCircular from '../my-components/MyProgressCircular.vue';
 
 const characterStore = useCharacterStore();
 
+const autofocus = ref(false);
 const gainedXP = ref('0');
-const showXPModal = ref(true);
+const showXPModal = ref(false);
 
 const characterClass = computed({
   get(): string {
@@ -30,7 +31,7 @@ const characterCurrentXP = computed({
   },
   set(value: string): void {
     const cleanedValue = cleanNumberInput(parseInt(value));
-    characterStore.currentCharacter.currentXP = cleanedValue;
+    characterStore.currentCharacter.currentXP = cleanedValue || 0;
     calculateLevel();
   },
 });
@@ -76,6 +77,11 @@ const gainedXPComputed = computed({
   },
 });
 
+const addXP = (): void => {
+  characterStore.currentCharacter.currentXP += parseInt(gainedXPComputed.value);
+  gainedXP.value = '0';
+  toggleAddXPModal();
+};
 const calculateLevel = (): void => {
   const currentXP = parseInt(characterCurrentXP.value);
   let level: Level = 1;
@@ -110,12 +116,19 @@ const cancelGainedXP = (): void => {
 };
 const toggleAddXPModal = (): void => {
   showXPModal.value = !showXPModal.value;
+
+  if (showXPModal.value) {
+    setTimeout(() => {
+      const ele = document.getElementById('add-xp-input');
+      (ele?.firstChild as HTMLElement)?.focus();
+      autofocus.value = true;
+    }, 0);
+  }
 };
 </script>
 
 <template>
   <section id="name-and-xp-area" class="width-100-percent flex-column-center">
-    {{ characterStore.currentCharacter }}
     <my-input
       id="character-name-input"
       v-model="characterName"
@@ -153,7 +166,7 @@ const toggleAddXPModal = (): void => {
 
       <MyButtonIconWithLabel
         id="add-xp-button"
-        class="my-6"
+        class="mb-6 mt-8"
         :label="$t('character_sheet.buttons.add_xp')"
         :title="$t('character_sheet.buttons.add_xp')"
         @click="toggleAddXPModal"
@@ -186,8 +199,10 @@ const toggleAddXPModal = (): void => {
       v-if="showXPModal"
       id="add-xp-modal"
       width="80%"
+      :finish-button-label="$t('character_sheet.add_xp_modal.buttons.add')"
       @click-outside="toggleAddXPModal"
       @cancel-click="cancelGainedXP"
+      @finish-click="addXP"
     >
       <CharacterSheetExperienceIcon />
       <h1 id="add-xp-modal-title" class="ma-0">{{ $t('character_sheet.add_xp_modal.title') }}</h1>
@@ -196,9 +211,11 @@ const toggleAddXPModal = (): void => {
         v-model="gainedXPComputed"
         class="mt-8"
         type="number"
-        min="0"
         :name="$t('character_sheet.add_xp_modal.experience_gained')"
+        min="0"
         large
+        :autofocus="autofocus"
+        @keyup.enter="addXP"
       />
     </my-modal>
   </section>
