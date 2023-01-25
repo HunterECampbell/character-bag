@@ -80,6 +80,7 @@ const gainedXPComputed = computed({
 const addXP = (): void => {
   characterStore.currentCharacter.currentXP += parseInt(gainedXPComputed.value);
   gainedXP.value = '0';
+  calculateLevel();
   toggleAddXPModal();
 };
 const calculateLevel = (): void => {

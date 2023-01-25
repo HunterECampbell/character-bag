@@ -10,7 +10,7 @@ export interface CharacterStoreState {
 }
 export const initialState: CharacterStoreState = {
   _allCharacters: [],
-  _currentCharacter: emptyCharacterMock,
+  _currentCharacter: { ...emptyCharacterMock },
 };
 
 export const useCharacterStore = defineStore('character', {
