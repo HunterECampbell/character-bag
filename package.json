@@ -1,6 +1,6 @@
 {
   "name": "character-bag",
-  "version": "alpha-0.5.0",
+  "version": "alpha-0.5.1",
   "private": true,
   "scripts": {
     "dev": "vite --port 9000",
