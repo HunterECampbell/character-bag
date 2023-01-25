@@ -14,6 +14,7 @@ import MyProgressCircular from '../my-components/MyProgressCircular.vue';
 
 const characterStore = useCharacterStore();
 
+const damageReceived = ref('0');
 const healthGained = ref('0');
 const showHealModal = ref(false);
 const showLongRestModal = ref(false);
@@ -48,6 +49,14 @@ const characterTemporaryHP = computed({
       characterCurrentHP.value = totalMaxHP.value;
   },
 });
+const damageReceivedComputed = computed({
+  get(): string {
+    return damageReceived.value;
+  },
+  set(value: string): void {
+    damageReceived.value = cleanNumberInput(parseInt(value)).toString();
+  },
+});
 const healthGainedComputed = computed({
   get(): string {
     return healthGained.value;
@@ -62,6 +71,7 @@ const HPPercent = computed((): number =>
       (parseInt(characterMaxHP.value) + parseInt(characterTemporaryHP.value))
     : 0,
 );
+const maximumDamage = computed((): string => characterCurrentHP.value);
 const maximumHealing = computed((): string =>
   (parseInt(totalMaxHP.value) - parseInt(characterCurrentHP.value)).toString(),
 );
@@ -73,6 +83,10 @@ const cancelHeal = (): void => {
   healthGained.value = '0';
   toggleHealModal();
 };
+const cancelTakeDamage = (): void => {
+  damageReceived.value = '0';
+  toggleTakeDamageModal();
+};
 const heal = (): void => {
   characterStore.currentCharacter.currentHP += parseInt(healthGained.value);
   healthGained.value = '0';
@@ -80,6 +94,11 @@ const heal = (): void => {
 };
 const setCurrentHP = (value: string): void => {
   characterCurrentHP.value = cleanNumberInput(parseInt(value)).toString();
+};
+const takeDamage = (): void => {
+  characterStore.currentCharacter.currentHP -= parseInt(damageReceived.value);
+  damageReceived.value = '0';
+  toggleTakeDamageModal();
 };
 const toggleHealModal = (): void => {
   showHealModal.value = !showHealModal.value;
@@ -93,12 +112,33 @@ const toggleHealModal = (): void => {
 };
 const toggleLongRestModal = (): void => {
   showLongRestModal.value = !showLongRestModal.value;
+
+  if (showLongRestModal.value) {
+    setTimeout(() => {
+      const ele = document.getElementById('long-rest-input');
+      (ele?.firstChild as HTMLElement)?.focus();
+    }, 0);
+  }
 };
 const toggleShortRestModal = (): void => {
   showShortRestModal.value = !showShortRestModal.value;
+
+  if (showShortRestModal.value) {
+    setTimeout(() => {
+      const ele = document.getElementById('short-rest-input');
+      (ele?.firstChild as HTMLElement)?.focus();
+    }, 0);
+  }
 };
 const toggleTakeDamageModal = (): void => {
   showTakeDamageModal.value = !showTakeDamageModal.value;
+
+  if (showTakeDamageModal.value) {
+    setTimeout(() => {
+      const ele = document.getElementById('take-damage-input');
+      (ele?.firstChild as HTMLElement)?.focus();
+    }, 0);
+  }
 };
 </script>
 
@@ -203,6 +243,36 @@ const toggleTakeDamageModal = (): void => {
         large
         @keyup.esc="cancelHeal"
         @keyup.enter="heal"
+      />
+    </my-modal>
+
+    <my-modal
+      v-if="showTakeDamageModal"
+      id="take-damage-modal"
+      class="modal"
+      width="80%"
+      :finish-button-label="
+        $t('character_sheet.health_and_rests.take_damage_modal.buttons.receive_damage')
+      "
+      @click-outside="toggleTakeDamageModal"
+      @cancel-click="cancelTakeDamage"
+      @finish-click="takeDamage"
+    >
+      <CharacterSheetTakeDamageIcon />
+      <h1 id="take-damage-modal-title" class="modal-title ma-0">
+        {{ $t('character_sheet.health_and_rests.take_damage_modal.title') }}
+      </h1>
+      <my-input
+        id="take-damage-input"
+        v-model="damageReceivedComputed"
+        class="mt-8"
+        type="number"
+        :name="$t('character_sheet.health_and_rests.take_damage_modal.damage_received')"
+        :max="maximumDamage"
+        min="0"
+        large
+        @keyup.esc="cancelTakeDamage"
+        @keyup.enter="takeDamage"
       />
     </my-modal>
   </section>

@@ -94,6 +94,13 @@
         "buttons": {
           "add": "Add"
         }
+      },
+      "take_damage_modal": {
+        "title": "Take Damage",
+        "damage_received": "Damage Received",
+        "buttons": {
+          "receive_damage": "Receive Damage"
+        }
       }
     }
   }
