@@ -81,7 +81,13 @@
       "title": "Health",
       "max_hp": "Max HP (Hit Points)",
       "temporary_hp": "Temporary HP",
-      "current_hp": "Current HP"
+      "current_hp": "Current HP",
+      "buttons": {
+        "long_rest": "Long Rest",
+        "short_rest": "Short Rest",
+        "heal": "Heal",
+        "take_damage": "Take Damage"
+      }
     }
   }
 }

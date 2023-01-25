@@ -1,12 +1,22 @@
 <script lang="ts" setup>
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { useCharacterStore } from '@/stores/character/character.store';
 import { cleanNumberInput } from '@/utils';
 
+import CharacterSheetHealIcon from '@/assets/svg-components/character-sheet-heal-icon.vue';
+import CharacterSheetLongRestIcon from '@/assets/svg-components/character-sheet-long-rest-icon.vue';
+import CharacterSheetShortRestIcon from '@/assets/svg-components/character-sheet-short-rest-icon.vue';
+import CharacterSheetTakeDamageIcon from '@/assets/svg-components/character-sheet-take-damage-icon.vue';
+import MyButtonIconWithLabel from '../my-components/MyButtonIconWithLabel.vue';
 import MyInput from '../my-components/MyInput.vue';
 import MyProgressCircular from '../my-components/MyProgressCircular.vue';
 
 const characterStore = useCharacterStore();
+
+const showHealModal = ref(false);
+const showLongRestModal = ref(false);
+const showShortRestModal = ref(false);
+const showTakeDamageModal = ref(false);
 
 const characterCurrentHP = computed({
   get(): string {
@@ -46,8 +56,20 @@ const totalMaxHP = computed((): string =>
   (parseInt(characterMaxHP.value) + parseInt(characterTemporaryHP.value)).toString(),
 );
 
-const setCurrentHP = (value: string) => {
+const setCurrentHP = (value: string): void => {
   characterCurrentHP.value = cleanNumberInput(parseInt(value)).toString();
+};
+const toggleHealModal = (): void => {
+  showHealModal.value = !showHealModal.value;
+};
+const toggleLongRestModal = (): void => {
+  showLongRestModal.value = !showLongRestModal.value;
+};
+const toggleShortRestModal = (): void => {
+  showShortRestModal.value = !showShortRestModal.value;
+};
+const toggleTakeDamageModal = (): void => {
+  showTakeDamageModal.value = !showTakeDamageModal.value;
 };
 </script>
 
@@ -87,6 +109,44 @@ const setCurrentHP = (value: string) => {
       min="0"
       @input-update="setCurrentHP"
     />
+
+    <div id="rest-and-health-buttons-area" class="mt-8 flex-center-row">
+      <my-button-icon-with-label
+        id="long-rest-button"
+        class="modal-button"
+        :label="$t('character_sheet.health_and_rests.buttons.long_rest')"
+        @click="toggleLongRestModal"
+      >
+        <CharacterSheetLongRestIcon />
+      </my-button-icon-with-label>
+
+      <my-button-icon-with-label
+        id="short-rest-button"
+        class="modal-button"
+        :label="$t('character_sheet.health_and_rests.buttons.short_rest')"
+        @click="toggleShortRestModal"
+      >
+        <CharacterSheetShortRestIcon />
+      </my-button-icon-with-label>
+
+      <my-button-icon-with-label
+        id="heal-button"
+        class="modal-button"
+        :label="$t('character_sheet.health_and_rests.buttons.heal')"
+        @click="toggleHealModal"
+      >
+        <CharacterSheetHealIcon />
+      </my-button-icon-with-label>
+
+      <my-button-icon-with-label
+        id="take-damage-button"
+        class="modal-button"
+        :label="$t('character_sheet.health_and_rests.buttons.take_damage')"
+        @click="toggleTakeDamageModal"
+      >
+        <CharacterSheetTakeDamageIcon />
+      </my-button-icon-with-label>
+    </div>
   </section>
 </template>
 
@@ -94,6 +154,11 @@ const setCurrentHP = (value: string) => {
 #health-and-rests-area {
   #health-title {
     font-size: 32px;
+  }
+
+  .modal-button {
+    margin-left: 16px;
+    margin-right: 16px;
   }
 }
 </style>

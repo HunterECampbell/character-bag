@@ -1,4 +1,4 @@
-import * as comps from "./assets/svg-components";
+import * as comps from './assets/svg-components';
 export const values = {
   AlignmentChaoticEvilIcon: {
     component: comps.AlignmentChaoticEvilIcon,

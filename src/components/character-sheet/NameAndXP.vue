@@ -167,7 +167,6 @@ const toggleAddXPModal = (): void => {
         id="add-xp-button"
         class="mb-6 mt-8"
         :label="$t('character_sheet.name_and_xp.buttons.add_xp')"
-        :title="$t('character_sheet.name_and_xp.buttons.add_xp')"
         @click="toggleAddXPModal"
       >
         <CharacterSheetExperienceIcon />
