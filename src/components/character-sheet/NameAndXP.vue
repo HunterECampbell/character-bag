@@ -115,6 +115,7 @@ const calculateLevel = (): void => {
 
   characterNextLevelXP.value = XPToLevel[`Level${level + 1}` as keyof typeof XPToLevel].toString();
   characterLevel.value = level;
+  characterStore.currentCharacter.remainingHitDice = level;
 };
 const cancelGainedXP = (): void => {
   gainedXP.value = '0';

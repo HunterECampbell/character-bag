@@ -48,6 +48,8 @@ const characterMaxHP = computed({
   },
   set(value: string): void {
     characterStore.currentCharacter.maxHP = parseInt(value);
+    if (parseInt(characterCurrentHP.value) > parseInt(totalMaxHP.value))
+      characterCurrentHP.value = totalMaxHP.value;
   },
 });
 const characterRemainingHitDice = computed({
@@ -340,15 +342,15 @@ const toggleTakeDamageModal = (): void => {
         {{ $t('character_sheet.health_and_rests.short_rest_modal.title') }}
       </h1>
 
-      <h3 id="max-recorvery-text">
-        {{ $t('character_sheet.health_and_rests.short_rest_modal.max_recovery.start') }}
-        <span>
-          {{ maximumShortRestRecovery
-          }}{{ $t('character_sheet.health_and_rests.short_rest_modal.max_recovery.end') }}
-        </span>
-      </h3>
-
       <div v-if="characterRemainingHitDice > 0" id="remaining-short-rest-details">
+        <h3 id="max-recorvery-text">
+          {{ $t('character_sheet.health_and_rests.short_rest_modal.max_recovery.start') }}
+          <span>
+            {{ maximumShortRestRecovery
+            }}{{ $t('character_sheet.health_and_rests.short_rest_modal.max_recovery.end') }}
+          </span>
+        </h3>
+
         <div id="short-rest-hit-dice-area">
           <h2 id="short-rest-hit-dice-title" class="short-rest-subtitle mb-4">
             {{ $t('character_sheet.health_and_rests.short_rest_modal.hit_dice') }}
