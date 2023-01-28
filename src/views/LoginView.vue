@@ -4,7 +4,7 @@ import { useRouter } from 'vue-router';
 import { useGeneralStore } from '@/stores/general/general.store';
 import { useUserStore } from '@/stores/user/user.store';
 import { decodeCredential, useOneTap, type CredentialResponse } from 'vue3-google-signin';
-import { RouteNameOptions } from '@/types';
+import { AlertTypeOptions, RouteNameOptions, SessionStorageOptions } from '@/types';
 import { tablet, windowHeight, windowWidth } from '@/utils';
 
 import BagLoginIcon from '@/assets/svg-components/bag-login-icon.vue';
@@ -24,17 +24,19 @@ useOneTap({
 
 const loginFailed = (): void => {
   generalStore.setLoading(false);
-  generalStore.showAlertModal('error', t('login.alert_message'));
+  generalStore.showAlertModal(AlertTypeOptions.Error, t('login.alert_message'));
   console.error('Google Login Failed');
 };
 const loginSucceeded = async (response: CredentialResponse): Promise<void> => {
   generalStore.setLoading(true, t('login.loading_message'));
   const { credential } = response;
-  if (credential) sessionStorage.setItem('jwt', credential);
+  if (credential) sessionStorage.setItem(SessionStorageOptions.JWT, credential);
 
-  if (sessionStorage.getItem('jwt')) {
+  if (sessionStorage.getItem(SessionStorageOptions.JWT)) {
     try {
-      const userData = decodeCredential(sessionStorage.getItem('jwt') as string);
+      const userData = decodeCredential(
+        sessionStorage.getItem(SessionStorageOptions.JWT) as string,
+      );
       const uuid = await userStore.login(userData.id);
       userStore.setUserData({
         email: userData.email,
@@ -46,10 +48,10 @@ const loginSucceeded = async (response: CredentialResponse): Promise<void> => {
 
       router.push({ name: RouteNameOptions.CharacterBag });
     } catch (err) {
-      sessionStorage.removeItem('jwt');
-      sessionStorage.removeItem('loggedIn');
+      sessionStorage.removeItem(SessionStorageOptions.JWT);
+      sessionStorage.removeItem(SessionStorageOptions.LoggedIn);
       generalStore.setLoading(false);
-      generalStore.showAlertModal('error', t('login.alert_message'));
+      generalStore.showAlertModal(AlertTypeOptions.Error, t('login.alert_message'));
       console.error('There was a problem logging in.', err);
     }
   }

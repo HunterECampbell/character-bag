@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router';
-import { RouteNameOptions } from '@/types';
+import { RouteNameOptions, SessionStorageOptions } from '@/types';
 
 import LoginView from '@/views/LoginView.vue';
 
@@ -37,7 +37,7 @@ const router = createRouter({
 });
 
 router.beforeEach((to, from, next) => {
-  const loggedIn = sessionStorage.getItem('loggedIn');
+  const loggedIn = sessionStorage.getItem(SessionStorageOptions.LoggedIn);
 
   if ((!to.name || to.name === RouteNameOptions.Login) && loggedIn)
     next({ name: RouteNameOptions.CharacterBag });

@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue';
 import { useCharacterStore } from '@/stores/character/character.store';
 import { useHealthAndRestsStore } from '@/stores/character/healthAndRests/healthAndRests.store';
+import { useNameAndXPStore } from '@/stores/character/nameAndXP/nameAndXP.store';
 import { cleanNumberInput } from '@/utils';
 
 import CharacterSheetHealIcon from '@/assets/svg-components/character-sheet-heal-icon.vue';
@@ -19,13 +20,11 @@ type HitDiceDie = 6 | 8 | 10 | 12;
 
 const characterStore = useCharacterStore();
 const healthAndRestsStore = useHealthAndRestsStore();
+const nameAndXPStore = useNameAndXPStore();
 
-const damageReceived = ref('0');
 const dice: HitDiceDie[] = [6, 8, 10, 12];
-const healthGained = ref('0');
 const shortRestDice = ref<HitDiceDie>(6);
 const shortRestHitDice = ref(1);
-const shortRestRecovery = ref('0');
 const showHealModal = ref(false);
 const showLongRestModal = ref(false);
 const showShortRestModal = ref(false);
@@ -36,106 +35,87 @@ const characterCurrentHP = computed({
     return healthAndRestsStore.currentHP.toString();
   },
   set(value: string): void {
-    console.log('enter');
-    // TODO: Just use healthAndRestsStore.setCurrentHP()
-    let cleanedValue = parseInt(value);
-    if (cleanedValue > parseInt(totalMaxHP.value)) cleanedValue = parseInt(totalMaxHP.value);
-    healthAndRestsStore.setCurrentHP(cleanNumberInput(cleanedValue));
+    healthAndRestsStore.setCurrentHP(cleanNumberInput(parseInt(value)));
   },
 });
 const characterLevel = computed((): number => {
-  return characterStore.currentCharacter.level;
+  return nameAndXPStore.level;
 });
 const characterMaxHP = computed({
   get(): string {
-    return characterStore.currentCharacter.maxHP.toString();
+    return healthAndRestsStore.maxHP.toString();
   },
   set(value: string): void {
-    characterStore.currentCharacter.maxHP = parseInt(value);
-    if (parseInt(characterCurrentHP.value) > parseInt(totalMaxHP.value))
-      characterCurrentHP.value = totalMaxHP.value;
+    healthAndRestsStore.setMaxHP(cleanNumberInput(parseInt(value)));
   },
 });
 const characterRemainingHitDice = computed({
   get(): number {
-    return characterStore.currentCharacter.remainingHitDice;
+    return healthAndRestsStore.remainingHitDice;
   },
   set(value: number): void {
-    characterStore.currentCharacter.remainingHitDice = value;
+    healthAndRestsStore.setRemainingHitDice(value);
   },
 });
 const characterTemporaryHP = computed({
   get(): string {
-    return characterStore.currentCharacter.temporaryHP.toString();
+    return healthAndRestsStore.temporaryHP.toString();
   },
   set(value: string): void {
-    characterStore.currentCharacter.temporaryHP = parseInt(value);
-    if (parseInt(characterCurrentHP.value) > parseInt(totalMaxHP.value))
-      characterCurrentHP.value = totalMaxHP.value;
+    healthAndRestsStore.setTemporaryHP(parseInt(value));
   },
 });
 const damageReceivedComputed = computed({
   get(): string {
-    return damageReceived.value;
+    return healthAndRestsStore.damageReceived.toString();
   },
   set(value: string): void {
-    damageReceived.value = cleanNumberInput(parseInt(value)).toString();
+    healthAndRestsStore.setDamageReceived(cleanNumberInput(parseInt(value)));
   },
 });
 const healthGainedComputed = computed({
   get(): string {
-    return healthGained.value;
+    return healthAndRestsStore.healthGained.toString();
   },
   set(value: string): void {
-    healthGained.value = cleanNumberInput(parseInt(value)).toString();
+    healthAndRestsStore.setHealthGained(cleanNumberInput(parseInt(value)));
   },
 });
-const HPPercent = computed((): number =>
-  parseInt(characterCurrentHP.value) > 0
-    ? parseInt(characterCurrentHP.value) /
-      (parseInt(characterMaxHP.value) + parseInt(characterTemporaryHP.value))
-    : 0,
-);
-const maximumDamage = computed((): string => characterCurrentHP.value);
-const maximumHealing = computed((): string =>
-  (parseInt(totalMaxHP.value) - parseInt(characterCurrentHP.value)).toString(),
-);
-const maximumShortRestRecovery = computed((): string =>
-  (parseInt(totalMaxHP.value) - parseInt(characterCurrentHP.value)).toString(),
+const HPPercent = computed((): number => healthAndRestsStore.HPPercent);
+const maximumHealing = computed((): string => healthAndRestsStore.maximumHealing.toString());
+const shortRestRecoveryComputed = computed((): string =>
+  healthAndRestsStore.shortRestRecovery.toString(),
 );
 const shortRestRecoveryProgress = computed(
-  (): number => parseInt(shortRestRecovery.value) / parseInt(maximumShortRestRecovery.value),
+  (): number => healthAndRestsStore.shortRestRecoveryProgress,
 );
-const totalMaxHP = computed((): string =>
-  (parseInt(characterMaxHP.value) + parseInt(characterTemporaryHP.value)).toString(),
-);
+const totalMaxHP = computed((): string => healthAndRestsStore.totalMaxHP.toString());
 
 const autoRollShortRest = (): void => {
   let value =
-    Math.floor(
-      Math.random() * (parseInt(maximumShortRestRecovery.value) - shortRestHitDice.value + 1),
-    ) + shortRestHitDice.value;
+    Math.floor(Math.random() * (parseInt(maximumHealing.value) - shortRestHitDice.value + 1)) +
+    shortRestHitDice.value;
   if (value > parseInt(totalMaxHP.value)) value = parseInt(totalMaxHP.value);
 
-  setShortRestRecovery(value.toString());
+  healthAndRestsStore.setShortRestRecovery(value);
 };
 const cancelHeal = (): void => {
-  healthGained.value = '0';
+  healthAndRestsStore.setHealthGained(0);
   toggleHealModal();
 };
 const cancelShortRest = (): void => {
   shortRestHitDice.value = 1;
   shortRestDice.value = 6;
-  shortRestRecovery.value = '0';
+  healthAndRestsStore.setShortRestRecovery(0);
   toggleShortRestModal();
 };
 const cancelTakeDamage = (): void => {
-  damageReceived.value = '0';
+  healthAndRestsStore.setDamageReceived(0);
   toggleTakeDamageModal();
 };
 const heal = (): void => {
-  characterStore.currentCharacter.currentHP += parseInt(healthGained.value);
-  healthGained.value = '0';
+  characterStore.currentCharacter.currentHP += parseInt(healthGainedComputed.value);
+  healthAndRestsStore.setHealthGained(0);
   toggleHealModal();
 };
 const selectShortRestDice = (value: HitDiceDie): void => {
@@ -144,13 +124,16 @@ const selectShortRestDice = (value: HitDiceDie): void => {
 const selectShortRestHitDice = (value: number): void => {
   shortRestHitDice.value = value;
 };
+const setCurrentHP = (value: string): void => {
+  characterCurrentHP.value = cleanNumberInput(parseInt(value)).toString();
+};
 const setShortRestRecovery = (value: string): void => {
   // TODO: Add constitution bonus to recovery value
-  shortRestRecovery.value = cleanNumberInput(parseInt(value)).toString();
+  healthAndRestsStore.setShortRestRecovery(cleanNumberInput(parseInt(value)));
 };
 const takeDamage = (): void => {
-  characterStore.currentCharacter.currentHP -= parseInt(damageReceived.value);
-  damageReceived.value = '0';
+  characterStore.currentCharacter.currentHP -= parseInt(damageReceivedComputed.value);
+  healthAndRestsStore.setDamageReceived(0);
   toggleTakeDamageModal();
 };
 const takeLongRest = (): void => {
@@ -164,7 +147,7 @@ const takeLongRest = (): void => {
 const takeShortRest = (): void => {
   if (characterRemainingHitDice.value > 0) {
     characterCurrentHP.value = (
-      parseInt(characterCurrentHP.value) + parseInt(shortRestRecovery.value)
+      parseInt(characterCurrentHP.value) + parseInt(shortRestRecoveryComputed.value)
     ).toString();
     if (parseInt(characterCurrentHP.value) > parseInt(totalMaxHP.value))
       characterCurrentHP.value = totalMaxHP.value;
@@ -175,7 +158,7 @@ const takeShortRest = (): void => {
 
   shortRestHitDice.value = 1;
   shortRestDice.value = 6;
-  shortRestRecovery.value = '0';
+  healthAndRestsStore.setShortRestRecovery(0);
   toggleShortRestModal();
 };
 const toggleHealModal = (): void => {
@@ -247,7 +230,7 @@ const toggleTakeDamageModal = (): void => {
       input-type="number"
       :max="totalMaxHP"
       min="0"
-      @input-update="characterCurrentHP"
+      @input-update="setCurrentHP"
     />
 
     <div id="rest-and-health-buttons-area" class="mt-8 flex-center-row">
@@ -348,7 +331,7 @@ const toggleTakeDamageModal = (): void => {
         <h3 id="max-recorvery-text">
           {{ $t('character_sheet.health_and_rests.short_rest_modal.max_recovery.start') }}
           <span>
-            {{ maximumShortRestRecovery
+            {{ maximumHealing
             }}{{ $t('character_sheet.health_and_rests.short_rest_modal.max_recovery.end') }}
           </span>
         </h3>
@@ -410,11 +393,11 @@ const toggleTakeDamageModal = (): void => {
             id="short-rest-recovery-progress"
             class="mt-6"
             :label="$t('character_sheet.health_and_rests.short_rest_modal.recovery')"
-            :display-value="shortRestRecovery"
+            :display-value="shortRestRecoveryComputed"
             :progress="shortRestRecoveryProgress"
             use-input
             input-type="number"
-            :max="maximumShortRestRecovery"
+            :max="maximumHealing"
             min="0"
             @input-update="setShortRestRecovery"
           />
@@ -480,7 +463,7 @@ const toggleTakeDamageModal = (): void => {
         class="mt-8"
         type="number"
         :name="$t('character_sheet.health_and_rests.take_damage_modal.damage_received')"
-        :max="maximumDamage"
+        :max="healthAndRestsStore.currentHP.toString()"
         min="0"
         large
         @keyup.esc="cancelTakeDamage"

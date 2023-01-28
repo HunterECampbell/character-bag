@@ -1,6 +1,5 @@
 import { defineStore } from 'pinia';
-
-type AlertType = 'error' | 'success';
+import { type AlertType, AlertTypeOptions } from '@/types';
 
 export interface GeneralStoreState {
   _alertMessage: string;
@@ -11,7 +10,7 @@ export interface GeneralStoreState {
 }
 export const initialState: GeneralStoreState = {
   _alertMessage: '',
-  _alertType: 'success',
+  _alertType: AlertTypeOptions.Success,
   _loading: false,
   _loadingMessage: '',
   _showAlert: false,
@@ -21,19 +20,19 @@ export const useGeneralStore = defineStore('general', {
   state: (): GeneralStoreState => initialState,
 
   getters: {
-    alertMessage: (state) => {
+    alertMessage: (state: GeneralStoreState): string => {
       return state._alertMessage;
     },
-    alertType: (state) => {
+    alertType: (state: GeneralStoreState): AlertType => {
       return state._alertType;
     },
-    loading: (state) => {
+    loading: (state: GeneralStoreState): boolean => {
       return state._loading;
     },
-    loadingMessage: (state) => {
+    loadingMessage: (state: GeneralStoreState): string => {
       return state._loadingMessage;
     },
-    showAlert: (state) => {
+    showAlert: (state: GeneralStoreState): boolean => {
       return state._showAlert;
     },
   },

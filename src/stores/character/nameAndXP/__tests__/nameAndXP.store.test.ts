@@ -12,7 +12,7 @@ describe('stores/character/nameAndXP.store', () => {
   });
 
   describe('#state', () => {
-    it('Initializes NameAndXP Store with initialState', () => {
+    it('Initializes #NameAndXP Store with #initialState', () => {
       const nameAndXPStore = useNameAndXPStore();
       const state = nameAndXPStore.$state;
       const expectedInitialState: NameAndXPStoreState = {
@@ -24,7 +24,7 @@ describe('stores/character/nameAndXP.store', () => {
 
   describe('#getters', () => {
     describe('#characterClass', () => {
-      it("Returns character state's #_currentCharacter.characterClass", () => {
+      it("Returns #character state's #_currentCharacter.characterClass", () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
         characterStore.$state._currentCharacter.characterClass = 'Barbarian';
@@ -36,7 +36,7 @@ describe('stores/character/nameAndXP.store', () => {
     });
 
     describe('#currentXP', () => {
-      it("Returns character state's #_currentCharacter.currentXP", () => {
+      it("Returns #character state's #_currentCharacter.currentXP", () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
         characterStore.$state._currentCharacter.currentXP = 100;
@@ -46,7 +46,7 @@ describe('stores/character/nameAndXP.store', () => {
     });
 
     describe('#gainedXP', () => {
-      it("Returns nameAndXP state's #_gainedXP", () => {
+      it("Returns #nameAndXP state's #_gainedXP", () => {
         const nameAndXPStore = useNameAndXPStore();
         nameAndXPStore.$state._gainedXP = 100;
 
@@ -55,7 +55,7 @@ describe('stores/character/nameAndXP.store', () => {
     });
 
     describe('#level', () => {
-      it("Returns character state's #_currentCharacter.level", () => {
+      it("Returns #character state's #_currentCharacter.level", () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
         characterStore.$state._currentCharacter.currentXP = 2;
@@ -65,7 +65,7 @@ describe('stores/character/nameAndXP.store', () => {
     });
 
     describe('#name', () => {
-      it("Returns character state's #_currentCharacter.name", () => {
+      it("Returns #character state's #_currentCharacter.name", () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
         characterStore.$state._currentCharacter.name = 'Ragnar';
@@ -75,7 +75,7 @@ describe('stores/character/nameAndXP.store', () => {
     });
 
     describe('#nextLevelXP', () => {
-      it("Returns character state's #_currentCharacter.nextLevelXP", () => {
+      it("Returns #character state's #_currentCharacter.nextLevelXP", () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
         characterStore.$state._currentCharacter.nextLevelXP = 300;
@@ -87,7 +87,7 @@ describe('stores/character/nameAndXP.store', () => {
     });
 
     describe('#race', () => {
-      it("Returns character state's #_currentCharacter.race", () => {
+      it("Returns #character state's #_currentCharacter.race", () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
         characterStore.$state._currentCharacter.race = 'Aarakocra';
@@ -105,9 +105,11 @@ describe('stores/character/nameAndXP.store', () => {
 
         let progress = 0;
         while (nameAndXPStore.currentXP < nameAndXPStore.nextLevelXP) {
-          nameAndXPStore.setCurrentXP(parseInt((progress * 100).toFixed()));
-          expect(nameAndXPStore.XPProgress).toBe(parseFloat(progress.toFixed(1)));
-          progress += 0.1;
+          nameAndXPStore.setCurrentXP(progress);
+          expect(nameAndXPStore.XPProgress).toBe(
+            nameAndXPStore.currentXP / nameAndXPStore.nextLevelXP,
+          );
+          progress += 10;
         }
       });
     });
@@ -131,7 +133,7 @@ describe('stores/character/nameAndXP.store', () => {
 
   describe('#actions', async () => {
     describe('#addXP', () => {
-      it("Adds XP to character state's #_currentXP", () => {
+      it("Adds XP to #character state's #_currentXP", () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
         characterStore.$state._currentCharacter.currentXP = 0;
@@ -148,7 +150,7 @@ describe('stores/character/nameAndXP.store', () => {
         expect(characterStore.$state._currentCharacter.currentXP).toBe(newXP * 2);
       });
 
-      it("Clears nameAndXP state's #_gainedXP", () => {
+      it("Clears #nameAndXP state's #_gainedXP", () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
         characterStore.$state._currentCharacter.currentXP = 0;
@@ -162,7 +164,7 @@ describe('stores/character/nameAndXP.store', () => {
     });
 
     describe('#calculateLevel', () => {
-      it("Sets character state's level to 1 if XP is below level 2's requirements", () => {
+      it("Sets #character state's level to 1 if XP is below level 2's requirements", () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
         characterStore.$state._currentCharacter.level = 2;
@@ -173,7 +175,7 @@ describe('stores/character/nameAndXP.store', () => {
         expect(characterStore.$state._currentCharacter.level).toBe(1);
       });
 
-      it("Sets character state's #_currentCharacter.level to 2 if XP is below level 3's requirements", () => {
+      it("Sets #character state's #_currentCharacter.level to 2 if XP is below level 3's requirements", () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
         characterStore.$state._currentCharacter.level = 1;
@@ -184,7 +186,7 @@ describe('stores/character/nameAndXP.store', () => {
         expect(characterStore.$state._currentCharacter.level).toBe(2);
       });
 
-      it("Sets character state's #_currentCharacter.level to 3 if XP is below level 4's requirements", () => {
+      it("Sets #character state's #_currentCharacter.level to 3 if XP is below level 4's requirements", () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
         characterStore.$state._currentCharacter.level = 1;
@@ -195,7 +197,7 @@ describe('stores/character/nameAndXP.store', () => {
         expect(characterStore.$state._currentCharacter.level).toBe(3);
       });
 
-      it("Sets character state's #_currentCharacter.level to 4 if XP is below level 5's requirements", () => {
+      it("Sets #character state's #_currentCharacter.level to 4 if XP is below level 5's requirements", () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
         characterStore.$state._currentCharacter.level = 1;
@@ -206,7 +208,7 @@ describe('stores/character/nameAndXP.store', () => {
         expect(characterStore.$state._currentCharacter.level).toBe(4);
       });
 
-      it("Sets character state's #_currentCharacter.level to 5 if XP is below level 6's requirements", () => {
+      it("Sets #character state's #_currentCharacter.level to 5 if XP is below level 6's requirements", () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
         characterStore.$state._currentCharacter.level = 1;
@@ -217,7 +219,7 @@ describe('stores/character/nameAndXP.store', () => {
         expect(characterStore.$state._currentCharacter.level).toBe(5);
       });
 
-      it("Sets character state's #_currentCharacter.level to 6 if XP is below level 7's requirements", () => {
+      it("Sets #character state's #_currentCharacter.level to 6 if XP is below level 7's requirements", () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
         characterStore.$state._currentCharacter.level = 1;
@@ -228,7 +230,7 @@ describe('stores/character/nameAndXP.store', () => {
         expect(characterStore.$state._currentCharacter.level).toBe(6);
       });
 
-      it("Sets character state's #_currentCharacter.level to 7 if XP is below level 8's requirements", () => {
+      it("Sets #character state's #_currentCharacter.level to 7 if XP is below level 8's requirements", () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
         characterStore.$state._currentCharacter.level = 1;
@@ -239,7 +241,7 @@ describe('stores/character/nameAndXP.store', () => {
         expect(characterStore.$state._currentCharacter.level).toBe(7);
       });
 
-      it("Sets character state's #_currentCharacter.level to 8 if XP is below level 9's requirements", () => {
+      it("Sets #character state's #_currentCharacter.level to 8 if XP is below level 9's requirements", () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
         characterStore.$state._currentCharacter.level = 1;
@@ -250,7 +252,7 @@ describe('stores/character/nameAndXP.store', () => {
         expect(characterStore.$state._currentCharacter.level).toBe(8);
       });
 
-      it("Sets character state's #_currentCharacter.level to 9 if XP is below level 10's requirements", () => {
+      it("Sets #character state's #_currentCharacter.level to 9 if XP is below level 10's requirements", () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
         characterStore.$state._currentCharacter.level = 1;
@@ -261,7 +263,7 @@ describe('stores/character/nameAndXP.store', () => {
         expect(characterStore.$state._currentCharacter.level).toBe(9);
       });
 
-      it("Sets character state's #_currentCharacter.level to 10 if XP is below level 11's requirements", () => {
+      it("Sets #character state's #_currentCharacter.level to 10 if XP is below level 11's requirements", () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
         characterStore.$state._currentCharacter.level = 1;
@@ -272,7 +274,7 @@ describe('stores/character/nameAndXP.store', () => {
         expect(characterStore.$state._currentCharacter.level).toBe(10);
       });
 
-      it("Sets character state's #_currentCharacter.level to 11 if XP is below level 12's requirements", () => {
+      it("Sets #character state's #_currentCharacter.level to 11 if XP is below level 12's requirements", () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
         characterStore.$state._currentCharacter.level = 1;
@@ -283,7 +285,7 @@ describe('stores/character/nameAndXP.store', () => {
         expect(characterStore.$state._currentCharacter.level).toBe(11);
       });
 
-      it("Sets character state's #_currentCharacter.level to 12 if XP is below level 13's requirements", () => {
+      it("Sets #character state's #_currentCharacter.level to 12 if XP is below level 13's requirements", () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
         characterStore.$state._currentCharacter.level = 1;
@@ -294,7 +296,7 @@ describe('stores/character/nameAndXP.store', () => {
         expect(characterStore.$state._currentCharacter.level).toBe(12);
       });
 
-      it("Sets character state's #_currentCharacter.level to 13 if XP is below level 14's requirements", () => {
+      it("Sets #character state's #_currentCharacter.level to 13 if XP is below level 14's requirements", () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
         characterStore.$state._currentCharacter.level = 1;
@@ -305,7 +307,7 @@ describe('stores/character/nameAndXP.store', () => {
         expect(characterStore.$state._currentCharacter.level).toBe(13);
       });
 
-      it("Sets character state's #_currentCharacter.level to 14 if XP is below level 15's requirements", () => {
+      it("Sets #character state's #_currentCharacter.level to 14 if XP is below level 15's requirements", () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
         characterStore.$state._currentCharacter.level = 1;
@@ -316,7 +318,7 @@ describe('stores/character/nameAndXP.store', () => {
         expect(characterStore.$state._currentCharacter.level).toBe(14);
       });
 
-      it("Sets character state's #_currentCharacter.level to 15 if XP is below level 16's requirements", () => {
+      it("Sets #character state's #_currentCharacter.level to 15 if XP is below level 16's requirements", () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
         characterStore.$state._currentCharacter.level = 1;
@@ -327,7 +329,7 @@ describe('stores/character/nameAndXP.store', () => {
         expect(characterStore.$state._currentCharacter.level).toBe(15);
       });
 
-      it("Sets character state's #_currentCharacter.level to 16 if XP is below level 17's requirements", () => {
+      it("Sets #character state's #_currentCharacter.level to 16 if XP is below level 17's requirements", () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
         characterStore.$state._currentCharacter.level = 1;
@@ -338,7 +340,7 @@ describe('stores/character/nameAndXP.store', () => {
         expect(characterStore.$state._currentCharacter.level).toBe(16);
       });
 
-      it("Sets character state's #_currentCharacter.level to 17 if XP is below level 18's requirements", () => {
+      it("Sets #character state's #_currentCharacter.level to 17 if XP is below level 18's requirements", () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
         characterStore.$state._currentCharacter.level = 1;
@@ -349,7 +351,7 @@ describe('stores/character/nameAndXP.store', () => {
         expect(characterStore.$state._currentCharacter.level).toBe(17);
       });
 
-      it("Sets character state's #_currentCharacter.level to 18 if XP is below level 19's requirements", () => {
+      it("Sets #character state's #_currentCharacter.level to 18 if XP is below level 19's requirements", () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
         characterStore.$state._currentCharacter.level = 1;
@@ -360,7 +362,7 @@ describe('stores/character/nameAndXP.store', () => {
         expect(characterStore.$state._currentCharacter.level).toBe(18);
       });
 
-      it("Sets character state's #_currentCharacter.level to 19 if XP is below level 20's requirements", () => {
+      it("Sets #character state's #_currentCharacter.level to 19 if XP is below level 20's requirements", () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
         characterStore.$state._currentCharacter.level = 1;
@@ -371,7 +373,7 @@ describe('stores/character/nameAndXP.store', () => {
         expect(characterStore.$state._currentCharacter.level).toBe(19);
       });
 
-      it("Sets character state's #_currentCharacter.level to 20 if XP is greater than level 20's requirements", () => {
+      it("Sets #character state's #_currentCharacter.level to 20 if XP is greater than level 20's requirements", () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
         characterStore.$state._currentCharacter.level = 1;
@@ -382,7 +384,7 @@ describe('stores/character/nameAndXP.store', () => {
         expect(characterStore.$state._currentCharacter.level).toBe(20);
       });
 
-      it("Sets character state's #_currentCharacter.nextLevelXP to one greater than the calculated level", () => {
+      it("Sets #character state's #_currentCharacter.nextLevelXP to one greater than the calculated level", () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
         characterStore.$state._currentCharacter.level = 1;
@@ -399,7 +401,7 @@ describe('stores/character/nameAndXP.store', () => {
     });
 
     describe('#setCharacterClass', () => {
-      it("Sets character state's #_currentCharacter.characterClass", () => {
+      it("Sets #character state's #_currentCharacter.characterClass", () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
         characterStore.$state._currentCharacter.characterClass = '';
@@ -412,7 +414,7 @@ describe('stores/character/nameAndXP.store', () => {
     });
 
     describe('#setCurrentXP', () => {
-      it("Sets character state's #_currentCharacter.currentXP", () => {
+      it("Sets #character state's #_currentCharacter.currentXP", () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
         characterStore.$state._currentCharacter.currentXP = 0;
@@ -423,19 +425,20 @@ describe('stores/character/nameAndXP.store', () => {
         expect(characterStore.$state._currentCharacter.currentXP).toBe(currentXP);
       });
 
-      it("Sets character state's #_currentCharacter.currentXP to 0 if value is NaN", () => {
+      it("Sets #character state's #_currentCharacter.currentXP to 0 if value is NaN", () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
         characterStore.$state._currentCharacter.currentXP = 10;
 
-        nameAndXPStore.setCurrentXP(parseInt('0--0'));
+        // @ts-expect-error Passing in a string to make sure the test passes
+        nameAndXPStore.setCurrentXP('0--0');
 
         expect(characterStore.$state._currentCharacter.currentXP).toBe(0);
       });
     });
 
     describe('#setGainedXP', () => {
-      it("Sets nameAndXP state's #_gainedXP", () => {
+      it("Sets #nameAndXP state's #_gainedXP", () => {
         const nameAndXPStore = useNameAndXPStore();
         nameAndXPStore.$state._gainedXP = 0;
         const gainedXP = 100;
@@ -447,7 +450,7 @@ describe('stores/character/nameAndXP.store', () => {
     });
 
     describe('#setLevel', () => {
-      it("Sets character state's #_currentCharacter.level", () => {
+      it("Sets #character state's #_currentCharacter.level", () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
         characterStore.$state._currentCharacter.level = 1;
@@ -460,7 +463,7 @@ describe('stores/character/nameAndXP.store', () => {
     });
 
     describe('#setName', () => {
-      it("Sets character state's #_currentCharacter.name", () => {
+      it("Sets #character state's #_currentCharacter.name", () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
         characterStore.$state._currentCharacter.name = '';
@@ -473,7 +476,7 @@ describe('stores/character/nameAndXP.store', () => {
     });
 
     describe('#setNextLevelXP', () => {
-      it("Sets character state's #_currentCharacter.nextLevelXP", () => {
+      it("Sets #character state's #_currentCharacter.nextLevelXP", () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
         characterStore.$state._currentCharacter.nextLevelXP = 0;
@@ -486,7 +489,7 @@ describe('stores/character/nameAndXP.store', () => {
     });
 
     describe('#setRace', () => {
-      it("Sets character state's #_currentCharacter.race", () => {
+      it("Sets #character state's #_currentCharacter.race", () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
         characterStore.$state._currentCharacter.race = '';

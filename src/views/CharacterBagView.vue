@@ -5,7 +5,7 @@ import { useRouter } from 'vue-router';
 import { useCharacterStore } from '@/stores/character/character.store';
 import { useGeneralStore } from '@/stores/general/general.store';
 import { useUserStore } from '@/stores/user/user.store';
-import { RouteNameOptions, type BasicCharacter } from '@/types';
+import { AlertTypeOptions, RouteNameOptions, type BasicCharacter } from '@/types';
 import { v4 as uuidv4 } from 'uuid';
 
 import BagAddCharacterIcon from '@/assets/svg-components/bag-add-character-icon.vue';
@@ -30,7 +30,10 @@ onBeforeMount(async () => {
     generalStore.setLoading(false);
   } catch (err) {
     generalStore.setLoading(false);
-    generalStore.showAlertModal('error', t('character_bag.alert_messages.all_characters'));
+    generalStore.showAlertModal(
+      AlertTypeOptions.Error,
+      t('character_bag.alert_messages.all_characters'),
+    );
     console.error('Could not retrieve characters.', err);
   }
 });
@@ -64,7 +67,10 @@ const createNewCharacter = async (): Promise<void> => {
     router.push({ name: RouteNameOptions.CharacterSheet, params: { characterUUID } });
   } catch (err) {
     generalStore.setLoading(false);
-    generalStore.showAlertModal('error', t('character_bag.alert_messages.new_character'));
+    generalStore.showAlertModal(
+      AlertTypeOptions.Error,
+      t('character_bag.alert_messages.new_character'),
+    );
     console.error('Could not create new character.', err);
   }
 };
@@ -87,7 +93,7 @@ const getCharacter = async (userUUID: string, character: BasicCharacter): Promis
     } catch (err) {
       generalStore.setLoading(false);
       generalStore.showAlertModal(
-        'error',
+        AlertTypeOptions.Error,
         `${t('character_bag.alert_messages.get_character')} ${character.name}`,
       );
       console.error('Could not retrieve character.', err);

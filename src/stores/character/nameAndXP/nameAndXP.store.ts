@@ -21,34 +21,33 @@ export const useNameAndXPStore = defineStore('nameAndXP', {
   getters: {
     characterClass: (): string => {
       const characterStore = useCharacterStore();
-      return characterStore.currentCharacter.characterClass;
+      return characterStore._currentCharacter.characterClass;
     },
     currentXP: (): number => {
       const characterStore = useCharacterStore();
-      return characterStore.currentCharacter.currentXP;
+      return characterStore._currentCharacter.currentXP;
     },
-    gainedXP: (state): number => {
+    gainedXP: (state: NameAndXPStoreState): number => {
       return state._gainedXP;
     },
     level: (): Level => {
       const characterStore = useCharacterStore();
-      return characterStore.currentCharacter.level;
+      return characterStore._currentCharacter.level;
     },
     name: (): string => {
       const characterStore = useCharacterStore();
-      return characterStore.currentCharacter.name;
+      return characterStore._currentCharacter.name;
     },
     nextLevelXP: (): number => {
       const characterStore = useCharacterStore();
-      return characterStore.currentCharacter.nextLevelXP;
+      return characterStore._currentCharacter.nextLevelXP;
     },
     race: (): string => {
       const characterStore = useCharacterStore();
-      return characterStore.currentCharacter.race;
+      return characterStore._currentCharacter.race;
     },
     XPProgress(): number {
-      const levelStr: keyof typeof XPToLevel = `Level${this.level}`;
-      return (this.currentXP - XPToLevel[levelStr]) / (this.nextLevelXP - XPToLevel[levelStr]);
+      return this.currentXP / this.nextLevelXP;
     },
     XPRemainingToNextLevel(): number {
       return this.nextLevelXP - this.currentXP;
@@ -90,30 +89,30 @@ export const useNameAndXPStore = defineStore('nameAndXP', {
     },
     setCharacterClass(value: string): void {
       const characterStore = useCharacterStore();
-      characterStore.currentCharacter.characterClass = value;
+      characterStore._currentCharacter.characterClass = value;
     },
     setCurrentXP(value: number): void {
       const characterStore = useCharacterStore();
-      characterStore.currentCharacter.currentXP = isNaN(value) ? 0 : value;
+      characterStore._currentCharacter.currentXP = isNaN(value) ? 0 : value;
     },
     setGainedXP(value: number): void {
       this._gainedXP = value;
     },
     setLevel(value: Level): void {
       const characterStore = useCharacterStore();
-      characterStore.currentCharacter.level = value;
+      characterStore._currentCharacter.level = value;
     },
     setName(value: string): void {
       const characterStore = useCharacterStore();
-      characterStore.currentCharacter.name = value;
+      characterStore._currentCharacter.name = value;
     },
     setNextLevelXP(value: number): void {
       const characterStore = useCharacterStore();
-      characterStore.currentCharacter.nextLevelXP = value;
+      characterStore._currentCharacter.nextLevelXP = value;
     },
     setRace(value: string): void {
       const characterStore = useCharacterStore();
-      characterStore.currentCharacter.race = value;
+      characterStore._currentCharacter.race = value;
     },
   },
 });

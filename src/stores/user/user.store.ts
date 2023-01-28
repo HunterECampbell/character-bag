@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia';
-import type { UserData } from '@/types';
+import { SessionStorageOptions, type UserData } from '@/types';
 
 import { loginAPI } from './user.api';
 
@@ -23,7 +23,7 @@ export const useUserStore = defineStore('user', {
   state: (): UserStoreState => initialState,
 
   getters: {
-    userData: (state) => {
+    userData: (state: UserStoreState): UserData => {
       return state._userData;
     },
   },
@@ -33,12 +33,12 @@ export const useUserStore = defineStore('user', {
       const res = await loginAPI(id);
       let retVal = '';
 
-      if (res?.uuid && sessionStorage.getItem('jwt')) {
+      if (res?.uuid && sessionStorage.getItem(SessionStorageOptions.JWT)) {
         retVal = res.uuid;
-        sessionStorage.setItem('loggedIn', 'true');
+        sessionStorage.setItem(SessionStorageOptions.LoggedIn, 'true');
       } else {
-        sessionStorage.removeItem('jwt');
-        sessionStorage.removeItem('loggedIn');
+        sessionStorage.removeItem(SessionStorageOptions.JWT);
+        sessionStorage.removeItem(SessionStorageOptions.LoggedIn);
       }
 
       return retVal;

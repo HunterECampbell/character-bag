@@ -2,6 +2,7 @@ import { createTestingPinia } from '@pinia/testing';
 
 import { initialState, useGeneralStore } from '@/stores/general/general.store';
 import type { GeneralStoreState } from '@/stores/general/general.store';
+import { AlertTypeOptions } from '@/types';
 
 describe('stores/general/general.store', () => {
   beforeEach(() => {
@@ -15,7 +16,7 @@ describe('stores/general/general.store', () => {
       const state = store.$state;
       const expectedInitialState: GeneralStoreState = {
         _alertMessage: '',
-        _alertType: 'success',
+        _alertType: AlertTypeOptions.Success,
         _loading: false,
         _loadingMessage: '',
         _showAlert: false,
@@ -119,7 +120,7 @@ describe('stores/general/general.store', () => {
         const state = store.$state;
         state._showAlert = false;
 
-        store.showAlertModal('success', '');
+        store.showAlertModal(AlertTypeOptions.Success, '');
         expect(state._showAlert).toBe(true);
       });
 
@@ -127,7 +128,7 @@ describe('stores/general/general.store', () => {
         const store = useGeneralStore();
         const state = store.$state;
 
-        store.showAlertModal('success', '');
+        store.showAlertModal(AlertTypeOptions.Success, '');
         vi.advanceTimersByTime(7000);
         expect(state._showAlert).toBe(false);
       });
@@ -135,19 +136,19 @@ describe('stores/general/general.store', () => {
       it('Sets #_alertType and #_alertMessage with parameters', () => {
         const store = useGeneralStore();
         const state = store.$state;
-        state._alertType = 'success';
+        state._alertType = AlertTypeOptions.Success;
         state._alertMessage = '';
 
         const successMessage = 'Success Alert message';
         const errorMessage = 'Error Alert message';
 
-        store.showAlertModal('error', errorMessage);
-        expect(state._alertType).toBe('error');
+        store.showAlertModal(AlertTypeOptions.Error, errorMessage);
+        expect(state._alertType).toBe(AlertTypeOptions.Error);
         expect(state._alertMessage).toBe(errorMessage);
 
         vi.advanceTimersByTime(7000);
-        store.showAlertModal('success', successMessage);
-        expect(state._alertType).toBe('success');
+        store.showAlertModal(AlertTypeOptions.Success, successMessage);
+        expect(state._alertType).toBe(AlertTypeOptions.Success);
         expect(state._alertMessage).toBe(successMessage);
       });
 
@@ -155,7 +156,7 @@ describe('stores/general/general.store', () => {
         const store = useGeneralStore();
         const state = store.$state;
 
-        store.showAlertModal('success', '');
+        store.showAlertModal(AlertTypeOptions.Success, '');
         store.hideAlertModal();
         expect(state._showAlert).toBe(false);
       });

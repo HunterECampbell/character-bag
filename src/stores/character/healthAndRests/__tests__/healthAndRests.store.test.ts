@@ -10,18 +10,22 @@ describe('stores/character/nameAndXP.store', () => {
     createTestingPinia({ initialState, stubActions: false });
   });
 
-  // describe('#state', () => {
-  //   it('Initializes HealthAndRests Store with initialState', () => {
-  //     const healthAndRestsStore = useHealthAndRestsStore();
-  //     const state = healthAndRestsStore.$state;
-  //     const expectedInitialState: HealthAndRestsStoreState = {};
-  //     expect(state).toEqual(expectedInitialState);
-  //   });
-  // });
+  describe('#state', () => {
+    it('Initializes #HealthAndRests Store with #initialState', () => {
+      const healthAndRestsStore = useHealthAndRestsStore();
+      const state = healthAndRestsStore.$state;
+      const expectedInitialState: HealthAndRestsStoreState = {
+        _damageReceived: 0,
+        _healthGained: 0,
+        _shortRestRecovery: 0,
+      };
+      expect(state).toEqual(expectedInitialState);
+    });
+  });
 
   describe('#getters', () => {
     describe('#currentHP', () => {
-      it("Returns character state's #_currentCharacter.currentHP", () => {
+      it("Returns #character state's #_currentCharacter.currentHP", () => {
         const characterStore = useCharacterStore();
         const healthAndRestsStore = useHealthAndRestsStore();
         characterStore.$state._currentCharacter.currentHP = 10;
@@ -31,11 +35,144 @@ describe('stores/character/nameAndXP.store', () => {
         );
       });
     });
+
+    describe('#damageReceived', () => {
+      it("Returns #healthAndRests state's #_damageReceived", () => {
+        const healthAndRestsStore = useHealthAndRestsStore();
+        healthAndRestsStore.$state._damageReceived = 5;
+
+        expect(healthAndRestsStore.damageReceived).toBe(healthAndRestsStore.$state._damageReceived);
+      });
+    });
+
+    describe('#healthGained', () => {
+      it("Returns #healthAndRests state's #_healthGained", () => {
+        const healthAndRestsStore = useHealthAndRestsStore();
+        healthAndRestsStore.$state._healthGained = 5;
+
+        expect(healthAndRestsStore.healthGained).toBe(healthAndRestsStore.$state._healthGained);
+      });
+    });
+    describe('#HPPercent', () => {
+      it('Returns the correct percentages based on #currentHP and #totalMaxHP', () => {
+        const characterStore = useCharacterStore();
+        const healthAndRestsStore = useHealthAndRestsStore();
+        characterStore.$state._currentCharacter.maxHP = 5;
+        characterStore.$state._currentCharacter.temporaryHP = 5;
+        characterStore.$state._currentCharacter.currentHP = 0;
+
+        let progress = 0;
+        while (healthAndRestsStore.currentHP < healthAndRestsStore.totalMaxHP) {
+          healthAndRestsStore.setCurrentHP(progress);
+          expect(healthAndRestsStore.HPPercent).toBe(
+            healthAndRestsStore.currentHP / healthAndRestsStore.totalMaxHP,
+          );
+          progress++;
+        }
+      });
+    });
+
+    describe('#maxHP', () => {
+      it("Returns #character state's #_currentCharacter.maxHP", () => {
+        const characterStore = useCharacterStore();
+        const healthAndRestsStore = useHealthAndRestsStore();
+        characterStore.$state._currentCharacter.maxHP = 10;
+
+        expect(healthAndRestsStore.maxHP).toBe(characterStore.$state._currentCharacter.maxHP);
+      });
+    });
+
+    describe('#maximumHealing', () => {
+      it('Returns the max amount of healing based on #currentHP and #totalMaxHP', () => {
+        const characterStore = useCharacterStore();
+        const healthAndRestsStore = useHealthAndRestsStore();
+        characterStore.$state._currentCharacter.maxHP = 5;
+        characterStore.$state._currentCharacter.temporaryHP = 5;
+        characterStore.$state._currentCharacter.currentHP = 0;
+
+        let progress = 0;
+        while (healthAndRestsStore.currentHP < healthAndRestsStore.totalMaxHP) {
+          healthAndRestsStore.setCurrentHP(progress);
+          expect(healthAndRestsStore.maximumHealing).toBe(
+            healthAndRestsStore.totalMaxHP - healthAndRestsStore.currentHP,
+          );
+          progress++;
+        }
+      });
+    });
+
+    describe('#remainingHitDice', () => {
+      it("Returns #character state's #_currentCharacter.remainingHitDice", () => {
+        const characterStore = useCharacterStore();
+        const healthAndRestsStore = useHealthAndRestsStore();
+        characterStore.$state._currentCharacter.remainingHitDice = 5;
+
+        expect(healthAndRestsStore.remainingHitDice).toBe(
+          characterStore.$state._currentCharacter.remainingHitDice,
+        );
+      });
+    });
+
+    describe('#shortRestRecovery', () => {
+      it("Returns #healthAndRests state's #_shortRestRecovery", () => {
+        const healthAndRestsStore = useHealthAndRestsStore();
+        healthAndRestsStore.$state._shortRestRecovery = 5;
+
+        expect(healthAndRestsStore.shortRestRecovery).toBe(
+          healthAndRestsStore.$state._shortRestRecovery,
+        );
+      });
+    });
+
+    describe('#shortRestRecoveryProgress', () => {
+      it('Returns the short rest recovery progress based on #_shortRestRecovery and #maximumHealing', () => {
+        const characterStore = useCharacterStore();
+        const healthAndRestsStore = useHealthAndRestsStore();
+        characterStore.$state._currentCharacter.maxHP = 5;
+        characterStore.$state._currentCharacter.temporaryHP = 5;
+        characterStore.$state._currentCharacter.currentHP = 0;
+        healthAndRestsStore.$state._shortRestRecovery = 0;
+
+        let progress = 0;
+        while (healthAndRestsStore.currentHP < healthAndRestsStore.totalMaxHP) {
+          healthAndRestsStore.setCurrentHP(progress);
+          expect(healthAndRestsStore.shortRestRecoveryProgress).toBe(
+            healthAndRestsStore._shortRestRecovery / healthAndRestsStore.maximumHealing,
+          );
+          progress++;
+        }
+      });
+    });
+
+    describe('#temporaryHP', () => {
+      it("Returns #character state's #_currentCharacter.temporaryHP", () => {
+        const characterStore = useCharacterStore();
+        const healthAndRestsStore = useHealthAndRestsStore();
+        characterStore.$state._currentCharacter.temporaryHP = 10;
+
+        expect(healthAndRestsStore.temporaryHP).toBe(
+          characterStore.$state._currentCharacter.temporaryHP,
+        );
+      });
+    });
+
+    describe('#totalMaxHP', () => {
+      it('Returns #maxHP + #temporaryHP', () => {
+        const characterStore = useCharacterStore();
+        const healthAndRestsStore = useHealthAndRestsStore();
+        const max = 10;
+        const temp = 5;
+        characterStore.$state._currentCharacter.maxHP = max;
+        characterStore.$state._currentCharacter.temporaryHP = temp;
+
+        expect(healthAndRestsStore.totalMaxHP).toBe(max + temp);
+      });
+    });
   });
 
   describe('#actions', async () => {
     describe('#setCurrentHP', () => {
-      it("Sets character state's #_currentCharacter.currentHP", () => {
+      it("Sets #character state's #_currentCharacter.currentHP", () => {
         const characterStore = useCharacterStore();
         const healthAndRestsStore = useHealthAndRestsStore();
         characterStore.$state._currentCharacter.currentHP = 0;
@@ -46,19 +183,183 @@ describe('stores/character/nameAndXP.store', () => {
         expect(characterStore.$state._currentCharacter.currentHP).toBe(newHP);
       });
 
-      it("Sets character state's #_currentCharacter.currentHP to 0 if value is NaN", () => {
-        // ! TODO: Not working
+      it("Sets #character state's #_currentCharacter.currentHP to 0 if value is NaN", () => {
         const characterStore = useCharacterStore();
         const healthAndRestsStore = useHealthAndRestsStore();
         characterStore.$state._currentCharacter.currentHP = 10;
 
-        healthAndRestsStore.setCurrentHP(parseInt('0--0'));
+        // @ts-expect-error Passing in a string to make sure the test passes
+        healthAndRestsStore.setCurrentHP('0--0');
 
         expect(characterStore.$state._currentCharacter.currentHP).toBe(0);
       });
 
-      // TODO: totalMAXHP
-      // it("Prevents #currentHP from being greater than #totalMaxHP", () => {});
+      it('Prevents #currentHP from being greater than #totalMaxHP', () => {
+        const characterStore = useCharacterStore();
+        const healthAndRestsStore = useHealthAndRestsStore();
+        characterStore.$state._currentCharacter.maxHP = 10;
+        characterStore.$state._currentCharacter.temporaryHP = 0;
+        characterStore.$state._currentCharacter.currentHP = 10;
+
+        healthAndRestsStore.setCurrentHP(20);
+
+        expect(characterStore._currentCharacter.currentHP).toBe(10);
+      });
+    });
+
+    describe('#setDamageReceived', () => {
+      it("Sets #healthAndRests state's #_damageReceived", () => {
+        const healthAndRestsStore = useHealthAndRestsStore();
+        healthAndRestsStore.$state._damageReceived = 0;
+        const newDamage = 10;
+
+        healthAndRestsStore.setDamageReceived(newDamage);
+
+        expect(healthAndRestsStore.$state._damageReceived).toBe(newDamage);
+      });
+
+      it("Sets #healthAndRests state's #_damageReceived to 0 if value is NaN", () => {
+        const healthAndRestsStore = useHealthAndRestsStore();
+        healthAndRestsStore.$state._damageReceived = 10;
+
+        // @ts-expect-error Passing in a string to make sure the test passes
+        healthAndRestsStore.setDamageReceived('0--0');
+
+        expect(healthAndRestsStore.$state._damageReceived).toBe(0);
+      });
+    });
+
+    describe('#setHealthGained', () => {
+      it("Sets #healthAndRests state's #_healthGained", () => {
+        const healthAndRestsStore = useHealthAndRestsStore();
+        healthAndRestsStore.$state._healthGained = 0;
+        const newHealth = 10;
+
+        healthAndRestsStore.setHealthGained(newHealth);
+
+        expect(healthAndRestsStore.$state._healthGained).toBe(newHealth);
+      });
+
+      it("Sets #healthAndRests state's #_healthGained to 0 if value is NaN", () => {
+        const healthAndRestsStore = useHealthAndRestsStore();
+        healthAndRestsStore.$state._healthGained = 10;
+
+        // @ts-expect-error Passing in a string to make sure the test passes
+        healthAndRestsStore.setHealthGained('0--0');
+
+        expect(healthAndRestsStore.$state._healthGained).toBe(0);
+      });
+    });
+
+    describe('#setMaxHP', () => {
+      it("Sets #character state's #_currentCharacter.maxHP", () => {
+        const characterStore = useCharacterStore();
+        const healthAndRestsStore = useHealthAndRestsStore();
+        characterStore.$state._currentCharacter.maxHP = 0;
+        const newHP = 10;
+
+        healthAndRestsStore.setMaxHP(newHP);
+
+        expect(characterStore.$state._currentCharacter.maxHP).toBe(newHP);
+      });
+
+      it("Sets #character state's #_currentCharacter.maxHP to 0 if value is NaN", () => {
+        const characterStore = useCharacterStore();
+        const healthAndRestsStore = useHealthAndRestsStore();
+        characterStore.$state._currentCharacter.maxHP = 10;
+
+        // @ts-expect-error Passing in a string to make sure the test passes
+        healthAndRestsStore.setMaxHP('0--0');
+
+        expect(characterStore.$state._currentCharacter.maxHP).toBe(0);
+      });
+
+      it('Prevents #currentHP from being greater than #totalMaxHP', () => {
+        const characterStore = useCharacterStore();
+        const healthAndRestsStore = useHealthAndRestsStore();
+        characterStore.$state._currentCharacter.maxHP = 10;
+        characterStore.$state._currentCharacter.temporaryHP = 0;
+        characterStore.$state._currentCharacter.currentHP = 10;
+
+        healthAndRestsStore.setMaxHP(5);
+
+        expect(characterStore._currentCharacter.currentHP).toBe(5);
+      });
+    });
+
+    describe('#setRemainingHitDice', () => {
+      it("Sets #character state's #_currentCharacter.remainingHitDice", () => {
+        const characterStore = useCharacterStore();
+        const healthAndRestsStore = useHealthAndRestsStore();
+        characterStore.$state._currentCharacter.remainingHitDice = 0;
+        const newDice = 2;
+
+        healthAndRestsStore.setRemainingHitDice(newDice);
+
+        expect(characterStore.$state._currentCharacter.remainingHitDice).toBe(newDice);
+      });
+    });
+
+    describe('#setShortRestRecovery', () => {
+      it("Sets #healthAndRests state's #_shortRestRecovery", () => {
+        const healthAndRestsStore = useHealthAndRestsStore();
+        healthAndRestsStore.$state._shortRestRecovery = 0;
+        const newRecovery = 5;
+
+        healthAndRestsStore.setShortRestRecovery(newRecovery);
+
+        expect(healthAndRestsStore.$state._shortRestRecovery).toBe(newRecovery);
+      });
+
+      it("Sets #healthAndRests state's #_shortRestRecovery to 0 if value is NaN", () => {
+        const healthAndRestsStore = useHealthAndRestsStore();
+        healthAndRestsStore.$state._shortRestRecovery = 10;
+
+        // @ts-expect-error Passing in a string to make sure the test passes
+        healthAndRestsStore.setShortRestRecovery('0--0');
+
+        expect(healthAndRestsStore.$state._shortRestRecovery).toBe(0);
+      });
+    });
+
+    describe('#setTemporaryHP', () => {
+      it("Sets #character state's #_currentCharacter.temporaryHP", () => {
+        const characterStore = useCharacterStore();
+        const healthAndRestsStore = useHealthAndRestsStore();
+        characterStore.$state._currentCharacter.temporaryHP = 0;
+        const newHP = 10;
+
+        healthAndRestsStore.setTemporaryHP(newHP);
+
+        expect(characterStore.$state._currentCharacter.temporaryHP).toBe(newHP);
+      });
+
+      it("Sets #character state's #_currentCharacter.temporaryHP to 0 if value is NaN", () => {
+        const characterStore = useCharacterStore();
+        const healthAndRestsStore = useHealthAndRestsStore();
+        characterStore.$state._currentCharacter.temporaryHP = 10;
+
+        // @ts-expect-error Passing in a string to make sure the test passes
+        healthAndRestsStore.setTemporaryHP('0--0');
+
+        expect(characterStore.$state._currentCharacter.temporaryHP).toBe(0);
+      });
+
+      it('Prevents #currentHP from being greater than #totalMaxHP', () => {
+        const characterStore = useCharacterStore();
+        const healthAndRestsStore = useHealthAndRestsStore();
+        characterStore.$state._currentCharacter.maxHP = 10;
+        characterStore.$state._currentCharacter.temporaryHP = 10;
+        characterStore.$state._currentCharacter.currentHP = 20;
+
+        healthAndRestsStore.setTemporaryHP(5);
+
+        expect(characterStore._currentCharacter.currentHP).toBe(15);
+
+        healthAndRestsStore.setTemporaryHP(-5);
+
+        expect(characterStore._currentCharacter.currentHP).toBe(5);
+      });
     });
   });
 });
