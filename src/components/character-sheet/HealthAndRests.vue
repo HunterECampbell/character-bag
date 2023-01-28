@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { computed, ref } from 'vue';
 import { useCharacterStore } from '@/stores/character/character.store';
+import { useHealthAndRestsStore } from '@/stores/character/healthAndRests/healthAndRests.store';
 import { cleanNumberInput } from '@/utils';
 
 import CharacterSheetHealIcon from '@/assets/svg-components/character-sheet-heal-icon.vue';
@@ -17,6 +18,7 @@ import MyProgressCircular from '../my-components/MyProgressCircular.vue';
 type HitDiceDie = 6 | 8 | 10 | 12;
 
 const characterStore = useCharacterStore();
+const healthAndRestsStore = useHealthAndRestsStore();
 
 const damageReceived = ref('0');
 const dice: HitDiceDie[] = [6, 8, 10, 12];
@@ -31,12 +33,14 @@ const showTakeDamageModal = ref(false);
 
 const characterCurrentHP = computed({
   get(): string {
-    return characterStore.currentCharacter.currentHP.toString();
+    return healthAndRestsStore.currentHP.toString();
   },
   set(value: string): void {
+    console.log('enter');
+    // TODO: Just use healthAndRestsStore.setCurrentHP()
     let cleanedValue = parseInt(value);
     if (cleanedValue > parseInt(totalMaxHP.value)) cleanedValue = parseInt(totalMaxHP.value);
-    characterStore.currentCharacter.currentHP = cleanedValue;
+    healthAndRestsStore.setCurrentHP(cleanNumberInput(cleanedValue));
   },
 });
 const characterLevel = computed((): number => {
@@ -140,9 +144,6 @@ const selectShortRestDice = (value: HitDiceDie): void => {
 const selectShortRestHitDice = (value: number): void => {
   shortRestHitDice.value = value;
 };
-const setCurrentHP = (value: string): void => {
-  characterCurrentHP.value = cleanNumberInput(parseInt(value)).toString();
-};
 const setShortRestRecovery = (value: string): void => {
   // TODO: Add constitution bonus to recovery value
   shortRestRecovery.value = cleanNumberInput(parseInt(value)).toString();
@@ -213,6 +214,7 @@ const toggleTakeDamageModal = (): void => {
 </script>
 
 <template>
+  {{ characterStore.currentCharacter }}
   <section id="health-and-rests-area" class="width-100-percent flex-column-center">
     <h1 id="health-title" class="my-0">{{ $t('character_sheet.health_and_rests.title') }}</h1>
 
@@ -245,7 +247,7 @@ const toggleTakeDamageModal = (): void => {
       input-type="number"
       :max="totalMaxHP"
       min="0"
-      @input-update="setCurrentHP"
+      @input-update="characterCurrentHP"
     />
 
     <div id="rest-and-health-buttons-area" class="mt-8 flex-center-row">

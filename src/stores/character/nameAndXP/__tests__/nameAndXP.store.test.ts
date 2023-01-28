@@ -1,7 +1,7 @@
 import { createTestingPinia } from '@pinia/testing';
 
-import { initialState, useCharacterStore } from '@/stores/character/character.store';
-import { useNameAndXPStore } from '../nameAndXP.store';
+import { useCharacterStore } from '@/stores/character/character.store';
+import { initialState, useNameAndXPStore } from '../nameAndXP.store';
 
 import { XPToLevel } from '@/consts';
 import type { NameAndXPStoreState } from '../nameAndXP.store';
@@ -426,7 +426,7 @@ describe('stores/character/nameAndXP.store', () => {
       it("Sets character state's #_currentCharacter.currentXP to 0 if value is NaN", () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
-        characterStore.$state._currentCharacter.currentXP = 0;
+        characterStore.$state._currentCharacter.currentXP = 10;
 
         nameAndXPStore.setCurrentXP(parseInt('0--0'));
 
