@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue';
 import { XPToLevel } from '@/consts';
 import { useCharacterStore } from '@/stores/character/character.store';
+import { useNameAndXPStore } from '@/stores/character/nameAndXP/nameAndXP.store';
 import type { Level } from '@/types';
 import { cleanNumberInput } from '@/utils';
 
@@ -12,79 +13,71 @@ import MyModal from '../my-components/MyModal.vue';
 import MyProgressCircular from '../my-components/MyProgressCircular.vue';
 
 const characterStore = useCharacterStore();
+const nameAndXPStore = useNameAndXPStore();
 
-const gainedXP = ref('0');
 const showXPModal = ref(false);
 
 const characterClass = computed({
   get(): string {
-    return characterStore.currentCharacter.characterClass;
+    return nameAndXPStore.characterClass;
   },
   set(value: string): void {
-    characterStore.currentCharacter.characterClass = value;
+    nameAndXPStore.setCharacterClass(value);
   },
 });
 const characterCurrentXP = computed({
   get(): string {
-    return characterStore.currentCharacter.currentXP.toString();
+    return nameAndXPStore.currentXP.toString();
   },
   set(value: string): void {
-    characterStore.currentCharacter.currentXP = cleanNumberInput(parseInt(value));
+    nameAndXPStore.setCurrentXP(cleanNumberInput(parseInt(value)));
     calculateLevel();
   },
 });
 const characterLevel = computed({
   get(): Level {
-    return characterStore.currentCharacter.level;
+    return nameAndXPStore.level;
   },
   set(value: Level): void {
-    characterStore.currentCharacter.level = value;
+    nameAndXPStore.setLevel(value);
   },
 });
 const characterName = computed({
   get(): string {
-    return characterStore.currentCharacter.name;
+    return nameAndXPStore.name;
   },
   set(value: string): void {
-    characterStore.currentCharacter.name = value;
+    nameAndXPStore.setName(value);
   },
 });
 const characterNextLevelXP = computed({
   get(): string {
-    return characterStore.currentCharacter.nextLevelXP.toString();
+    return nameAndXPStore.nextLevelXP.toString();
   },
   set(value: string): void {
-    characterStore.currentCharacter.nextLevelXP = parseInt(value);
+    nameAndXPStore.setNextLevelXP(parseInt(value));
   },
 });
 const characterRace = computed({
   get(): string {
-    return characterStore.currentCharacter.race;
+    return nameAndXPStore.race;
   },
   set(value: string): void {
-    characterStore.currentCharacter.race = value;
+    nameAndXPStore.setRace(value);
   },
 });
 const gainedXPComputed = computed({
   get(): string {
-    return gainedXP.value;
+    return nameAndXPStore.gainedXP.toString();
   },
   set(value: string): void {
-    gainedXP.value = cleanNumberInput(parseInt(value)).toString();
+    nameAndXPStore.setGainedXP(parseInt(value));
   },
 });
-const XPProgress = computed(
-  (): number =>
-    (parseInt(characterCurrentXP.value) - XPToLevel[`Level${characterLevel.value}`]) /
-    (parseInt(characterNextLevelXP.value) - XPToLevel[`Level${characterLevel.value}`]),
-);
-const XPRemainingToLevel = computed((): string =>
-  (parseInt(characterNextLevelXP.value) - parseInt(characterCurrentXP.value)).toString(),
-);
 
 const addXP = (): void => {
   characterStore.currentCharacter.currentXP += parseInt(gainedXPComputed.value);
-  gainedXP.value = '0';
+  gainedXPComputed.value = '0';
   calculateLevel();
   toggleAddXPModal();
 };
@@ -118,7 +111,7 @@ const calculateLevel = (): void => {
   characterStore.currentCharacter.remainingHitDice = level;
 };
 const cancelGainedXP = (): void => {
-  gainedXP.value = '0';
+  gainedXPComputed.value = '0';
   toggleAddXPModal();
 };
 const toggleAddXPModal = (): void => {
@@ -135,6 +128,7 @@ const toggleAddXPModal = (): void => {
 
 <template>
   <section id="name-and-xp-area" class="width-100-percent flex-column-center">
+    {{ characterStore.currentCharacter }}
     <my-input
       id="character-name-input"
       v-model="characterName"
@@ -163,7 +157,7 @@ const toggleAddXPModal = (): void => {
     <div id="xp-area" class="mt-8 flex-center-column">
       <my-progress-circular
         :label="$t('character_sheet.name_and_xp.level')"
-        :progress="XPProgress"
+        :progress="nameAndXPStore.XPProgress"
         :display-value="characterLevel"
       />
 
@@ -188,7 +182,7 @@ const toggleAddXPModal = (): void => {
         <my-input
           v-if="characterLevel < 20"
           id="xp-to-level-input"
-          :value="XPRemainingToLevel"
+          :value="nameAndXPStore.XPRemainingToNextLevel.toString()"
           class="pl-2"
           type="number"
           :name="$t('character_sheet.name_and_xp.xp_to_level')"

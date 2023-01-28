@@ -1,8 +1,9 @@
 import { defineStore } from 'pinia';
 import { emptyCharacterMock } from '@/mocks/allCharacters';
-import type { BasicCharacter, Character } from '@/types';
 
 import { createNewAPI, getAllCharactersAPI, getCharacterAPI } from './character.api';
+
+import type { BasicCharacter, Character } from '@/types';
 
 export interface CharacterStoreState {
   _allCharacters: BasicCharacter[];
@@ -21,10 +22,10 @@ export const useCharacterStore = defineStore('character', {
   state: (): CharacterStoreState => initialState,
 
   getters: {
-    allCharacters: (state) => {
+    allCharacters: (state): BasicCharacter[] => {
       return state._allCharacters;
     },
-    currentCharacter: (state) => {
+    currentCharacter: (state): Character => {
       return state._currentCharacter;
     },
   },
@@ -47,10 +48,10 @@ export const useCharacterStore = defineStore('character', {
       const res = await getCharacterAPI(userUUID, characterUUID);
       this.setCurrentCharacterData(res);
     },
-    setAllCharacters(payload: BasicCharacter[]) {
+    setAllCharacters(payload: BasicCharacter[]): void {
       this._allCharacters = payload;
     },
-    setCurrentCharacterData(payload: Character) {
+    setCurrentCharacterData(payload: Character): void {
       this._currentCharacter = payload;
     },
   },

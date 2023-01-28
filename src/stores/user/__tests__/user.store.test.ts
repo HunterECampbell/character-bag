@@ -41,7 +41,7 @@ describe('stores/user/user.store', () => {
 
   describe('#getters', () => {
     describe('#userData', () => {
-      it("Returns state's userData", () => {
+      it("Returns state's #_userData", () => {
         const store = useUserStore();
         expect(store.userData).toBe(store.$state._userData);
       });
@@ -50,7 +50,7 @@ describe('stores/user/user.store', () => {
 
   describe('#actions', () => {
     describe('#login', () => {
-      it('Calls the loginAPI', async () => {
+      it('Calls the #loginAPI', async () => {
         const store = useUserStore();
         const api = await import('@/stores/user/user.api');
         const spy = vi.spyOn(api, 'loginAPI');
@@ -59,7 +59,7 @@ describe('stores/user/user.store', () => {
         expect(spy).toHaveBeenCalled();
       });
 
-      it("Sets sessionStoreage's loggedIn to 'true' if there is a jwt and user UUID", async () => {
+      it("Sets sessionStorage's #loggedIn to 'true' if there is a jwt and user UUID", async () => {
         const store = useUserStore();
         window.sessionStorage.setItem('jwt', jwt);
 
@@ -69,7 +69,7 @@ describe('stores/user/user.store', () => {
         expect(window.sessionStorage.getItem('loggedIn')).toBe('true');
       });
 
-      it("Clears sessionStorage's loggedIn if there is no jwt or no user UUID", async () => {
+      it("Clears sessionStorage's #loggedIn if there is no jwt or no user UUID", async () => {
         const store = useUserStore();
         window.sessionStorage.setItem('loggedIn', 'true');
 
@@ -89,7 +89,7 @@ describe('stores/user/user.store', () => {
     });
 
     describe('#setUserData', () => {
-      it('Sets user data', () => {
+      it('Sets #_userData', () => {
         const store = useUserStore();
         const state = store.$state;
         const userData: UserData = {
