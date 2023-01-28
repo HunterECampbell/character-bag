@@ -56,6 +56,38 @@ export const useNameAndXPStore = defineStore('nameAndXP', {
   },
 
   actions: {
+    addXP(): void {
+      const characterStore = useCharacterStore();
+      characterStore._currentCharacter.currentXP += this.gainedXP;
+      this.setGainedXP(0);
+    },
+    calculateLevel(): void {
+      const characterStore = useCharacterStore();
+
+      if (this.currentXP < XPToLevel.Level2) characterStore._currentCharacter.level = 1;
+      else if (this.currentXP < XPToLevel.Level3) characterStore._currentCharacter.level = 2;
+      else if (this.currentXP < XPToLevel.Level4) characterStore._currentCharacter.level = 3;
+      else if (this.currentXP < XPToLevel.Level5) characterStore._currentCharacter.level = 4;
+      else if (this.currentXP < XPToLevel.Level6) characterStore._currentCharacter.level = 5;
+      else if (this.currentXP < XPToLevel.Level7) characterStore._currentCharacter.level = 6;
+      else if (this.currentXP < XPToLevel.Level8) characterStore._currentCharacter.level = 7;
+      else if (this.currentXP < XPToLevel.Level9) characterStore._currentCharacter.level = 8;
+      else if (this.currentXP < XPToLevel.Level10) characterStore._currentCharacter.level = 9;
+      else if (this.currentXP < XPToLevel.Level11) characterStore._currentCharacter.level = 10;
+      else if (this.currentXP < XPToLevel.Level12) characterStore._currentCharacter.level = 11;
+      else if (this.currentXP < XPToLevel.Level13) characterStore._currentCharacter.level = 12;
+      else if (this.currentXP < XPToLevel.Level14) characterStore._currentCharacter.level = 13;
+      else if (this.currentXP < XPToLevel.Level15) characterStore._currentCharacter.level = 14;
+      else if (this.currentXP < XPToLevel.Level16) characterStore._currentCharacter.level = 15;
+      else if (this.currentXP < XPToLevel.Level17) characterStore._currentCharacter.level = 16;
+      else if (this.currentXP < XPToLevel.Level18) characterStore._currentCharacter.level = 17;
+      else if (this.currentXP < XPToLevel.Level19) characterStore._currentCharacter.level = 18;
+      else if (this.currentXP < XPToLevel.Level20) characterStore._currentCharacter.level = 19;
+      else if (this.currentXP >= XPToLevel.Level20) characterStore._currentCharacter.level = 20;
+
+      const levelStr = `Level${this.level + 1}` as keyof typeof XPToLevel;
+      characterStore._currentCharacter.nextLevelXP = XPToLevel[levelStr];
+    },
     setCharacterClass(value: string): void {
       const characterStore = useCharacterStore();
       characterStore.currentCharacter.characterClass = value;

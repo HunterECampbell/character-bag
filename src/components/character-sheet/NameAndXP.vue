@@ -1,6 +1,5 @@
 <script lang="ts" setup>
 import { computed, ref } from 'vue';
-import { XPToLevel } from '@/consts';
 import { useCharacterStore } from '@/stores/character/character.store';
 import { useNameAndXPStore } from '@/stores/character/nameAndXP/nameAndXP.store';
 import type { Level } from '@/types';
@@ -50,14 +49,6 @@ const characterName = computed({
     nameAndXPStore.setName(value);
   },
 });
-const characterNextLevelXP = computed({
-  get(): string {
-    return nameAndXPStore.nextLevelXP.toString();
-  },
-  set(value: string): void {
-    nameAndXPStore.setNextLevelXP(parseInt(value));
-  },
-});
 const characterRace = computed({
   get(): string {
     return nameAndXPStore.race;
@@ -76,39 +67,14 @@ const gainedXPComputed = computed({
 });
 
 const addXP = (): void => {
-  characterStore.currentCharacter.currentXP += parseInt(gainedXPComputed.value);
-  gainedXPComputed.value = '0';
+  nameAndXPStore.addXP();
   calculateLevel();
   toggleAddXPModal();
 };
 const calculateLevel = (): void => {
-  const currentXP = parseInt(characterCurrentXP.value);
-  let level: Level = 1;
-
-  if (currentXP < XPToLevel.Level2) level = 1;
-  else if (currentXP < XPToLevel.Level3) level = 2;
-  else if (currentXP < XPToLevel.Level4) level = 3;
-  else if (currentXP < XPToLevel.Level5) level = 4;
-  else if (currentXP < XPToLevel.Level6) level = 5;
-  else if (currentXP < XPToLevel.Level7) level = 6;
-  else if (currentXP < XPToLevel.Level8) level = 7;
-  else if (currentXP < XPToLevel.Level9) level = 8;
-  else if (currentXP < XPToLevel.Level10) level = 9;
-  else if (currentXP < XPToLevel.Level11) level = 10;
-  else if (currentXP < XPToLevel.Level12) level = 11;
-  else if (currentXP < XPToLevel.Level13) level = 12;
-  else if (currentXP < XPToLevel.Level14) level = 13;
-  else if (currentXP < XPToLevel.Level15) level = 14;
-  else if (currentXP < XPToLevel.Level16) level = 15;
-  else if (currentXP < XPToLevel.Level17) level = 16;
-  else if (currentXP < XPToLevel.Level18) level = 17;
-  else if (currentXP < XPToLevel.Level19) level = 18;
-  else if (currentXP < XPToLevel.Level20) level = 19;
-  else if (currentXP >= XPToLevel.Level20) level = 20;
-
-  characterNextLevelXP.value = XPToLevel[`Level${level + 1}` as keyof typeof XPToLevel].toString();
-  characterLevel.value = level;
-  characterStore.currentCharacter.remainingHitDice = level;
+  nameAndXPStore.calculateLevel();
+  // TODO: Replace with store calculateLevel() once hit dice increment is implemented
+  characterStore.currentCharacter.remainingHitDice++;
 };
 const cancelGainedXP = (): void => {
   gainedXPComputed.value = '0';
@@ -128,7 +94,6 @@ const toggleAddXPModal = (): void => {
 
 <template>
   <section id="name-and-xp-area" class="width-100-percent flex-column-center">
-    {{ characterStore.currentCharacter }}
     <my-input
       id="character-name-input"
       v-model="characterName"
