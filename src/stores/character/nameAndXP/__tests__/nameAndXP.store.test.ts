@@ -435,6 +435,16 @@ describe('stores/character/nameAndXP.store', () => {
 
         expect(characterStore.$state._currentCharacter.currentXP).toBe(0);
       });
+
+      it('Prevents #_currentCharacter.currentXP from being less than 0', () => {
+        const characterStore = useCharacterStore();
+        const nameAndXPStore = useNameAndXPStore();
+        characterStore.$state._currentCharacter.currentXP = 10;
+
+        nameAndXPStore.setCurrentXP(-10);
+
+        expect(characterStore.$state._currentCharacter.currentXP).toBe(0);
+      });
     });
 
     describe('#setGainedXP', () => {
