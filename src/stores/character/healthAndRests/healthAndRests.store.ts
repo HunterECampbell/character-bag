@@ -93,7 +93,9 @@ export const useHealthAndRestsStore = defineStore('healthAndRests', {
     },
     setTemporaryHP(value: number): void {
       const characterStore = useCharacterStore();
-      characterStore._currentCharacter.temporaryHP = isNaN(value) ? 0 : value;
+      characterStore._currentCharacter.temporaryHP = isNaN(value)
+        ? 0
+        : constrainedNumberInput({ value, min: -this.maxHP });
       if (this.currentHP > this.totalMaxHP) this.setCurrentHP(this.totalMaxHP);
     },
   },

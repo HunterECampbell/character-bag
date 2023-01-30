@@ -99,7 +99,7 @@ export const useNameAndXPStore = defineStore('nameAndXP', {
         : constrainedNumberInput({ value });
     },
     setGainedXP(value: number): void {
-      this._gainedXP = value;
+      this._gainedXP = isNaN(value) ? 0 : constrainedNumberInput({ value });
     },
     setLevel(value: Level): void {
       const characterStore = useCharacterStore();

@@ -436,7 +436,7 @@ describe('stores/character/nameAndXP.store', () => {
         expect(characterStore.$state._currentCharacter.currentXP).toBe(0);
       });
 
-      it('Prevents #_currentCharacter.currentXP from being less than 0', () => {
+      it("Prevents #character state's #_currentCharacter.currentXP from being less than 0", () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
         characterStore.$state._currentCharacter.currentXP = 10;
@@ -456,6 +456,25 @@ describe('stores/character/nameAndXP.store', () => {
         nameAndXPStore.setGainedXP(gainedXP);
 
         expect(nameAndXPStore.$state._gainedXP).toBe(gainedXP);
+      });
+
+      it("Sets #nameAndXP state's #_gainedXP to 0 if value is NaN", () => {
+        const nameAndXPStore = useNameAndXPStore();
+        nameAndXPStore.$state._gainedXP = 10;
+
+        // @ts-expect-error Passing in a string to make sure the test passes
+        nameAndXPStore.setGainedXP('0--0');
+
+        expect(nameAndXPStore.$state._gainedXP).toBe(0);
+      });
+
+      it("Prevents #nameAndXP state's #_gainedXP from being less than 0", () => {
+        const nameAndXPStore = useNameAndXPStore();
+        nameAndXPStore.$state._gainedXP = 10;
+
+        nameAndXPStore.setGainedXP(-10);
+
+        expect(nameAndXPStore.$state._gainedXP).toBe(0);
       });
     });
 

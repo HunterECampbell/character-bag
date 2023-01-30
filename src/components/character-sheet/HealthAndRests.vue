@@ -33,6 +33,7 @@ const showHealModal = ref(false);
 const showLongRestModal = ref(false);
 const showShortRestModal = ref(false);
 const showTakeDamageModal = ref(false);
+const temporaryHPUpdate = ref(0);
 
 const characterCurrentHP = computed({
   get(): string {
@@ -223,11 +224,13 @@ const toggleTakeDamageModal = (): void => {
       />
       <my-input
         id="character-temporary-hp-input"
+        :key="temporaryHPUpdate"
         v-model="characterTemporaryHP"
         class="pl-2"
         type="number"
         :min="(-parseInt(characterMaxHP)).toString()"
         :name="$t('character_sheet.health_and_rests.temporary_hp')"
+        @blur="temporaryHPUpdate++"
       />
     </div>
 
