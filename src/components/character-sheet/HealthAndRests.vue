@@ -274,7 +274,9 @@ const toggleTakeDamageModal = (): void => {
         id="heal-button"
         class="modal-button"
         :label="$t('character_sheet.health_and_rests.buttons.heal')"
-        :disabled="parseInt(totalMaxHP) === 0"
+        :disabled="
+          parseInt(totalMaxHP) === 0 || parseInt(characterCurrentHP) === parseInt(totalMaxHP)
+        "
         @click="toggleHealModal"
       >
         <CharacterSheetHealIcon />
