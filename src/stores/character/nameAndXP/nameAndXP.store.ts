@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia';
 import { useCharacterStore } from '../character.store';
+import { constrainedNumberInput } from '@/utils';
 
 import { XPToLevel } from '@/consts';
 import type { Level } from '@/types';
@@ -93,7 +94,9 @@ export const useNameAndXPStore = defineStore('nameAndXP', {
     },
     setCurrentXP(value: number): void {
       const characterStore = useCharacterStore();
-      characterStore._currentCharacter.currentXP = isNaN(value) ? 0 : value;
+      characterStore._currentCharacter.currentXP = isNaN(value)
+        ? 0
+        : constrainedNumberInput({ value });
     },
     setGainedXP(value: number): void {
       this._gainedXP = value;

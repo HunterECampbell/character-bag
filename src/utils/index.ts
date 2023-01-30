@@ -1,5 +1,5 @@
 export { default as setupAxios } from './axios';
-export { cleanNumberInput } from './cleanNumberInput';
+export { constrainedNumberInput } from './constrainedNumberInput';
 export { default as logout } from './logout';
 export { sessionStorageMock } from './mockSessionStorage';
 export * from './windowResize';

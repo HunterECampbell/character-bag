@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia';
 import { useCharacterStore } from '../character.store';
+import { constrainedNumberInput } from '@/utils';
 
 export interface HealthAndRestsStoreState {
   _damageReceived: number;
@@ -62,19 +63,23 @@ export const useHealthAndRestsStore = defineStore('healthAndRests', {
   actions: {
     setCurrentHP(value: number): void {
       const characterStore = useCharacterStore();
-      let cleanedValue = isNaN(value) ? 0 : value;
-      if (cleanedValue > this.totalMaxHP) cleanedValue = this.totalMaxHP;
-      characterStore._currentCharacter.currentHP = cleanedValue;
+      characterStore._currentCharacter.currentHP = isNaN(value)
+        ? 0
+        : constrainedNumberInput({ value, max: this.totalMaxHP });
     },
     setDamageReceived(value: number): void {
-      this._damageReceived = isNaN(value) ? 0 : value;
+      this._damageReceived = isNaN(value)
+        ? 0
+        : constrainedNumberInput({ value, max: this.currentHP });
     },
     setHealthGained(value: number): void {
-      this._healthGained = isNaN(value) ? 0 : value;
+      this._healthGained = isNaN(value)
+        ? 0
+        : constrainedNumberInput({ value, max: this.maximumHealing });
     },
     setMaxHP(value: number): void {
       const characterStore = useCharacterStore();
-      characterStore._currentCharacter.maxHP = isNaN(value) ? 0 : value;
+      characterStore._currentCharacter.maxHP = isNaN(value) ? 0 : constrainedNumberInput({ value });
       if (this.currentHP > this.totalMaxHP) this.setCurrentHP(this.totalMaxHP);
     },
     setRemainingHitDice(value: number): void {
@@ -82,7 +87,9 @@ export const useHealthAndRestsStore = defineStore('healthAndRests', {
       characterStore._currentCharacter.remainingHitDice = value;
     },
     setShortRestRecovery(value: number): void {
-      this._shortRestRecovery = isNaN(value) ? 0 : value;
+      this._shortRestRecovery = isNaN(value)
+        ? 0
+        : constrainedNumberInput({ value, max: this.maximumHealing });
     },
     setTemporaryHP(value: number): void {
       const characterStore = useCharacterStore();

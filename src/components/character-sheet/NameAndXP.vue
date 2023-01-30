@@ -3,7 +3,6 @@ import { computed, ref } from 'vue';
 import { useCharacterStore } from '@/stores/character/character.store';
 import { useNameAndXPStore } from '@/stores/character/nameAndXP/nameAndXP.store';
 import type { Level } from '@/types';
-import { cleanNumberInput } from '@/utils';
 
 import CharacterSheetExperienceIcon from '@/assets/svg-components/character-sheet-experience-icon.vue';
 import MyButtonIconWithLabel from '../my-components/MyButtonIconWithLabel.vue';
@@ -15,6 +14,7 @@ const characterStore = useCharacterStore();
 const nameAndXPStore = useNameAndXPStore();
 
 const showXPModal = ref(false);
+const XPUpdated = ref(0);
 
 const characterClass = computed({
   get(): string {
@@ -29,7 +29,7 @@ const characterCurrentXP = computed({
     return nameAndXPStore.currentXP.toString();
   },
   set(value: string): void {
-    nameAndXPStore.setCurrentXP(cleanNumberInput(parseInt(value)));
+    nameAndXPStore.setCurrentXP(parseInt(value));
     calculateLevel();
   },
 });
@@ -138,11 +138,13 @@ const toggleAddXPModal = (): void => {
       <div id="current-and-remaining-xp-area" class="width-100-percent flex">
         <my-input
           id="current-xp-input"
+          :key="XPUpdated"
           v-model="characterCurrentXP"
           :class="{ 'pr-2': characterLevel < 20 }"
           type="number"
           min="0"
           :name="$t('character_sheet.name_and_xp.current_xp')"
+          @blur="XPUpdated++"
         />
         <my-input
           v-if="characterLevel < 20"
