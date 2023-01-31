@@ -51,4 +51,8 @@ export const emptyCharacterMock: Character = {
   temporaryHP: 0,
   currentHP: 0,
   remainingHitDice: 1,
+  deathSaves: {
+    succeeded: [false, false, false],
+    failed: [false, false, false],
+  },
 };
