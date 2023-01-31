@@ -1,4 +1,5 @@
 import { createTestingPinia } from '@pinia/testing';
+import { HitDiceDieOptions } from '@/types';
 
 import { useCharacterStore } from '@/stores/character/character.store';
 import { initialState, useHealthAndRestsStore } from '../healthAndRests.store';
@@ -17,6 +18,8 @@ describe('stores/character/nameAndXP.store', () => {
       const expectedInitialState: HealthAndRestsStoreState = {
         _damageReceived: 0,
         _healthGained: 0,
+        _shortRestDice: 6,
+        _shortRestHitDice: 1,
         _shortRestRecovery: 0,
       };
       expect(state).toEqual(expectedInitialState);
@@ -113,6 +116,26 @@ describe('stores/character/nameAndXP.store', () => {
       });
     });
 
+    describe('#shortRestDice', () => {
+      it("Returns #healthAndRests state's #_shortRestDice", () => {
+        const healthAndRestsStore = useHealthAndRestsStore();
+        healthAndRestsStore.$state._shortRestDice = HitDiceDieOptions.D8;
+
+        expect(healthAndRestsStore.shortRestDice).toBe(healthAndRestsStore.$state._shortRestDice);
+      });
+    });
+
+    describe('#shortRestHitDice', () => {
+      it("Returns #healthAndRests state's #_shortRestHitDice", () => {
+        const healthAndRestsStore = useHealthAndRestsStore();
+        healthAndRestsStore.$state._shortRestHitDice = 5;
+
+        expect(healthAndRestsStore.shortRestHitDice).toBe(
+          healthAndRestsStore.$state._shortRestHitDice,
+        );
+      });
+    });
+
     describe('#shortRestRecovery', () => {
       it("Returns #healthAndRests state's #_shortRestRecovery", () => {
         const healthAndRestsStore = useHealthAndRestsStore();
@@ -170,11 +193,49 @@ describe('stores/character/nameAndXP.store', () => {
     });
   });
 
-  describe('#actions', async () => {
+  describe('#actions', () => {
+    describe('#autoRollShortRest', () => {
+      it("Rolls a random value within correct range and sets #healthAndRestsStore state's _shortRestRecovery to that value", () => {
+        const characterStore = useCharacterStore();
+        const healthAndRestsStore = useHealthAndRestsStore();
+        characterStore.$state._currentCharacter.maxHP = 10;
+        characterStore.$state._currentCharacter.temporaryHP = 0;
+        healthAndRestsStore.$state._shortRestHitDice = 1;
+        healthAndRestsStore.$state._shortRestDice = HitDiceDieOptions.D6;
+
+        for (let i = 0; i < 100; i++) {
+          healthAndRestsStore.autoRollShortRest();
+          expect(healthAndRestsStore.$state._shortRestRecovery).toBeGreaterThanOrEqual(
+            healthAndRestsStore.$state._shortRestHitDice,
+          );
+          expect(healthAndRestsStore.$state._shortRestRecovery).toBeLessThanOrEqual(
+            healthAndRestsStore.$state._shortRestDice,
+          );
+        }
+      });
+
+      it('Sets rolled value to #totalMaxHP if it is greater than #totalMaxHP', () => {
+        const characterStore = useCharacterStore();
+        const healthAndRestsStore = useHealthAndRestsStore();
+        characterStore.$state._currentCharacter.maxHP = 1;
+        characterStore.$state._currentCharacter.temporaryHP = 0;
+        characterStore.$state._currentCharacter.currentHP = 0;
+        healthAndRestsStore.$state._shortRestHitDice = 1;
+        healthAndRestsStore.$state._shortRestDice = HitDiceDieOptions.D6;
+
+        for (let i = 0; i < 100; i++) {
+          healthAndRestsStore.autoRollShortRest();
+          expect(healthAndRestsStore.$state._shortRestRecovery).toBe(
+            healthAndRestsStore.totalMaxHP,
+          );
+        }
+      });
+    });
     describe('#setCurrentHP', () => {
       it("Sets #character state's #_currentCharacter.currentHP", () => {
         const characterStore = useCharacterStore();
         const healthAndRestsStore = useHealthAndRestsStore();
+        characterStore.$state._currentCharacter.maxHP = 10;
         characterStore.$state._currentCharacter.currentHP = 0;
         const newHP = 10;
 
@@ -369,6 +430,29 @@ describe('stores/character/nameAndXP.store', () => {
         healthAndRestsStore.setRemainingHitDice(newDice);
 
         expect(characterStore.$state._currentCharacter.remainingHitDice).toBe(newDice);
+      });
+    });
+
+    describe('#setShortRestDice', () => {
+      it("Sets #healthAndRests state's #_shortRestDice", () => {
+        const healthAndRestsStore = useHealthAndRestsStore();
+        healthAndRestsStore.$state._shortRestDice = HitDiceDieOptions.D6;
+
+        healthAndRestsStore.setShortRestDice(HitDiceDieOptions.D8);
+
+        expect(healthAndRestsStore.$state._shortRestDice).toBe(HitDiceDieOptions.D8);
+      });
+    });
+
+    describe('#setShortRestHitDice', () => {
+      it("Sets #healthAndRests state's #_shortRestHitDice", () => {
+        const healthAndRestsStore = useHealthAndRestsStore();
+        healthAndRestsStore.$state._shortRestHitDice = 1;
+        const newDice = 2;
+
+        healthAndRestsStore.setShortRestHitDice(newDice);
+
+        expect(healthAndRestsStore.$state._shortRestHitDice).toBe(newDice);
       });
     });
 

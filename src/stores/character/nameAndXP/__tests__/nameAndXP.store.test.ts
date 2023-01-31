@@ -131,7 +131,7 @@ describe('stores/character/nameAndXP.store', () => {
     });
   });
 
-  describe('#actions', async () => {
+  describe('#actions', () => {
     describe('#addXP', () => {
       it("Adds XP to #character state's #_currentXP", () => {
         const characterStore = useCharacterStore();

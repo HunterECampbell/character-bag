@@ -1,15 +1,21 @@
 import { defineStore } from 'pinia';
 import { useCharacterStore } from '../character.store';
+import type { HitDiceDie, Level } from '@/types';
+import { HitDiceDieOptions } from '@/types';
 import { constrainedNumberInput } from '@/utils';
 
 export interface HealthAndRestsStoreState {
   _damageReceived: number;
   _healthGained: number;
+  _shortRestDice: HitDiceDie;
+  _shortRestHitDice: Level;
   _shortRestRecovery: number;
 }
 export const initialState: HealthAndRestsStoreState = {
   _damageReceived: 0,
   _healthGained: 0,
+  _shortRestDice: HitDiceDieOptions.D6,
+  _shortRestHitDice: 1,
   _shortRestRecovery: 0,
 };
 
@@ -45,6 +51,12 @@ export const useHealthAndRestsStore = defineStore('healthAndRests', {
       const characterStore = useCharacterStore();
       return characterStore._currentCharacter.remainingHitDice;
     },
+    shortRestDice: (state: HealthAndRestsStoreState): HitDiceDie => {
+      return state._shortRestDice;
+    },
+    shortRestHitDice: (state: HealthAndRestsStoreState): Level => {
+      return state._shortRestHitDice;
+    },
     shortRestRecovery: (state: HealthAndRestsStoreState): number => {
       return state._shortRestRecovery;
     },
@@ -61,6 +73,14 @@ export const useHealthAndRestsStore = defineStore('healthAndRests', {
   },
 
   actions: {
+    autoRollShortRest(): void {
+      let value =
+        Math.floor(Math.random() * (this.maximumHealing - this.shortRestHitDice + 1)) +
+        this.shortRestHitDice;
+      if (value > this.totalMaxHP) value = this.totalMaxHP;
+
+      this.setShortRestRecovery(value);
+    },
     setCurrentHP(value: number): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.currentHP = isNaN(value)
@@ -85,6 +105,12 @@ export const useHealthAndRestsStore = defineStore('healthAndRests', {
     setRemainingHitDice(value: number): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.remainingHitDice = value;
+    },
+    setShortRestDice(value: HitDiceDie): void {
+      this._shortRestDice = value;
+    },
+    setShortRestHitDice(value: Level): void {
+      this._shortRestHitDice = value;
     },
     setShortRestRecovery(value: number): void {
       this._shortRestRecovery = isNaN(value)

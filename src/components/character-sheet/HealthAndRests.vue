@@ -3,6 +3,7 @@ import { computed, ref } from 'vue';
 import { useCharacterStore } from '@/stores/character/character.store';
 import { useHealthAndRestsStore } from '@/stores/character/healthAndRests/healthAndRests.store';
 import { useNameAndXPStore } from '@/stores/character/nameAndXP/nameAndXP.store';
+import type { HitDiceDie, Level } from '@/types';
 
 import CharacterSheetHealIcon from '@/assets/svg-components/character-sheet-heal-icon.vue';
 import CharacterSheetLongRestIcon from '@/assets/svg-components/character-sheet-long-rest-icon.vue';
@@ -15,8 +16,6 @@ import MyInput from '../my-components/MyInput.vue';
 import MyModal from '../my-components/MyModal.vue';
 import MyProgressCircular from '../my-components/MyProgressCircular.vue';
 
-type HitDiceDie = 6 | 8 | 10 | 12;
-
 const characterStore = useCharacterStore();
 const healthAndRestsStore = useHealthAndRestsStore();
 const nameAndXPStore = useNameAndXPStore();
@@ -26,8 +25,6 @@ const damageReceivedUpdated = ref(0);
 const dice: HitDiceDie[] = [6, 8, 10, 12];
 const healthGainedUpdated = ref(0);
 const maxHPUpdate = ref(0);
-const shortRestDice = ref<HitDiceDie>(6);
-const shortRestHitDice = ref(1);
 const shortRestRecoveryUpdated = ref(0);
 const showHealModal = ref(false);
 const showLongRestModal = ref(false);
@@ -88,6 +85,22 @@ const healthGainedComputed = computed({
 });
 const HPPercent = computed((): number => healthAndRestsStore.HPPercent);
 const maximumHealing = computed((): string => healthAndRestsStore.maximumHealing.toString());
+const shortRestDice = computed({
+  get(): HitDiceDie {
+    return healthAndRestsStore.shortRestDice;
+  },
+  set(value: HitDiceDie): void {
+    healthAndRestsStore.setShortRestDice(value);
+  },
+});
+const shortRestHitDice = computed({
+  get(): Level {
+    return healthAndRestsStore.shortRestHitDice;
+  },
+  set(value: Level): void {
+    healthAndRestsStore.setShortRestHitDice(value);
+  },
+});
 const shortRestRecoveryComputed = computed({
   get(): string {
     return healthAndRestsStore.shortRestRecovery.toString();
@@ -101,14 +114,6 @@ const shortRestRecoveryProgress = computed(
 );
 const totalMaxHP = computed((): string => healthAndRestsStore.totalMaxHP.toString());
 
-const autoRollShortRest = (): void => {
-  let value =
-    Math.floor(Math.random() * (parseInt(maximumHealing.value) - shortRestHitDice.value + 1)) +
-    shortRestHitDice.value;
-  if (value > parseInt(totalMaxHP.value)) value = parseInt(totalMaxHP.value);
-
-  healthAndRestsStore.setShortRestRecovery(value);
-};
 const cancelHeal = (): void => {
   healthAndRestsStore.setHealthGained(0);
   toggleHealModal();
@@ -131,7 +136,7 @@ const heal = (): void => {
 const selectShortRestDice = (value: HitDiceDie): void => {
   shortRestDice.value = value;
 };
-const selectShortRestHitDice = (value: number): void => {
+const selectShortRestHitDice = (value: Level): void => {
   shortRestHitDice.value = value;
 };
 const setCurrentHP = (value: string): void => {
@@ -365,7 +370,7 @@ const toggleTakeDamageModal = (): void => {
               class="circle-button mx-2"
               :class="{ 'circle-button-selected': shortRestHitDice === index }"
               :disabled="index >= characterRemainingHitDice + 1"
-              @click="selectShortRestHitDice(index)"
+              @click="selectShortRestHitDice(index as Level)"
             >
               <p class="my-0">{{ index }}</p>
             </my-button-icon>
@@ -404,7 +409,7 @@ const toggleTakeDamageModal = (): void => {
             }}
             "{{ $t('character_sheet.health_and_rests.short_rest_modal.recovery') }}".
           </h2>
-          <my-button @click="autoRollShortRest">
+          <my-button @click="healthAndRestsStore.autoRollShortRest">
             {{ $t('character_sheet.health_and_rests.short_rest_modal.buttons.generate') }}
           </my-button>
           <my-progress-circular
