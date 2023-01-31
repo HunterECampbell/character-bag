@@ -104,7 +104,7 @@ export const useHealthAndRestsStore = defineStore('healthAndRests', {
     },
     setRemainingHitDice(value: number): void {
       const characterStore = useCharacterStore();
-      characterStore._currentCharacter.remainingHitDice = value;
+      characterStore._currentCharacter.remainingHitDice = constrainedNumberInput({ value });
     },
     setShortRestDice(value: HitDiceDie): void {
       this._shortRestDice = value;
@@ -123,6 +123,30 @@ export const useHealthAndRestsStore = defineStore('healthAndRests', {
         ? 0
         : constrainedNumberInput({ value, min: -this.maxHP });
       if (this.currentHP > this.totalMaxHP) this.setCurrentHP(this.totalMaxHP);
+    },
+    takeLongRest(): void {
+      const characterStore = useCharacterStore();
+
+      this.setCurrentHP(this.totalMaxHP);
+
+      let hitDiceValue = this.remainingHitDice;
+      hitDiceValue += Math.ceil(characterStore._currentCharacter.level / 2);
+      if (hitDiceValue > characterStore._currentCharacter.level)
+        hitDiceValue = characterStore._currentCharacter.level;
+      this.setRemainingHitDice(hitDiceValue);
+
+      // TODO: Refill Spell Slots
+    },
+    takeShortRest(): void {
+      if (this.remainingHitDice > 0) {
+        this.setCurrentHP(this.currentHP + this.shortRestRecovery);
+
+        this.setRemainingHitDice(this.remainingHitDice - this.shortRestHitDice);
+      }
+
+      this.setShortRestHitDice(1);
+      this.setShortRestDice(HitDiceDieOptions.D6);
+      this.setShortRestRecovery(0);
     },
   },
 });

@@ -3,6 +3,7 @@ import { computed, ref } from 'vue';
 import { useCharacterStore } from '@/stores/character/character.store';
 import { useHealthAndRestsStore } from '@/stores/character/healthAndRests/healthAndRests.store';
 import { useNameAndXPStore } from '@/stores/character/nameAndXP/nameAndXP.store';
+import { HitDiceDieOptions } from '@/types';
 import type { HitDiceDie, Level } from '@/types';
 
 import CharacterSheetHealIcon from '@/assets/svg-components/character-sheet-heal-icon.vue';
@@ -120,7 +121,7 @@ const cancelHeal = (): void => {
 };
 const cancelShortRest = (): void => {
   shortRestHitDice.value = 1;
-  shortRestDice.value = 6;
+  shortRestDice.value = HitDiceDieOptions.D6;
   healthAndRestsStore.setShortRestRecovery(0);
   toggleShortRestModal();
 };
@@ -152,28 +153,11 @@ const takeDamage = (): void => {
   toggleTakeDamageModal();
 };
 const takeLongRest = (): void => {
-  characterStore.currentCharacter.currentHP = parseInt(totalMaxHP.value);
-  // TODO: Refill Spell Slots
-  characterRemainingHitDice.value += Math.ceil(characterLevel.value / 2);
-  if (characterRemainingHitDice.value > characterLevel.value)
-    characterRemainingHitDice.value = characterLevel.value;
+  healthAndRestsStore.takeLongRest();
   toggleLongRestModal();
 };
 const takeShortRest = (): void => {
-  if (characterRemainingHitDice.value > 0) {
-    characterCurrentHP.value = (
-      parseInt(characterCurrentHP.value) + parseInt(shortRestRecoveryComputed.value)
-    ).toString();
-    if (parseInt(characterCurrentHP.value) > parseInt(totalMaxHP.value))
-      characterCurrentHP.value = totalMaxHP.value;
-
-    characterRemainingHitDice.value -= shortRestHitDice.value;
-    if (characterRemainingHitDice.value < 0) characterRemainingHitDice.value = 0;
-  }
-
-  shortRestHitDice.value = 1;
-  shortRestDice.value = 6;
-  healthAndRestsStore.setShortRestRecovery(0);
+  healthAndRestsStore.takeShortRest();
   toggleShortRestModal();
 };
 const toggleHealModal = (): void => {

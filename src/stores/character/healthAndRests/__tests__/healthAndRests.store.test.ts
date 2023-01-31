@@ -561,5 +561,150 @@ describe('stores/character/nameAndXP.store', () => {
         expect(characterStore._currentCharacter.currentHP).toBe(healthAndRestsStore.totalMaxHP);
       });
     });
+
+    describe('#takeLongRest', () => {
+      it("Sets #character state's #_currentCharacter.currentHP to #totalMaxHP", () => {
+        const characterStore = useCharacterStore();
+        const healthAndRestsStore = useHealthAndRestsStore();
+        characterStore.$state._currentCharacter.maxHP = 10;
+        characterStore.$state._currentCharacter.temporaryHP = 0;
+        characterStore.$state._currentCharacter.currentHP = 2;
+
+        healthAndRestsStore.takeLongRest();
+
+        expect(characterStore.$state._currentCharacter.currentHP).toBe(10);
+        expect(characterStore.$state._currentCharacter.currentHP).toBe(
+          healthAndRestsStore.totalMaxHP,
+        );
+      });
+
+      it("Sets #character state's #_currentCharacter.remainingHitDice to 1/2 of total hit dice (#_currentCharacter.level)", () => {
+        const characterStore = useCharacterStore();
+        const healthAndRestsStore = useHealthAndRestsStore();
+        characterStore.$state._currentCharacter.level = 10;
+        characterStore.$state._currentCharacter.remainingHitDice = 0;
+
+        healthAndRestsStore.takeLongRest();
+
+        expect(characterStore.$state._currentCharacter.remainingHitDice).toBe(5);
+        expect(characterStore.$state._currentCharacter.remainingHitDice).toBe(
+          characterStore.$state._currentCharacter.level / 2,
+        );
+
+        healthAndRestsStore.takeLongRest();
+
+        expect(characterStore.$state._currentCharacter.remainingHitDice).toBe(10);
+        expect(characterStore.$state._currentCharacter.remainingHitDice).toBe(
+          characterStore.$state._currentCharacter.level,
+        );
+      });
+
+      it("If setting #character state's #_currentCharacter.remainingHitDice to 1/2 of total hit dice is greater than total, then set it to total", () => {
+        const characterStore = useCharacterStore();
+        const healthAndRestsStore = useHealthAndRestsStore();
+        characterStore.$state._currentCharacter.level = 5;
+        characterStore.$state._currentCharacter.remainingHitDice = 0;
+
+        healthAndRestsStore.takeLongRest();
+        healthAndRestsStore.takeLongRest();
+        healthAndRestsStore.takeLongRest();
+
+        expect(characterStore.$state._currentCharacter.remainingHitDice).toBe(5);
+      });
+
+      // TODO: Long Rest - Refill spell slots test
+      // it('Refills all spell slots', () => {})
+    });
+
+    describe('#takeShortRest', () => {
+      it("Increases #character store's #_currentCharacter.currentHP based on #healthAndRests store's #_shortRestRecovery", () => {
+        const characterStore = useCharacterStore();
+        const healthAndRestsStore = useHealthAndRestsStore();
+        characterStore.$state._currentCharacter.maxHP = 10;
+        characterStore.$state._currentCharacter.temporaryHP = 0;
+        characterStore.$state._currentCharacter.currentHP = 0;
+        healthAndRestsStore.$state._shortRestRecovery = 5;
+
+        healthAndRestsStore.takeShortRest();
+
+        expect(characterStore.$state._currentCharacter.currentHP).toBe(5);
+
+        healthAndRestsStore.$state._shortRestRecovery = 2;
+        healthAndRestsStore.takeShortRest();
+
+        expect(characterStore.$state._currentCharacter.currentHP).toBe(7);
+      });
+
+      it("If #healthAndRests store's #_shortRestRecovery is greater than #totalMaxHP, set #character store's #_currentCharacter.currentHP to #totalMaxHP", () => {
+        const characterStore = useCharacterStore();
+        const healthAndRestsStore = useHealthAndRestsStore();
+        characterStore.$state._currentCharacter.maxHP = 7;
+        characterStore.$state._currentCharacter.temporaryHP = 0;
+        characterStore.$state._currentCharacter.currentHP = 0;
+        characterStore.$state._currentCharacter.remainingHitDice = 10;
+        healthAndRestsStore.$state._shortRestRecovery = 5;
+
+        healthAndRestsStore.takeShortRest();
+        healthAndRestsStore.$state._shortRestRecovery = 5;
+        healthAndRestsStore.takeShortRest();
+
+        expect(characterStore.$state._currentCharacter.currentHP).toBe(7);
+      });
+
+      it("Reduces #character store's #_currentCharacter.remainingHitDice by #healthAndRests store's #_shortRestHitDice", () => {
+        const characterStore = useCharacterStore();
+        const healthAndRestsStore = useHealthAndRestsStore();
+        characterStore.$state._currentCharacter.remainingHitDice = 5;
+        healthAndRestsStore.$state._shortRestHitDice = 2;
+
+        healthAndRestsStore.takeShortRest();
+
+        expect(characterStore.$state._currentCharacter.remainingHitDice).toBe(3);
+      });
+
+      it("If #character store's #_currentCharachter.remainingHitDice is less than 0, set it to 0", () => {
+        const characterStore = useCharacterStore();
+        const healthAndRestsStore = useHealthAndRestsStore();
+        characterStore.$state._currentCharacter.remainingHitDice = 5;
+        healthAndRestsStore.$state._shortRestHitDice = 2;
+
+        healthAndRestsStore.takeShortRest();
+        healthAndRestsStore.$state._shortRestHitDice = 2;
+        healthAndRestsStore.takeShortRest();
+        healthAndRestsStore.$state._shortRestHitDice = 2;
+        healthAndRestsStore.takeShortRest();
+
+        expect(characterStore.$state._currentCharacter.remainingHitDice).toBe(0);
+      });
+
+      it('Only updates values if there are available hit dice', () => {
+        const characterStore = useCharacterStore();
+        const healthAndRestsStore = useHealthAndRestsStore();
+        characterStore.$state._currentCharacter.maxHP = 10;
+        characterStore.$state._currentCharacter.temporaryHP = 0;
+        characterStore.$state._currentCharacter.currentHP = 2;
+        characterStore.$state._currentCharacter.remainingHitDice = 0;
+        healthAndRestsStore.$state._shortRestHitDice = 2;
+        healthAndRestsStore.$state._shortRestRecovery = 5;
+
+        healthAndRestsStore.takeShortRest();
+
+        expect(characterStore.$state._currentCharacter.currentHP).toBe(2);
+        expect(characterStore.$state._currentCharacter.remainingHitDice).toBe(0);
+      });
+
+      it("Sets #healthAndRests store's #_shortRestHitDice, #_shortRestDice, and #_shortRestRecovery to their defaults", () => {
+        const healthAndRestsStore = useHealthAndRestsStore();
+        healthAndRestsStore.$state._shortRestHitDice = 10;
+        healthAndRestsStore.$state._shortRestDice = HitDiceDieOptions.D12;
+        healthAndRestsStore.$state._shortRestRecovery = 20;
+
+        healthAndRestsStore.takeShortRest();
+
+        expect(healthAndRestsStore.$state._shortRestHitDice).toBe(1);
+        expect(healthAndRestsStore.$state._shortRestDice).toBe(HitDiceDieOptions.D6);
+        expect(healthAndRestsStore.$state._shortRestRecovery).toBe(0);
+      });
+    });
   });
 });
