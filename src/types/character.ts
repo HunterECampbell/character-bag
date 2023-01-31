@@ -12,7 +12,13 @@ export interface Character {
   temporaryHP: number;
   currentHP: number;
   remainingHitDice: number;
+  deathSaves: {
+    succeeded: DeathSave;
+    failed: DeathSave;
+  };
 }
+
+export type DeathSave = [boolean, boolean, boolean];
 
 export type Level =
   | 1

@@ -135,6 +135,11 @@
           "receive_damage": "Receive Damage"
         }
       }
+    },
+    "death_saves": {
+      "title": "Death Saves",
+      "succeeded": "Succeeded",
+      "failed": "Failed"
     }
   }
 }

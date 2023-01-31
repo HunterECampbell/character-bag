@@ -2,14 +2,17 @@
 import { onUnmounted } from 'vue';
 import { emptyCharacterMock } from '@/mocks/allCharacters';
 import { useCharacterStore } from '@/stores/character/character.store';
+import { useHealthAndRestsStore } from '@/stores/character/healthAndRests/healthAndRests.store';
 
 import MyCard from '@/components/my-components/MyCard.vue';
 import MyDivider from '@/components/my-components/MyDivider.vue';
 
 import NameAndXP from '@/components/character-sheet/NameAndXP.vue';
 import HealthAndRests from '@/components/character-sheet/HealthAndRests.vue';
+import DeathSaves from '@/components/character-sheet/DeathSaves.vue';
 
 const characterStore = useCharacterStore();
+const healthAndRestsStore = useHealthAndRestsStore();
 
 onUnmounted(() => {
   characterStore.setCurrentCharacterData(emptyCharacterMock);
@@ -25,7 +28,11 @@ onUnmounted(() => {
   >
     <NameAndXP />
     <my-divider />
+
     <HealthAndRests />
     <my-divider />
+
+    <DeathSaves v-if="healthAndRestsStore.currentHP === 0" />
+    <my-divider v-if="healthAndRestsStore.currentHP === 0" />
   </my-card>
 </template>

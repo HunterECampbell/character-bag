@@ -196,7 +196,6 @@ const toggleTakeDamageModal = (): void => {
 </script>
 
 <template>
-  {{ characterStore.currentCharacter }}
   <section id="health-and-rests-area" class="width-100-percent flex-column-center">
     <h1 id="health-title" class="my-0">{{ $t('character_sheet.health_and_rests.title') }}</h1>
 
