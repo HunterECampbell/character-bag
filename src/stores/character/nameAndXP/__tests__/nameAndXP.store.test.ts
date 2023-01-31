@@ -100,14 +100,15 @@ describe('stores/character/nameAndXP.store', () => {
       it('Returns the correct percentages based on #currentXP and #nextLevelXP', () => {
         const characterStore = useCharacterStore();
         const nameAndXPStore = useNameAndXPStore();
-        characterStore.$state._currentCharacter.currentXP = 0;
-        characterStore.$state._currentCharacter.nextLevelXP = 100;
+        characterStore.$state._currentCharacter.currentXP = 900;
+        characterStore.$state._currentCharacter.nextLevelXP = 1800;
 
         let progress = 0;
         while (nameAndXPStore.currentXP < nameAndXPStore.nextLevelXP) {
           nameAndXPStore.setCurrentXP(progress);
           expect(nameAndXPStore.XPProgress).toBe(
-            nameAndXPStore.currentXP / nameAndXPStore.nextLevelXP,
+            (nameAndXPStore.currentXP - XPToLevel[`Level${nameAndXPStore.level}`]) /
+              (nameAndXPStore.nextLevelXP - XPToLevel[`Level${nameAndXPStore.level}`]),
           );
           progress += 10;
         }

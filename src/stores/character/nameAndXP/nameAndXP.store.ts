@@ -49,7 +49,10 @@ export const useNameAndXPStore = defineStore('nameAndXP', {
       return characterStore._currentCharacter.race;
     },
     XPProgress(): number {
-      return this.currentXP / this.nextLevelXP;
+      return (
+        (this.currentXP - XPToLevel[`Level${this.level}`]) /
+        (this.nextLevelXP - XPToLevel[`Level${this.level}`])
+      );
     },
     XPRemainingToNextLevel(): number {
       return this.nextLevelXP - this.currentXP;
