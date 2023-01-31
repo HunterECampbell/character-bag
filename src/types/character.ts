@@ -41,3 +41,5 @@ export type Level =
   | 18
   | 19
   | 20;
+
+export type SaveIndex = 0 | 1 | 2;

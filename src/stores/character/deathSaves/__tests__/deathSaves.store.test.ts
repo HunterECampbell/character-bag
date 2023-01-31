@@ -33,30 +33,20 @@ describe('stores/character/deathSaves.store', () => {
   });
 
   describe('#actions', () => {
-    describe('#resetFailedSaves', () => {
-      it("Sets #character state's #_currentCharacter.deathSaves.failed to the default value", () => {
+    describe('#resetSaves', () => {
+      it("Sets #character state's #_currentCharacter.deathSaves to their default values", () => {
         const characterStore = useCharacterStore();
         const deathSavesStore = useDeathSavesStore();
         characterStore.$state._currentCharacter.deathSaves.failed = [true, true, true];
+        characterStore.$state._currentCharacter.deathSaves.succeeded = [true, true, true];
 
-        deathSavesStore.resetFailedSaves();
+        deathSavesStore.resetSaves();
 
         expect(characterStore.$state._currentCharacter.deathSaves.failed).toEqual([
           false,
           false,
           false,
         ]);
-      });
-    });
-
-    describe('#resetSucceededSaves', () => {
-      it("Sets #character state's #_currentCharacter.deathSaves.succeeded to the default value", () => {
-        const characterStore = useCharacterStore();
-        const deathSavesStore = useDeathSavesStore();
-        characterStore.$state._currentCharacter.deathSaves.succeeded = [true, true, true];
-
-        deathSavesStore.resetSucceededSaves();
-
         expect(characterStore.$state._currentCharacter.deathSaves.succeeded).toEqual([
           false,
           false,

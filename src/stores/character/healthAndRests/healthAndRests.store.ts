@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia';
 import { useCharacterStore } from '../character.store';
+import { useDeathSavesStore } from '../deathSaves/deathSaves.store';
 import type { HitDiceDie, Level } from '@/types';
 import { HitDiceDieOptions } from '@/types';
 import { constrainedNumberInput } from '@/utils';
@@ -83,9 +84,12 @@ export const useHealthAndRestsStore = defineStore('healthAndRests', {
     },
     setCurrentHP(value: number): void {
       const characterStore = useCharacterStore();
+      const deathSavesStore = useDeathSavesStore();
+      const originalHP = this.currentHP;
       characterStore._currentCharacter.currentHP = isNaN(value)
         ? 0
         : constrainedNumberInput({ value, max: this.totalMaxHP });
+      if (this.currentHP > originalHP) deathSavesStore.resetSaves();
     },
     setDamageReceived(value: number): void {
       this._damageReceived = isNaN(value)

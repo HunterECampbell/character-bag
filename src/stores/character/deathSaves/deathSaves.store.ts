@@ -1,8 +1,6 @@
 import { defineStore } from 'pinia';
 import { useCharacterStore } from '../character.store';
-import type { DeathSave } from '@/types';
-
-type SaveIndex = 0 | 1 | 2;
+import type { DeathSave, SaveIndex } from '@/types';
 
 export const useDeathSavesStore = defineStore('deathSaves', {
   persist: {
@@ -21,12 +19,9 @@ export const useDeathSavesStore = defineStore('deathSaves', {
   },
 
   actions: {
-    resetFailedSaves(): void {
+    resetSaves(): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.deathSaves.failed = [false, false, false];
-    },
-    resetSucceededSaves(): void {
-      const characterStore = useCharacterStore();
       characterStore._currentCharacter.deathSaves.succeeded = [false, false, false];
     },
     toggleFailedSaveByIndex(index: SaveIndex): void {

@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { computed, ref } from 'vue';
 import { useCharacterStore } from '@/stores/character/character.store';
+import { useDeathSavesStore } from '@/stores/character/deathSaves/deathSaves.store';
 import { useHealthAndRestsStore } from '@/stores/character/healthAndRests/healthAndRests.store';
 import { useNameAndXPStore } from '@/stores/character/nameAndXP/nameAndXP.store';
 import { HitDiceDieOptions } from '@/types';
@@ -18,6 +19,7 @@ import MyModal from '../my-components/MyModal.vue';
 import MyProgressCircular from '../my-components/MyProgressCircular.vue';
 
 const characterStore = useCharacterStore();
+const deathSavesStore = useDeathSavesStore();
 const healthAndRestsStore = useHealthAndRestsStore();
 const nameAndXPStore = useNameAndXPStore();
 
@@ -132,6 +134,7 @@ const cancelTakeDamage = (): void => {
 const heal = (): void => {
   characterStore.currentCharacter.currentHP += parseInt(healthGainedComputed.value);
   healthAndRestsStore.setHealthGained(0);
+  deathSavesStore.resetSaves();
   toggleHealModal();
 };
 const selectShortRestDice = (value: HitDiceDie): void => {

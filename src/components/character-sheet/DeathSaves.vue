@@ -1,5 +1,10 @@
 <script lang="ts" setup>
+import { useDeathSavesStore } from '@/stores/character/deathSaves/deathSaves.store';
+import type { SaveIndex } from '@/types';
+
 import MyButtonIcon from '../my-components/MyButtonIcon.vue';
+
+const deathSavesStore = useDeathSavesStore();
 </script>
 
 <template>
@@ -7,17 +12,29 @@ import MyButtonIcon from '../my-components/MyButtonIcon.vue';
     <h1 id="death-saves-title" class="my-0">{{ $t('character_sheet.death_saves.title') }}</h1>
 
     <div class="flex-center-row">
-      <div id="success-save-area" class="save-area flex-center-column">
-        <h2 id="success-save-title">{{ $t('character_sheet.death_saves.succeeded') }}</h2>
+      <div id="succeeded-save-area" class="save-area flex-center-column">
+        <h2 id="succeeded-save-title">{{ $t('character_sheet.death_saves.succeeded') }}</h2>
         <div class="flex-center-row">
-          <my-button-icon v-for="index in 3" :key="index" class="success-button save-button" />
+          <my-button-icon
+            v-for="index in 3"
+            :key="index"
+            class="succeeded-button save-button"
+            :class="{ 'succeeded-selected': deathSavesStore.succeededSaves[index - 1] }"
+            @click="deathSavesStore.toggleSucceededSaveByIndex((index - 1) as SaveIndex)"
+          />
         </div>
       </div>
 
-      <div id="success-fails-area" class="save-area flex-center-column">
-        <h2 id="success-fails-title">{{ $t('character_sheet.death_saves.failed') }}</h2>
+      <div id="success-failed-area" class="save-area flex-center-column">
+        <h2 id="success-failed-title">{{ $t('character_sheet.death_saves.failed') }}</h2>
         <div class="flex-center-row">
-          <my-button-icon v-for="index in 3" :key="index" class="fails-button save-button" />
+          <my-button-icon
+            v-for="index in 3"
+            :key="index"
+            class="failed-button save-button"
+            :class="{ 'failed-selected': deathSavesStore.failedSaves[index - 1] }"
+            @click="deathSavesStore.toggleFailedSaveByIndex((index - 1) as SaveIndex)"
+          />
         </div>
       </div>
     </div>
@@ -41,6 +58,12 @@ import MyButtonIcon from '../my-components/MyButtonIcon.vue';
       margin-right: $button-x-margin;
       background: $primary-background;
       border-color: transparent;
+    }
+    .succeeded-selected {
+      background: #41c241;
+    }
+    .failed-selected {
+      background: #c24141;
     }
   }
 }

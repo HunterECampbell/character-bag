@@ -279,6 +279,52 @@ describe('stores/character/nameAndXP.store', () => {
         expect(characterStore._currentCharacter.currentHP).toBe(10);
         expect(characterStore._currentCharacter.currentHP).toBe(healthAndRestsStore.totalMaxHP);
       });
+
+      it("Reset #character state's #_currentCharacter.deathSaves if #_currentCharacter.currentHP is increased", () => {
+        const characterStore = useCharacterStore();
+        const healthAndRestsStore = useHealthAndRestsStore();
+        characterStore.$state._currentCharacter.maxHP = 10;
+        characterStore.$state._currentCharacter.temporaryHP = 0;
+        characterStore.$state._currentCharacter.currentHP = 0;
+        characterStore.$state._currentCharacter.deathSaves.succeeded = [true, true, true];
+        characterStore.$state._currentCharacter.deathSaves.failed = [true, true, false];
+
+        healthAndRestsStore.setCurrentHP(1);
+
+        expect(characterStore.$state._currentCharacter.deathSaves.succeeded).toEqual([
+          false,
+          false,
+          false,
+        ]);
+        expect(characterStore.$state._currentCharacter.deathSaves.failed).toEqual([
+          false,
+          false,
+          false,
+        ]);
+      });
+
+      it("Do not reset #character state's #_currentCharacter.deathSaves if #_currentCharacter.currentHP is decreased", () => {
+        const characterStore = useCharacterStore();
+        const healthAndRestsStore = useHealthAndRestsStore();
+        characterStore.$state._currentCharacter.maxHP = 10;
+        characterStore.$state._currentCharacter.temporaryHP = 0;
+        characterStore.$state._currentCharacter.currentHP = 1;
+        characterStore.$state._currentCharacter.deathSaves.succeeded = [true, true, true];
+        characterStore.$state._currentCharacter.deathSaves.failed = [true, true, false];
+
+        healthAndRestsStore.setCurrentHP(0);
+
+        expect(characterStore.$state._currentCharacter.deathSaves.succeeded).toEqual([
+          true,
+          true,
+          true,
+        ]);
+        expect(characterStore.$state._currentCharacter.deathSaves.failed).toEqual([
+          true,
+          true,
+          false,
+        ]);
+      });
     });
 
     describe('#setDamageReceived', () => {
