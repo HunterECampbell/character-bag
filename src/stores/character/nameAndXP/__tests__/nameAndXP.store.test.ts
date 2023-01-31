@@ -396,8 +396,29 @@ describe('stores/character/nameAndXP.store', () => {
         expect(characterStore.$state._currentCharacter.nextLevelXP).toBe(XPToLevel.Level3);
       });
 
-      // TODO: Hit Dice
-      // it("Increments Hit Dice on level up", () => {})
+      it("Increments #character store's #_shortRestHitDice on level up", () => {
+        const characterStore = useCharacterStore();
+        const nameAndXPStore = useNameAndXPStore();
+        characterStore.$state._currentCharacter.level = 1;
+        characterStore.$state._currentCharacter.currentXP = XPToLevel.Level2;
+        characterStore.$state._currentCharacter.remainingHitDice = 1;
+
+        nameAndXPStore.calculateLevel();
+
+        expect(characterStore.$state._currentCharacter.remainingHitDice).toBe(2);
+      });
+
+      it("Decrements #character store's #_shortRestHitDice on level down", () => {
+        const characterStore = useCharacterStore();
+        const nameAndXPStore = useNameAndXPStore();
+        characterStore.$state._currentCharacter.level = 2;
+        characterStore.$state._currentCharacter.currentXP = XPToLevel.Level1;
+        characterStore.$state._currentCharacter.remainingHitDice = 1;
+
+        nameAndXPStore.calculateLevel();
+
+        expect(characterStore.$state._currentCharacter.remainingHitDice).toBe(0);
+      });
     });
 
     describe('#setCharacterClass', () => {

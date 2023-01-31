@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia';
 import { useCharacterStore } from '../character.store';
+import { useHealthAndRestsStore } from '../healthAndRests/healthAndRests.store';
 import { constrainedNumberInput } from '@/utils';
 
 import { XPToLevel } from '@/consts';
@@ -63,6 +64,8 @@ export const useNameAndXPStore = defineStore('nameAndXP', {
     },
     calculateLevel(): void {
       const characterStore = useCharacterStore();
+      const healthAndRestsStore = useHealthAndRestsStore();
+      const originalLevel = this.level;
 
       if (this.currentXP < XPToLevel.Level2) characterStore._currentCharacter.level = 1;
       else if (this.currentXP < XPToLevel.Level3) characterStore._currentCharacter.level = 2;
@@ -87,6 +90,12 @@ export const useNameAndXPStore = defineStore('nameAndXP', {
 
       const levelStr = `Level${this.level + 1}` as keyof typeof XPToLevel;
       characterStore._currentCharacter.nextLevelXP = XPToLevel[levelStr];
+
+      healthAndRestsStore.setRemainingHitDice(
+        originalLevel < this.level
+          ? healthAndRestsStore.remainingHitDice + (this.level - originalLevel)
+          : healthAndRestsStore.remainingHitDice - (originalLevel - this.level),
+      );
     },
     setCharacterClass(value: string): void {
       const characterStore = useCharacterStore();

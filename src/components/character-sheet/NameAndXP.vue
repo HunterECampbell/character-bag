@@ -73,8 +73,6 @@ const addXP = (): void => {
 };
 const calculateLevel = (): void => {
   nameAndXPStore.calculateLevel();
-  // TODO: Replace with store calculateLevel() once hit dice increment is implemented
-  characterStore.currentCharacter.remainingHitDice++;
 };
 const cancelGainedXP = (): void => {
   gainedXPComputed.value = '0';
