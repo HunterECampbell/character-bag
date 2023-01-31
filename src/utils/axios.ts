@@ -1,5 +1,6 @@
 import axios from 'axios';
 import type { AxiosInstance, AxiosRequestConfig, AxiosResponse } from 'axios';
+import { SessionStorageOptions } from '@/types';
 import { logout } from '@/utils';
 
 const setupAxios = (): AxiosInstance => {
@@ -21,7 +22,7 @@ function requestInterceptors<T>(config: AxiosRequestConfig<T>): AxiosRequestConf
         ...config,
         headers: {
           ...config.headers,
-          Authorization: `Bearer ${sessionStorage.getItem('jwt')}`,
+          Authorization: `Bearer ${sessionStorage.getItem(SessionStorageOptions.JWT)}`,
         },
       } as AxiosRequestConfig<T>)
     : config;

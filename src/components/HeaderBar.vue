@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import { mdiCog, mdiLogout } from '@mdi/js';
 import { useUserStore } from '@/stores/user/user.store';
-import { RouteNameOptions, type UserData } from '@/types';
+import { RouteNameOptions, SessionStorageOptions, type UserData } from '@/types';
 import { logout } from '@/utils';
 
 import BagLogoIcon from '@/assets/svg-components/bag-logo-icon.vue';
@@ -71,9 +71,9 @@ const userData = computed((): UserData => {
 });
 
 const goHome = (): void => {
-  if (!sessionStorage.getItem('loggedIn') && !onLoginPage.value)
+  if (!sessionStorage.getItem(SessionStorageOptions.LoggedIn) && !onLoginPage.value)
     router.push({ name: RouteNameOptions.Login });
-  if (sessionStorage.getItem('loggedIn') && !onCharacterBagPage.value)
+  if (sessionStorage.getItem(SessionStorageOptions.LoggedIn) && !onCharacterBagPage.value)
     router.push({ name: RouteNameOptions.CharacterBag });
 };
 const toggleProfileOptions = (): void => {

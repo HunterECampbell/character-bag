@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import type { InputType } from '@/types';
 
-const emit = defineEmits(['update:modelValue']);
+const emit = defineEmits(['blur', 'input', 'update:model-value']);
 const props = defineProps<{
   name: string;
   type: InputType;
@@ -13,8 +13,12 @@ const props = defineProps<{
   value?: string;
 }>();
 
-const handleInput = (e: Event) => {
-  emit('update:modelValue', (e.target as HTMLInputElement).value);
+const emitBlur = (): void => {
+  emit('blur');
+};
+const handleInput = (e: Event): void => {
+  emit('input', (e.target as HTMLInputElement).value);
+  emit('update:model-value', (e.target as HTMLInputElement).value);
 };
 </script>
 
@@ -29,6 +33,7 @@ const handleInput = (e: Event) => {
       :max="max"
       :min="min"
       :disabled="disabled"
+      @blur="emitBlur"
       @input="handleInput"
     />
     <label :for="`my-input-${props.name}`" class="my-input-label">{{ props.name }}</label>

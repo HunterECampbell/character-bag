@@ -3,7 +3,7 @@ import type { InputType } from '@/types';
 
 import MyInput from './MyInput.vue';
 
-const emit = defineEmits(['input-update']);
+const emit = defineEmits(['blur', 'input-update']);
 const props = defineProps<{
   label: string;
   displayValue?: string | number;
@@ -14,8 +14,11 @@ const props = defineProps<{
   useInput?: boolean;
 }>();
 
-const emitInputUpdate = (value: Event): void => {
-  emit('input-update', (value.target as HTMLTextAreaElement).value);
+const emitBlur = (): void => {
+  emit('blur');
+};
+const emitInputUpdate = (value: string): void => {
+  emit('input-update', value);
 };
 </script>
 
@@ -39,6 +42,7 @@ const emitInputUpdate = (value: Event): void => {
               :min="min"
               name=""
               large
+              @blur="emitBlur"
               @input="emitInputUpdate"
             />
           </div>

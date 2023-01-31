@@ -1,7 +1,10 @@
 <script lang="ts" setup>
 import { computed, ref } from 'vue';
 import { useCharacterStore } from '@/stores/character/character.store';
-import { cleanNumberInput } from '@/utils';
+import { useHealthAndRestsStore } from '@/stores/character/healthAndRests/healthAndRests.store';
+import { useNameAndXPStore } from '@/stores/character/nameAndXP/nameAndXP.store';
+import { HitDiceDieOptions } from '@/types';
+import type { HitDiceDie, Level } from '@/types';
 
 import CharacterSheetHealIcon from '@/assets/svg-components/character-sheet-heal-icon.vue';
 import CharacterSheetLongRestIcon from '@/assets/svg-components/character-sheet-long-rest-icon.vue';
@@ -14,165 +17,147 @@ import MyInput from '../my-components/MyInput.vue';
 import MyModal from '../my-components/MyModal.vue';
 import MyProgressCircular from '../my-components/MyProgressCircular.vue';
 
-type HitDiceDie = 6 | 8 | 10 | 12;
-
 const characterStore = useCharacterStore();
+const healthAndRestsStore = useHealthAndRestsStore();
+const nameAndXPStore = useNameAndXPStore();
 
-const damageReceived = ref('0');
+const currentHPUpdate = ref(0);
+const damageReceivedUpdated = ref(0);
 const dice: HitDiceDie[] = [6, 8, 10, 12];
-const healthGained = ref('0');
-const shortRestDice = ref<HitDiceDie>(6);
-const shortRestHitDice = ref(1);
-const shortRestRecovery = ref('0');
+const healthGainedUpdated = ref(0);
+const maxHPUpdate = ref(0);
+const shortRestRecoveryUpdated = ref(0);
 const showHealModal = ref(false);
 const showLongRestModal = ref(false);
 const showShortRestModal = ref(false);
 const showTakeDamageModal = ref(false);
+const temporaryHPUpdate = ref(0);
 
 const characterCurrentHP = computed({
   get(): string {
-    return characterStore.currentCharacter.currentHP.toString();
+    return healthAndRestsStore.currentHP.toString();
   },
   set(value: string): void {
-    let cleanedValue = parseInt(value);
-    if (cleanedValue > parseInt(totalMaxHP.value)) cleanedValue = parseInt(totalMaxHP.value);
-    characterStore.currentCharacter.currentHP = cleanedValue;
+    healthAndRestsStore.setCurrentHP(parseInt(value));
   },
 });
 const characterLevel = computed((): number => {
-  return characterStore.currentCharacter.level;
+  return nameAndXPStore.level;
 });
 const characterMaxHP = computed({
   get(): string {
-    return characterStore.currentCharacter.maxHP.toString();
+    return healthAndRestsStore.maxHP.toString();
   },
   set(value: string): void {
-    characterStore.currentCharacter.maxHP = parseInt(value);
+    healthAndRestsStore.setMaxHP(parseInt(value));
   },
 });
 const characterRemainingHitDice = computed({
   get(): number {
-    return characterStore.currentCharacter.remainingHitDice;
+    return healthAndRestsStore.remainingHitDice;
   },
   set(value: number): void {
-    characterStore.currentCharacter.remainingHitDice = value;
+    healthAndRestsStore.setRemainingHitDice(value);
   },
 });
 const characterTemporaryHP = computed({
   get(): string {
-    return characterStore.currentCharacter.temporaryHP.toString();
+    return healthAndRestsStore.temporaryHP.toString();
   },
   set(value: string): void {
-    characterStore.currentCharacter.temporaryHP = parseInt(value);
-    if (parseInt(characterCurrentHP.value) > parseInt(totalMaxHP.value))
-      characterCurrentHP.value = totalMaxHP.value;
+    healthAndRestsStore.setTemporaryHP(parseInt(value));
   },
 });
 const damageReceivedComputed = computed({
   get(): string {
-    return damageReceived.value;
+    return healthAndRestsStore.damageReceived.toString();
   },
   set(value: string): void {
-    damageReceived.value = cleanNumberInput(parseInt(value)).toString();
+    healthAndRestsStore.setDamageReceived(parseInt(value));
   },
 });
 const healthGainedComputed = computed({
   get(): string {
-    return healthGained.value;
+    return healthAndRestsStore.healthGained.toString();
   },
   set(value: string): void {
-    healthGained.value = cleanNumberInput(parseInt(value)).toString();
+    healthAndRestsStore.setHealthGained(parseInt(value));
   },
 });
-const HPPercent = computed((): number =>
-  parseInt(characterCurrentHP.value) > 0
-    ? parseInt(characterCurrentHP.value) /
-      (parseInt(characterMaxHP.value) + parseInt(characterTemporaryHP.value))
-    : 0,
-);
-const maximumDamage = computed((): string => characterCurrentHP.value);
-const maximumHealing = computed((): string =>
-  (parseInt(totalMaxHP.value) - parseInt(characterCurrentHP.value)).toString(),
-);
-const maximumShortRestRecovery = computed((): string =>
-  (parseInt(totalMaxHP.value) - parseInt(characterCurrentHP.value)).toString(),
-);
+const HPPercent = computed((): number => healthAndRestsStore.HPPercent);
+const maximumHealing = computed((): string => healthAndRestsStore.maximumHealing.toString());
+const shortRestDice = computed({
+  get(): HitDiceDie {
+    return healthAndRestsStore.shortRestDice;
+  },
+  set(value: HitDiceDie): void {
+    healthAndRestsStore.setShortRestDice(value);
+  },
+});
+const shortRestHitDice = computed({
+  get(): Level {
+    return healthAndRestsStore.shortRestHitDice;
+  },
+  set(value: Level): void {
+    healthAndRestsStore.setShortRestHitDice(value);
+  },
+});
+const shortRestRecoveryComputed = computed({
+  get(): string {
+    return healthAndRestsStore.shortRestRecovery.toString();
+  },
+  set(value: string): void {
+    healthAndRestsStore.setShortRestRecovery(parseInt(value));
+  },
+});
 const shortRestRecoveryProgress = computed(
-  (): number => parseInt(shortRestRecovery.value) / parseInt(maximumShortRestRecovery.value),
+  (): number => healthAndRestsStore.shortRestRecoveryProgress,
 );
-const totalMaxHP = computed((): string =>
-  (parseInt(characterMaxHP.value) + parseInt(characterTemporaryHP.value)).toString(),
-);
+const totalMaxHP = computed((): string => healthAndRestsStore.totalMaxHP.toString());
 
-const autoRollShortRest = (): void => {
-  let value =
-    Math.floor(
-      Math.random() * (parseInt(maximumShortRestRecovery.value) - shortRestHitDice.value + 1),
-    ) + shortRestHitDice.value;
-  if (value > parseInt(totalMaxHP.value)) value = parseInt(totalMaxHP.value);
-
-  setShortRestRecovery(value.toString());
-};
 const cancelHeal = (): void => {
-  healthGained.value = '0';
+  healthAndRestsStore.setHealthGained(0);
   toggleHealModal();
 };
 const cancelShortRest = (): void => {
   shortRestHitDice.value = 1;
-  shortRestDice.value = 6;
-  shortRestRecovery.value = '0';
+  shortRestDice.value = HitDiceDieOptions.D6;
+  healthAndRestsStore.setShortRestRecovery(0);
   toggleShortRestModal();
 };
 const cancelTakeDamage = (): void => {
-  damageReceived.value = '0';
+  healthAndRestsStore.setDamageReceived(0);
   toggleTakeDamageModal();
 };
 const heal = (): void => {
-  characterStore.currentCharacter.currentHP += parseInt(healthGained.value);
-  healthGained.value = '0';
+  characterStore.currentCharacter.currentHP += parseInt(healthGainedComputed.value);
+  healthAndRestsStore.setHealthGained(0);
   toggleHealModal();
 };
 const selectShortRestDice = (value: HitDiceDie): void => {
   shortRestDice.value = value;
 };
-const selectShortRestHitDice = (value: number): void => {
+const selectShortRestHitDice = (value: Level): void => {
   shortRestHitDice.value = value;
 };
 const setCurrentHP = (value: string): void => {
-  characterCurrentHP.value = cleanNumberInput(parseInt(value)).toString();
+  characterCurrentHP.value = value;
 };
 const setShortRestRecovery = (value: string): void => {
   // TODO: Add constitution bonus to recovery value
-  shortRestRecovery.value = cleanNumberInput(parseInt(value)).toString();
+  shortRestRecoveryComputed.value = value;
 };
 const takeDamage = (): void => {
-  characterStore.currentCharacter.currentHP -= parseInt(damageReceived.value);
-  damageReceived.value = '0';
+  characterStore.currentCharacter.currentHP -= parseInt(damageReceivedComputed.value);
+  healthAndRestsStore.setDamageReceived(0);
   toggleTakeDamageModal();
 };
 const takeLongRest = (): void => {
-  characterStore.currentCharacter.currentHP = parseInt(totalMaxHP.value);
-  // TODO: Refill Spell Slots
-  characterRemainingHitDice.value += Math.ceil(characterLevel.value / 2);
-  if (characterRemainingHitDice.value > characterLevel.value)
-    characterRemainingHitDice.value = characterLevel.value;
+  healthAndRestsStore.takeLongRest();
   toggleLongRestModal();
 };
 const takeShortRest = (): void => {
-  if (characterRemainingHitDice.value > 0) {
-    characterCurrentHP.value = (
-      parseInt(characterCurrentHP.value) + parseInt(shortRestRecovery.value)
-    ).toString();
-    if (parseInt(characterCurrentHP.value) > parseInt(totalMaxHP.value))
-      characterCurrentHP.value = totalMaxHP.value;
-
-    characterRemainingHitDice.value -= shortRestHitDice.value;
-    if (characterRemainingHitDice.value < 0) characterRemainingHitDice.value = 0;
-  }
-
-  shortRestHitDice.value = 1;
-  shortRestDice.value = 6;
-  shortRestRecovery.value = '0';
+  healthAndRestsStore.takeShortRest();
   toggleShortRestModal();
 };
 const toggleHealModal = (): void => {
@@ -211,30 +196,36 @@ const toggleTakeDamageModal = (): void => {
 </script>
 
 <template>
+  {{ characterStore.currentCharacter }}
   <section id="health-and-rests-area" class="width-100-percent flex-column-center">
     <h1 id="health-title" class="my-0">{{ $t('character_sheet.health_and_rests.title') }}</h1>
 
     <div id="max-and-temporary-hp-area" class="mt-6 flex">
       <my-input
         id="character-max-hp-input"
+        :key="maxHPUpdate"
         v-model="characterMaxHP"
         class="pr-2"
         type="number"
         min="0"
         :name="$t('character_sheet.health_and_rests.max_hp')"
+        @blur="maxHPUpdate++"
       />
       <my-input
         id="character-temporary-hp-input"
+        :key="temporaryHPUpdate"
         v-model="characterTemporaryHP"
         class="pl-2"
         type="number"
         :min="(-parseInt(characterMaxHP)).toString()"
         :name="$t('character_sheet.health_and_rests.temporary_hp')"
+        @blur="temporaryHPUpdate++"
       />
     </div>
 
     <my-progress-circular
       id="character-current-hp-progress"
+      :key="currentHPUpdate"
       class="mt-6"
       :label="$t('character_sheet.health_and_rests.current_hp')"
       :display-value="characterCurrentHP"
@@ -243,6 +234,7 @@ const toggleTakeDamageModal = (): void => {
       input-type="number"
       :max="totalMaxHP"
       min="0"
+      @blur="currentHPUpdate++"
       @input-update="setCurrentHP"
     />
 
@@ -271,7 +263,9 @@ const toggleTakeDamageModal = (): void => {
         id="heal-button"
         class="modal-button"
         :label="$t('character_sheet.health_and_rests.buttons.heal')"
-        :disabled="parseInt(totalMaxHP) === 0"
+        :disabled="
+          parseInt(totalMaxHP) === 0 || parseInt(characterCurrentHP) === parseInt(totalMaxHP)
+        "
         @click="toggleHealModal"
       >
         <CharacterSheetHealIcon />
@@ -340,15 +334,15 @@ const toggleTakeDamageModal = (): void => {
         {{ $t('character_sheet.health_and_rests.short_rest_modal.title') }}
       </h1>
 
-      <h3 id="max-recorvery-text">
-        {{ $t('character_sheet.health_and_rests.short_rest_modal.max_recovery.start') }}
-        <span>
-          {{ maximumShortRestRecovery
-          }}{{ $t('character_sheet.health_and_rests.short_rest_modal.max_recovery.end') }}
-        </span>
-      </h3>
-
       <div v-if="characterRemainingHitDice > 0" id="remaining-short-rest-details">
+        <h3 id="max-recorvery-text">
+          {{ $t('character_sheet.health_and_rests.short_rest_modal.max_recovery.start') }}
+          <span>
+            {{ maximumHealing
+            }}{{ $t('character_sheet.health_and_rests.short_rest_modal.max_recovery.end') }}
+          </span>
+        </h3>
+
         <div id="short-rest-hit-dice-area">
           <h2 id="short-rest-hit-dice-title" class="short-rest-subtitle mb-4">
             {{ $t('character_sheet.health_and_rests.short_rest_modal.hit_dice') }}
@@ -360,7 +354,7 @@ const toggleTakeDamageModal = (): void => {
               class="circle-button mx-2"
               :class="{ 'circle-button-selected': shortRestHitDice === index }"
               :disabled="index >= characterRemainingHitDice + 1"
-              @click="selectShortRestHitDice(index)"
+              @click="selectShortRestHitDice(index as Level)"
             >
               <p class="my-0">{{ index }}</p>
             </my-button-icon>
@@ -399,19 +393,21 @@ const toggleTakeDamageModal = (): void => {
             }}
             "{{ $t('character_sheet.health_and_rests.short_rest_modal.recovery') }}".
           </h2>
-          <my-button @click="autoRollShortRest">
+          <my-button @click="healthAndRestsStore.autoRollShortRest">
             {{ $t('character_sheet.health_and_rests.short_rest_modal.buttons.generate') }}
           </my-button>
           <my-progress-circular
             id="short-rest-recovery-progress"
+            :key="shortRestRecoveryUpdated"
             class="mt-6"
             :label="$t('character_sheet.health_and_rests.short_rest_modal.recovery')"
-            :display-value="shortRestRecovery"
+            :display-value="shortRestRecoveryComputed"
             :progress="shortRestRecoveryProgress"
             use-input
             input-type="number"
-            :max="maximumShortRestRecovery"
+            :max="maximumHealing"
             min="0"
+            @blur="shortRestRecoveryUpdated++"
             @input-update="setShortRestRecovery"
           />
         </div>
@@ -442,6 +438,7 @@ const toggleTakeDamageModal = (): void => {
       </h1>
       <my-input
         id="heal-input"
+        :key="healthGainedUpdated"
         v-model="healthGainedComputed"
         class="mt-8"
         type="number"
@@ -449,6 +446,7 @@ const toggleTakeDamageModal = (): void => {
         :max="maximumHealing"
         min="0"
         large
+        @blur="healthGainedUpdated++"
         @keyup.esc="cancelHeal"
         @keyup.enter="heal"
       />
@@ -472,13 +470,15 @@ const toggleTakeDamageModal = (): void => {
       </h1>
       <my-input
         id="take-damage-input"
+        :key="damageReceivedUpdated"
         v-model="damageReceivedComputed"
         class="mt-8"
         type="number"
         :name="$t('character_sheet.health_and_rests.take_damage_modal.damage_received')"
-        :max="maximumDamage"
+        :max="characterCurrentHP"
         min="0"
         large
+        @blur="damageReceivedUpdated++"
         @keyup.esc="cancelTakeDamage"
         @keyup.enter="takeDamage"
       />

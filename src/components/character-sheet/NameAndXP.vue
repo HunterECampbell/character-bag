@@ -1,9 +1,8 @@
 <script lang="ts" setup>
 import { computed, ref } from 'vue';
-import { XPToLevel } from '@/consts';
 import { useCharacterStore } from '@/stores/character/character.store';
+import { useNameAndXPStore } from '@/stores/character/nameAndXP/nameAndXP.store';
 import type { Level } from '@/types';
-import { cleanNumberInput } from '@/utils';
 
 import CharacterSheetExperienceIcon from '@/assets/svg-components/character-sheet-experience-icon.vue';
 import MyButtonIconWithLabel from '../my-components/MyButtonIconWithLabel.vue';
@@ -12,112 +11,71 @@ import MyModal from '../my-components/MyModal.vue';
 import MyProgressCircular from '../my-components/MyProgressCircular.vue';
 
 const characterStore = useCharacterStore();
+const nameAndXPStore = useNameAndXPStore();
 
-const gainedXP = ref('0');
 const showXPModal = ref(false);
+const XPUpdated = ref(0);
 
 const characterClass = computed({
   get(): string {
-    return characterStore.currentCharacter.characterClass;
+    return nameAndXPStore.characterClass;
   },
   set(value: string): void {
-    characterStore.currentCharacter.characterClass = value;
+    nameAndXPStore.setCharacterClass(value);
   },
 });
 const characterCurrentXP = computed({
   get(): string {
-    return characterStore.currentCharacter.currentXP.toString();
+    return nameAndXPStore.currentXP.toString();
   },
   set(value: string): void {
-    characterStore.currentCharacter.currentXP = cleanNumberInput(parseInt(value));
+    nameAndXPStore.setCurrentXP(parseInt(value));
     calculateLevel();
   },
 });
 const characterLevel = computed({
   get(): Level {
-    return characterStore.currentCharacter.level;
+    return nameAndXPStore.level;
   },
   set(value: Level): void {
-    characterStore.currentCharacter.level = value;
+    nameAndXPStore.setLevel(value);
   },
 });
 const characterName = computed({
   get(): string {
-    return characterStore.currentCharacter.name;
+    return nameAndXPStore.name;
   },
   set(value: string): void {
-    characterStore.currentCharacter.name = value;
-  },
-});
-const characterNextLevelXP = computed({
-  get(): string {
-    return characterStore.currentCharacter.nextLevelXP.toString();
-  },
-  set(value: string): void {
-    characterStore.currentCharacter.nextLevelXP = parseInt(value);
+    nameAndXPStore.setName(value);
   },
 });
 const characterRace = computed({
   get(): string {
-    return characterStore.currentCharacter.race;
+    return nameAndXPStore.race;
   },
   set(value: string): void {
-    characterStore.currentCharacter.race = value;
+    nameAndXPStore.setRace(value);
   },
 });
 const gainedXPComputed = computed({
   get(): string {
-    return gainedXP.value;
+    return nameAndXPStore.gainedXP.toString();
   },
   set(value: string): void {
-    gainedXP.value = cleanNumberInput(parseInt(value)).toString();
+    nameAndXPStore.setGainedXP(parseInt(value));
   },
 });
-const XPProgress = computed(
-  (): number =>
-    (parseInt(characterCurrentXP.value) - XPToLevel[`Level${characterLevel.value}`]) /
-    (parseInt(characterNextLevelXP.value) - XPToLevel[`Level${characterLevel.value}`]),
-);
-const XPRemainingToLevel = computed((): string =>
-  (parseInt(characterNextLevelXP.value) - parseInt(characterCurrentXP.value)).toString(),
-);
 
 const addXP = (): void => {
-  characterStore.currentCharacter.currentXP += parseInt(gainedXPComputed.value);
-  gainedXP.value = '0';
+  nameAndXPStore.addXP();
   calculateLevel();
   toggleAddXPModal();
 };
 const calculateLevel = (): void => {
-  const currentXP = parseInt(characterCurrentXP.value);
-  let level: Level = 1;
-
-  if (currentXP < XPToLevel.Level2) level = 1;
-  else if (currentXP < XPToLevel.Level3) level = 2;
-  else if (currentXP < XPToLevel.Level4) level = 3;
-  else if (currentXP < XPToLevel.Level5) level = 4;
-  else if (currentXP < XPToLevel.Level6) level = 5;
-  else if (currentXP < XPToLevel.Level7) level = 6;
-  else if (currentXP < XPToLevel.Level8) level = 7;
-  else if (currentXP < XPToLevel.Level9) level = 8;
-  else if (currentXP < XPToLevel.Level10) level = 9;
-  else if (currentXP < XPToLevel.Level11) level = 10;
-  else if (currentXP < XPToLevel.Level12) level = 11;
-  else if (currentXP < XPToLevel.Level13) level = 12;
-  else if (currentXP < XPToLevel.Level14) level = 13;
-  else if (currentXP < XPToLevel.Level15) level = 14;
-  else if (currentXP < XPToLevel.Level16) level = 15;
-  else if (currentXP < XPToLevel.Level17) level = 16;
-  else if (currentXP < XPToLevel.Level18) level = 17;
-  else if (currentXP < XPToLevel.Level19) level = 18;
-  else if (currentXP < XPToLevel.Level20) level = 19;
-  else if (currentXP >= XPToLevel.Level20) level = 20;
-
-  characterNextLevelXP.value = XPToLevel[`Level${level + 1}` as keyof typeof XPToLevel].toString();
-  characterLevel.value = level;
+  nameAndXPStore.calculateLevel();
 };
 const cancelGainedXP = (): void => {
-  gainedXP.value = '0';
+  gainedXPComputed.value = '0';
   toggleAddXPModal();
 };
 const toggleAddXPModal = (): void => {
@@ -162,7 +120,7 @@ const toggleAddXPModal = (): void => {
     <div id="xp-area" class="mt-8 flex-center-column">
       <my-progress-circular
         :label="$t('character_sheet.name_and_xp.level')"
-        :progress="XPProgress"
+        :progress="nameAndXPStore.XPProgress"
         :display-value="characterLevel"
       />
 
@@ -178,16 +136,18 @@ const toggleAddXPModal = (): void => {
       <div id="current-and-remaining-xp-area" class="width-100-percent flex">
         <my-input
           id="current-xp-input"
+          :key="XPUpdated"
           v-model="characterCurrentXP"
           :class="{ 'pr-2': characterLevel < 20 }"
           type="number"
           min="0"
           :name="$t('character_sheet.name_and_xp.current_xp')"
+          @blur="XPUpdated++"
         />
         <my-input
           v-if="characterLevel < 20"
           id="xp-to-level-input"
-          :value="XPRemainingToLevel"
+          :value="nameAndXPStore.XPRemainingToNextLevel.toString()"
           class="pl-2"
           type="number"
           :name="$t('character_sheet.name_and_xp.xp_to_level')"

@@ -4,7 +4,7 @@ import { initialState, useUserStore } from '@/stores/user/user.store';
 import type { UserStoreState } from '@/stores/user/user.store';
 import { server } from '@/mocks/handlers-server';
 import { sessionStorageMock } from '@/utils';
-import type { UserData } from '@/types';
+import { SessionStorageOptions, type UserData } from '@/types';
 
 Object.defineProperty(window, 'sessionStorage', {
   value: sessionStorageMock,
@@ -41,7 +41,7 @@ describe('stores/user/user.store', () => {
 
   describe('#getters', () => {
     describe('#userData', () => {
-      it("Returns state's userData", () => {
+      it("Returns state's #_userData", () => {
         const store = useUserStore();
         expect(store.userData).toBe(store.$state._userData);
       });
@@ -50,7 +50,7 @@ describe('stores/user/user.store', () => {
 
   describe('#actions', () => {
     describe('#login', () => {
-      it('Calls the loginAPI', async () => {
+      it('Calls the #loginAPI', async () => {
         const store = useUserStore();
         const api = await import('@/stores/user/user.api');
         const spy = vi.spyOn(api, 'loginAPI');
@@ -59,37 +59,37 @@ describe('stores/user/user.store', () => {
         expect(spy).toHaveBeenCalled();
       });
 
-      it("Sets sessionStoreage's loggedIn to 'true' if there is a jwt and user UUID", async () => {
+      it("Sets sessionStorage's #loggedIn to 'true' if there is a jwt and user UUID", async () => {
         const store = useUserStore();
-        window.sessionStorage.setItem('jwt', jwt);
+        window.sessionStorage.setItem(SessionStorageOptions.JWT, jwt);
 
-        expect(window.sessionStorage.getItem('loggedIn')).toBeNull();
+        expect(window.sessionStorage.getItem(SessionStorageOptions.LoggedIn)).toBeNull();
 
         await store.login(id);
-        expect(window.sessionStorage.getItem('loggedIn')).toBe('true');
+        expect(window.sessionStorage.getItem(SessionStorageOptions.LoggedIn)).toBe('true');
       });
 
-      it("Clears sessionStorage's loggedIn if there is no jwt or no user UUID", async () => {
+      it("Clears sessionStorage's #loggedIn if there is no jwt or no user UUID", async () => {
         const store = useUserStore();
-        window.sessionStorage.setItem('loggedIn', 'true');
+        window.sessionStorage.setItem(SessionStorageOptions.LoggedIn, 'true');
 
         await store.login(id);
-        expect(window.sessionStorage.getItem('jwt')).toBeNull();
-        expect(window.sessionStorage.getItem('loggedIn')).toBeNull();
+        expect(window.sessionStorage.getItem(SessionStorageOptions.JWT)).toBeNull();
+        expect(window.sessionStorage.getItem(SessionStorageOptions.LoggedIn)).toBeNull();
 
-        window.sessionStorage.setItem('jwt', jwt);
-        window.sessionStorage.setItem('loggedIn', 'true');
+        window.sessionStorage.setItem(SessionStorageOptions.JWT, jwt);
+        window.sessionStorage.setItem(SessionStorageOptions.LoggedIn, 'true');
         const api = await import('@/stores/user/user.api');
         vi.spyOn(api, 'loginAPI').mockReturnValue({} as Promise<UserData>);
 
         await store.login(id);
-        expect(window.sessionStorage.getItem('jwt')).toBeNull();
-        expect(window.sessionStorage.getItem('loggedIn')).toBeNull();
+        expect(window.sessionStorage.getItem(SessionStorageOptions.JWT)).toBeNull();
+        expect(window.sessionStorage.getItem(SessionStorageOptions.LoggedIn)).toBeNull();
       });
     });
 
     describe('#setUserData', () => {
-      it('Sets user data', () => {
+      it('Sets #_userData', () => {
         const store = useUserStore();
         const state = store.$state;
         const userData: UserData = {
