@@ -55,4 +55,8 @@ export const emptyCharacterMock: Character = {
     succeeded: [false, false, false],
     failed: [false, false, false],
   },
+  armorClass: 0,
+  proficiencyBonus: 2,
+  initiative: 0,
+  speed: 0,
 };

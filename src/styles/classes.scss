@@ -60,7 +60,7 @@
   display: grid;
 }
 
-.h-main {
+.header {
   font-size: 32px;
 }
 
@@ -102,7 +102,7 @@
 }
 
 @media (max-height: $tablet) {
-  .h-main {
+  .header {
     font-size: 24px;
   }
 }

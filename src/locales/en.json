@@ -140,6 +140,13 @@
       "title": "Death Saves",
       "succeeded": "Succeeded",
       "failed": "Failed"
+    },
+    "quick_stats": {
+      "title": "Quick Stats",
+      "armor_class": "Armor Class (AC)",
+      "proficiency_bonus": "Proficiency Bonus",
+      "initiative": "Initiative",
+      "speed": "Speed"
     }
   }
 }

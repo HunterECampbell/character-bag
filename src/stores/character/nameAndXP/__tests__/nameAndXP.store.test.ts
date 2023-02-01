@@ -1,6 +1,7 @@
 import { createTestingPinia } from '@pinia/testing';
 
 import { useCharacterStore } from '@/stores/character/character.store';
+import { useQuickStatsStore } from '../../quickStats/quickStats.store';
 import { initialState, useNameAndXPStore } from '../nameAndXP.store';
 
 import { XPToLevel } from '@/consts';
@@ -419,6 +420,16 @@ describe('stores/character/nameAndXP.store', () => {
         nameAndXPStore.calculateLevel();
 
         expect(characterStore.$state._currentCharacter.remainingHitDice).toBe(0);
+      });
+
+      it("Calls #quickStats store's #updateProficiencyBonus()", () => {
+        const nameAndXPStore = useNameAndXPStore();
+        const quickStatsStore = useQuickStatsStore();
+        const spy = vi.spyOn(quickStatsStore, 'updateProficiencyBonus');
+
+        nameAndXPStore.calculateLevel();
+
+        expect(spy).toHaveBeenCalled();
       });
     });
 
