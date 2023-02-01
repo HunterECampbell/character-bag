@@ -150,6 +150,12 @@
     },
     "equipment": {
       "title": "Equipment"
+    },
+    "spells": {
+      "title": "Spells"
+    },
+    "proficiencies": {
+      "title": "Proficiencies"
     }
   }
 }
