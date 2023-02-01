@@ -9,7 +9,9 @@ const deathSavesStore = useDeathSavesStore();
 
 <template>
   <section id="death-saves-area" class="width-100-percent flex-column-center">
-    <h1 id="death-saves-title" class="my-0">{{ $t('character_sheet.death_saves.title') }}</h1>
+    <h1 id="death-saves-title" class="header my-0">
+      {{ $t('character_sheet.death_saves.title') }}
+    </h1>
 
     <div class="flex-center-row">
       <div id="succeeded-save-area" class="save-area flex-center-column">
@@ -43,10 +45,6 @@ const deathSavesStore = useDeathSavesStore();
 
 <style lang="scss" scoped>
 #death-saves-area {
-  #death-saves-title {
-    font-size: 32px;
-  }
-
   $save-area-x-margin: 64px;
   .save-area {
     margin-left: $save-area-x-margin;

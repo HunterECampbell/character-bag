@@ -67,7 +67,7 @@ const loginSucceeded = async (response: CredentialResponse): Promise<void> => {
   >
     <section id="login-main-top-area" class="flex-center-column">
       <BagLoginIcon id="login-icon" />
-      <h1 class="h-main">{{ $t('login.header') }}</h1>
+      <h1 class="header">{{ $t('login.header') }}</h1>
       <!-- TODO: This should include a link to the Welcome Page. Something like "Learn More". -->
     </section>
 

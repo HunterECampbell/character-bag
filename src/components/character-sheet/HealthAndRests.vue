@@ -200,7 +200,9 @@ const toggleTakeDamageModal = (): void => {
 
 <template>
   <section id="health-and-rests-area" class="width-100-percent flex-column-center">
-    <h1 id="health-title" class="my-0">{{ $t('character_sheet.health_and_rests.title') }}</h1>
+    <h1 id="health-title" class="header my-0">
+      {{ $t('character_sheet.health_and_rests.title') }}
+    </h1>
 
     <div id="max-and-temporary-hp-area" class="mt-6 flex">
       <my-input
@@ -490,13 +492,10 @@ const toggleTakeDamageModal = (): void => {
 
 <style lang="scss" scoped>
 #health-and-rests-area {
-  #health-title {
-    font-size: 32px;
-  }
-
+  $modal-button-x-margin: 16px;
   .modal-button {
-    margin-left: 16px;
-    margin-right: 16px;
+    margin-left: $modal-button-x-margin;
+    margin-right: $modal-button-x-margin;
   }
 
   .modal {

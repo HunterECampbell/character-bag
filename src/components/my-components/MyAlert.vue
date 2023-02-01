@@ -67,6 +67,7 @@ const alertTypes = [
 #my-alert {
   position: absolute;
   z-index: 1000;
+  color: black;
 
   #success-icon {
     color: $success;

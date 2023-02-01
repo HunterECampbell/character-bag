@@ -16,6 +16,10 @@ export interface Character {
     succeeded: DeathSave;
     failed: DeathSave;
   };
+  armorClass: number;
+  proficiencyBonus: ProficiencyBonus;
+  initiative: number;
+  speed: number;
 }
 
 export type DeathSave = [boolean, boolean, boolean];
@@ -41,5 +45,7 @@ export type Level =
   | 18
   | 19
   | 20;
+
+export type ProficiencyBonus = 2 | 3 | 4 | 5 | 6;
 
 export type SaveIndex = 0 | 1 | 2;
