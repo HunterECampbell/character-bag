@@ -23,6 +23,7 @@ export interface Character {
   equipment: string;
   spells: string;
   proficiencies: string;
+  notes: string;
 }
 
 export type DeathSave = [boolean, boolean, boolean];

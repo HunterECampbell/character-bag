@@ -1,0 +1,36 @@
+<script lang="ts" setup>
+import { computed } from 'vue';
+import { useNotesStore } from '@/stores/character/notes/notes.store';
+
+import MyTextarea from '../my-components/MyTextarea.vue';
+
+const notesStore = useNotesStore();
+
+const notesComputed = computed({
+  get(): string {
+    return notesStore.notes;
+  },
+  set(value: string): void {
+    notesStore.setNotes(value);
+  },
+});
+
+const setNotes = (value: string): void => {
+  notesComputed.value = value;
+};
+</script>
+
+<template>
+  <h1 id="notes-title" class="header my-0">
+    {{ $t('character_sheet.notes.title') }}
+  </h1>
+
+  <my-textarea
+    class="mt-6"
+    :name="$t('character_sheet.notes.title')"
+    :value="notesComputed"
+    @input="setNotes"
+  />
+</template>
+
+<style lang="scss" scoped></style>
