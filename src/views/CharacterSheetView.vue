@@ -15,6 +15,7 @@ import EquipmentArea from '@/components/character-sheet/EquipmentArea.vue';
 import SpellsArea from '@/components/character-sheet/SpellsArea.vue';
 import ProficienciesArea from '@/components/character-sheet/ProficienciesArea.vue';
 import InventoryArea from '@/components/character-sheet/InventoryArea.vue';
+import DescriptionArea from '@/components/character-sheet/DescriptionArea.vue';
 import NotesArea from '@/components/character-sheet/NotesArea.vue';
 
 const characterStore = useCharacterStore();
@@ -56,6 +57,9 @@ onUnmounted(() => {
     <!-- Stats goes here -->
 
     <InventoryArea />
+    <my-divider />
+
+    <DescriptionArea />
     <my-divider />
 
     <NotesArea />

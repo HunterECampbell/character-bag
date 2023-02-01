@@ -160,6 +160,12 @@
     "inventory": {
       "title": "Inventory"
     },
+    "description": {
+      "title": "Description",
+      "languages": "Languages",
+      "description": "Character Description",
+      "background": "Background"
+    },
     "notes": {
       "title": "Notes"
     }

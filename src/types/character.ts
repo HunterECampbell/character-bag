@@ -24,6 +24,9 @@ export interface Character {
   spells: string;
   proficiencies: string;
   inventory: string;
+  languages: string;
+  description: string;
+  background: string;
   notes: string;
 }
 

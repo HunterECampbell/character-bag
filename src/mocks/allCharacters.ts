@@ -63,5 +63,8 @@ export const emptyCharacterMock: Character = {
   spells: '',
   proficiencies: '',
   inventory: '',
+  languages: '',
+  description: '',
+  background: '',
   notes: '',
 };
