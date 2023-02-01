@@ -19,6 +19,7 @@ const handleInput = (e: Event): void => {
       class="my-textarea px-3 py-1 rounded-sm overflow"
       wrap="hard"
       :value="modelValue ?? value"
+      :title="props.name"
       @input="handleInput"
     />
     <label :for="`my-textarea-${props.name}`" class="my-textarea-label">{{ props.name }}</label>

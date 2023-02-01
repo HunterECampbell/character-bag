@@ -157,6 +157,9 @@
     "proficiencies": {
       "title": "Proficiencies"
     },
+    "inventory": {
+      "title": "Inventory"
+    },
     "notes": {
       "title": "Notes"
     }

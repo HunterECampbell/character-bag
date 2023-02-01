@@ -10,6 +10,7 @@ const props = defineProps<{
   max?: string;
   min?: string;
   modelValue?: string;
+  title?: string;
   value?: string;
 }>();
 
@@ -27,7 +28,7 @@ const handleInput = (e: Event): void => {
     <input
       :id="`my-input-${props.name}`"
       class="my-input px-3 py-1 rounded-sm transition"
-      :title="props.name"
+      :title="props.name || props.title"
       :type="type"
       :value="modelValue ?? value"
       :max="max"

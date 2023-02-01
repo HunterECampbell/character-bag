@@ -23,6 +23,7 @@ export interface Character {
   equipment: string;
   spells: string;
   proficiencies: string;
+  inventory: string;
   notes: string;
 }
 
