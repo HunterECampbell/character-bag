@@ -11,6 +11,7 @@ import NameAndXP from '@/components/character-sheet/NameAndXP.vue';
 import HealthAndRests from '@/components/character-sheet/HealthAndRests.vue';
 import DeathSaves from '@/components/character-sheet/DeathSaves.vue';
 import QuickStats from '@/components/character-sheet/QuickStats.vue';
+import EquipmentArea from '@/components/character-sheet/EquipmentArea.vue';
 
 const characterStore = useCharacterStore();
 const healthAndRestsStore = useHealthAndRestsStore();
@@ -37,6 +38,9 @@ onUnmounted(() => {
     <my-divider v-if="healthAndRestsStore.currentHP === 0" />
 
     <QuickStats />
+    <my-divider />
+
+    <EquipmentArea />
     <my-divider />
   </my-card>
 </template>

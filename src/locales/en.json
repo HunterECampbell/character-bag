@@ -147,6 +147,9 @@
       "proficiency_bonus": "Proficiency Bonus",
       "initiative": "Initiative",
       "speed": "Speed"
+    },
+    "equipment": {
+      "title": "Equipment"
     }
   }
 }

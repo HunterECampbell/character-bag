@@ -59,4 +59,5 @@ export const emptyCharacterMock: Character = {
   proficiencyBonus: 2,
   initiative: 0,
   speed: 0,
+  equipment: '',
 };

@@ -20,6 +20,7 @@ export interface Character {
   proficiencyBonus: ProficiencyBonus;
   initiative: number;
   speed: number;
+  equipment: string;
 }
 
 export type DeathSave = [boolean, boolean, boolean];
