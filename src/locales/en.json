@@ -162,7 +162,7 @@
     },
     "description": {
       "title": "Description",
-      "languages": "Languages",
+      "languages": "Known Languages",
       "description": "Character Description",
       "background": "Background"
     },

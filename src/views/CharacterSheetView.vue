@@ -29,7 +29,7 @@ onUnmounted(() => {
 <template>
   <my-card
     id="character-sheet-view"
-    class="pa-4 overflow flex flex-column"
+    class="pa-4 pb-6 overflow flex flex-column"
     height="90%"
     width="80%"
   >
@@ -51,10 +51,10 @@ onUnmounted(() => {
     <SpellsArea />
     <my-divider />
 
+    <!-- Stats goes here -->
+
     <ProficienciesArea />
     <my-divider />
-
-    <!-- Stats goes here -->
 
     <InventoryArea />
     <my-divider />
