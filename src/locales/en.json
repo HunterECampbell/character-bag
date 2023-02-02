@@ -154,6 +154,12 @@
     "spells": {
       "title": "Spells"
     },
+    "racial_traits": {
+      "title": "Racial Traits"
+    },
+    "class_features": {
+      "title": "Class Features"
+    },
     "proficiencies": {
       "title": "Proficiencies"
     },
