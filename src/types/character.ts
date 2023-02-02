@@ -20,6 +20,14 @@ export interface Character {
   proficiencyBonus: ProficiencyBonus;
   initiative: number;
   speed: number;
+  equipment: string;
+  spells: string;
+  proficiencies: string;
+  inventory: string;
+  languages: string;
+  description: string;
+  background: string;
+  notes: string;
 }
 
 export type DeathSave = [boolean, boolean, boolean];

@@ -10,6 +10,7 @@ const props = defineProps<{
   max?: string;
   min?: string;
   modelValue?: string;
+  title?: string;
   value?: string;
 }>();
 
@@ -26,8 +27,8 @@ const handleInput = (e: Event): void => {
   <div class="my-input-area width-100-percent flex flex-column" :class="{ 'large-input': large }">
     <input
       :id="`my-input-${props.name}`"
-      class="my-input px-3 py-1 rounded-sm"
-      :title="props.name"
+      class="my-input px-3 py-1 rounded-sm transition"
+      :title="props.name || props.title"
       :type="type"
       :value="modelValue ?? value"
       :max="max"
@@ -36,7 +37,9 @@ const handleInput = (e: Event): void => {
       @blur="emitBlur"
       @input="handleInput"
     />
-    <label :for="`my-input-${props.name}`" class="my-input-label">{{ props.name }}</label>
+    <label :for="`my-input-${props.name}`" class="my-input-label transition">
+      {{ props.name }}
+    </label>
   </div>
 </template>
 
@@ -45,8 +48,6 @@ const handleInput = (e: Event): void => {
   text-align: left;
 
   .my-input-label {
-    @extend .transition;
-
     order: 1;
   }
 
@@ -58,8 +59,6 @@ const handleInput = (e: Event): void => {
     &:focus {
       border-color: $primary;
     }
-
-    @extend .transition;
 
     order: 2;
     font-size: 16px;

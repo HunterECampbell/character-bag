@@ -11,6 +11,12 @@ import NameAndXP from '@/components/character-sheet/NameAndXP.vue';
 import HealthAndRests from '@/components/character-sheet/HealthAndRests.vue';
 import DeathSaves from '@/components/character-sheet/DeathSaves.vue';
 import QuickStats from '@/components/character-sheet/QuickStats.vue';
+import EquipmentArea from '@/components/character-sheet/EquipmentArea.vue';
+import SpellsArea from '@/components/character-sheet/SpellsArea.vue';
+import ProficienciesArea from '@/components/character-sheet/ProficienciesArea.vue';
+import InventoryArea from '@/components/character-sheet/InventoryArea.vue';
+import DescriptionArea from '@/components/character-sheet/DescriptionArea.vue';
+import NotesArea from '@/components/character-sheet/NotesArea.vue';
 
 const characterStore = useCharacterStore();
 const healthAndRestsStore = useHealthAndRestsStore();
@@ -23,7 +29,7 @@ onUnmounted(() => {
 <template>
   <my-card
     id="character-sheet-view"
-    class="pa-4 overflow flex flex-column"
+    class="pa-4 pb-6 overflow flex flex-column"
     height="90%"
     width="80%"
   >
@@ -38,5 +44,24 @@ onUnmounted(() => {
 
     <QuickStats />
     <my-divider />
+
+    <EquipmentArea />
+    <my-divider />
+
+    <SpellsArea />
+    <my-divider />
+
+    <!-- Stats goes here -->
+
+    <ProficienciesArea />
+    <my-divider />
+
+    <InventoryArea />
+    <my-divider />
+
+    <DescriptionArea />
+    <my-divider />
+
+    <NotesArea />
   </my-card>
 </template>

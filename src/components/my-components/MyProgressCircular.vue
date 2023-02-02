@@ -38,6 +38,7 @@ const emitInputUpdate = (value: string): void => {
               class="progress-input"
               :value="props.displayValue.toString()"
               :type="props.inputType"
+              :title="props.label"
               :max="max"
               :min="min"
               name=""
