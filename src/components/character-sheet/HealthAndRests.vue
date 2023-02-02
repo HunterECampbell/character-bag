@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { computed, ref } from 'vue';
+import { useAbilityScoresStore } from '@/stores/character/abilityScores/abilityScores.store';
 import { useCharacterStore } from '@/stores/character/character.store';
 import { useDeathSavesStore } from '@/stores/character/deathSaves/deathSaves.store';
 import { useHealthAndRestsStore } from '@/stores/character/healthAndRests/healthAndRests.store';
@@ -18,6 +19,7 @@ import MyInput from '../my-components/MyInput.vue';
 import MyModal from '../my-components/MyModal.vue';
 import MyProgressCircular from '../my-components/MyProgressCircular.vue';
 
+const abilityScoresStore = useAbilityScoresStore();
 const characterStore = useCharacterStore();
 const deathSavesStore = useDeathSavesStore();
 const healthAndRestsStore = useHealthAndRestsStore();
@@ -69,6 +71,9 @@ const characterTemporaryHP = computed({
   set(value: string): void {
     healthAndRestsStore.setTemporaryHP(parseInt(value));
   },
+});
+const constitutionBonus = computed((): number => {
+  return abilityScoresStore.calculateAbilityScoreBonus(abilityScoresStore.constitution);
 });
 const damageReceivedComputed = computed({
   get(): string {
@@ -384,9 +389,8 @@ const toggleTakeDamageModal = (): void => {
 
         <div id="short-rest-roll-area">
           <h2 id="short-rest-roll-title-1" class="short-rest-subtitle mt-10 mb-1">
-            <!-- TODO: Add constitution bonus to labels -->
             {{ $t('character_sheet.health_and_rests.short_rest_modal.roll.start') }}
-            {{ shortRestHitDice }}d{{ shortRestDice }}
+            {{ shortRestHitDice }}d{{ shortRestDice }} + {{ constitutionBonus }}
             <span v-if="shortRestHitDice > 1">
               {{ $t('character_sheet.health_and_rests.short_rest_modal.roll.end') }}
             </span>

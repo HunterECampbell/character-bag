@@ -103,7 +103,6 @@ const updateAbilityScore = ({ id, value }: { id: string; value: string }): void 
 
 <template>
   <section id="ability-scores-area" class="width-100-percent flex-column-center">
-    {{ abilityScoresStore }}
     <h1 id="ability-scores-title" class="header my-0">
       {{ $t('character_sheet.ability_scores.title') }}
     </h1>

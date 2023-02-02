@@ -1,4 +1,5 @@
 import { defineStore } from 'pinia';
+import { useAbilityScoresStore } from '../abilityScores/abilityScores.store';
 import { useCharacterStore } from '../character.store';
 import { useDeathSavesStore } from '../deathSaves/deathSaves.store';
 import type { HitDiceDie, Level } from '@/types';
@@ -75,9 +76,12 @@ export const useHealthAndRestsStore = defineStore('healthAndRests', {
 
   actions: {
     autoRollShortRest(): void {
+      const abilityScoresStore = useAbilityScoresStore();
+
       let value =
         Math.floor(Math.random() * (this.maximumHealing - this.shortRestHitDice + 1)) +
         this.shortRestHitDice;
+      value += abilityScoresStore.calculateAbilityScoreBonus(abilityScoresStore.constitution);
       if (value > this.totalMaxHP) value = this.totalMaxHP;
 
       this.setShortRestRecovery(value);
