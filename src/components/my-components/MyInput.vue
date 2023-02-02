@@ -3,13 +3,13 @@ import type { InputType } from '@/types';
 
 const emit = defineEmits(['blur', 'input', 'update:model-value']);
 const props = defineProps<{
-  name: string;
   type: InputType;
   disabled?: boolean;
   large?: boolean;
   max?: string;
   min?: string;
   modelValue?: string;
+  name?: string;
   title?: string;
   value?: string;
 }>();
@@ -28,6 +28,7 @@ const handleInput = (e: Event): void => {
     <input
       :id="`my-input-${props.name}`"
       class="my-input px-3 py-1 rounded-sm transition"
+      :class="{ 'number-input': props.type === 'number' }"
       :title="props.name || props.title"
       :type="type"
       :value="modelValue ?? value"

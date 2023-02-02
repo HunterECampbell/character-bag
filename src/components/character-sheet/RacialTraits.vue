@@ -21,16 +21,18 @@ const setRacialTraits = (value: string): void => {
 </script>
 
 <template>
-  <h1 id="racial-traits-title" class="header my-0">
-    {{ $t('character_sheet.racial_traits.title') }}
-  </h1>
+  <section id="racial-traits-area" class="width-100-percent flex-column-center">
+    <h1 id="racial-traits-title" class="header my-0">
+      {{ $t('character_sheet.racial_traits.title') }}
+    </h1>
 
-  <my-textarea
-    class="mt-6"
-    :name="$t('character_sheet.racial_traits.title')"
-    :value="racialTraitsComputed"
-    @input="setRacialTraits"
-  />
+    <my-textarea
+      class="mt-6"
+      :name="$t('character_sheet.racial_traits.title')"
+      :value="racialTraitsComputed"
+      @input="setRacialTraits"
+    />
+  </section>
 </template>
 
 <style lang="scss" scoped></style>

@@ -1,3 +1,22 @@
+import type { Component, ComputedRef } from 'vue';
+
+export interface AbilityScoreDisplayData {
+  id: string;
+  name: string;
+  abbreviation: string;
+  icon: Component;
+  bonus: ComputedRef<number>;
+}
+
+export interface AbilityScores {
+  charisma: number;
+  constitution: number;
+  dexterity: number;
+  intelligence: number;
+  strength: number;
+  wisdom: number;
+}
+
 export type BasicCharacter = Pick<Character, 'uuid' | 'name' | 'race' | 'characterClass'>;
 
 export interface Character {
@@ -22,6 +41,7 @@ export interface Character {
   speed: number;
   equipment: string;
   spells: string;
+  abilityScores: AbilityScores;
   racialTraits: string;
   classFeatures: string;
   proficiencies: string;

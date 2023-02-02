@@ -21,16 +21,18 @@ const setNotes = (value: string): void => {
 </script>
 
 <template>
-  <h1 id="notes-title" class="header my-0">
-    {{ $t('character_sheet.notes.title') }}
-  </h1>
+  <section id="notes-area" class="width-100-percent flex-column-center">
+    <h1 id="notes-title" class="header my-0">
+      {{ $t('character_sheet.notes.title') }}
+    </h1>
 
-  <my-textarea
-    class="mt-6"
-    :name="$t('character_sheet.notes.title')"
-    :value="notesComputed"
-    @input="setNotes"
-  />
+    <my-textarea
+      class="mt-6"
+      :name="$t('character_sheet.notes.title')"
+      :value="notesComputed"
+      @input="setNotes"
+    />
+  </section>
 </template>
 
 <style lang="scss" scoped></style>

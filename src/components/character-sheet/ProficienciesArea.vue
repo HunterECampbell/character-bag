@@ -21,16 +21,18 @@ const setProficiencies = (value: string): void => {
 </script>
 
 <template>
-  <h1 id="proficiencies-title" class="header my-0">
-    {{ $t('character_sheet.proficiencies.title') }}
-  </h1>
+  <section id="proficiencies-area" class="width-100-percent flex-column-center">
+    <h1 id="proficiencies-title" class="header my-0">
+      {{ $t('character_sheet.proficiencies.title') }}
+    </h1>
 
-  <my-textarea
-    class="mt-6"
-    :name="$t('character_sheet.proficiencies.title')"
-    :value="proficienciesComputed"
-    @input="setProficiencies"
-  />
+    <my-textarea
+      class="mt-6"
+      :name="$t('character_sheet.proficiencies.title')"
+      :value="proficienciesComputed"
+      @input="setProficiencies"
+    />
+  </section>
 </template>
 
 <style lang="scss" scoped></style>

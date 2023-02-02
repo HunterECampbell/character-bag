@@ -1,6 +1,7 @@
 import { createTestingPinia } from '@pinia/testing';
 import { HitDiceDieOptions } from '@/types';
 
+import { useAbilityScoresStore } from '../../abilityScores/abilityScores.store';
 import { useCharacterStore } from '@/stores/character/character.store';
 import { initialState, useHealthAndRestsStore } from '../healthAndRests.store';
 
@@ -229,6 +230,17 @@ describe('stores/character/nameAndXP.store', () => {
             healthAndRestsStore.totalMaxHP,
           );
         }
+      });
+
+      it("Adds constitution bonus by using #abilityScore store's #calculateAbilityScoreBonus with #constitution", () => {
+        const abilityScoresStore = useAbilityScoresStore();
+        const healthAndRestsStore = useHealthAndRestsStore();
+        const spy = vi.spyOn(abilityScoresStore, 'calculateAbilityScoreBonus');
+
+        healthAndRestsStore.autoRollShortRest();
+
+        expect(spy).toHaveBeenCalled();
+        expect(spy).toHaveBeenCalledWith(abilityScoresStore.constitution);
       });
     });
     describe('#setCurrentHP', () => {
