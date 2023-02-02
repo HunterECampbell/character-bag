@@ -152,7 +152,6 @@ const setCurrentHP = (value: string): void => {
   characterCurrentHP.value = value;
 };
 const setShortRestRecovery = (value: string): void => {
-  // TODO: Add constitution bonus to recovery value
   shortRestRecoveryComputed.value = value;
 };
 const takeDamage = (): void => {
