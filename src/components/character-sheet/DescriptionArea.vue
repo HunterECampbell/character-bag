@@ -43,30 +43,32 @@ const setLanguages = (value: string): void => {
 </script>
 
 <template>
-  <h1 id="description-title" class="header my-0">
-    {{ $t('character_sheet.description.title') }}
-  </h1>
+  <section id="description-area" class="width-100-percent flex-column-center">
+    <h1 id="description-title" class="header my-0">
+      {{ $t('character_sheet.description.title') }}
+    </h1>
 
-  <my-textarea
-    class="mt-6"
-    :name="$t('character_sheet.description.languages')"
-    :value="languagesComputed"
-    @input="setLanguages"
-  />
+    <my-textarea
+      class="mt-6"
+      :name="$t('character_sheet.description.languages')"
+      :value="languagesComputed"
+      @input="setLanguages"
+    />
 
-  <my-textarea
-    class="mt-6"
-    :name="$t('character_sheet.description.description')"
-    :value="descriptionComputed"
-    @input="setDescription"
-  />
+    <my-textarea
+      class="mt-6"
+      :name="$t('character_sheet.description.description')"
+      :value="descriptionComputed"
+      @input="setDescription"
+    />
 
-  <my-textarea
-    class="mt-6"
-    :name="$t('character_sheet.description.background')"
-    :value="backgroundComputed"
-    @input="setBackground"
-  />
+    <my-textarea
+      class="mt-6"
+      :name="$t('character_sheet.description.background')"
+      :value="backgroundComputed"
+      @input="setBackground"
+    />
+  </section>
 </template>
 
 <style lang="scss" scoped></style>

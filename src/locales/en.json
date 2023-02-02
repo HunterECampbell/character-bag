@@ -154,6 +154,33 @@
     "spells": {
       "title": "Spells"
     },
+    "ability_scores": {
+      "title": "Ability Scores",
+      "charisma": {
+        "title": "Charisma",
+        "abbreviation": "CHA"
+      },
+      "constitution": {
+        "title": "Constitution",
+        "abbreviation": "CON"
+      },
+      "dexterity": {
+        "title": "Dexterity",
+        "abbreviation": "DEX"
+      },
+      "intelligence": {
+        "title": "Intelligence",
+        "abbreviation": "INT"
+      },
+      "strength": {
+        "title": "Strength",
+        "abbreviation": "STR"
+      },
+      "wisdom": {
+        "title": "Wisdom",
+        "abbreviation": "WIS"
+      }
+    },
     "racial_traits": {
       "title": "Racial Traits"
     },
