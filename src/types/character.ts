@@ -22,6 +22,8 @@ export interface Character {
   speed: number;
   equipment: string;
   spells: string;
+  racialTraits: string;
+  classFeatures: string;
   proficiencies: string;
   inventory: string;
   languages: string;
