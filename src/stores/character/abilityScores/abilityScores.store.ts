@@ -2,33 +2,33 @@ import { defineStore } from 'pinia';
 import { useCharacterStore } from '../character.store';
 import { constrainedNumberInput } from '@/utils';
 
-export const useAbilityScores = defineStore('abilityScores', {
+export const useAbilityScoresStore = defineStore('abilityScores', {
   persist: {
     storage: sessionStorage,
   },
 
   getters: {
-    charismaLevel: (): number => {
+    charisma: (): number => {
       const characterStore = useCharacterStore();
       return characterStore._currentCharacter.abilityScores.charisma;
     },
-    constitutionLevel: (): number => {
+    constitution: (): number => {
       const characterStore = useCharacterStore();
       return characterStore._currentCharacter.abilityScores.constitution;
     },
-    dexterityLevel: (): number => {
+    dexterity: (): number => {
       const characterStore = useCharacterStore();
       return characterStore._currentCharacter.abilityScores.dexterity;
     },
-    intelligenceLevel: (): number => {
+    intelligence: (): number => {
       const characterStore = useCharacterStore();
       return characterStore._currentCharacter.abilityScores.intelligence;
     },
-    strengthLevel: (): number => {
+    strength: (): number => {
       const characterStore = useCharacterStore();
       return characterStore._currentCharacter.abilityScores.strength;
     },
-    wisdomLevel: (): number => {
+    wisdom: (): number => {
       const characterStore = useCharacterStore();
       return characterStore._currentCharacter.abilityScores.wisdom;
     },
@@ -38,37 +38,37 @@ export const useAbilityScores = defineStore('abilityScores', {
     calculateAbilityScoreBonus(value: number): number {
       return Math.floor((value - 10) / 2);
     },
-    setCharismaLevel(value: number): void {
+    setCharisma(value: number): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.abilityScores.charisma = isNaN(value)
         ? 0
         : constrainedNumberInput({ value, max: 30 });
     },
-    setConstitutionLevel(value: number): void {
+    setConstitution(value: number): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.abilityScores.constitution = isNaN(value)
         ? 0
         : constrainedNumberInput({ value, max: 30 });
     },
-    setDexterityLevel(value: number): void {
+    setDexterity(value: number): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.abilityScores.dexterity = isNaN(value)
         ? 0
         : constrainedNumberInput({ value, max: 30 });
     },
-    setIntelligenceLevel(value: number): void {
+    setIntelligence(value: number): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.abilityScores.intelligence = isNaN(value)
         ? 0
         : constrainedNumberInput({ value, max: 30 });
     },
-    setStrengthLevel(value: number): void {
+    setStrength(value: number): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.abilityScores.strength = isNaN(value)
         ? 0
         : constrainedNumberInput({ value, max: 30 });
     },
-    setWisdomLevel(value: number): void {
+    setWisdom(value: number): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.abilityScores.wisdom = isNaN(value)
         ? 0

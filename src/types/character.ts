@@ -1,3 +1,13 @@
+import type { Component, ComputedRef } from 'vue';
+
+export interface AbilityScoreDisplayData {
+  id: string;
+  name: string;
+  abbreviation: string;
+  icon: Component;
+  bonus: ComputedRef<number>;
+}
+
 export interface AbilityScores {
   charisma: number;
   constitution: number;

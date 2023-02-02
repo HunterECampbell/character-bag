@@ -156,6 +156,7 @@
     },
     "ability_scores": {
       "title": "Ability Scores",
+      "bonus": "Bonus Modifier",
       "charisma": {
         "title": "Charisma",
         "abbreviation": "CHA"
