@@ -14,6 +14,7 @@ import QuickStats from '@/components/character-sheet/QuickStats.vue';
 import EquipmentArea from '@/components/character-sheet/EquipmentArea.vue';
 import SpellsArea from '@/components/character-sheet/SpellsArea.vue';
 import AbilityScores from '@/components/character-sheet/AbilityScores.vue';
+import SkillsArea from '@/components/character-sheet/SkillsArea.vue';
 import RacialTraits from '@/components/character-sheet/RacialTraits.vue';
 import ClassFeatures from '@/components/character-sheet/ClassFeatures.vue';
 import ProficienciesArea from '@/components/character-sheet/ProficienciesArea.vue';
@@ -57,7 +58,8 @@ onUnmounted(() => {
     <AbilityScores />
     <my-divider />
 
-    <!-- Stats goes here -->
+    <SkillsArea />
+    <my-divider />
 
     <RacialTraits />
     <my-divider />
