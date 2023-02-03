@@ -101,3 +101,9 @@ export interface Skills {
   stealth: number;
   survival: number;
 }
+
+export interface SkillsDisplayData {
+  id: string;
+  name: string;
+  abbreviation: string;
+}

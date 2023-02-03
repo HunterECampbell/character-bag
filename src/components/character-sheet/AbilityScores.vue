@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n';
 import { useAbilityScoresStore } from '@/stores/character/abilityScores/abilityScores.store';
 import type { AbilityScoreDisplayData } from '@/types';
 
-import AbilityScore from '../general/AbilityScore.vue';
+import AbilityScoreDisplay from '../general/AbilityScoreDisplay.vue';
 
 import statsStrengthIcon from '@/assets/svg-components/stats-strength-icon.vue';
 import statsDexterityIcon from '@/assets/svg-components/stats-dexterity-icon.vue';
@@ -108,7 +108,7 @@ const updateAbilityScore = ({ id, value }: { id: string; value: string }): void 
     </h1>
 
     <div id="ability-scores-display-area" class="flex-center-row flex-wrap">
-      <AbilityScore
+      <AbilityScoreDisplay
         v-for="abilityScore in abilityScores"
         :key="`${abilityScore.id}-${abilityUpdated}`"
         class="ma-4"
