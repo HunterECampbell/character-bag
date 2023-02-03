@@ -32,6 +32,7 @@ const emitInputUpdate = (value: string): void => {
         min="-5"
         max="10"
         :name="$t('character_sheet.skills.bonus')"
+        :title="`${props.skillData.name} ${$t('character_sheet.skills.bonus')}`"
         large
         @blur="emitBlur"
         @input="emitInputUpdate"
@@ -41,7 +42,7 @@ const emitInputUpdate = (value: string): void => {
 </template>
 
 <style lang="scss" scoped>
-$skill-size: 140px;
+$skill-size: 160px;
 .skill-display {
   max-height: $skill-size;
   max-width: $skill-size;
@@ -62,7 +63,7 @@ $skill-size: 140px;
     flex-grow: 1;
 
     .skill-bonus-input {
-      width: 115px;
+      width: 135px;
       margin: 0 auto;
 
       ::v-deep(.my-input) {
@@ -71,7 +72,7 @@ $skill-size: 140px;
       }
 
       ::v-deep(.my-input-label) {
-        font-size: 14px;
+        font-size: 16px;
       }
     }
   }

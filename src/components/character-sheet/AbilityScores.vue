@@ -123,7 +123,7 @@ const updateAbilityScore = ({ id, value }: { id: string; value: string }): void 
 <style lang="scss" scoped>
 #ability-scores-area {
   #ability-scores-display-area {
-    // 250px is AbilityScore size, 16px is x margin
+    // 250px is AbilityScoreDisplay size, 16px is x margin
     max-width: calc(250px * 3 + 16px * 6);
     margin: 8px auto 0 auto;
   }
