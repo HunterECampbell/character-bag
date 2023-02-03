@@ -29,7 +29,7 @@ const handleInput = (e: Event): void => {
       :id="`my-input-${props.name}`"
       class="my-input px-3 py-1 rounded-sm transition"
       :class="{ 'number-input': props.type === 'number' }"
-      :title="props.name || props.title"
+      :title="props.title || props.name"
       :type="type"
       :value="modelValue ?? value"
       :max="max"

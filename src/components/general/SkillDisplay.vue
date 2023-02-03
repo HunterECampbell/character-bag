@@ -1,0 +1,80 @@
+<script lang="ts" setup>
+import { useSkillsStore } from '@/stores/skills/skills.store';
+import type { SkillsDisplayData } from '@/types';
+
+import MyInput from '../my-components/MyInput.vue';
+
+const emit = defineEmits(['blur', 'input-update']);
+const props = defineProps<{
+  skillData: SkillsDisplayData;
+}>();
+
+const skillsStore = useSkillsStore();
+
+const emitBlur = (): void => {
+  emit('blur');
+};
+const emitInputUpdate = (value: string): void => {
+  emit('input-update', { id: props.skillData.id, value });
+};
+</script>
+
+<template>
+  <div class="skill-display rounded-sm flex-center-column">
+    <h2 class="skill-name mb-0 mt-2">{{ props.skillData.name }}</h2>
+    <p class="skill-abbreviation sub-text mt-0 mb-2">({{ props.skillData.abbreviation }})</p>
+
+    <div class="skill-input-area mt-n3 flex-center-column">
+      <my-input
+        :value="skillsStore[props.skillData.id as keyof typeof skillsStore].toString()"
+        class="skill-bonus-input"
+        type="number"
+        min="-5"
+        max="10"
+        :name="$t('character_sheet.skills.bonus')"
+        :title="`${props.skillData.name} ${$t('character_sheet.skills.bonus')}`"
+        large
+        @blur="emitBlur"
+        @input="emitInputUpdate"
+      />
+    </div>
+  </div>
+</template>
+
+<style lang="scss" scoped>
+$skill-size: 160px;
+.skill-display {
+  max-height: $skill-size;
+  max-width: $skill-size;
+  min-height: $skill-size;
+  min-width: $skill-size;
+  background: $secondary-background;
+  border: solid 5px $primary-background;
+
+  .skill-name {
+    font-size: 18px;
+  }
+
+  .skill-abbreviation {
+    font-size: 12px;
+  }
+
+  .skill-input-area {
+    flex-grow: 1;
+
+    .skill-bonus-input {
+      width: 135px;
+      margin: 0 auto;
+
+      ::v-deep(.my-input) {
+        text-align: center;
+        padding-left: 27px;
+      }
+
+      ::v-deep(.my-input-label) {
+        font-size: 16px;
+      }
+    }
+  }
+}
+</style>

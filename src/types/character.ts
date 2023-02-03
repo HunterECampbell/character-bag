@@ -42,6 +42,7 @@ export interface Character {
   equipment: string;
   spells: string;
   abilityScores: AbilityScores;
+  skills: Skills;
   racialTraits: string;
   classFeatures: string;
   proficiencies: string;
@@ -79,3 +80,30 @@ export type Level =
 export type ProficiencyBonus = 2 | 3 | 4 | 5 | 6;
 
 export type SaveIndex = 0 | 1 | 2;
+
+export interface Skills {
+  acrobatics: number;
+  animalHandling: number;
+  arcana: number;
+  athletics: number;
+  deception: number;
+  history: number;
+  insight: number;
+  intimidation: number;
+  investigation: number;
+  medicine: number;
+  nature: number;
+  perception: number;
+  performance: number;
+  persuasion: number;
+  religion: number;
+  sleightOfHand: number;
+  stealth: number;
+  survival: number;
+}
+
+export interface SkillsDisplayData {
+  id: string;
+  name: string;
+  abbreviation: string;
+}

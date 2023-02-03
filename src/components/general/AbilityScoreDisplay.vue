@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-import { ref } from 'vue';
 import { useAbilityScoresStore } from '@/stores/character/abilityScores/abilityScores.store';
 import type { AbilityScoreDisplayData } from '@/types';
 
@@ -12,8 +11,6 @@ const props = defineProps<{
 
 const abilityScoreStore = useAbilityScoresStore();
 
-const abilityUpdated = ref(0);
-
 const emitBlur = (): void => {
   emit('blur');
 };
@@ -23,7 +20,7 @@ const emitInputUpdate = (value: string): void => {
 </script>
 
 <template>
-  <div class="ability-score-area rounded-sm">
+  <div class="ability-score-display rounded-sm">
     <h2 class="ability-score-name mb-0 mt-2">{{ props.abilityScoreData.name }}</h2>
     <p class="ability-score-abbreviation sub-text mt-1 mb-2">
       ({{ props.abilityScoreData.abbreviation }})
@@ -32,9 +29,8 @@ const emitInputUpdate = (value: string): void => {
     <component :is="props.abilityScoreData.icon" class="ability-score-icon px-4" />
 
     <my-input
-      :key="abilityUpdated"
       :value="abilityScoreStore[props.abilityScoreData.id as keyof typeof abilityScoreStore].toString()"
-      class="ability-score-level-input pr-2"
+      class="ability-score-level-input"
       type="number"
       min="0"
       max="30"
@@ -51,7 +47,7 @@ const emitInputUpdate = (value: string): void => {
 
 <style lang="scss" scoped>
 $ability-score-size: 240px;
-.ability-score-area {
+.ability-score-display {
   max-height: $ability-score-size;
   max-width: $ability-score-size;
   min-height: $ability-score-size;
@@ -79,7 +75,7 @@ $ability-score-size: 240px;
 
     ::v-deep(.my-input) {
       text-align: center;
-      padding-left: 32px;
+      padding-left: 27px;
     }
   }
 }

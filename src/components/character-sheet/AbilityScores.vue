@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n';
 import { useAbilityScoresStore } from '@/stores/character/abilityScores/abilityScores.store';
 import type { AbilityScoreDisplayData } from '@/types';
 
-import AbilityScore from '../general/AbilityScore.vue';
+import AbilityScoreDisplay from '../general/AbilityScoreDisplay.vue';
 
 import statsStrengthIcon from '@/assets/svg-components/stats-strength-icon.vue';
 import statsDexterityIcon from '@/assets/svg-components/stats-dexterity-icon.vue';
@@ -108,7 +108,7 @@ const updateAbilityScore = ({ id, value }: { id: string; value: string }): void 
     </h1>
 
     <div id="ability-scores-display-area" class="flex-center-row flex-wrap">
-      <AbilityScore
+      <AbilityScoreDisplay
         v-for="abilityScore in abilityScores"
         :key="`${abilityScore.id}-${abilityUpdated}`"
         class="ma-4"
@@ -123,7 +123,7 @@ const updateAbilityScore = ({ id, value }: { id: string; value: string }): void 
 <style lang="scss" scoped>
 #ability-scores-area {
   #ability-scores-display-area {
-    // 250px is AbilityScore size, 16px is x margin
+    // 250px is AbilityScoreDisplay size, 16px is x margin
     max-width: calc(250px * 3 + 16px * 6);
     margin: 8px auto 0 auto;
   }
