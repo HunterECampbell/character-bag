@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia';
-import { useCharacterStore } from '../character/character.store';
+import { useCharacterStore } from '../character.store';
 import { constrainedNumberInput } from '@/utils';
 
 export const useSkillsStore = defineStore('skillsStore', {

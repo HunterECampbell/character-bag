@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useSkillsStore } from '@/stores/skills/skills.store';
+import { useSkillsStore } from '@/stores/character/skills/skills.store';
 import type { SkillsDisplayData } from '@/types';
 
 import SkillDisplay from '../general/SkillDisplay.vue';
