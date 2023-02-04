@@ -56,7 +56,7 @@ const setSpeed = (value: string): void => {
       {{ $t('character_sheet.quick_stats.title') }}
     </h1>
 
-    <div id="quick-stats-display-area" class="mt-8 flex-center-row">
+    <div id="quick-stats-display-area" class="mt-8 flex-center-row flex-wrap">
       <my-progress-circular
         id="armor-class"
         :key="armorClassUpdated"
@@ -109,4 +109,14 @@ const setSpeed = (value: string): void => {
   </section>
 </template>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.quick-stat {
+  width: 210px;
+}
+
+@media (max-width: $tablet) {
+  .quick-stat {
+    margin: 16px;
+  }
+}
+</style>

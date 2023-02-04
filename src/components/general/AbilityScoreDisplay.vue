@@ -79,4 +79,16 @@ $ability-score-size: 240px;
     }
   }
 }
+
+@media (max-width: $tablet) {
+  ::v-deep(.my-input) {
+    padding-left: 14px !important;
+  }
+}
+
+@media (max-height: $tablet) {
+  ::v-deep(.my-input) {
+    padding-left: 14px !important;
+  }
+}
 </style>

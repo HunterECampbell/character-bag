@@ -330,7 +330,7 @@ const toggleTakeDamageModal = (): void => {
       v-if="showShortRestModal"
       id="short-rest-modal"
       class="modal"
-      width="80%"
+      size="80%"
       :finish-button-label="$t('character_sheet.health_and_rests.short_rest_modal.buttons.rest')"
       :disable-finish-button="characterRemainingHitDice === 0"
       @click-outside="cancelShortRest"
@@ -355,11 +355,11 @@ const toggleTakeDamageModal = (): void => {
           <h2 id="short-rest-hit-dice-title" class="short-rest-subtitle mb-4">
             {{ $t('character_sheet.health_and_rests.short_rest_modal.hit_dice') }}
           </h2>
-          <div id="short-rest-hit-dice-buttons-area" class="flex-center-row">
+          <div id="short-rest-hit-dice-buttons-area" class="flex-center-row flex-wrap">
             <my-button-icon
               v-for="index in characterLevel"
               :key="index"
-              class="circle-button mx-2"
+              class="circle-button ma-2"
               :class="{ 'circle-button-selected': shortRestHitDice === index }"
               :disabled="index >= characterRemainingHitDice + 1"
               @click="selectShortRestHitDice(index as Level)"
@@ -543,6 +543,26 @@ const toggleTakeDamageModal = (): void => {
       }
 
       background: $primary;
+    }
+  }
+}
+
+@media (max-width: $tablet) {
+  #max-and-temporary-hp-area,
+  #rest-and-health-buttons-area {
+    flex-wrap: wrap;
+
+    #character-max-hp-input {
+      padding-right: 0;
+    }
+
+    #character-temporary-hp-input {
+      padding-left: 0;
+      padding-top: 8px;
+    }
+
+    .modal-button {
+      margin: 8px;
     }
   }
 }
