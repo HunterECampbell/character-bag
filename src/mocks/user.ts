@@ -11,7 +11,7 @@ const userHandlers = [
       ctx.status(200),
       ctx.json({
         uuid: uuidv4(),
-        theme: ThemeOptions.Ruby,
+        theme: ThemeOptions.Emerald,
       }),
     );
   }),
