@@ -104,22 +104,45 @@ describe('stores/user/user.store', () => {
         store.setTheme(newTheme);
         expect(state._userData.theme).toEqual(newTheme);
       });
+
+      it('Sets document style property', () => {
+        const store = useUserStore();
+        const spy = vi.spyOn(document.documentElement.style, 'setProperty');
+        const amberColor = '#f2cb05';
+
+        store.setTheme(ThemeOptions.Amber);
+
+        expect(spy).toHaveBeenCalled();
+        expect(spy).toHaveBeenCalledWith('--primary', amberColor);
+        expect(
+          window.getComputedStyle(document.documentElement).getPropertyValue('--primary'),
+        ).toBe(amberColor);
+      });
     });
 
     describe('#setUserData', () => {
+      const userData: UserData = {
+        email: 'test@test.com',
+        given_name: 'test here',
+        uuid: 'abc',
+        picture: 'test',
+        theme: ThemeOptions.Emerald,
+      };
+
       it('Sets #_userData', () => {
         const store = useUserStore();
         const state = store.$state;
-        const userData: UserData = {
-          email: 'test@test.com',
-          given_name: 'test here',
-          uuid: 'abc',
-          picture: 'test',
-          theme: ThemeOptions.Emerald,
-        };
 
         store.setUserData(userData);
         expect(state._userData).toEqual(userData);
+      });
+
+      it('Calls #setTheme', () => {
+        const store = useUserStore();
+        const spy = vi.spyOn(store, 'setTheme');
+
+        store.setUserData(userData);
+        expect(spy).toHaveBeenCalled();
       });
     });
   });
