@@ -200,4 +200,22 @@ const toggleAddXPModal = (): void => {
     font-size: 40px;
   }
 }
+
+@media (max-height: $tablet) {
+  #race-and-class-area,
+  #current-and-remaining-xp-area {
+    flex-wrap: wrap;
+
+    #character-race-input,
+    #current-xp-input {
+      padding-right: 0 !important;
+    }
+
+    #character-class-input,
+    #xp-to-level-input {
+      padding-left: 0 !important;
+      padding-top: 8px;
+    }
+  }
+}
 </style>
