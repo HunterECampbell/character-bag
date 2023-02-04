@@ -33,7 +33,6 @@ const goToSettings = (): void => {
 const logoutUser = (): void => {
   toggleProfileOptions();
   logout();
-  userStore.setTheme(ThemeOptions.Emerald);
 };
 const profileOptions: ProfileOption[] = [
   {
