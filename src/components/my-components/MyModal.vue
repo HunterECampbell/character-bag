@@ -67,6 +67,7 @@ const emitFinishClick = (): void => {
 
   .my-modal-card {
     border: solid 4px $primary;
+    overflow: auto;
   }
 }
 </style>
