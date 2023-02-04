@@ -77,4 +77,10 @@ $skill-size: 160px;
     }
   }
 }
+
+@media (max-width: $tablet) {
+  ::v-deep(.my-input) {
+    padding-left: 14px !important;
+  }
+}
 </style>
