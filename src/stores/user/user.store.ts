@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia';
-import { SessionStorageOptions, type UserData } from '@/types';
+import { SessionStorageOptions, ThemeOptions, type Theme, type UserData } from '@/types';
 
 import { loginAPI } from './user.api';
 
@@ -12,6 +12,7 @@ export const initialState: UserStoreState = {
     given_name: '',
     picture: '',
     uuid: '',
+    theme: ThemeOptions.Emerald,
   },
 };
 
@@ -23,6 +24,9 @@ export const useUserStore = defineStore('user', {
   state: (): UserStoreState => initialState,
 
   getters: {
+    theme: (state: UserStoreState): Theme => {
+      return state._userData.theme;
+    },
     userData: (state: UserStoreState): UserData => {
       return state._userData;
     },
@@ -42,6 +46,9 @@ export const useUserStore = defineStore('user', {
       }
 
       return retVal;
+    },
+    setTheme(value: Theme) {
+      this._userData.theme = value;
     },
     setUserData(payload: UserData) {
       this._userData = payload;

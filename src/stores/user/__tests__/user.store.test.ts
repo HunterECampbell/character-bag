@@ -4,7 +4,7 @@ import { initialState, useUserStore } from '@/stores/user/user.store';
 import type { UserStoreState } from '@/stores/user/user.store';
 import { server } from '@/mocks/handlers-server';
 import { sessionStorageMock } from '@/utils';
-import { SessionStorageOptions, type UserData } from '@/types';
+import { SessionStorageOptions, ThemeOptions, type UserData } from '@/types';
 
 Object.defineProperty(window, 'sessionStorage', {
   value: sessionStorageMock,
@@ -32,6 +32,7 @@ describe('stores/user/user.store', () => {
           given_name: '',
           picture: '',
           uuid: '',
+          theme: ThemeOptions.Emerald,
         },
       };
 
@@ -40,12 +41,18 @@ describe('stores/user/user.store', () => {
   });
 
   describe('#getters', () => {
-    describe('#userData', () => {
-      it("Returns state's #_userData", () => {
+    describe('#theme', () => {
+      it("Returns state's #_userData.theme", () => {
         const store = useUserStore();
-        expect(store.userData).toBe(store.$state._userData);
+        expect(store.theme).toBe(store.$state._userData.theme);
       });
-    });
+    }),
+      describe('#userData', () => {
+        it("Returns state's #_userData", () => {
+          const store = useUserStore();
+          expect(store.userData).toBe(store.$state._userData);
+        });
+      });
   });
 
   describe('#actions', () => {
@@ -88,6 +95,17 @@ describe('stores/user/user.store', () => {
       });
     });
 
+    describe('#setTheme', () => {
+      it('Sets #_userData.theme', () => {
+        const store = useUserStore();
+        const state = store.$state;
+        const newTheme = ThemeOptions.Amber;
+
+        store.setTheme(newTheme);
+        expect(state._userData.theme).toEqual(newTheme);
+      });
+    });
+
     describe('#setUserData', () => {
       it('Sets #_userData', () => {
         const store = useUserStore();
@@ -97,6 +115,7 @@ describe('stores/user/user.store', () => {
           given_name: 'test here',
           uuid: 'abc',
           picture: 'test',
+          theme: ThemeOptions.Emerald,
         };
 
         store.setUserData(userData);
