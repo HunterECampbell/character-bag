@@ -1,6 +1,6 @@
 export type Theme =
-  | 'garnet'
   | 'ruby'
+  | 'garnet'
   | 'carnelian'
   | 'sunstone'
   | 'amber'
@@ -15,11 +15,11 @@ export type Theme =
   | 'rhodochrosite'
   | 'diamond'
   | 'azeztulite'
-  | 'simbirsite'
-  | 'bronzite';
+  | 'bronzite'
+  | 'simbirsite';
 export enum ThemeOptions {
-  Garnet = 'garnet',
   Ruby = 'ruby',
+  Garnet = 'garnet',
   Carnelian = 'carnelian',
   Sunstone = 'sunstone',
   Amber = 'amber',
@@ -34,8 +34,8 @@ export enum ThemeOptions {
   Rhodochrosite = 'rhodochrosite',
   Diamond = 'diamond',
   Azeztulite = 'azeztulite',
-  Simbirsite = 'simbirsite',
   Bronzite = 'bronzite',
+  Simbirsite = 'simbirsite',
 }
 
 export interface UserData {

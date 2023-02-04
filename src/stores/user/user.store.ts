@@ -33,12 +33,12 @@ export const useUserStore = defineStore('user', {
   },
 
   actions: {
-    async login(id: string): Promise<string> {
+    async login(id: string): Promise<{ uuid: string; theme: Theme }> {
       const res = await loginAPI(id);
-      let retVal = '';
+      let retVal: { uuid: string; theme: Theme } = { uuid: '', theme: ThemeOptions.Emerald };
 
       if (res?.uuid && sessionStorage.getItem(SessionStorageOptions.JWT)) {
-        retVal = res.uuid;
+        retVal = { uuid: res.uuid, theme: res.theme };
         sessionStorage.setItem(SessionStorageOptions.LoggedIn, 'true');
       } else {
         sessionStorage.removeItem(SessionStorageOptions.JWT);
@@ -49,6 +49,13 @@ export const useUserStore = defineStore('user', {
     },
     setTheme(value: Theme) {
       this._userData.theme = value;
+
+      const themes = {
+        garnet: '#a41c2a',
+        ruby: '#db0237',
+        emerald: '#41c241',
+      };
+      document.documentElement.style.setProperty('--primary', themes[value as keyof typeof themes]);
     },
     setUserData(payload: UserData) {
       this._userData = payload;

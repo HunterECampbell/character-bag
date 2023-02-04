@@ -155,10 +155,6 @@ const toggleDragging = (): void => {
 #character-bag-view {
   $create-new-size: 150px;
   #create-new-character-button {
-    &:hover {
-      background: lighten($primary, 5%);
-    }
-
     height: $create-new-size;
     width: $create-new-size;
 

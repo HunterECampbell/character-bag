@@ -225,5 +225,14 @@
     "notes": {
       "title": "Notes"
     }
+  },
+  "settings": {
+    "theme": {
+      "title": "Theme",
+      "themes": {
+        "ruby": "Ruby",
+        "emerald": "Emerald"
+      }
+    }
   }
 }

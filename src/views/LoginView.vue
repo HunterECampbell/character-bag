@@ -37,12 +37,13 @@ const loginSucceeded = async (response: CredentialResponse): Promise<void> => {
       const userData = decodeCredential(
         sessionStorage.getItem(SessionStorageOptions.JWT) as string,
       );
-      const uuid = await userStore.login(userData.id);
+      const { uuid, theme } = await userStore.login(userData.id);
       userStore.setUserData({
         email: userData.email,
         given_name: userData.given_name,
         picture: userData.picture,
         uuid,
+        theme,
       });
       generalStore.setLoading(false);
 

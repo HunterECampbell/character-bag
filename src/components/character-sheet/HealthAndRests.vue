@@ -538,10 +538,6 @@ const toggleTakeDamageModal = (): void => {
       }
     }
     .circle-button-selected {
-      &:hover {
-        background: lighten($primary, 5%);
-      }
-
       background: $primary;
     }
   }
