@@ -131,4 +131,10 @@ const emitInputUpdate = (value: string): void => {
     padding-left: 14px !important;
   }
 }
+
+@media (max-height: $tablet) {
+  .progress-input ::v-deep(.my-input) {
+    padding-left: 14px !important;
+  }
+}
 </style>

@@ -110,6 +110,10 @@ const setSpeed = (value: string): void => {
 </template>
 
 <style lang="scss" scoped>
+.quick-stat {
+  width: 210px;
+}
+
 @media (max-width: $tablet) {
   .quick-stat {
     margin: 16px;
