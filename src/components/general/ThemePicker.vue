@@ -12,7 +12,7 @@ const userStore = useUserStore();
 
 <template>
   <div class="theme-picker">
-    <h3 class="theme-name">{{ props.name }}</h3>
+    <h3 class="theme-name mb-2">{{ props.name }}</h3>
 
     <button
       class="theme-button rounded-circle cursor-hover transition button-hover-disabled"
@@ -23,6 +23,9 @@ const userStore = useUserStore();
 
 <style lang="scss" scoped>
 .theme-picker {
+  width: 135px;
+  text-align: center;
+
   $button-size: 100px;
   .theme-button {
     &:hover {
