@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import { mdiCog, mdiLogout } from '@mdi/js';
 import { useUserStore } from '@/stores/user/user.store';
-import { RouteNameOptions, SessionStorageOptions, type UserData } from '@/types';
+import { RouteNameOptions, SessionStorageOptions, ThemeOptions, type UserData } from '@/types';
 import { logout } from '@/utils';
 
 import BagLogoIcon from '@/assets/svg-components/bag-logo-icon.vue';
@@ -33,6 +33,7 @@ const goToSettings = (): void => {
 const logoutUser = (): void => {
   toggleProfileOptions();
   logout();
+  userStore.setTheme(ThemeOptions.Emerald);
 };
 const profileOptions: ProfileOption[] = [
   {
@@ -101,7 +102,7 @@ const toggleProfileOptions = (): void => {
 
     <div id="right-header-area" class="pr-4 grid">
       <my-button
-        v-if="userData.given_name"
+        v-if="userData.given_name && !onLoginPage"
         id="profile-button"
         class="flex-center-row"
         :title="$t('header.buttons.titles.profile')"
