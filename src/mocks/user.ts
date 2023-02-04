@@ -1,4 +1,5 @@
 import { rest } from 'msw';
+import { ThemeOptions } from '@/types';
 import { v4 as uuidv4 } from 'uuid';
 
 const userHandlers = [
@@ -10,6 +11,7 @@ const userHandlers = [
       ctx.status(200),
       ctx.json({
         uuid: uuidv4(),
+        theme: ThemeOptions.Emerald,
       }),
     );
   }),

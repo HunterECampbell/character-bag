@@ -20,7 +20,7 @@ const props = defineProps<{
   &:hover {
     @extend .button-hover;
 
-    background: lighten($primary, 5%);
+    background: $primary;
   }
   &:disabled {
     box-shadow: none;

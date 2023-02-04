@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { useSkillsStore } from '@/stores/skills/skills.store';
+import { useSkillsStore } from '@/stores/character/skills/skills.store';
 import type { SkillsDisplayData } from '@/types';
 
 import MyInput from '../my-components/MyInput.vue';

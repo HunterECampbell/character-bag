@@ -225,5 +225,30 @@
     "notes": {
       "title": "Notes"
     }
+  },
+  "settings": {
+    "theme": {
+      "title": "Theme",
+      "themes": {
+        "ruby": "Ruby",
+        "garnet": "Garnet",
+        "carnelian": "Carnelian",
+        "sunstone": "Sunstone",
+        "amber": "Amber",
+        "pyrite": "Pyrite",
+        "emerald": "Emerald",
+        "jade": "Jade",
+        "celestite": "Celestite",
+        "sapphire": "Sapphire",
+        "charoite": "Charoite",
+        "amethyst": "Amethyst",
+        "kunzite": "Kunzite",
+        "rhodochrosite": "Rhodochrosite",
+        "diamond": "Diamond",
+        "azeztulite": "Azeztulite",
+        "bronzite": "Bronzite",
+        "simbirsite": "Simbirsite"
+      }
+    }
   }
 }

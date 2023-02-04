@@ -1,6 +1,8 @@
 <script lang="ts" setup>
+import { onBeforeMount } from 'vue';
 import { RouterView } from 'vue-router';
 import { useGeneralStore } from '@/stores/general/general.store';
+import { useUserStore } from './stores/user/user.store';
 
 import HeaderBar from './components/HeaderBar.vue';
 import LeftBar from './components/general/LeftBar.vue';
@@ -8,6 +10,11 @@ import MyAlert from './components/my-components/MyAlert.vue';
 import MyLoader from './components/my-components/MyLoader.vue';
 
 const generalStore = useGeneralStore();
+const userStore = useUserStore();
+
+onBeforeMount(() => {
+  if (userStore.theme) userStore.setTheme(userStore.theme);
+});
 </script>
 
 <template>
