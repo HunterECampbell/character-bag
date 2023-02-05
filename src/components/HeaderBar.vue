@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import { mdiCog, mdiLogout } from '@mdi/js';
 import { useUserStore } from '@/stores/user/user.store';
-import { RouteNameOptions, SessionStorageOptions, ThemeOptions, type UserData } from '@/types';
+import { RouteNameOptions, SessionStorageOptions, type UserData } from '@/types';
 import { logout } from '@/utils';
 
 import BagLogoIcon from '@/assets/svg-components/bag-logo-icon.vue';
