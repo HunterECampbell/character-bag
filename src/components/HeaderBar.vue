@@ -33,7 +33,6 @@ const goToSettings = (): void => {
 const logoutUser = (): void => {
   toggleProfileOptions();
   logout();
-  userStore.setTheme(ThemeOptions.Emerald);
 };
 const profileOptions: ProfileOption[] = [
   {
@@ -49,7 +48,7 @@ const profileOptions: ProfileOption[] = [
 ];
 
 const header = computed((): string => {
-  if (onLoginPage.value) return t('pages.login');
+  if (onLoginPage.value) return '';
   else if (onCharacterBagPage.value) return t('pages.character_bag');
   else if (onCharacterSheetPage.value) return t('pages.character_sheet');
   else if (onSettingsPage.value) return t('pages.settings');
