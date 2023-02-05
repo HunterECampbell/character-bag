@@ -17,15 +17,19 @@ const setupAxios = (): AxiosInstance => {
 };
 
 function requestInterceptors<T>(config: AxiosRequestConfig<T>): AxiosRequestConfig<T> {
-  return config?.headers
-    ? ({
-        ...config,
-        headers: {
-          ...config.headers,
-          Authorization: `Bearer ${sessionStorage.getItem(SessionStorageOptions.JWT)}`,
-        },
-      } as AxiosRequestConfig<T>)
-    : config;
+  if (navigator.userAgent.indexOf('Chrome') === -1) {
+    return config?.headers
+      ? ({
+          ...config,
+          headers: {
+            ...config.headers,
+            Authorization: `Bearer ${sessionStorage['session']}`,
+            Renew: sessionStorage['renew'],
+          },
+        } as unknown as AxiosRequestConfig<T>)
+      : config;
+  }
+  return config;
 }
 
 function responseInterceptors<T>(response: AxiosResponse<T>) {
