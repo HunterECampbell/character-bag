@@ -50,6 +50,7 @@ const alertTypes = [
           <button
             data-testid="alert-close-btn"
             class="alert-close-btn pa-0 ml-2 transition rounded-sm flex align-center justify-center"
+            :title="$t('general.buttons.close')"
             @click="generalStore.hideAlertModal"
           >
             <svg-icon type="mdi" size="16px" :path="mdiClose" />

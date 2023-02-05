@@ -1,7 +1,8 @@
 {
   "general": {
     "buttons": {
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "close": "Close"
     }
   },
   "pages": {
