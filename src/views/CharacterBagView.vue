@@ -1,7 +1,8 @@
 <script lang="ts" setup>
-import { computed, onBeforeMount, ref } from 'vue';
+import { computed, onBeforeMount, onUnmounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
+import { isEqual } from 'lodash';
 import { useCharacterStore } from '@/stores/character/character.store';
 import { useGeneralStore } from '@/stores/general/general.store';
 import { useUserStore } from '@/stores/user/user.store';
@@ -37,6 +38,9 @@ onBeforeMount(async () => {
     console.error('Could not retrieve characters.', err);
   }
 });
+onUnmounted(async () => {
+  if (isDirty.value) characterStore.reorderCharacters(userStore.userData.uuid);
+});
 
 const dragging = ref(false);
 const dragOptions = {
@@ -47,6 +51,8 @@ const dragOptions = {
   scrollSpeed: 25,
   touchStartThreshold: 5,
 };
+const isDirty = ref(false);
+const originalCharacters = characterStore.allCharacters;
 
 const allCharacters = computed({
   get(): BasicCharacter[] {
@@ -57,6 +63,9 @@ const allCharacters = computed({
   },
 });
 
+const checkIfDirty = (): void => {
+  isDirty.value = !isEqual(originalCharacters, characterStore.allCharacters);
+};
 const createNewCharacter = async (): Promise<void> => {
   const characterUUID = uuidv4();
   generalStore.setLoading(true, t('character_bag.loading_messages.new_character'));
@@ -136,6 +145,7 @@ const toggleDragging = (): void => {
         class="draggable-step overflow flex-center-row flex-wrap"
         item-key="uuid"
         :disabled="!dragging"
+        @end="checkIfDirty"
       >
         <template #item="{ element }">
           <ButtonBasicCharacter

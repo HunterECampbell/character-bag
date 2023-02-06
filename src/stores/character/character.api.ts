@@ -1,5 +1,5 @@
 import setupAxios from '@/utils/axios';
-import type { BasicCharacter, Character } from '@/types';
+import type { AbbreviatedCharacter, BasicCharacter, Character } from '@/types';
 
 const axiosInstance = setupAxios();
 
@@ -17,4 +17,10 @@ export async function getCharacterAPI(userUUID: string, characterUUID: string): 
   const res = await axiosInstance.get<Character>(`/v1/character/${characterUUID}`, { userUUID });
   // @ts-expect-error Must return Character, not T
   return res.data;
+}
+export async function reorderCharactersAPI(
+  userUUID: string,
+  abbreviatedCharacters: AbbreviatedCharacter[],
+): Promise<void> {
+  await axiosInstance.post<void>('/v1/characters/reorder', { userUUID, abbreviatedCharacters });
 }

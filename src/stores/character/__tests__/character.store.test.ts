@@ -106,6 +106,25 @@ describe('stores/character/character.store', () => {
       });
     });
 
+    describe('#reorderCharacters', () => {
+      it('Calls #reorderCharactersAPI with updated ordinal data', async () => {
+        const store = useCharacterStore();
+        const spy = vi.spyOn(api, 'reorderCharactersAPI');
+
+        store.setAllCharacters(allCharactersMock);
+        store.$state._allCharacters[0].ordinal = 2;
+        store.$state._allCharacters[1].ordinal = 1;
+
+        await store.reorderCharacters(userUUID);
+
+        expect(spy).toHaveBeenCalled();
+        expect(spy).toHaveBeenCalledWith(userUUID, [
+          { uuid: store.$state._allCharacters[0].uuid, ordinal: 1 },
+          { uuid: store.$state._allCharacters[1].uuid, ordinal: 2 },
+        ]);
+      });
+    });
+
     describe('#setAllCharacters', () => {
       it('Sets _allCharacters to the payload', () => {
         const store = useCharacterStore();
