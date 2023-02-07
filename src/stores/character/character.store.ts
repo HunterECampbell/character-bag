@@ -1,9 +1,16 @@
 import { defineStore } from 'pinia';
 import { emptyCharacterMock } from '@/mocks/allCharacters';
 
-import { createNewAPI, getAllCharactersAPI, getCharacterAPI } from './character.api';
+import {
+  createNewAPI,
+  deleteCharacterAPI,
+  getAllCharactersAPI,
+  getCharacterAPI,
+  reorderCharactersAPI,
+  saveCharacterAPI,
+} from './character.api';
 
-import type { BasicCharacter, Character } from '@/types';
+import type { AbbreviatedCharacter, BasicCharacter, Character } from '@/types';
 
 export interface CharacterStoreState {
   _allCharacters: BasicCharacter[];
@@ -40,6 +47,9 @@ export const useCharacterStore = defineStore('character', {
       };
       this.setCurrentCharacterData(characterData);
     },
+    async deleteCharacter(userUUID: string, characterUUID: string): Promise<void> {
+      await deleteCharacterAPI(userUUID, characterUUID);
+    },
     async getAllCharacters(userUUID: string): Promise<void> {
       const res = await getAllCharactersAPI(userUUID);
       this.setAllCharacters(res);
@@ -47,6 +57,22 @@ export const useCharacterStore = defineStore('character', {
     async getCharacter(userUUID: string, characterUUID: string): Promise<void> {
       const res = await getCharacterAPI(userUUID, characterUUID);
       this.setCurrentCharacterData(res);
+    },
+    async reorderCharacters(userUUID: string): Promise<void> {
+      let ordinalCount = 1;
+      this._allCharacters.forEach((character) => {
+        character.ordinal = ordinalCount;
+        ordinalCount++;
+      });
+
+      const abbreviatedCharacters: AbbreviatedCharacter[] = this._allCharacters.map(
+        (character) => ({ uuid: character.uuid, ordinal: character.ordinal }),
+      );
+
+      await reorderCharactersAPI(userUUID, abbreviatedCharacters);
+    },
+    async saveCharacter(userUUID: string, character: Character): Promise<void> {
+      await saveCharacterAPI(userUUID, character);
     },
     setAllCharacters(payload: BasicCharacter[]): void {
       this._allCharacters = payload;

@@ -224,6 +224,19 @@
     },
     "notes": {
       "title": "Notes"
+    },
+    "delete": {
+      "title": "Delete",
+      "placeholder_title": "Character",
+      "message": {
+        "start": "Are you sure you want to delete this character?",
+        "end": "This action cannot be undone."
+      },
+      "loading_message": "Deleting Character...",
+      "alert_message": "There was a problem deleting this character.",
+      "buttons": {
+        "delete": "Delete Character"
+      }
     }
   },
   "settings": {

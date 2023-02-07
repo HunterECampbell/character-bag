@@ -4,12 +4,14 @@ import type { BasicCharacter, Character } from '@/types';
 export const allCharactersMock: BasicCharacter[] = [
   {
     uuid: '2dfebc13-2cdc-441f-9298-ebd22bb6815b',
+    ordinal: 1,
     name: 'Ragnar',
     race: 'Aarakocra',
     characterClass: 'Barbarian',
   },
   {
     uuid: '2189b771-9f32-4750-8b59-49a86f2cabbf',
+    ordinal: 2,
     name: 'Bilnuf',
     race: 'Orc',
     characterClass: 'Wizard',
@@ -41,6 +43,7 @@ export const characterMock = (characterUUID: string): Character => {
 
 export const emptyCharacterMock: Character = {
   uuid: '',
+  ordinal: 0,
   name: '',
   race: '',
   characterClass: '',

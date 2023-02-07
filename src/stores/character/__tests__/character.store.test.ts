@@ -18,7 +18,7 @@ describe('stores/character/character.store', () => {
   afterAll(() => server.close());
 
   describe('#state', () => {
-    it('Initializes Character Store with initialState', () => {
+    it('Initializes Character Store with #initialState', () => {
       const store = useCharacterStore();
       const state = store.$state;
       const expectedInitialState: CharacterStoreState = {
@@ -31,12 +31,12 @@ describe('stores/character/character.store', () => {
 
   describe('#getters', () => {
     describe('#userData', () => {
-      it("Returns state's allCharacters", () => {
+      it("Returns state's #_allCharacters", () => {
         const store = useCharacterStore();
         expect(store.allCharacters).toBe(store.$state._allCharacters);
       });
 
-      it("Returns state's currentCharacter", () => {
+      it("Returns state's #_currentCharacter", () => {
         const store = useCharacterStore();
         expect(store.currentCharacter).toBe(store.$state._currentCharacter);
       });
@@ -47,15 +47,16 @@ describe('stores/character/character.store', () => {
     const api = await import('@/stores/character/character.api');
 
     describe('#createNewCharacter', () => {
-      it('Calls the createNewAPI', async () => {
+      it('Calls the #createNewAPI', async () => {
         const store = useCharacterStore();
         const spy = vi.spyOn(api, 'createNewAPI');
 
         await store.createNewCharacter(userUUID, characterUUID);
         expect(spy).toHaveBeenCalled();
+        expect(spy).toHaveBeenCalledWith(userUUID, characterUUID);
       });
 
-      it('Calls setCurrentCharacterData with empty character data', async () => {
+      it('Calls #setCurrentCharacterData with empty character data', async () => {
         const store = useCharacterStore();
         const spy = vi.spyOn(store, 'setCurrentCharacterData');
 
@@ -68,16 +69,28 @@ describe('stores/character/character.store', () => {
       });
     });
 
+    describe('#deleteCharacter', () => {
+      it('Calls the #deleteCharacterAPI', async () => {
+        const store = useCharacterStore();
+        const spy = vi.spyOn(api, 'deleteCharacterAPI');
+
+        await store.deleteCharacter(userUUID, characterUUID);
+        expect(spy).toHaveBeenCalled();
+        expect(spy).toHaveBeenCalledWith(userUUID, characterUUID);
+      });
+    });
+
     describe('#getAllCharacters', () => {
-      it('Calls the getAllCharactersAPI', async () => {
+      it('Calls the #getAllCharactersAPI', async () => {
         const store = useCharacterStore();
         const spy = vi.spyOn(api, 'getAllCharactersAPI');
 
         await store.getAllCharacters(userUUID);
         expect(spy).toHaveBeenCalled();
+        expect(spy).toHaveBeenCalledWith(userUUID);
       });
 
-      it('Calls setAllCharacters with characters array', async () => {
+      it('Calls #setAllCharacters with characters array', async () => {
         const store = useCharacterStore();
         const spy = vi.spyOn(store, 'setAllCharacters');
 
@@ -88,15 +101,16 @@ describe('stores/character/character.store', () => {
     });
 
     describe('#getCharacter', () => {
-      it('Calls the getCharacterAPI', async () => {
+      it('Calls the #getCharacterAPI', async () => {
         const store = useCharacterStore();
         const spy = vi.spyOn(api, 'getCharacterAPI');
 
         await store.getCharacter(userUUID, characterUUID);
         expect(spy).toHaveBeenCalled();
+        expect(spy).toHaveBeenCalledWith(userUUID, characterUUID);
       });
 
-      it('Calls setCurrentCharacterData with character data', async () => {
+      it('Calls #setCurrentCharacterData with character data', async () => {
         const store = useCharacterStore();
         const spy = vi.spyOn(store, 'setCurrentCharacterData');
 
@@ -106,8 +120,41 @@ describe('stores/character/character.store', () => {
       });
     });
 
+    describe('#reorderCharacters', () => {
+      it('Calls #reorderCharactersAPI with updated ordinal data', async () => {
+        const store = useCharacterStore();
+        const spy = vi.spyOn(api, 'reorderCharactersAPI');
+
+        store.setAllCharacters(allCharactersMock);
+        store.$state._allCharacters[0].ordinal = 2;
+        store.$state._allCharacters[1].ordinal = 1;
+
+        await store.reorderCharacters(userUUID);
+
+        expect(spy).toHaveBeenCalled();
+        expect(spy).toHaveBeenCalledWith(userUUID, [
+          { uuid: store.$state._allCharacters[0].uuid, ordinal: 1 },
+          { uuid: store.$state._allCharacters[1].uuid, ordinal: 2 },
+        ]);
+      });
+    });
+
+    describe('#saveCharacter', () => {
+      it('Calls the #saveCharacterAPI', async () => {
+        const store = useCharacterStore();
+        const spy = vi.spyOn(api, 'saveCharacterAPI');
+        const character = emptyCharacterMock;
+        character.uuid = characterUUID;
+        character.name = 'Test';
+
+        await store.saveCharacter(userUUID, character);
+        expect(spy).toHaveBeenCalled();
+        expect(spy).toHaveBeenCalledWith(userUUID, character);
+      });
+    });
+
     describe('#setAllCharacters', () => {
-      it('Sets _allCharacters to the payload', () => {
+      it('Sets #_allCharacters to the payload', () => {
         const store = useCharacterStore();
         const state = store.$state;
         state._allCharacters = [];
@@ -118,7 +165,7 @@ describe('stores/character/character.store', () => {
     });
 
     describe('#setCurrentCharacterData', () => {
-      it('Sets _currentCharacter to the payload', () => {
+      it('Sets #_currentCharacter to the payload', () => {
         const store = useCharacterStore();
         const state = store.$state;
         state._currentCharacter = emptyCharacterMock;
