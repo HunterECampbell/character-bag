@@ -145,7 +145,7 @@ const toggleDeleteModal = (): void => {
     @cancel-click="toggleDeleteModal"
     @finish-click="deleteCharacter"
   >
-    <h1 id="delete-modal-header" class="header-modal ma-0">
+    <h1 id="delete-modal-header" class="modal-header ma-0">
       {{ $t('character_sheet.delete.title') }}
       {{ characterStore.currentCharacter.name || $t('character_sheet.delete.placeholder_title') }}
     </h1>
