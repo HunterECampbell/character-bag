@@ -304,7 +304,7 @@ const toggleTakeDamageModal = (): void => {
       @keyup.enter="takeLongRest"
     >
       <CharacterSheetLongRestIcon />
-      <h1 id="long-rest-modal-title" class="header-modal ma-0">
+      <h1 id="long-rest-modal-title" class="modal-header ma-0">
         {{ $t('character_sheet.health_and_rests.long_rest_modal.title') }}
       </h1>
 
@@ -338,7 +338,7 @@ const toggleTakeDamageModal = (): void => {
       @finish-click="takeShortRest"
     >
       <CharacterSheetShortRestIcon />
-      <h1 id="short-rest-modal-title" class="header-modal ma-0">
+      <h1 id="short-rest-modal-title" class="modal-header ma-0">
         {{ $t('character_sheet.health_and_rests.short_rest_modal.title') }}
       </h1>
 
@@ -440,7 +440,7 @@ const toggleTakeDamageModal = (): void => {
       @finish-click="heal"
     >
       <CharacterSheetHealIcon />
-      <h1 id="heal-modal-title" class="header-modal ma-0">
+      <h1 id="heal-modal-title" class="modal-header ma-0">
         {{ $t('character_sheet.health_and_rests.heal_modal.title') }}
       </h1>
       <my-input
@@ -472,7 +472,7 @@ const toggleTakeDamageModal = (): void => {
       @finish-click="takeDamage"
     >
       <CharacterSheetTakeDamageIcon />
-      <h1 id="take-damage-modal-title" class="header-modal ma-0">
+      <h1 id="take-damage-modal-title" class="modal-header ma-0">
         {{ $t('character_sheet.health_and_rests.take_damage_modal.title') }}
       </h1>
       <my-input
