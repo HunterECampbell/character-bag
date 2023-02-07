@@ -32,7 +32,50 @@
   "login": {
     "header": "Welcome to Character Bag!",
     "loading_message": "Opening your Character Bag...",
-    "alert_message": "There was a problem opening your Characer Bag."
+    "alert_message": "There was a problem opening your Characer Bag.",
+    "consent_form": {
+      "title": "Data Collection and Storage Consent Form",
+      "introduction_paragraph": "This Data Collection and Storage Consent Form (the \"Consent Form\") sets out the terms and conditions for the collection, storage, and use of your personal data by Character Bag (the \"Company\"). By providing your consent to this Consent Form, you agree to the collection, storage, and use of your personal data as described below.",
+      "purpose": {
+        "title": "1. Purpose of Data Collection",
+        "paragraph": "The Company will be collecting personal data from your Google account for the following purposes:",
+        "list": {
+          "value_1": "To verify that you are a real user and to create a separate unique identifier (UUID) for you.",
+          "value_2": "To provide customer service and to respond to any questions or concerns you may have.",
+          "value_3": "To provide information about the Company's products or services.",
+          "value_4": "To request feedback on the Company's products and services."
+        }
+      },
+      "data_collected": {
+        "title": "2. Types of Personal Data Collected",
+        "paragraph": "The personal data that will be collected from your Google account includes:",
+        "list": {
+          "value_1": "Google account ID (used for verification)",
+          "value_2": "First/Given Name (displayed in a profile button)",
+          "value_3": "Email (not displayed anywhere)",
+          "value_4": "Profile Picture (displayed in a profile button)"
+        }
+      },
+      "data_retention_and_security": {
+        "title": "3. Data Retention and Security",
+        "paragraph": "The Company will retain your personal data for as long as necessary to fulfill the purposes outlined in this Consent Form, unless a longer retention period is required by law. The Company has implemented reasonable and appropriate security measures to protect your personal data from unauthorized access, disclosure, alteration, or destruction."
+      },
+      "rights": {
+        "title": "4. Your Rights",
+        "paragraph": "You have the right to access, rectify, and delete your personal data, as well as the right to request a copy of your personal data that the Company holds. You may also have the right to object to the processing of your personal data and the right to withdraw your consent at any time, without affecting the lawfulness of the processing based on your prior consent."
+      },
+      "consent": {
+        "title": "5. Indication of Consent",
+        "paragraph_1": "Please indicate your consent by checking the box below:",
+        "checkbox": "I consent to the collection, storage, and use of my personal data as described in this Consent Form.",
+        "paragraph_2": "By checking the box and providing your consent, you acknowledge that you have read and understood this Consent Form and agree to the collection, storage, and use of your personal data as described above."
+      },
+      "contact": {
+        "title": "6. Contact Information",
+        "paragraph_1": "If you have any questions or concerns about this Consent Form or the Company's handling of your personal data, please contact the Company at \"dndcharacterbag@gmail.com\".",
+        "paragraph_2": "This Consent Form was last updated on February 6, 2023. The Company reserves the right to modify this Consent Form at any time, and will notify you of any changes by posting the updated Consent Form on the Company's website. Your continued use of the Company's services following the posting of any changes to this Consent Form will constitute your acceptance of those changes."
+      }
+    }
   },
 
   "character_bag": {
@@ -239,6 +282,7 @@
       }
     }
   },
+
   "settings": {
     "theme": {
       "title": "Theme",
