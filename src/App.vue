@@ -41,7 +41,8 @@ $transition-duration: 0.2s;
   display: hidden;
   opacity: 0;
   bottom: 32px;
+  z-index: -1 !important;
   transition: visibility $transition-duration, opacity $transition-duration,
-    bottom $transition-duration linear;
+    bottom $transition-duration linear, z-index 0.3s;
 }
 </style>

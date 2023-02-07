@@ -166,7 +166,7 @@ const toggleAddXPModal = (): void => {
       @finish-click="addXP"
     >
       <CharacterSheetExperienceIcon />
-      <h1 id="add-xp-modal-title" class="ma-0">
+      <h1 id="add-xp-modal-title" class="header-modal ma-0">
         {{ $t('character_sheet.name_and_xp.add_xp_modal.title') }}
       </h1>
       <my-input
@@ -195,10 +195,6 @@ const toggleAddXPModal = (): void => {
   position: absolute;
   top: 0;
   left: 0;
-
-  #add-xp-modal-title {
-    font-size: 40px;
-  }
 }
 
 @media (max-height: $tablet) {

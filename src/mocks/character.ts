@@ -2,6 +2,13 @@ import { rest } from 'msw';
 import { allCharactersMock, characterMock } from './allCharacters';
 
 const characterHandlers = [
+  rest.delete('http://localhost:3000/v1/character/:characterUUID', async (req, res, ctx) => {
+    // This is an example of the request body:
+    // const { userUUID, characterUUID } = await req.json();
+
+    return res(ctx.status(204));
+  }),
+
   rest.get('http://localhost:3000/v1/characters', async (req, res, ctx) => {
     // This is an example of the request body:
     // const { userUUID } = await req.json();

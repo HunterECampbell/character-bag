@@ -3,6 +3,7 @@ import { emptyCharacterMock } from '@/mocks/allCharacters';
 
 import {
   createNewAPI,
+  deleteCharacterAPI,
   getAllCharactersAPI,
   getCharacterAPI,
   reorderCharactersAPI,
@@ -44,6 +45,9 @@ export const useCharacterStore = defineStore('character', {
         uuid: characterUUID,
       };
       this.setCurrentCharacterData(characterData);
+    },
+    async deleteCharacter(userUUID: string, characterUUID: string): Promise<void> {
+      await deleteCharacterAPI(userUUID, characterUUID);
     },
     async getAllCharacters(userUUID: string): Promise<void> {
       const res = await getAllCharactersAPI(userUUID);

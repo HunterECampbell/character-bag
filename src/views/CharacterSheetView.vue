@@ -1,11 +1,18 @@
 <script lang="ts" setup>
-import { onUnmounted } from 'vue';
+import { onUnmounted, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { emptyCharacterMock } from '@/mocks/allCharacters';
+import { useRouter } from 'vue-router';
 import { useCharacterStore } from '@/stores/character/character.store';
+import { useGeneralStore } from '@/stores/general/general.store';
 import { useHealthAndRestsStore } from '@/stores/character/healthAndRests/healthAndRests.store';
+import { useUserStore } from '@/stores/user/user.store';
+import { AlertTypeOptions, RouteNameOptions } from '@/types';
 
+import MyButton from '@/components/my-components/MyButton.vue';
 import MyCard from '@/components/my-components/MyCard.vue';
 import MyDivider from '@/components/my-components/MyDivider.vue';
+import MyModal from '@/components/my-components/MyModal.vue';
 
 import NameAndXP from '@/components/character-sheet/NameAndXP.vue';
 import HealthAndRests from '@/components/character-sheet/HealthAndRests.vue';
@@ -23,11 +30,40 @@ import DescriptionArea from '@/components/character-sheet/DescriptionArea.vue';
 import NotesArea from '@/components/character-sheet/NotesArea.vue';
 
 const characterStore = useCharacterStore();
+const generalStore = useGeneralStore();
 const healthAndRestsStore = useHealthAndRestsStore();
+const router = useRouter();
+const { t } = useI18n();
+const userStore = useUserStore();
 
 onUnmounted(() => {
   characterStore.setCurrentCharacterData(emptyCharacterMock);
 });
+
+const routingFromDelete = ref(false);
+const showDeleteModal = ref(false);
+
+const deleteCharacter = async (): Promise<void> => {
+  generalStore.setLoading(true, t('character_sheet.delete.loading_message'));
+
+  try {
+    await characterStore.deleteCharacter(
+      userStore.userData.uuid,
+      characterStore.currentCharacter.uuid,
+    );
+    toggleDeleteModal();
+    routingFromDelete.value = true;
+    generalStore.setLoading(false);
+    router.push({ name: RouteNameOptions.CharacterBag });
+  } catch (err) {
+    toggleDeleteModal();
+    generalStore.setLoading(false);
+    generalStore.showAlertModal(AlertTypeOptions.Error, t('character_sheet.delete.alert_message'));
+  }
+};
+const toggleDeleteModal = (): void => {
+  showDeleteModal.value = !showDeleteModal.value;
+};
 </script>
 
 <template>
@@ -77,5 +113,59 @@ onUnmounted(() => {
     <my-divider />
 
     <NotesArea />
+    <my-divider />
+
+    <my-button id="delete-character-button" width="250px" @click="toggleDeleteModal">
+      {{ $t('character_sheet.delete.buttons.delete') }}
+    </my-button>
   </my-card>
+
+  <my-modal
+    v-if="showDeleteModal"
+    id="delete-character-modal"
+    width="80%"
+    :finish-button-label="$t('character_sheet.delete.buttons.delete')"
+    @click-outside="toggleDeleteModal"
+    @cancel-click="toggleDeleteModal"
+    @finish-click="deleteCharacter"
+  >
+    <h1 id="delete-modal-header" class="header-modal ma-0">
+      {{ $t('character_sheet.delete.title') }}
+      {{ characterStore.currentCharacter.name || $t('character_sheet.delete.placeholder_title') }}
+    </h1>
+
+    <p class="delete-modal-message mt-12 mb-0">{{ $t('character_sheet.delete.message.start') }}</p>
+    <p class="delete-modal-message mt-0 mb-16">{{ $t('character_sheet.delete.message.end') }}</p>
+  </my-modal>
 </template>
+
+<style lang="scss" scoped>
+#delete-character-button {
+  &:hover {
+    background: lighten($error, 3%);
+  }
+
+  background: $error;
+  border-color: transparent;
+  margin: 0 auto 8px auto;
+}
+
+#delete-character-modal {
+  ::v-deep(.my-modal-card) {
+    border-color: $error;
+  }
+
+  ::v-deep(.my-modal-finish-button) {
+    &:hover {
+      background: lighten($error, 3%);
+    }
+
+    border-color: transparent;
+    background: $error;
+  }
+
+  .delete-modal-message {
+    font-size: 32px;
+  }
+}
+</style>
