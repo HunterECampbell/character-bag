@@ -38,7 +38,7 @@ const { t } = useI18n();
 const userStore = useUserStore();
 
 onUnmounted(() => {
-  if (!routingFromDelete.value && !isEqual(originalCharacterData, characterStore.currentCharacter))
+  if (!routingFromDelete.value && isDirty())
     characterStore.saveCharacter(userStore.userData.uuid, characterStore.currentCharacter);
 
   characterStore.setCurrentCharacterData(emptyCharacterMock);
@@ -46,7 +46,7 @@ onUnmounted(() => {
 
 const fiveMinutes = 5 * 60 * 1000;
 setInterval(() => {
-  if (!isEqual(originalCharacterData, characterStore.currentCharacter)) {
+  if (isDirty()) {
     characterStore.saveCharacter(userStore.userData.uuid, characterStore.currentCharacter);
     originalCharacterData = Object.assign({}, characterStore.currentCharacter);
   }
@@ -73,6 +73,9 @@ const deleteCharacter = async (): Promise<void> => {
     generalStore.setLoading(false);
     generalStore.showAlertModal(AlertTypeOptions.Error, t('character_sheet.delete.alert_message'));
   }
+};
+const isDirty = (): boolean => {
+  return !isEqual(originalCharacterData, characterStore.currentCharacter);
 };
 const toggleDeleteModal = (): void => {
   showDeleteModal.value = !showDeleteModal.value;

@@ -39,7 +39,7 @@ onBeforeMount(async () => {
   }
 });
 onUnmounted(async () => {
-  if (isDirty.value) characterStore.reorderCharacters(userStore.userData.uuid);
+  if (isDirty()) characterStore.reorderCharacters(userStore.userData.uuid);
 });
 
 const dragging = ref(false);
@@ -51,8 +51,7 @@ const dragOptions = {
   scrollSpeed: 25,
   touchStartThreshold: 5,
 };
-const isDirty = ref(false);
-const originalCharacters = characterStore.allCharacters;
+let originalCharacters = characterStore.allCharacters;
 
 const allCharacters = computed({
   get(): BasicCharacter[] {
@@ -63,9 +62,6 @@ const allCharacters = computed({
   },
 });
 
-const checkIfDirty = (): void => {
-  isDirty.value = !isEqual(originalCharacters, characterStore.allCharacters);
-};
 const createNewCharacter = async (): Promise<void> => {
   const characterUUID = uuidv4();
   generalStore.setLoading(true, t('character_bag.loading_messages.new_character'));
@@ -109,8 +105,15 @@ const getCharacter = async (userUUID: string, character: BasicCharacter): Promis
     }
   }
 };
+const isDirty = (): boolean => {
+  return !isEqual(originalCharacters, characterStore.allCharacters);
+};
 const toggleDragging = (): void => {
   dragging.value = !dragging.value;
+  if (isDirty()) {
+    characterStore.reorderCharacters(userStore.userData.uuid);
+    originalCharacters = characterStore.allCharacters;
+  }
 };
 </script>
 
@@ -145,7 +148,6 @@ const toggleDragging = (): void => {
         class="draggable-step overflow flex-center-row flex-wrap"
         item-key="uuid"
         :disabled="!dragging"
-        @end="checkIfDirty"
       >
         <template #item="{ element }">
           <ButtonBasicCharacter
