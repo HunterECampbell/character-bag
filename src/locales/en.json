@@ -33,6 +33,46 @@
     "header": "Welcome to Character Bag!",
     "loading_message": "Opening your Character Bag...",
     "alert_message": "There was a problem opening your Characer Bag.",
+    "terms_and_conditions": {
+      "title": "Terms and Conditions for Character Bag",
+      "introduction": {
+        "title": "1. Introduction",
+        "paragraph": "Welcome to Character Bag (\"Service\" or \"Website\"). By accessing or using the Service, you agree to be bound by these Terms and Conditions (\"Terms\"). If you do not agree to these Terms, please do not use the Service."
+      },
+      "website_use": {
+        "title": "2. Use of the Service",
+        "paragraph": "You may use the Service only in accordance with these Terms. You agree not to use the Service for any unlawful purpose or in any manner that interferes with or disrupts the Service. You may not use the Service in any manner that could damage, disable, overburden, or impair the Service or interfere with any other party's use of the Service."
+      },
+      "intellectual_property": {
+        "title": "3. Intellectual Property",
+        "paragraph": "The Service, including but not limited to the content, software, technology, and trademarks, is protected by applicable intellectual property laws. You agree not to copy, modify, create derivative works from, reverse engineer, sell, license, or otherwise exploit the Service without our express written consent."
+      },
+      "warranties_disclaimer": {
+        "title": "4. Disclaimer of Warranties",
+        "paragraph": "THE SERVICE IS PROVIDED \"AS IS\" WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESS OR IMPLIED. WITHOUT LIMITING THE FOREGOING, WE DISCLAIM ALL WARRANTIES, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT."
+      },
+      "liability_limitation": {
+        "title": "5. Limitation of Liability",
+        "paragraph": "IN NO EVENT SHALL WE BE LIABLE FOR ANY DAMAGES OF ANY KIND INCLUDING WITHOUT LIMITATION, DIRECT, INDIRECT, INCIDENTAL, PUNITIVE, OR CONSEQUENTIAL DAMAGES, WHETHER IN AN ACTION IN CONTRACT, TORT, OR OTHERWISE, ARISING OUT OF OR IN CONNECTION WITH THE USE OF THE SERVICE OR THE INABILITY TO USE THE SERVICE."
+      },
+      "jurisdiction": {
+        "title": "6. Jurisdiction",
+        "paragraph": "These Terms shall be governed by and construed in accordance with the laws of the State of Utah, without regard to conflicts of laws principles. Any dispute arising under or in connection with these Terms or the Service shall be resolved exclusively in the courts of the State of Utah."
+      },
+      "term_changes": {
+        "title": "7. Changes to the Terms",
+        "paragraph": "We reserve the right to modify these Terms at any time. Your continued use of the Service after any such modifications constitutes your agreement to the new Terms."
+      },
+      "termination": {
+        "title": "8. Termination",
+        "paragraph": "We may, in our sole discretion, at any time terminate or suspend all or a portion of the Service, or your use of all or a portion of the Service, with or without notice and with or without cause."
+      },
+      "agreement": {
+        "title": "9. Entire Agreement",
+        "paragraph": "These Terms, together with any modifications made by us, constitute the entire agreement between you and us with respect to the use of the Service. If any provision of these Terms is found to be invalid or unenforceable, such provision shall be struck and the remaining provisions shall be enforced."
+      },
+      "final_paragraph": "By accessing or using the Service, you agree to be bound by these Terms. If you do not agree to these Terms, please do not use the Service."
+    },
     "consent_form": {
       "title": "Data Collection and Storage Consent Form",
       "introduction_paragraph": "This Data Collection and Storage Consent Form (the \"Consent Form\") sets out the terms and conditions for the collection, storage, and use of your personal data by Character Bag (the \"Company\"). By providing your consent to this Consent Form, you agree to the collection, storage, and use of your personal data as described below.",
