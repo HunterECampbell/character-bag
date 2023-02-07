@@ -27,3 +27,8 @@ export async function reorderCharactersAPI(
     data: { userUUID, abbreviatedCharacters },
   });
 }
+export async function saveCharacterAPI(userUUID: string, character: Character): Promise<void> {
+  await axiosInstance.post<void>(`/v1/character/${character.uuid}`, {
+    data: { userUUID, character },
+  });
+}

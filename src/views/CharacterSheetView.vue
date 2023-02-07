@@ -1,8 +1,9 @@
 <script lang="ts" setup>
 import { onUnmounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { emptyCharacterMock } from '@/mocks/allCharacters';
 import { useRouter } from 'vue-router';
+import { isEqual } from 'lodash';
+import { emptyCharacterMock } from '@/mocks/allCharacters';
 import { useCharacterStore } from '@/stores/character/character.store';
 import { useGeneralStore } from '@/stores/general/general.store';
 import { useHealthAndRestsStore } from '@/stores/character/healthAndRests/healthAndRests.store';
@@ -37,9 +38,21 @@ const { t } = useI18n();
 const userStore = useUserStore();
 
 onUnmounted(() => {
+  if (!routingFromDelete.value && !isEqual(originalCharacterData, characterStore.currentCharacter))
+    characterStore.saveCharacter(userStore.userData.uuid, characterStore.currentCharacter);
+
   characterStore.setCurrentCharacterData(emptyCharacterMock);
 });
 
+const fiveMinutes = 5 * 60 * 1000;
+setInterval(() => {
+  if (!isEqual(originalCharacterData, characterStore.currentCharacter)) {
+    characterStore.saveCharacter(userStore.userData.uuid, characterStore.currentCharacter);
+    originalCharacterData = Object.assign({}, characterStore.currentCharacter);
+  }
+}, fiveMinutes);
+
+let originalCharacterData = Object.assign({}, characterStore.currentCharacter);
 const routingFromDelete = ref(false);
 const showDeleteModal = ref(false);
 

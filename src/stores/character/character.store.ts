@@ -7,6 +7,7 @@ import {
   getAllCharactersAPI,
   getCharacterAPI,
   reorderCharactersAPI,
+  saveCharacterAPI,
 } from './character.api';
 
 import type { AbbreviatedCharacter, BasicCharacter, Character } from '@/types';
@@ -69,6 +70,9 @@ export const useCharacterStore = defineStore('character', {
       );
 
       await reorderCharactersAPI(userUUID, abbreviatedCharacters);
+    },
+    async saveCharacter(userUUID: string, character: Character): Promise<void> {
+      await saveCharacterAPI(userUUID, character);
     },
     setAllCharacters(payload: BasicCharacter[]): void {
       this._allCharacters = payload;

@@ -139,6 +139,20 @@ describe('stores/character/character.store', () => {
       });
     });
 
+    describe('#saveCharacter', () => {
+      it('Calls the #saveCharacterAPI', async () => {
+        const store = useCharacterStore();
+        const spy = vi.spyOn(api, 'saveCharacterAPI');
+        const character = emptyCharacterMock;
+        character.uuid = characterUUID;
+        character.name = 'Test';
+
+        await store.saveCharacter(userUUID, character);
+        expect(spy).toHaveBeenCalled();
+        expect(spy).toHaveBeenCalledWith(userUUID, character);
+      });
+    });
+
     describe('#setAllCharacters', () => {
       it('Sets #_allCharacters to the payload', () => {
         const store = useCharacterStore();
