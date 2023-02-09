@@ -1,10 +1,16 @@
 import setupAxios from '@/utils/axios';
-import type { Theme } from '@/types';
+import type { LoginData } from '@/types';
 
 const axiosInstance = setupAxios();
 
-export async function loginAPI(id: string): Promise<{ uuid: string; theme: Theme }> {
-  const res = await axiosInstance.post<{ uuid: string; theme: Theme }>('/v1/user/login', {
+export async function acceptTermsAndConditionsAPI(uuid: string): Promise<void> {
+  await axiosInstance.post<void>(`/v1/user/${uuid}/acceptTermsAndConditions`);
+}
+export async function agreeToDataCollectionAndStorageAPI(uuid: string): Promise<void> {
+  await axiosInstance.post<void>(`/v1/user/${uuid}/agreeToDataCollectionAndStorage`);
+}
+export async function loginAPI(id: string): Promise<LoginData> {
+  const res = await axiosInstance.get<LoginData>('/v1/user/login', {
     data: { id },
   });
   return res.data;
