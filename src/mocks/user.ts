@@ -14,20 +14,20 @@ const userHandlers = [
       ctx.json({
         uuid: uuidv4(),
         theme: ThemeOptions.Emerald,
+        hasAcceptedPrivacyPolicy: false,
         hasAcceptedTermsAndConditions: false,
-        hasAgreedToDataCollectionAndStorage: false,
       }),
     );
   }),
 
   rest.post(
-    'http://localhost:3000/v1/user/:userUUID/acceptTermsAndConditions',
+    'http://localhost:3000/v1/user/:userUUID/acceptPrivacyPolicy',
     async (req, res, ctx) => {
       return res(ctx.status(200));
     },
   ),
   rest.post(
-    'http://localhost:3000/v1/user/:userUUID/agreeToDataCollectionAndStorage',
+    'http://localhost:3000/v1/user/:userUUID/acceptTermsAndConditions',
     async (req, res, ctx) => {
       return res(ctx.status(200));
     },

@@ -13,6 +13,12 @@ Object.defineProperty(window, 'sessionStorage', {
 
 const id = 'qwer';
 const jwt = 'asdf';
+const originalLoginData: LoginData = {
+  uuid: uuidv4(),
+  theme: ThemeOptions.Emerald,
+  hasAcceptedPrivacyPolicy: false,
+  hasAcceptedTermsAndConditions: false,
+};
 const userUUID = 'abc';
 
 describe('stores/user/user.store', () => {
@@ -72,14 +78,14 @@ describe('stores/user/user.store', () => {
       });
     });
 
-    describe('#agreeToDataCollectionAndStorage', () => {
-      it('Calls the #agreeToDataCollectionAndStorageAPI', async () => {
+    describe('#acceptPrivacyPolicy', () => {
+      it('Calls the #acceptPrivacyPolicyAPI', async () => {
         const store = useUserStore();
         const api = await import('@/stores/user/user.api');
-        const spy = vi.spyOn(api, 'agreeToDataCollectionAndStorageAPI');
+        const spy = vi.spyOn(api, 'acceptPrivacyPolicyAPI');
         store.$state._userData.uuid = userUUID;
 
-        await store.agreeToDataCollectionAndStorage(store.$state._userData.uuid);
+        await store.acceptPrivacyPolicy(store.$state._userData.uuid);
         expect(spy).toHaveBeenCalled();
         expect(spy).toHaveBeenCalledWith(userUUID);
       });
@@ -87,12 +93,6 @@ describe('stores/user/user.store', () => {
 
     describe('#finishLogin', () => {
       const emptyRetData = { uuid: '', theme: ThemeOptions.Emerald };
-      const originalLoginData: LoginData = {
-        uuid: uuidv4(),
-        theme: ThemeOptions.Emerald,
-        hasAcceptedTermsAndConditions: false,
-        hasAgreedToDataCollectionAndStorage: false,
-      };
 
       it('Returns empty data if they have not agreed to the terms and conditions and data collection', async () => {
         const store = useUserStore();
@@ -119,7 +119,7 @@ describe('stores/user/user.store', () => {
 
         const ret = await store.finishLogin({
           ...originalLoginData,
-          hasAgreedToDataCollectionAndStorage: true,
+          hasAcceptedPrivacyPolicy: true,
         });
         expect(ret).toEqual(emptyRetData);
       });
@@ -142,8 +142,8 @@ describe('stores/user/user.store', () => {
 
         await store.finishLogin({
           ...originalLoginData,
+          hasAcceptedPrivacyPolicy: true,
           hasAcceptedTermsAndConditions: true,
-          hasAgreedToDataCollectionAndStorage: true,
         });
         expect(window.sessionStorage.getItem(SessionStorageOptions.LoggedIn)).toBe('true');
       });
@@ -230,18 +230,12 @@ describe('stores/user/user.store', () => {
       });
 
       it('Returns login data', async () => {
-        const returnVal: LoginData = {
-          uuid: uuidv4(),
-          theme: ThemeOptions.Emerald,
-          hasAcceptedTermsAndConditions: false,
-          hasAgreedToDataCollectionAndStorage: false,
-        };
         const store = useUserStore();
         const api = await import('@/stores/user/user.api');
-        vi.spyOn(api, 'loginAPI').mockResolvedValue(returnVal);
+        vi.spyOn(api, 'loginAPI').mockResolvedValue(originalLoginData);
 
         await store.startLogin(id);
-        expect(store.startLogin).toHaveReturnedWith(returnVal);
+        expect(store.startLogin).toHaveReturnedWith(originalLoginData);
       });
     });
   });

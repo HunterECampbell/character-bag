@@ -33,8 +33,12 @@
     "header": "Welcome to Character Bag!",
     "loading_message": "Opening your Character Bag...",
     "alert_message": "There was a problem opening your Characer Bag.",
+    "buttons": {
+      "continue": "Continue"
+    },
     "terms_and_conditions": {
       "title": "Terms and Conditions for Character Bag",
+      "checkbox": "I have read and agree to these Terms and Condition.",
       "introduction": {
         "title": "1. Introduction",
         "paragraph": "Welcome to Character Bag (\"Service\" or \"Website\"). By accessing or using the Service, you agree to be bound by these Terms and Conditions (\"Terms\"). If you do not agree to these Terms, please do not use the Service."
@@ -69,13 +73,12 @@
       },
       "agreement": {
         "title": "9. Entire Agreement",
-        "paragraph": "These Terms, together with any modifications made by us, constitute the entire agreement between you and us with respect to the use of the Service. If any provision of these Terms is found to be invalid or unenforceable, such provision shall be struck and the remaining provisions shall be enforced."
-      },
-      "final_paragraph": "By accessing or using the Service, you agree to be bound by these Terms. If you do not agree to these Terms, please do not use the Service."
+        "paragraph": "We reserve the right to modify these Terms at any time. By using the Service, you agree to be bound by the current version of these Terms. Your use of the Service is contingent upon your agreement to these Terms, which can be confirmed by checking the box indicating that you have read and accepted these terms of use."
+      }
     },
-    "consent_form": {
-      "title": "Data Collection and Storage Consent Form",
-      "introduction_paragraph": "This Data Collection and Storage Consent Form (the \"Consent Form\") sets out the terms and conditions for the collection, storage, and use of your personal data by Character Bag (the \"Company\"). By providing your consent to this Consent Form, you agree to the collection, storage, and use of your personal data as described below.",
+    "privacy_policy": {
+      "title": "Privacy Policy",
+      "introduction_paragraph": "This Privacy Policy (the \"Policy\") sets out the terms and conditions for the collection, storage, and use of your personal data by Character Bag (the \"Company\"). By using our Service, you agree to the collection, storage, and use of your personal data as described in this Policy.",
       "purpose": {
         "title": "1. Purpose of Data Collection",
         "paragraph": "The Company will be collecting personal data from your Google account for the following purposes:",
@@ -98,7 +101,7 @@
       },
       "data_retention_and_security": {
         "title": "3. Data Retention and Security",
-        "paragraph": "The Company will retain your personal data for as long as necessary to fulfill the purposes outlined in this Consent Form, unless a longer retention period is required by law. The Company has implemented reasonable and appropriate security measures to protect your personal data from unauthorized access, disclosure, alteration, or destruction."
+        "paragraph": "The Company will retain your personal data for as long as necessary to fulfill the purposes outlined in this Policy, unless a longer retention period is required by law. The Company has implemented reasonable and appropriate security measures to protect your personal data from unauthorized access, disclosure, alteration, or destruction."
       },
       "rights": {
         "title": "4. Your Rights",
@@ -107,13 +110,14 @@
       "consent": {
         "title": "5. Indication of Consent",
         "paragraph_1": "Please indicate your consent by checking the box below:",
-        "checkbox": "I consent to the collection, storage, and use of my personal data as described in this Consent Form.",
-        "paragraph_2": "By checking the box and providing your consent, you acknowledge that you have read and understood this Consent Form and agree to the collection, storage, and use of your personal data as described above."
+        "checkbox": "I consent to the collection, storage, and use of my personal data as described in this Policy.",
+        "paragraph_2": "By checking the box and providing your consent, you acknowledge that you have read and understood this Policy and agree to the collection, storage, and use of your personal data as described above."
       },
       "contact": {
         "title": "6. Contact Information",
-        "paragraph_1": "If you have any questions or concerns about this Consent Form or the Company's handling of your personal data, please contact the Company at \"dndcharacterbag@gmail.com\".",
-        "paragraph_2": "This Consent Form was last updated on February 6, 2023. The Company reserves the right to modify this Consent Form at any time, and will notify you of any changes by posting the updated Consent Form on the Company's website. Your continued use of the Company's services following the posting of any changes to this Consent Form will constitute your acceptance of those changes."
+        "title_2": "5. Contact Information",
+        "paragraph_1": "If you have any questions or concerns about this Policy or the Company's handling of your personal data, please contact the Company at \"dndcharacterbag@gmail.com\".",
+        "paragraph_2": "This Policy was last updated on February 8, 2023. The Company reserves the right to modify this Policy at any time, and will notify you of any changes by posting the updated Policy on the Company's website. Your continued use of the Company's services following the posting of any changes to this Policy will constitute your acceptance of those changes."
       }
     }
   },

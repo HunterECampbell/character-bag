@@ -7,11 +7,7 @@ import {
   type UserData,
 } from '@/types';
 
-import {
-  acceptTermsAndConditionsAPI,
-  agreeToDataCollectionAndStorageAPI,
-  loginAPI,
-} from './user.api';
+import { acceptPrivacyPolicyAPI, acceptTermsAndConditionsAPI, loginAPI } from './user.api';
 
 export interface UserStoreState {
   _userData: UserData;
@@ -43,11 +39,11 @@ export const useUserStore = defineStore('user', {
   },
 
   actions: {
+    async acceptPrivacyPolicy(uuid: string): Promise<void> {
+      await acceptPrivacyPolicyAPI(uuid);
+    },
     async acceptTermsAndConditions(uuid: string): Promise<void> {
       await acceptTermsAndConditionsAPI(uuid);
-    },
-    async agreeToDataCollectionAndStorage(uuid: string): Promise<void> {
-      await agreeToDataCollectionAndStorageAPI(uuid);
     },
     async finishLogin(payload: LoginData): Promise<{ uuid: string; theme: Theme }> {
       let retVal: { uuid: string; theme: Theme } = { uuid: '', theme: ThemeOptions.Emerald };
@@ -56,7 +52,7 @@ export const useUserStore = defineStore('user', {
         sessionStorage.removeItem(SessionStorageOptions.LoggedIn);
       }
 
-      if (payload.hasAcceptedTermsAndConditions && payload.hasAgreedToDataCollectionAndStorage) {
+      if (payload.hasAcceptedTermsAndConditions && payload.hasAcceptedPrivacyPolicy) {
         if (payload.uuid && sessionStorage.getItem(SessionStorageOptions.JWT)) {
           retVal = { uuid: payload.uuid, theme: payload.theme };
           sessionStorage.setItem(SessionStorageOptions.LoggedIn, 'true');

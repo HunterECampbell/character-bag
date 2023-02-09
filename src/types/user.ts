@@ -1,8 +1,8 @@
 export interface LoginData {
   uuid: string;
   theme: Theme;
+  hasAcceptedPrivacyPolicy: boolean;
   hasAcceptedTermsAndConditions: boolean;
-  hasAgreedToDataCollectionAndStorage: boolean;
 }
 
 export type Theme =

@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import { useGeneralStore } from '@/stores/general/general.store';
@@ -10,6 +11,9 @@ import { tablet, windowHeight, windowWidth } from '@/utils';
 import BagLoginIcon from '@/assets/svg-components/bag-login-icon.vue';
 import { GoogleSignInButton } from 'vue3-google-signin';
 import MyCard from '@/components/my-components/MyCard.vue';
+import MyModal from '@/components/my-components/MyModal.vue';
+import PrivacyPolicy from '@/components/consent-forms/PrivacyPolicy.vue';
+import TermsAndConditions from '@/components/consent-forms/TermsAndConditions.vue';
 
 const generalStore = useGeneralStore();
 const router = useRouter();
@@ -21,6 +25,9 @@ useOneTap({
   onSuccess: (response: CredentialResponse): Promise<void> => loginSucceeded(response),
   onError: (): void => loginFailed(),
 });
+
+const showTermsAndConditions = ref(false);
+const showPrivacyPolicy = ref(true);
 
 const loginFailed = (): void => {
   generalStore.setLoading(false);
@@ -76,6 +83,28 @@ const loginSucceeded = async (response: CredentialResponse): Promise<void> => {
       <GoogleSignInButton id="login-btn" @success="loginSucceeded" @error="loginFailed" />
     </section>
   </my-card>
+
+  <my-modal
+    v-if="showTermsAndConditions"
+    id="terms-and-conditions-modal"
+    class="overflow"
+    height="80%"
+    width="50%"
+    :finish-button-label="$t('login.buttons.continue')"
+  >
+    <TermsAndConditions />
+  </my-modal>
+
+  <my-modal
+    v-if="showPrivacyPolicy"
+    id="privacy-policy-modal"
+    class="overflow"
+    height="80%"
+    width="50%"
+    :finish-button-label="$t('login.buttons.continue')"
+  >
+    <PrivacyPolicy show-checkbox />
+  </my-modal>
 </template>
 
 <style lang="scss" scoped>
