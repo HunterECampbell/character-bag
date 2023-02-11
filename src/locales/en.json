@@ -29,6 +29,14 @@
     }
   },
 
+  "footer": {
+    "links": {
+      "privacy_policy": "Privacy Policy",
+      "terms_and_conditions": "Terms and Conditions",
+      "contact_us": "Contact Us"
+    }
+  },
+
   "login": {
     "header": "Welcome to Character Bag!",
     "loading_message": "Opening your Character Bag...",

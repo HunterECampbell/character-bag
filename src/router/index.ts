@@ -3,6 +3,9 @@ import { RouteNameOptions, SessionStorageOptions } from '@/types';
 
 import LoginView from '@/views/LoginView.vue';
 
+import PrivacyPolicyView from '@/views/PrivacyPolicyView.vue';
+import TermsAndConditionsView from '@/views/TermsAndConditionsView.vue';
+
 import CharacterBagView from '@/views/CharacterBagView.vue';
 import CharacterSheetView from '@/views/CharacterSheetView.vue';
 import SettingsView from '@/views/SettingsView.vue';
@@ -14,23 +17,40 @@ const router = createRouter({
       path: '/',
       name: RouteNameOptions.Login,
       component: LoginView,
+      meta: { requiresUnauth: true },
+    },
+
+    {
+      path: '/privacy-policy',
+      name: RouteNameOptions.PrivacyPolicy,
+      component: PrivacyPolicyView,
+      meta: { requiresAuth: false },
+    },
+    {
+      path: '/terms-and-conditions',
+      name: RouteNameOptions.TermsAndConditions,
+      component: TermsAndConditionsView,
+      meta: { requiresAuth: false },
     },
 
     {
       path: '/character-bag',
       name: RouteNameOptions.CharacterBag,
       component: CharacterBagView,
+      meta: { requiresAuth: true },
     },
     {
       path: '/character-sheet/:characterUUID',
       name: RouteNameOptions.CharacterSheet,
       component: CharacterSheetView,
+      meta: { requiresAuth: true },
     },
     // TODO: Need a general settings and character settings
     {
       path: '/settings',
       name: RouteNameOptions.Settings,
       component: SettingsView,
+      meta: { requiresAuth: true },
     },
   ],
 });
@@ -38,11 +58,13 @@ const router = createRouter({
 router.beforeEach((to, from, next) => {
   const loggedIn = sessionStorage.getItem(SessionStorageOptions.LoggedIn);
 
-  if ((!to.name || to.name === RouteNameOptions.Login) && loggedIn)
-    next({ name: RouteNameOptions.CharacterBag });
-  else if ((!to.name || to.name !== RouteNameOptions.Login) && !loggedIn)
-    next({ name: RouteNameOptions.Login });
-  else next();
+  if (to.matched.some((record) => record.meta.requiresUnauth)) {
+    if (loggedIn) next({ name: RouteNameOptions.CharacterBag });
+    else next();
+  } else if (to.matched.some((record) => record.meta.requiresAuth)) {
+    if (!loggedIn) next({ name: RouteNameOptions.Login });
+    else next();
+  } else if (to.matched.some((record) => !record.meta.requiresAuth)) next();
 });
 
 export default router;
