@@ -25,20 +25,6 @@ const props = defineProps<{
     <section id="data-collected">
       <h2 id="data-collected-title">{{ $t('login.privacy_policy.data_collected.title') }}</h2>
       <p id="data-collected-p">{{ $t('login.privacy_policy.data_collected.paragraph') }}</p>
-      <ul id="data-collected-ul">
-        <li class="data-collected-li">
-          {{ $t('login.privacy_policy.data_collected.list.value_1') }}
-        </li>
-        <li class="data-collected-li">
-          {{ $t('login.privacy_policy.data_collected.list.value_2') }}
-        </li>
-        <li class="data-collected-li">
-          {{ $t('login.privacy_policy.data_collected.list.value_3') }}
-        </li>
-        <li class="data-collected-li">
-          {{ $t('login.privacy_policy.data_collected.list.value_4') }}
-        </li>
-      </ul>
     </section>
 
     <section id="data-retention-and-security">

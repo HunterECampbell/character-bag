@@ -26,8 +26,8 @@ useOneTap({
   onError: (): void => loginFailed(),
 });
 
-const showTermsAndConditions = ref(false);
-const showPrivacyPolicy = ref(true);
+const showTermsAndConditions = ref(true);
+const showPrivacyPolicy = ref(false);
 
 const loginFailed = (): void => {
   generalStore.setLoading(false);
@@ -92,7 +92,7 @@ const loginSucceeded = async (response: CredentialResponse): Promise<void> => {
     width="50%"
     :finish-button-label="$t('login.buttons.continue')"
   >
-    <TermsAndConditions />
+    <TermsAndConditions show-checkbox />
   </my-modal>
 
   <my-modal

@@ -63,7 +63,13 @@ const props = defineProps<{
 
     <section id="agreement">
       <h2 id="agreement-title">{{ $t('login.terms_and_conditions.agreement.title') }}</h2>
-      <p id="agreement-p">{{ $t('login.terms_and_conditions.agreement.paragraph') }}</p>
+      <p id="agreement-p">
+        {{
+          showCheckbox
+            ? $t('login.terms_and_conditions.agreement.paragraph_1')
+            : $t('login.terms_and_conditions.agreement.paragraph_2')
+        }}
+      </p>
     </section>
 
     <!-- TODO: Checkbox -->
