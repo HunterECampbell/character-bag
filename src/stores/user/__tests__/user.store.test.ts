@@ -167,6 +167,25 @@ describe('stores/user/user.store', () => {
       });
     });
 
+    describe('#resetUserData', () => {
+      it('Sets #_userData back to the original state', () => {
+        const store = useUserStore();
+        const state = store.$state;
+        const originalUserData = state._userData;
+        originalUserData.uuid = '';
+        state._userData = {
+          email: 'test@test.com',
+          given_name: 'test',
+          picture: 'test',
+          uuid: 'test',
+          theme: ThemeOptions.Emerald,
+        };
+
+        store.resetUserData();
+        expect(state._userData).toEqual(originalUserData);
+      });
+    });
+
     describe('#setTheme', () => {
       it('Sets #_userData.theme', () => {
         const store = useUserStore();

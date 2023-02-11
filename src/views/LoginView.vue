@@ -26,9 +26,31 @@ useOneTap({
   onError: (): void => loginFailed(),
 });
 
-const showTermsAndConditions = ref(true);
-const showPrivacyPolicy = ref(false);
+const acceptedPrivacyPolicy = ref(false);
+const acceptedTermsAndConditions = ref(false);
+const showPrivacyPolicy = ref(true);
+const showTermsAndConditions = ref(false);
+const termsAndConditionsKey = ref(0);
 
+const cancelTermsAndConditions = (): void => {
+  acceptedTermsAndConditions.value = false;
+  showTermsAndConditions.value = false;
+  userStore.resetUserData();
+};
+const finishTermsAndConditions = async (): Promise<void> => {
+  if (!acceptedTermsAndConditions.value) {
+    console.error(t('terms_and_conditions.error'));
+    fixTermsAndConditionsModal();
+    return;
+  }
+
+  await userStore.acceptTermsAndConditions(userStore.userData.uuid);
+  showTermsAndConditions.value = false;
+  showPrivacyPolicy.value = !acceptedPrivacyPolicy.value;
+};
+const fixTermsAndConditionsModal = (): void => {
+  termsAndConditionsKey.value++;
+};
 const loginFailed = (): void => {
   generalStore.setLoading(false);
   generalStore.showAlertModal(AlertTypeOptions.Error, t('login.alert_message'));
@@ -44,7 +66,9 @@ const loginSucceeded = async (response: CredentialResponse): Promise<void> => {
       const userData = decodeCredential(
         sessionStorage.getItem(SessionStorageOptions.JWT) as string,
       );
-      const { uuid, theme } = await userStore.login(userData.id);
+      const { hasAcceptedPrivacyPolicy, hasAcceptedTermsAndConditions, uuid, theme } =
+        await userStore.startLogin(userData.id);
+
       userStore.setUserData({
         email: userData.email,
         given_name: userData.given_name,
@@ -52,9 +76,15 @@ const loginSucceeded = async (response: CredentialResponse): Promise<void> => {
         uuid,
         theme,
       });
+      acceptedPrivacyPolicy.value = hasAcceptedPrivacyPolicy;
+      acceptedTermsAndConditions.value = hasAcceptedTermsAndConditions;
+
       generalStore.setLoading(false);
 
-      router.push({ name: RouteNameOptions.CharacterBag });
+      if (!acceptedTermsAndConditions.value) showTermsAndConditions.value = true;
+      else if (!acceptedPrivacyPolicy.value) showPrivacyPolicy.value = true;
+
+      // router.push({ name: RouteNameOptions.CharacterBag });
     } catch (err) {
       sessionStorage.removeItem(SessionStorageOptions.JWT);
       sessionStorage.removeItem(SessionStorageOptions.LoggedIn);
@@ -63,6 +93,9 @@ const loginSucceeded = async (response: CredentialResponse): Promise<void> => {
       console.error('There was a problem logging in.', err);
     }
   }
+};
+const setAcceptedTermsAndConditions = (value: boolean): void => {
+  acceptedTermsAndConditions.value = value;
 };
 </script>
 
@@ -87,12 +120,16 @@ const loginSucceeded = async (response: CredentialResponse): Promise<void> => {
   <my-modal
     v-if="showTermsAndConditions"
     id="terms-and-conditions-modal"
+    :key="termsAndConditionsKey"
     class="overflow"
     height="80%"
     width="50%"
+    :disable-finish-button="!acceptedTermsAndConditions"
     :finish-button-label="$t('login.buttons.continue')"
+    @cancel-click="cancelTermsAndConditions"
+    @finish-click="finishTermsAndConditions"
   >
-    <TermsAndConditions show-checkbox />
+    <TermsAndConditions show-checkbox @accepted-terms="setAcceptedTermsAndConditions" />
   </my-modal>
 
   <my-modal

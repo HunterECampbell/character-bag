@@ -61,6 +61,15 @@ export const useUserStore = defineStore('user', {
 
       return retVal;
     },
+    resetUserData(): void {
+      this._userData = {
+        email: '',
+        given_name: '',
+        picture: '',
+        uuid: '',
+        theme: ThemeOptions.Emerald,
+      };
+    },
     setTheme(value: Theme): void {
       this._userData.theme = value;
 
