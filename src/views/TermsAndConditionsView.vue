@@ -1,14 +1,13 @@
 <script lang="ts" setup>
 import TermsAndConditions from '@/components/consent-forms/TermsAndConditions.vue';
+
+import MyCard from '@/components/my-components/MyCard.vue';
 </script>
 
 <template>
-  <TermsAndConditions id="terms-and-conditions-view" class="pa-4 overflow" />
+  <my-card height="90%" width="80%" class="overflow">
+    <TermsAndConditions id="terms-and-conditions-view" class="pa-8" />
+  </my-card>
 </template>
 
-<style lang="scss" scoped>
-#terms-and-conditions-view {
-  width: 80%;
-  height: 90%;
-}
-</style>
+<style lang="scss" scoped></style>

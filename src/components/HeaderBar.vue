@@ -8,7 +8,6 @@ import { RouteNameOptions, SessionStorageOptions, type UserData } from '@/types'
 import { logout } from '@/utils';
 
 import BagLogoIcon from '@/assets/svg-components/bag-logo-icon.vue';
-import LeftBar from './general/LeftBar.vue';
 import MyButton from './my-components/MyButton.vue';
 import MyButtonIcon from './my-components/MyButtonIcon.vue';
 import SvgIcon from '@jamescoyle/vue-icon';
@@ -84,7 +83,6 @@ const toggleProfileOptions = (): void => {
 <template>
   <div id="header-bar" class="grid raised">
     <div id="left-header-area" class="pl-6 grid">
-      <LeftBar />
       <p id="header-text" class="ma-0">{{ header }}</p>
     </div>
 
