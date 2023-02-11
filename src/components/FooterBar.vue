@@ -3,7 +3,7 @@ import { RouteNameOptions } from '@/types';
 </script>
 
 <template>
-  <div id="footer-bar" class="raised flex align-center">
+  <div id="footer-bar" class="flex align-center">
     <router-link
       id="privacy-policy-link"
       class="router-link pl-6"

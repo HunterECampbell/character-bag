@@ -52,6 +52,11 @@ const router = createRouter({
       component: SettingsView,
       meta: { requiresAuth: true },
     },
+
+    {
+      path: '/:catchAll(.*)',
+      redirect: '/',
+    },
   ],
 });
 

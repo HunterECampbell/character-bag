@@ -7,4 +7,6 @@ export enum RouteNameOptions {
   CharacterBag = 'CharacterBag',
   CharacterSheet = 'CharacterSheet',
   Settings = 'Settings',
+
+  UnknownRoute = 'UnknownRoute',
 }
