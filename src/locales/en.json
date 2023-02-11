@@ -84,6 +84,8 @@
   "privacy_policy": {
     "title": "Privacy Policy",
     "introduction_paragraph": "This Privacy Policy (the \"Policy\") sets out the terms and conditions for the collection, storage, and use of your personal data by Character Bag (the \"Company\"). By using our Service, you agree to the collection, storage, and use of your personal data as described in this Policy.",
+    "checkbox": "I consent to the collection, storage, and use of my personal data as described in this Policy.",
+    "error": "You shouldn't be able to click this button without accepting the Privacy Policy. How did you get here?",
     "purpose": {
       "title": "1. Purpose of Data Collection",
       "paragraph": "The Company will be collecting personal data from your Google account, including your Google account ID, first/given name, email, and profile picture, for the following legitimate purposes:",
@@ -106,15 +108,8 @@
       "title": "4. Your Rights",
       "paragraph": "You have the right to access, rectify, and delete your personal data, as well as the right to request a copy of your personal data that the Company holds. You may also have the right to object to the processing of your personal data and the right to withdraw your consent at any time, without affecting the lawfulness of the processing based on your prior consent."
     },
-    "consent": {
-      "title": "5. Indication of Consent",
-      "paragraph_1": "Please indicate your consent by checking the box below:",
-      "checkbox": "I consent to the collection, storage, and use of my personal data as described in this Policy.",
-      "paragraph_2": "By checking the box and providing your consent, you acknowledge that you have read and understood this Policy and agree to the collection, storage, and use of your personal data as described above."
-    },
     "contact": {
-      "title": "6. Contact Information",
-      "title_2": "5. Contact Information",
+      "title": "5. Contact Information",
       "paragraph_1": "If you have any questions or concerns about this Policy or the Company's handling of your personal data, please contact the Company at",
       "paragraph_2": "This Policy was last updated on February 11, 2023. The Company reserves the right to modify this Policy at any time, and will notify you of any changes by posting the updated Policy on the Company's website. Your continued use of the Company's services following the posting of any changes to this Policy will constitute your acceptance of those changes."
     }

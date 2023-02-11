@@ -28,14 +28,36 @@ useOneTap({
 
 const acceptedPrivacyPolicy = ref(false);
 const acceptedTermsAndConditions = ref(false);
-const showPrivacyPolicy = ref(true);
+const privacyPolicyKey = ref(0);
+const showPrivacyPolicy = ref(false);
 const showTermsAndConditions = ref(false);
 const termsAndConditionsKey = ref(0);
 
+const cancelPrivacyPolicy = (): void => {
+  acceptedPrivacyPolicy.value = false;
+  showPrivacyPolicy.value = false;
+  clearUserLoginProgress();
+};
 const cancelTermsAndConditions = (): void => {
   acceptedTermsAndConditions.value = false;
   showTermsAndConditions.value = false;
+  clearUserLoginProgress();
+};
+const clearUserLoginProgress = (): void => {
   userStore.resetUserData();
+  sessionStorage.removeItem(SessionStorageOptions.JWT);
+  sessionStorage.removeItem(SessionStorageOptions.LoggedIn);
+};
+const finishPrivacyPolicy = async (): Promise<void> => {
+  if (!acceptedPrivacyPolicy.value) {
+    console.error(t('privacy_policy.error'));
+    fixPrivacyPolicyModal();
+    return;
+  }
+
+  await userStore.acceptPrivacyPolicy(userStore.userData.uuid);
+  showPrivacyPolicy.value = false;
+  tryToFinishLogin();
 };
 const finishTermsAndConditions = async (): Promise<void> => {
   if (!acceptedTermsAndConditions.value) {
@@ -46,7 +68,10 @@ const finishTermsAndConditions = async (): Promise<void> => {
 
   await userStore.acceptTermsAndConditions(userStore.userData.uuid);
   showTermsAndConditions.value = false;
-  showPrivacyPolicy.value = !acceptedPrivacyPolicy.value;
+  tryToFinishLogin();
+};
+const fixPrivacyPolicyModal = (): void => {
+  privacyPolicyKey.value++;
 };
 const fixTermsAndConditionsModal = (): void => {
   termsAndConditionsKey.value++;
@@ -81,10 +106,7 @@ const loginSucceeded = async (response: CredentialResponse): Promise<void> => {
 
       generalStore.setLoading(false);
 
-      if (!acceptedTermsAndConditions.value) showTermsAndConditions.value = true;
-      else if (!acceptedPrivacyPolicy.value) showPrivacyPolicy.value = true;
-
-      // router.push({ name: RouteNameOptions.CharacterBag });
+      tryToFinishLogin();
     } catch (err) {
       sessionStorage.removeItem(SessionStorageOptions.JWT);
       sessionStorage.removeItem(SessionStorageOptions.LoggedIn);
@@ -94,8 +116,28 @@ const loginSucceeded = async (response: CredentialResponse): Promise<void> => {
     }
   }
 };
+const setAcceptedPrivacyPolicy = (value: boolean): void => {
+  acceptedPrivacyPolicy.value = value;
+};
 const setAcceptedTermsAndConditions = (value: boolean): void => {
   acceptedTermsAndConditions.value = value;
+};
+const tryToFinishLogin = async (): Promise<void> => {
+  if (!acceptedTermsAndConditions.value) {
+    showTermsAndConditions.value = true;
+    return;
+  } else if (!acceptedPrivacyPolicy.value) {
+    showPrivacyPolicy.value = true;
+    return;
+  }
+
+  await userStore.finishLogin({
+    uuid: userStore.userData.uuid,
+    theme: userStore.theme,
+    hasAcceptedPrivacyPolicy: acceptedPrivacyPolicy.value,
+    hasAcceptedTermsAndConditions: acceptedTermsAndConditions.value,
+  });
+  router.push({ name: RouteNameOptions.CharacterBag });
 };
 </script>
 
@@ -135,12 +177,16 @@ const setAcceptedTermsAndConditions = (value: boolean): void => {
   <my-modal
     v-if="showPrivacyPolicy"
     id="privacy-policy-modal"
+    :key="privacyPolicyKey"
     class="overflow"
     height="80%"
     width="50%"
+    :disable-finish-button="!acceptedPrivacyPolicy"
     :finish-button-label="$t('login.buttons.continue')"
+    @cancel-click="cancelPrivacyPolicy"
+    @finish-click="finishPrivacyPolicy"
   >
-    <PrivacyPolicy show-checkbox />
+    <PrivacyPolicy show-checkbox @accepted-policy="setAcceptedPrivacyPolicy" />
   </my-modal>
 </template>
 

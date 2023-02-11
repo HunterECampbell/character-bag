@@ -3,7 +3,7 @@ import MyCheckbox from '../my-components/MyCheckbox.vue';
 
 const emit = defineEmits(['accepted-terms']);
 const props = defineProps<{
-  showCheckbox: boolean;
+  showCheckbox?: boolean;
 }>();
 
 const emitAcceptTerms = (value: boolean): void => {

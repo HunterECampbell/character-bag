@@ -1,8 +1,14 @@
 <script lang="ts" setup>
+import MyCheckbox from '../my-components/MyCheckbox.vue';
+
 const emit = defineEmits(['accepted-policy']);
 const props = defineProps<{
-  showCheckbox: boolean;
+  showCheckbox?: boolean;
 }>();
+
+const emitAcceptedPolicy = (value: boolean): void => {
+  emit('accepted-policy', value);
+};
 </script>
 
 <template>
@@ -41,25 +47,18 @@ const props = defineProps<{
       <p id="rights-p">{{ $t('privacy_policy.rights.paragraph') }}</p>
     </section>
 
-    <section v-if="props.showCheckbox" id="consent">
-      <h2 id="consent-title">{{ $t('privacy_policy.consent.title') }}</h2>
-      <p class="consent-p">{{ $t('privacy_policy.consent.paragraph_1') }}</p>
-      <!-- TODO: Checkbox -->
-      <p class="consent-p">{{ $t('privacy_policy.consent.paragraph_2') }}</p>
-    </section>
-
     <section id="contact">
       <h2 id="contact-title">
-        {{
-          props.showCheckbox
-            ? $t('privacy_policy.contact.title')
-            : $t('privacy_policy.contact.title_2')
-        }}
+        {{ $t('privacy_policy.contact.title') }}
       </h2>
       <p class="contact-p">
         {{ $t('privacy_policy.contact.paragraph_1') }} "dndcharacterbag@gmail.com".
       </p>
       <p class="contact-p">{{ $t('privacy_policy.contact.paragraph_2') }}</p>
+    </section>
+
+    <section v-if="props.showCheckbox" id="agree-checkbox-area" class="mt-4">
+      <my-checkbox :title="$t('privacy_policy.checkbox')" @change="emitAcceptedPolicy" />
     </section>
   </div>
 </template>
