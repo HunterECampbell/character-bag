@@ -40,14 +40,14 @@
   "login": {
     "header": "Welcome to Character Bag!",
     "loading_message": "Opening your Character Bag...",
-    "alert_message": "There was a problem opening your Characer Bag.",
+    "alert_message": "There was a problem opening your Character Bag.",
     "buttons": {
       "continue": "Continue"
     }
   },
 
   "terms_and_conditions": {
-    "title": "Terms and Conditions for Character Bag",
+    "title": "Terms and Conditions  ",
     "checkbox": "I have read and agree to these Terms and Condition.",
     "error": "You shouldn't be able to click this button without accepting the Terms and Conditions. How did you get here?",
     "introduction": {

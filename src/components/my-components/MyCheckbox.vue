@@ -41,8 +41,10 @@ const emitChange = (): void => {
       background: $primary;
     }
 
-    height: $checkbox-size;
-    width: $checkbox-size;
+    max-height: $checkbox-size;
+    max-width: $checkbox-size;
+    min-height: $checkbox-size;
+    min-width: $checkbox-size;
     appearance: none;
     border: solid 3px $primary;
     transition-duration: 0.2s;
