@@ -1,8 +1,9 @@
 <script lang="ts" setup>
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useEmailStore } from '@/stores/email/email.store';
 import { useGeneralStore } from '@/stores/general/general.store';
+import { useUserStore } from '@/stores/user/user.store';
 import { AlertTypeOptions } from '@/types';
 
 import MyButton from '@/components/my-components/MyButton.vue';
@@ -12,7 +13,12 @@ import MyTextarea from '@/components/my-components/MyTextarea.vue';
 
 const emailStore = useEmailStore();
 const generalStore = useGeneralStore();
+const userStore = useUserStore();
 const { t } = useI18n();
+
+onMounted(() => {
+  if (userStore.userData.email) email.value = userStore.userData.email;
+});
 
 const email = ref('');
 const isValidEmail = ref(true);
