@@ -20,13 +20,10 @@ const userHandlers = [
     );
   }),
 
-  rest.post(
-    'http://localhost:3000/v1/user/:userUUID/acceptPrivacyPolicy',
-    async (req, res, ctx) => {
-      return res(ctx.status(200));
-    },
-  ),
-  rest.post(
+  rest.put('http://localhost:3000/v1/user/:userUUID/acceptPrivacyPolicy', async (req, res, ctx) => {
+    return res(ctx.status(200));
+  }),
+  rest.put(
     'http://localhost:3000/v1/user/:userUUID/acceptTermsAndConditions',
     async (req, res, ctx) => {
       return res(ctx.status(200));

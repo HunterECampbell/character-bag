@@ -22,13 +22,13 @@ const characterHandlers = [
     return res(ctx.status(200), ctx.json(characterMock(req.params.characterUUID as string)));
   }),
 
-  rest.post('http://localhost:3000/v1/characters/reorder', async (req, res, ctx) => {
+  rest.put('http://localhost:3000/v1/characters/reorder', async (req, res, ctx) => {
     // This is an example of the request body:
     // const { userUUID, abbreviatedCharacters = [{ characterUUID, ordinal }] } = await req.json();
 
     return res(ctx.status(200));
   }),
-  rest.post('http://localhost:3000/v1/character/:characterUUID', async (req, res, ctx) => {
+  rest.put('http://localhost:3000/v1/character/:characterUUID', async (req, res, ctx) => {
     // This is an example of the request body:
     // const { userUUID, character } = await req.json();
 

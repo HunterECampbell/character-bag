@@ -23,12 +23,12 @@ export async function reorderCharactersAPI(
   userUUID: string,
   abbreviatedCharacters: AbbreviatedCharacter[],
 ): Promise<void> {
-  await axiosInstance.post<void>('/v1/characters/reorder', {
+  await axiosInstance.put<void>('/v1/characters/reorder', {
     data: { userUUID, abbreviatedCharacters },
   });
 }
 export async function saveCharacterAPI(userUUID: string, character: Character): Promise<void> {
-  await axiosInstance.post<void>(`/v1/character/${character.uuid}`, {
+  await axiosInstance.put<void>(`/v1/character/${character.uuid}`, {
     data: { userUUID, character },
   });
 }
