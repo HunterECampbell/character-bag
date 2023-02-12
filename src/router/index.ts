@@ -5,6 +5,7 @@ import LoginView from '@/views/LoginView.vue';
 
 import PrivacyPolicyView from '@/views/PrivacyPolicyView.vue';
 import TermsAndConditionsView from '@/views/TermsAndConditionsView.vue';
+import ContactUsView from '@/views/ContactUsView.vue';
 
 import CharacterBagView from '@/views/CharacterBagView.vue';
 import CharacterSheetView from '@/views/CharacterSheetView.vue';
@@ -30,6 +31,12 @@ const router = createRouter({
       path: '/terms-and-conditions',
       name: RouteNameOptions.TermsAndConditions,
       component: TermsAndConditionsView,
+      meta: { requiresAuth: false },
+    },
+    {
+      path: '/contact-us',
+      name: RouteNameOptions.ContactUs,
+      component: ContactUsView,
       meta: { requiresAuth: false },
     },
 

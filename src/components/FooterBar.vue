@@ -20,7 +20,13 @@ import { RouteNameOptions } from '@/types';
       {{ $t('footer.links.terms_and_conditions') }}
     </router-link>
 
-    <!-- TODO: Email -->
+    <router-link
+      id="contact-us-link"
+      class="router-link pl-6"
+      :to="{ name: RouteNameOptions.ContactUs }"
+    >
+      {{ $t('footer.links.contact_us') }}
+    </router-link>
   </div>
 </template>
 

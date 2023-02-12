@@ -123,6 +123,18 @@
     }
   },
 
+  "contact_us": {
+    "title": "Contact Us",
+    "invalid_email": "Must use a valid email address.",
+    "inputs": {
+      "email": "Your Email*",
+      "message": "Message*"
+    },
+    "buttons": {
+      "send": "Send Email"
+    }
+  },
+
   "character_bag": {
     "reordering": "Reordering Characters",
     "loading_messages": {
