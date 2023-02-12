@@ -5,6 +5,7 @@ import { useGeneralStore } from '@/stores/general/general.store';
 import { useUserStore } from './stores/user/user.store';
 
 import HeaderBar from './components/HeaderBar.vue';
+import FooterBar from './components/FooterBar.vue';
 import LeftBar from './components/general/LeftBar.vue';
 import MyAlert from './components/my-components/MyAlert.vue';
 import MyLoader from './components/my-components/MyLoader.vue';
@@ -21,6 +22,7 @@ onBeforeMount(() => {
   <LeftBar />
   <HeaderBar />
   <RouterView />
+  <FooterBar />
 
   <my-alert
     :class="{ 'show-alert': generalStore.showAlert, 'hide-alert': !generalStore.showAlert }"

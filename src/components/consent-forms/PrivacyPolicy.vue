@@ -1,0 +1,84 @@
+<script lang="ts" setup>
+import MyCheckbox from '../my-components/MyCheckbox.vue';
+
+const emit = defineEmits(['accepted-policy']);
+const props = defineProps<{
+  showCheckbox?: boolean;
+}>();
+
+const emitAcceptedPolicy = (value: boolean): void => {
+  emit('accepted-policy', value);
+};
+</script>
+
+<template>
+  <div id="privacy-policy">
+    <h1 id="title" class="mt-0 modal-header">{{ $t('privacy_policy.title') }}</h1>
+
+    <p id="introduction" class="mb-0">{{ $t('privacy_policy.introduction_paragraph') }}</p>
+
+    <section id="purpose">
+      <h2 id="purpose-title">{{ $t('privacy_policy.purpose.title') }}</h2>
+      <p id="purpose-p">{{ $t('privacy_policy.purpose.paragraph') }}</p>
+      <ul id="purpose-ul">
+        <li class="purpose-li">{{ $t('privacy_policy.purpose.list.value_1') }}</li>
+        <li class="purpose-li">{{ $t('privacy_policy.purpose.list.value_2') }}</li>
+        <li class="purpose-li">{{ $t('privacy_policy.purpose.list.value_3') }}</li>
+        <li class="purpose-li">{{ $t('privacy_policy.purpose.list.value_4') }}</li>
+      </ul>
+    </section>
+
+    <section id="data-collected">
+      <h2 id="data-collected-title">{{ $t('privacy_policy.data_collected.title') }}</h2>
+      <p id="data-collected-p">{{ $t('privacy_policy.data_collected.paragraph') }}</p>
+    </section>
+
+    <section id="data-retention-and-security">
+      <h2 id="data-retention-and-security-title">
+        {{ $t('privacy_policy.data_retention_and_security.title') }}
+      </h2>
+      <p id="data-retention-and-security-p">
+        {{ $t('privacy_policy.data_retention_and_security.paragraph') }}
+      </p>
+    </section>
+
+    <section id="rights">
+      <h2 id="rights-title">{{ $t('privacy_policy.rights.title') }}</h2>
+      <p id="rights-p">{{ $t('privacy_policy.rights.paragraph') }}</p>
+    </section>
+
+    <section id="contact">
+      <h2 id="contact-title">
+        {{ $t('privacy_policy.contact.title') }}
+      </h2>
+      <p class="contact-p">
+        {{ $t('privacy_policy.contact.paragraph_1') }} "dndcharacterbag@gmail.com".
+      </p>
+      <p class="contact-p">{{ $t('privacy_policy.contact.paragraph_2') }}</p>
+    </section>
+
+    <section v-if="props.showCheckbox" id="agree-checkbox-area" class="mt-4">
+      <my-checkbox :title="$t('privacy_policy.checkbox')" @change="emitAcceptedPolicy" />
+    </section>
+  </div>
+</template>
+
+<style lang="scss" scoped>
+section,
+p {
+  text-align: left;
+}
+
+h2 {
+  margin-bottom: 12px;
+  margin-top: 32px;
+}
+
+p {
+  margin-top: 0;
+}
+
+ul {
+  margin-top: -8px;
+}
+</style>

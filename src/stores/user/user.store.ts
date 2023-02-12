@@ -1,7 +1,13 @@
 import { defineStore } from 'pinia';
-import { SessionStorageOptions, ThemeOptions, type Theme, type UserData } from '@/types';
+import {
+  SessionStorageOptions,
+  ThemeOptions,
+  type LoginData,
+  type Theme,
+  type UserData,
+} from '@/types';
 
-import { loginAPI } from './user.api';
+import { acceptPrivacyPolicyAPI, acceptTermsAndConditionsAPI, loginAPI } from './user.api';
 
 export interface UserStoreState {
   _userData: UserData;
@@ -33,21 +39,38 @@ export const useUserStore = defineStore('user', {
   },
 
   actions: {
-    async login(id: string): Promise<{ uuid: string; theme: Theme }> {
-      const res = await loginAPI(id);
+    async acceptPrivacyPolicy(uuid: string): Promise<void> {
+      await acceptPrivacyPolicyAPI(uuid);
+    },
+    async acceptTermsAndConditions(uuid: string): Promise<void> {
+      await acceptTermsAndConditionsAPI(uuid);
+    },
+    async finishLogin(payload: LoginData): Promise<{ uuid: string; theme: Theme }> {
       let retVal: { uuid: string; theme: Theme } = { uuid: '', theme: ThemeOptions.Emerald };
-
-      if (res?.uuid && sessionStorage.getItem(SessionStorageOptions.JWT)) {
-        retVal = { uuid: res.uuid, theme: res.theme };
-        sessionStorage.setItem(SessionStorageOptions.LoggedIn, 'true');
-      } else {
+      function clearJWTAndLoggedIn(): void {
         sessionStorage.removeItem(SessionStorageOptions.JWT);
         sessionStorage.removeItem(SessionStorageOptions.LoggedIn);
       }
 
+      if (payload.hasAcceptedTermsAndConditions && payload.hasAcceptedPrivacyPolicy) {
+        if (payload.uuid && sessionStorage.getItem(SessionStorageOptions.JWT)) {
+          retVal = { uuid: payload.uuid, theme: payload.theme };
+          sessionStorage.setItem(SessionStorageOptions.LoggedIn, 'true');
+        } else clearJWTAndLoggedIn();
+      } else clearJWTAndLoggedIn();
+
       return retVal;
     },
-    setTheme(value: Theme) {
+    resetUserData(): void {
+      this._userData = {
+        email: '',
+        given_name: '',
+        picture: '',
+        uuid: '',
+        theme: ThemeOptions.Emerald,
+      };
+    },
+    setTheme(value: Theme): void {
       this._userData.theme = value;
 
       const themes = {
@@ -80,9 +103,13 @@ export const useUserStore = defineStore('user', {
       };
       document.documentElement.style.setProperty('--primary', themes[value as keyof typeof themes]);
     },
-    setUserData(payload: UserData) {
+    setUserData(payload: UserData): void {
       this._userData = payload;
       this.setTheme(this.userData.theme);
+    },
+    async startLogin(id: string): Promise<LoginData> {
+      const res = await loginAPI(id);
+      return res;
     },
   },
 });

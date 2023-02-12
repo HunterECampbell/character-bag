@@ -1,7 +1,6 @@
 const logout = (): void => {
   sessionStorage.clear();
-  if (!window.location.pathname.includes('/login'))
-    window.location.replace(`/login?redirect=${window.location.pathname}`);
+  window.location.replace('/');
 };
 
 export default logout;

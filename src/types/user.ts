@@ -1,3 +1,10 @@
+export interface LoginData {
+  uuid: string;
+  theme: Theme;
+  hasAcceptedPrivacyPolicy: boolean;
+  hasAcceptedTermsAndConditions: boolean;
+}
+
 export type Theme =
   | 'ruby'
   | 'garnet'

@@ -94,11 +94,11 @@ describe('stores/general/general.store', () => {
 
         const message = 'test';
 
-        store.setLoading(true, message);
+        store.setLoading({ value: true, message });
         expect(state._loading).toBe(true);
         expect(state._loadingMessage).toBe(message);
 
-        store.setLoading(false, '');
+        store.setLoading({ value: false, message: '' });
         expect(state._loading).toBe(false);
         expect(state._loadingMessage).toBe('');
       });
@@ -109,7 +109,7 @@ describe('stores/general/general.store', () => {
         state._loading = false;
         state._loadingMessage = 'test';
 
-        store.setLoading(true);
+        store.setLoading({ value: true });
         expect(state._loadingMessage).toBe('');
       });
     });
@@ -120,7 +120,7 @@ describe('stores/general/general.store', () => {
         const state = store.$state;
         state._showAlert = false;
 
-        store.showAlertModal(AlertTypeOptions.Success, '');
+        store.showAlertModal({ type: AlertTypeOptions.Success, message: '' });
         expect(state._showAlert).toBe(true);
       });
 
@@ -128,7 +128,7 @@ describe('stores/general/general.store', () => {
         const store = useGeneralStore();
         const state = store.$state;
 
-        store.showAlertModal(AlertTypeOptions.Success, '');
+        store.showAlertModal({ type: AlertTypeOptions.Success, message: '' });
         vi.advanceTimersByTime(7000);
         expect(state._showAlert).toBe(false);
       });
@@ -142,12 +142,12 @@ describe('stores/general/general.store', () => {
         const successMessage = 'Success Alert message';
         const errorMessage = 'Error Alert message';
 
-        store.showAlertModal(AlertTypeOptions.Error, errorMessage);
+        store.showAlertModal({ type: AlertTypeOptions.Error, message: errorMessage });
         expect(state._alertType).toBe(AlertTypeOptions.Error);
         expect(state._alertMessage).toBe(errorMessage);
 
         vi.advanceTimersByTime(7000);
-        store.showAlertModal(AlertTypeOptions.Success, successMessage);
+        store.showAlertModal({ type: AlertTypeOptions.Success, message: successMessage });
         expect(state._alertType).toBe(AlertTypeOptions.Success);
         expect(state._alertMessage).toBe(successMessage);
       });
@@ -156,7 +156,7 @@ describe('stores/general/general.store', () => {
         const store = useGeneralStore();
         const state = store.$state;
 
-        store.showAlertModal(AlertTypeOptions.Success, '');
+        store.showAlertModal({ type: AlertTypeOptions.Success, message: '' });
         store.hideAlertModal();
         expect(state._showAlert).toBe(false);
       });

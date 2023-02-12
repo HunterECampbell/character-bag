@@ -1,6 +1,5 @@
 import axios from 'axios';
 import type { AxiosInstance, AxiosRequestConfig, AxiosResponse } from 'axios';
-import { SessionStorageOptions } from '@/types';
 import { logout } from '@/utils';
 
 const setupAxios = (): AxiosInstance => {

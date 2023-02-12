@@ -26,16 +26,17 @@ const emitFinishClick = (): void => {
   <div class="my-modal flex-center-column">
     <my-card
       v-click-outside="emitClickOutside"
-      class="my-modal-card px-4 py-8"
+      class="my-modal-card px-4 py-8 flex flex-column"
       :size="props.size"
       :height="props.height"
       :width="props.width"
     >
       <slot />
 
-      <div class="my-modal-footer mt-8 flex justify-end">
+      <div class="my-modal-footer mt-8 flex justify-end align-end">
         <my-button
           class="my-modal-cancel-button mr-4"
+          height="48px"
           width="200px"
           :title="$t('general.buttons.cancel')"
           @click="emitCancelClick"
@@ -44,6 +45,7 @@ const emitFinishClick = (): void => {
         </my-button>
         <my-button
           class="my-modal-finish-button"
+          height="48px"
           width="200px"
           :title="props.finishButtonLabel"
           :disabled="props.disableFinishButton"
@@ -68,6 +70,10 @@ const emitFinishClick = (): void => {
   .my-modal-card {
     border: solid 4px $primary;
     overflow: auto;
+
+    .my-modal-footer {
+      flex-grow: 1;
+    }
   }
 }
 </style>

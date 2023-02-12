@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import { useGeneralStore } from '@/stores/general/general.store';
@@ -10,6 +11,9 @@ import { tablet, windowHeight, windowWidth } from '@/utils';
 import BagLoginIcon from '@/assets/svg-components/bag-login-icon.vue';
 import { GoogleSignInButton } from 'vue3-google-signin';
 import MyCard from '@/components/my-components/MyCard.vue';
+import MyModal from '@/components/my-components/MyModal.vue';
+import PrivacyPolicy from '@/components/consent-forms/PrivacyPolicy.vue';
+import TermsAndConditions from '@/components/consent-forms/TermsAndConditions.vue';
 
 const generalStore = useGeneralStore();
 const router = useRouter();
@@ -22,13 +26,63 @@ useOneTap({
   onError: (): void => loginFailed(),
 });
 
+const acceptedPrivacyPolicy = ref(false);
+const acceptedTermsAndConditions = ref(false);
+const privacyPolicyKey = ref(0);
+const showPrivacyPolicy = ref(false);
+const showTermsAndConditions = ref(false);
+const termsAndConditionsKey = ref(0);
+
+const cancelPrivacyPolicy = (): void => {
+  acceptedPrivacyPolicy.value = false;
+  showPrivacyPolicy.value = false;
+  clearUserLoginProgress();
+};
+const cancelTermsAndConditions = (): void => {
+  acceptedTermsAndConditions.value = false;
+  showTermsAndConditions.value = false;
+  clearUserLoginProgress();
+};
+const clearUserLoginProgress = (): void => {
+  userStore.resetUserData();
+  sessionStorage.removeItem(SessionStorageOptions.JWT);
+  sessionStorage.removeItem(SessionStorageOptions.LoggedIn);
+};
+const finishPrivacyPolicy = async (): Promise<void> => {
+  if (!acceptedPrivacyPolicy.value) {
+    console.error(t('privacy_policy.error'));
+    fixPrivacyPolicyModal();
+    return;
+  }
+
+  await userStore.acceptPrivacyPolicy(userStore.userData.uuid);
+  showPrivacyPolicy.value = false;
+  tryToFinishLogin();
+};
+const finishTermsAndConditions = async (): Promise<void> => {
+  if (!acceptedTermsAndConditions.value) {
+    console.error(t('terms_and_conditions.error'));
+    fixTermsAndConditionsModal();
+    return;
+  }
+
+  await userStore.acceptTermsAndConditions(userStore.userData.uuid);
+  showTermsAndConditions.value = false;
+  tryToFinishLogin();
+};
+const fixPrivacyPolicyModal = (): void => {
+  privacyPolicyKey.value++;
+};
+const fixTermsAndConditionsModal = (): void => {
+  termsAndConditionsKey.value++;
+};
 const loginFailed = (): void => {
-  generalStore.setLoading(false);
-  generalStore.showAlertModal(AlertTypeOptions.Error, t('login.alert_message'));
+  generalStore.setLoading({ value: false });
+  generalStore.showAlertModal({ type: AlertTypeOptions.Error, message: t('login.alert_message') });
   console.error('Google Login Failed');
 };
 const loginSucceeded = async (response: CredentialResponse): Promise<void> => {
-  generalStore.setLoading(true, t('login.loading_message'));
+  generalStore.setLoading({ value: true, message: t('login.loading_message') });
   const { credential } = response;
   if (credential) sessionStorage.setItem(SessionStorageOptions.JWT, credential);
 
@@ -37,7 +91,9 @@ const loginSucceeded = async (response: CredentialResponse): Promise<void> => {
       const userData = decodeCredential(
         sessionStorage.getItem(SessionStorageOptions.JWT) as string,
       );
-      const { uuid, theme } = await userStore.login(userData.id);
+      const { hasAcceptedPrivacyPolicy, hasAcceptedTermsAndConditions, uuid, theme } =
+        await userStore.startLogin(userData.id);
+
       userStore.setUserData({
         email: userData.email,
         given_name: userData.given_name,
@@ -45,17 +101,46 @@ const loginSucceeded = async (response: CredentialResponse): Promise<void> => {
         uuid,
         theme,
       });
-      generalStore.setLoading(false);
+      acceptedPrivacyPolicy.value = hasAcceptedPrivacyPolicy;
+      acceptedTermsAndConditions.value = hasAcceptedTermsAndConditions;
 
-      router.push({ name: RouteNameOptions.CharacterBag });
+      generalStore.setLoading({ value: false });
+
+      tryToFinishLogin();
     } catch (err) {
       sessionStorage.removeItem(SessionStorageOptions.JWT);
       sessionStorage.removeItem(SessionStorageOptions.LoggedIn);
-      generalStore.setLoading(false);
-      generalStore.showAlertModal(AlertTypeOptions.Error, t('login.alert_message'));
+      generalStore.setLoading({ value: false });
+      generalStore.showAlertModal({
+        type: AlertTypeOptions.Error,
+        message: t('login.alert_message'),
+      });
       console.error('There was a problem logging in.', err);
     }
   }
+};
+const setAcceptedPrivacyPolicy = (value: boolean): void => {
+  acceptedPrivacyPolicy.value = value;
+};
+const setAcceptedTermsAndConditions = (value: boolean): void => {
+  acceptedTermsAndConditions.value = value;
+};
+const tryToFinishLogin = async (): Promise<void> => {
+  if (!acceptedTermsAndConditions.value) {
+    showTermsAndConditions.value = true;
+    return;
+  } else if (!acceptedPrivacyPolicy.value) {
+    showPrivacyPolicy.value = true;
+    return;
+  }
+
+  await userStore.finishLogin({
+    uuid: userStore.userData.uuid,
+    theme: userStore.theme,
+    hasAcceptedPrivacyPolicy: acceptedPrivacyPolicy.value,
+    hasAcceptedTermsAndConditions: acceptedTermsAndConditions.value,
+  });
+  router.push({ name: RouteNameOptions.CharacterBag });
 };
 </script>
 
@@ -76,6 +161,36 @@ const loginSucceeded = async (response: CredentialResponse): Promise<void> => {
       <GoogleSignInButton id="login-btn" @success="loginSucceeded" @error="loginFailed" />
     </section>
   </my-card>
+
+  <my-modal
+    v-if="showTermsAndConditions"
+    id="terms-and-conditions-modal"
+    :key="termsAndConditionsKey"
+    class="overflow"
+    height="80%"
+    width="60%"
+    :disable-finish-button="!acceptedTermsAndConditions"
+    :finish-button-label="$t('login.buttons.continue')"
+    @cancel-click="cancelTermsAndConditions"
+    @finish-click="finishTermsAndConditions"
+  >
+    <TermsAndConditions show-checkbox @accepted-terms="setAcceptedTermsAndConditions" />
+  </my-modal>
+
+  <my-modal
+    v-if="showPrivacyPolicy"
+    id="privacy-policy-modal"
+    :key="privacyPolicyKey"
+    class="overflow"
+    height="80%"
+    width="60%"
+    :disable-finish-button="!acceptedPrivacyPolicy"
+    :finish-button-label="$t('login.buttons.continue')"
+    @cancel-click="cancelPrivacyPolicy"
+    @finish-click="finishPrivacyPolicy"
+  >
+    <PrivacyPolicy show-checkbox @accepted-policy="setAcceptedPrivacyPolicy" />
+  </my-modal>
 </template>
 
 <style lang="scss" scoped>
