@@ -1,6 +1,9 @@
 <script lang="ts" setup>
 import { ref } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { useEmailStore } from '@/stores/email/email.store';
+import { useGeneralStore } from '@/stores/general/general.store';
+import { AlertTypeOptions } from '@/types';
 
 import MyButton from '@/components/my-components/MyButton.vue';
 import MyCard from '@/components/my-components/MyCard.vue';
@@ -8,20 +11,47 @@ import MyInput from '@/components/my-components/MyInput.vue';
 import MyTextarea from '@/components/my-components/MyTextarea.vue';
 
 const emailStore = useEmailStore();
+const generalStore = useGeneralStore();
+const { t } = useI18n();
 
 const email = ref('');
 const isValidEmail = ref(true);
 const message = ref('');
 
-const sendEmail = async (): Promise<boolean> => {
-  const res = await emailStore.contactUs({ email: email.value, message: message.value });
-  return res;
-};
 const checkEmailValidity = (): void => {
   if (email.value.length === 0) return;
 
   const regex = new RegExp(/^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/g);
   isValidEmail.value = regex.test(email.value);
+};
+const sendEmail = async (): Promise<void> => {
+  generalStore.setLoading({ value: true, message: t('contact_us.loading') });
+
+  try {
+    const res = await emailStore.contactUs({ email: email.value, message: message.value });
+
+    if (res) {
+      generalStore.showAlertModal({
+        type: AlertTypeOptions.Success,
+        message: t('contact_us.alerts.email_success'),
+      });
+      email.value = '';
+      message.value = '';
+    } else
+      generalStore.showAlertModal({
+        type: AlertTypeOptions.Error,
+        message: t('contact_us.alerts.email_failure'),
+      });
+
+    generalStore.setLoading({ value: false });
+  } catch (err) {
+    console.error('Could not send email.', err);
+    generalStore.showAlertModal({
+      type: AlertTypeOptions.Error,
+      message: t('contact_us.alerts.email_failure'),
+    });
+    generalStore.setLoading({ value: false });
+  }
 };
 </script>
 

@@ -57,7 +57,7 @@ const routingFromDelete = ref(false);
 const showDeleteModal = ref(false);
 
 const deleteCharacter = async (): Promise<void> => {
-  generalStore.setLoading(true, t('character_sheet.delete.loading_message'));
+  generalStore.setLoading({ value: true, message: t('character_sheet.delete.loading_message') });
 
   try {
     await characterStore.deleteCharacter(
@@ -66,12 +66,15 @@ const deleteCharacter = async (): Promise<void> => {
     );
     toggleDeleteModal();
     routingFromDelete.value = true;
-    generalStore.setLoading(false);
+    generalStore.setLoading({ value: false });
     router.push({ name: RouteNameOptions.CharacterBag });
   } catch (err) {
     toggleDeleteModal();
-    generalStore.setLoading(false);
-    generalStore.showAlertModal(AlertTypeOptions.Error, t('character_sheet.delete.alert_message'));
+    generalStore.setLoading({ value: false });
+    generalStore.showAlertModal({
+      type: AlertTypeOptions.Error,
+      message: t('character_sheet.delete.alert_message'),
+    });
   }
 };
 const isDirty = (): boolean => {

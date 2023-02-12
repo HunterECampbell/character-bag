@@ -24,17 +24,20 @@ const { t } = useI18n();
 const userStore = useUserStore();
 
 onBeforeMount(async () => {
-  generalStore.setLoading(true, t('character_bag.loading_messages.all_characters'));
+  generalStore.setLoading({
+    value: true,
+    message: t('character_bag.loading_messages.all_characters'),
+  });
 
   try {
     await characterStore.getAllCharacters(userStore.userData.uuid);
-    generalStore.setLoading(false);
+    generalStore.setLoading({ value: false });
   } catch (err) {
-    generalStore.setLoading(false);
-    generalStore.showAlertModal(
-      AlertTypeOptions.Error,
-      t('character_bag.alert_messages.all_characters'),
-    );
+    generalStore.setLoading({ value: false });
+    generalStore.showAlertModal({
+      type: AlertTypeOptions.Error,
+      message: t('character_bag.alert_messages.all_characters'),
+    });
     console.error('Could not retrieve characters.', err);
   }
 });
@@ -64,29 +67,32 @@ const allCharacters = computed({
 
 const createNewCharacter = async (): Promise<void> => {
   const characterUUID = uuidv4();
-  generalStore.setLoading(true, t('character_bag.loading_messages.new_character'));
+  generalStore.setLoading({
+    value: true,
+    message: t('character_bag.loading_messages.new_character'),
+  });
 
   try {
     await characterStore.createNewCharacter(userStore.userData.uuid, characterUUID);
-    generalStore.setLoading(false);
+    generalStore.setLoading({ value: false });
     router.push({ name: RouteNameOptions.CharacterSheet, params: { characterUUID } });
   } catch (err) {
-    generalStore.setLoading(false);
-    generalStore.showAlertModal(
-      AlertTypeOptions.Error,
-      t('character_bag.alert_messages.new_character'),
-    );
+    generalStore.setLoading({ value: false });
+    generalStore.showAlertModal({
+      type: AlertTypeOptions.Error,
+      message: t('character_bag.alert_messages.new_character'),
+    });
     console.error('Could not create new character.', err);
   }
 };
 const getCharacter = async (userUUID: string, character: BasicCharacter): Promise<void> => {
   if (!dragging.value) {
-    generalStore.setLoading(
-      true,
-      `${t('character_bag.loading_messages.get_character.start')} ${character.name}${t(
+    generalStore.setLoading({
+      value: true,
+      message: `${t('character_bag.loading_messages.get_character.start')} ${character.name}${t(
         'character_bag.loading_messages.get_character.end',
       )}`,
-    );
+    });
 
     try {
       await characterStore.getCharacter(userUUID, character.uuid);
@@ -94,13 +100,13 @@ const getCharacter = async (userUUID: string, character: BasicCharacter): Promis
         name: RouteNameOptions.CharacterSheet,
         params: { characterUUID: character.uuid },
       });
-      generalStore.setLoading(false);
+      generalStore.setLoading({ value: false });
     } catch (err) {
-      generalStore.setLoading(false);
-      generalStore.showAlertModal(
-        AlertTypeOptions.Error,
-        `${t('character_bag.alert_messages.get_character')} ${character.name}`,
-      );
+      generalStore.setLoading({ value: false });
+      generalStore.showAlertModal({
+        type: AlertTypeOptions.Error,
+        message: `${t('character_bag.alert_messages.get_character')} ${character.name}`,
+      });
       console.error('Could not retrieve character.', err);
     }
   }

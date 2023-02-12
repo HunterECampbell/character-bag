@@ -126,6 +126,11 @@
   "contact_us": {
     "title": "Contact Us",
     "invalid_email": "Must use a valid email address.",
+    "loading": "Sending Email...",
+    "alerts": {
+      "email_success": "Your email was sent.",
+      "email_failure": "There was a problem sending your email."
+    },
     "inputs": {
       "email": "Your Email*",
       "message": "Message*"

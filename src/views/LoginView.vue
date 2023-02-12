@@ -77,12 +77,12 @@ const fixTermsAndConditionsModal = (): void => {
   termsAndConditionsKey.value++;
 };
 const loginFailed = (): void => {
-  generalStore.setLoading(false);
-  generalStore.showAlertModal(AlertTypeOptions.Error, t('login.alert_message'));
+  generalStore.setLoading({ value: false });
+  generalStore.showAlertModal({ type: AlertTypeOptions.Error, message: t('login.alert_message') });
   console.error('Google Login Failed');
 };
 const loginSucceeded = async (response: CredentialResponse): Promise<void> => {
-  generalStore.setLoading(true, t('login.loading_message'));
+  generalStore.setLoading({ value: true, message: t('login.loading_message') });
   const { credential } = response;
   if (credential) sessionStorage.setItem(SessionStorageOptions.JWT, credential);
 
@@ -104,14 +104,17 @@ const loginSucceeded = async (response: CredentialResponse): Promise<void> => {
       acceptedPrivacyPolicy.value = hasAcceptedPrivacyPolicy;
       acceptedTermsAndConditions.value = hasAcceptedTermsAndConditions;
 
-      generalStore.setLoading(false);
+      generalStore.setLoading({ value: false });
 
       tryToFinishLogin();
     } catch (err) {
       sessionStorage.removeItem(SessionStorageOptions.JWT);
       sessionStorage.removeItem(SessionStorageOptions.LoggedIn);
-      generalStore.setLoading(false);
-      generalStore.showAlertModal(AlertTypeOptions.Error, t('login.alert_message'));
+      generalStore.setLoading({ value: false });
+      generalStore.showAlertModal({
+        type: AlertTypeOptions.Error,
+        message: t('login.alert_message'),
+      });
       console.error('There was a problem logging in.', err);
     }
   }

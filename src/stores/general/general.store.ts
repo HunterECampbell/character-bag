@@ -45,11 +45,11 @@ export const useGeneralStore = defineStore('general', {
         this._alertMessage = '';
       }, 1000);
     },
-    setLoading(value: boolean, message?: string): void {
+    setLoading({ value, message }: { value: boolean; message?: string }): void {
       this._loading = value;
       this._loadingMessage = message || '';
     },
-    showAlertModal(type: AlertType, message: string): void {
+    showAlertModal({ type, message }: { type: AlertType; message: string }): void {
       this._alertType = type;
       this._alertMessage = message;
       this._showAlert = true;
