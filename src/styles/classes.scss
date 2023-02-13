@@ -21,6 +21,7 @@
 
 .flex {
   display: flex;
+  display: -webkit-flex;
 }
 .flex-column {
   flex-direction: column;
