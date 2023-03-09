@@ -36,6 +36,7 @@ const characterHandlers = [
 
     return res(ctx.status(200));
   }),
+
   rest.post(`${baseURL}/v1/character/new`, async (req, res, ctx) => {
     // This is an example of the request body:
     // const { userUUID, characterUUID } = await req.json();

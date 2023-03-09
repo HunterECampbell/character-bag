@@ -7,7 +7,7 @@ const baseURL = 'http://localhost:3000';
 const userHandlers = [
   rest.get(`${baseURL}/v1/user/login`, async (req, res, ctx) => {
     // This is an example of the request body:
-    // const { id } = await req.json();
+    // const { userID } = await req.json();
 
     return res(
       ctx.status(200),
