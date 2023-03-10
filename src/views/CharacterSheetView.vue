@@ -39,7 +39,7 @@ const userStore = useUserStore();
 
 onUnmounted(() => {
   if (!routingFromDelete.value && isDirty())
-    characterStore.saveCharacter(userStore.userData.uuid, characterStore.currentCharacter);
+    characterStore.saveCharacter(userStore.userData.id, characterStore.currentCharacter);
 
   characterStore.setCurrentCharacterData(emptyCharacterMock);
 });
@@ -47,7 +47,7 @@ onUnmounted(() => {
 const fiveMinutes = 5 * 60 * 1000;
 setInterval(() => {
   if (isDirty()) {
-    characterStore.saveCharacter(userStore.userData.uuid, characterStore.currentCharacter);
+    characterStore.saveCharacter(userStore.userData.id, characterStore.currentCharacter);
     originalCharacterData = Object.assign({}, characterStore.currentCharacter);
   }
 }, fiveMinutes);
@@ -61,7 +61,7 @@ const deleteCharacter = async (): Promise<void> => {
 
   try {
     await characterStore.deleteCharacter(
-      userStore.userData.uuid,
+      userStore.userData.id,
       characterStore.currentCharacter.uuid,
     );
     toggleDeleteModal();

@@ -5,7 +5,7 @@ import type { CharacterStoreState } from '@/stores/character/character.store';
 import { server } from '@/mocks/handlers-server';
 import { allCharactersMock, characterMock, emptyCharacterMock } from '@/mocks/allCharacters';
 
-const userUUID = 'abc';
+const userID = '123';
 const characterUUID = '2dfebc13-2cdc-441f-9298-ebd22bb6815b';
 
 describe('stores/character/character.store', () => {
@@ -51,16 +51,16 @@ describe('stores/character/character.store', () => {
         const store = useCharacterStore();
         const spy = vi.spyOn(api, 'createNewAPI');
 
-        await store.createNewCharacter(userUUID, characterUUID);
+        await store.createNewCharacter(userID, characterUUID);
         expect(spy).toHaveBeenCalled();
-        expect(spy).toHaveBeenCalledWith(userUUID, characterUUID);
+        expect(spy).toHaveBeenCalledWith(userID, characterUUID);
       });
 
       it('Calls #setCurrentCharacterData with empty character data', async () => {
         const store = useCharacterStore();
         const spy = vi.spyOn(store, 'setCurrentCharacterData');
 
-        await store.createNewCharacter(userUUID, characterUUID);
+        await store.createNewCharacter(userID, characterUUID);
         expect(spy).toHaveBeenCalled();
         expect(spy).toHaveBeenCalledWith({
           ...emptyCharacterMock,
@@ -74,9 +74,9 @@ describe('stores/character/character.store', () => {
         const store = useCharacterStore();
         const spy = vi.spyOn(api, 'deleteCharacterAPI');
 
-        await store.deleteCharacter(userUUID, characterUUID);
+        await store.deleteCharacter(userID, characterUUID);
         expect(spy).toHaveBeenCalled();
-        expect(spy).toHaveBeenCalledWith(userUUID, characterUUID);
+        expect(spy).toHaveBeenCalledWith(userID, characterUUID);
       });
     });
 
@@ -85,16 +85,16 @@ describe('stores/character/character.store', () => {
         const store = useCharacterStore();
         const spy = vi.spyOn(api, 'getAllCharactersAPI');
 
-        await store.getAllCharacters(userUUID);
+        await store.getAllCharacters(userID);
         expect(spy).toHaveBeenCalled();
-        expect(spy).toHaveBeenCalledWith(userUUID);
+        expect(spy).toHaveBeenCalledWith(userID);
       });
 
       it('Calls #setAllCharacters with characters array', async () => {
         const store = useCharacterStore();
         const spy = vi.spyOn(store, 'setAllCharacters');
 
-        await store.getAllCharacters(userUUID);
+        await store.getAllCharacters(userID);
         expect(spy).toHaveBeenCalled();
         expect(spy).toHaveBeenCalledWith(allCharactersMock);
       });
@@ -105,16 +105,16 @@ describe('stores/character/character.store', () => {
         const store = useCharacterStore();
         const spy = vi.spyOn(api, 'getCharacterAPI');
 
-        await store.getCharacter(userUUID, characterUUID);
+        await store.getCharacter(userID, characterUUID);
         expect(spy).toHaveBeenCalled();
-        expect(spy).toHaveBeenCalledWith(userUUID, characterUUID);
+        expect(spy).toHaveBeenCalledWith(userID, characterUUID);
       });
 
       it('Calls #setCurrentCharacterData with character data', async () => {
         const store = useCharacterStore();
         const spy = vi.spyOn(store, 'setCurrentCharacterData');
 
-        await store.getCharacter(userUUID, characterUUID);
+        await store.getCharacter(userID, characterUUID);
         expect(spy).toHaveBeenCalled();
         expect(spy).toHaveBeenCalledWith(characterMock(characterUUID));
       });
@@ -129,10 +129,10 @@ describe('stores/character/character.store', () => {
         store.$state._allCharacters[0].ordinal = 2;
         store.$state._allCharacters[1].ordinal = 1;
 
-        await store.reorderCharacters(userUUID);
+        await store.reorderCharacters(userID);
 
         expect(spy).toHaveBeenCalled();
-        expect(spy).toHaveBeenCalledWith(userUUID, [
+        expect(spy).toHaveBeenCalledWith(userID, [
           { uuid: store.$state._allCharacters[0].uuid, ordinal: 1 },
           { uuid: store.$state._allCharacters[1].uuid, ordinal: 2 },
         ]);
@@ -147,9 +147,9 @@ describe('stores/character/character.store', () => {
         character.uuid = characterUUID;
         character.name = 'Test';
 
-        await store.saveCharacter(userUUID, character);
+        await store.saveCharacter(userID, character);
         expect(spy).toHaveBeenCalled();
-        expect(spy).toHaveBeenCalledWith(userUUID, character);
+        expect(spy).toHaveBeenCalledWith(userID, character);
       });
     });
 

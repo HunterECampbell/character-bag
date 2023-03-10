@@ -5,7 +5,6 @@ import type { UserStoreState } from '@/stores/user/user.store';
 import { server } from '@/mocks/handlers-server';
 import { type LoginData, SessionStorageOptions, ThemeOptions, type UserData } from '@/types';
 import { sessionStorageMock } from '@/utils';
-import { v4 as uuidv4 } from 'uuid';
 
 Object.defineProperty(window, 'sessionStorage', {
   value: sessionStorageMock,
@@ -14,12 +13,12 @@ Object.defineProperty(window, 'sessionStorage', {
 const id = 'qwer';
 const jwt = 'asdf';
 const originalLoginData: LoginData = {
-  uuid: uuidv4(),
+  id: '123',
   theme: ThemeOptions.Emerald,
   hasAcceptedPrivacyPolicy: false,
   hasAcceptedTermsAndConditions: false,
 };
-const userUUID = 'abc';
+const userID = 'abc';
 
 describe('stores/user/user.store', () => {
   beforeEach(() => {
@@ -36,10 +35,10 @@ describe('stores/user/user.store', () => {
       const state = store.$state;
       const expectedInitialState: UserStoreState = {
         _userData: {
+          id: '',
           email: '',
           given_name: '',
           picture: '',
-          uuid: '',
           theme: ThemeOptions.Emerald,
         },
       };
@@ -70,11 +69,11 @@ describe('stores/user/user.store', () => {
         const store = useUserStore();
         const api = await import('@/stores/user/user.api');
         const spy = vi.spyOn(api, 'acceptTermsAndConditionsAPI');
-        store.$state._userData.uuid = userUUID;
+        store.$state._userData.id = userID;
 
-        await store.acceptTermsAndConditions(store.$state._userData.uuid);
+        await store.acceptTermsAndConditions(store.$state._userData.id);
         expect(spy).toHaveBeenCalled();
-        expect(spy).toHaveBeenCalledWith(userUUID);
+        expect(spy).toHaveBeenCalledWith(userID);
       });
     });
 
@@ -83,16 +82,16 @@ describe('stores/user/user.store', () => {
         const store = useUserStore();
         const api = await import('@/stores/user/user.api');
         const spy = vi.spyOn(api, 'acceptPrivacyPolicyAPI');
-        store.$state._userData.uuid = userUUID;
+        store.$state._userData.id = userID;
 
-        await store.acceptPrivacyPolicy(store.$state._userData.uuid);
+        await store.acceptPrivacyPolicy(store.$state._userData.id);
         expect(spy).toHaveBeenCalled();
-        expect(spy).toHaveBeenCalledWith(userUUID);
+        expect(spy).toHaveBeenCalledWith(userID);
       });
     });
 
     describe('#finishLogin', () => {
-      const emptyRetData = { uuid: '', theme: ThemeOptions.Emerald };
+      const emptyRetData = { id: '', theme: ThemeOptions.Emerald };
 
       it('Returns empty data if they have not agreed to the terms and conditions and data collection', async () => {
         const store = useUserStore();
@@ -134,7 +133,7 @@ describe('stores/user/user.store', () => {
         expect(window.sessionStorage.getItem(SessionStorageOptions.LoggedIn)).toBeNull();
       });
 
-      it("Sets sessionStorage's #loggedIn to 'true' if there is a jwt and user UUID", async () => {
+      it("Sets sessionStorage's #loggedIn to 'true' if there is a jwt and user id", async () => {
         const store = useUserStore();
         window.sessionStorage.setItem(SessionStorageOptions.JWT, jwt);
 
@@ -148,7 +147,7 @@ describe('stores/user/user.store', () => {
         expect(window.sessionStorage.getItem(SessionStorageOptions.LoggedIn)).toBe('true');
       });
 
-      it("Clears sessionStorage's #loggedIn and #JWT if there is no jwt or no user UUID", async () => {
+      it("Clears sessionStorage's #loggedIn and #JWT if there is no jwt or no user id", async () => {
         const store = useUserStore();
         window.sessionStorage.setItem(SessionStorageOptions.LoggedIn, 'true');
 
@@ -161,7 +160,7 @@ describe('stores/user/user.store', () => {
         const api = await import('@/stores/user/user.api');
         vi.spyOn(api, 'loginAPI').mockReturnValue({} as Promise<LoginData>);
 
-        await store.finishLogin({ ...originalLoginData, uuid: '' });
+        await store.finishLogin({ ...originalLoginData, id: '' });
         expect(window.sessionStorage.getItem(SessionStorageOptions.JWT)).toBeNull();
         expect(window.sessionStorage.getItem(SessionStorageOptions.LoggedIn)).toBeNull();
       });
@@ -172,12 +171,11 @@ describe('stores/user/user.store', () => {
         const store = useUserStore();
         const state = store.$state;
         const originalUserData = state._userData;
-        originalUserData.uuid = '';
         state._userData = {
+          id: 'test',
           email: 'test@test.com',
           given_name: 'test',
           picture: 'test',
-          uuid: 'test',
           theme: ThemeOptions.Emerald,
         };
 
@@ -213,9 +211,9 @@ describe('stores/user/user.store', () => {
 
     describe('#setUserData', () => {
       const userData: UserData = {
+        id: '123',
         email: 'test@test.com',
         given_name: 'test here',
-        uuid: 'abc',
         picture: 'test',
         theme: ThemeOptions.Emerald,
       };

@@ -38,8 +38,8 @@ export const useCharacterStore = defineStore('character', {
   },
 
   actions: {
-    async createNewCharacter(userUUID: string, characterUUID: string): Promise<void> {
-      await createNewAPI(userUUID, characterUUID);
+    async createNewCharacter(userID: string, characterUUID: string): Promise<void> {
+      await createNewAPI(userID, characterUUID);
 
       const characterData: Character = {
         ...emptyCharacterMock,
@@ -47,18 +47,18 @@ export const useCharacterStore = defineStore('character', {
       };
       this.setCurrentCharacterData(characterData);
     },
-    async deleteCharacter(userUUID: string, characterUUID: string): Promise<void> {
-      await deleteCharacterAPI(userUUID, characterUUID);
+    async deleteCharacter(userID: string, characterUUID: string): Promise<void> {
+      await deleteCharacterAPI(userID, characterUUID);
     },
-    async getAllCharacters(userUUID: string): Promise<void> {
-      const res = await getAllCharactersAPI(userUUID);
+    async getAllCharacters(userID: string): Promise<void> {
+      const res = await getAllCharactersAPI(userID);
       this.setAllCharacters(res);
     },
-    async getCharacter(userUUID: string, characterUUID: string): Promise<void> {
-      const res = await getCharacterAPI(userUUID, characterUUID);
+    async getCharacter(userID: string, characterUUID: string): Promise<void> {
+      const res = await getCharacterAPI(userID, characterUUID);
       this.setCurrentCharacterData(res);
     },
-    async reorderCharacters(userUUID: string): Promise<void> {
+    async reorderCharacters(userID: string): Promise<void> {
       let ordinalCount = 1;
       this._allCharacters.forEach((character) => {
         character.ordinal = ordinalCount;
@@ -69,10 +69,10 @@ export const useCharacterStore = defineStore('character', {
         (character) => ({ uuid: character.uuid, ordinal: character.ordinal }),
       );
 
-      await reorderCharactersAPI(userUUID, abbreviatedCharacters);
+      await reorderCharactersAPI(userID, abbreviatedCharacters);
     },
-    async saveCharacter(userUUID: string, character: Character): Promise<void> {
-      await saveCharacterAPI(userUUID, character);
+    async saveCharacter(userID: string, character: Character): Promise<void> {
+      await saveCharacterAPI(userID, character);
     },
     setAllCharacters(payload: BasicCharacter[]): void {
       this._allCharacters = payload;

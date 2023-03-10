@@ -14,10 +14,10 @@ export interface UserStoreState {
 }
 export const initialState: UserStoreState = {
   _userData: {
+    id: '',
     email: '',
     given_name: '',
     picture: '',
-    uuid: '',
     theme: ThemeOptions.Emerald,
   },
 };
@@ -39,22 +39,22 @@ export const useUserStore = defineStore('user', {
   },
 
   actions: {
-    async acceptPrivacyPolicy(uuid: string): Promise<void> {
-      await acceptPrivacyPolicyAPI(uuid);
+    async acceptPrivacyPolicy(id: string): Promise<void> {
+      await acceptPrivacyPolicyAPI(id);
     },
-    async acceptTermsAndConditions(uuid: string): Promise<void> {
-      await acceptTermsAndConditionsAPI(uuid);
+    async acceptTermsAndConditions(id: string): Promise<void> {
+      await acceptTermsAndConditionsAPI(id);
     },
-    async finishLogin(payload: LoginData): Promise<{ uuid: string; theme: Theme }> {
-      let retVal: { uuid: string; theme: Theme } = { uuid: '', theme: ThemeOptions.Emerald };
+    async finishLogin(payload: LoginData): Promise<{ id: string; theme: Theme }> {
+      let retVal: { id: string; theme: Theme } = { id: '', theme: ThemeOptions.Emerald };
       function clearJWTAndLoggedIn(): void {
         sessionStorage.removeItem(SessionStorageOptions.JWT);
         sessionStorage.removeItem(SessionStorageOptions.LoggedIn);
       }
 
       if (payload.hasAcceptedTermsAndConditions && payload.hasAcceptedPrivacyPolicy) {
-        if (payload.uuid && sessionStorage.getItem(SessionStorageOptions.JWT)) {
-          retVal = { uuid: payload.uuid, theme: payload.theme };
+        if (payload.id && sessionStorage.getItem(SessionStorageOptions.JWT)) {
+          retVal = { id: payload.id, theme: payload.theme };
           sessionStorage.setItem(SessionStorageOptions.LoggedIn, 'true');
         } else clearJWTAndLoggedIn();
       } else clearJWTAndLoggedIn();
@@ -63,10 +63,10 @@ export const useUserStore = defineStore('user', {
     },
     resetUserData(): void {
       this._userData = {
+        id: '',
         email: '',
         given_name: '',
         picture: '',
-        uuid: '',
         theme: ThemeOptions.Emerald,
       };
     },

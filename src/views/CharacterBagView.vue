@@ -30,7 +30,7 @@ onBeforeMount(async () => {
   });
 
   try {
-    await characterStore.getAllCharacters(userStore.userData.uuid);
+    await characterStore.getAllCharacters(userStore.userData.id);
     generalStore.setLoading({ value: false });
   } catch (err) {
     generalStore.setLoading({ value: false });
@@ -42,7 +42,7 @@ onBeforeMount(async () => {
   }
 });
 onUnmounted(async () => {
-  if (isDirty()) characterStore.reorderCharacters(userStore.userData.uuid);
+  if (isDirty()) characterStore.reorderCharacters(userStore.userData.id);
 });
 
 const dragging = ref(false);
@@ -73,7 +73,7 @@ const createNewCharacter = async (): Promise<void> => {
   });
 
   try {
-    await characterStore.createNewCharacter(userStore.userData.uuid, characterUUID);
+    await characterStore.createNewCharacter(userStore.userData.id, characterUUID);
     generalStore.setLoading({ value: false });
     router.push({ name: RouteNameOptions.CharacterSheet, params: { characterUUID } });
   } catch (err) {
@@ -85,7 +85,7 @@ const createNewCharacter = async (): Promise<void> => {
     console.error('Could not create new character.', err);
   }
 };
-const getCharacter = async (userUUID: string, character: BasicCharacter): Promise<void> => {
+const getCharacter = async (userID: string, character: BasicCharacter): Promise<void> => {
   if (!dragging.value) {
     generalStore.setLoading({
       value: true,
@@ -95,7 +95,7 @@ const getCharacter = async (userUUID: string, character: BasicCharacter): Promis
     });
 
     try {
-      await characterStore.getCharacter(userUUID, character.uuid);
+      await characterStore.getCharacter(userID, character.uuid);
       router.push({
         name: RouteNameOptions.CharacterSheet,
         params: { characterUUID: character.uuid },
@@ -117,7 +117,7 @@ const isDirty = (): boolean => {
 const toggleDragging = (): void => {
   dragging.value = !dragging.value;
   if (isDirty()) {
-    characterStore.reorderCharacters(userStore.userData.uuid);
+    characterStore.reorderCharacters(userStore.userData.id);
     originalCharacters = characterStore.allCharacters;
   }
 };
@@ -161,7 +161,7 @@ const toggleDragging = (): void => {
             class="ma-3"
             :class="{ dragging }"
             :basic-character="element"
-            @click="getCharacter(userStore.userData.uuid, element)"
+            @click="getCharacter(userStore.userData.id, element)"
           />
         </template>
       </draggable>

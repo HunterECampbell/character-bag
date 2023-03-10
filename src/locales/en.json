@@ -98,7 +98,7 @@
       "title": "1. Purpose of Data Collection",
       "paragraph": "The Company will be collecting personal data from your Google account, including your Google account ID, first/given name, email, and profile picture, for the following legitimate purposes:",
       "list": {
-        "value_1": "To verify your identity as a real user and to create a unique identifier (UUID) to securely identify you within our system.",
+        "value_1": "To verify your identity as a real user and to securely identify you within our system.",
         "value_2": "To improve your experience on our website and provide you with customer service, including responding to your questions and concerns.",
         "value_3": "To communicate information about our products or services that may be relevant to you.",
         "value_4": "To gather feedback on our products and services to help us improve and better meet your needs."
