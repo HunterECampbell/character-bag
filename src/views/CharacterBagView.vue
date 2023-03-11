@@ -29,6 +29,16 @@ onBeforeMount(async () => {
 
   try {
     await characterStore.getAllCharacters(userStore.userData.id);
+
+    let hasOrdinalsOfZero = false;
+    for (let i = 0; i < characterStore.allCharacters.length; i++) {
+      if (parseInt(characterStore.allCharacters[i].ordinal as unknown as string) === 0) {
+        hasOrdinalsOfZero = true;
+        break;
+      }
+    }
+    if (hasOrdinalsOfZero) characterStore.reorderCharacters();
+
     generalStore.setLoading({ value: false });
   } catch (err) {
     generalStore.setLoading({ value: false });
