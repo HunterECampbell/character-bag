@@ -170,10 +170,10 @@ describe('stores/character/character.store', () => {
         character.characterUUID = mock.characterUUID;
         character.name = 'Test';
 
-        await store.saveCharacter(mock.userID, character);
+        await store.saveCharacter(character);
 
         expect(api.saveCharacter).toHaveBeenCalled();
-        expect(api.saveCharacter).toHaveBeenCalledWith(mock.userID, character);
+        expect(api.saveCharacter).toHaveBeenCalledWith(character);
       });
     });
 

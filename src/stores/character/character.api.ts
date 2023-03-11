@@ -32,8 +32,6 @@ export async function reorderCharacters(
     data: { userID, abbreviatedCharacters },
   });
 }
-export async function saveCharacter(userID: string, character: Character): Promise<void> {
-  await axiosInstance.put<void>(`/v1/character/${character.characterUUID}`, {
-    data: { userID, character },
-  });
+export async function saveCharacter(character: Character): Promise<void> {
+  await axiosInstance.put<void>('/v1/character/', character);
 }

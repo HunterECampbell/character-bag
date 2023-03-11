@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { onUnmounted, ref } from 'vue';
+import { onBeforeUnmount, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import { isEqual } from 'lodash';
@@ -37,9 +37,9 @@ const router = useRouter();
 const { t } = useI18n();
 const userStore = useUserStore();
 
-onUnmounted(() => {
+onBeforeUnmount(() => {
   if (!routingFromDelete.value && isDirty())
-    characterStore.saveCharacter(userStore.userData.id, characterStore.currentCharacter);
+    characterStore.saveCharacter(characterStore.currentCharacter);
 
   characterStore.setCurrentCharacterData(emptyCharacterMock);
 });
@@ -47,7 +47,7 @@ onUnmounted(() => {
 const fiveMinutes = 5 * 60 * 1000;
 setInterval(() => {
   if (isDirty()) {
-    characterStore.saveCharacter(userStore.userData.id, characterStore.currentCharacter);
+    characterStore.saveCharacter(characterStore.currentCharacter);
     originalCharacterData = Object.assign({}, characterStore.currentCharacter);
   }
 }, fiveMinutes);
@@ -62,7 +62,7 @@ const deleteCharacter = async (): Promise<void> => {
   try {
     await characterStore.deleteCharacter(
       userStore.userData.id,
-      characterStore.currentCharacter.uuid,
+      characterStore.currentCharacter.characterUUID,
     );
     toggleDeleteModal();
     routingFromDelete.value = true;

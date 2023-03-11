@@ -69,8 +69,8 @@ export const useCharacterStore = defineStore('character', {
 
       await api.reorderCharacters(userID, abbreviatedCharacters);
     },
-    async saveCharacter(userID: string, character: Character): Promise<void> {
-      await api.saveCharacter(userID, character);
+    async saveCharacter(character: Character): Promise<void> {
+      await api.saveCharacter(character);
     },
     setAllCharacters(payload: BasicCharacter[]): void {
       this._allCharacters = payload;
