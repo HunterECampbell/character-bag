@@ -101,7 +101,16 @@ describe('stores/character/character.store', () => {
 
     describe.only('#getAllCharacters', () => {
       it('Calls the #api.getAllCharacters', async () => {
-        vi.mocked(api.getAllCharacters);
+        vi.mocked(api.getAllCharacters).mockResolvedValue([
+          {
+            userID: '123',
+            characterUUID: 'abc',
+            ordinal: 1,
+            name: 'test',
+            race: 'test',
+            characterClass: 'test',
+          },
+        ]);
         const store = useCharacterStore();
 
         await store.getAllCharacters(mock.userID);
