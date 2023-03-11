@@ -10,7 +10,8 @@ export async function contactUsAPI({
   message: string;
 }): Promise<{ emailSucceeded: boolean }> {
   const res = await axiosInstance.post<{ emailSucceeded: boolean }>('/v1/email/contactUs', {
-    data: { email, message },
+    email,
+    message,
   });
   return res.data;
 }

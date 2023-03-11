@@ -9,8 +9,12 @@ export const useEmailStore = defineStore('email', {
 
   actions: {
     async contactUs({ email, message }: { email: string; message: string }): Promise<boolean> {
-      const res = await contactUsAPI({ email, message });
-      return res.emailSucceeded;
+      try {
+        await contactUsAPI({ email, message });
+        return true;
+      } catch (err) {
+        return false;
+      }
     },
   },
 });

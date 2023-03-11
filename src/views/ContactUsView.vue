@@ -41,7 +41,6 @@ const sendEmail = async (): Promise<void> => {
         type: AlertTypeOptions.Success,
         message: t('contact_us.alerts.email_success'),
       });
-      email.value = '';
       message.value = '';
     } else
       generalStore.showAlertModal({
