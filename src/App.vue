@@ -14,7 +14,7 @@ const generalStore = useGeneralStore();
 const userStore = useUserStore();
 
 onBeforeMount(() => {
-  if (userStore.theme) userStore.setTheme(userStore.theme);
+  if (userStore.theme) userStore.setTheme({ theme: userStore.theme, useAPI: false });
 });
 </script>
 

@@ -16,6 +16,7 @@ vi.mock('../user.api', () => {
     acceptPrivacyPolicy: vi.fn(),
     acceptTermsAndConditions: vi.fn(),
     login: vi.fn(),
+    setTheme: vi.fn(),
   };
 });
 
@@ -203,22 +204,45 @@ describe('stores/user/user.store', () => {
     });
 
     describe('#setTheme', () => {
-      it('Sets #_userData.theme', () => {
+      it('Sets #_userData.theme', async () => {
         const store = useUserStore();
         const state = store.$state;
         const newTheme = ThemeOptions.Amber;
 
-        store.setTheme(newTheme);
+        await store.setTheme({ theme: newTheme, useAPI: false });
 
         expect(state._userData.theme).toEqual(newTheme);
       });
 
-      it('Sets document style property', () => {
+      it('Calls #api.setTheme with correct params', async () => {
+        vi.mocked(api.setTheme);
+        const store = useUserStore();
+        const state = store.$state;
+        state._userData.id = mock.userID;
+        const newTheme = ThemeOptions.Amber;
+
+        await store.setTheme({ theme: newTheme, useAPI: true });
+
+        expect(api.setTheme).toHaveBeenCalledOnce();
+        expect(api.setTheme).toHaveBeenCalledWith({ id: state._userData.id, theme: newTheme });
+      });
+
+      it('Does not call #api.setTheme if useAPI is false', async () => {
+        vi.mocked(api.setTheme);
+        const store = useUserStore();
+        const newTheme = ThemeOptions.Amber;
+
+        await store.setTheme({ theme: newTheme, useAPI: false });
+
+        expect(api.setTheme).not.toHaveBeenCalled();
+      });
+
+      it('Sets document style property', async () => {
         const store = useUserStore();
         const spy = vi.spyOn(document.documentElement.style, 'setProperty');
         const amberColor = '#f2cb05';
 
-        store.setTheme(ThemeOptions.Amber);
+        await store.setTheme({ theme: ThemeOptions.Amber, useAPI: false });
 
         expect(spy).toHaveBeenCalled();
         expect(spy).toHaveBeenCalledWith('--primary', amberColor);
@@ -237,20 +261,20 @@ describe('stores/user/user.store', () => {
         theme: ThemeOptions.Emerald,
       };
 
-      it('Sets #_userData', () => {
+      it('Sets #_userData', async () => {
         const store = useUserStore();
         const state = store.$state;
 
-        store.setUserData(userData);
+        await store.setUserData(userData);
 
         expect(state._userData).toEqual(userData);
       });
 
-      it('Calls #setTheme', () => {
+      it('Calls #setTheme', async () => {
         const store = useUserStore();
         const spy = vi.spyOn(store, 'setTheme');
 
-        store.setUserData(userData);
+        await store.setUserData(userData);
 
         expect(spy).toHaveBeenCalled();
       });

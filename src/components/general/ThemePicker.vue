@@ -16,7 +16,7 @@ const userStore = useUserStore();
 
     <button
       class="theme-button rounded-circle cursor-hover transition button-hover-disabled"
-      @click="userStore.setTheme(props.color)"
+      @click="userStore.setTheme({ theme: props.color, useAPI: true })"
     />
   </div>
 </template>

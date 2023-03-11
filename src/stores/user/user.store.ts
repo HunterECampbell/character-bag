@@ -71,8 +71,9 @@ export const useUserStore = defineStore('user', {
         theme: ThemeOptions.Emerald,
       };
     },
-    setTheme(value: Theme): void {
-      this._userData.theme = value;
+    async setTheme({ theme, useAPI }: { theme: Theme; useAPI: boolean }): Promise<void> {
+      this._userData.theme = theme;
+      if (useAPI) await api.setTheme({ id: this.userData.id, theme });
 
       const themes = {
         ruby: '#db0237',
@@ -102,11 +103,11 @@ export const useUserStore = defineStore('user', {
         bronzite: '#a97c5c',
         simbirsite: '#bf5b04',
       };
-      document.documentElement.style.setProperty('--primary', themes[value as keyof typeof themes]);
+      document.documentElement.style.setProperty('--primary', themes[theme as keyof typeof themes]);
     },
-    setUserData(payload: UserData): void {
+    async setUserData(payload: UserData): Promise<void> {
       this._userData = payload;
-      this.setTheme(this.userData.theme);
+      await this.setTheme({ theme: this.userData.theme, useAPI: false });
     },
     async startLogin(userData: GoogleUserData): Promise<LoginData> {
       const res = await api.login(userData);
