@@ -153,8 +153,7 @@ const toggleDeleteModal = (): void => {
       {{ characterStore.currentCharacter.name || $t('character_sheet.delete.placeholder_title') }}
     </h1>
 
-    <p class="delete-modal-message mt-12 mb-0">{{ $t('character_sheet.delete.message.start') }}</p>
-    <p class="delete-modal-message mt-0 mb-16">{{ $t('character_sheet.delete.message.end') }}</p>
+    <p class="delete-modal-message mt-12 mb-8">{{ $t('character_sheet.delete.message') }}</p>
   </my-modal>
 </template>
 

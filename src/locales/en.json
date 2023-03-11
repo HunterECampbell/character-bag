@@ -118,8 +118,8 @@
     },
     "contact": {
       "title": "5. Contact Information",
-      "paragraph_1": "If you have any questions or concerns about this Policy or the Company's handling of your personal data, please contact the Company at",
-      "paragraph_2": "This Policy was last updated on February 11, 2023. The Company reserves the right to modify this Policy at any time, and will notify you of any changes by posting the updated Policy on the Company's website. Your continued use of the Company's services following the posting of any changes to this Policy will constitute your acceptance of those changes."
+      "paragraph_1": "If you have any questions or concerns about this Policy or the Company's handling of your personal data, please contact the Company using the \"Contact Us\" link.",
+      "paragraph_2": "This Policy was last updated on March 11, 2023. The Company reserves the right to modify this Policy at any time, and will notify you of any changes by posting the updated Policy on the Company's website. Your continued use of the Company's services following the posting of any changes to this Policy will constitute your acceptance of those changes."
     }
   },
 
@@ -142,6 +142,9 @@
 
   "character_bag": {
     "reordering": "Reordering Characters",
+    "no_name": "Unnamed Character",
+    "no_race": "No Race",
+    "no_class": "No Class",
     "loading_messages": {
       "all_characters": "Retrieving your Characters...",
       "new_character": "Creating Character...",
@@ -333,10 +336,7 @@
     "delete": {
       "title": "Delete",
       "placeholder_title": "Character",
-      "message": {
-        "start": "Are you sure you want to delete this character?",
-        "end": "This action cannot be undone."
-      },
+      "message": "Are you sure you want to delete this character?",
       "loading_message": "Deleting Character...",
       "alert_message": "There was a problem deleting this character.",
       "buttons": {
