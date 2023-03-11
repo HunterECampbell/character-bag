@@ -91,8 +91,14 @@ const loginSucceeded = async (response: CredentialResponse): Promise<void> => {
       const userData = decodeCredential(
         sessionStorage.getItem(SessionStorageOptions.JWT) as string,
       );
+      const userDataToSend = {
+        id: userData.id,
+        email: userData.email,
+        given_name: userData.given_name,
+        picture: userData.picture,
+      };
       const { hasAcceptedPrivacyPolicy, hasAcceptedTermsAndConditions, id, theme } =
-        await userStore.startLogin(userData.id);
+        await userStore.startLogin(userDataToSend);
 
       userStore.setUserData({
         id,

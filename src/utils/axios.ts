@@ -22,7 +22,6 @@ function requestInterceptors<T>(config: AxiosRequestConfig<T>): AxiosRequestConf
         headers: {
           ...config.headers,
           Authorization: `Bearer ${sessionStorage['jwt']}`,
-          Renew: sessionStorage['renew'],
         },
       } as unknown as AxiosRequestConfig<T>)
     : config;

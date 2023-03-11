@@ -8,11 +8,6 @@ import GoogleSignInPlugin from 'vue3-google-signin';
 import i18n from '@/i18n';
 import piniaPluginPersistedState from 'pinia-plugin-persistedstate';
 import router from '@/router';
-import { worker } from '@/mocks/handlers';
-
-if (import.meta.env.MODE === 'development') {
-  worker.start();
-}
 
 const app = createApp(App);
 app

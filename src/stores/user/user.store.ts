@@ -2,6 +2,7 @@ import { defineStore } from 'pinia';
 import {
   SessionStorageOptions,
   ThemeOptions,
+  type GoogleUserData,
   type LoginData,
   type Theme,
   type UserData,
@@ -107,8 +108,8 @@ export const useUserStore = defineStore('user', {
       this._userData = payload;
       this.setTheme(this.userData.theme);
     },
-    async startLogin(id: string): Promise<LoginData> {
-      const res = await loginAPI(id);
+    async startLogin(userData: GoogleUserData): Promise<LoginData> {
+      const res = await loginAPI(userData);
       return res;
     },
   },

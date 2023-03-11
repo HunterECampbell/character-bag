@@ -1,3 +1,5 @@
+export type GoogleUserData = Pick<UserData, 'id' | 'email' | 'given_name' | 'picture'>;
+
 export interface LoginData {
   id: string;
   theme: Theme;
