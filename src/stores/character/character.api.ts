@@ -31,12 +31,9 @@ export async function getCharacter({
   return res.data;
 }
 export async function reorderCharacters(
-  userID: string,
   abbreviatedCharacters: AbbreviatedCharacter[],
 ): Promise<void> {
-  await axiosInstance.put<void>('/v1/characters/reorder', {
-    data: { userID, abbreviatedCharacters },
-  });
+  await axiosInstance.patch<void>('/v1/characters/reorder', abbreviatedCharacters);
 }
 export async function saveCharacter(character: Character): Promise<void> {
   await axiosInstance.put<void>('/v1/character/', character);

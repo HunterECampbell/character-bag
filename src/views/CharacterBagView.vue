@@ -1,8 +1,7 @@
 <script lang="ts" setup>
-import { computed, onBeforeMount, onUnmounted, ref } from 'vue';
+import { computed, onBeforeMount, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
-import { isEqual } from 'lodash';
 import { useCharacterStore } from '@/stores/character/character.store';
 import { useGeneralStore } from '@/stores/general/general.store';
 import { useUserStore } from '@/stores/user/user.store';
@@ -40,9 +39,6 @@ onBeforeMount(async () => {
     console.error('Could not retrieve characters.', err);
   }
 });
-onUnmounted(async () => {
-  if (isDirty()) characterStore.reorderCharacters(userStore.userData.id);
-});
 
 const dragging = ref(false);
 const dragOptions = {
@@ -53,7 +49,6 @@ const dragOptions = {
   scrollSpeed: 25,
   touchStartThreshold: 5,
 };
-let originalCharacters = characterStore.allCharacters;
 
 const allCharacters = computed({
   get(): BasicCharacter[] {
@@ -112,15 +107,9 @@ const getCharacter = async (userID: string, character: BasicCharacter): Promise<
     }
   }
 };
-const isDirty = (): boolean => {
-  return !isEqual(originalCharacters, characterStore.allCharacters);
-};
 const toggleDragging = (): void => {
   dragging.value = !dragging.value;
-  if (isDirty()) {
-    characterStore.reorderCharacters(userStore.userData.id);
-    originalCharacters = characterStore.allCharacters;
-  }
+  characterStore.reorderCharacters();
 };
 </script>
 

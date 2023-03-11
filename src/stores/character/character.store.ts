@@ -46,6 +46,7 @@ export const useCharacterStore = defineStore('character', {
     },
     async getAllCharacters(userID: string): Promise<void> {
       const res = await api.getAllCharacters(userID);
+      res.sort((a, b) => a.ordinal - b.ordinal);
       this.setAllCharacters(res);
     },
     async getCharacter({
@@ -58,7 +59,7 @@ export const useCharacterStore = defineStore('character', {
       const res = await api.getCharacter({ userID, characterUUID });
       this.setCurrentCharacterData(res);
     },
-    async reorderCharacters(userID: string): Promise<void> {
+    async reorderCharacters(): Promise<void> {
       let ordinalCount = 1;
       this._allCharacters.forEach((character) => {
         character.ordinal = ordinalCount;
@@ -73,7 +74,7 @@ export const useCharacterStore = defineStore('character', {
         }),
       );
 
-      await api.reorderCharacters(userID, abbreviatedCharacters);
+      await api.reorderCharacters(abbreviatedCharacters);
     },
     async saveCharacter(character: Character): Promise<void> {
       await api.saveCharacter(character);

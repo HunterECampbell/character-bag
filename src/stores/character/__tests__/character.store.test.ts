@@ -155,10 +155,10 @@ describe('stores/character/character.store', () => {
         store.$state._allCharacters[0].ordinal = 2;
         store.$state._allCharacters[1].ordinal = 1;
 
-        await store.reorderCharacters(mock.userID);
+        await store.reorderCharacters();
 
         expect(api.reorderCharacters).toHaveBeenCalled();
-        expect(api.reorderCharacters).toHaveBeenCalledWith(mock.userID, [
+        expect(api.reorderCharacters).toHaveBeenCalledWith([
           { uuid: store.$state._allCharacters[0].characterUUID, ordinal: 1 },
           { uuid: store.$state._allCharacters[1].characterUUID, ordinal: 2 },
         ]);
