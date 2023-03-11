@@ -60,10 +60,10 @@ const deleteCharacter = async (): Promise<void> => {
   generalStore.setLoading({ value: true, message: t('character_sheet.delete.loading_message') });
 
   try {
-    await characterStore.deleteCharacter(
-      userStore.userData.id,
-      characterStore.currentCharacter.characterUUID,
-    );
+    await characterStore.deleteCharacter({
+      userID: userStore.userData.id,
+      characterUUID: characterStore.currentCharacter.characterUUID,
+    });
     toggleDeleteModal();
     routingFromDelete.value = true;
     generalStore.setLoading({ value: false });

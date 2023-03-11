@@ -89,10 +89,13 @@ describe('stores/character/character.store', () => {
         vi.mocked(api.deleteCharacter);
         const store = useCharacterStore();
 
-        await store.deleteCharacter(mock.userID, mock.characterUUID);
+        await store.deleteCharacter({ userID: mock.userID, characterUUID: mock.characterUUID });
 
         expect(api.deleteCharacter).toHaveBeenCalled();
-        expect(api.deleteCharacter).toHaveBeenCalledWith(mock.userID, mock.characterUUID);
+        expect(api.deleteCharacter).toHaveBeenCalledWith({
+          userID: mock.userID,
+          characterUUID: mock.characterUUID,
+        });
       });
     });
 

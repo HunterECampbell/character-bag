@@ -35,8 +35,14 @@ export const useCharacterStore = defineStore('character', {
       const character = await api.createNewCharacter(userID);
       this.setCurrentCharacterData(character);
     },
-    async deleteCharacter(userID: string, characterUUID: string): Promise<void> {
-      await api.deleteCharacter(userID, characterUUID);
+    async deleteCharacter({
+      userID,
+      characterUUID,
+    }: {
+      userID: string;
+      characterUUID: string;
+    }): Promise<void> {
+      await api.deleteCharacter({ userID, characterUUID });
     },
     async getAllCharacters(userID: string): Promise<void> {
       const res = await api.getAllCharacters(userID);
