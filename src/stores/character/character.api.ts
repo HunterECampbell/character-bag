@@ -3,8 +3,9 @@ import type { AbbreviatedCharacter, BasicCharacter, Character } from '@/types';
 
 const axiosInstance = setupAxios();
 
-export async function createNewCharacter(userID: string, characterUUID: string): Promise<void> {
-  await axiosInstance.post<void>('/v1/character/new', { data: { userID, characterUUID } });
+export async function createNewCharacter(userID: string): Promise<Character> {
+  const res = await axiosInstance.post<Character>('/v1/character/new', { userID });
+  return res.data;
 }
 export async function deleteCharacter(userID: string, characterUUID: string): Promise<void> {
   await axiosInstance.delete<void>(`/v1/character/${characterUUID}`, { data: { userID } });
@@ -28,7 +29,7 @@ export async function reorderCharacters(
   });
 }
 export async function saveCharacter(userID: string, character: Character): Promise<void> {
-  await axiosInstance.put<void>(`/v1/character/${character.uuid}`, {
+  await axiosInstance.put<void>(`/v1/character/${character.characterUUID}`, {
     data: { userID, character },
   });
 }

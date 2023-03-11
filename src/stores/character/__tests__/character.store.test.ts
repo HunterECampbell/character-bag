@@ -64,17 +64,17 @@ describe('stores/character/character.store', () => {
         vi.mocked(api.createNewCharacter);
         const store = useCharacterStore();
 
-        await store.createNewCharacter(mock.userID, mock.characterUUID);
+        await store.createNewCharacter(mock.userID);
 
         expect(api.createNewCharacter).toHaveBeenCalled();
-        expect(api.createNewCharacter).toHaveBeenCalledWith(mock.userID, mock.characterUUID);
+        expect(api.createNewCharacter).toHaveBeenCalledWith(mock.userID);
       });
 
       it('Calls #setCurrentCharacterData with empty character data', async () => {
         const store = useCharacterStore();
         const spy = vi.spyOn(store, 'setCurrentCharacterData');
 
-        await store.createNewCharacter(mock.userID, mock.characterUUID);
+        await store.createNewCharacter(mock.userID);
 
         expect(spy).toHaveBeenCalled();
         expect(spy).toHaveBeenCalledWith({
@@ -153,8 +153,8 @@ describe('stores/character/character.store', () => {
 
         expect(api.reorderCharacters).toHaveBeenCalled();
         expect(api.reorderCharacters).toHaveBeenCalledWith(mock.userID, [
-          { uuid: store.$state._allCharacters[0].uuid, ordinal: 1 },
-          { uuid: store.$state._allCharacters[1].uuid, ordinal: 2 },
+          { uuid: store.$state._allCharacters[0].characterUUID, ordinal: 1 },
+          { uuid: store.$state._allCharacters[1].characterUUID, ordinal: 2 },
         ]);
       });
     });
@@ -164,7 +164,7 @@ describe('stores/character/character.store', () => {
         vi.mocked(api.saveCharacter);
         const store = useCharacterStore();
         const character = emptyCharacterMock;
-        character.uuid = mock.characterUUID;
+        character.characterUUID = mock.characterUUID;
         character.name = 'Test';
 
         await store.saveCharacter(mock.userID, character);

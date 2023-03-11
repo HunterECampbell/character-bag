@@ -31,14 +31,9 @@ export const useCharacterStore = defineStore('character', {
   },
 
   actions: {
-    async createNewCharacter(userID: string, characterUUID: string): Promise<void> {
-      await api.createNewCharacter(userID, characterUUID);
-
-      const characterData: Character = {
-        ...emptyCharacterMock,
-        uuid: characterUUID,
-      };
-      this.setCurrentCharacterData(characterData);
+    async createNewCharacter(userID: string): Promise<void> {
+      const character = await api.createNewCharacter(userID);
+      this.setCurrentCharacterData(character);
     },
     async deleteCharacter(userID: string, characterUUID: string): Promise<void> {
       await api.deleteCharacter(userID, characterUUID);
@@ -59,7 +54,11 @@ export const useCharacterStore = defineStore('character', {
       });
 
       const abbreviatedCharacters: AbbreviatedCharacter[] = this._allCharacters.map(
-        (character) => ({ uuid: character.uuid, ordinal: character.ordinal }),
+        (character) => ({
+          userID: character.userID,
+          characterUUID: character.characterUUID,
+          ordinal: character.ordinal,
+        }),
       );
 
       await api.reorderCharacters(userID, abbreviatedCharacters);

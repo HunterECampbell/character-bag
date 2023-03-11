@@ -7,7 +7,6 @@ import { useCharacterStore } from '@/stores/character/character.store';
 import { useGeneralStore } from '@/stores/general/general.store';
 import { useUserStore } from '@/stores/user/user.store';
 import { AlertTypeOptions, RouteNameOptions, type BasicCharacter } from '@/types';
-import { v4 as uuidv4 } from 'uuid';
 
 import BagAddCharacterIcon from '@/assets/svg-components/bag-add-character-icon.vue';
 import ButtonBasicCharacter from '@/components/general/ButtonBasicCharacter.vue';
@@ -66,16 +65,18 @@ const allCharacters = computed({
 });
 
 const createNewCharacter = async (): Promise<void> => {
-  const characterUUID = uuidv4();
   generalStore.setLoading({
     value: true,
     message: t('character_bag.loading_messages.new_character'),
   });
 
   try {
-    await characterStore.createNewCharacter(userStore.userData.id, characterUUID);
+    await characterStore.createNewCharacter(userStore.userData.id);
     generalStore.setLoading({ value: false });
-    router.push({ name: RouteNameOptions.CharacterSheet, params: { characterUUID } });
+    router.push({
+      name: RouteNameOptions.CharacterSheet,
+      params: { characterUUID: characterStore.currentCharacter.characterUUID },
+    });
   } catch (err) {
     generalStore.setLoading({ value: false });
     generalStore.showAlertModal({
@@ -95,10 +96,10 @@ const getCharacter = async (userID: string, character: BasicCharacter): Promise<
     });
 
     try {
-      await characterStore.getCharacter(userID, character.uuid);
+      await characterStore.getCharacter(userID, character.characterUUID);
       router.push({
         name: RouteNameOptions.CharacterSheet,
-        params: { characterUUID: character.uuid },
+        params: { characterUUID: character.characterUUID },
       });
       generalStore.setLoading({ value: false });
     } catch (err) {

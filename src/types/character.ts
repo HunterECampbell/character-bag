@@ -17,15 +17,16 @@ export interface AbilityScores {
   wisdom: number;
 }
 
-export type AbbreviatedCharacter = Pick<BasicCharacter, 'uuid' | 'ordinal'>;
+export type AbbreviatedCharacter = Pick<BasicCharacter, 'userID' | 'characterUUID' | 'ordinal'>;
 
 export type BasicCharacter = Pick<
   Character,
-  'uuid' | 'ordinal' | 'name' | 'race' | 'characterClass'
+  'userID' | 'characterUUID' | 'ordinal' | 'name' | 'race' | 'characterClass'
 >;
 
 export interface Character {
-  uuid: string;
+  userID: string;
+  characterUUID: string;
   ordinal: number;
   name: string;
   race: string;
