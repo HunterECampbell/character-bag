@@ -1,14 +1,7 @@
 import { defineStore } from 'pinia';
 import { emptyCharacterMock } from '@/mocks/allCharacters';
 
-import {
-  createNewAPI,
-  deleteCharacterAPI,
-  getAllCharactersAPI,
-  getCharacterAPI,
-  reorderCharactersAPI,
-  saveCharacterAPI,
-} from './character.api';
+import * as api from './character.api';
 
 import type { AbbreviatedCharacter, BasicCharacter, Character } from '@/types';
 
@@ -39,7 +32,7 @@ export const useCharacterStore = defineStore('character', {
 
   actions: {
     async createNewCharacter(userID: string, characterUUID: string): Promise<void> {
-      await createNewAPI(userID, characterUUID);
+      await api.createNewCharacter(userID, characterUUID);
 
       const characterData: Character = {
         ...emptyCharacterMock,
@@ -48,14 +41,14 @@ export const useCharacterStore = defineStore('character', {
       this.setCurrentCharacterData(characterData);
     },
     async deleteCharacter(userID: string, characterUUID: string): Promise<void> {
-      await deleteCharacterAPI(userID, characterUUID);
+      await api.deleteCharacter(userID, characterUUID);
     },
     async getAllCharacters(userID: string): Promise<void> {
-      const res = await getAllCharactersAPI(userID);
+      const res = await api.getAllCharacters(userID);
       this.setAllCharacters(res);
     },
     async getCharacter(userID: string, characterUUID: string): Promise<void> {
-      const res = await getCharacterAPI(userID, characterUUID);
+      const res = await api.getCharacter(userID, characterUUID);
       this.setCurrentCharacterData(res);
     },
     async reorderCharacters(userID: string): Promise<void> {
@@ -69,10 +62,10 @@ export const useCharacterStore = defineStore('character', {
         (character) => ({ uuid: character.uuid, ordinal: character.ordinal }),
       );
 
-      await reorderCharactersAPI(userID, abbreviatedCharacters);
+      await api.reorderCharacters(userID, abbreviatedCharacters);
     },
     async saveCharacter(userID: string, character: Character): Promise<void> {
-      await saveCharacterAPI(userID, character);
+      await api.saveCharacter(userID, character);
     },
     setAllCharacters(payload: BasicCharacter[]): void {
       this._allCharacters = payload;
