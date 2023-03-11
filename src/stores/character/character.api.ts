@@ -14,10 +14,14 @@ export async function getAllCharacters(userID: string): Promise<BasicCharacter[]
   const res = await axiosInstance.get<BasicCharacter[]>(`/v1/characters/${userID}`);
   return res.data;
 }
-export async function getCharacter(userID: string, characterUUID: string): Promise<Character> {
-  const res = await axiosInstance.get<Character>(`/v1/character/${characterUUID}`, {
-    data: { userID },
-  });
+export async function getCharacter({
+  userID,
+  characterUUID,
+}: {
+  userID: string;
+  characterUUID: string;
+}): Promise<Character> {
+  const res = await axiosInstance.get<Character>(`/v1/character/${userID}/${characterUUID}`);
   return res.data;
 }
 export async function reorderCharacters(

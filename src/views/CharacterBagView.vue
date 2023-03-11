@@ -96,7 +96,7 @@ const getCharacter = async (userID: string, character: BasicCharacter): Promise<
     });
 
     try {
-      await characterStore.getCharacter(userID, character.characterUUID);
+      await characterStore.getCharacter({ userID, characterUUID: character.characterUUID });
       router.push({
         name: RouteNameOptions.CharacterSheet,
         params: { characterUUID: character.characterUUID },

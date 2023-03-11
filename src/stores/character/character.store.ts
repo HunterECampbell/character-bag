@@ -42,8 +42,14 @@ export const useCharacterStore = defineStore('character', {
       const res = await api.getAllCharacters(userID);
       this.setAllCharacters(res);
     },
-    async getCharacter(userID: string, characterUUID: string): Promise<void> {
-      const res = await api.getCharacter(userID, characterUUID);
+    async getCharacter({
+      userID,
+      characterUUID,
+    }: {
+      userID: string;
+      characterUUID: string;
+    }): Promise<void> {
+      const res = await api.getCharacter({ userID, characterUUID });
       this.setCurrentCharacterData(res);
     },
     async reorderCharacters(userID: string): Promise<void> {

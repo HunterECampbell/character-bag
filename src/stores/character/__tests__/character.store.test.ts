@@ -124,17 +124,20 @@ describe('stores/character/character.store', () => {
         vi.mocked(api.getCharacter);
         const store = useCharacterStore();
 
-        await store.getCharacter(mock.userID, mock.characterUUID);
+        await store.getCharacter({ userID: mock.userID, characterUUID: mock.characterUUID });
 
         expect(api.getCharacter).toHaveBeenCalled();
-        expect(api.getCharacter).toHaveBeenCalledWith(mock.userID, mock.characterUUID);
+        expect(api.getCharacter).toHaveBeenCalledWith({
+          userID: mock.userID,
+          characterUUID: mock.characterUUID,
+        });
       });
 
       it('Calls #setCurrentCharacterData with character data', async () => {
         const store = useCharacterStore();
         const spy = vi.spyOn(store, 'setCurrentCharacterData');
 
-        await store.getCharacter(mock.userID, mock.characterUUID);
+        await store.getCharacter({ userID: mock.userID, characterUUID: mock.characterUUID });
 
         expect(spy).toHaveBeenCalled();
         expect(spy).toHaveBeenCalledWith(characterMock(mock.characterUUID));
