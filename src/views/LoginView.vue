@@ -55,7 +55,7 @@ const finishPrivacyPolicy = async (): Promise<void> => {
     return;
   }
 
-  await userStore.acceptPrivacyPolicy(userStore.userData.id);
+  await userStore.acceptPrivacyPolicy();
   showPrivacyPolicy.value = false;
   tryToFinishLogin();
 };
@@ -66,7 +66,7 @@ const finishTermsAndConditions = async (): Promise<void> => {
     return;
   }
 
-  await userStore.acceptTermsAndConditions(userStore.userData.id);
+  await userStore.acceptTermsAndConditions();
   showTermsAndConditions.value = false;
   tryToFinishLogin();
 };

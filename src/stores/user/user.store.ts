@@ -8,7 +8,7 @@ import {
   type UserData,
 } from '@/types';
 
-import { acceptPrivacyPolicyAPI, acceptTermsAndConditionsAPI, loginAPI } from './user.api';
+import * as api from './user.api';
 
 export interface UserStoreState {
   _userData: UserData;
@@ -40,11 +40,11 @@ export const useUserStore = defineStore('user', {
   },
 
   actions: {
-    async acceptPrivacyPolicy(id: string): Promise<void> {
-      await acceptPrivacyPolicyAPI(id);
+    async acceptPrivacyPolicy(): Promise<void> {
+      await api.acceptPrivacyPolicy(this.userData.id);
     },
-    async acceptTermsAndConditions(id: string): Promise<void> {
-      await acceptTermsAndConditionsAPI(id);
+    async acceptTermsAndConditions(): Promise<void> {
+      await api.acceptTermsAndConditions(this.userData.id);
     },
     async finishLogin(payload: LoginData): Promise<{ id: string; theme: Theme }> {
       let retVal: { id: string; theme: Theme } = { id: '', theme: ThemeOptions.Emerald };
@@ -109,7 +109,7 @@ export const useUserStore = defineStore('user', {
       this.setTheme(this.userData.theme);
     },
     async startLogin(userData: GoogleUserData): Promise<LoginData> {
-      const res = await loginAPI(userData);
+      const res = await api.login(userData);
       return res;
     },
   },

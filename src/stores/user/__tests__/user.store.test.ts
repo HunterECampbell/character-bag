@@ -1,33 +1,34 @@
 import { createTestingPinia } from '@pinia/testing';
 
+import * as api from '../user.api';
+import * as mock from './mocks';
 import { initialState, useUserStore } from '@/stores/user/user.store';
 import type { UserStoreState } from '@/stores/user/user.store';
-import { server } from '@/mocks/handlers-server';
-import { type LoginData, SessionStorageOptions, ThemeOptions, type UserData } from '@/types';
+import { SessionStorageOptions, ThemeOptions, type UserData, type GoogleUserData } from '@/types';
 import { sessionStorageMock } from '@/utils';
 
 Object.defineProperty(window, 'sessionStorage', {
   value: sessionStorageMock,
 });
 
-const id = 'qwer';
-const jwt = 'asdf';
-const originalLoginData: LoginData = {
-  id: '123',
-  theme: ThemeOptions.Emerald,
-  hasAcceptedPrivacyPolicy: false,
-  hasAcceptedTermsAndConditions: false,
-};
-const userID = 'abc';
+vi.mock('../user.api', () => {
+  return {
+    acceptPrivacyPolicy: vi.fn(),
+    acceptTermsAndConditions: vi.fn(),
+    login: vi.fn(),
+  };
+});
 
 describe('stores/user/user.store', () => {
   beforeEach(() => {
     createTestingPinia({ initialState, stubActions: false });
     window.sessionStorage.clear();
   });
-  afterEach(() => server.resetHandlers());
-  beforeAll(() => server.listen({ onUnhandledRequest: 'error' }));
-  afterAll(() => server.close());
+
+  afterEach(() => {
+    vi.clearAllMocks();
+    vi.restoreAllMocks();
+  });
 
   describe('#state', () => {
     it('Initializes User Store with #initialState', () => {
@@ -51,6 +52,7 @@ describe('stores/user/user.store', () => {
     describe('#theme', () => {
       it("Returns state's #_userData.theme", () => {
         const store = useUserStore();
+
         expect(store.theme).toBe(store.$state._userData.theme);
       });
     });
@@ -58,6 +60,7 @@ describe('stores/user/user.store', () => {
     describe('#userData', () => {
       it("Returns state's #_userData", () => {
         const store = useUserStore();
+
         expect(store.userData).toBe(store.$state._userData);
       });
     });
@@ -65,28 +68,28 @@ describe('stores/user/user.store', () => {
 
   describe('#actions', () => {
     describe('#acceptTermsAndConditions', () => {
-      it('Calls the #acceptTermsAndConditionsAPI', async () => {
+      it('Calls the #api.acceptTermsAndConditions', async () => {
+        vi.mocked(api.acceptTermsAndConditions);
         const store = useUserStore();
-        const api = await import('@/stores/user/user.api');
-        const spy = vi.spyOn(api, 'acceptTermsAndConditionsAPI');
-        store.$state._userData.id = userID;
+        store.$state._userData.id = mock.userID;
 
-        await store.acceptTermsAndConditions(store.$state._userData.id);
-        expect(spy).toHaveBeenCalled();
-        expect(spy).toHaveBeenCalledWith(userID);
+        await store.acceptTermsAndConditions();
+
+        expect(api.acceptTermsAndConditions).toHaveBeenCalledOnce();
+        expect(api.acceptTermsAndConditions).toHaveBeenCalledWith(store.$state._userData.id);
       });
     });
 
     describe('#acceptPrivacyPolicy', () => {
-      it('Calls the #acceptPrivacyPolicyAPI', async () => {
+      it('Calls the #api.acceptPrivacyPolicy', async () => {
+        vi.mocked(api.acceptPrivacyPolicy);
         const store = useUserStore();
-        const api = await import('@/stores/user/user.api');
-        const spy = vi.spyOn(api, 'acceptPrivacyPolicyAPI');
-        store.$state._userData.id = userID;
+        store.$state._userData.id = mock.userID;
 
-        await store.acceptPrivacyPolicy(store.$state._userData.id);
-        expect(spy).toHaveBeenCalled();
-        expect(spy).toHaveBeenCalledWith(userID);
+        await store.acceptPrivacyPolicy();
+
+        expect(api.acceptPrivacyPolicy).toHaveBeenCalledOnce();
+        expect(api.acceptPrivacyPolicy).toHaveBeenCalledWith(store.$state._userData.id);
       });
     });
 
@@ -95,72 +98,80 @@ describe('stores/user/user.store', () => {
 
       it('Returns empty data if they have not agreed to the terms and conditions and data collection', async () => {
         const store = useUserStore();
-        window.sessionStorage.setItem(SessionStorageOptions.JWT, jwt);
+        window.sessionStorage.setItem(SessionStorageOptions.JWT, mock.jwt);
 
-        const ret = await store.finishLogin(originalLoginData);
+        const ret = await store.finishLogin(mock.originalLoginData);
+
         expect(ret).toEqual(emptyRetData);
       });
 
       it('Returns empty data if they have only agreed to the terms and conditions', async () => {
         const store = useUserStore();
-        window.sessionStorage.setItem(SessionStorageOptions.JWT, jwt);
+        window.sessionStorage.setItem(SessionStorageOptions.JWT, mock.jwt);
 
         const ret = await store.finishLogin({
-          ...originalLoginData,
+          ...mock.originalLoginData,
           hasAcceptedTermsAndConditions: true,
         });
+
         expect(ret).toEqual(emptyRetData);
       });
 
       it('Returns empty data if they have only agreed to data collection', async () => {
         const store = useUserStore();
-        window.sessionStorage.setItem(SessionStorageOptions.JWT, jwt);
+        window.sessionStorage.setItem(SessionStorageOptions.JWT, mock.jwt);
 
         const ret = await store.finishLogin({
-          ...originalLoginData,
+          ...mock.originalLoginData,
           hasAcceptedPrivacyPolicy: true,
         });
+
         expect(ret).toEqual(emptyRetData);
       });
 
       it("Clears sessionStorage's #loggedIn and #JWT if they have not agreed to the terms and conditions and data collection", async () => {
         const store = useUserStore();
-        window.sessionStorage.setItem(SessionStorageOptions.JWT, jwt);
+        window.sessionStorage.setItem(SessionStorageOptions.JWT, mock.jwt);
         window.sessionStorage.setItem(SessionStorageOptions.LoggedIn, 'true');
 
-        await store.finishLogin(originalLoginData);
+        await store.finishLogin(mock.originalLoginData);
+
         expect(window.sessionStorage.getItem(SessionStorageOptions.JWT)).toBeNull();
         expect(window.sessionStorage.getItem(SessionStorageOptions.LoggedIn)).toBeNull();
       });
 
-      it("Sets sessionStorage's #loggedIn to 'true' if there is a jwt and user id", async () => {
+      it("Sets sessionStorage's #loggedIn to 'true' if there is a jwt and userID", async () => {
         const store = useUserStore();
-        window.sessionStorage.setItem(SessionStorageOptions.JWT, jwt);
+        window.sessionStorage.setItem(SessionStorageOptions.JWT, mock.jwt);
+        const loginData = mock.originalLoginData;
+        loginData.id = mock.userID;
 
         expect(window.sessionStorage.getItem(SessionStorageOptions.LoggedIn)).toBeNull();
 
         await store.finishLogin({
-          ...originalLoginData,
+          ...loginData,
           hasAcceptedPrivacyPolicy: true,
           hasAcceptedTermsAndConditions: true,
         });
+
         expect(window.sessionStorage.getItem(SessionStorageOptions.LoggedIn)).toBe('true');
       });
 
-      it("Clears sessionStorage's #loggedIn and #JWT if there is no jwt or no user id", async () => {
+      it("Clears sessionStorage's #loggedIn and #JWT if there is no jwt or no userID", async () => {
+        vi.mocked(api.login).mockResolvedValue(mock.originalLoginData);
         const store = useUserStore();
         window.sessionStorage.setItem(SessionStorageOptions.LoggedIn, 'true');
 
-        await store.finishLogin(originalLoginData);
+        await store.finishLogin(mock.originalLoginData);
+
         expect(window.sessionStorage.getItem(SessionStorageOptions.JWT)).toBeNull();
         expect(window.sessionStorage.getItem(SessionStorageOptions.LoggedIn)).toBeNull();
 
-        window.sessionStorage.setItem(SessionStorageOptions.JWT, jwt);
+        window.sessionStorage.setItem(SessionStorageOptions.JWT, mock.jwt);
         window.sessionStorage.setItem(SessionStorageOptions.LoggedIn, 'true');
-        const api = await import('@/stores/user/user.api');
-        vi.spyOn(api, 'loginAPI').mockReturnValue({} as Promise<LoginData>);
 
-        await store.finishLogin({ ...originalLoginData, id: '' });
+        await store.finishLogin({ ...mock.originalLoginData, id: '' });
+
         expect(window.sessionStorage.getItem(SessionStorageOptions.JWT)).toBeNull();
         expect(window.sessionStorage.getItem(SessionStorageOptions.LoggedIn)).toBeNull();
       });
@@ -170,7 +181,13 @@ describe('stores/user/user.store', () => {
       it('Sets #_userData back to the original state', () => {
         const store = useUserStore();
         const state = store.$state;
-        const originalUserData = state._userData;
+        const originalUserData = {
+          id: '',
+          email: '',
+          given_name: '',
+          picture: '',
+          theme: ThemeOptions.Emerald,
+        };
         state._userData = {
           id: 'test',
           email: 'test@test.com',
@@ -180,6 +197,7 @@ describe('stores/user/user.store', () => {
         };
 
         store.resetUserData();
+
         expect(state._userData).toEqual(originalUserData);
       });
     });
@@ -191,6 +209,7 @@ describe('stores/user/user.store', () => {
         const newTheme = ThemeOptions.Amber;
 
         store.setTheme(newTheme);
+
         expect(state._userData.theme).toEqual(newTheme);
       });
 
@@ -223,6 +242,7 @@ describe('stores/user/user.store', () => {
         const state = store.$state;
 
         store.setUserData(userData);
+
         expect(state._userData).toEqual(userData);
       });
 
@@ -231,28 +251,36 @@ describe('stores/user/user.store', () => {
         const spy = vi.spyOn(store, 'setTheme');
 
         store.setUserData(userData);
+
         expect(spy).toHaveBeenCalled();
       });
     });
 
     describe('#startLogin', () => {
-      it('Calls the #loginAPI', async () => {
-        const store = useUserStore();
-        const api = await import('@/stores/user/user.api');
-        const spy = vi.spyOn(api, 'loginAPI');
+      const googleUser: GoogleUserData = {
+        id: mock.userID,
+        email: 'test@test.com',
+        given_name: 'test',
+        picture: 'test',
+      };
 
-        await store.startLogin(id);
-        expect(spy).toHaveBeenCalled();
-        expect(spy).toHaveBeenCalledWith(id);
+      it('Calls the #api.login', async () => {
+        vi.mocked(api.login);
+        const store = useUserStore();
+
+        await store.startLogin(googleUser);
+
+        expect(api.login).toHaveBeenCalledOnce();
+        expect(api.login).toHaveBeenCalledWith(googleUser);
       });
 
       it('Returns login data', async () => {
+        vi.mocked(api.login).mockResolvedValue(mock.originalLoginData);
         const store = useUserStore();
-        const api = await import('@/stores/user/user.api');
-        vi.spyOn(api, 'loginAPI').mockResolvedValue(originalLoginData);
 
-        await store.startLogin(id);
-        expect(store.startLogin).toHaveReturnedWith(originalLoginData);
+        await store.startLogin(googleUser);
+
+        expect(store.startLogin).toHaveReturnedWith(mock.originalLoginData);
       });
     });
   });
