@@ -2,7 +2,7 @@ import setupAxios from '@/utils/axios';
 
 const axiosInstance = setupAxios();
 
-export async function contactUsAPI({
+export async function contactUs({
   email,
   message,
 }: {
