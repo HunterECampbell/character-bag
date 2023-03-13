@@ -43,9 +43,15 @@ export const useUserStore = defineStore('user', {
     async acceptPrivacyPolicy(): Promise<void> {
       await api.acceptPrivacyPolicy(this.userData.id);
     },
+
     async acceptTermsAndConditions(): Promise<void> {
       await api.acceptTermsAndConditions(this.userData.id);
     },
+
+    async deleteAccount(): Promise<void> {
+      await api.deleteAccount(this.userData.id);
+    },
+
     async finishLogin(payload: LoginData): Promise<{ id: string; theme: Theme }> {
       let retVal: { id: string; theme: Theme } = { id: '', theme: ThemeOptions.Emerald };
       function clearJWTAndLoggedIn(): void {
@@ -62,6 +68,7 @@ export const useUserStore = defineStore('user', {
 
       return retVal;
     },
+
     resetUserData(): void {
       this._userData = {
         id: '',
@@ -71,6 +78,7 @@ export const useUserStore = defineStore('user', {
         theme: ThemeOptions.Emerald,
       };
     },
+
     async setTheme({ theme, useAPI }: { theme: Theme; useAPI: boolean }): Promise<void> {
       this._userData.theme = theme;
       if (useAPI) await api.setTheme({ id: this.userData.id, theme });
@@ -105,10 +113,12 @@ export const useUserStore = defineStore('user', {
       };
       document.documentElement.style.setProperty('--primary', themes[theme as keyof typeof themes]);
     },
+
     async setUserData(payload: UserData): Promise<void> {
       this._userData = payload;
       await this.setTheme({ theme: this.userData.theme, useAPI: false });
     },
+
     async startLogin(userData: GoogleUserData): Promise<LoginData> {
       const res = await api.login(userData);
       return res;

@@ -2,6 +2,7 @@
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useGeneralStore } from '@/stores/general/general.store';
+import { useUserStore } from '@/stores/user/user.store';
 import { logout } from '@/utils';
 import { AlertTypeOptions } from '@/types';
 
@@ -14,6 +15,7 @@ import ThemePicker from '@/components/general/ThemePicker.vue';
 
 const generalStore = useGeneralStore();
 const { t } = useI18n();
+const userStore = useUserStore();
 
 const showDeleteModal = ref(false);
 
@@ -21,10 +23,10 @@ const deleteAccount = async (): Promise<void> => {
   generalStore.setLoading({ value: true, message: t('character_sheet.delete.loading_message') });
 
   try {
-    // TODO: Delete Account
     toggleDeleteModal();
-    generalStore.setLoading({ value: false });
+    await userStore.deleteAccount();
     logout();
+    generalStore.setLoading({ value: false });
   } catch (err) {
     toggleDeleteModal();
     generalStore.setLoading({ value: false });

@@ -15,6 +15,7 @@ vi.mock('../user.api', () => {
   return {
     acceptPrivacyPolicy: vi.fn(),
     acceptTermsAndConditions: vi.fn(),
+    deleteAccount: vi.fn(),
     login: vi.fn(),
     setTheme: vi.fn(),
   };
@@ -91,6 +92,19 @@ describe('stores/user/user.store', () => {
 
         expect(api.acceptPrivacyPolicy).toHaveBeenCalledOnce();
         expect(api.acceptPrivacyPolicy).toHaveBeenCalledWith(store.$state._userData.id);
+      });
+    });
+
+    describe('#deleteAccount', () => {
+      it('Calls the #api.deleteAccount', async () => {
+        vi.mocked(api.deleteAccount);
+        const store = useUserStore();
+        store.$state._userData.id = mock.userID;
+
+        await store.deleteAccount();
+
+        expect(api.deleteAccount).toHaveBeenCalledOnce();
+        expect(api.deleteAccount).toHaveBeenCalledWith(store.$state._userData.id);
       });
     });
 
