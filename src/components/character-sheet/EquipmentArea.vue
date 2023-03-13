@@ -1,9 +1,11 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
+import { useCharacterStore } from '@/stores/character/character.store';
 import { useEquipmentStore } from '@/stores/character/equipment/equipment.store';
 
 import MyTextarea from '../my-components/MyTextarea.vue';
 
+const characterStore = useCharacterStore();
 const equipmentStore = useEquipmentStore();
 
 const equipmentComputed = computed({
@@ -15,6 +17,9 @@ const equipmentComputed = computed({
   },
 });
 
+const saveCharacter = async (): Promise<void> => {
+  await characterStore.saveCharacter(characterStore.currentCharacter);
+};
 const setEquipment = (value: string): void => {
   equipmentComputed.value = value;
 };
@@ -31,6 +36,7 @@ const setEquipment = (value: string): void => {
       :name="$t('character_sheet.equipment.title')"
       :value="equipmentComputed"
       @input="setEquipment"
+      @blur="saveCharacter"
     />
   </section>
 </template>

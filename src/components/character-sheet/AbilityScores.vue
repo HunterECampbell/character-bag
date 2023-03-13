@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAbilityScoresStore } from '@/stores/character/abilityScores/abilityScores.store';
+import { useCharacterStore } from '@/stores/character/character.store';
 import type { AbilityScoreDisplayData } from '@/types';
 
 import AbilityScoreDisplay from '../general/AbilityScoreDisplay.vue';
@@ -14,6 +15,7 @@ import statsWisdomIcon from '@/assets/svg-components/stats-wisdom-icon.vue';
 import statsCharismaIcon from '@/assets/svg-components/stats-charisma-icon.vue';
 
 const abilityScoresStore = useAbilityScoresStore();
+const characterStore = useCharacterStore();
 const { t } = useI18n();
 
 const abilityUpdated = ref(0);
@@ -75,6 +77,9 @@ const abilityScores: AbilityScoreDisplayData[] = [
   },
 ];
 
+const saveCharacter = async (): Promise<void> => {
+  await characterStore.saveCharacter(characterStore.currentCharacter);
+};
 const updateAbilityScore = ({ id, value }: { id: string; value: string }): void => {
   switch (id) {
     case 'strength':
@@ -113,7 +118,10 @@ const updateAbilityScore = ({ id, value }: { id: string; value: string }): void 
         :key="`${abilityScore.id}-${abilityUpdated}`"
         class="ma-4"
         :ability-score-data="abilityScore"
-        @blur="abilityUpdated++"
+        @blur="
+          abilityUpdated++;
+          saveCharacter();
+        "
         @input-update="updateAbilityScore"
       />
     </div>

@@ -1,11 +1,13 @@
 <script lang="ts" setup>
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { useCharacterStore } from '@/stores/character/character.store';
 import { useSkillsStore } from '@/stores/character/skills/skills.store';
 import type { SkillsDisplayData } from '@/types';
 
 import SkillDisplay from '../general/SkillDisplay.vue';
 
+const characterStore = useCharacterStore();
 const skillsStore = useSkillsStore();
 const { t } = useI18n();
 
@@ -104,6 +106,9 @@ const skills: SkillsDisplayData[] = [
   },
 ];
 
+const saveCharacter = async (): Promise<void> => {
+  await characterStore.saveCharacter(characterStore.currentCharacter);
+};
 const updateSkill = ({ id, value }: { id: string; value: string }): void => {
   switch (id) {
     case 'acrobatics':
@@ -178,7 +183,10 @@ const updateSkill = ({ id, value }: { id: string; value: string }): void => {
         :key="`${skill.id}-${skillUpdated}`"
         class="ma-3"
         :skill-data="skill"
-        @blur="skillUpdated++"
+        @blur="
+          skillUpdated++;
+          saveCharacter();
+        "
         @input-update="updateSkill"
       />
     </div>

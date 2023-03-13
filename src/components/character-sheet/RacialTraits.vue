@@ -1,9 +1,11 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
+import { useCharacterStore } from '@/stores/character/character.store';
 import { useRacialTraitsStore } from '@/stores/character/racialTraits/racialTraits.store';
 
 import MyTextarea from '../my-components/MyTextarea.vue';
 
+const characterStore = useCharacterStore();
 const racialTraitsStore = useRacialTraitsStore();
 
 const racialTraitsComputed = computed({
@@ -15,6 +17,9 @@ const racialTraitsComputed = computed({
   },
 });
 
+const saveCharacter = async (): Promise<void> => {
+  await characterStore.saveCharacter(characterStore.currentCharacter);
+};
 const setRacialTraits = (value: string): void => {
   racialTraitsComputed.value = value;
 };
@@ -31,6 +36,7 @@ const setRacialTraits = (value: string): void => {
       :name="$t('character_sheet.racial_traits.title')"
       :value="racialTraitsComputed"
       @input="setRacialTraits"
+      @blur="saveCharacter"
     />
   </section>
 </template>

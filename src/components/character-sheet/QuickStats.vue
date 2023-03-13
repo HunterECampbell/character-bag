@@ -1,10 +1,12 @@
 <script lang="ts" setup>
 import { computed, ref } from 'vue';
+import { useCharacterStore } from '@/stores/character/character.store';
 import { useQuickStatsStore } from '@/stores/character/quickStats/quickStats.store';
 import type { ProficiencyBonus } from '@/types';
 
 import MyProgressCircular from '../my-components/MyProgressCircular.vue';
 
+const characterStore = useCharacterStore();
 const quickStatsStore = useQuickStatsStore();
 
 const armorClassUpdated = ref(0);
@@ -39,6 +41,9 @@ const speedComputed = computed({
   },
 });
 
+const saveCharacter = async (): Promise<void> => {
+  await characterStore.saveCharacter(characterStore.currentCharacter);
+};
 const setArmorClass = (value: string): void => {
   armorClassComputed.value = value;
 };
@@ -67,7 +72,10 @@ const setSpeed = (value: string): void => {
         min="0"
         max="100"
         use-input
-        @blur="armorClassUpdated++"
+        @blur="
+          armorClassUpdated++;
+          saveCharacter();
+        "
         @input-update="setArmorClass"
       />
 
@@ -88,7 +96,10 @@ const setSpeed = (value: string): void => {
         min="0"
         max="100"
         use-input
-        @blur="initiativeUpdated++"
+        @blur="
+          initiativeUpdated++;
+          saveCharacter();
+        "
         @input-update="setInitiative"
       />
 
@@ -102,7 +113,10 @@ const setSpeed = (value: string): void => {
         min="0"
         max="100"
         use-input
-        @blur="speedUpdated++"
+        @blur="
+          speedUpdated++;
+          saveCharacter();
+        "
         @input-update="setSpeed"
       />
     </div>

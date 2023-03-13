@@ -2,7 +2,6 @@
 import { onBeforeUnmount, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
-import { isEqual } from 'lodash';
 import { emptyCharacterMock } from '@/mocks/allCharacters';
 import { useCharacterStore } from '@/stores/character/character.store';
 import { useGeneralStore } from '@/stores/general/general.store';
@@ -39,22 +38,9 @@ const { t } = useI18n();
 const userStore = useUserStore();
 
 onBeforeUnmount(() => {
-  if (!routingFromDelete.value && isDirty())
-    characterStore.saveCharacter(characterStore.currentCharacter);
-
   characterStore.setCurrentCharacterData(emptyCharacterMock);
 });
 
-const fiveMinutes = 5 * 60 * 1000;
-setInterval(() => {
-  if (isDirty()) {
-    characterStore.saveCharacter(characterStore.currentCharacter);
-    originalCharacterData = Object.assign({}, characterStore.currentCharacter);
-  }
-}, fiveMinutes);
-
-let originalCharacterData = Object.assign({}, characterStore.currentCharacter);
-const routingFromDelete = ref(false);
 const showDeleteModal = ref(false);
 
 const deleteCharacter = async (): Promise<void> => {
@@ -66,7 +52,6 @@ const deleteCharacter = async (): Promise<void> => {
       characterUUID: characterStore.currentCharacter.characterUUID,
     });
     toggleDeleteModal();
-    routingFromDelete.value = true;
     generalStore.setLoading({ value: false });
     router.push({ name: RouteNameOptions.CharacterBag });
   } catch (err) {
@@ -77,9 +62,6 @@ const deleteCharacter = async (): Promise<void> => {
       message: t('character_sheet.delete.alert_message'),
     });
   }
-};
-const isDirty = (): boolean => {
-  return !isEqual(originalCharacterData, characterStore.currentCharacter);
 };
 const toggleDeleteModal = (): void => {
   showDeleteModal.value = !showDeleteModal.value;

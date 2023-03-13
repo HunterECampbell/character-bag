@@ -141,6 +141,10 @@ const heal = (): void => {
   healthAndRestsStore.setHealthGained(0);
   deathSavesStore.resetSaves();
   toggleHealModal();
+  saveCharacter();
+};
+const saveCharacter = async (): Promise<void> => {
+  await characterStore.saveCharacter(characterStore.currentCharacter);
 };
 const selectShortRestDice = (value: HitDiceDie): void => {
   shortRestDice.value = value;
@@ -158,14 +162,17 @@ const takeDamage = (): void => {
   characterStore.currentCharacter.currentHP -= parseInt(damageReceivedComputed.value);
   healthAndRestsStore.setDamageReceived(0);
   toggleTakeDamageModal();
+  saveCharacter();
 };
 const takeLongRest = (): void => {
   healthAndRestsStore.takeLongRest();
   toggleLongRestModal();
+  saveCharacter();
 };
 const takeShortRest = (): void => {
   healthAndRestsStore.takeShortRest();
   toggleShortRestModal();
+  saveCharacter();
 };
 const toggleHealModal = (): void => {
   showHealModal.value = !showHealModal.value;
@@ -217,7 +224,10 @@ const toggleTakeDamageModal = (): void => {
         type="number"
         min="0"
         :name="$t('character_sheet.health_and_rests.max_hp')"
-        @blur="maxHPUpdate++"
+        @blur="
+          maxHPUpdate++;
+          saveCharacter();
+        "
       />
       <my-input
         id="character-temporary-hp-input"
@@ -227,7 +237,10 @@ const toggleTakeDamageModal = (): void => {
         type="number"
         :min="(-parseInt(characterMaxHP)).toString()"
         :name="$t('character_sheet.health_and_rests.temporary_hp')"
-        @blur="temporaryHPUpdate++"
+        @blur="
+          temporaryHPUpdate++;
+          saveCharacter();
+        "
       />
     </div>
 
@@ -242,7 +255,10 @@ const toggleTakeDamageModal = (): void => {
       input-type="number"
       :max="totalMaxHP"
       min="0"
-      @blur="currentHPUpdate++"
+      @blur="
+        currentHPUpdate++;
+        saveCharacter();
+      "
       @input-update="setCurrentHP"
     />
 
