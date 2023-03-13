@@ -10,7 +10,8 @@ import { useHealthAndRestsStore } from '@/stores/character/healthAndRests/health
 import { useUserStore } from '@/stores/user/user.store';
 import { AlertTypeOptions, RouteNameOptions } from '@/types';
 
-import MyButton from '@/components/my-components/MyButton.vue';
+import GeneralDeleteCharacterIcon from '@/assets/svg-components/general-delete-character-icon.vue';
+import MyButtonIconWithLabel from '@/components/my-components/MyButtonIconWithLabel.vue';
 import MyCard from '@/components/my-components/MyCard.vue';
 import MyDivider from '@/components/my-components/MyDivider.vue';
 import MyModal from '@/components/my-components/MyModal.vue';
@@ -134,9 +135,13 @@ const toggleDeleteModal = (): void => {
     <NotesArea />
     <my-divider />
 
-    <my-button id="delete-character-button" width="250px" @click="toggleDeleteModal">
-      {{ $t('character_sheet.delete.buttons.delete') }}
-    </my-button>
+    <my-button-icon-with-label
+      id="delete-character-button"
+      :label="$t('character_sheet.delete.buttons.delete')"
+      @click="toggleDeleteModal"
+    >
+      <GeneralDeleteCharacterIcon id="delete-character-icon" />
+    </my-button-icon-with-label>
   </my-card>
 
   <my-modal
@@ -160,12 +165,15 @@ const toggleDeleteModal = (): void => {
 <style lang="scss" scoped>
 #delete-character-button {
   &:hover {
-    background: lighten($error, 3%);
+    background: $error;
   }
 
-  background: $error;
-  border-color: transparent;
+  border-color: $error;
   margin: 0 auto 8px auto;
+
+  #delete-character-icon {
+    height: 65px;
+  }
 }
 
 #delete-character-modal {

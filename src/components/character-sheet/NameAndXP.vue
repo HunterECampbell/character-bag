@@ -1,6 +1,5 @@
 <script lang="ts" setup>
 import { computed, ref } from 'vue';
-import { useCharacterStore } from '@/stores/character/character.store';
 import { useNameAndXPStore } from '@/stores/character/nameAndXP/nameAndXP.store';
 import type { Level } from '@/types';
 
@@ -10,7 +9,6 @@ import MyInput from '../my-components/MyInput.vue';
 import MyModal from '../my-components/MyModal.vue';
 import MyProgressCircular from '../my-components/MyProgressCircular.vue';
 
-const characterStore = useCharacterStore();
 const nameAndXPStore = useNameAndXPStore();
 
 const showXPModal = ref(false);

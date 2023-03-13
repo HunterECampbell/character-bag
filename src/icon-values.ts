@@ -108,6 +108,12 @@ export const values = {
   CoinSilverIcon: {
     component: comps.CoinSilverIcon,
   },
+  GeneralDeleteBagIcon: {
+    component: comps.GeneralDeleteBagIcon,
+  },
+  GeneralDeleteCharacterIcon: {
+    component: comps.GeneralDeleteCharacterIcon,
+  },
   GeneralDragAndDropIcon: {
     component: comps.GeneralDragAndDropIcon,
   },

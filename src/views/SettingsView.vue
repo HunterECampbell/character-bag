@@ -6,7 +6,8 @@ import { useUserStore } from '@/stores/user/user.store';
 import { logout } from '@/utils';
 import { AlertTypeOptions } from '@/types';
 
-import MyButton from '@/components/my-components/MyButton.vue';
+import GeneralDeleteBagIcon from '@/assets/svg-components/general-delete-bag-icon.vue';
+import MyButtonIconWithLabel from '@/components/my-components/MyButtonIconWithLabel.vue';
 import MyCard from '@/components/my-components/MyCard.vue';
 import MyDivider from '@/components/my-components/MyDivider.vue';
 import MyModal from '@/components/my-components/MyModal.vue';
@@ -59,9 +60,13 @@ const toggleDeleteModal = (): void => {
     <my-divider />
 
     <div id="delete-account-area">
-      <my-button id="delete-account-button" width="250px" @click="toggleDeleteModal">
-        {{ $t('settings.delete_account.buttons.delete') }}
-      </my-button>
+      <my-button-icon-with-label
+        id="delete-account-button"
+        :label="$t('settings.delete_account.buttons.delete')"
+        @click="toggleDeleteModal"
+      >
+        <GeneralDeleteBagIcon id="delete-account-icon" />
+      </my-button-icon-with-label>
     </div>
   </my-card>
 
@@ -108,12 +113,15 @@ const toggleDeleteModal = (): void => {
   #delete-account-area {
     #delete-account-button {
       &:hover {
-        background: lighten($error, 3%);
+        background: $error;
       }
 
-      background: $error;
-      border-color: transparent;
+      border-color: $error;
       margin: 0 auto 8px auto;
+
+      #delete-account-icon {
+        height: 65px;
+      }
     }
   }
 }
