@@ -52,7 +52,7 @@ const emitAcceptedPolicy = (value: boolean): void => {
         {{ $t('privacy_policy.contact.title') }}
       </h2>
       <p class="contact-p">
-        {{ $t('privacy_policy.contact.paragraph_1') }} "dndcharacterbag@gmail.com".
+        {{ $t('privacy_policy.contact.paragraph_1') }}
       </p>
       <p class="contact-p">{{ $t('privacy_policy.contact.paragraph_2') }}</p>
     </section>

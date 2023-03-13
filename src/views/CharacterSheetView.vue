@@ -1,8 +1,7 @@
 <script lang="ts" setup>
-import { onUnmounted, ref } from 'vue';
+import { onBeforeUnmount, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
-import { isEqual } from 'lodash';
 import { emptyCharacterMock } from '@/mocks/allCharacters';
 import { useCharacterStore } from '@/stores/character/character.store';
 import { useGeneralStore } from '@/stores/general/general.store';
@@ -10,7 +9,8 @@ import { useHealthAndRestsStore } from '@/stores/character/healthAndRests/health
 import { useUserStore } from '@/stores/user/user.store';
 import { AlertTypeOptions, RouteNameOptions } from '@/types';
 
-import MyButton from '@/components/my-components/MyButton.vue';
+import GeneralDeleteCharacterIcon from '@/assets/svg-components/general-delete-character-icon.vue';
+import MyButtonIconWithLabel from '@/components/my-components/MyButtonIconWithLabel.vue';
 import MyCard from '@/components/my-components/MyCard.vue';
 import MyDivider from '@/components/my-components/MyDivider.vue';
 import MyModal from '@/components/my-components/MyModal.vue';
@@ -37,35 +37,21 @@ const router = useRouter();
 const { t } = useI18n();
 const userStore = useUserStore();
 
-onUnmounted(() => {
-  if (!routingFromDelete.value && isDirty())
-    characterStore.saveCharacter(userStore.userData.uuid, characterStore.currentCharacter);
-
+onBeforeUnmount(() => {
   characterStore.setCurrentCharacterData(emptyCharacterMock);
 });
 
-const fiveMinutes = 5 * 60 * 1000;
-setInterval(() => {
-  if (isDirty()) {
-    characterStore.saveCharacter(userStore.userData.uuid, characterStore.currentCharacter);
-    originalCharacterData = Object.assign({}, characterStore.currentCharacter);
-  }
-}, fiveMinutes);
-
-let originalCharacterData = Object.assign({}, characterStore.currentCharacter);
-const routingFromDelete = ref(false);
 const showDeleteModal = ref(false);
 
 const deleteCharacter = async (): Promise<void> => {
   generalStore.setLoading({ value: true, message: t('character_sheet.delete.loading_message') });
 
   try {
-    await characterStore.deleteCharacter(
-      userStore.userData.uuid,
-      characterStore.currentCharacter.uuid,
-    );
+    await characterStore.deleteCharacter({
+      userID: userStore.userData.id,
+      characterUUID: characterStore.currentCharacter.characterUUID,
+    });
     toggleDeleteModal();
-    routingFromDelete.value = true;
     generalStore.setLoading({ value: false });
     router.push({ name: RouteNameOptions.CharacterBag });
   } catch (err) {
@@ -76,9 +62,6 @@ const deleteCharacter = async (): Promise<void> => {
       message: t('character_sheet.delete.alert_message'),
     });
   }
-};
-const isDirty = (): boolean => {
-  return !isEqual(originalCharacterData, characterStore.currentCharacter);
 };
 const toggleDeleteModal = (): void => {
   showDeleteModal.value = !showDeleteModal.value;
@@ -134,9 +117,13 @@ const toggleDeleteModal = (): void => {
     <NotesArea />
     <my-divider />
 
-    <my-button id="delete-character-button" width="250px" @click="toggleDeleteModal">
-      {{ $t('character_sheet.delete.buttons.delete') }}
-    </my-button>
+    <my-button-icon-with-label
+      id="delete-character-button"
+      :label="$t('character_sheet.delete.buttons.delete')"
+      @click="toggleDeleteModal"
+    >
+      <GeneralDeleteCharacterIcon id="delete-character-icon" />
+    </my-button-icon-with-label>
   </my-card>
 
   <my-modal
@@ -153,20 +140,22 @@ const toggleDeleteModal = (): void => {
       {{ characterStore.currentCharacter.name || $t('character_sheet.delete.placeholder_title') }}
     </h1>
 
-    <p class="delete-modal-message mt-12 mb-0">{{ $t('character_sheet.delete.message.start') }}</p>
-    <p class="delete-modal-message mt-0 mb-16">{{ $t('character_sheet.delete.message.end') }}</p>
+    <p class="delete-modal-message mt-12 mb-8">{{ $t('character_sheet.delete.message') }}</p>
   </my-modal>
 </template>
 
 <style lang="scss" scoped>
 #delete-character-button {
   &:hover {
-    background: lighten($error, 3%);
+    background: $error;
   }
 
-  background: $error;
-  border-color: transparent;
+  border-color: $error;
   margin: 0 auto 8px auto;
+
+  #delete-character-icon {
+    height: 65px;
+  }
 }
 
 #delete-character-modal {

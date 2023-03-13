@@ -1,9 +1,11 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
+import { useCharacterStore } from '@/stores/character/character.store';
 import { useDescriptionStore } from '@/stores/character/description/description.store';
 
 import MyTextarea from '../my-components/MyTextarea.vue';
 
+const characterStore = useCharacterStore();
 const descriptionStore = useDescriptionStore();
 
 const backgroundComputed = computed({
@@ -31,6 +33,9 @@ const languagesComputed = computed({
   },
 });
 
+const saveCharacter = async (): Promise<void> => {
+  await characterStore.saveCharacter(characterStore.currentCharacter);
+};
 const setBackground = (value: string): void => {
   backgroundComputed.value = value;
 };
@@ -53,6 +58,7 @@ const setLanguages = (value: string): void => {
       :name="$t('character_sheet.description.languages')"
       :value="languagesComputed"
       @input="setLanguages"
+      @blur="saveCharacter"
     />
 
     <my-textarea
@@ -60,6 +66,7 @@ const setLanguages = (value: string): void => {
       :name="$t('character_sheet.description.description')"
       :value="descriptionComputed"
       @input="setDescription"
+      @blur="saveCharacter"
     />
 
     <my-textarea
@@ -67,6 +74,7 @@ const setLanguages = (value: string): void => {
       :name="$t('character_sheet.description.background')"
       :value="backgroundComputed"
       @input="setBackground"
+      @blur="saveCharacter"
     />
   </section>
 </template>

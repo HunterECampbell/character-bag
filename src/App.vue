@@ -14,7 +14,7 @@ const generalStore = useGeneralStore();
 const userStore = useUserStore();
 
 onBeforeMount(() => {
-  if (userStore.theme) userStore.setTheme(userStore.theme);
+  if (userStore.theme) userStore.setTheme({ theme: userStore.theme, useAPI: false });
 });
 </script>
 
@@ -40,7 +40,7 @@ $transition-duration: 0.2s;
     bottom $transition-duration linear;
 }
 .hide-alert {
-  display: hidden;
+  visibility: hidden;
   opacity: 0;
   bottom: 32px;
   z-index: -1 !important;

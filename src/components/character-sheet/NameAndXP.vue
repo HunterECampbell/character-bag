@@ -70,6 +70,7 @@ const addXP = (): void => {
   nameAndXPStore.addXP();
   calculateLevel();
   toggleAddXPModal();
+  saveCharacter();
 };
 const calculateLevel = (): void => {
   nameAndXPStore.calculateLevel();
@@ -77,6 +78,9 @@ const calculateLevel = (): void => {
 const cancelGainedXP = (): void => {
   gainedXPComputed.value = '0';
   toggleAddXPModal();
+};
+const saveCharacter = async (): Promise<void> => {
+  await characterStore.saveCharacter(characterStore.currentCharacter);
 };
 const toggleAddXPModal = (): void => {
   showXPModal.value = !showXPModal.value;
@@ -98,6 +102,7 @@ const toggleAddXPModal = (): void => {
       type="text"
       :name="$t('character_sheet.name_and_xp.name')"
       large
+      @blur="saveCharacter"
     />
 
     <div id="race-and-class-area" class="mt-4 flex">
@@ -107,6 +112,7 @@ const toggleAddXPModal = (): void => {
         class="pr-2"
         type="text"
         :name="$t('character_sheet.name_and_xp.race')"
+        @blur="saveCharacter"
       />
       <my-input
         id="character-class-input"
@@ -114,6 +120,7 @@ const toggleAddXPModal = (): void => {
         class="pl-2"
         type="text"
         :name="$t('character_sheet.name_and_xp.class')"
+        @blur="saveCharacter"
       />
     </div>
 
@@ -142,7 +149,10 @@ const toggleAddXPModal = (): void => {
           type="number"
           min="0"
           :name="$t('character_sheet.name_and_xp.current_xp')"
-          @blur="XPUpdated++"
+          @blur="
+            XPUpdated++;
+            saveCharacter();
+          "
         />
         <my-input
           v-if="characterLevel < 20"
@@ -152,6 +162,7 @@ const toggleAddXPModal = (): void => {
           type="number"
           :name="$t('character_sheet.name_and_xp.xp_to_level')"
           disabled
+          @blur="saveCharacter"
         />
       </div>
     </div>

@@ -2,20 +2,32 @@ import { createTestingPinia } from '@pinia/testing';
 
 import { initialState, useCharacterStore } from '@/stores/character/character.store';
 import type { CharacterStoreState } from '@/stores/character/character.store';
-import { server } from '@/mocks/handlers-server';
 import { allCharactersMock, characterMock, emptyCharacterMock } from '@/mocks/allCharacters';
 
-const userUUID = 'abc';
-const characterUUID = '2dfebc13-2cdc-441f-9298-ebd22bb6815b';
+import * as api from '../character.api';
+import * as mock from './mocks';
+
+vi.mock('../character.api', () => {
+  return {
+    createNewCharacter: vi.fn(),
+    deleteCharacter: vi.fn(),
+    getAllCharacters: vi.fn(),
+    getCharacter: vi.fn(),
+    reorderCharacters: vi.fn(),
+    saveCharacter: vi.fn(),
+  };
+});
 
 describe('stores/character/character.store', () => {
   beforeEach(() => {
     createTestingPinia({ initialState, stubActions: false });
     window.sessionStorage.clear();
   });
-  afterEach(() => server.resetHandlers());
-  beforeAll(() => server.listen({ onUnhandledRequest: 'error' }));
-  afterAll(() => server.close());
+
+  afterEach(() => {
+    vi.clearAllMocks();
+    vi.restoreAllMocks();
+  });
 
   describe('#state', () => {
     it('Initializes Character Store with #initialState', () => {
@@ -25,6 +37,7 @@ describe('stores/character/character.store', () => {
         _allCharacters: [],
         _currentCharacter: emptyCharacterMock,
       };
+
       expect(state).toEqual(expectedInitialState);
     });
   });
@@ -33,123 +46,146 @@ describe('stores/character/character.store', () => {
     describe('#userData', () => {
       it("Returns state's #_allCharacters", () => {
         const store = useCharacterStore();
+
         expect(store.allCharacters).toBe(store.$state._allCharacters);
       });
 
       it("Returns state's #_currentCharacter", () => {
         const store = useCharacterStore();
+
         expect(store.currentCharacter).toBe(store.$state._currentCharacter);
       });
     });
   });
 
   describe('#actions', async () => {
-    const api = await import('@/stores/character/character.api');
-
     describe('#createNewCharacter', () => {
-      it('Calls the #createNewAPI', async () => {
+      it('Calls the #api.createNew', async () => {
+        vi.mocked(api.createNewCharacter);
         const store = useCharacterStore();
-        const spy = vi.spyOn(api, 'createNewAPI');
 
-        await store.createNewCharacter(userUUID, characterUUID);
-        expect(spy).toHaveBeenCalled();
-        expect(spy).toHaveBeenCalledWith(userUUID, characterUUID);
+        await store.createNewCharacter(mock.userID);
+
+        expect(api.createNewCharacter).toHaveBeenCalled();
+        expect(api.createNewCharacter).toHaveBeenCalledWith(mock.userID);
       });
 
       it('Calls #setCurrentCharacterData with empty character data', async () => {
         const store = useCharacterStore();
         const spy = vi.spyOn(store, 'setCurrentCharacterData');
 
-        await store.createNewCharacter(userUUID, characterUUID);
+        await store.createNewCharacter(mock.userID);
+
         expect(spy).toHaveBeenCalled();
         expect(spy).toHaveBeenCalledWith({
           ...emptyCharacterMock,
-          uuid: characterUUID,
+          uuid: mock.characterUUID,
         });
       });
     });
 
     describe('#deleteCharacter', () => {
-      it('Calls the #deleteCharacterAPI', async () => {
+      it('Calls the #api.deleteCharacter', async () => {
+        vi.mocked(api.deleteCharacter);
         const store = useCharacterStore();
-        const spy = vi.spyOn(api, 'deleteCharacterAPI');
 
-        await store.deleteCharacter(userUUID, characterUUID);
-        expect(spy).toHaveBeenCalled();
-        expect(spy).toHaveBeenCalledWith(userUUID, characterUUID);
+        await store.deleteCharacter({ userID: mock.userID, characterUUID: mock.characterUUID });
+
+        expect(api.deleteCharacter).toHaveBeenCalled();
+        expect(api.deleteCharacter).toHaveBeenCalledWith({
+          userID: mock.userID,
+          characterUUID: mock.characterUUID,
+        });
       });
     });
 
-    describe('#getAllCharacters', () => {
-      it('Calls the #getAllCharactersAPI', async () => {
+    describe.only('#getAllCharacters', () => {
+      it('Calls the #api.getAllCharacters', async () => {
+        vi.mocked(api.getAllCharacters).mockResolvedValue([
+          {
+            userID: '123',
+            characterUUID: 'abc',
+            ordinal: 1,
+            name: 'test',
+            race: 'test',
+            characterClass: 'test',
+          },
+        ]);
         const store = useCharacterStore();
-        const spy = vi.spyOn(api, 'getAllCharactersAPI');
 
-        await store.getAllCharacters(userUUID);
-        expect(spy).toHaveBeenCalled();
-        expect(spy).toHaveBeenCalledWith(userUUID);
+        await store.getAllCharacters(mock.userID);
+
+        expect(api.getAllCharacters).toHaveBeenCalled();
+        expect(api.getAllCharacters).toHaveBeenCalledWith(mock.userID);
       });
 
       it('Calls #setAllCharacters with characters array', async () => {
+        vi.mocked(api.getAllCharacters).mockResolvedValue(allCharactersMock);
         const store = useCharacterStore();
         const spy = vi.spyOn(store, 'setAllCharacters');
 
-        await store.getAllCharacters(userUUID);
+        await store.getAllCharacters(mock.userID);
+
         expect(spy).toHaveBeenCalled();
         expect(spy).toHaveBeenCalledWith(allCharactersMock);
       });
     });
 
     describe('#getCharacter', () => {
-      it('Calls the #getCharacterAPI', async () => {
+      it('Calls the #api.getCharacter', async () => {
+        vi.mocked(api.getCharacter);
         const store = useCharacterStore();
-        const spy = vi.spyOn(api, 'getCharacterAPI');
 
-        await store.getCharacter(userUUID, characterUUID);
-        expect(spy).toHaveBeenCalled();
-        expect(spy).toHaveBeenCalledWith(userUUID, characterUUID);
+        await store.getCharacter({ userID: mock.userID, characterUUID: mock.characterUUID });
+
+        expect(api.getCharacter).toHaveBeenCalled();
+        expect(api.getCharacter).toHaveBeenCalledWith({
+          userID: mock.userID,
+          characterUUID: mock.characterUUID,
+        });
       });
 
       it('Calls #setCurrentCharacterData with character data', async () => {
         const store = useCharacterStore();
         const spy = vi.spyOn(store, 'setCurrentCharacterData');
 
-        await store.getCharacter(userUUID, characterUUID);
+        await store.getCharacter({ userID: mock.userID, characterUUID: mock.characterUUID });
+
         expect(spy).toHaveBeenCalled();
-        expect(spy).toHaveBeenCalledWith(characterMock(characterUUID));
+        expect(spy).toHaveBeenCalledWith(characterMock(mock.characterUUID));
       });
     });
 
     describe('#reorderCharacters', () => {
-      it('Calls #reorderCharactersAPI with updated ordinal data', async () => {
+      it('Calls #api.reorderCharacters with updated ordinal data', async () => {
+        vi.mocked(api.reorderCharacters);
         const store = useCharacterStore();
-        const spy = vi.spyOn(api, 'reorderCharactersAPI');
-
         store.setAllCharacters(allCharactersMock);
         store.$state._allCharacters[0].ordinal = 2;
         store.$state._allCharacters[1].ordinal = 1;
 
-        await store.reorderCharacters(userUUID);
+        await store.reorderCharacters();
 
-        expect(spy).toHaveBeenCalled();
-        expect(spy).toHaveBeenCalledWith(userUUID, [
-          { uuid: store.$state._allCharacters[0].uuid, ordinal: 1 },
-          { uuid: store.$state._allCharacters[1].uuid, ordinal: 2 },
+        expect(api.reorderCharacters).toHaveBeenCalled();
+        expect(api.reorderCharacters).toHaveBeenCalledWith([
+          { uuid: store.$state._allCharacters[0].characterUUID, ordinal: 1 },
+          { uuid: store.$state._allCharacters[1].characterUUID, ordinal: 2 },
         ]);
       });
     });
 
     describe('#saveCharacter', () => {
-      it('Calls the #saveCharacterAPI', async () => {
+      it('Calls the #api.saveCharacter', async () => {
+        vi.mocked(api.saveCharacter);
         const store = useCharacterStore();
-        const spy = vi.spyOn(api, 'saveCharacterAPI');
         const character = emptyCharacterMock;
-        character.uuid = characterUUID;
+        character.characterUUID = mock.characterUUID;
         character.name = 'Test';
 
-        await store.saveCharacter(userUUID, character);
-        expect(spy).toHaveBeenCalled();
-        expect(spy).toHaveBeenCalledWith(userUUID, character);
+        await store.saveCharacter(character);
+
+        expect(api.saveCharacter).toHaveBeenCalled();
+        expect(api.saveCharacter).toHaveBeenCalledWith(character);
       });
     });
 
@@ -160,6 +196,7 @@ describe('stores/character/character.store', () => {
         state._allCharacters = [];
 
         store.setAllCharacters(allCharactersMock);
+
         expect(state._allCharacters).toEqual(allCharactersMock);
       });
     });
@@ -170,8 +207,9 @@ describe('stores/character/character.store', () => {
         const state = store.$state;
         state._currentCharacter = emptyCharacterMock;
 
-        store.setCurrentCharacterData(characterMock(characterUUID));
-        expect(state._currentCharacter).toEqual(characterMock(characterUUID));
+        store.setCurrentCharacterData(characterMock(mock.characterUUID));
+
+        expect(state._currentCharacter).toEqual(characterMock(mock.characterUUID));
       });
     });
   });

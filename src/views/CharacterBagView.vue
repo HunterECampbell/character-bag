@@ -1,13 +1,11 @@
 <script lang="ts" setup>
-import { computed, onBeforeMount, onUnmounted, ref } from 'vue';
+import { computed, onBeforeMount, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
-import { isEqual } from 'lodash';
 import { useCharacterStore } from '@/stores/character/character.store';
 import { useGeneralStore } from '@/stores/general/general.store';
 import { useUserStore } from '@/stores/user/user.store';
 import { AlertTypeOptions, RouteNameOptions, type BasicCharacter } from '@/types';
-import { v4 as uuidv4 } from 'uuid';
 
 import BagAddCharacterIcon from '@/assets/svg-components/bag-add-character-icon.vue';
 import ButtonBasicCharacter from '@/components/general/ButtonBasicCharacter.vue';
@@ -30,7 +28,17 @@ onBeforeMount(async () => {
   });
 
   try {
-    await characterStore.getAllCharacters(userStore.userData.uuid);
+    await characterStore.getAllCharacters(userStore.userData.id);
+
+    let hasOrdinalsOfZero = false;
+    for (let i = 0; i < characterStore.allCharacters.length; i++) {
+      if (parseInt(characterStore.allCharacters[i].ordinal as unknown as string) === 0) {
+        hasOrdinalsOfZero = true;
+        break;
+      }
+    }
+    if (hasOrdinalsOfZero) characterStore.reorderCharacters();
+
     generalStore.setLoading({ value: false });
   } catch (err) {
     generalStore.setLoading({ value: false });
@@ -40,9 +48,6 @@ onBeforeMount(async () => {
     });
     console.error('Could not retrieve characters.', err);
   }
-});
-onUnmounted(async () => {
-  if (isDirty()) characterStore.reorderCharacters(userStore.userData.uuid);
 });
 
 const dragging = ref(false);
@@ -54,7 +59,6 @@ const dragOptions = {
   scrollSpeed: 25,
   touchStartThreshold: 5,
 };
-let originalCharacters = characterStore.allCharacters;
 
 const allCharacters = computed({
   get(): BasicCharacter[] {
@@ -66,16 +70,18 @@ const allCharacters = computed({
 });
 
 const createNewCharacter = async (): Promise<void> => {
-  const characterUUID = uuidv4();
   generalStore.setLoading({
     value: true,
     message: t('character_bag.loading_messages.new_character'),
   });
 
   try {
-    await characterStore.createNewCharacter(userStore.userData.uuid, characterUUID);
+    await characterStore.createNewCharacter(userStore.userData.id);
     generalStore.setLoading({ value: false });
-    router.push({ name: RouteNameOptions.CharacterSheet, params: { characterUUID } });
+    router.push({
+      name: RouteNameOptions.CharacterSheet,
+      params: { characterUUID: characterStore.currentCharacter.characterUUID },
+    });
   } catch (err) {
     generalStore.setLoading({ value: false });
     generalStore.showAlertModal({
@@ -85,7 +91,7 @@ const createNewCharacter = async (): Promise<void> => {
     console.error('Could not create new character.', err);
   }
 };
-const getCharacter = async (userUUID: string, character: BasicCharacter): Promise<void> => {
+const getCharacter = async (userID: string, character: BasicCharacter): Promise<void> => {
   if (!dragging.value) {
     generalStore.setLoading({
       value: true,
@@ -95,10 +101,10 @@ const getCharacter = async (userUUID: string, character: BasicCharacter): Promis
     });
 
     try {
-      await characterStore.getCharacter(userUUID, character.uuid);
+      await characterStore.getCharacter({ userID, characterUUID: character.characterUUID });
       router.push({
         name: RouteNameOptions.CharacterSheet,
-        params: { characterUUID: character.uuid },
+        params: { characterUUID: character.characterUUID },
       });
       generalStore.setLoading({ value: false });
     } catch (err) {
@@ -111,15 +117,9 @@ const getCharacter = async (userUUID: string, character: BasicCharacter): Promis
     }
   }
 };
-const isDirty = (): boolean => {
-  return !isEqual(originalCharacters, characterStore.allCharacters);
-};
 const toggleDragging = (): void => {
   dragging.value = !dragging.value;
-  if (isDirty()) {
-    characterStore.reorderCharacters(userStore.userData.uuid);
-    originalCharacters = characterStore.allCharacters;
-  }
+  characterStore.reorderCharacters();
 };
 </script>
 
@@ -139,15 +139,23 @@ const toggleDragging = (): void => {
     </div>
 
     <my-button-icon
+      v-if="allCharacters.length"
       id="reorder-characters-button"
       class="raised mt-n16 mb-4"
       :title="$t('character_bag.buttons.titles.reorder')"
+      :disabled="allCharacters.length === 1"
       @click="toggleDragging"
     >
       <GeneralDragAndDropIcon id="drag-and-drop-icon" />
     </my-button-icon>
 
-    <my-card id="characters-area" class="mb-4 flex-center-column" width="80%" height="70%">
+    <my-card
+      v-if="allCharacters.length"
+      id="characters-area"
+      class="mb-4 flex-center-column"
+      width="80%"
+      height="70%"
+    >
       <draggable
         v-model="allCharacters"
         v-bind="dragOptions"
@@ -161,11 +169,17 @@ const toggleDragging = (): void => {
             class="ma-3"
             :class="{ dragging }"
             :basic-character="element"
-            @click="getCharacter(userStore.userData.uuid, element)"
+            @click="getCharacter(userStore.userData.id, element)"
           />
         </template>
       </draggable>
     </my-card>
+    <div v-else id="empty-characters-area" class="flex-center-column">
+      <h1 class="empty-message mb-0">
+        {{ $t('character_bag.empty_message_1') }} {{ userStore.userData.given_name }}!
+      </h1>
+      <h1 class="empty-message mt-0">{{ $t('character_bag.empty_message_2') }}</h1>
+    </div>
   </div>
 </template>
 
@@ -198,6 +212,17 @@ const toggleDragging = (): void => {
 
   .dragging:hover {
     cursor: move;
+  }
+
+  .empty-message {
+    font-size: 48px;
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: $phone) {
+  .empty-message {
+    font-size: 32px !important;
   }
 }
 

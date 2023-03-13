@@ -48,7 +48,7 @@
 
   "terms_and_conditions": {
     "title": "Terms and Conditions  ",
-    "checkbox": "I have read and agree to these Terms and Condition.",
+    "checkbox": "I have read and agree to these Terms and Conditions.",
     "error": "You shouldn't be able to click this button without accepting the Terms and Conditions. How did you get here?",
     "introduction": {
       "title": "1. Introduction",
@@ -84,8 +84,8 @@
     },
     "agreement": {
       "title": "9. Entire Agreement",
-      "paragraph_1": "We reserve the right to modify these Terms at any time. By using the Service, you agree to be bound by the current version of these Terms. Your use of the Service is contingent upon your agreement to these Terms, which can be confirmed by checking the box indicating that you have read and accepted these terms of use.",
-      "paragraph_2": "We reserve the right to modify these Terms at any time. By using the Service, you agree to be bound by the current version of these Terms."
+      "paragraph_1": "These Terms were last updated on March 11, 2023. We reserve the right to modify these Terms at any time. By using the Service, you agree to be bound by the current version of these Terms. Your use of the Service is contingent upon your agreement to these Terms, which can be confirmed by checking the box indicating that you have read and accepted these terms of use.",
+      "paragraph_2": "These Terms were last updated on March 11, 2023. We reserve the right to modify these Terms at any time. By using the Service, you agree to be bound by the current version of these Terms."
     }
   },
 
@@ -98,7 +98,7 @@
       "title": "1. Purpose of Data Collection",
       "paragraph": "The Company will be collecting personal data from your Google account, including your Google account ID, first/given name, email, and profile picture, for the following legitimate purposes:",
       "list": {
-        "value_1": "To verify your identity as a real user and to create a unique identifier (UUID) to securely identify you within our system.",
+        "value_1": "To verify your identity as a real user and to securely identify you within our system.",
         "value_2": "To improve your experience on our website and provide you with customer service, including responding to your questions and concerns.",
         "value_3": "To communicate information about our products or services that may be relevant to you.",
         "value_4": "To gather feedback on our products and services to help us improve and better meet your needs."
@@ -106,7 +106,7 @@
     },
     "data_collected": {
       "title": "2. Types of Personal Data Collected",
-      "paragraph": "We have integrated with Google's API to access certain data from your Google account, including your Google account ID (which will be used solely for verification purposes), first/given name, email, and profile picture. However, we do not store or retain this data beyond what is necessary to fulfill our legitimate purposes for accessing it, which are to provide you with an improved user experience on our website. We ensure that any access and use of this data is in compliance with applicable data protection and privacy laws, including obtaining your prior informed consent where required."
+      "paragraph": "We have integrated with Google's API to access certain data from your Google account, including your Google account ID, first/given name, email, and profile picture. However, we do not store or retain this data beyond what is necessary to fulfill our legitimate purposes for accessing it."
     },
     "data_retention_and_security": {
       "title": "3. Data Retention and Security",
@@ -118,8 +118,8 @@
     },
     "contact": {
       "title": "5. Contact Information",
-      "paragraph_1": "If you have any questions or concerns about this Policy or the Company's handling of your personal data, please contact the Company at",
-      "paragraph_2": "This Policy was last updated on February 11, 2023. The Company reserves the right to modify this Policy at any time, and will notify you of any changes by posting the updated Policy on the Company's website. Your continued use of the Company's services following the posting of any changes to this Policy will constitute your acceptance of those changes."
+      "paragraph_1": "If you have any questions or concerns about this Policy or the Company's handling of your personal data, please contact the Company using the \"Contact Us\" link located in the footer of this website.",
+      "paragraph_2": "This Policy was last updated on March 11, 2023. The Company reserves the right to modify this Policy at any time, and will notify you of any changes by posting the updated Policy on the Company's website. Your continued use of the Company's services following the posting of any changes to this Policy will constitute your acceptance of those changes."
     }
   },
 
@@ -142,6 +142,11 @@
 
   "character_bag": {
     "reordering": "Reordering Characters",
+    "no_name": "Unnamed Character",
+    "no_race": "No Race",
+    "no_class": "No Class",
+    "empty_message_1": "Welcome,",
+    "empty_message_2": "Press the button above to add a character.",
     "loading_messages": {
       "all_characters": "Retrieving your Characters...",
       "new_character": "Creating Character...",
@@ -333,10 +338,7 @@
     "delete": {
       "title": "Delete",
       "placeholder_title": "Character",
-      "message": {
-        "start": "Are you sure you want to delete this character?",
-        "end": "This action cannot be undone."
-      },
+      "message": "Are you sure you want to delete this character?",
       "loading_message": "Deleting Character...",
       "alert_message": "There was a problem deleting this character.",
       "buttons": {
@@ -367,6 +369,22 @@
         "azeztulite": "Azeztulite",
         "bronzite": "Bronzite",
         "simbirsite": "Simbirsite"
+      }
+    },
+    "delete_account": {
+      "title": "Delete Account",
+      "message_start_1": "Once deleted, your account and all pertaining data",
+      "message_start_2": "CANNOT",
+      "message_start_3": "be recovered.",
+      "message_middle": "This data will be deleted with your account:",
+      "message_list": {
+        "value_1": "All User Data",
+        "value_2": "All Characters and their Data"
+      },
+      "loading_message": "Deleting Account Data",
+      "alert_message": "There was a problem deleting your account.",
+      "buttons": {
+        "delete": "Delete Account"
       }
     }
   }

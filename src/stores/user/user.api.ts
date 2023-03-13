@@ -1,17 +1,25 @@
-import setupAxios from '@/utils/axios';
-import type { LoginData } from '@/types';
+import { setupAxios } from '@/utils';
+import type { GoogleUserData, LoginData } from '@/types';
 
-const axiosInstance = setupAxios();
+export const axiosInstance = setupAxios();
 
-export async function acceptPrivacyPolicyAPI(uuid: string): Promise<void> {
-  await axiosInstance.put<void>(`/v1/user/${uuid}/acceptPrivacyPolicy`);
+export async function acceptPrivacyPolicy(id: string): Promise<void> {
+  await axiosInstance.patch<void>(`/v1/user/${id}/acceptPrivacyPolicy`);
 }
-export async function acceptTermsAndConditionsAPI(uuid: string): Promise<void> {
-  await axiosInstance.put<void>(`/v1/user/${uuid}/acceptTermsAndConditions`);
+
+export async function acceptTermsAndConditions(id: string): Promise<void> {
+  await axiosInstance.patch<void>(`/v1/user/${id}/acceptTermsAndConditions`);
 }
-export async function loginAPI(id: string): Promise<LoginData> {
-  const res = await axiosInstance.get<LoginData>('/v1/user/login', {
-    data: { id },
-  });
+
+export async function deleteAccount(id: string): Promise<void> {
+  await axiosInstance.delete<void>(`/v1/user/${id}`);
+}
+
+export async function login(userData: GoogleUserData): Promise<LoginData> {
+  const res = await axiosInstance.post<LoginData>('/v1/user/login', userData);
   return res.data;
+}
+
+export async function setTheme({ id, theme }: { id: string; theme: string }): Promise<void> {
+  await axiosInstance.patch<void>(`v1/user/${id}/theme`, { theme });
 }

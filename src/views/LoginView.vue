@@ -55,7 +55,7 @@ const finishPrivacyPolicy = async (): Promise<void> => {
     return;
   }
 
-  await userStore.acceptPrivacyPolicy(userStore.userData.uuid);
+  await userStore.acceptPrivacyPolicy();
   showPrivacyPolicy.value = false;
   tryToFinishLogin();
 };
@@ -66,7 +66,7 @@ const finishTermsAndConditions = async (): Promise<void> => {
     return;
   }
 
-  await userStore.acceptTermsAndConditions(userStore.userData.uuid);
+  await userStore.acceptTermsAndConditions();
   showTermsAndConditions.value = false;
   tryToFinishLogin();
 };
@@ -91,14 +91,20 @@ const loginSucceeded = async (response: CredentialResponse): Promise<void> => {
       const userData = decodeCredential(
         sessionStorage.getItem(SessionStorageOptions.JWT) as string,
       );
-      const { hasAcceptedPrivacyPolicy, hasAcceptedTermsAndConditions, uuid, theme } =
-        await userStore.startLogin(userData.id);
-
-      userStore.setUserData({
+      const userDataToSend = {
+        id: userData.id,
         email: userData.email,
         given_name: userData.given_name,
         picture: userData.picture,
-        uuid,
+      };
+      const { hasAcceptedPrivacyPolicy, hasAcceptedTermsAndConditions, id, theme } =
+        await userStore.startLogin(userDataToSend);
+
+      userStore.setUserData({
+        id,
+        email: userData.email,
+        given_name: userData.given_name,
+        picture: userData.picture,
         theme,
       });
       acceptedPrivacyPolicy.value = hasAcceptedPrivacyPolicy;
@@ -135,7 +141,7 @@ const tryToFinishLogin = async (): Promise<void> => {
   }
 
   await userStore.finishLogin({
-    uuid: userStore.userData.uuid,
+    id: userStore.userData.id,
     theme: userStore.theme,
     hasAcceptedPrivacyPolicy: acceptedPrivacyPolicy.value,
     hasAcceptedTermsAndConditions: acceptedTermsAndConditions.value,

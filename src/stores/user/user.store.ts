@@ -2,22 +2,23 @@ import { defineStore } from 'pinia';
 import {
   SessionStorageOptions,
   ThemeOptions,
+  type GoogleUserData,
   type LoginData,
   type Theme,
   type UserData,
 } from '@/types';
 
-import { acceptPrivacyPolicyAPI, acceptTermsAndConditionsAPI, loginAPI } from './user.api';
+import * as api from './user.api';
 
 export interface UserStoreState {
   _userData: UserData;
 }
 export const initialState: UserStoreState = {
   _userData: {
+    id: '',
     email: '',
     given_name: '',
     picture: '',
-    uuid: '',
     theme: ThemeOptions.Emerald,
   },
 };
@@ -33,45 +34,55 @@ export const useUserStore = defineStore('user', {
     theme: (state: UserStoreState): Theme => {
       return state._userData.theme;
     },
+
     userData: (state: UserStoreState): UserData => {
       return state._userData;
     },
   },
 
   actions: {
-    async acceptPrivacyPolicy(uuid: string): Promise<void> {
-      await acceptPrivacyPolicyAPI(uuid);
+    async acceptPrivacyPolicy(): Promise<void> {
+      await api.acceptPrivacyPolicy(this.userData.id);
     },
-    async acceptTermsAndConditions(uuid: string): Promise<void> {
-      await acceptTermsAndConditionsAPI(uuid);
+
+    async acceptTermsAndConditions(): Promise<void> {
+      await api.acceptTermsAndConditions(this.userData.id);
     },
-    async finishLogin(payload: LoginData): Promise<{ uuid: string; theme: Theme }> {
-      let retVal: { uuid: string; theme: Theme } = { uuid: '', theme: ThemeOptions.Emerald };
+
+    async deleteAccount(): Promise<void> {
+      await api.deleteAccount(this.userData.id);
+    },
+
+    async finishLogin(payload: LoginData): Promise<{ id: string; theme: Theme }> {
+      let retVal: { id: string; theme: Theme } = { id: '', theme: ThemeOptions.Emerald };
       function clearJWTAndLoggedIn(): void {
         sessionStorage.removeItem(SessionStorageOptions.JWT);
         sessionStorage.removeItem(SessionStorageOptions.LoggedIn);
       }
 
       if (payload.hasAcceptedTermsAndConditions && payload.hasAcceptedPrivacyPolicy) {
-        if (payload.uuid && sessionStorage.getItem(SessionStorageOptions.JWT)) {
-          retVal = { uuid: payload.uuid, theme: payload.theme };
+        if (payload.id && sessionStorage.getItem(SessionStorageOptions.JWT)) {
+          retVal = { id: payload.id, theme: payload.theme };
           sessionStorage.setItem(SessionStorageOptions.LoggedIn, 'true');
         } else clearJWTAndLoggedIn();
       } else clearJWTAndLoggedIn();
 
       return retVal;
     },
+
     resetUserData(): void {
       this._userData = {
+        id: '',
         email: '',
         given_name: '',
         picture: '',
-        uuid: '',
         theme: ThemeOptions.Emerald,
       };
     },
-    setTheme(value: Theme): void {
-      this._userData.theme = value;
+
+    async setTheme({ theme, useAPI }: { theme: Theme; useAPI: boolean }): Promise<void> {
+      this._userData.theme = theme;
+      if (useAPI) await api.setTheme({ id: this.userData.id, theme });
 
       const themes = {
         ruby: '#db0237',
@@ -101,14 +112,16 @@ export const useUserStore = defineStore('user', {
         bronzite: '#a97c5c',
         simbirsite: '#bf5b04',
       };
-      document.documentElement.style.setProperty('--primary', themes[value as keyof typeof themes]);
+      document.documentElement.style.setProperty('--primary', themes[theme as keyof typeof themes]);
     },
-    setUserData(payload: UserData): void {
+
+    async setUserData(payload: UserData): Promise<void> {
       this._userData = payload;
-      this.setTheme(this.userData.theme);
+      await this.setTheme({ theme: this.userData.theme, useAPI: false });
     },
-    async startLogin(id: string): Promise<LoginData> {
-      const res = await loginAPI(id);
+
+    async startLogin(userData: GoogleUserData): Promise<LoginData> {
+      const res = await api.login(userData);
       return res;
     },
   },

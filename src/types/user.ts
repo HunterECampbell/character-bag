@@ -1,5 +1,7 @@
+export type GoogleUserData = Pick<UserData, 'id' | 'email' | 'given_name' | 'picture'>;
+
 export interface LoginData {
-  uuid: string;
+  id: string;
   theme: Theme;
   hasAcceptedPrivacyPolicy: boolean;
   hasAcceptedTermsAndConditions: boolean;
@@ -46,9 +48,9 @@ export enum ThemeOptions {
 }
 
 export interface UserData {
+  id: string;
   email: string;
   given_name: string;
   picture: string;
-  uuid: string;
   theme: Theme;
 }

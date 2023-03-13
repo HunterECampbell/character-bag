@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia';
 
-import { contactUsAPI } from './email.api';
+import * as api from './email.api';
 
 export const useEmailStore = defineStore('email', {
   persist: {
@@ -9,8 +9,12 @@ export const useEmailStore = defineStore('email', {
 
   actions: {
     async contactUs({ email, message }: { email: string; message: string }): Promise<boolean> {
-      const res = await contactUsAPI({ email, message });
-      return res.emailSucceeded;
+      try {
+        await api.contactUs({ email, message });
+        return true;
+      } catch (err) {
+        return false;
+      }
     },
   },
 });

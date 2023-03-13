@@ -1,9 +1,11 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
+import { useCharacterStore } from '@/stores/character/character.store';
 import { useProficienciesStore } from '@/stores/character/proficiencies/proficiencies.store';
 
 import MyTextarea from '../my-components/MyTextarea.vue';
 
+const characterStore = useCharacterStore();
 const proficienciesStore = useProficienciesStore();
 
 const proficienciesComputed = computed({
@@ -15,6 +17,9 @@ const proficienciesComputed = computed({
   },
 });
 
+const saveCharacter = async (): Promise<void> => {
+  await characterStore.saveCharacter(characterStore.currentCharacter);
+};
 const setProficiencies = (value: string): void => {
   proficienciesComputed.value = value;
 };
@@ -31,6 +36,7 @@ const setProficiencies = (value: string): void => {
       :name="$t('character_sheet.proficiencies.title')"
       :value="proficienciesComputed"
       @input="setProficiencies"
+      @blur="saveCharacter"
     />
   </section>
 </template>

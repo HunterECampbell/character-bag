@@ -1,120 +1,51 @@
 <script lang="ts" setup>
+import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { useGeneralStore } from '@/stores/general/general.store';
 import { useUserStore } from '@/stores/user/user.store';
-import { ThemeOptions } from '@/types';
+import { logout } from '@/utils';
+import { AlertTypeOptions } from '@/types';
 
+import GeneralDeleteBagIcon from '@/assets/svg-components/general-delete-bag-icon.vue';
+import MyButtonIconWithLabel from '@/components/my-components/MyButtonIconWithLabel.vue';
 import MyCard from '@/components/my-components/MyCard.vue';
+import MyDivider from '@/components/my-components/MyDivider.vue';
+import MyModal from '@/components/my-components/MyModal.vue';
+
 import ThemePicker from '@/components/general/ThemePicker.vue';
 
+const generalStore = useGeneralStore();
 const { t } = useI18n();
 const userStore = useUserStore();
 
-const themes = [
-  {
-    id: 'ruby',
-    name: t('settings.theme.themes.ruby'),
-    color: ThemeOptions.Ruby,
-  },
-  {
-    id: 'garnet',
-    name: t('settings.theme.themes.garnet'),
-    color: ThemeOptions.Garnet,
-  },
+const showDeleteModal = ref(false);
 
-  {
-    id: 'carnelian',
-    name: t('settings.theme.themes.carnelian'),
-    color: ThemeOptions.Carnelian,
-  },
-  {
-    id: 'sunstone',
-    name: t('settings.theme.themes.sunstone'),
-    color: ThemeOptions.Sunstone,
-  },
+const deleteAccount = async (): Promise<void> => {
+  generalStore.setLoading({ value: true, message: t('character_sheet.delete.loading_message') });
 
-  {
-    id: 'amber',
-    name: t('settings.theme.themes.amber'),
-    color: ThemeOptions.Amber,
-  },
-  {
-    id: 'pyrite',
-    name: t('settings.theme.themes.pyrite'),
-    color: ThemeOptions.Pyrite,
-  },
-
-  {
-    id: 'emerald',
-    name: t('settings.theme.themes.emerald'),
-    color: ThemeOptions.Emerald,
-  },
-  {
-    id: 'jade',
-    name: t('settings.theme.themes.jade'),
-    color: ThemeOptions.Jade,
-  },
-
-  {
-    id: 'celestite',
-    name: t('settings.theme.themes.celestite'),
-    color: ThemeOptions.Celestite,
-  },
-  {
-    id: 'sapphire',
-    name: t('settings.theme.themes.sapphire'),
-    color: ThemeOptions.Sapphire,
-  },
-
-  {
-    id: 'charoite',
-    name: t('settings.theme.themes.charoite'),
-    color: ThemeOptions.Charoite,
-  },
-  {
-    id: 'amethyst',
-    name: t('settings.theme.themes.amethyst'),
-    color: ThemeOptions.Amethyst,
-  },
-
-  {
-    id: 'kunzite',
-    name: t('settings.theme.themes.kunzite'),
-    color: ThemeOptions.Kunzite,
-  },
-  {
-    id: 'rhodochrosite',
-    name: t('settings.theme.themes.rhodochrosite'),
-    color: ThemeOptions.Rhodochrosite,
-  },
-
-  {
-    id: 'diamond',
-    name: t('settings.theme.themes.diamond'),
-    color: ThemeOptions.Diamond,
-  },
-  {
-    id: 'azeztulite',
-    name: t('settings.theme.themes.azeztulite'),
-    color: ThemeOptions.Azeztulite,
-  },
-
-  {
-    id: 'bronzite',
-    name: t('settings.theme.themes.bronzite'),
-    color: ThemeOptions.Bronzite,
-  },
-  {
-    id: 'simbirsite',
-    name: t('settings.theme.themes.simbirsite'),
-    color: ThemeOptions.Simbirsite,
-  },
-];
+  try {
+    toggleDeleteModal();
+    await userStore.deleteAccount();
+    logout();
+    generalStore.setLoading({ value: false });
+  } catch (err) {
+    toggleDeleteModal();
+    generalStore.setLoading({ value: false });
+    generalStore.showAlertModal({
+      type: AlertTypeOptions.Error,
+      message: t('character_sheet.delete.alert_message'),
+    });
+  }
+};
+const toggleDeleteModal = (): void => {
+  showDeleteModal.value = !showDeleteModal.value;
+};
 </script>
 
 <template>
   <my-card
     id="settings-view"
-    class="pb-6 overflow flex align-center flex-column"
+    class="pb-6 px-4 overflow flex align-center flex-column"
     width="80%"
     height="70%"
   >
@@ -123,17 +54,53 @@ const themes = [
     </h1>
 
     <div id="theme-picker-area" class="flex-center-row flex-wrap">
-      <ThemePicker
-        v-for="theme in themes"
-        :id="theme.id"
-        :key="theme.id"
-        class="ma-2"
-        :class="{ selected: userStore.theme === theme.color }"
-        :name="theme.name"
-        :color="theme.color"
-      />
+      <ThemePicker class="ma-2" />
+    </div>
+
+    <my-divider />
+
+    <div id="delete-account-area">
+      <my-button-icon-with-label
+        id="delete-account-button"
+        :label="$t('settings.delete_account.buttons.delete')"
+        @click="toggleDeleteModal"
+      >
+        <GeneralDeleteBagIcon id="delete-account-icon" />
+      </my-button-icon-with-label>
     </div>
   </my-card>
+
+  <my-modal
+    v-if="showDeleteModal"
+    id="delete-account-modal"
+    width="80%"
+    :finish-button-label="$t('settings.delete_account.buttons.delete')"
+    @click-outside="toggleDeleteModal"
+    @cancel-click="toggleDeleteModal"
+    @finish-click="deleteAccount"
+  >
+    <h1 id="delete-modal-header" class="modal-header ma-0">
+      {{ $t('settings.delete_account.title') }}
+    </h1>
+
+    <div id="delete-modal-message-area" class="mt-12 mb-8">
+      <p class="delete-modal-message">
+        {{ $t('settings.delete_account.message_start_1') }}
+        <b>{{ $t('settings.delete_account.message_start_2') }}</b>
+        {{ $t('settings.delete_account.message_start_3') }}
+      </p>
+
+      <p class="delete-modal-message mb-2">{{ $t('settings.delete_account.message_middle') }}</p>
+      <ul class="mt-0">
+        <li class="delete-modal-message">
+          {{ $t('settings.delete_account.message_list.value_1') }}
+        </li>
+        <li class="delete-modal-message">
+          {{ $t('settings.delete_account.message_list.value_2') }}
+        </li>
+      </ul>
+    </div>
+  </my-modal>
 </template>
 
 <style lang="scss" scoped>
@@ -143,202 +110,39 @@ const themes = [
     max-width: calc(135px * 6 + 8px * 12);
   }
 
-  #ruby {
-    ::v-deep(.theme-button) {
-      border-color: $ruby;
+  #delete-account-area {
+    #delete-account-button {
+      &:hover {
+        background: $error;
+      }
+
+      border-color: $error;
+      margin: 0 auto 8px auto;
+
+      #delete-account-icon {
+        height: 65px;
+      }
     }
   }
-  #ruby.selected {
-    ::v-deep(.theme-button) {
-      background: $ruby;
-    }
+}
+
+#delete-account-modal {
+  ::v-deep(.my-modal-card) {
+    border-color: $error;
   }
 
-  #garnet {
-    ::v-deep(.theme-button) {
-      border-color: $garnet;
+  ::v-deep(.my-modal-finish-button) {
+    &:hover {
+      background: lighten($error, 3%);
     }
-  }
-  #garnet.selected {
-    ::v-deep(.theme-button) {
-      background: $garnet;
-    }
+
+    border-color: transparent;
+    background: $error;
   }
 
-  #carnelian {
-    ::v-deep(.theme-button) {
-      border-color: $carnelian;
-    }
-  }
-  #carnelian.selected {
-    ::v-deep(.theme-button) {
-      background: $carnelian;
-    }
-  }
-
-  #sunstone {
-    ::v-deep(.theme-button) {
-      border-color: $sunstone;
-    }
-  }
-  #sunstone.selected {
-    ::v-deep(.theme-button) {
-      background: $sunstone;
-    }
-  }
-
-  #amber {
-    ::v-deep(.theme-button) {
-      border-color: $amber;
-    }
-  }
-  #amber.selected {
-    ::v-deep(.theme-button) {
-      background: $amber;
-    }
-  }
-
-  #pyrite {
-    ::v-deep(.theme-button) {
-      border-color: $pyrite;
-    }
-  }
-  #pyrite.selected {
-    ::v-deep(.theme-button) {
-      background: $pyrite;
-    }
-  }
-
-  #emerald {
-    ::v-deep(.theme-button) {
-      border-color: $emerald;
-    }
-  }
-  #emerald.selected {
-    ::v-deep(.theme-button) {
-      background: $emerald;
-    }
-  }
-
-  #jade {
-    ::v-deep(.theme-button) {
-      border-color: $jade;
-    }
-  }
-  #jade.selected {
-    ::v-deep(.theme-button) {
-      background: $jade;
-    }
-  }
-
-  #celestite {
-    ::v-deep(.theme-button) {
-      border-color: $celestite;
-    }
-  }
-  #celestite.selected {
-    ::v-deep(.theme-button) {
-      background: $celestite;
-    }
-  }
-
-  #sapphire {
-    ::v-deep(.theme-button) {
-      border-color: $sapphire;
-    }
-  }
-  #sapphire.selected {
-    ::v-deep(.theme-button) {
-      background: $sapphire;
-    }
-  }
-
-  #charoite {
-    ::v-deep(.theme-button) {
-      border-color: $charoite;
-    }
-  }
-  #charoite.selected {
-    ::v-deep(.theme-button) {
-      background: $charoite;
-    }
-  }
-
-  #amethyst {
-    ::v-deep(.theme-button) {
-      border-color: $amethyst;
-    }
-  }
-  #amethyst.selected {
-    ::v-deep(.theme-button) {
-      background: $amethyst;
-    }
-  }
-
-  #kunzite {
-    ::v-deep(.theme-button) {
-      border-color: $kunzite;
-    }
-  }
-  #kunzite.selected {
-    ::v-deep(.theme-button) {
-      background: $kunzite;
-    }
-  }
-
-  #rhodochrosite {
-    ::v-deep(.theme-button) {
-      border-color: $rhodochrosite;
-    }
-  }
-  #rhodochrosite.selected {
-    ::v-deep(.theme-button) {
-      background: $rhodochrosite;
-    }
-  }
-
-  #diamond {
-    ::v-deep(.theme-button) {
-      border-color: $diamond;
-    }
-  }
-  #diamond.selected {
-    ::v-deep(.theme-button) {
-      background: $diamond;
-    }
-  }
-
-  #azeztulite {
-    ::v-deep(.theme-button) {
-      border-color: $azeztulite;
-    }
-  }
-  #azeztulite.selected {
-    ::v-deep(.theme-button) {
-      background: $azeztulite;
-    }
-  }
-
-  #bronzite {
-    ::v-deep(.theme-button) {
-      border-color: $bronzite;
-    }
-  }
-  #bronzite.selected {
-    ::v-deep(.theme-button) {
-      background: $bronzite;
-    }
-  }
-
-  #simbirsite {
-    ::v-deep(.theme-button) {
-      border-color: $simbirsite;
-    }
-  }
-  #simbirsite.selected {
-    ::v-deep(.theme-button) {
-      background: $simbirsite;
-    }
+  .delete-modal-message {
+    font-size: 32px;
+    text-align: left;
   }
 }
 </style>

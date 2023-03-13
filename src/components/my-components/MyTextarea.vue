@@ -6,6 +6,9 @@ const props = defineProps<{
   value?: string;
 }>();
 
+const emitBlur = (): void => {
+  emit('blur');
+};
 const handleInput = (e: Event): void => {
   emit('input', (e.target as HTMLInputElement).value);
   emit('update:model-value', (e.target as HTMLInputElement).value);
@@ -21,6 +24,7 @@ const handleInput = (e: Event): void => {
       :value="modelValue ?? value"
       :title="props.name"
       @input="handleInput"
+      @blur="emitBlur"
     />
     <label :for="`my-textarea-${props.name}`" class="my-textarea-label">{{ props.name }}</label>
   </div>

@@ -1,10 +1,16 @@
 <script lang="ts" setup>
+import { useCharacterStore } from '@/stores/character/character.store';
 import { useDeathSavesStore } from '@/stores/character/deathSaves/deathSaves.store';
 import type { SaveIndex } from '@/types';
 
 import MyButtonIcon from '../my-components/MyButtonIcon.vue';
 
+const characterStore = useCharacterStore();
 const deathSavesStore = useDeathSavesStore();
+
+const saveCharacter = async (): Promise<void> => {
+  await characterStore.saveCharacter(characterStore.currentCharacter);
+};
 </script>
 
 <template>
@@ -22,7 +28,10 @@ const deathSavesStore = useDeathSavesStore();
             :key="index"
             class="succeeded-button save-button"
             :class="{ 'succeeded-selected': deathSavesStore.succeededSaves[index - 1] }"
-            @click="deathSavesStore.toggleSucceededSaveByIndex((index - 1) as SaveIndex)"
+            @click="
+              deathSavesStore.toggleSucceededSaveByIndex((index - 1) as SaveIndex);
+              saveCharacter();
+            "
           />
         </div>
       </div>
@@ -35,7 +44,10 @@ const deathSavesStore = useDeathSavesStore();
             :key="index"
             class="failed-button save-button"
             :class="{ 'failed-selected': deathSavesStore.failedSaves[index - 1] }"
-            @click="deathSavesStore.toggleFailedSaveByIndex((index - 1) as SaveIndex)"
+            @click="
+              deathSavesStore.toggleFailedSaveByIndex((index - 1) as SaveIndex);
+              saveCharacter();
+            "
           />
         </div>
       </div>
