@@ -103,6 +103,7 @@ export const useCoinsStore = defineStore('coins', {
             characterStore._currentCharacter.coins.platinum = 0;
           }
           break;
+
         case CoinNameOptions.Silver:
           if (coins.includes(CoinNameOptions.Copper)) {
             characterStore._currentCharacter.coins.silver += Math.floor(
@@ -129,6 +130,7 @@ export const useCoinsStore = defineStore('coins', {
             characterStore._currentCharacter.coins.platinum = 0;
           }
           break;
+
         case CoinNameOptions.Electrum:
           if (coins.includes(CoinNameOptions.Copper)) {
             characterStore._currentCharacter.coins.electrum += Math.floor(
@@ -156,6 +158,7 @@ export const useCoinsStore = defineStore('coins', {
             characterStore._currentCharacter.coins.platinum = 0;
           }
           break;
+
         case CoinNameOptions.Gold:
           if (coins.includes(CoinNameOptions.Copper)) {
             characterStore._currentCharacter.coins.gold += Math.floor(
@@ -184,6 +187,7 @@ export const useCoinsStore = defineStore('coins', {
             characterStore._currentCharacter.coins.platinum = 0;
           }
           break;
+
         case CoinNameOptions.Platinum:
           if (coins.includes(CoinNameOptions.Copper)) {
             characterStore._currentCharacter.coins.platinum += Math.floor(
@@ -213,6 +217,7 @@ export const useCoinsStore = defineStore('coins', {
             characterStore._currentCharacter.coins.gold %= 10;
           }
           break;
+
         default:
           break;
       }
