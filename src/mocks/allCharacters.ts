@@ -3,14 +3,16 @@ import type { BasicCharacter, Character } from '@/types';
 
 export const allCharactersMock: BasicCharacter[] = [
   {
-    uuid: '2dfebc13-2cdc-441f-9298-ebd22bb6815b',
+    userID: '123',
+    characterUUID: '2dfebc13-2cdc-441f-9298-ebd22bb6815b',
     ordinal: 1,
     name: 'Ragnar',
     race: 'Aarakocra',
     characterClass: 'Barbarian',
   },
   {
-    uuid: '2189b771-9f32-4750-8b59-49a86f2cabbf',
+    userID: '123',
+    characterUUID: '2189b771-9f32-4750-8b59-49a86f2cabbf',
     ordinal: 2,
     name: 'Bilnuf',
     race: 'Orc',
@@ -22,13 +24,13 @@ export const characterMock = (characterUUID: string): Character => {
   let character: Character = emptyCharacterMock;
 
   switch (characterUUID) {
-    case allCharactersMock[0].uuid:
+    case allCharactersMock[0].characterUUID:
       character = {
         ...emptyCharacterMock,
         ...allCharactersMock[0],
       };
       break;
-    case allCharactersMock[1].uuid:
+    case allCharactersMock[1].characterUUID:
       character = {
         ...emptyCharacterMock,
         ...allCharactersMock[1],
@@ -42,7 +44,8 @@ export const characterMock = (characterUUID: string): Character => {
 };
 
 export const emptyCharacterMock: Character = {
-  uuid: '',
+  userID: '123',
+  characterUUID: '',
   ordinal: 0,
   name: '',
   race: '',
@@ -62,6 +65,13 @@ export const emptyCharacterMock: Character = {
   proficiencyBonus: 2,
   initiative: 0,
   speed: 0,
+  coins: {
+    copper: 0,
+    electrum: 0,
+    gold: 0,
+    platinum: 0,
+    silver: 0,
+  },
   equipment: '',
   spells: '',
   abilityScores: {

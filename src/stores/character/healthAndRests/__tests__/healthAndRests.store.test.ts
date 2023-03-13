@@ -7,7 +7,7 @@ import { initialState, useHealthAndRestsStore } from '../healthAndRests.store';
 
 import type { HealthAndRestsStoreState } from '../healthAndRests.store';
 
-describe('stores/character/nameAndXP.store', () => {
+describe('stores/character/healthAndRests.store', () => {
   beforeEach(() => {
     createTestingPinia({ initialState, stubActions: false });
   });
