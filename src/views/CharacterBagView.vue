@@ -139,15 +139,23 @@ const toggleDragging = (): void => {
     </div>
 
     <my-button-icon
+      v-if="allCharacters.length"
       id="reorder-characters-button"
       class="raised mt-n16 mb-4"
       :title="$t('character_bag.buttons.titles.reorder')"
+      :disabled="allCharacters.length === 1"
       @click="toggleDragging"
     >
       <GeneralDragAndDropIcon id="drag-and-drop-icon" />
     </my-button-icon>
 
-    <my-card id="characters-area" class="mb-4 flex-center-column" width="80%" height="70%">
+    <my-card
+      v-if="allCharacters.length"
+      id="characters-area"
+      class="mb-4 flex-center-column"
+      width="80%"
+      height="70%"
+    >
       <draggable
         v-model="allCharacters"
         v-bind="dragOptions"
@@ -166,6 +174,12 @@ const toggleDragging = (): void => {
         </template>
       </draggable>
     </my-card>
+    <div v-else id="empty-characters-area" class="flex-center-column">
+      <h1 class="empty-message mb-0">
+        {{ $t('character_bag.empty_message_1') }} {{ userStore.userData.given_name }}!
+      </h1>
+      <h1 class="empty-message mt-0">{{ $t('character_bag.empty_message_2') }}</h1>
+    </div>
   </div>
 </template>
 
@@ -198,6 +212,17 @@ const toggleDragging = (): void => {
 
   .dragging:hover {
     cursor: move;
+  }
+
+  .empty-message {
+    font-size: 48px;
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: $phone) {
+  .empty-message {
+    font-size: 32px !important;
   }
 }
 

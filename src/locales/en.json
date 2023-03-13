@@ -145,6 +145,8 @@
     "no_name": "Unnamed Character",
     "no_race": "No Race",
     "no_class": "No Class",
+    "empty_message_1": "Welcome,",
+    "empty_message_2": "Press the button above to add a character.",
     "loading_messages": {
       "all_characters": "Retrieving your Characters...",
       "new_character": "Creating Character...",

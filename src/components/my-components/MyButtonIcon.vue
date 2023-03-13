@@ -14,6 +14,12 @@ $size: 48px;
 
     background: $primary;
   }
+  &:disabled {
+    box-shadow: none;
+    border-color: transparent;
+    background: $secondary-background;
+    color: darken($primary-text, 50%);
+  }
   &:disabled:hover {
     @extend .button-hover-disabled;
 
