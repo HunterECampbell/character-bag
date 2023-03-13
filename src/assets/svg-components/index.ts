@@ -34,6 +34,7 @@ export { default as CoinElectrumIcon } from './coin-electrum-icon.vue';
 export { default as CoinGoldIcon } from './coin-gold-icon.vue';
 export { default as CoinPlatinumIcon } from './coin-platinum-icon.vue';
 export { default as CoinSilverIcon } from './coin-silver-icon.vue';
+export { default as GeneralConvertIcon } from './general-convert-icon.vue';
 export { default as GeneralDeleteBagIcon } from './general-delete-bag-icon.vue';
 export { default as GeneralDeleteCharacterIcon } from './general-delete-character-icon.vue';
 export { default as GeneralDragAndDropIcon } from './general-drag-and-drop-icon.vue';
