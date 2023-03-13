@@ -368,6 +368,22 @@
         "bronzite": "Bronzite",
         "simbirsite": "Simbirsite"
       }
+    },
+    "delete_account": {
+      "title": "Delete Account",
+      "message_start_1": "Once deleted, your account and all pertaining data",
+      "message_start_2": "CANNOT",
+      "message_start_3": "be recovered.",
+      "message_middle": "This data will be deleted with your account:",
+      "message_list": {
+        "value_1": "All User Data",
+        "value_2": "All Characters and their Data"
+      },
+      "loading_message": "Deleting Account Data",
+      "alert_message": "There was a problem deleting your account.",
+      "buttons": {
+        "delete": "Delete Account"
+      }
     }
   }
 }
