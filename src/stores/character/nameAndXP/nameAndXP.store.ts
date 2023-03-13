@@ -26,35 +26,43 @@ export const useNameAndXPStore = defineStore('nameAndXP', {
       const characterStore = useCharacterStore();
       return characterStore._currentCharacter.characterClass;
     },
+
     currentXP: (): number => {
       const characterStore = useCharacterStore();
       return characterStore._currentCharacter.currentXP;
     },
+
     gainedXP: (state: NameAndXPStoreState): number => {
       return state._gainedXP;
     },
+
     level: (): Level => {
       const characterStore = useCharacterStore();
       return characterStore._currentCharacter.level;
     },
+
     name: (): string => {
       const characterStore = useCharacterStore();
       return characterStore._currentCharacter.name;
     },
+
     nextLevelXP: (): number => {
       const characterStore = useCharacterStore();
       return characterStore._currentCharacter.nextLevelXP;
     },
+
     race: (): string => {
       const characterStore = useCharacterStore();
       return characterStore._currentCharacter.race;
     },
+
     XPProgress(): number {
       return (
         (this.currentXP - XPToLevel[`Level${this.level}`]) /
         (this.nextLevelXP - XPToLevel[`Level${this.level}`])
       );
     },
+
     XPRemainingToNextLevel(): number {
       return this.nextLevelXP - this.currentXP;
     },
@@ -66,6 +74,7 @@ export const useNameAndXPStore = defineStore('nameAndXP', {
       characterStore._currentCharacter.currentXP += this.gainedXP;
       this.setGainedXP(0);
     },
+
     calculateLevel(): void {
       const characterStore = useCharacterStore();
       const healthAndRestsStore = useHealthAndRestsStore();
@@ -104,31 +113,38 @@ export const useNameAndXPStore = defineStore('nameAndXP', {
 
       quickStatsStore.updateProficiencyBonus();
     },
+
     setCharacterClass(value: string): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.characterClass = value;
     },
+
     setCurrentXP(value: number): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.currentXP = isNaN(value)
         ? 0
         : constrainedNumberInput({ value });
     },
+
     setGainedXP(value: number): void {
       this._gainedXP = isNaN(value) ? 0 : constrainedNumberInput({ value });
     },
+
     setLevel(value: Level): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.level = value;
     },
+
     setName(value: string): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.name = value;
     },
+
     setNextLevelXP(value: number): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.nextLevelXP = value;
     },
+
     setRace(value: string): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.race = value;

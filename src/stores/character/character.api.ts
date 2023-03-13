@@ -7,6 +7,7 @@ export async function createNewCharacter(userID: string): Promise<Character> {
   const res = await axiosInstance.post<Character>('/v1/character/new', { userID });
   return res.data;
 }
+
 export async function deleteCharacter({
   userID,
   characterUUID,
@@ -16,10 +17,12 @@ export async function deleteCharacter({
 }): Promise<void> {
   await axiosInstance.delete<void>(`/v1/character/${userID}/${characterUUID}`);
 }
+
 export async function getAllCharacters(userID: string): Promise<BasicCharacter[]> {
   const res = await axiosInstance.get<BasicCharacter[]>(`/v1/characters/${userID}`);
   return res.data;
 }
+
 export async function getCharacter({
   userID,
   characterUUID,
@@ -30,11 +33,13 @@ export async function getCharacter({
   const res = await axiosInstance.get<Character>(`/v1/character/${userID}/${characterUUID}`);
   return res.data;
 }
+
 export async function reorderCharacters(
   abbreviatedCharacters: AbbreviatedCharacter[],
 ): Promise<void> {
   await axiosInstance.patch<void>('/v1/characters/reorder', abbreviatedCharacters);
 }
+
 export async function saveCharacter(character: Character): Promise<void> {
   await axiosInstance.put<void>('/v1/character/', character);
 }

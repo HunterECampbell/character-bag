@@ -33,42 +33,54 @@ export const useHealthAndRestsStore = defineStore('healthAndRests', {
       const characterStore = useCharacterStore();
       return characterStore._currentCharacter.currentHP;
     },
+
     damageReceived: (state: HealthAndRestsStoreState): number => {
       return state._damageReceived;
     },
+
     healthGained: (state: HealthAndRestsStoreState): number => {
       return state._healthGained;
     },
+
     HPPercent(): number {
       return this.currentHP / this.totalMaxHP;
     },
+
     maxHP: (): number => {
       const characterStore = useCharacterStore();
       return characterStore._currentCharacter.maxHP;
     },
+
     maximumHealing(): number {
       return this.totalMaxHP - this.currentHP;
     },
+
     remainingHitDice: (): number => {
       const characterStore = useCharacterStore();
       return characterStore._currentCharacter.remainingHitDice;
     },
+
     shortRestDice: (state: HealthAndRestsStoreState): HitDiceDie => {
       return state._shortRestDice;
     },
+
     shortRestHitDice: (state: HealthAndRestsStoreState): Level => {
       return state._shortRestHitDice;
     },
+
     shortRestRecovery: (state: HealthAndRestsStoreState): number => {
       return state._shortRestRecovery;
     },
+
     shortRestRecoveryProgress(state: HealthAndRestsStoreState): number {
       return state._shortRestRecovery / this.maximumHealing;
     },
+
     temporaryHP: (): number => {
       const characterStore = useCharacterStore();
       return characterStore._currentCharacter.temporaryHP;
     },
+
     totalMaxHP(): number {
       return this.maxHP + this.temporaryHP;
     },
@@ -86,6 +98,7 @@ export const useHealthAndRestsStore = defineStore('healthAndRests', {
 
       this.setShortRestRecovery(value);
     },
+
     setCurrentHP(value: number): void {
       const characterStore = useCharacterStore();
       const deathSavesStore = useDeathSavesStore();
@@ -95,36 +108,44 @@ export const useHealthAndRestsStore = defineStore('healthAndRests', {
         : constrainedNumberInput({ value, max: this.totalMaxHP });
       if (this.currentHP > originalHP) deathSavesStore.resetSaves();
     },
+
     setDamageReceived(value: number): void {
       this._damageReceived = isNaN(value)
         ? 0
         : constrainedNumberInput({ value, max: this.currentHP });
     },
+
     setHealthGained(value: number): void {
       this._healthGained = isNaN(value)
         ? 0
         : constrainedNumberInput({ value, max: this.maximumHealing });
     },
+
     setMaxHP(value: number): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.maxHP = isNaN(value) ? 0 : constrainedNumberInput({ value });
       if (this.currentHP > this.totalMaxHP) this.setCurrentHP(this.totalMaxHP);
     },
+
     setRemainingHitDice(value: number): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.remainingHitDice = constrainedNumberInput({ value });
     },
+
     setShortRestDice(value: HitDiceDie): void {
       this._shortRestDice = value;
     },
+
     setShortRestHitDice(value: Level): void {
       this._shortRestHitDice = value;
     },
+
     setShortRestRecovery(value: number): void {
       this._shortRestRecovery = isNaN(value)
         ? 0
         : constrainedNumberInput({ value, max: this.maximumHealing });
     },
+
     setTemporaryHP(value: number): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.temporaryHP = isNaN(value)
@@ -132,6 +153,7 @@ export const useHealthAndRestsStore = defineStore('healthAndRests', {
         : constrainedNumberInput({ value, min: -this.maxHP });
       if (this.currentHP > this.totalMaxHP) this.setCurrentHP(this.totalMaxHP);
     },
+
     takeLongRest(): void {
       const characterStore = useCharacterStore();
 
@@ -145,6 +167,7 @@ export const useHealthAndRestsStore = defineStore('healthAndRests', {
 
       // TODO: Refill Spell Slots
     },
+
     takeShortRest(): void {
       if (this.remainingHitDice > 0) {
         this.setCurrentHP(this.currentHP + this.shortRestRecovery);

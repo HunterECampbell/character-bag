@@ -14,14 +14,17 @@ export const useQuickStatsStore = defineStore('quickStats', {
       const characterStore = useCharacterStore();
       return characterStore._currentCharacter.armorClass;
     },
+
     initiative: (): number => {
       const characterStore = useCharacterStore();
       return characterStore._currentCharacter.initiative;
     },
+
     proficiencyBonus: (): ProficiencyBonus => {
       const characterStore = useCharacterStore();
       return characterStore._currentCharacter.proficiencyBonus;
     },
+
     speed: (): number => {
       const characterStore = useCharacterStore();
       return characterStore._currentCharacter.speed;
@@ -35,18 +38,21 @@ export const useQuickStatsStore = defineStore('quickStats', {
         ? 0
         : constrainedNumberInput({ value, max: 100 });
     },
+
     setInitiative(value: number): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.initiative = isNaN(value)
         ? 0
         : constrainedNumberInput({ value, max: 100 });
     },
+
     setSpeed(value: number): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.speed = isNaN(value)
         ? 0
         : constrainedNumberInput({ value, max: 100 });
     },
+
     updateProficiencyBonus(): void {
       const characterStore = useCharacterStore();
       const nameAndXPStore = useNameAndXPStore();

@@ -25,6 +25,7 @@ export const useCharacterStore = defineStore('character', {
     allCharacters: (state: CharacterStoreState): BasicCharacter[] => {
       return state._allCharacters;
     },
+
     currentCharacter: (state: CharacterStoreState): Character => {
       return state._currentCharacter;
     },

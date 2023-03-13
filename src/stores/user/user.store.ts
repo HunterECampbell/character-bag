@@ -34,6 +34,7 @@ export const useUserStore = defineStore('user', {
     theme: (state: UserStoreState): Theme => {
       return state._userData.theme;
     },
+
     userData: (state: UserStoreState): UserData => {
       return state._userData;
     },
