@@ -61,6 +61,14 @@ export interface Character {
   notes: string;
 }
 
+export interface CoinDisplayData {
+  id: string;
+  name: string;
+  abbreviation: string;
+  icon: Component;
+  value: ComputedRef<number>;
+}
+
 export type CoinName = 'copper' | 'electrum' | 'gold' | 'platinum' | 'silver';
 export enum CoinNameOptions {
   Copper = 'copper',

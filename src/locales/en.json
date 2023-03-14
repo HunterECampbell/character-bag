@@ -258,6 +258,48 @@
       "initiative": "Initiative",
       "speed": "Speed"
     },
+    "coins": {
+      "title": "Coins",
+      "copper": "Copper",
+      "silver": "Silver",
+      "electrum": "Electrum",
+      "gold": "Gold",
+      "platinum": "Platinum",
+      "abbreviated": {
+        "copper": "CP",
+        "silver": "SP",
+        "electrum": "EP",
+        "gold": "GP",
+        "platinum": "PP"
+      },
+      "buttons": {
+        "convert": "Convert",
+        "add": "Add",
+        "remove": "Remove"
+      },
+      "convert_modal": {
+        "title": "Convert Coins",
+        "select_from": "Select From",
+        "convert_to": "Convert To",
+        "buttons": {
+          "convert": "Convert"
+        }
+      },
+      "add_modal": {
+        "title": "Add Coins",
+        "amount": "Amount",
+        "buttons": {
+          "add": "Add"
+        }
+      },
+      "remove_modal": {
+        "title": "Remove Coins",
+        "amount": "Amount",
+        "buttons": {
+          "remove": "Remove"
+        }
+      }
+    },
     "equipment": {
       "title": "Equipment"
     },

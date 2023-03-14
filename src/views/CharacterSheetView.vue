@@ -19,6 +19,7 @@ import NameAndXP from '@/components/character-sheet/NameAndXP.vue';
 import HealthAndRests from '@/components/character-sheet/HealthAndRests.vue';
 import DeathSaves from '@/components/character-sheet/DeathSaves.vue';
 import QuickStats from '@/components/character-sheet/QuickStats.vue';
+import CoinsArea from '@/components/character-sheet/CoinsArea.vue';
 import EquipmentArea from '@/components/character-sheet/EquipmentArea.vue';
 import SpellsArea from '@/components/character-sheet/SpellsArea.vue';
 import AbilityScores from '@/components/character-sheet/AbilityScores.vue';
@@ -85,6 +86,9 @@ const toggleDeleteModal = (): void => {
     <my-divider v-if="healthAndRestsStore.currentHP === 0" />
 
     <QuickStats />
+    <my-divider />
+
+    <CoinsArea />
     <my-divider />
 
     <EquipmentArea />

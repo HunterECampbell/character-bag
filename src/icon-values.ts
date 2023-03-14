@@ -108,6 +108,9 @@ export const values = {
   CoinSilverIcon: {
     component: comps.CoinSilverIcon,
   },
+  GeneralAddIcon: {
+    component: comps.GeneralAddIcon,
+  },
   GeneralConvertIcon: {
     component: comps.GeneralConvertIcon,
   },
@@ -119,6 +122,9 @@ export const values = {
   },
   GeneralDragAndDropIcon: {
     component: comps.GeneralDragAndDropIcon,
+  },
+  GeneralMinusIcon: {
+    component: comps.GeneralMinusIcon,
   },
   NavMenuArmorIcon: {
     component: comps.NavMenuArmorIcon,
