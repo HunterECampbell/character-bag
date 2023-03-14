@@ -1,30 +1,12 @@
 import { createTestingPinia } from '@pinia/testing';
 
 import { useCharacterStore } from '@/stores/character/character.store';
-import { initialState, useCoinsStore } from '../coins.store';
+import { useCoinsStore } from '../coins.store';
 import { CoinNameOptions } from '@/types';
-
-import type { CoinsStoreState } from '../coins.store';
 
 describe('stores/coins/coins.store', () => {
   beforeEach(() => {
-    createTestingPinia({ initialState, stubActions: false });
-  });
-
-  describe('#state', () => {
-    it('Initializes #Coins Store with #initialState', () => {
-      const coinsStore = useCoinsStore();
-      const state = coinsStore.$state;
-      const expectedInitialState: CoinsStoreState = {
-        _copper: 0,
-        _electrum: 0,
-        _gold: 0,
-        _platinum: 0,
-        _silver: 0,
-      };
-
-      expect(state).toEqual(expectedInitialState);
-    });
+    createTestingPinia({ stubActions: false });
   });
 
   describe('#getters', () => {

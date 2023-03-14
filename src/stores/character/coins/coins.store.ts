@@ -2,27 +2,10 @@ import { defineStore } from 'pinia';
 import { useCharacterStore } from '../character.store';
 import { CoinNameOptions, type CoinName } from '@/types';
 
-export interface CoinsStoreState {
-  _copper: number;
-  _electrum: number;
-  _gold: number;
-  _platinum: number;
-  _silver: number;
-}
-export const initialState: CoinsStoreState = {
-  _copper: 0,
-  _electrum: 0,
-  _gold: 0,
-  _platinum: 0,
-  _silver: 0,
-};
-
 export const useCoinsStore = defineStore('coins', {
   persist: {
     storage: sessionStorage,
   },
-
-  state: (): CoinsStoreState => initialState,
 
   getters: {
     copper: (): number => {
