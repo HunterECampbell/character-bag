@@ -15,7 +15,7 @@ import GeneralAddIcon from '@/assets/svg-components/general-add-icon.vue';
 import GeneralConvertIcon from '@/assets/svg-components/general-convert-icon.vue';
 import GeneralMinusIcon from '@/assets/svg-components/general-minus-icon.vue';
 import MyButtonIconWithLabel from '../my-components/MyButtonIconWithLabel.vue';
-import type { CoinDisplayData } from '@/types';
+import { CoinNameOptions, type CoinDisplayData } from '@/types';
 
 const characterStore = useCharacterStore();
 const coinsStore = useCoinsStore();
@@ -28,7 +28,7 @@ const showRemoveModal = ref(false);
 
 const coins: CoinDisplayData[] = [
   {
-    id: 'copper',
+    id: CoinNameOptions.Copper,
     name: t('character_sheet.coins.copper'),
     abbreviation: t('character_sheet.coins.abbreviated.copper'),
     icon: CoinCopperIcon,
@@ -37,7 +37,7 @@ const coins: CoinDisplayData[] = [
     }),
   },
   {
-    id: 'silver',
+    id: CoinNameOptions.Silver,
     name: t('character_sheet.coins.silver'),
     abbreviation: t('character_sheet.coins.abbreviated.silver'),
     icon: CoinSilverIcon,
@@ -46,7 +46,7 @@ const coins: CoinDisplayData[] = [
     }),
   },
   {
-    id: 'electrum',
+    id: CoinNameOptions.Electrum,
     name: t('character_sheet.coins.electrum'),
     abbreviation: t('character_sheet.coins.abbreviated.electrum'),
     icon: CoinElectrumIcon,
@@ -55,7 +55,7 @@ const coins: CoinDisplayData[] = [
     }),
   },
   {
-    id: 'gold',
+    id: CoinNameOptions.Gold,
     name: t('character_sheet.coins.gold'),
     abbreviation: t('character_sheet.coins.abbreviated.gold'),
     icon: CoinGoldIcon,
@@ -64,7 +64,7 @@ const coins: CoinDisplayData[] = [
     }),
   },
   {
-    id: 'platinum',
+    id: CoinNameOptions.Platinum,
     name: t('character_sheet.coins.platinum'),
     abbreviation: t('character_sheet.coins.abbreviated.platinum'),
     icon: CoinPlatinumIcon,
@@ -87,7 +87,25 @@ const toggleShowRemoveModal = (): void => {
   showRemoveModal.value = !showRemoveModal.value;
 };
 const updateCoin = ({ id, value }: { id: string; value: string }): void => {
-  console.log('update', id, value);
+  switch (id) {
+    case CoinNameOptions.Copper:
+      coinsStore.setCopper(parseInt(value));
+      break;
+    case CoinNameOptions.Silver:
+      coinsStore.setSilver(parseInt(value));
+      break;
+    case CoinNameOptions.Electrum:
+      coinsStore.setElectrum(parseInt(value));
+      break;
+    case CoinNameOptions.Gold:
+      coinsStore.setGold(parseInt(value));
+      break;
+    case CoinNameOptions.Platinum:
+      coinsStore.setPlatinum(parseInt(value));
+      break;
+    default:
+      break;
+  }
 };
 </script>
 
