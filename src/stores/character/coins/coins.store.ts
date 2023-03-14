@@ -52,7 +52,6 @@ export const useCoinsStore = defineStore('coins', {
   },
 
   actions: {
-    // TODO: Convert decimals to whole numbers
     addCoins({
       copper,
       electrum,
