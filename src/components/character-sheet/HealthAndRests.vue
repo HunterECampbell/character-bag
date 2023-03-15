@@ -319,7 +319,7 @@ const toggleTakeDamageModal = (): void => {
       @keyup.esc="toggleLongRestModal"
       @keyup.enter="takeLongRest"
     >
-      <CharacterSheetLongRestIcon />
+      <CharacterSheetLongRestIcon class="mx-auto mb-2" />
       <h1 id="long-rest-modal-title" class="modal-header ma-0">
         {{ $t('character_sheet.health_and_rests.long_rest_modal.title') }}
       </h1>
@@ -353,12 +353,12 @@ const toggleTakeDamageModal = (): void => {
       @cancel-click="cancelShortRest"
       @finish-click="takeShortRest"
     >
-      <CharacterSheetShortRestIcon />
+      <CharacterSheetShortRestIcon class="mx-auto mb-2" />
       <h1 id="short-rest-modal-title" class="modal-header ma-0">
         {{ $t('character_sheet.health_and_rests.short_rest_modal.title') }}
       </h1>
 
-      <div v-if="characterRemainingHitDice > 0" id="remaining-short-rest-details">
+      <div v-if="characterRemainingHitDice > 0" id="remaining-short-rest-details" class="overflow">
         <h3 id="max-recorvery-text">
           {{ $t('character_sheet.health_and_rests.short_rest_modal.max_recovery.start') }}
           <span>
@@ -455,7 +455,7 @@ const toggleTakeDamageModal = (): void => {
       @cancel-click="cancelHeal"
       @finish-click="heal"
     >
-      <CharacterSheetHealIcon />
+      <CharacterSheetHealIcon class="mx-auto mb-2" />
       <h1 id="heal-modal-title" class="modal-header ma-0">
         {{ $t('character_sheet.health_and_rests.heal_modal.title') }}
       </h1>
@@ -487,7 +487,7 @@ const toggleTakeDamageModal = (): void => {
       @cancel-click="cancelTakeDamage"
       @finish-click="takeDamage"
     >
-      <CharacterSheetTakeDamageIcon />
+      <CharacterSheetTakeDamageIcon class="mx-auto mb-2" />
       <h1 id="take-damage-modal-title" class="modal-header ma-0">
         {{ $t('character_sheet.health_and_rests.take_damage_modal.title') }}
       </h1>
@@ -572,6 +572,10 @@ const toggleTakeDamageModal = (): void => {
     .modal-button {
       margin: 8px;
     }
+  }
+
+  #remaining-short-rest-details {
+    max-height: 70%;
   }
 }
 </style>

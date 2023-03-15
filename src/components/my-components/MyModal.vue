@@ -26,7 +26,7 @@ const emitFinishClick = (): void => {
   <div class="my-modal flex-center-column">
     <my-card
       v-click-outside="emitClickOutside"
-      class="my-modal-card px-4 py-8 flex flex-column"
+      class="my-modal-card px-4 py-8 overflow flex flex-column"
       :size="props.size"
       :height="props.height"
       :width="props.width"
@@ -69,7 +69,6 @@ const emitFinishClick = (): void => {
 
   .my-modal-card {
     border: solid 4px $primary;
-    overflow: auto;
 
     .my-modal-footer {
       flex-grow: 1;

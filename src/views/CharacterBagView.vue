@@ -221,6 +221,11 @@ const toggleDragging = (): void => {
 }
 
 @media (max-width: $phone) {
+  #reordering-title-area {
+    max-width: 80%;
+    word-wrap: break-word;
+  }
+
   .empty-message {
     font-size: 32px !important;
   }

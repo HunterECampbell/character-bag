@@ -19,6 +19,7 @@ import NameAndXP from '@/components/character-sheet/NameAndXP.vue';
 import HealthAndRests from '@/components/character-sheet/HealthAndRests.vue';
 import DeathSaves from '@/components/character-sheet/DeathSaves.vue';
 import QuickStats from '@/components/character-sheet/QuickStats.vue';
+import CoinsArea from '@/components/character-sheet/CoinsArea.vue';
 import EquipmentArea from '@/components/character-sheet/EquipmentArea.vue';
 import SpellsArea from '@/components/character-sheet/SpellsArea.vue';
 import AbilityScores from '@/components/character-sheet/AbilityScores.vue';
@@ -87,6 +88,9 @@ const toggleDeleteModal = (): void => {
     <QuickStats />
     <my-divider />
 
+    <CoinsArea />
+    <my-divider />
+
     <EquipmentArea />
     <my-divider />
 
@@ -119,7 +123,7 @@ const toggleDeleteModal = (): void => {
 
     <my-button-icon-with-label
       id="delete-character-button"
-      :label="$t('character_sheet.delete.buttons.delete')"
+      :label="$t('character_sheet.delete.buttons.title')"
       @click="toggleDeleteModal"
     >
       <GeneralDeleteCharacterIcon id="delete-character-icon" />
@@ -135,6 +139,7 @@ const toggleDeleteModal = (): void => {
     @cancel-click="toggleDeleteModal"
     @finish-click="deleteCharacter"
   >
+    <GeneralDeleteCharacterIcon id="delete-modal-icon" class="mx-auto mb-2" />
     <h1 id="delete-modal-header" class="modal-header ma-0">
       {{ $t('character_sheet.delete.title') }}
       {{ characterStore.currentCharacter.name || $t('character_sheet.delete.placeholder_title') }}
@@ -170,6 +175,10 @@ const toggleDeleteModal = (): void => {
 
     border-color: transparent;
     background: $error;
+  }
+
+  #delete-modal-icon {
+    width: 65px;
   }
 
   .delete-modal-message {

@@ -79,11 +79,12 @@ const toggleDeleteModal = (): void => {
     @cancel-click="toggleDeleteModal"
     @finish-click="deleteAccount"
   >
+    <GeneralDeleteBagIcon id="delete-account-modal-icon" class="mx-auto mb-2" />
     <h1 id="delete-modal-header" class="modal-header ma-0">
       {{ $t('settings.delete_account.title') }}
     </h1>
 
-    <div id="delete-modal-message-area" class="mt-12 mb-8">
+    <div id="delete-modal-message-area" class="my-0 overflow">
       <p class="delete-modal-message">
         {{ $t('settings.delete_account.message_start_1') }}
         <b>{{ $t('settings.delete_account.message_start_2') }}</b>
@@ -138,6 +139,10 @@ const toggleDeleteModal = (): void => {
 
     border-color: transparent;
     background: $error;
+  }
+
+  #delete-account-modal-icon {
+    width: 65px;
   }
 
   .delete-modal-message {

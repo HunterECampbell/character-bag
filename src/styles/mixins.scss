@@ -21,10 +21,30 @@
       margin-left: #{$i * 4}px;
     }
     .ma-#{$i} {
-      margin-top: #{$i * 4}px;
-      margin-bottom: #{$i * 4}px;
-      margin-right: #{$i * 4}px;
-      margin-left: #{$i * 4}px;
+      margin: #{$i * 4}px;
+    }
+    .mt-auto {
+      margin-top: auto;
+    }
+    .mb-auto {
+      margin-bottom: auto;
+    }
+    .mr-auto {
+      margin-right: auto;
+    }
+    .ml-auto {
+      margin-left: auto;
+    }
+    .my-auto {
+      margin-top: auto;
+      margin-bottom: auto;
+    }
+    .mx-auto {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .ma-auto {
+      margin: auto;
     }
 
     .mt-n#{$i} {
@@ -48,10 +68,7 @@
       margin-left: -#{$i * 4}px;
     }
     .ma-n#{$i} {
-      margin-top: -#{$i * 4}px;
-      margin-bottom: -#{$i * 4}px;
-      margin-right: -#{$i * 4}px;
-      margin-left: -#{$i * 4}px;
+      margin: -#{$i * 4}px;
     }
 
     .pt-#{$i} {
@@ -75,10 +92,7 @@
       padding-left: #{$i * 4}px;
     }
     .pa-#{$i} {
-      padding-top: #{$i * 4}px;
-      padding-bottom: #{$i * 4}px;
-      padding-right: #{$i * 4}px;
-      padding-left: #{$i * 4}px;
+      padding: #{$i * 4}px;
     }
 
     .pt-n#{$i} {
@@ -102,10 +116,7 @@
       padding-left: -#{$i * 4}px;
     }
     .pa-n#{$i} {
-      padding-top: -#{$i * 4}px;
-      padding-bottom: -#{$i * 4}px;
-      padding-right: -#{$i * 4}px;
-      padding-left: -#{$i * 4}px;
+      padding: -#{$i * 4}px;
     }
   }
 }

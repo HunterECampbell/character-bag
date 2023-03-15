@@ -1,9 +1,9 @@
 import { defineStore } from 'pinia';
-import { emptyCharacterMock } from '@/mocks/allCharacters';
 
 import * as api from './character.api';
 
 import type { AbbreviatedCharacter, BasicCharacter, Character } from '@/types';
+import { emptyCharacter } from '@/utils/emptyCharacter';
 
 export interface CharacterStoreState {
   _allCharacters: BasicCharacter[];
@@ -11,7 +11,7 @@ export interface CharacterStoreState {
 }
 export const initialState: CharacterStoreState = {
   _allCharacters: [],
-  _currentCharacter: { ...emptyCharacterMock },
+  _currentCharacter: { ...emptyCharacter },
 };
 
 export const useCharacterStore = defineStore('character', {

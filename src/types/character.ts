@@ -46,6 +46,7 @@ export interface Character {
   proficiencyBonus: ProficiencyBonus;
   initiative: number;
   speed: number;
+  coins: Coins;
   equipment: string;
   spells: string;
   abilityScores: AbilityScores;
@@ -58,6 +59,31 @@ export interface Character {
   description: string;
   background: string;
   notes: string;
+}
+
+export interface CoinDisplayData {
+  id: CoinName;
+  name: string;
+  abbreviation: string;
+  icon: Component;
+  value: ComputedRef<number> | number;
+}
+
+export type CoinName = 'copper' | 'electrum' | 'gold' | 'platinum' | 'silver';
+export enum CoinNameOptions {
+  Copper = 'copper',
+  Electrum = 'electrum',
+  Gold = 'gold',
+  Platinum = 'platinum',
+  Silver = 'silver',
+}
+
+export interface Coins {
+  copper: number;
+  electrum: number;
+  gold: number;
+  platinum: number;
+  silver: number;
 }
 
 export type DeathSave = [boolean, boolean, boolean];
