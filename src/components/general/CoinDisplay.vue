@@ -5,9 +5,17 @@ import type { CoinDisplayData } from '@/types';
 import MyInput from '../my-components/MyInput.vue';
 
 const emit = defineEmits(['blur', 'input-update']);
-const props = defineProps<{
-  coinData: CoinDisplayData;
-}>();
+const props = withDefaults(
+  defineProps<{
+    coinData: CoinDisplayData;
+    min?: string | undefined;
+    useStoreValues?: boolean;
+  }>(),
+  {
+    min: undefined,
+    useStoreValues: true,
+  },
+);
 
 const coinsStore = useCoinsStore();
 
@@ -27,9 +35,10 @@ const emitInputUpdate = (value: string): void => {
     <component :is="props.coinData.icon" class="coin-icon px-4" />
 
     <my-input
-      :value="coinsStore[props.coinData.id as keyof typeof coinsStore].toString()"
+      :value="useStoreValues ? coinsStore[props.coinData.id as keyof typeof coinsStore].toString() : coinData.value.toString()"
       class="coin-input"
       type="number"
+      :min="props.min"
       :title="props.coinData.name"
       large
       @blur="emitBlur"

@@ -66,7 +66,7 @@ export interface CoinDisplayData {
   name: string;
   abbreviation: string;
   icon: Component;
-  value: ComputedRef<number>;
+  value: ComputedRef<number> | number;
 }
 
 export type CoinName = 'copper' | 'electrum' | 'gold' | 'platinum' | 'silver';
