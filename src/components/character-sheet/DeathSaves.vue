@@ -19,9 +19,11 @@ const saveCharacter = async (): Promise<void> => {
       {{ $t('character_sheet.death_saves.title') }}
     </h1>
 
-    <div class="flex-center-row">
+    <div class="flex-wrap flex-center-row">
       <div id="succeeded-save-area" class="save-area flex-center-column">
-        <h2 id="succeeded-save-title">{{ $t('character_sheet.death_saves.succeeded') }}</h2>
+        <h2 id="succeeded-save-title" class="mb-2">
+          {{ $t('character_sheet.death_saves.succeeded') }}
+        </h2>
         <div class="flex-center-row">
           <my-button-icon
             v-for="index in 3"
@@ -37,7 +39,9 @@ const saveCharacter = async (): Promise<void> => {
       </div>
 
       <div id="success-failed-area" class="save-area flex-center-column">
-        <h2 id="success-failed-title">{{ $t('character_sheet.death_saves.failed') }}</h2>
+        <h2 id="success-failed-title" class="mb-2 mt-6">
+          {{ $t('character_sheet.death_saves.failed') }}
+        </h2>
         <div class="flex-center-row">
           <my-button-icon
             v-for="index in 3"
