@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { type Component, type ComputedRef, computed, ref } from 'vue';
+import { type Component, computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useCharacterStore } from '@/stores/character/character.store';
 import { useCoinsStore } from '@/stores/character/coins/coins.store';
@@ -27,7 +27,7 @@ interface CoinSelectionDisplayData {
   name: string;
   abbreviation: string;
   icon: Component;
-  value: number | ComputedRef<number>;
+  value: number;
 }
 
 const coinUpdated = ref(0);
@@ -41,7 +41,7 @@ const selectedCoinAmounts = ref<Coins>({
 const selectedCoins = ref<CoinName[]>([]);
 const selectedConvertTo = ref<CoinName>();
 const showAddModal = ref(false);
-const showConvertModal = ref(true);
+const showConvertModal = ref(false);
 const showRemoveModal = ref(false);
 
 const coins: CoinDisplayData[] = [
@@ -149,8 +149,14 @@ const cancelRemoveCoins = (): void => {
   resetSelectedCoinAmounts();
 };
 const convertCoins = (): void => {
-  toggleShowConvertModal();
+  coinsStore.convertCoins({
+    coins: selectedCoins.value,
+    convertTo: selectedConvertTo.value as CoinName,
+  });
   saveCharacter();
+  toggleShowConvertModal();
+  selectedCoins.value = [];
+  selectedConvertTo.value = '' as CoinName;
 };
 const removeCoins = (): void => {
   coinsStore.removeCoins(selectedCoinAmounts.value);
@@ -194,8 +200,16 @@ const updateCoin = ({ id, value }: { id: string; value: string }): void => {
       break;
   }
 };
-const updateCoinSelectionAmounts = (selectedCoins: { id: CoinName; value: string }): void => {
+const updateSelectedCoinAmounts = (selectedCoins: { id: CoinName; value: string }): void => {
   selectedCoinAmounts.value[selectedCoins.id] = parseInt(selectedCoins.value);
+};
+const updateSelectedCoins = (coin: CoinName): void => {
+  selectedCoins.value.includes(coin)
+    ? selectedCoins.value.splice(selectedCoins.value.indexOf(coin), 1)
+    : selectedCoins.value.push(coin);
+};
+const updateSelectedConvertTo = (coin: CoinName): void => {
+  selectedConvertTo.value = coin;
 };
 </script>
 
@@ -252,11 +266,70 @@ const updateCoinSelectionAmounts = (selectedCoins: { id: CoinName; value: string
       class="modal"
       width="80%"
       height="80%"
+      :disable-finish-button="!selectedCoins.length || !selectedConvertTo"
       :finish-button-label="$t('character_sheet.coins.convert_modal.buttons.convert')"
       @click-outside="cancelConvertCoins"
       @cancel-click="cancelConvertCoins"
       @finish-click="convertCoins"
-    ></my-modal>
+    >
+      <GeneralConvertIcon id="modal-convert-icon" class="modal-icon mx-auto mb-2" />
+      <h1 id="convert-modal-title" class="modal-header ma-0">
+        {{ $t('character_sheet.coins.convert_modal.title') }}
+      </h1>
+
+      <div
+        id="convert-coins-display-area"
+        class="modal-coins-display-area mt-4 overflow-auto flex-center-row flex-wrap"
+      >
+        <div
+          id="select-from-coins-display-area"
+          class="width-100-percent flex-center-column flex-wrap"
+        >
+          <h2 id="select-from-title" class="modal-subheader">
+            {{ $t('character_sheet.coins.convert_modal.select_from') }}
+          </h2>
+
+          <div class="basic-coin-display-area flex-center-row">
+            <div v-for="coin in coins" :key="coin.id" class="basic-coin-display mx-2">
+              <p class="basic-coin-title pb-2">{{ coin.name }}</p>
+
+              <button
+                class="basic-coin-button transition rounded flex-center-row"
+                :class="{ selected: selectedCoins.includes(coin.id) }"
+                @click="updateSelectedCoins(coin.id)"
+                @keydown.enter="updateSelectedCoins(coin.id)"
+              >
+                <component :is="coin.icon" class="basic-coin-icon" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div
+          id="convert-to-coins-display-area"
+          class="width-100-percent flex-center-column flex-wrap"
+        >
+          <h2 id="convert-to-title" class="modal-subheader">
+            {{ $t('character_sheet.coins.convert_modal.convert_to') }}
+          </h2>
+
+          <div class="basic-coin-display-area flex-center-row">
+            <div v-for="coin in coins" :key="coin.id" class="basic-coin-display mx-2">
+              <p class="basic-coin-title pb-2">{{ coin.name }}</p>
+
+              <button
+                class="basic-coin-button transition rounded flex-center-row"
+                :class="{ selected: selectedConvertTo === coin.id }"
+                @click="updateSelectedConvertTo(coin.id)"
+                @keydown.enter="updateSelectedConvertTo(coin.id)"
+              >
+                <component :is="coin.icon" class="basic-coin-icon" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </my-modal>
 
     <my-modal
       v-if="showAddModal"
@@ -286,7 +359,7 @@ const updateCoinSelectionAmounts = (selectedCoins: { id: CoinName; value: string
           min="0"
           :use-store-values="false"
           @blur="coinUpdated++"
-          @input-update="updateCoinSelectionAmounts"
+          @input-update="updateSelectedCoinAmounts"
         />
       </div>
     </my-modal>
@@ -319,7 +392,7 @@ const updateCoinSelectionAmounts = (selectedCoins: { id: CoinName; value: string
           min="0"
           :use-store-values="false"
           @blur="coinUpdated++"
-          @input-update="updateCoinSelectionAmounts"
+          @input-update="updateSelectedCoinAmounts"
         />
       </div>
     </my-modal>
@@ -333,6 +406,11 @@ const updateCoinSelectionAmounts = (selectedCoins: { id: CoinName; value: string
     top: 0;
     left: 0;
 
+    .modal-subheader {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
     .modal-icon {
       width: 65px;
     }
@@ -340,6 +418,33 @@ const updateCoinSelectionAmounts = (selectedCoins: { id: CoinName; value: string
     .modal-coins-display-area {
       max-height: 70%;
       overflow: auto;
+    }
+
+    .basic-coin-title {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    $basic-coin-button-size: 150px;
+    .basic-coin-button {
+      &:hover {
+        @extend .cursor-hover;
+
+        border: solid 3px $primary;
+      }
+
+      height: $basic-coin-button-size;
+      width: $basic-coin-button-size;
+      background: $primary-background;
+      border: solid 3px transparent;
+
+      .basic-coin-icon {
+        width: 100px;
+        fill: $primary-text;
+      }
+    }
+    .selected {
+      border-color: $primary !important;
     }
   }
 

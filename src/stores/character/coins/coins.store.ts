@@ -230,27 +230,27 @@ export const useCoinsStore = defineStore('coins', {
 
     setCopper(value: number): void {
       const characterStore = useCharacterStore();
-      characterStore._currentCharacter.coins.copper = value;
+      characterStore._currentCharacter.coins.copper = isNaN(value) ? 0 : value;
     },
 
     setElectrum(value: number): void {
       const characterStore = useCharacterStore();
-      characterStore._currentCharacter.coins.electrum = value;
+      characterStore._currentCharacter.coins.electrum = isNaN(value) ? 0 : value;
     },
 
     setGold(value: number): void {
       const characterStore = useCharacterStore();
-      characterStore._currentCharacter.coins.gold = value;
+      characterStore._currentCharacter.coins.gold = isNaN(value) ? 0 : value;
     },
 
     setPlatinum(value: number): void {
       const characterStore = useCharacterStore();
-      characterStore._currentCharacter.coins.platinum = value;
+      characterStore._currentCharacter.coins.platinum = isNaN(value) ? 0 : value;
     },
 
     setSilver(value: number): void {
       const characterStore = useCharacterStore();
-      characterStore._currentCharacter.coins.silver = value;
+      characterStore._currentCharacter.coins.silver = isNaN(value) ? 0 : value;
     },
   },
 });

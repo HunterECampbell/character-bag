@@ -62,7 +62,7 @@ export interface Character {
 }
 
 export interface CoinDisplayData {
-  id: string;
+  id: CoinName;
   name: string;
   abbreviation: string;
   icon: Component;
