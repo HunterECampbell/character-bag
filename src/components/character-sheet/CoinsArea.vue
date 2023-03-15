@@ -201,7 +201,9 @@ const updateCoin = ({ id, value }: { id: string; value: string }): void => {
   }
 };
 const updateSelectedCoinAmounts = (selectedCoins: { id: CoinName; value: string }): void => {
-  selectedCoinAmounts.value[selectedCoins.id] = parseInt(selectedCoins.value);
+  selectedCoinAmounts.value[selectedCoins.id] = isNaN(parseInt(selectedCoins.value))
+    ? 0
+    : parseInt(selectedCoins.value);
 };
 const updateSelectedCoins = (coin: CoinName): void => {
   selectedCoins.value.includes(coin)
@@ -289,7 +291,7 @@ const updateSelectedConvertTo = (coin: CoinName): void => {
             {{ $t('character_sheet.coins.convert_modal.select_from') }}
           </h2>
 
-          <div class="basic-coin-display-area flex-center-row">
+          <div class="basic-coin-display-area flex-center-row flex-wrap">
             <div v-for="coin in coins" :key="coin.id" class="basic-coin-display mx-2">
               <p class="basic-coin-title pb-2">{{ coin.name }}</p>
 
@@ -313,7 +315,7 @@ const updateSelectedConvertTo = (coin: CoinName): void => {
             {{ $t('character_sheet.coins.convert_modal.convert_to') }}
           </h2>
 
-          <div class="basic-coin-display-area flex-center-row">
+          <div class="basic-coin-display-area flex-center-row flex-wrap">
             <div v-for="coin in coins" :key="coin.id" class="basic-coin-display mx-2">
               <p class="basic-coin-title pb-2">{{ coin.name }}</p>
 

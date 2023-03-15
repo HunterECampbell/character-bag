@@ -978,6 +978,17 @@ describe('stores/coins/coins.store', () => {
 
         expect(characterStore.$state._currentCharacter.coins.copper).toBe(newCopper);
       });
+
+      it("Sets #character state's #_currentCharacter.coins.copper to 0 if value is NaN", () => {
+        const characterStore = useCharacterStore();
+        const coinsStore = useCoinsStore();
+        characterStore.$state._currentCharacter.coins.copper = 10;
+
+        // @ts-expect-error Passing in a string to make sure the test passes
+        coinsStore.setCopper('0--0');
+
+        expect(characterStore.$state._currentCharacter.coins.copper).toBe(0);
+      });
     });
 
     describe('#setElectrum', () => {
@@ -990,6 +1001,17 @@ describe('stores/coins/coins.store', () => {
         coinsStore.setElectrum(newElectrum);
 
         expect(characterStore.$state._currentCharacter.coins.electrum).toBe(newElectrum);
+      });
+
+      it("Sets #character state's #_currentCharacter.coins.electrum to 0 if value is NaN", () => {
+        const characterStore = useCharacterStore();
+        const coinsStore = useCoinsStore();
+        characterStore.$state._currentCharacter.coins.electrum = 10;
+
+        // @ts-expect-error Passing in a string to make sure the test passes
+        coinsStore.setElectrum('0--0');
+
+        expect(characterStore.$state._currentCharacter.coins.electrum).toBe(0);
       });
     });
 
@@ -1004,6 +1026,17 @@ describe('stores/coins/coins.store', () => {
 
         expect(characterStore.$state._currentCharacter.coins.gold).toBe(newGold);
       });
+
+      it("Sets #character state's #_currentCharacter.coins.gold to 0 if value is NaN", () => {
+        const characterStore = useCharacterStore();
+        const coinsStore = useCoinsStore();
+        characterStore.$state._currentCharacter.coins.gold = 10;
+
+        // @ts-expect-error Passing in a string to make sure the test passes
+        coinsStore.setGold('0--0');
+
+        expect(characterStore.$state._currentCharacter.coins.gold).toBe(0);
+      });
     });
 
     describe('#setPlatinum', () => {
@@ -1016,6 +1049,17 @@ describe('stores/coins/coins.store', () => {
         coinsStore.setPlatinum(newPlatinum);
 
         expect(characterStore.$state._currentCharacter.coins.platinum).toBe(newPlatinum);
+      });
+
+      it("Sets #character state's #_currentCharacter.coins.platinum to 0 if value is NaN", () => {
+        const characterStore = useCharacterStore();
+        const coinsStore = useCoinsStore();
+        characterStore.$state._currentCharacter.coins.platinum = 10;
+
+        // @ts-expect-error Passing in a string to make sure the test passes
+        coinsStore.setPlatinum('0--0');
+
+        expect(characterStore.$state._currentCharacter.coins.platinum).toBe(0);
       });
     });
 
@@ -1030,6 +1074,17 @@ describe('stores/coins/coins.store', () => {
 
         expect(characterStore.$state._currentCharacter.coins.silver).toBe(newSilver);
       });
+    });
+
+    it("Sets #character state's #_currentCharacter.coins.silver to 0 if value is NaN", () => {
+      const characterStore = useCharacterStore();
+      const coinsStore = useCoinsStore();
+      characterStore.$state._currentCharacter.coins.silver = 10;
+
+      // @ts-expect-error Passing in a string to make sure the test passes
+      coinsStore.setSilver('0--0');
+
+      expect(characterStore.$state._currentCharacter.coins.silver).toBe(0);
     });
   });
 });

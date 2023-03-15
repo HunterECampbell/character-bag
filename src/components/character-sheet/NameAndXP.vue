@@ -62,7 +62,7 @@ const gainedXPComputed = computed({
     return nameAndXPStore.gainedXP.toString();
   },
   set(value: string): void {
-    nameAndXPStore.setGainedXP(parseInt(value));
+    nameAndXPStore.setGainedXP(isNaN(parseInt(value)) ? 0 : parseInt(value));
   },
 });
 
@@ -182,12 +182,14 @@ const toggleAddXPModal = (): void => {
       </h1>
       <my-input
         id="add-xp-input"
+        :key="XPUpdated"
         v-model="gainedXPComputed"
         class="mt-8"
         type="number"
         :name="$t('character_sheet.name_and_xp.add_xp_modal.experience_gained')"
         min="0"
         large
+        @blur="XPUpdated++"
         @keyup.esc="cancelGainedXP"
         @keyup.enter="addXP"
       />
