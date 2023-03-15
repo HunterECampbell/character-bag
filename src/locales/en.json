@@ -384,7 +384,8 @@
       "loading_message": "Deleting Character...",
       "alert_message": "There was a problem deleting this character.",
       "buttons": {
-        "delete": "Delete Character"
+        "title": "Delete Character",
+        "delete": "Delete"
       }
     }
   },
@@ -426,7 +427,7 @@
       "loading_message": "Deleting Account Data",
       "alert_message": "There was a problem deleting your account.",
       "buttons": {
-        "delete": "Delete Account"
+        "delete": "Delete"
       }
     }
   }

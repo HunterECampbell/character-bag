@@ -281,7 +281,7 @@ const updateSelectedConvertTo = (coin: CoinName): void => {
 
       <div
         id="convert-coins-display-area"
-        class="modal-coins-display-area mt-4 overflow-auto flex-center-row flex-wrap"
+        class="modal-coins-display-area mt-4 overflow flex-center-row flex-wrap"
       >
         <div
           id="select-from-coins-display-area"
@@ -351,7 +351,7 @@ const updateSelectedConvertTo = (coin: CoinName): void => {
 
       <div
         id="add-coins-display-area"
-        class="modal-coins-display-area mt-4 overflow-auto flex-center-row flex-wrap"
+        class="modal-coins-display-area mt-4 overflow flex-center-row flex-wrap"
       >
         <CoinDisplay
           v-for="coin in coinSelections"
@@ -384,7 +384,7 @@ const updateSelectedConvertTo = (coin: CoinName): void => {
 
       <div
         id="remove-coins-display-area"
-        class="modal-coins-display-area mt-4 overflow-auto flex-center-row flex-wrap"
+        class="modal-coins-display-area mt-4 overflow flex-center-row flex-wrap"
       >
         <CoinDisplay
           v-for="coin in coinSelections"
@@ -419,7 +419,6 @@ const updateSelectedConvertTo = (coin: CoinName): void => {
 
     .modal-coins-display-area {
       max-height: 70%;
-      overflow: auto;
     }
 
     .basic-coin-title {
