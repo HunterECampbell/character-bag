@@ -3,7 +3,6 @@ import type { AxiosInstance, AxiosRequestConfig, AxiosResponse } from 'axios';
 import { logout } from '@/utils';
 
 const setupAxios = (): AxiosInstance => {
-  console.log('here', import.meta.env.VITE_API_BASE_URL);
   const axiosInstance = axios.create({
     baseURL: import.meta.env.VITE_API_BASE_URL,
   });
