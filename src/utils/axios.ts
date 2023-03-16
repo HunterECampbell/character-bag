@@ -21,6 +21,7 @@ function requestInterceptors<T>(config: AxiosRequestConfig<T>): AxiosRequestConf
         ...config,
         headers: {
           ...config.headers,
+          'Content-Type': 'application/json',
           Authorization: `Bearer ${sessionStorage['jwt']}`,
         },
       } as unknown as AxiosRequestConfig<T>)
