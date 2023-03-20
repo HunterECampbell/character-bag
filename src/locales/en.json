@@ -38,8 +38,17 @@
     }
   },
 
-  "login": {
+  "about": {
     "header": "Welcome to Character Bag!",
+    "summary": "SUMMARY - TODO REPLACE",
+    "create_character": {
+      "header": "Create Your Character!",
+      "description": "CREATE CHARACTER DESCRIPTION - TODO REPLACE"
+    }
+  },
+
+  "login": {
+    "header": "Login to Character Bag",
     "loading_message": "Opening your Character Bag...",
     "alert_message": "There was a problem opening your Character Bag.",
     "buttons": {
