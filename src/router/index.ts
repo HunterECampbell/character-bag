@@ -1,6 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import { RouteNameOptions, SessionStorageOptions } from '@/types';
 
+import AboutView from '@/views/AboutView.vue';
+
 import LoginView from '@/views/LoginView.vue';
 
 import PrivacyPolicyView from '@/views/PrivacyPolicyView.vue';
@@ -16,6 +18,13 @@ const router = createRouter({
   routes: [
     {
       path: '/',
+      name: RouteNameOptions.About,
+      component: AboutView,
+      meta: { requiresUnauth: true },
+    },
+
+    {
+      path: '/login',
       name: RouteNameOptions.Login,
       component: LoginView,
       meta: { requiresUnauth: true },

@@ -1,4 +1,6 @@
 export enum RouteNameOptions {
+  About = 'About',
+
   Login = 'Login',
 
   PrivacyPolicy = 'PrivacyPolicy',

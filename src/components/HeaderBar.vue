@@ -53,6 +53,9 @@ const header = computed((): string => {
   else if (onSettingsPage.value) return t('pages.settings');
   else return '';
 });
+const onAboutPage = computed((): boolean => {
+  return route.name === RouteNameOptions.About;
+});
 const onCharacterBagPage = computed((): boolean => {
   return route.name === RouteNameOptions.CharacterBag;
 });
@@ -72,8 +75,14 @@ const userData = computed((): UserData => {
 const goHome = (): void => {
   if (!sessionStorage.getItem(SessionStorageOptions.LoggedIn) && !onLoginPage.value)
     router.push({ name: RouteNameOptions.Login });
+  else if (!sessionStorage.getItem(SessionStorageOptions.LoggedIn) && onLoginPage.value)
+    router.push({ name: RouteNameOptions.About });
+
   if (sessionStorage.getItem(SessionStorageOptions.LoggedIn) && !onCharacterBagPage.value)
     router.push({ name: RouteNameOptions.CharacterBag });
+};
+const goToLogin = (): void => {
+  router.push({ name: RouteNameOptions.Login });
 };
 const toggleProfileOptions = (): void => {
   showProfileOptions.value = !showProfileOptions.value;
@@ -90,7 +99,7 @@ const toggleProfileOptions = (): void => {
       <my-button-icon
         id="home-button"
         :title="$t('header.buttons.titles.home')"
-        :disabled="onLoginPage || onCharacterBagPage"
+        :disabled="onAboutPage || onCharacterBagPage"
         @click="goHome"
       >
         <BagLogoIcon id="header-bag-logo" />
@@ -98,6 +107,15 @@ const toggleProfileOptions = (): void => {
     </div>
 
     <div id="right-header-area" class="pr-4 grid">
+      <my-button
+        v-if="!userData.given_name && !onLoginPage"
+        id="login-button"
+        :title="$t('header.buttons.titles.login')"
+        @click="goToLogin"
+      >
+        <p id="login" class="my-0">{{ $t('header.buttons.titles.login') }}</p>
+      </my-button>
+
       <my-button
         v-if="userData.given_name && !onLoginPage"
         id="profile-button"
