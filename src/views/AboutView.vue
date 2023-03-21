@@ -8,7 +8,7 @@
       <p id="brief-summary">{{ $t('about.summary') }}</p>
 
       <section id="what-is-area" class="section-area">
-        <img class="gif" src="@/assets/gifs/create-your-character.gif" />
+        <img class="gif" src="@/assets/gifs/character-creation.gif" />
 
         <div class="message-area message-right">
           <h2 class="message-header">{{ $t('about.what_is.header') }}</h2>
@@ -26,21 +26,21 @@
       </section>
 
       <section id="health-area" class="section-area">
-        <img class="gif" src="@/assets/gifs/health.gif" />
-
-        <div class="message-area message-right">
+        <div class="message-area message-left">
           <h2 class="message-header">{{ $t('about.health.header') }}</h2>
           <p class="message-description">{{ $t('about.health.description') }}</p>
         </div>
+
+        <img class="gif" src="@/assets/gifs/health.gif" />
       </section>
 
       <section id="quick-stats-area" class="section-area">
-        <div class="message-area message-left">
+        <img class="gif" src="@/assets/gifs/quick-stats.gif" />
+
+        <div class="message-area message-right">
           <h2 class="message-header">{{ $t('about.quick_stats.header') }}</h2>
           <p class="message-description">{{ $t('about.quick_stats.description') }}</p>
         </div>
-
-        <img class="gif" src="@/assets/gifs/quick-stats.gif" />
       </section>
 
       <section id="coins-area" class="section-area">
@@ -69,6 +69,10 @@
 
     #brief-summary {
       font-size: 18px;
+    }
+
+    #what-is-area {
+      margin-top: 100px;
     }
 
     .section-area {

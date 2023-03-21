@@ -50,7 +50,7 @@
       "description": "One of the essential features of Character Bag is its XP management system. With Character Bag, you can easily track your character's progress and level up your character as you play. The system is straightforward to use, and all you need to do is input the amount of XP you've earned. Character Bag will automatically calculate your character's level, proficiency bonus, and other important stats based on the XP you've gained."
     },
     "health": {
-      "header": "Health Management, including Death Saves",
+      "header": "Health Management and Death Saves",
       "description": "Another critical aspect of any character sheet is health management. Character Bag makes it easy to track your character's health and any damage they've taken during gameplay. The website includes a section for tracking your character's hit points, as well as a section for recording any death saves they've made."
     },
     "quick_stats": {
@@ -64,14 +64,6 @@
     "abilities": {
       "header": "Ability Scores and Skills",
       "description": "Character Bag provides you with an intuitive interface for tracking your character's ability scores and skills. You can record your character's strength, dexterity, constitution, intelligence, wisdom, and charisma scores, as well as their proficiency in different skills."
-    },
-    "equipment": {
-      "header": "Equipment",
-      "description": "Another crucial aspect of any character sheet is equipment. Character Bag lets you record all of your character's items, weapons, and armor in one place."
-    },
-    "spells": {
-      "header": "Spells",
-      "description": "If your character is a spellcaster, you'll love Character Bag's spell management feature. The website lets you record all of your character's spells and track their spell slots."
     },
     "themes": {
       "header": "Change UI Theme",
@@ -492,7 +484,7 @@
       "loading_message": "Deleting Account Data",
       "alert_message": "There was a problem deleting your account.",
       "buttons": {
-        "delete": "Delete"
+        "delete": "Delete Account"
       }
     }
   }
