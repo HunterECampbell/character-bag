@@ -202,7 +202,7 @@
   }
 }
 
-@media (max-width: $tablet) {
+@media (min-width: $phone) and (max-width: $tablet) {
   #what-is-area {
     margin-top: 48px !important;
   }
@@ -218,6 +218,43 @@
     .gif {
       $gif-width: 600px !important;
       $gif-height: 300px !important;
+      height: $gif-height;
+      min-height: $gif-height;
+      max-height: $gif-height;
+      width: $gif-width;
+      min-width: $gif-width;
+      max-width: $gif-width;
+      order: 2;
+    }
+
+    .message-area {
+      order: 1;
+      margin-bottom: 16px;
+      padding: 0 !important;
+    }
+  }
+
+  .q-and-a-area {
+    margin-bottom: 12px !important;
+  }
+}
+
+@media (max-width: $phone) {
+  #what-is-area {
+    margin-top: 48px !important;
+  }
+
+  #themes-area {
+    margin-bottom: 48px !important;
+  }
+
+  .section-area {
+    flex-direction: column;
+    margin: 64px 0 !important;
+
+    .gif {
+      $gif-width: 300px !important;
+      $gif-height: 150px !important;
       height: $gif-height;
       min-height: $gif-height;
       max-height: $gif-height;
