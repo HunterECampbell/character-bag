@@ -66,30 +66,31 @@
       "description": "Character Bag provides you with an intuitive interface for tracking your character's ability scores and skills. You can record your character's strength, dexterity, constitution, intelligence, wisdom, and charisma scores, as well as their proficiency in different skills."
     },
     "themes": {
-      "header": "Change UI Theme",
+      "header": "UI Themes",
       "description": "Last but not least, Character Bag lets you customize the website's UI theme to your liking. With a variety of color schemes to choose from, you can create a character sheet that's both functional and visually appealing."
     },
     "conclusion": "Overall, Character Bag is an excellent tool for creating and managing your RPG characters. With its intuitive interface and robust features, you can keep track of all the important details of your character and focus on enjoying the game. Whether you're a new player or a seasoned veteran, Character Bag is worth checking out.",
     "faqs": {
+      "header": "FAQs",
       "faq_1": {
-        "question": "Is Character Bag free to use?",
-        "answer": "Currently Character Bag is free to use. However, in the future it may not be."
+        "question": "1. Is Character Bag free to use?",
+        "answer": "Character Bag is currently free to use. However, in the future it may not be."
       },
       "faq_2": {
-        "question": "Does Character Bag support all RPG systems?",
+        "question": "2. Does Character Bag support all RPG systems?",
         "answer": "Yes."
       },
       "faq_3": {
-        "question": "Is Character Bag mobile-friendly?",
+        "question": "3. Is Character Bag mobile-friendly?",
         "answer": "Yes, but there is not a mobile app."
       },
       "faq_4": {
-        "question": "Is there a limit to the number of characters I can create on Character Bag?",
+        "question": "4. Is there a limit to the number of characters I can create on Character Bag?",
         "answer": "No."
       },
       "faq_5": {
-        "question": "What if I don't see a feature I would like to use?",
-        "answer": "If enough players request a feature it may be implemented. You can use the \"Contact Us\" link below to request a feature."
+        "question": "5. What if I don't see a feature I would like to use?",
+        "answer": "If enough players request a feature, it may be added. You can use the \"Contact Us\" link below to request a feature or report a bug."
       }
     }
   },

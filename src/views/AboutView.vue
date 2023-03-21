@@ -2,7 +2,7 @@
 
 <template>
   <div id="about-view" class="text-left overflow">
-    <div id="width-wrapper" class="mx-auto">
+    <div id="width-wrapper" class="mb-12 mx-auto">
       <h1 id="welcome">{{ $t('about.header') }}</h1>
 
       <p id="brief-summary">{{ $t('about.summary') }}</p>
@@ -51,6 +51,55 @@
           <p class="message-description">{{ $t('about.coins.description') }}</p>
         </div>
       </section>
+
+      <section id="abilities-and-skills-area" class="section-area">
+        <div class="message-area message-left">
+          <h2 class="message-header">{{ $t('about.abilities.header') }}</h2>
+          <p class="message-description">{{ $t('about.abilities.description') }}</p>
+        </div>
+
+        <img class="gif" src="@/assets/gifs/abilities-and-skills.gif" />
+      </section>
+
+      <section id="themes-area" class="section-area">
+        <div class="message-area message-left">
+          <h2 class="message-header">{{ $t('about.themes.header') }}</h2>
+          <p class="message-description">{{ $t('about.themes.description') }}</p>
+        </div>
+
+        <img class="gif" src="@/assets/gifs/themes.gif" />
+      </section>
+
+      <p id="conclusion">{{ $t('about.conclusion') }}</p>
+
+      <section id="faqs-area">
+        <h2 class="message-header mt-16">{{ $t('about.faqs.header') }}</h2>
+
+        <div class="q-and-a-area">
+          <p class="question">{{ $t('about.faqs.faq_1.question') }}</p>
+          <p class="answer">{{ $t('about.faqs.faq_1.answer') }}</p>
+        </div>
+
+        <div class="q-and-a-area">
+          <p class="question">{{ $t('about.faqs.faq_2.question') }}</p>
+          <p class="answer">{{ $t('about.faqs.faq_2.answer') }}</p>
+        </div>
+
+        <div class="q-and-a-area">
+          <p class="question">{{ $t('about.faqs.faq_3.question') }}</p>
+          <p class="answer">{{ $t('about.faqs.faq_3.answer') }}</p>
+        </div>
+
+        <div class="q-and-a-area">
+          <p class="question">{{ $t('about.faqs.faq_4.question') }}</p>
+          <p class="answer">{{ $t('about.faqs.faq_4.answer') }}</p>
+        </div>
+
+        <div class="q-and-a-area">
+          <p class="question">{{ $t('about.faqs.faq_5.question') }}</p>
+          <p class="answer">{{ $t('about.faqs.faq_5.answer') }}</p>
+        </div>
+      </section>
     </div>
   </div>
 </template>
@@ -67,12 +116,39 @@
       text-align: center;
     }
 
-    #brief-summary {
+    #brief-summary,
+    #conclusion {
       font-size: 18px;
     }
 
     #what-is-area {
-      margin-top: 100px;
+      @extend .mt-16;
+    }
+
+    #themes-area {
+      @extend .mb-16;
+    }
+
+    #faqs-area {
+      .message-header {
+        font-size: 32px;
+      }
+
+      .q-and-a-area {
+        @extend .mb-8;
+
+        .question {
+          @extend .mb-1;
+
+          font-size: 22px;
+        }
+
+        .answer {
+          @extend .mt-0;
+
+          font-size: 18px;
+        }
+      }
     }
 
     .section-area {
@@ -86,8 +162,14 @@
         @extend .rounded;
         @extend .pa-3;
 
-        height: 350px;
-        width: 700px;
+        $gif-width: 700px;
+        $gif-height: calc($gif-width / 2);
+        height: $gif-height;
+        min-height: $gif-height;
+        max-height: $gif-height;
+        width: $gif-width;
+        min-width: $gif-width;
+        max-width: $gif-width;
         border: solid 3px $primary;
       }
 
