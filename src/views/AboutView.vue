@@ -73,10 +73,10 @@
       <p id="conclusion">{{ $t('about.conclusion') }}</p>
 
       <section id="faqs-area">
-        <h2 class="message-header mt-16">{{ $t('about.faqs.header') }}</h2>
+        <h2 class="message-header mt-8 mb-0">{{ $t('about.faqs.header') }}</h2>
 
         <div class="q-and-a-area">
-          <p class="question">{{ $t('about.faqs.faq_1.question') }}</p>
+          <p class="question mt-3">{{ $t('about.faqs.faq_1.question') }}</p>
           <p class="answer">{{ $t('about.faqs.faq_1.answer') }}</p>
         </div>
 
@@ -122,11 +122,11 @@
     }
 
     #what-is-area {
-      @extend .mt-16;
+      @extend .mt-12;
     }
 
     #themes-area {
-      @extend .mb-16;
+      @extend .mb-12;
     }
 
     #faqs-area {
@@ -135,7 +135,7 @@
       }
 
       .q-and-a-area {
-        @extend .mb-8;
+        @extend .mb-4;
 
         .question {
           @extend .mb-1;
@@ -153,10 +153,7 @@
 
     .section-area {
       @extend .flex;
-
-      $section-margin: 120px;
-      margin-top: $section-margin;
-      margin-bottom: $section-margin;
+      @extend .my-16;
 
       .gif {
         @extend .rounded;
@@ -203,17 +200,8 @@
 }
 
 @media (min-width: $phone) and (max-width: $tablet) {
-  #what-is-area {
-    margin-top: 48px !important;
-  }
-
-  #themes-area {
-    margin-bottom: 48px !important;
-  }
-
   .section-area {
     flex-direction: column;
-    margin: 64px 0 !important;
 
     .gif {
       $gif-width: 600px !important;
@@ -240,21 +228,12 @@
 }
 
 @media (max-width: $phone) {
-  #what-is-area {
-    margin-top: 48px !important;
-  }
-
-  #themes-area {
-    margin-bottom: 48px !important;
-  }
-
   .section-area {
     flex-direction: column;
-    margin: 64px 0 !important;
 
     .gif {
-      $gif-width: 300px !important;
-      $gif-height: 150px !important;
+      $gif-width: 275px !important;
+      $gif-height: 137.5px !important;
       height: $gif-height;
       min-height: $gif-height;
       max-height: $gif-height;
