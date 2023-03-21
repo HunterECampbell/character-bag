@@ -43,31 +43,38 @@
     "summary": "If you're a tabletop RPG enthusiast, you know how essential it is to have a well-developed character sheet. The character sheet is where you record all the vital details of your character, from their abilities and stats to their inventory and spells. Keeping track of everything can be a hassle, but with Character Bag, it doesn't have to be. In this About Page, we'll take an in-depth look at the key features of Character Bag and how you can use them to create and manage your characters with ease.",
     "what_is": {
       "header": "What is Character Bag?",
-      "description": "Before we dive into the specifics of the website's features, let's talk about what Character Bag is. Character Bag is an online tool designed to help you create and manage your RPG characters. Whether you're a seasoned player or just starting, Character Bag provides you with everything you need to keep your character sheets organized and up-to-date."
+      "description": "Before we dive into the specifics of the website's features, let's talk about what Character Bag is. Character Bag is an online tool designed to help you create and manage your RPG characters. Whether you're a seasoned player or just starting, Character Bag provides you with everything you need to keep your character sheets organized and up-to-date.",
+      "alt": "Character Creation Gif"
     },
     "xp_management": {
       "header": "XP Management",
-      "description": "One of the essential features of Character Bag is its XP management system. With Character Bag, you can easily track your character's progress and level up your character as you play. The system is straightforward to use, and all you need to do is input the amount of XP you've earned. Character Bag will automatically calculate your character's level, proficiency bonus, and other important stats based on the XP you've gained."
+      "description": "One of the essential features of Character Bag is its XP management system. With Character Bag, you can easily track your character's progress and level up your character as you play. The system is straightforward to use, and all you need to do is input the amount of XP you've earned. Character Bag will automatically calculate your character's level, proficiency bonus, and other important stats based on the XP you've gained.",
+      "alt": "XP Management Gif"
     },
     "health": {
       "header": "Health Management and Death Saves",
-      "description": "Another critical aspect of any character sheet is health management. Character Bag makes it easy to track your character's health and any damage they've taken during gameplay. The website includes a section for tracking your character's hit points, as well as a section for recording any death saves they've made."
+      "description": "Another critical aspect of any character sheet is health management. Character Bag makes it easy to track your character's health and any damage they've taken during gameplay. The website includes a section for tracking your character's hit points, as well as a section for recording any death saves they've made.",
+      "alt": "Health and Death Saves Gif"
     },
     "quick_stats": {
       "header": "Quick Stats",
-      "description": "Character Bag's quick stats feature is a handy tool that displays your character's important information. This includes their proficiency bonus, armor class, initiative, and speed. With quick stats, you can get a snapshot of your character's combat details at a glance."
+      "description": "Character Bag's quick stats feature is a handy tool that displays your character's important information. This includes their proficiency bonus, armor class, initiative, and speed. With quick stats, you can get a snapshot of your character's combat details at a glance.",
+      "alt": "Quick Stats Gif"
     },
     "coins": {
       "header": "Coin Management and Conversion",
-      "description": "Keeping track of your character's finances can be a hassle, but with Character Bag, it's a breeze. The website includes a coin management feature that lets you track your character's platinum, gold, electrum, silver, and copper pieces. You can also convert between different types of coins with ease."
+      "description": "Keeping track of your character's finances can be a hassle, but with Character Bag, it's a breeze. The website includes a coin management feature that lets you track your character's platinum, gold, electrum, silver, and copper pieces. You can also convert between different types of coins with ease.",
+      "alt": "Coin Management Gif"
     },
     "abilities": {
       "header": "Ability Scores and Skills",
-      "description": "Character Bag provides you with an intuitive interface for tracking your character's ability scores and skills. You can record your character's strength, dexterity, constitution, intelligence, wisdom, and charisma scores, as well as their proficiency in different skills."
+      "description": "Character Bag provides you with an intuitive interface for tracking your character's ability scores and skills. You can record your character's strength, dexterity, constitution, intelligence, wisdom, and charisma scores, as well as their proficiency in different skills.",
+      "alt": "Abilities and Skills Gif"
     },
     "themes": {
       "header": "UI Themes",
-      "description": "Last but not least, Character Bag lets you customize the website's UI theme to your liking. With a variety of color schemes to choose from, you can create a character sheet that's both functional and visually appealing."
+      "description": "Last but not least, Character Bag lets you customize the website's UI theme to your liking. With a variety of color schemes to choose from, you can create a character sheet that's both functional and visually appealing.",
+      "alt": "Themes Gif"
     },
     "conclusion": "Overall, Character Bag is an excellent tool for creating and managing your RPG characters. With its intuitive interface and robust features, you can keep track of all the important details of your character and focus on enjoying the game. Whether you're a new player or a seasoned veteran, Character Bag is worth checking out.",
     "faqs": {

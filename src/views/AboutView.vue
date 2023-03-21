@@ -8,7 +8,11 @@
       <p id="brief-summary">{{ $t('about.summary') }}</p>
 
       <section id="what-is-area" class="section-area">
-        <img class="gif" src="@/assets/gifs/character-creation.gif" />
+        <img
+          class="gif"
+          src="@/assets/gifs/character-creation.gif"
+          :alt="$t('about.what_is.alt')"
+        />
 
         <div class="message-area message-right">
           <h2 class="message-header">{{ $t('about.what_is.header') }}</h2>
@@ -22,7 +26,11 @@
           <p class="message-description">{{ $t('about.xp_management.description') }}</p>
         </div>
 
-        <img class="gif" src="@/assets/gifs/xp-management.gif" />
+        <img
+          class="gif"
+          src="@/assets/gifs/xp-management.gif"
+          :alt="$t('about.xp_management.alt')"
+        />
       </section>
 
       <section id="health-area" class="section-area">
@@ -31,11 +39,11 @@
           <p class="message-description">{{ $t('about.health.description') }}</p>
         </div>
 
-        <img class="gif" src="@/assets/gifs/health.gif" />
+        <img class="gif" src="@/assets/gifs/health.gif" :alt="$t('about.health.alt')" />
       </section>
 
       <section id="quick-stats-area" class="section-area">
-        <img class="gif" src="@/assets/gifs/quick-stats.gif" />
+        <img class="gif" src="@/assets/gifs/quick-stats.gif" :alt="$t('about.quick_stats.alt')" />
 
         <div class="message-area message-right">
           <h2 class="message-header">{{ $t('about.quick_stats.header') }}</h2>
@@ -44,7 +52,7 @@
       </section>
 
       <section id="coins-area" class="section-area">
-        <img class="gif" src="@/assets/gifs/coins.gif" />
+        <img class="gif" src="@/assets/gifs/coins.gif" :alt="$t('about.coins.alt')" />
 
         <div class="message-area message-right">
           <h2 class="message-header">{{ $t('about.coins.header') }}</h2>
@@ -58,7 +66,11 @@
           <p class="message-description">{{ $t('about.abilities.description') }}</p>
         </div>
 
-        <img class="gif" src="@/assets/gifs/abilities-and-skills.gif" />
+        <img
+          class="gif"
+          src="@/assets/gifs/abilities-and-skills.gif"
+          :alt="$t('about.abilities.alt')"
+        />
       </section>
 
       <section id="themes-area" class="section-area">
@@ -67,7 +79,7 @@
           <p class="message-description">{{ $t('about.themes.description') }}</p>
         </div>
 
-        <img class="gif" src="@/assets/gifs/themes.gif" />
+        <img class="gif" src="@/assets/gifs/themes.gif" :alt="$t('about.themes.alt')" />
       </section>
 
       <p id="conclusion">{{ $t('about.conclusion') }}</p>
