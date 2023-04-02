@@ -30,7 +30,7 @@ const emitInputUpdate = (value: string): void => {
         class="skill-bonus-input"
         type="number"
         min="-5"
-        max="10"
+        max="30"
         :name="$t('character_sheet.skills.bonus')"
         :title="`${props.skillData.name} ${$t('character_sheet.skills.bonus')}`"
         large

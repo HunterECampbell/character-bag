@@ -33,7 +33,7 @@ const emitInputUpdate = (value: string): void => {
       class="ability-score-level-input"
       type="number"
       min="0"
-      max="30"
+      max="70"
       :title="props.abilityScoreData.name"
       large
       @blur="emitBlur"
