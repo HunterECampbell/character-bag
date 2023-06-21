@@ -3,11 +3,12 @@ import MyButton from './MyButton.vue';
 
 const props = defineProps<{
   label: string;
+  size?: string;
 }>();
 </script>
 
 <template>
-  <my-button class="my-button-icon-with-label" :title="props.label" size="150px">
+  <my-button class="my-button-icon-with-label" :title="props.label" :size="props.size || '150px'">
     <p class="button-label mt-0 mb-2">{{ props.label }}</p>
     <div class="button-icon-area">
       <slot />

@@ -19,6 +19,21 @@ export interface AbilityScores {
 
 export type AbbreviatedCharacter = Pick<BasicCharacter, 'userID' | 'characterUUID' | 'ordinal'>;
 
+export interface AlignmentDisplayData {
+  id:
+    | 'lawfulGood'
+    | 'lawfulNeutral'
+    | 'lawfulEvil'
+    | 'neutralGood'
+    | 'neutral'
+    | 'neutralEvil'
+    | 'chaoticGood'
+    | 'chaoticNeutral'
+    | 'chaoticEvil';
+  name: string;
+  icon: Component;
+}
+
 export type BasicCharacter = Pick<
   Character,
   'userID' | 'characterUUID' | 'ordinal' | 'name' | 'race' | 'characterClass'

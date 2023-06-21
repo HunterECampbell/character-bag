@@ -28,7 +28,7 @@ import RacialTraits from '@/components/character-sheet/RacialTraits.vue';
 import ClassFeatures from '@/components/character-sheet/ClassFeatures.vue';
 import ProficienciesArea from '@/components/character-sheet/ProficienciesArea.vue';
 import InventoryArea from '@/components/character-sheet/InventoryArea.vue';
-import DescriptionArea from '@/components/character-sheet/DescriptionArea.vue';
+import DescriptionArea from '@/components/character-sheet/description/DescriptionArea.vue';
 import NotesArea from '@/components/character-sheet/NotesArea.vue';
 
 const characterStore = useCharacterStore();

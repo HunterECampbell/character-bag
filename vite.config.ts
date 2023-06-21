@@ -9,7 +9,7 @@ export default defineConfig({
     preprocessorOptions: {
       scss: {
         additionalData(source: string, fp: string) {
-          // will not re-import files ending in "".scss"
+          // will not re-import files ending in ".scss"
           if (fp.endsWith('.scss')) return source;
           return `@import "@/styles/index.scss"; ${source}`;
         },

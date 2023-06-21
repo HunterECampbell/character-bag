@@ -3,7 +3,8 @@ import { computed } from 'vue';
 import { useCharacterStore } from '@/stores/character/character.store';
 import { useDescriptionStore } from '@/stores/character/description/description.store';
 
-import MyTextarea from '../my-components/MyTextarea.vue';
+import AlignmentArea from './AlignmentArea.vue';
+import MyTextarea from '../../my-components/MyTextarea.vue';
 
 const characterStore = useCharacterStore();
 const descriptionStore = useDescriptionStore();
@@ -52,6 +53,8 @@ const setLanguages = (value: string): void => {
     <h1 id="description-title" class="header my-0">
       {{ $t('character_sheet.description.title') }}
     </h1>
+
+    <AlignmentArea />
 
     <my-textarea
       class="mt-6"
