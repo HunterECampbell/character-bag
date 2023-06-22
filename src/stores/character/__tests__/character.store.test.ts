@@ -5,7 +5,7 @@ import type { CharacterStoreState } from '@/stores/character/character.store';
 import { allCharactersMock, characterMock, emptyCharacterMock } from '@/mocks/allCharacters';
 
 import * as api from '../character.api';
-import * as mock from './mocks';
+import * as mock from '../__mocks__/mocks';
 
 vi.mock('../character.api', () => {
   return {

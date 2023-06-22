@@ -19,6 +19,28 @@ export interface AbilityScores {
 
 export type AbbreviatedCharacter = Pick<BasicCharacter, 'userID' | 'characterUUID' | 'ordinal'>;
 
+export type Alignment =
+  | 'lawfulGood'
+  | 'lawfulNeutral'
+  | 'lawfulEvil'
+  | 'neutralGood'
+  | 'neutral'
+  | 'neutralEvil'
+  | 'chaoticGood'
+  | 'chaoticNeutral'
+  | 'chaoticEvil';
+export enum AlignmentOptions {
+  LawfulGood = 'lawfulGood',
+  LawfulNeutral = 'lawfulNeutral',
+  LawfulEvil = 'lawfulEvil',
+  NeutralGood = 'neutralGood',
+  Neutral = 'neutral',
+  NeutralEvil = 'neutralEvil',
+  ChaoticGood = 'chaoticGood',
+  ChaoticNeutral = 'chaoticNeutral',
+  ChaoticEvil = 'chaoticEvil',
+}
+
 export interface AlignmentDisplayData {
   id:
     | 'lawfulGood'
@@ -72,6 +94,7 @@ export interface Character {
   inventory: string;
   languages: string;
   description: string;
+  alignment: Alignment;
   background: string;
   notes: string;
 }

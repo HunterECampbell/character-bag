@@ -3,21 +3,24 @@ import type { AlignmentDisplayData } from '@/types';
 
 import MyButtonIconWithLabel from '../my-components/MyButtonIconWithLabel.vue';
 
+const emit = defineEmits(['click']);
 const props = defineProps<{
   alignmentData: AlignmentDisplayData;
+  selected: boolean;
 }>();
+
+const emitClick = (): void => {
+  emit('click', props.alignmentData.id);
+};
 </script>
 
 <template>
-  <!-- <div class="alignment-display rounded-sm">
-    <h2 class="alignment-name">{{ props.alignmentData.name }}</h2>
-
-    <component :is="props.alignmentData.icon" class="alignment-icon" />
-  </div> -->
   <MyButtonIconWithLabel
     class="alignment-display flex flex-column align-center justify-center"
     :label="props.alignmentData.name"
     size="225px"
+    :inactive="!props.selected"
+    @click="emitClick"
   >
     <component :is="props.alignmentData.icon" class="alignment-icon" />
   </MyButtonIconWithLabel>

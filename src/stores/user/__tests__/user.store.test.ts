@@ -1,7 +1,7 @@
 import { createTestingPinia } from '@pinia/testing';
 
 import * as api from '../user.api';
-import * as mock from './mocks';
+import * as mock from '../__mocks__/mocks';
 import { initialState, useUserStore } from '@/stores/user/user.store';
 import type { UserStoreState } from '@/stores/user/user.store';
 import { SessionStorageOptions, ThemeOptions, type UserData, type GoogleUserData } from '@/types';

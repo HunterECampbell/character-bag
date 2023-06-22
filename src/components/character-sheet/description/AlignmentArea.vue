@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import { useCharacterStore } from '@/stores/character/character.store';
+import { useDescriptionStore } from '@/stores/character/description/description.store';
 import { useI18n } from 'vue-i18n';
 
 import AlignmentDisplay from '@/components/general/AlignmentDisplay.vue';
@@ -12,8 +14,10 @@ import alignmentNeutralEvilIconVue from '@/assets/svg-components/alignment-neutr
 import alignmentChaoticGoodIconVue from '@/assets/svg-components/alignment-chaotic-good-icon.vue';
 import alignmentChaoticNeutralIconVue from '@/assets/svg-components/alignment-chaotic-neutral-icon.vue';
 import alignmentChaoticEvilIcon from '@/assets/svg-components/alignment-chaotic-evil-icon.vue';
-import type { AlignmentDisplayData } from '@/types';
+import type { Alignment, AlignmentDisplayData } from '@/types';
 
+const characterStore = useCharacterStore();
+const descriptionStore = useDescriptionStore();
 const { t } = useI18n();
 
 const alignmentData: AlignmentDisplayData[] = [
@@ -63,6 +67,13 @@ const alignmentData: AlignmentDisplayData[] = [
     icon: alignmentChaoticEvilIcon,
   },
 ];
+
+const saveCharacter = async (): Promise<void> => {
+  await characterStore.saveCharacter(characterStore.currentCharacter);
+};
+const updateAlignment = (value: Alignment): void => {
+  descriptionStore.setAlignment(value);
+};
 </script>
 
 <template>
@@ -75,6 +86,11 @@ const alignmentData: AlignmentDisplayData[] = [
         :key="alignment.id"
         class="ma-2"
         :alignment-data="alignment"
+        :selected="descriptionStore.alignment === alignment.id"
+        @click="
+          updateAlignment($event);
+          saveCharacter();
+        "
       />
     </div>
   </section>
