@@ -1,5 +1,5 @@
 import { XPToLevel } from '@/consts';
-import type { BasicCharacter, Character } from '@/types';
+import { AlignmentOptions, type BasicCharacter, type Character } from '@/types';
 
 export const allCharactersMock: BasicCharacter[] = [
   {
@@ -108,6 +108,7 @@ export const emptyCharacterMock: Character = {
   inventory: '',
   languages: '',
   description: '',
+  alignment: AlignmentOptions.Neutral,
   background: '',
   notes: '',
 };

@@ -1,5 +1,5 @@
 import { XPToLevel } from '@/consts';
-import type { Character } from '@/types';
+import { AlignmentOptions, type Character } from '@/types';
 
 export const emptyCharacter: Character = {
   userID: '',
@@ -66,6 +66,7 @@ export const emptyCharacter: Character = {
   inventory: '',
   languages: '',
   description: '',
+  alignment: AlignmentOptions.Neutral,
   background: '',
   notes: '',
 };
