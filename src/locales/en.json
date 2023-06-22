@@ -439,6 +439,18 @@
       "description": "Character Description",
       "background": "Background"
     },
+    "alignment": {
+      "title": "Alignment",
+      "lawful_good": "Lawful Good",
+      "lawful_neutral": "Lawful Neutral",
+      "lawful_evil": "Lawful Evil",
+      "neutral_good": "Neutral Good",
+      "neutral": "Neutral",
+      "neutral_evil": "Neutral Evil",
+      "chaotic_good": "Chaotic Good",
+      "chaotic_neutral": "Chaotic Neutral",
+      "chaotic_evil": "Chaotic Evil"
+    },
     "notes": {
       "title": "Notes"
     },

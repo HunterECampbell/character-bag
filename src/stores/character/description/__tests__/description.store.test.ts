@@ -1,4 +1,5 @@
 import { createTestingPinia } from '@pinia/testing';
+import { AlignmentOptions } from '@/types';
 
 import { useCharacterStore } from '@/stores/character/character.store';
 import { useDescriptionStore } from '../description.store';
@@ -9,6 +10,15 @@ describe('stores/character/description.store', () => {
   });
 
   describe('#getters', () => {
+    describe('#alignment', () => {
+      it("Returns #character state's #_currentCharacter.alignment", () => {
+        const characterStore = useCharacterStore();
+        const descriptionStore = useDescriptionStore();
+        characterStore.$state._currentCharacter.alignment = AlignmentOptions.ChaoticEvil;
+        expect(descriptionStore.alignment).toBe(characterStore.$state._currentCharacter.alignment);
+      });
+    });
+
     describe('#background', () => {
       it("Returns #character state's #_currentCharacter.background", () => {
         const characterStore = useCharacterStore();
@@ -42,6 +52,19 @@ describe('stores/character/description.store', () => {
   });
 
   describe('#actions', () => {
+    describe('#setAlignment', () => {
+      it("Sets #character state's #_currentCharacter.alignment", () => {
+        const characterStore = useCharacterStore();
+        const descriptionStore = useDescriptionStore();
+        characterStore.$state._currentCharacter.alignment = AlignmentOptions.Neutral;
+        const newAlignment = AlignmentOptions.ChaoticGood;
+
+        descriptionStore.setAlignment(newAlignment);
+
+        expect(characterStore.$state._currentCharacter.alignment).toBe(newAlignment);
+      });
+    });
+
     describe('#setBackground', () => {
       it("Sets #character state's #_currentCharacter.background", () => {
         const characterStore = useCharacterStore();

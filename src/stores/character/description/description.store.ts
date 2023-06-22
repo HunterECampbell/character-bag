@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia';
 import { useCharacterStore } from '../character.store';
+import type { Alignment } from '@/types';
 
 export const useDescriptionStore = defineStore('description', {
   persist: {
@@ -7,6 +8,11 @@ export const useDescriptionStore = defineStore('description', {
   },
 
   getters: {
+    alignment: (): string => {
+      const characterStore = useCharacterStore();
+      return characterStore._currentCharacter.alignment;
+    },
+
     background: (): string => {
       const characterStore = useCharacterStore();
       return characterStore._currentCharacter.background;
@@ -24,6 +30,11 @@ export const useDescriptionStore = defineStore('description', {
   },
 
   actions: {
+    setAlignment(value: Alignment): void {
+      const characterStore = useCharacterStore();
+      characterStore._currentCharacter.alignment = value;
+    },
+
     setBackground(value: string): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.background = value;

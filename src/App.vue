@@ -20,6 +20,7 @@ onBeforeMount(() => {
 
 <template>
   <LeftBar />
+
   <HeaderBar />
   <RouterView />
   <FooterBar />

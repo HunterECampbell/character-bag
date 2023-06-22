@@ -164,6 +164,7 @@ const tryToFinishLogin = async (): Promise<void> => {
     </section>
 
     <section id="login-main-bottom-area" class="mt-8 flex-center-column">
+      <!-- https://vue3-google-signin.vercel.app/ -->
       <GoogleSignInButton id="login-btn" @success="loginSucceeded" @error="loginFailed" />
     </section>
   </my-card>
