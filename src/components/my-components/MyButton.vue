@@ -45,6 +45,6 @@ const props = defineProps<{
 }
 .inactive-border {
   box-shadow: none !important;
-  border: solid 5px $primary-background;
+  border: solid 5px transparent !important;
 }
 </style>
