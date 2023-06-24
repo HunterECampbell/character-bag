@@ -18,6 +18,7 @@ import GeneralMinusIcon from '@/assets/svg-components/general-minus-icon.vue';
 import MyButtonIconWithLabel from '../my-components/MyButtonIconWithLabel.vue';
 import MyInput from '@/components/my-components/MyInput.vue';
 import MyModal from '../my-components/MyModal.vue';
+import { constrainedNumberInput } from '@/utils';
 
 const characterStore = useCharacterStore();
 const coinsStore = useCoinsStore();
@@ -32,6 +33,8 @@ interface CoinSelectionDisplayData {
 }
 
 const coinUpdated = ref(0);
+const convertToAmount = ref(0);
+const convertToAmountUpdate = ref(0);
 const selectedCoinAmounts = ref<Coins>({
   copper: 0,
   silver: 0,
@@ -159,6 +162,11 @@ const convertCoins = (): void => {
   selectedCoins.value = [];
   selectedConvertTo.value = '' as CoinName;
 };
+const updateConvertToAmount = (value: number): void => {
+  convertToAmount.value = isNaN(value) ? 0 : constrainedNumberInput({ value });
+  if (convertToAmount.value > coinsStore.maxConversion)
+    convertToAmount.value = coinsStore.maxConversion;
+};
 const removeCoins = (): void => {
   coinsStore.removeCoins(selectedCoinAmounts.value);
   saveCharacter();
@@ -176,6 +184,13 @@ const toggleShowAddModal = (): void => {
 };
 const toggleShowConvertModal = (): void => {
   showConvertModal.value = !showConvertModal.value;
+
+  selectedCoins.value = [];
+  selectedConvertTo.value = '' as CoinName;
+  coinsStore.setMaxConversion({
+    coins: selectedCoins.value,
+    convertTo: selectedConvertTo.value,
+  });
 };
 const toggleShowRemoveModal = (): void => {
   showRemoveModal.value = !showRemoveModal.value;
@@ -298,8 +313,20 @@ const updateSelectedConvertTo = (coin: CoinName): void => {
               <button
                 class="basic-coin-button transition rounded flex-center-row"
                 :class="{ selected: selectedCoins.includes(coin.id) }"
-                @click="updateSelectedCoins(coin.id)"
-                @keydown.enter="updateSelectedCoins(coin.id)"
+                @click="
+                  updateSelectedCoins(coin.id);
+                  coinsStore.setMaxConversion({
+                    coins: selectedCoins,
+                    convertTo: selectedConvertTo,
+                  });
+                "
+                @keydown.enter="
+                  updateSelectedCoins(coin.id);
+                  coinsStore.setMaxConversion({
+                    coins: selectedCoins,
+                    convertTo: selectedConvertTo,
+                  });
+                "
               >
                 <component :is="coin.icon" class="basic-coin-icon" />
               </button>
@@ -322,8 +349,20 @@ const updateSelectedConvertTo = (coin: CoinName): void => {
               <button
                 class="basic-coin-button transition rounded flex-center-row"
                 :class="{ selected: selectedConvertTo === coin.id }"
-                @click="updateSelectedConvertTo(coin.id)"
-                @keydown.enter="updateSelectedConvertTo(coin.id)"
+                @click="
+                  updateSelectedConvertTo(coin.id);
+                  coinsStore.setMaxConversion({
+                    coins: selectedCoins,
+                    convertTo: selectedConvertTo,
+                  });
+                "
+                @keydown.enter="
+                  updateSelectedConvertTo(coin.id);
+                  coinsStore.setMaxConversion({
+                    coins: selectedCoins,
+                    convertTo: selectedConvertTo,
+                  });
+                "
               >
                 <component :is="coin.icon" class="basic-coin-icon" />
               </button>
@@ -343,7 +382,8 @@ const updateSelectedConvertTo = (coin: CoinName): void => {
                 : $t('character_sheet.coins.convert_modal.coins')
             }}
             {{ $t('character_sheet.coins.convert_modal.convert_message_2') }}
-            ({{ $t('character_sheet.coins.convert_modal.max') }} {{ 0 }}
+            ({{ $t('character_sheet.coins.convert_modal.max') }}
+            {{ coinsStore.maxConversion }}
             {{
               selectedConvertTo
                 ? $t(`character_sheet.coins.abbreviated.${selectedConvertTo}`)
@@ -351,7 +391,20 @@ const updateSelectedConvertTo = (coin: CoinName): void => {
             }})
           </p>
 
-          <MyInput id="convert-how-much-input" class="mt-2" type="number" min="0" large />
+          <my-input
+            id="convert-how-much-input"
+            :key="convertToAmountUpdate"
+            :value="convertToAmount.toString()"
+            class="mt-2"
+            type="number"
+            min="0"
+            :max="coinsStore.maxConversion.toString()"
+            large
+            @blur="
+              convertToAmountUpdate++;
+              updateConvertToAmount(parseInt($event));
+            "
+          />
         </div>
       </div>
     </my-modal>

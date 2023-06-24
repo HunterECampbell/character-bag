@@ -253,77 +253,80 @@ export const useCoinsStore = defineStore('coins', {
       characterStore._currentCharacter.coins.gold = isNaN(value) ? 0 : value;
     },
 
-    setMaxConversion({ coins, convertTo }: { coins: CoinName[]; convertTo: CoinName }): void {
+    setMaxConversion({ coins, convertTo }: { coins?: CoinName[]; convertTo?: CoinName }): void {
       const characterStore = useCharacterStore();
+      this._maxConversion = 0;
+
+      if (coins?.length === 0 || !convertTo) return;
 
       switch (convertTo) {
         case CoinNameOptions.Copper:
-          if (coins.includes(CoinNameOptions.Silver))
+          if (coins?.includes(CoinNameOptions.Silver))
             this._maxConversion += characterStore._currentCharacter.coins.silver * 10;
 
-          if (coins.includes(CoinNameOptions.Electrum))
+          if (coins?.includes(CoinNameOptions.Electrum))
             this._maxConversion += characterStore._currentCharacter.coins.electrum * 50;
 
-          if (coins.includes(CoinNameOptions.Gold))
+          if (coins?.includes(CoinNameOptions.Gold))
             this._maxConversion += characterStore._currentCharacter.coins.gold * 100;
 
-          if (coins.includes(CoinNameOptions.Platinum))
+          if (coins?.includes(CoinNameOptions.Platinum))
             this._maxConversion += characterStore._currentCharacter.coins.platinum * 1000;
           break;
 
         case CoinNameOptions.Silver:
-          if (coins.includes(CoinNameOptions.Copper))
+          if (coins?.includes(CoinNameOptions.Copper))
             this._maxConversion += Math.floor(characterStore._currentCharacter.coins.copper / 10);
 
-          if (coins.includes(CoinNameOptions.Electrum))
+          if (coins?.includes(CoinNameOptions.Electrum))
             this._maxConversion += characterStore._currentCharacter.coins.electrum * 5;
 
-          if (coins.includes(CoinNameOptions.Gold))
+          if (coins?.includes(CoinNameOptions.Gold))
             this._maxConversion += characterStore._currentCharacter.coins.gold * 10;
 
-          if (coins.includes(CoinNameOptions.Platinum))
+          if (coins?.includes(CoinNameOptions.Platinum))
             this._maxConversion += characterStore._currentCharacter.coins.platinum * 100;
           break;
 
         case CoinNameOptions.Electrum:
-          if (coins.includes(CoinNameOptions.Copper))
+          if (coins?.includes(CoinNameOptions.Copper))
             this._maxConversion += Math.floor(characterStore._currentCharacter.coins.copper / 50);
 
-          if (coins.includes(CoinNameOptions.Silver))
+          if (coins?.includes(CoinNameOptions.Silver))
             this._maxConversion += Math.floor(characterStore._currentCharacter.coins.silver / 5);
 
-          if (coins.includes(CoinNameOptions.Gold))
+          if (coins?.includes(CoinNameOptions.Gold))
             this._maxConversion += characterStore._currentCharacter.coins.gold * 2;
 
-          if (coins.includes(CoinNameOptions.Platinum))
+          if (coins?.includes(CoinNameOptions.Platinum))
             this._maxConversion += characterStore._currentCharacter.coins.platinum * 20;
           break;
 
         case CoinNameOptions.Gold:
-          if (coins.includes(CoinNameOptions.Copper))
+          if (coins?.includes(CoinNameOptions.Copper))
             this._maxConversion += Math.floor(characterStore._currentCharacter.coins.copper / 100);
 
-          if (coins.includes(CoinNameOptions.Silver))
+          if (coins?.includes(CoinNameOptions.Silver))
             this._maxConversion += Math.floor(characterStore._currentCharacter.coins.silver / 10);
 
-          if (coins.includes(CoinNameOptions.Electrum))
+          if (coins?.includes(CoinNameOptions.Electrum))
             this._maxConversion += Math.floor(characterStore._currentCharacter.coins.electrum / 2);
 
-          if (coins.includes(CoinNameOptions.Platinum))
+          if (coins?.includes(CoinNameOptions.Platinum))
             this._maxConversion += characterStore._currentCharacter.coins.platinum * 10;
           break;
 
         case CoinNameOptions.Platinum:
-          if (coins.includes(CoinNameOptions.Copper))
+          if (coins?.includes(CoinNameOptions.Copper))
             this._maxConversion += Math.floor(characterStore._currentCharacter.coins.copper / 1000);
 
-          if (coins.includes(CoinNameOptions.Silver))
+          if (coins?.includes(CoinNameOptions.Silver))
             this._maxConversion += Math.floor(characterStore._currentCharacter.coins.silver / 100);
 
-          if (coins.includes(CoinNameOptions.Electrum))
+          if (coins?.includes(CoinNameOptions.Electrum))
             this._maxConversion += Math.floor(characterStore._currentCharacter.coins.electrum / 20);
 
-          if (coins.includes(CoinNameOptions.Gold))
+          if (coins?.includes(CoinNameOptions.Gold))
             this._maxConversion += Math.floor(characterStore._currentCharacter.coins.gold / 10);
           break;
 
