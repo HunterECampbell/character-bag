@@ -7,6 +7,12 @@ export const useCoinsStore = defineStore('coins', {
     storage: sessionStorage,
   },
 
+  state: () => {
+    return {
+      _maxConversion: 0,
+    };
+  },
+
   getters: {
     copper: (): number => {
       const characterStore = useCharacterStore();
@@ -21,6 +27,10 @@ export const useCoinsStore = defineStore('coins', {
     gold: (): number => {
       const characterStore = useCharacterStore();
       return characterStore._currentCharacter.coins.gold;
+    },
+
+    maxConversion: (state): number => {
+      return state._maxConversion;
     },
 
     platinum: (): number => {

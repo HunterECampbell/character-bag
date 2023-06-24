@@ -9,6 +9,16 @@ describe('stores/coins/coins.store', () => {
     createTestingPinia({ stubActions: false });
   });
 
+  describe('#state', () => {
+    it('Has expected initial state', () => {
+      const coinsStore = useCoinsStore();
+
+      expect(coinsStore.$state).toEqual({
+        _maxConversion: 0,
+      });
+    });
+  });
+
   describe('#getters', () => {
     describe('#copper', () => {
       it("Returns #character state's #_currentCharacter.coins.copper", () => {
@@ -37,6 +47,15 @@ describe('stores/coins/coins.store', () => {
         characterStore.$state._currentCharacter.coins.gold = 10;
 
         expect(coinsStore.gold).toBe(characterStore.$state._currentCharacter.coins.gold);
+      });
+    });
+
+    describe('#maxConversion', () => {
+      it("Returns #state's #_maxConversion", () => {
+        const coinsStore = useCoinsStore();
+        coinsStore._maxConversion = 15;
+
+        expect(coinsStore.maxConversion).toBe(coinsStore._maxConversion);
       });
     });
 

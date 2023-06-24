@@ -16,6 +16,7 @@ import GeneralAddIcon from '@/assets/svg-components/general-add-icon.vue';
 import GeneralConvertIcon from '@/assets/svg-components/general-convert-icon.vue';
 import GeneralMinusIcon from '@/assets/svg-components/general-minus-icon.vue';
 import MyButtonIconWithLabel from '../my-components/MyButtonIconWithLabel.vue';
+import MyInput from '@/components/my-components/MyInput.vue';
 import MyModal from '../my-components/MyModal.vue';
 
 const characterStore = useCharacterStore();
@@ -329,6 +330,29 @@ const updateSelectedConvertTo = (coin: CoinName): void => {
             </div>
           </div>
         </div>
+
+        <div id="convert-how-much-area" class="width-100-percent flex-center-column">
+          <h2 id="convert-how-much-title" class="modal-subheader">
+            {{ $t('character_sheet.coins.convert_modal.convert_how_much') }}
+          </h2>
+          <p class="basic-coin-title">
+            {{ $t('character_sheet.coins.convert_modal.convert_message_1') }}
+            {{
+              selectedConvertTo
+                ? $t(`character_sheet.coins.abbreviated.${selectedConvertTo}`)
+                : $t('character_sheet.coins.convert_modal.coins')
+            }}
+            {{ $t('character_sheet.coins.convert_modal.convert_message_2') }}
+            ({{ $t('character_sheet.coins.convert_modal.max') }} {{ 0 }}
+            {{
+              selectedConvertTo
+                ? $t(`character_sheet.coins.abbreviated.${selectedConvertTo}`)
+                : $t('character_sheet.coins.convert_modal.coins')
+            }})
+          </p>
+
+          <MyInput id="convert-how-much-input" class="mt-2" type="number" min="0" large />
+        </div>
       </div>
     </my-modal>
 
@@ -457,6 +481,12 @@ const updateSelectedConvertTo = (coin: CoinName): void => {
     .button-icon {
       width: $button-size;
       height: $button-size;
+    }
+  }
+
+  #convert-how-much-area {
+    #convert-how-much-input {
+      max-width: 250px;
     }
   }
 }

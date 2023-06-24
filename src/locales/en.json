@@ -346,6 +346,11 @@
         "title": "Convert Coins",
         "select_from": "Select From",
         "convert_to": "Convert To",
+        "convert_how_much": "Convert How Much",
+        "convert_message_1": "How many",
+        "coins": "coins",
+        "convert_message_2": "do you need?",
+        "max": "Max:",
         "buttons": {
           "convert": "Convert"
         }
