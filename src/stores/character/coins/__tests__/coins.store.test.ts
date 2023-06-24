@@ -1058,6 +1058,533 @@ describe('stores/coins/coins.store', () => {
       });
     });
 
+    describe('#setMaxConversion', () => {
+      const min = 1;
+      const max = 1000000;
+      const generateRandomInt = (): number => Math.floor(Math.random() * (max - min + 1) + min);
+
+      it('Sets #maxConversion of silver to copper', () => {
+        const characterStore = useCharacterStore();
+        const coinsStore = useCoinsStore();
+
+        for (let i = 0; i < 100; i++) {
+          coinsStore._maxConversion = 0;
+          const randInt1 = generateRandomInt();
+          characterStore.$state._currentCharacter.coins.silver = randInt1;
+
+          coinsStore.setMaxConversion({
+            coins: [CoinNameOptions.Silver],
+            convertTo: CoinNameOptions.Copper,
+          });
+
+          expect(coinsStore.maxConversion).toBe(randInt1 * 10);
+        }
+      });
+
+      it('Sets #maxConversion of electrum to copper', () => {
+        const characterStore = useCharacterStore();
+        const coinsStore = useCoinsStore();
+
+        for (let i = 0; i < 100; i++) {
+          coinsStore._maxConversion = 0;
+          const randInt1 = generateRandomInt();
+          characterStore.$state._currentCharacter.coins.electrum = randInt1;
+
+          coinsStore.setMaxConversion({
+            coins: [CoinNameOptions.Electrum],
+            convertTo: CoinNameOptions.Copper,
+          });
+
+          expect(coinsStore.maxConversion).toBe(randInt1 * 50);
+        }
+      });
+
+      it('Sets #maxConversion of gold to copper', () => {
+        const characterStore = useCharacterStore();
+        const coinsStore = useCoinsStore();
+
+        for (let i = 0; i < 100; i++) {
+          coinsStore._maxConversion = 0;
+          const randInt1 = generateRandomInt();
+          characterStore.$state._currentCharacter.coins.gold = randInt1;
+
+          coinsStore.setMaxConversion({
+            coins: [CoinNameOptions.Gold],
+            convertTo: CoinNameOptions.Copper,
+          });
+
+          expect(coinsStore.maxConversion).toBe(randInt1 * 100);
+        }
+      });
+
+      it('Sets #maxConversion of platinum to copper', () => {
+        const characterStore = useCharacterStore();
+        const coinsStore = useCoinsStore();
+
+        for (let i = 0; i < 100; i++) {
+          coinsStore._maxConversion = 0;
+          const randInt1 = generateRandomInt();
+          characterStore.$state._currentCharacter.coins.platinum = randInt1;
+
+          coinsStore.setMaxConversion({
+            coins: [CoinNameOptions.Platinum],
+            convertTo: CoinNameOptions.Copper,
+          });
+
+          expect(coinsStore.maxConversion).toBe(randInt1 * 1000);
+        }
+      });
+
+      it('Sets #maxConversion of multiple coins to copper', () => {
+        const characterStore = useCharacterStore();
+        const coinsStore = useCoinsStore();
+
+        for (let i = 0; i < 100; i++) {
+          coinsStore._maxConversion = 0;
+          const randInt1 = generateRandomInt();
+          const randInt2 = generateRandomInt();
+          const randInt3 = generateRandomInt();
+          const randInt4 = generateRandomInt();
+          characterStore.$state._currentCharacter.coins.silver = randInt1;
+          characterStore.$state._currentCharacter.coins.electrum = randInt2;
+          characterStore.$state._currentCharacter.coins.gold = randInt3;
+          characterStore.$state._currentCharacter.coins.platinum = randInt4;
+
+          coinsStore.setMaxConversion({
+            coins: [
+              CoinNameOptions.Silver,
+              CoinNameOptions.Electrum,
+              CoinNameOptions.Gold,
+              CoinNameOptions.Platinum,
+            ],
+            convertTo: CoinNameOptions.Copper,
+          });
+
+          expect(coinsStore.maxConversion).toBe(
+            randInt1 * 10 + randInt2 * 50 + randInt3 * 100 + randInt4 * 1000,
+          );
+        }
+      });
+
+      it('Sets #maxConversion of copper to silver', () => {
+        const characterStore = useCharacterStore();
+        const coinsStore = useCoinsStore();
+
+        for (let i = 0; i < 100; i++) {
+          coinsStore._maxConversion = 0;
+          const randInt1 = generateRandomInt();
+          characterStore.$state._currentCharacter.coins.copper = randInt1;
+
+          coinsStore.setMaxConversion({
+            coins: [CoinNameOptions.Copper],
+            convertTo: CoinNameOptions.Silver,
+          });
+
+          expect(coinsStore.maxConversion).toBe(Math.floor(randInt1 / 10));
+        }
+      });
+
+      it('Sets #maxConversion of electrum to silver', () => {
+        const characterStore = useCharacterStore();
+        const coinsStore = useCoinsStore();
+
+        for (let i = 0; i < 100; i++) {
+          coinsStore._maxConversion = 0;
+          const randInt1 = generateRandomInt();
+          characterStore.$state._currentCharacter.coins.electrum = randInt1;
+
+          coinsStore.setMaxConversion({
+            coins: [CoinNameOptions.Electrum],
+            convertTo: CoinNameOptions.Silver,
+          });
+
+          expect(coinsStore.maxConversion).toBe(randInt1 * 5);
+        }
+      });
+
+      it('Sets #maxConversion of gold to silver', () => {
+        const characterStore = useCharacterStore();
+        const coinsStore = useCoinsStore();
+
+        for (let i = 0; i < 100; i++) {
+          coinsStore._maxConversion = 0;
+          const randInt1 = generateRandomInt();
+          characterStore.$state._currentCharacter.coins.gold = randInt1;
+
+          coinsStore.setMaxConversion({
+            coins: [CoinNameOptions.Gold],
+            convertTo: CoinNameOptions.Silver,
+          });
+
+          expect(coinsStore.maxConversion).toBe(randInt1 * 10);
+        }
+      });
+
+      it('Sets #maxConversion of platinum to silver', () => {
+        const characterStore = useCharacterStore();
+        const coinsStore = useCoinsStore();
+
+        for (let i = 0; i < 100; i++) {
+          coinsStore._maxConversion = 0;
+          const randInt1 = generateRandomInt();
+          characterStore.$state._currentCharacter.coins.platinum = randInt1;
+
+          coinsStore.setMaxConversion({
+            coins: [CoinNameOptions.Platinum],
+            convertTo: CoinNameOptions.Silver,
+          });
+
+          expect(coinsStore.maxConversion).toBe(randInt1 * 100);
+        }
+      });
+
+      it('Sets #maxConversion of multiple coins to silver', () => {
+        const characterStore = useCharacterStore();
+        const coinsStore = useCoinsStore();
+
+        for (let i = 0; i < 100; i++) {
+          coinsStore._maxConversion = 0;
+          const randInt1 = generateRandomInt();
+          const randInt2 = generateRandomInt();
+          const randInt3 = generateRandomInt();
+          const randInt4 = generateRandomInt();
+          characterStore.$state._currentCharacter.coins.copper = randInt1;
+          characterStore.$state._currentCharacter.coins.electrum = randInt2;
+          characterStore.$state._currentCharacter.coins.gold = randInt3;
+          characterStore.$state._currentCharacter.coins.platinum = randInt4;
+
+          coinsStore.setMaxConversion({
+            coins: [
+              CoinNameOptions.Copper,
+              CoinNameOptions.Electrum,
+              CoinNameOptions.Gold,
+              CoinNameOptions.Platinum,
+            ],
+            convertTo: CoinNameOptions.Silver,
+          });
+
+          expect(coinsStore.maxConversion).toBe(
+            Math.floor(randInt1 / 10) + randInt2 * 5 + randInt3 * 10 + randInt4 * 100,
+          );
+        }
+      });
+
+      it('Sets #maxConversion of copper to electrum', () => {
+        const characterStore = useCharacterStore();
+        const coinsStore = useCoinsStore();
+
+        for (let i = 0; i < 100; i++) {
+          coinsStore._maxConversion = 0;
+          const randInt1 = generateRandomInt();
+          characterStore.$state._currentCharacter.coins.copper = randInt1;
+
+          coinsStore.setMaxConversion({
+            coins: [CoinNameOptions.Copper],
+            convertTo: CoinNameOptions.Electrum,
+          });
+
+          expect(coinsStore.maxConversion).toBe(Math.floor(randInt1 / 50));
+        }
+      });
+
+      it('Sets #maxConversion of silver to electrum', () => {
+        const characterStore = useCharacterStore();
+        const coinsStore = useCoinsStore();
+
+        for (let i = 0; i < 100; i++) {
+          coinsStore._maxConversion = 0;
+          const randInt1 = generateRandomInt();
+          characterStore.$state._currentCharacter.coins.silver = randInt1;
+
+          coinsStore.setMaxConversion({
+            coins: [CoinNameOptions.Silver],
+            convertTo: CoinNameOptions.Electrum,
+          });
+
+          expect(coinsStore.maxConversion).toBe(Math.floor(randInt1 / 5));
+        }
+      });
+
+      it('Sets #maxConversion of gold to electrum', () => {
+        const characterStore = useCharacterStore();
+        const coinsStore = useCoinsStore();
+
+        for (let i = 0; i < 100; i++) {
+          coinsStore._maxConversion = 0;
+          const randInt1 = generateRandomInt();
+          characterStore.$state._currentCharacter.coins.gold = randInt1;
+
+          coinsStore.setMaxConversion({
+            coins: [CoinNameOptions.Gold],
+            convertTo: CoinNameOptions.Electrum,
+          });
+
+          expect(coinsStore.maxConversion).toBe(randInt1 * 2);
+        }
+      });
+
+      it('Sets #maxConversion of platinum to electrum', () => {
+        const characterStore = useCharacterStore();
+        const coinsStore = useCoinsStore();
+
+        for (let i = 0; i < 100; i++) {
+          coinsStore._maxConversion = 0;
+          const randInt1 = generateRandomInt();
+          characterStore.$state._currentCharacter.coins.platinum = randInt1;
+
+          coinsStore.setMaxConversion({
+            coins: [CoinNameOptions.Platinum],
+            convertTo: CoinNameOptions.Electrum,
+          });
+
+          expect(coinsStore.maxConversion).toBe(randInt1 * 20);
+        }
+      });
+
+      it('Sets #maxConversion of multiple coins to electrum', () => {
+        const characterStore = useCharacterStore();
+        const coinsStore = useCoinsStore();
+
+        for (let i = 0; i < 100; i++) {
+          coinsStore._maxConversion = 0;
+          const randInt1 = generateRandomInt();
+          const randInt2 = generateRandomInt();
+          const randInt3 = generateRandomInt();
+          const randInt4 = generateRandomInt();
+          characterStore.$state._currentCharacter.coins.copper = randInt1;
+          characterStore.$state._currentCharacter.coins.silver = randInt2;
+          characterStore.$state._currentCharacter.coins.gold = randInt3;
+          characterStore.$state._currentCharacter.coins.platinum = randInt4;
+
+          coinsStore.setMaxConversion({
+            coins: [
+              CoinNameOptions.Copper,
+              CoinNameOptions.Silver,
+              CoinNameOptions.Gold,
+              CoinNameOptions.Platinum,
+            ],
+            convertTo: CoinNameOptions.Electrum,
+          });
+
+          expect(coinsStore.maxConversion).toBe(
+            Math.floor(randInt1 / 50) + Math.floor(randInt2 / 5) + randInt3 * 2 + randInt4 * 20,
+          );
+        }
+      });
+
+      it('Sets #maxConversion of copper to gold', () => {
+        const characterStore = useCharacterStore();
+        const coinsStore = useCoinsStore();
+
+        for (let i = 0; i < 100; i++) {
+          coinsStore._maxConversion = 0;
+          const randInt1 = generateRandomInt();
+          characterStore.$state._currentCharacter.coins.copper = randInt1;
+
+          coinsStore.setMaxConversion({
+            coins: [CoinNameOptions.Copper],
+            convertTo: CoinNameOptions.Gold,
+          });
+
+          expect(coinsStore.maxConversion).toBe(Math.floor(randInt1 / 100));
+        }
+      });
+
+      it('Sets #maxConversion of silver to gold', () => {
+        const characterStore = useCharacterStore();
+        const coinsStore = useCoinsStore();
+
+        for (let i = 0; i < 100; i++) {
+          coinsStore._maxConversion = 0;
+          const randInt1 = generateRandomInt();
+          characterStore.$state._currentCharacter.coins.silver = randInt1;
+
+          coinsStore.setMaxConversion({
+            coins: [CoinNameOptions.Silver],
+            convertTo: CoinNameOptions.Gold,
+          });
+
+          expect(coinsStore.maxConversion).toBe(Math.floor(randInt1 / 10));
+        }
+      });
+
+      it('Sets #maxConversion of electrum to gold', () => {
+        const characterStore = useCharacterStore();
+        const coinsStore = useCoinsStore();
+
+        for (let i = 0; i < 100; i++) {
+          coinsStore._maxConversion = 0;
+          const randInt1 = generateRandomInt();
+          characterStore.$state._currentCharacter.coins.electrum = randInt1;
+
+          coinsStore.setMaxConversion({
+            coins: [CoinNameOptions.Electrum],
+            convertTo: CoinNameOptions.Gold,
+          });
+
+          expect(coinsStore.maxConversion).toBe(Math.floor(randInt1 / 2));
+        }
+      });
+
+      it('Sets #maxConversion of platinum to gold', () => {
+        const characterStore = useCharacterStore();
+        const coinsStore = useCoinsStore();
+
+        for (let i = 0; i < 100; i++) {
+          coinsStore._maxConversion = 0;
+          const randInt1 = generateRandomInt();
+          characterStore.$state._currentCharacter.coins.platinum = randInt1;
+
+          coinsStore.setMaxConversion({
+            coins: [CoinNameOptions.Platinum],
+            convertTo: CoinNameOptions.Gold,
+          });
+
+          expect(coinsStore.maxConversion).toBe(randInt1 * 10);
+        }
+      });
+
+      it('Sets #maxConversion of multiple coins to gold', () => {
+        const characterStore = useCharacterStore();
+        const coinsStore = useCoinsStore();
+
+        for (let i = 0; i < 100; i++) {
+          coinsStore._maxConversion = 0;
+          const randInt1 = generateRandomInt();
+          const randInt2 = generateRandomInt();
+          const randInt3 = generateRandomInt();
+          const randInt4 = generateRandomInt();
+          characterStore.$state._currentCharacter.coins.copper = randInt1;
+          characterStore.$state._currentCharacter.coins.silver = randInt2;
+          characterStore.$state._currentCharacter.coins.electrum = randInt3;
+          characterStore.$state._currentCharacter.coins.platinum = randInt4;
+
+          coinsStore.setMaxConversion({
+            coins: [
+              CoinNameOptions.Copper,
+              CoinNameOptions.Silver,
+              CoinNameOptions.Electrum,
+              CoinNameOptions.Platinum,
+            ],
+            convertTo: CoinNameOptions.Gold,
+          });
+
+          expect(coinsStore.maxConversion).toBe(
+            Math.floor(randInt1 / 100) +
+              Math.floor(randInt2 / 10) +
+              Math.floor(randInt3 / 2) +
+              randInt4 * 10,
+          );
+        }
+      });
+
+      it('Sets #maxConversion of copper to platinum', () => {
+        const characterStore = useCharacterStore();
+        const coinsStore = useCoinsStore();
+
+        for (let i = 0; i < 100; i++) {
+          coinsStore._maxConversion = 0;
+          const randInt1 = generateRandomInt();
+          characterStore.$state._currentCharacter.coins.copper = randInt1;
+
+          coinsStore.setMaxConversion({
+            coins: [CoinNameOptions.Copper],
+            convertTo: CoinNameOptions.Platinum,
+          });
+
+          expect(coinsStore.maxConversion).toBe(Math.floor(randInt1 / 1000));
+        }
+      });
+
+      it('Sets #maxConversion of silver to platinum', () => {
+        const characterStore = useCharacterStore();
+        const coinsStore = useCoinsStore();
+
+        for (let i = 0; i < 100; i++) {
+          coinsStore._maxConversion = 0;
+          const randInt1 = generateRandomInt();
+          characterStore.$state._currentCharacter.coins.silver = randInt1;
+
+          coinsStore.setMaxConversion({
+            coins: [CoinNameOptions.Silver],
+            convertTo: CoinNameOptions.Platinum,
+          });
+
+          expect(coinsStore.maxConversion).toBe(Math.floor(randInt1 / 100));
+        }
+      });
+
+      it('Sets #maxConversion of electrum to platinum', () => {
+        const characterStore = useCharacterStore();
+        const coinsStore = useCoinsStore();
+
+        for (let i = 0; i < 100; i++) {
+          coinsStore._maxConversion = 0;
+          const randInt1 = generateRandomInt();
+          characterStore.$state._currentCharacter.coins.electrum = randInt1;
+
+          coinsStore.setMaxConversion({
+            coins: [CoinNameOptions.Electrum],
+            convertTo: CoinNameOptions.Platinum,
+          });
+
+          expect(coinsStore.maxConversion).toBe(Math.floor(randInt1 / 20));
+        }
+      });
+
+      it('Sets #maxConversion of gold to platinum', () => {
+        const characterStore = useCharacterStore();
+        const coinsStore = useCoinsStore();
+
+        for (let i = 0; i < 100; i++) {
+          coinsStore._maxConversion = 0;
+          const randInt1 = generateRandomInt();
+          characterStore.$state._currentCharacter.coins.gold = randInt1;
+
+          coinsStore.setMaxConversion({
+            coins: [CoinNameOptions.Gold],
+            convertTo: CoinNameOptions.Platinum,
+          });
+
+          expect(coinsStore.maxConversion).toBe(Math.floor(randInt1 / 10));
+        }
+      });
+
+      it('Sets #maxConversion of multiple coins to platinum', () => {
+        const characterStore = useCharacterStore();
+        const coinsStore = useCoinsStore();
+
+        for (let i = 0; i < 100; i++) {
+          coinsStore._maxConversion = 0;
+          const randInt1 = generateRandomInt();
+          const randInt2 = generateRandomInt();
+          const randInt3 = generateRandomInt();
+          const randInt4 = generateRandomInt();
+          characterStore.$state._currentCharacter.coins.copper = randInt1;
+          characterStore.$state._currentCharacter.coins.silver = randInt2;
+          characterStore.$state._currentCharacter.coins.electrum = randInt3;
+          characterStore.$state._currentCharacter.coins.gold = randInt4;
+
+          coinsStore.setMaxConversion({
+            coins: [
+              CoinNameOptions.Copper,
+              CoinNameOptions.Silver,
+              CoinNameOptions.Electrum,
+              CoinNameOptions.Gold,
+            ],
+            convertTo: CoinNameOptions.Platinum,
+          });
+
+          expect(coinsStore.maxConversion).toBe(
+            Math.floor(randInt1 / 1000) +
+              Math.floor(randInt2 / 100) +
+              Math.floor(randInt3 / 20) +
+              Math.floor(randInt4 / 10),
+          );
+        }
+      });
+    });
+
     describe('#setPlatinum', () => {
       it("Sets #character state's #_currentCharacter.coins.platinum", () => {
         const characterStore = useCharacterStore();
