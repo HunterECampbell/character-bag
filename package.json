@@ -13,7 +13,7 @@
     "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix --ignore-path .gitignore",
     "lint:check": "eslint . --ext .vue,.js,.ts,.jsx,.tsx --ignore-path .gitignore",
     "test": "vitest --environment jsdom --root src/",
-    "type-check": "vue-tsc --noEmit -p tsconfig.vitest.json --composite false"
+    "type:check": "vue-tsc --noEmit -p tsconfig.vitest.json --composite false"
   },
   "dependencies": {
     "@jamescoyle/vue-icon": "^0.1.2",
