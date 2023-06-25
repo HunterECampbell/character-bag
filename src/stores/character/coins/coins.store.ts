@@ -68,192 +68,301 @@ export const useCoinsStore = defineStore('coins', {
     },
 
     convertCoins({
-      coins,
       convertTo,
-      convertMax,
+      convertAmount,
     }: {
-      coins: CoinName[];
       convertTo: CoinName;
-      convertMax: number;
+      convertAmount: number;
     }): void {
       const characterStore = useCharacterStore();
 
-      let count = 0;
+      let total = 0;
 
       switch (convertTo) {
         case CoinNameOptions.Copper:
-          if (coins.includes(CoinNameOptions.Silver)) {
-            while (count < convertMax && characterStore._currentCharacter.coins.silver > 0) {
-              characterStore._currentCharacter.coins.copper += 10;
-              characterStore._currentCharacter.coins.silver--;
-              count++;
-            }
+          while (total < convertAmount && characterStore._currentCharacter.coins.silver > 0) {
+            total += 10;
+            characterStore._currentCharacter.coins.silver--;
           }
-
-          if (coins.includes(CoinNameOptions.Electrum)) {
-            while (count < convertMax && characterStore._currentCharacter.coins.electrum > 0) {
-              characterStore._currentCharacter.coins.copper += 50;
-              characterStore._currentCharacter.coins.electrum--;
-              count++;
-            }
+          while (total < convertAmount && characterStore._currentCharacter.coins.electrum > 0) {
+            total += 50;
+            characterStore._currentCharacter.coins.electrum--;
           }
-
-          if (coins.includes(CoinNameOptions.Gold)) {
-            while (count < convertMax && characterStore._currentCharacter.coins.gold > 0) {
-              characterStore._currentCharacter.coins.copper += 100;
-              characterStore._currentCharacter.coins.gold--;
-              count++;
-            }
+          while (total < convertAmount && characterStore._currentCharacter.coins.gold > 0) {
+            total += 100;
+            characterStore._currentCharacter.coins.gold--;
           }
-
-          if (coins.includes(CoinNameOptions.Platinum)) {
-            while (count < convertMax && characterStore._currentCharacter.coins.platinum > 0) {
-              characterStore._currentCharacter.coins.copper += 1000;
-              characterStore._currentCharacter.coins.platinum--;
-              count++;
-            }
+          while (total < convertAmount && characterStore._currentCharacter.coins.platinum > 0) {
+            total += 1000;
+            characterStore._currentCharacter.coins.platinum--;
           }
+          characterStore._currentCharacter.coins.copper += total;
           break;
 
         case CoinNameOptions.Silver:
-          if (coins.includes(CoinNameOptions.Copper)) {
-            while (count < convertMax && characterStore._currentCharacter.coins.copper >= 10) {
-              characterStore._currentCharacter.coins.silver++;
-              characterStore._currentCharacter.coins.copper -= 10;
-              count++;
-            }
+          while (total < convertAmount && characterStore._currentCharacter.coins.copper >= 10) {
+            total += 1;
+            characterStore._currentCharacter.coins.copper -= 10;
           }
-
-          if (coins.includes(CoinNameOptions.Electrum)) {
-            while (count < convertMax && characterStore._currentCharacter.coins.electrum > 0) {
-              characterStore._currentCharacter.coins.silver += 5;
-              characterStore._currentCharacter.coins.electrum--;
-              count++;
-            }
+          while (total < convertAmount && characterStore._currentCharacter.coins.electrum > 0) {
+            total += 5;
+            characterStore._currentCharacter.coins.electrum--;
           }
-
-          if (coins.includes(CoinNameOptions.Gold)) {
-            while (count < convertMax && characterStore._currentCharacter.coins.gold > 0) {
-              characterStore._currentCharacter.coins.silver += 10;
-              characterStore._currentCharacter.coins.gold--;
-              count++;
-            }
+          while (total < convertAmount && characterStore._currentCharacter.coins.gold > 0) {
+            total += 10;
+            characterStore._currentCharacter.coins.gold--;
           }
-
-          if (coins.includes(CoinNameOptions.Platinum)) {
-            while (count < convertMax && characterStore._currentCharacter.coins.platinum > 0) {
-              characterStore._currentCharacter.coins.silver += 100;
-              characterStore._currentCharacter.coins.platinum--;
-              count++;
-            }
+          while (total < convertAmount && characterStore._currentCharacter.coins.platinum > 0) {
+            total += 100;
+            characterStore._currentCharacter.coins.platinum--;
           }
+          characterStore._currentCharacter.coins.silver += total;
           break;
 
         case CoinNameOptions.Electrum:
-          if (coins.includes(CoinNameOptions.Copper)) {
-            while (count < convertMax && characterStore._currentCharacter.coins.copper >= 50) {
-              characterStore._currentCharacter.coins.electrum++;
-              characterStore._currentCharacter.coins.copper -= 50;
-              count++;
-            }
+          while (total < convertAmount && characterStore._currentCharacter.coins.copper >= 50) {
+            total += 1;
+            characterStore._currentCharacter.coins.copper -= 50;
           }
-
-          if (coins.includes(CoinNameOptions.Silver)) {
-            while (count < convertMax && characterStore._currentCharacter.coins.silver >= 5) {
-              characterStore._currentCharacter.coins.electrum++;
-              characterStore._currentCharacter.coins.silver -= 5;
-              count++;
-            }
+          while (total < convertAmount && characterStore._currentCharacter.coins.silver >= 5) {
+            total += 1;
+            characterStore._currentCharacter.coins.silver -= 5;
           }
-
-          if (coins.includes(CoinNameOptions.Gold)) {
-            while (count < convertMax && characterStore._currentCharacter.coins.gold > 0) {
-              characterStore._currentCharacter.coins.electrum += 2;
-              characterStore._currentCharacter.coins.gold--;
-              count++;
-            }
+          while (total < convertAmount && characterStore._currentCharacter.coins.gold > 0) {
+            total += 2;
+            characterStore._currentCharacter.coins.gold--;
           }
-
-          if (coins.includes(CoinNameOptions.Platinum)) {
-            while (count < convertMax && characterStore._currentCharacter.coins.platinum > 0) {
-              characterStore._currentCharacter.coins.electrum += 20;
-              characterStore._currentCharacter.coins.platinum--;
-              count++;
-            }
+          while (total < convertAmount && characterStore._currentCharacter.coins.platinum > 0) {
+            total += 20;
+            characterStore._currentCharacter.coins.platinum--;
           }
+          characterStore._currentCharacter.coins.electrum += total;
           break;
 
         case CoinNameOptions.Gold:
-          if (coins.includes(CoinNameOptions.Copper)) {
-            while (count < convertMax && characterStore._currentCharacter.coins.copper >= 100) {
-              characterStore._currentCharacter.coins.gold++;
-              characterStore._currentCharacter.coins.copper -= 100;
-              count++;
-            }
+          while (total < convertAmount && characterStore._currentCharacter.coins.copper >= 100) {
+            total += 1;
+            characterStore._currentCharacter.coins.copper -= 100;
           }
-
-          if (coins.includes(CoinNameOptions.Silver)) {
-            while (count < convertMax && characterStore._currentCharacter.coins.silver >= 10) {
-              characterStore._currentCharacter.coins.gold++;
-              characterStore._currentCharacter.coins.silver -= 10;
-              count++;
-            }
+          while (total < convertAmount && characterStore._currentCharacter.coins.silver >= 10) {
+            total += 1;
+            characterStore._currentCharacter.coins.silver -= 10;
           }
-
-          if (coins.includes(CoinNameOptions.Electrum)) {
-            while (count < convertMax && characterStore._currentCharacter.coins.electrum >= 2) {
-              characterStore._currentCharacter.coins.gold++;
-              characterStore._currentCharacter.coins.electrum -= 2;
-              count++;
-            }
+          while (total < convertAmount && characterStore._currentCharacter.coins.electrum >= 2) {
+            total += 1;
+            characterStore._currentCharacter.coins.electrum -= 2;
           }
-
-          if (coins.includes(CoinNameOptions.Platinum)) {
-            while (count < convertMax && characterStore._currentCharacter.coins.platinum > 0) {
-              characterStore._currentCharacter.coins.gold += 10;
-              characterStore._currentCharacter.coins.platinum--;
-              count++;
-            }
+          while (total < convertAmount && characterStore._currentCharacter.coins.platinum > 0) {
+            total += 10;
+            characterStore._currentCharacter.coins.platinum--;
           }
+          characterStore._currentCharacter.coins.gold += total;
           break;
 
         case CoinNameOptions.Platinum:
-          if (coins.includes(CoinNameOptions.Copper)) {
-            while (count < convertMax && characterStore._currentCharacter.coins.copper >= 1000) {
-              characterStore._currentCharacter.coins.platinum++;
-              characterStore._currentCharacter.coins.copper -= 1000;
-              count++;
-            }
+          while (total < convertAmount && characterStore._currentCharacter.coins.copper >= 1000) {
+            total += 1;
+            characterStore._currentCharacter.coins.copper -= 1000;
           }
-
-          if (coins.includes(CoinNameOptions.Silver)) {
-            while (count < convertMax && characterStore._currentCharacter.coins.silver >= 100) {
-              characterStore._currentCharacter.coins.platinum++;
-              characterStore._currentCharacter.coins.silver -= 100;
-              count++;
-            }
+          while (total < convertAmount && characterStore._currentCharacter.coins.silver >= 100) {
+            total += 1;
+            characterStore._currentCharacter.coins.silver -= 100;
           }
-
-          if (coins.includes(CoinNameOptions.Electrum)) {
-            while (count < convertMax && characterStore._currentCharacter.coins.electrum >= 20) {
-              characterStore._currentCharacter.coins.platinum++;
-              characterStore._currentCharacter.coins.electrum -= 20;
-              count++;
-            }
+          while (total < convertAmount && characterStore._currentCharacter.coins.electrum >= 20) {
+            total += 1;
+            characterStore._currentCharacter.coins.electrum -= 20;
           }
-
-          if (coins.includes(CoinNameOptions.Gold)) {
-            while (count < convertMax && characterStore._currentCharacter.coins.gold >= 10) {
-              characterStore._currentCharacter.coins.platinum++;
-              characterStore._currentCharacter.coins.gold -= 10;
-              count++;
-            }
+          while (total < convertAmount && characterStore._currentCharacter.coins.gold >= 10) {
+            total += 1;
+            characterStore._currentCharacter.coins.gold -= 10;
           }
+          characterStore._currentCharacter.coins.platinum += total;
           break;
 
         default:
           break;
       }
+
+      // switch (convertTo) {
+      //   case CoinNameOptions.Copper:
+      //     if (coins.includes(CoinNameOptions.Silver)) {
+      //       while (total + 10 <= convertMax && characterStore._currentCharacter.coins.silver > 0) {
+      //         total += 10;
+      //         characterStore._currentCharacter.coins.silver--;
+      //       }
+      //       characterStore._currentCharacter.coins.copper += total;
+      //     }
+
+      //     if (coins.includes(CoinNameOptions.Electrum)) {
+      //       while (
+      //         total + 50 <= convertMax &&
+      //         characterStore._currentCharacter.coins.electrum > 0
+      //       ) {
+      //         total += 50;
+      //         characterStore._currentCharacter.coins.electrum--;
+      //       }
+      //       characterStore._currentCharacter.coins.copper += total;
+      //     }
+
+      //     if (coins.includes(CoinNameOptions.Gold)) {
+      //       while (total + 100 <= convertMax && characterStore._currentCharacter.coins.gold > 0) {
+      //         total += 100;
+      //         characterStore._currentCharacter.coins.gold--;
+      //       }
+      //       characterStore._currentCharacter.coins.copper += total;
+      //     }
+
+      //     if (coins.includes(CoinNameOptions.Platinum)) {
+      //       while (
+      //         total + 100 <= convertMax &&
+      //         characterStore._currentCharacter.coins.platinum > 0
+      //       ) {
+      //         total += 1000;
+      //         characterStore._currentCharacter.coins.platinum--;
+      //       }
+      //       characterStore._currentCharacter.coins.copper += total;
+      //     }
+      //     break;
+
+      //   case CoinNameOptions.Silver:
+      //     if (coins.includes(CoinNameOptions.Copper)) {
+      //       while (count < convertMax && characterStore._currentCharacter.coins.copper >= 10) {
+      //         characterStore._currentCharacter.coins.silver++;
+      //         characterStore._currentCharacter.coins.copper -= 10;
+      //         count++;
+      //       }
+      //     }
+
+      //     if (coins.includes(CoinNameOptions.Electrum)) {
+      //       while (count < convertMax && characterStore._currentCharacter.coins.electrum > 0) {
+      //         characterStore._currentCharacter.coins.silver += 5;
+      //         characterStore._currentCharacter.coins.electrum--;
+      //         count++;
+      //       }
+      //     }
+
+      //     if (coins.includes(CoinNameOptions.Gold)) {
+      //       while (count < convertMax && characterStore._currentCharacter.coins.gold > 0) {
+      //         characterStore._currentCharacter.coins.silver += 10;
+      //         characterStore._currentCharacter.coins.gold--;
+      //         count++;
+      //       }
+      //     }
+
+      //     if (coins.includes(CoinNameOptions.Platinum)) {
+      //       while (count < convertMax && characterStore._currentCharacter.coins.platinum > 0) {
+      //         characterStore._currentCharacter.coins.silver += 100;
+      //         characterStore._currentCharacter.coins.platinum--;
+      //         count++;
+      //       }
+      //     }
+      //     break;
+
+      //   case CoinNameOptions.Electrum:
+      //     if (coins.includes(CoinNameOptions.Copper)) {
+      //       while (count < convertMax && characterStore._currentCharacter.coins.copper >= 50) {
+      //         characterStore._currentCharacter.coins.electrum++;
+      //         characterStore._currentCharacter.coins.copper -= 50;
+      //         count++;
+      //       }
+      //     }
+
+      //     if (coins.includes(CoinNameOptions.Silver)) {
+      //       while (count < convertMax && characterStore._currentCharacter.coins.silver >= 5) {
+      //         characterStore._currentCharacter.coins.electrum++;
+      //         characterStore._currentCharacter.coins.silver -= 5;
+      //         count++;
+      //       }
+      //     }
+
+      //     if (coins.includes(CoinNameOptions.Gold)) {
+      //       while (count < convertMax && characterStore._currentCharacter.coins.gold > 0) {
+      //         characterStore._currentCharacter.coins.electrum += 2;
+      //         characterStore._currentCharacter.coins.gold--;
+      //         count++;
+      //       }
+      //     }
+
+      //     if (coins.includes(CoinNameOptions.Platinum)) {
+      //       while (count < convertMax && characterStore._currentCharacter.coins.platinum > 0) {
+      //         characterStore._currentCharacter.coins.electrum += 20;
+      //         characterStore._currentCharacter.coins.platinum--;
+      //         count++;
+      //       }
+      //     }
+      //     break;
+
+      //   case CoinNameOptions.Gold:
+      //     if (coins.includes(CoinNameOptions.Copper)) {
+      //       while (count < convertMax && characterStore._currentCharacter.coins.copper >= 100) {
+      //         characterStore._currentCharacter.coins.gold++;
+      //         characterStore._currentCharacter.coins.copper -= 100;
+      //         count++;
+      //       }
+      //     }
+
+      //     if (coins.includes(CoinNameOptions.Silver)) {
+      //       while (count < convertMax && characterStore._currentCharacter.coins.silver >= 10) {
+      //         characterStore._currentCharacter.coins.gold++;
+      //         characterStore._currentCharacter.coins.silver -= 10;
+      //         count++;
+      //       }
+      //     }
+
+      //     if (coins.includes(CoinNameOptions.Electrum)) {
+      //       while (count < convertMax && characterStore._currentCharacter.coins.electrum >= 2) {
+      //         characterStore._currentCharacter.coins.gold++;
+      //         characterStore._currentCharacter.coins.electrum -= 2;
+      //         count++;
+      //       }
+      //     }
+
+      //     if (coins.includes(CoinNameOptions.Platinum)) {
+      //       while (count < convertMax && characterStore._currentCharacter.coins.platinum > 0) {
+      //         characterStore._currentCharacter.coins.gold += 10;
+      //         characterStore._currentCharacter.coins.platinum--;
+      //         count++;
+      //       }
+      //     }
+      //     break;
+
+      //   case CoinNameOptions.Platinum:
+      //     if (coins.includes(CoinNameOptions.Copper)) {
+      //       while (count < convertMax && characterStore._currentCharacter.coins.copper >= 1000) {
+      //         characterStore._currentCharacter.coins.platinum++;
+      //         characterStore._currentCharacter.coins.copper -= 1000;
+      //         count++;
+      //       }
+      //     }
+
+      //     if (coins.includes(CoinNameOptions.Silver)) {
+      //       while (count < convertMax && characterStore._currentCharacter.coins.silver >= 100) {
+      //         characterStore._currentCharacter.coins.platinum++;
+      //         characterStore._currentCharacter.coins.silver -= 100;
+      //         count++;
+      //       }
+      //     }
+
+      //     if (coins.includes(CoinNameOptions.Electrum)) {
+      //       while (count < convertMax && characterStore._currentCharacter.coins.electrum >= 20) {
+      //         characterStore._currentCharacter.coins.platinum++;
+      //         characterStore._currentCharacter.coins.electrum -= 20;
+      //         count++;
+      //       }
+      //     }
+
+      //     if (coins.includes(CoinNameOptions.Gold)) {
+      //       while (count < convertMax && characterStore._currentCharacter.coins.gold >= 10) {
+      //         characterStore._currentCharacter.coins.platinum++;
+      //         characterStore._currentCharacter.coins.gold -= 10;
+      //         count++;
+      //       }
+      //     }
+      //     break;
+
+      //   default:
+      //     break;
+      // }
     },
 
     removeCoins({
@@ -293,86 +402,41 @@ export const useCoinsStore = defineStore('coins', {
       characterStore._currentCharacter.coins.gold = isNaN(value) ? 0 : value;
     },
 
-    setMaxConversion({ coins, convertTo }: { coins?: CoinName[]; convertTo?: CoinName }): void {
+    setMaxConversion(convertTo?: CoinName): void {
       const characterStore = useCharacterStore();
       this._maxConversion = 0;
 
-      if (coins?.length === 0 || !convertTo) return;
+      if (!convertTo) return;
 
-      switch (convertTo) {
-        case CoinNameOptions.Copper:
-          if (coins?.includes(CoinNameOptions.Silver))
-            this._maxConversion += characterStore._currentCharacter.coins.silver * 10;
+      const conversions: { [key: string]: number } = {
+        [CoinNameOptions.Copper]:
+          characterStore._currentCharacter.coins.silver * 10 +
+          characterStore._currentCharacter.coins.electrum * 50 +
+          characterStore._currentCharacter.coins.gold * 100 +
+          characterStore._currentCharacter.coins.platinum * 1000,
+        [CoinNameOptions.Silver]:
+          Math.floor(characterStore._currentCharacter.coins.copper / 10) +
+          characterStore._currentCharacter.coins.electrum * 5 +
+          characterStore._currentCharacter.coins.gold * 10 +
+          characterStore._currentCharacter.coins.platinum * 100,
+        [CoinNameOptions.Electrum]:
+          Math.floor(characterStore._currentCharacter.coins.copper / 50) +
+          Math.floor(characterStore._currentCharacter.coins.silver / 5) +
+          characterStore._currentCharacter.coins.gold * 2 +
+          characterStore._currentCharacter.coins.platinum * 20,
+        [CoinNameOptions.Gold]:
+          Math.floor(characterStore._currentCharacter.coins.copper / 100) +
+          Math.floor(characterStore._currentCharacter.coins.silver / 10) +
+          Math.floor(characterStore._currentCharacter.coins.electrum / 2) +
+          characterStore._currentCharacter.coins.platinum * 10,
+        [CoinNameOptions.Platinum]:
+          Math.floor(characterStore._currentCharacter.coins.copper / 1000) +
+          Math.floor(characterStore._currentCharacter.coins.silver / 100) +
+          Math.floor(characterStore._currentCharacter.coins.electrum / 20) +
+          Math.floor(characterStore._currentCharacter.coins.gold / 10),
+      };
 
-          if (coins?.includes(CoinNameOptions.Electrum))
-            this._maxConversion += characterStore._currentCharacter.coins.electrum * 50;
-
-          if (coins?.includes(CoinNameOptions.Gold))
-            this._maxConversion += characterStore._currentCharacter.coins.gold * 100;
-
-          if (coins?.includes(CoinNameOptions.Platinum))
-            this._maxConversion += characterStore._currentCharacter.coins.platinum * 1000;
-          break;
-
-        case CoinNameOptions.Silver:
-          if (coins?.includes(CoinNameOptions.Copper))
-            this._maxConversion += Math.floor(characterStore._currentCharacter.coins.copper / 10);
-
-          if (coins?.includes(CoinNameOptions.Electrum))
-            this._maxConversion += characterStore._currentCharacter.coins.electrum * 5;
-
-          if (coins?.includes(CoinNameOptions.Gold))
-            this._maxConversion += characterStore._currentCharacter.coins.gold * 10;
-
-          if (coins?.includes(CoinNameOptions.Platinum))
-            this._maxConversion += characterStore._currentCharacter.coins.platinum * 100;
-          break;
-
-        case CoinNameOptions.Electrum:
-          if (coins?.includes(CoinNameOptions.Copper))
-            this._maxConversion += Math.floor(characterStore._currentCharacter.coins.copper / 50);
-
-          if (coins?.includes(CoinNameOptions.Silver))
-            this._maxConversion += Math.floor(characterStore._currentCharacter.coins.silver / 5);
-
-          if (coins?.includes(CoinNameOptions.Gold))
-            this._maxConversion += characterStore._currentCharacter.coins.gold * 2;
-
-          if (coins?.includes(CoinNameOptions.Platinum))
-            this._maxConversion += characterStore._currentCharacter.coins.platinum * 20;
-          break;
-
-        case CoinNameOptions.Gold:
-          if (coins?.includes(CoinNameOptions.Copper))
-            this._maxConversion += Math.floor(characterStore._currentCharacter.coins.copper / 100);
-
-          if (coins?.includes(CoinNameOptions.Silver))
-            this._maxConversion += Math.floor(characterStore._currentCharacter.coins.silver / 10);
-
-          if (coins?.includes(CoinNameOptions.Electrum))
-            this._maxConversion += Math.floor(characterStore._currentCharacter.coins.electrum / 2);
-
-          if (coins?.includes(CoinNameOptions.Platinum))
-            this._maxConversion += characterStore._currentCharacter.coins.platinum * 10;
-          break;
-
-        case CoinNameOptions.Platinum:
-          if (coins?.includes(CoinNameOptions.Copper))
-            this._maxConversion += Math.floor(characterStore._currentCharacter.coins.copper / 1000);
-
-          if (coins?.includes(CoinNameOptions.Silver))
-            this._maxConversion += Math.floor(characterStore._currentCharacter.coins.silver / 100);
-
-          if (coins?.includes(CoinNameOptions.Electrum))
-            this._maxConversion += Math.floor(characterStore._currentCharacter.coins.electrum / 20);
-
-          if (coins?.includes(CoinNameOptions.Gold))
-            this._maxConversion += Math.floor(characterStore._currentCharacter.coins.gold / 10);
-          break;
-
-        default:
-          break;
-      }
+      this._maxConversion = conversions[convertTo];
     },
 
     setPlatinum(value: number): void {
