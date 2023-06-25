@@ -28,7 +28,13 @@ const emitClick = (): void => {
 
 <style lang="scss" scoped>
 .alignment-display {
-  background: $secondary-background;
+  background: $primary-background;
+  border: solid 5px $primary;
+
+  &:hover {
+    background: $primary-background;
+    border-color: $primary !important;
+  }
 
   .alignment-icon {
     fill: $primary-text;

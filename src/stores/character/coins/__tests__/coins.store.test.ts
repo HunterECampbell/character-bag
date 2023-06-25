@@ -9,6 +9,16 @@ describe('stores/coins/coins.store', () => {
     createTestingPinia({ stubActions: false });
   });
 
+  describe('#state', () => {
+    it('Has expected initial state', () => {
+      const coinsStore = useCoinsStore();
+
+      expect(coinsStore.$state).toEqual({
+        _maxConversion: 0,
+      });
+    });
+  });
+
   describe('#getters', () => {
     describe('#copper', () => {
       it("Returns #character state's #_currentCharacter.coins.copper", () => {
@@ -37,6 +47,15 @@ describe('stores/coins/coins.store', () => {
         characterStore.$state._currentCharacter.coins.gold = 10;
 
         expect(coinsStore.gold).toBe(characterStore.$state._currentCharacter.coins.gold);
+      });
+    });
+
+    describe('#maxConversion', () => {
+      it("Returns #state's #_maxConversion", () => {
+        const coinsStore = useCoinsStore();
+        coinsStore._maxConversion = 15;
+
+        expect(coinsStore.maxConversion).toBe(coinsStore._maxConversion);
       });
     });
 
@@ -171,691 +190,276 @@ describe('stores/coins/coins.store', () => {
     });
 
     describe('#convertCoins', () => {
-      const min = 1;
-      const max = 1000000;
-      const generateRandomInt = (): number => Math.floor(Math.random() * (max - min + 1) + min);
+      describe('Converts to copper', () => {
+        it('Adds #convertAmount + remaining amount to #_currentCharacter.coins.copper', () => {
+          const characterStore = useCharacterStore();
+          const coinsStore = useCoinsStore();
 
-      it("Converts copper to silver in #character state's #_currentCharacter.coins", () => {
-        const characterStore = useCharacterStore();
-        const coinsStore = useCoinsStore();
+          characterStore.$state._currentCharacter.coins.copper = 0;
+          characterStore.$state._currentCharacter.coins.silver = 100;
+          characterStore.$state._currentCharacter.coins.electrum = 100;
+          characterStore.$state._currentCharacter.coins.gold = 100;
+          characterStore.$state._currentCharacter.coins.platinum = 100;
 
-        for (let i = 0; i < 100; i++) {
-          const randInt1 = generateRandomInt();
-          const randInt2 = generateRandomInt();
-          characterStore.$state._currentCharacter.coins.copper = randInt1;
-          characterStore.$state._currentCharacter.coins.silver = randInt2;
+          coinsStore.convertCoins({ convertTo: CoinNameOptions.Copper, convertAmount: 10 });
 
-          coinsStore.convertCoins({
-            coins: [CoinNameOptions.Copper],
-            convertTo: CoinNameOptions.Silver,
-          });
+          expect(characterStore.$state._currentCharacter.coins.copper).toBe(10);
+          expect(characterStore.$state._currentCharacter.coins.silver).toBe(99);
+          expect(characterStore.$state._currentCharacter.coins.electrum).toBe(100);
+          expect(characterStore.$state._currentCharacter.coins.gold).toBe(100);
+          expect(characterStore.$state._currentCharacter.coins.platinum).toBe(100);
 
-          expect(characterStore.$state._currentCharacter.coins.copper).toBe(randInt1 % 10);
-          expect(characterStore.$state._currentCharacter.coins.silver).toBe(
-            randInt2 + Math.floor(randInt1 / 10),
-          );
-        }
-      });
+          coinsStore.convertCoins({ convertTo: CoinNameOptions.Copper, convertAmount: 11 });
 
-      it("Converts copper to electrum in #character state's #_currentCharacter.coins", () => {
-        const characterStore = useCharacterStore();
-        const coinsStore = useCoinsStore();
+          expect(characterStore.$state._currentCharacter.coins.copper).toBe(30);
+          expect(characterStore.$state._currentCharacter.coins.silver).toBe(97);
+          expect(characterStore.$state._currentCharacter.coins.electrum).toBe(100);
+          expect(characterStore.$state._currentCharacter.coins.gold).toBe(100);
+          expect(characterStore.$state._currentCharacter.coins.platinum).toBe(100);
 
-        for (let i = 0; i < 100; i++) {
-          const randInt1 = generateRandomInt();
-          const randInt2 = generateRandomInt();
-          characterStore.$state._currentCharacter.coins.copper = randInt1;
-          characterStore.$state._currentCharacter.coins.electrum = randInt2;
+          coinsStore.convertCoins({ convertTo: CoinNameOptions.Copper, convertAmount: 1500 });
 
-          coinsStore.convertCoins({
-            coins: [CoinNameOptions.Copper],
-            convertTo: CoinNameOptions.Electrum,
-          });
-
-          expect(characterStore.$state._currentCharacter.coins.copper).toBe(randInt1 % 50);
-          expect(characterStore.$state._currentCharacter.coins.electrum).toBe(
-            randInt2 + Math.floor(randInt1 / 50),
-          );
-        }
-      });
-
-      it("Converts copper to gold in #character state's #_currentCharacter.coins", () => {
-        const characterStore = useCharacterStore();
-        const coinsStore = useCoinsStore();
-
-        for (let i = 0; i < 100; i++) {
-          const randInt1 = generateRandomInt();
-          const randInt2 = generateRandomInt();
-          characterStore.$state._currentCharacter.coins.copper = randInt1;
-          characterStore.$state._currentCharacter.coins.gold = randInt2;
-
-          coinsStore.convertCoins({
-            coins: [CoinNameOptions.Copper],
-            convertTo: CoinNameOptions.Gold,
-          });
-
-          expect(characterStore.$state._currentCharacter.coins.copper).toBe(randInt1 % 100);
-          expect(characterStore.$state._currentCharacter.coins.gold).toBe(
-            randInt2 + Math.floor(randInt1 / 100),
-          );
-        }
-      });
-
-      it("Converts copper to platinum in #character state's #_currentCharacter.coins", () => {
-        const characterStore = useCharacterStore();
-        const coinsStore = useCoinsStore();
-
-        for (let i = 0; i < 100; i++) {
-          const randInt1 = generateRandomInt();
-          const randInt2 = generateRandomInt();
-          characterStore.$state._currentCharacter.coins.copper = randInt1;
-          characterStore.$state._currentCharacter.coins.platinum = randInt2;
-
-          coinsStore.convertCoins({
-            coins: [CoinNameOptions.Copper],
-            convertTo: CoinNameOptions.Platinum,
-          });
-
-          expect(characterStore.$state._currentCharacter.coins.copper).toBe(randInt1 % 1000);
-          expect(characterStore.$state._currentCharacter.coins.platinum).toBe(
-            randInt2 + Math.floor(randInt1 / 1000),
-          );
-        }
-      });
-
-      it("Converts silver to copper in #character state's #_currentCharacter.coins", () => {
-        const characterStore = useCharacterStore();
-        const coinsStore = useCoinsStore();
-
-        for (let i = 0; i < 100; i++) {
-          const randInt1 = generateRandomInt();
-          const randInt2 = generateRandomInt();
-          characterStore.$state._currentCharacter.coins.silver = randInt1;
-          characterStore.$state._currentCharacter.coins.copper = randInt2;
-
-          coinsStore.convertCoins({
-            coins: [CoinNameOptions.Silver],
-            convertTo: CoinNameOptions.Copper,
-          });
-
+          expect(characterStore.$state._currentCharacter.coins.copper).toBe(1550);
           expect(characterStore.$state._currentCharacter.coins.silver).toBe(0);
-          expect(characterStore.$state._currentCharacter.coins.copper).toBe(
-            randInt2 + randInt1 * 10,
-          );
-        }
-      });
-
-      it("Converts silver to electrum in #character state's #_currentCharacter.coins", () => {
-        const characterStore = useCharacterStore();
-        const coinsStore = useCoinsStore();
-
-        for (let i = 0; i < 100; i++) {
-          const randInt1 = generateRandomInt();
-          const randInt2 = generateRandomInt();
-          characterStore.$state._currentCharacter.coins.silver = randInt1;
-          characterStore.$state._currentCharacter.coins.electrum = randInt2;
-
-          coinsStore.convertCoins({
-            coins: [CoinNameOptions.Silver],
-            convertTo: CoinNameOptions.Electrum,
-          });
-
-          expect(characterStore.$state._currentCharacter.coins.silver).toBe(randInt1 % 5);
-          expect(characterStore.$state._currentCharacter.coins.electrum).toBe(
-            randInt2 + Math.floor(randInt1 / 5),
-          );
-        }
-      });
-
-      it("Converts silver to gold in #character state's #_currentCharacter.coins", () => {
-        const characterStore = useCharacterStore();
-        const coinsStore = useCoinsStore();
-
-        for (let i = 0; i < 100; i++) {
-          const randInt1 = generateRandomInt();
-          const randInt2 = generateRandomInt();
-          characterStore.$state._currentCharacter.coins.silver = randInt1;
-          characterStore.$state._currentCharacter.coins.gold = randInt2;
-
-          coinsStore.convertCoins({
-            coins: [CoinNameOptions.Silver],
-            convertTo: CoinNameOptions.Gold,
-          });
-
-          expect(characterStore.$state._currentCharacter.coins.silver).toBe(randInt1 % 10);
-          expect(characterStore.$state._currentCharacter.coins.gold).toBe(
-            randInt2 + Math.floor(randInt1 / 10),
-          );
-        }
-      });
-
-      it("Converts silver to platinum in #character state's #_currentCharacter.coins", () => {
-        const characterStore = useCharacterStore();
-        const coinsStore = useCoinsStore();
-
-        for (let i = 0; i < 100; i++) {
-          const randInt1 = generateRandomInt();
-          const randInt2 = generateRandomInt();
-          characterStore.$state._currentCharacter.coins.silver = randInt1;
-          characterStore.$state._currentCharacter.coins.platinum = randInt2;
-
-          coinsStore.convertCoins({
-            coins: [CoinNameOptions.Silver],
-            convertTo: CoinNameOptions.Platinum,
-          });
-
-          expect(characterStore.$state._currentCharacter.coins.silver).toBe(randInt1 % 100);
-          expect(characterStore.$state._currentCharacter.coins.platinum).toBe(
-            randInt2 + Math.floor(randInt1 / 100),
-          );
-        }
-      });
-
-      it("Converts electrum to copper in #character state's #_currentCharacter.coins", () => {
-        const characterStore = useCharacterStore();
-        const coinsStore = useCoinsStore();
-
-        for (let i = 0; i < 100; i++) {
-          const randInt1 = generateRandomInt();
-          const randInt2 = generateRandomInt();
-          characterStore.$state._currentCharacter.coins.electrum = randInt1;
-          characterStore.$state._currentCharacter.coins.copper = randInt2;
-
-          coinsStore.convertCoins({
-            coins: [CoinNameOptions.Electrum],
-            convertTo: CoinNameOptions.Copper,
-          });
-
-          expect(characterStore.$state._currentCharacter.coins.electrum).toBe(0);
-          expect(characterStore.$state._currentCharacter.coins.copper).toBe(
-            randInt2 + randInt1 * 50,
-          );
-        }
-      });
-
-      it("Converts electrum to silver in #character state's #_currentCharacter.coins", () => {
-        const characterStore = useCharacterStore();
-        const coinsStore = useCoinsStore();
-
-        for (let i = 0; i < 100; i++) {
-          const randInt1 = generateRandomInt();
-          const randInt2 = generateRandomInt();
-          characterStore.$state._currentCharacter.coins.electrum = randInt1;
-          characterStore.$state._currentCharacter.coins.silver = randInt2;
-
-          coinsStore.convertCoins({
-            coins: [CoinNameOptions.Electrum],
-            convertTo: CoinNameOptions.Silver,
-          });
-
-          expect(characterStore.$state._currentCharacter.coins.electrum).toBe(0);
-          expect(characterStore.$state._currentCharacter.coins.silver).toBe(
-            randInt2 + randInt1 * 5,
-          );
-        }
-      });
-
-      it("Converts electrum to gold in #character state's #_currentCharacter.coins", () => {
-        const characterStore = useCharacterStore();
-        const coinsStore = useCoinsStore();
-
-        for (let i = 0; i < 100; i++) {
-          const randInt1 = generateRandomInt();
-          const randInt2 = generateRandomInt();
-          characterStore.$state._currentCharacter.coins.electrum = randInt1;
-          characterStore.$state._currentCharacter.coins.gold = randInt2;
-
-          coinsStore.convertCoins({
-            coins: [CoinNameOptions.Electrum],
-            convertTo: CoinNameOptions.Gold,
-          });
-
-          expect(characterStore.$state._currentCharacter.coins.electrum).toBe(randInt1 % 2);
-          expect(characterStore.$state._currentCharacter.coins.gold).toBe(
-            randInt2 + Math.floor(randInt1 / 2),
-          );
-        }
-      });
-
-      it("Converts electrum to platinum in #character state's #_currentCharacter.coins", () => {
-        const characterStore = useCharacterStore();
-        const coinsStore = useCoinsStore();
-
-        for (let i = 0; i < 100; i++) {
-          const randInt1 = generateRandomInt();
-          const randInt2 = generateRandomInt();
-          characterStore.$state._currentCharacter.coins.electrum = randInt1;
-          characterStore.$state._currentCharacter.coins.platinum = randInt2;
-
-          coinsStore.convertCoins({
-            coins: [CoinNameOptions.Electrum],
-            convertTo: CoinNameOptions.Platinum,
-          });
-
-          expect(characterStore.$state._currentCharacter.coins.electrum).toBe(randInt1 % 20);
-          expect(characterStore.$state._currentCharacter.coins.platinum).toBe(
-            randInt2 + Math.floor(randInt1 / 20),
-          );
-        }
-      });
-
-      it("Converts gold to copper in #character state's #_currentCharacter.coins", () => {
-        const characterStore = useCharacterStore();
-        const coinsStore = useCoinsStore();
-
-        for (let i = 0; i < 100; i++) {
-          const randInt1 = generateRandomInt();
-          const randInt2 = generateRandomInt();
-          characterStore.$state._currentCharacter.coins.gold = randInt1;
-          characterStore.$state._currentCharacter.coins.copper = randInt2;
-
-          coinsStore.convertCoins({
-            coins: [CoinNameOptions.Gold],
-            convertTo: CoinNameOptions.Copper,
-          });
-
-          expect(characterStore.$state._currentCharacter.coins.gold).toBe(0);
-          expect(characterStore.$state._currentCharacter.coins.copper).toBe(
-            randInt2 + randInt1 * 100,
-          );
-        }
-      });
-
-      it("Converts gold to silver in #character state's #_currentCharacter.coins", () => {
-        const characterStore = useCharacterStore();
-        const coinsStore = useCoinsStore();
-
-        for (let i = 0; i < 100; i++) {
-          const randInt1 = generateRandomInt();
-          const randInt2 = generateRandomInt();
-          characterStore.$state._currentCharacter.coins.gold = randInt1;
-          characterStore.$state._currentCharacter.coins.silver = randInt2;
-
-          coinsStore.convertCoins({
-            coins: [CoinNameOptions.Gold],
-            convertTo: CoinNameOptions.Silver,
-          });
-
-          expect(characterStore.$state._currentCharacter.coins.gold).toBe(0);
-          expect(characterStore.$state._currentCharacter.coins.silver).toBe(
-            randInt2 + randInt1 * 10,
-          );
-        }
-      });
-
-      it("Converts gold to electrum in #character state's #_currentCharacter.coins", () => {
-        const characterStore = useCharacterStore();
-        const coinsStore = useCoinsStore();
-
-        for (let i = 0; i < 100; i++) {
-          const randInt1 = generateRandomInt();
-          const randInt2 = generateRandomInt();
-          characterStore.$state._currentCharacter.coins.gold = randInt1;
-          characterStore.$state._currentCharacter.coins.electrum = randInt2;
-
-          coinsStore.convertCoins({
-            coins: [CoinNameOptions.Gold],
-            convertTo: CoinNameOptions.Electrum,
-          });
-
-          expect(characterStore.$state._currentCharacter.coins.gold).toBe(0);
-          expect(characterStore.$state._currentCharacter.coins.electrum).toBe(
-            randInt2 + randInt1 * 2,
-          );
-        }
-      });
-
-      it("Converts gold to platinum in #character state's #_currentCharacter.coins", () => {
-        const characterStore = useCharacterStore();
-        const coinsStore = useCoinsStore();
-
-        for (let i = 0; i < 100; i++) {
-          const randInt1 = generateRandomInt();
-          const randInt2 = generateRandomInt();
-          characterStore.$state._currentCharacter.coins.gold = randInt1;
-          characterStore.$state._currentCharacter.coins.platinum = randInt2;
-
-          coinsStore.convertCoins({
-            coins: [CoinNameOptions.Gold],
-            convertTo: CoinNameOptions.Platinum,
-          });
-
-          expect(characterStore.$state._currentCharacter.coins.gold).toBe(randInt1 % 10);
-          expect(characterStore.$state._currentCharacter.coins.platinum).toBe(
-            randInt2 + Math.floor(randInt1 / 10),
-          );
-        }
-      });
-
-      it("Converts platinum to copper in #character state's #_currentCharacter.coins", () => {
-        const characterStore = useCharacterStore();
-        const coinsStore = useCoinsStore();
-
-        for (let i = 0; i < 100; i++) {
-          const randInt1 = generateRandomInt();
-          const randInt2 = generateRandomInt();
-          characterStore.$state._currentCharacter.coins.platinum = randInt1;
-          characterStore.$state._currentCharacter.coins.copper = randInt2;
-
-          coinsStore.convertCoins({
-            coins: [CoinNameOptions.Platinum],
-            convertTo: CoinNameOptions.Copper,
-          });
-
-          expect(characterStore.$state._currentCharacter.coins.platinum).toBe(0);
-          expect(characterStore.$state._currentCharacter.coins.copper).toBe(
-            randInt2 + randInt1 * 1000,
-          );
-        }
-      });
-
-      it("Converts platinum to silver in #character state's #_currentCharacter.coins", () => {
-        const characterStore = useCharacterStore();
-        const coinsStore = useCoinsStore();
-
-        for (let i = 0; i < 100; i++) {
-          const randInt1 = generateRandomInt();
-          const randInt2 = generateRandomInt();
-          characterStore.$state._currentCharacter.coins.platinum = randInt1;
-          characterStore.$state._currentCharacter.coins.silver = randInt2;
-
-          coinsStore.convertCoins({
-            coins: [CoinNameOptions.Platinum],
-            convertTo: CoinNameOptions.Silver,
-          });
-
-          expect(characterStore.$state._currentCharacter.coins.platinum).toBe(0);
-          expect(characterStore.$state._currentCharacter.coins.silver).toBe(
-            randInt2 + randInt1 * 100,
-          );
-        }
-      });
-
-      it("Converts platinum to electrum in #character state's #_currentCharacter.coins", () => {
-        const characterStore = useCharacterStore();
-        const coinsStore = useCoinsStore();
-
-        for (let i = 0; i < 100; i++) {
-          const randInt1 = generateRandomInt();
-          const randInt2 = generateRandomInt();
-          characterStore.$state._currentCharacter.coins.platinum = randInt1;
-          characterStore.$state._currentCharacter.coins.electrum = randInt2;
-
-          coinsStore.convertCoins({
-            coins: [CoinNameOptions.Platinum],
-            convertTo: CoinNameOptions.Electrum,
-          });
-
-          expect(characterStore.$state._currentCharacter.coins.platinum).toBe(0);
-          expect(characterStore.$state._currentCharacter.coins.electrum).toBe(
-            randInt2 + randInt1 * 20,
-          );
-        }
-      });
-
-      it("Converts platinum to gold in #character state's #_currentCharacter.coins", () => {
-        const characterStore = useCharacterStore();
-        const coinsStore = useCoinsStore();
-
-        for (let i = 0; i < 100; i++) {
-          const randInt1 = generateRandomInt();
-          const randInt2 = generateRandomInt();
-          characterStore.$state._currentCharacter.coins.platinum = randInt1;
-          characterStore.$state._currentCharacter.coins.gold = randInt2;
-
-          coinsStore.convertCoins({
-            coins: [CoinNameOptions.Platinum],
-            convertTo: CoinNameOptions.Gold,
-          });
-
-          expect(characterStore.$state._currentCharacter.coins.platinum).toBe(0);
-          expect(characterStore.$state._currentCharacter.coins.gold).toBe(randInt2 + randInt1 * 10);
-        }
-      });
-
-      it("Converts multiple coins to copper in #character state's #_currentCharacter.coins", () => {
-        const characterStore = useCharacterStore();
-        const coinsStore = useCoinsStore();
-
-        for (let i = 0; i < 100; i++) {
-          const randInt1 = generateRandomInt();
-          const randInt2 = generateRandomInt();
-          const randInt3 = generateRandomInt();
-          const randInt4 = generateRandomInt();
-          const randInt5 = generateRandomInt();
-          characterStore.$state._currentCharacter.coins.silver = randInt1;
-          characterStore.$state._currentCharacter.coins.electrum = randInt2;
-          characterStore.$state._currentCharacter.coins.gold = randInt3;
-          characterStore.$state._currentCharacter.coins.platinum = randInt4;
-          characterStore.$state._currentCharacter.coins.copper = randInt5;
-
-          coinsStore.convertCoins({
-            coins: [
-              CoinNameOptions.Silver,
-              CoinNameOptions.Electrum,
-              CoinNameOptions.Gold,
-              CoinNameOptions.Platinum,
-            ],
-            convertTo: CoinNameOptions.Copper,
-          });
-
+          expect(characterStore.$state._currentCharacter.coins.electrum).toBe(89);
+          expect(characterStore.$state._currentCharacter.coins.gold).toBe(100);
+          expect(characterStore.$state._currentCharacter.coins.platinum).toBe(100);
+        });
+
+        it("Doesn't exceed the #_maxConversion", () => {
+          const characterStore = useCharacterStore();
+          const coinsStore = useCoinsStore();
+
+          characterStore.$state._currentCharacter.coins.copper = 0;
+          characterStore.$state._currentCharacter.coins.silver = 1;
+          characterStore.$state._currentCharacter.coins.electrum = 0;
+          characterStore.$state._currentCharacter.coins.gold = 0;
+          characterStore.$state._currentCharacter.coins.platinum = 0;
+
+          coinsStore.convertCoins({ convertTo: CoinNameOptions.Copper, convertAmount: 100 });
+
+          expect(characterStore.$state._currentCharacter.coins.copper).toBe(10);
           expect(characterStore.$state._currentCharacter.coins.silver).toBe(0);
           expect(characterStore.$state._currentCharacter.coins.electrum).toBe(0);
           expect(characterStore.$state._currentCharacter.coins.gold).toBe(0);
           expect(characterStore.$state._currentCharacter.coins.platinum).toBe(0);
-          expect(characterStore.$state._currentCharacter.coins.copper).toBe(
-            randInt5 + randInt1 * 10 + randInt2 * 50 + randInt3 * 100 + randInt4 * 1000,
-          );
-        }
+        });
       });
 
-      it("Converts multiple coins to silver in #character state's #_currentCharacter.coins", () => {
-        const characterStore = useCharacterStore();
-        const coinsStore = useCoinsStore();
+      describe('Converts to silver', () => {
+        it('Adds #convertAmount + remaining amount to #_currentCharacter.coins.silver', () => {
+          const characterStore = useCharacterStore();
+          const coinsStore = useCoinsStore();
 
-        for (let i = 0; i < 100; i++) {
-          const randInt1 = generateRandomInt();
-          const randInt2 = generateRandomInt();
-          const randInt3 = generateRandomInt();
-          const randInt4 = generateRandomInt();
-          const randInt5 = generateRandomInt();
-          characterStore.$state._currentCharacter.coins.copper = randInt1;
-          characterStore.$state._currentCharacter.coins.electrum = randInt2;
-          characterStore.$state._currentCharacter.coins.gold = randInt3;
-          characterStore.$state._currentCharacter.coins.platinum = randInt4;
-          characterStore.$state._currentCharacter.coins.silver = randInt5;
+          characterStore.$state._currentCharacter.coins.copper = 100;
+          characterStore.$state._currentCharacter.coins.silver = 0;
+          characterStore.$state._currentCharacter.coins.electrum = 100;
+          characterStore.$state._currentCharacter.coins.gold = 100;
+          characterStore.$state._currentCharacter.coins.platinum = 100;
 
-          coinsStore.convertCoins({
-            coins: [
-              CoinNameOptions.Copper,
-              CoinNameOptions.Electrum,
-              CoinNameOptions.Gold,
-              CoinNameOptions.Platinum,
-            ],
-            convertTo: CoinNameOptions.Silver,
-          });
+          coinsStore.convertCoins({ convertTo: CoinNameOptions.Silver, convertAmount: 10 });
 
-          expect(characterStore.$state._currentCharacter.coins.copper).toBe(randInt1 % 10);
+          expect(characterStore.$state._currentCharacter.coins.copper).toBe(0);
+          expect(characterStore.$state._currentCharacter.coins.silver).toBe(10);
+          expect(characterStore.$state._currentCharacter.coins.electrum).toBe(100);
+          expect(characterStore.$state._currentCharacter.coins.gold).toBe(100);
+          expect(characterStore.$state._currentCharacter.coins.platinum).toBe(100);
+
+          coinsStore.convertCoins({ convertTo: CoinNameOptions.Silver, convertAmount: 10 });
+
+          expect(characterStore.$state._currentCharacter.coins.copper).toBe(0);
+          expect(characterStore.$state._currentCharacter.coins.silver).toBe(20);
+          expect(characterStore.$state._currentCharacter.coins.electrum).toBe(98);
+          expect(characterStore.$state._currentCharacter.coins.gold).toBe(100);
+          expect(characterStore.$state._currentCharacter.coins.platinum).toBe(100);
+
+          coinsStore.convertCoins({ convertTo: CoinNameOptions.Silver, convertAmount: 1002 });
+
+          expect(characterStore.$state._currentCharacter.coins.copper).toBe(0);
+          expect(characterStore.$state._currentCharacter.coins.silver).toBe(1030);
+          expect(characterStore.$state._currentCharacter.coins.electrum).toBe(0);
+          expect(characterStore.$state._currentCharacter.coins.gold).toBe(48);
+          expect(characterStore.$state._currentCharacter.coins.platinum).toBe(100);
+        });
+
+        it("Doesn't exceed the #_maxConversion", () => {
+          const characterStore = useCharacterStore();
+          const coinsStore = useCoinsStore();
+
+          characterStore.$state._currentCharacter.coins.copper = 0;
+          characterStore.$state._currentCharacter.coins.silver = 0;
+          characterStore.$state._currentCharacter.coins.electrum = 1;
+          characterStore.$state._currentCharacter.coins.gold = 0;
+          characterStore.$state._currentCharacter.coins.platinum = 0;
+
+          coinsStore.convertCoins({ convertTo: CoinNameOptions.Silver, convertAmount: 100 });
+
+          expect(characterStore.$state._currentCharacter.coins.copper).toBe(0);
+          expect(characterStore.$state._currentCharacter.coins.silver).toBe(5);
           expect(characterStore.$state._currentCharacter.coins.electrum).toBe(0);
           expect(characterStore.$state._currentCharacter.coins.gold).toBe(0);
           expect(characterStore.$state._currentCharacter.coins.platinum).toBe(0);
-          expect(characterStore.$state._currentCharacter.coins.silver).toBe(
-            randInt5 + Math.floor(randInt1 / 10) + randInt2 * 5 + randInt3 * 10 + randInt4 * 100,
-          );
-        }
+        });
       });
 
-      it("Converts multiple coins to electrum in #character state's #_currentCharacter.coins", () => {
-        const characterStore = useCharacterStore();
-        const coinsStore = useCoinsStore();
+      describe('Converts to electrum', () => {
+        it('Adds #convertAmount + remaining amount to #_currentCharacter.coins.electrum', () => {
+          const characterStore = useCharacterStore();
+          const coinsStore = useCoinsStore();
 
-        for (let i = 0; i < 100; i++) {
-          const randInt1 = generateRandomInt();
-          const randInt2 = generateRandomInt();
-          const randInt3 = generateRandomInt();
-          const randInt4 = generateRandomInt();
-          const randInt5 = generateRandomInt();
-          characterStore.$state._currentCharacter.coins.copper = randInt1;
-          characterStore.$state._currentCharacter.coins.silver = randInt2;
-          characterStore.$state._currentCharacter.coins.gold = randInt3;
-          characterStore.$state._currentCharacter.coins.platinum = randInt4;
-          characterStore.$state._currentCharacter.coins.electrum = randInt5;
+          characterStore.$state._currentCharacter.coins.copper = 100;
+          characterStore.$state._currentCharacter.coins.silver = 100;
+          characterStore.$state._currentCharacter.coins.electrum = 0;
+          characterStore.$state._currentCharacter.coins.gold = 100;
+          characterStore.$state._currentCharacter.coins.platinum = 100;
 
-          coinsStore.convertCoins({
-            coins: [
-              CoinNameOptions.Copper,
-              CoinNameOptions.Silver,
-              CoinNameOptions.Gold,
-              CoinNameOptions.Platinum,
-            ],
-            convertTo: CoinNameOptions.Electrum,
-          });
+          coinsStore.convertCoins({ convertTo: CoinNameOptions.Electrum, convertAmount: 10 });
 
-          expect(characterStore.$state._currentCharacter.coins.copper).toBe(randInt1 % 50);
-          expect(characterStore.$state._currentCharacter.coins.silver).toBe(randInt2 % 5);
+          expect(characterStore.$state._currentCharacter.coins.copper).toBe(0);
+          expect(characterStore.$state._currentCharacter.coins.silver).toBe(60);
+          expect(characterStore.$state._currentCharacter.coins.electrum).toBe(10);
+          expect(characterStore.$state._currentCharacter.coins.gold).toBe(100);
+          expect(characterStore.$state._currentCharacter.coins.platinum).toBe(100);
+
+          coinsStore.convertCoins({ convertTo: CoinNameOptions.Electrum, convertAmount: 10 });
+
+          expect(characterStore.$state._currentCharacter.coins.copper).toBe(0);
+          expect(characterStore.$state._currentCharacter.coins.silver).toBe(10);
+          expect(characterStore.$state._currentCharacter.coins.electrum).toBe(20);
+          expect(characterStore.$state._currentCharacter.coins.gold).toBe(100);
+          expect(characterStore.$state._currentCharacter.coins.platinum).toBe(100);
+
+          coinsStore.convertCoins({ convertTo: CoinNameOptions.Electrum, convertAmount: 102 });
+
+          expect(characterStore.$state._currentCharacter.coins.copper).toBe(0);
+          expect(characterStore.$state._currentCharacter.coins.silver).toBe(0);
+          expect(characterStore.$state._currentCharacter.coins.electrum).toBe(122);
+          expect(characterStore.$state._currentCharacter.coins.gold).toBe(50);
+          expect(characterStore.$state._currentCharacter.coins.platinum).toBe(100);
+        });
+
+        it("Doesn't exceed the #_maxConversion", () => {
+          const characterStore = useCharacterStore();
+          const coinsStore = useCoinsStore();
+
+          characterStore.$state._currentCharacter.coins.copper = 0;
+          characterStore.$state._currentCharacter.coins.silver = 0;
+          characterStore.$state._currentCharacter.coins.electrum = 0;
+          characterStore.$state._currentCharacter.coins.gold = 1;
+          characterStore.$state._currentCharacter.coins.platinum = 0;
+
+          coinsStore.convertCoins({ convertTo: CoinNameOptions.Electrum, convertAmount: 100 });
+
+          expect(characterStore.$state._currentCharacter.coins.copper).toBe(0);
+          expect(characterStore.$state._currentCharacter.coins.silver).toBe(0);
+          expect(characterStore.$state._currentCharacter.coins.electrum).toBe(2);
           expect(characterStore.$state._currentCharacter.coins.gold).toBe(0);
           expect(characterStore.$state._currentCharacter.coins.platinum).toBe(0);
-          expect(characterStore.$state._currentCharacter.coins.electrum).toBe(
-            randInt5 +
-              Math.floor(randInt1 / 50) +
-              Math.floor(randInt2 / 5) +
-              randInt3 * 2 +
-              randInt4 * 20,
-          );
-        }
+        });
       });
 
-      it("Converts multiple coins to gold in #character state's #_currentCharacter.coins", () => {
-        const characterStore = useCharacterStore();
-        const coinsStore = useCoinsStore();
+      describe('Converts to gold', () => {
+        it('Adds #convertAmount + remaining amount to #_currentCharacter.coins.gold', () => {
+          const characterStore = useCharacterStore();
+          const coinsStore = useCoinsStore();
 
-        for (let i = 0; i < 100; i++) {
-          const randInt1 = generateRandomInt();
-          const randInt2 = generateRandomInt();
-          const randInt3 = generateRandomInt();
-          const randInt4 = generateRandomInt();
-          const randInt5 = generateRandomInt();
-          characterStore.$state._currentCharacter.coins.copper = randInt1;
-          characterStore.$state._currentCharacter.coins.silver = randInt2;
-          characterStore.$state._currentCharacter.coins.electrum = randInt3;
-          characterStore.$state._currentCharacter.coins.platinum = randInt4;
-          characterStore.$state._currentCharacter.coins.gold = randInt5;
+          characterStore.$state._currentCharacter.coins.copper = 100;
+          characterStore.$state._currentCharacter.coins.silver = 100;
+          characterStore.$state._currentCharacter.coins.electrum = 100;
+          characterStore.$state._currentCharacter.coins.gold = 0;
+          characterStore.$state._currentCharacter.coins.platinum = 100;
 
-          coinsStore.convertCoins({
-            coins: [
-              CoinNameOptions.Copper,
-              CoinNameOptions.Silver,
-              CoinNameOptions.Electrum,
-              CoinNameOptions.Platinum,
-            ],
-            convertTo: CoinNameOptions.Gold,
-          });
+          coinsStore.convertCoins({ convertTo: CoinNameOptions.Gold, convertAmount: 10 });
 
-          expect(characterStore.$state._currentCharacter.coins.copper).toBe(randInt1 % 100);
-          expect(characterStore.$state._currentCharacter.coins.silver).toBe(randInt2 % 10);
-          expect(characterStore.$state._currentCharacter.coins.electrum).toBe(randInt3 % 2);
+          expect(characterStore.$state._currentCharacter.coins.copper).toBe(0);
+          expect(characterStore.$state._currentCharacter.coins.silver).toBe(10);
+          expect(characterStore.$state._currentCharacter.coins.electrum).toBe(100);
+          expect(characterStore.$state._currentCharacter.coins.gold).toBe(10);
+          expect(characterStore.$state._currentCharacter.coins.platinum).toBe(100);
+
+          coinsStore.convertCoins({ convertTo: CoinNameOptions.Gold, convertAmount: 10 });
+
+          expect(characterStore.$state._currentCharacter.coins.copper).toBe(0);
+          expect(characterStore.$state._currentCharacter.coins.silver).toBe(0);
+          expect(characterStore.$state._currentCharacter.coins.electrum).toBe(82);
+          expect(characterStore.$state._currentCharacter.coins.gold).toBe(20);
+          expect(characterStore.$state._currentCharacter.coins.platinum).toBe(100);
+
+          coinsStore.convertCoins({ convertTo: CoinNameOptions.Gold, convertAmount: 102 });
+
+          expect(characterStore.$state._currentCharacter.coins.copper).toBe(0);
+          expect(characterStore.$state._currentCharacter.coins.silver).toBe(0);
+          expect(characterStore.$state._currentCharacter.coins.electrum).toBe(0);
+          expect(characterStore.$state._currentCharacter.coins.gold).toBe(131);
+          expect(characterStore.$state._currentCharacter.coins.platinum).toBe(93);
+        });
+
+        it("Doesn't exceed the #_maxConversion", () => {
+          const characterStore = useCharacterStore();
+          const coinsStore = useCoinsStore();
+
+          characterStore.$state._currentCharacter.coins.copper = 0;
+          characterStore.$state._currentCharacter.coins.silver = 0;
+          characterStore.$state._currentCharacter.coins.electrum = 0;
+          characterStore.$state._currentCharacter.coins.gold = 0;
+          characterStore.$state._currentCharacter.coins.platinum = 1;
+
+          coinsStore.convertCoins({ convertTo: CoinNameOptions.Gold, convertAmount: 100 });
+
+          expect(characterStore.$state._currentCharacter.coins.copper).toBe(0);
+          expect(characterStore.$state._currentCharacter.coins.silver).toBe(0);
+          expect(characterStore.$state._currentCharacter.coins.electrum).toBe(0);
+          expect(characterStore.$state._currentCharacter.coins.gold).toBe(10);
           expect(characterStore.$state._currentCharacter.coins.platinum).toBe(0);
-          expect(characterStore.$state._currentCharacter.coins.gold).toBe(
-            randInt5 +
-              Math.floor(randInt1 / 100) +
-              Math.floor(randInt2 / 10) +
-              Math.floor(randInt3 / 2) +
-              randInt4 * 10,
-          );
-        }
+        });
       });
 
-      it("Converts multiple coins to platinum in #character state's #_currentCharacter.coins", () => {
-        const characterStore = useCharacterStore();
-        const coinsStore = useCoinsStore();
+      describe('Converts to platinum', () => {
+        it('Adds #convertAmount + remaining amount to #_currentCharacter.coins.platinum', () => {
+          const characterStore = useCharacterStore();
+          const coinsStore = useCoinsStore();
 
-        for (let i = 0; i < 100; i++) {
-          const randInt1 = generateRandomInt();
-          const randInt2 = generateRandomInt();
-          const randInt3 = generateRandomInt();
-          const randInt4 = generateRandomInt();
-          const randInt5 = generateRandomInt();
-          characterStore.$state._currentCharacter.coins.copper = randInt1;
-          characterStore.$state._currentCharacter.coins.silver = randInt2;
-          characterStore.$state._currentCharacter.coins.electrum = randInt3;
-          characterStore.$state._currentCharacter.coins.gold = randInt4;
-          characterStore.$state._currentCharacter.coins.platinum = randInt5;
+          characterStore.$state._currentCharacter.coins.copper = 1000;
+          characterStore.$state._currentCharacter.coins.silver = 100;
+          characterStore.$state._currentCharacter.coins.electrum = 100;
+          characterStore.$state._currentCharacter.coins.gold = 100;
+          characterStore.$state._currentCharacter.coins.platinum = 0;
 
-          coinsStore.convertCoins({
-            coins: [
-              CoinNameOptions.Copper,
-              CoinNameOptions.Silver,
-              CoinNameOptions.Electrum,
-              CoinNameOptions.Gold,
-            ],
-            convertTo: CoinNameOptions.Platinum,
-          });
+          coinsStore.convertCoins({ convertTo: CoinNameOptions.Platinum, convertAmount: 10 });
 
-          expect(characterStore.$state._currentCharacter.coins.copper).toBe(randInt1 % 1000);
-          expect(characterStore.$state._currentCharacter.coins.silver).toBe(randInt2 % 100);
-          expect(characterStore.$state._currentCharacter.coins.electrum).toBe(randInt3 % 20);
-          expect(characterStore.$state._currentCharacter.coins.gold).toBe(randInt4 % 10);
-          expect(characterStore.$state._currentCharacter.coins.platinum).toBe(
-            randInt5 +
-              Math.floor(randInt1 / 1000) +
-              Math.floor(randInt2 / 100) +
-              Math.floor(randInt3 / 20) +
-              Math.floor(randInt4 / 10),
-          );
-        }
-      });
+          expect(characterStore.$state._currentCharacter.coins.copper).toBe(0);
+          expect(characterStore.$state._currentCharacter.coins.silver).toBe(0);
+          expect(characterStore.$state._currentCharacter.coins.electrum).toBe(0);
+          expect(characterStore.$state._currentCharacter.coins.gold).toBe(70);
+          expect(characterStore.$state._currentCharacter.coins.platinum).toBe(10);
 
-      it('Does not convert matching coin types', () => {
-        const characterStore = useCharacterStore();
-        const coinsStore = useCoinsStore();
+          coinsStore.convertCoins({ convertTo: CoinNameOptions.Platinum, convertAmount: 5 });
 
-        for (let i = 0; i < 100; i++) {
-          const randInt1 = generateRandomInt();
-          const randInt2 = generateRandomInt();
-          const randInt3 = generateRandomInt();
-          const randInt4 = generateRandomInt();
-          const randInt5 = generateRandomInt();
-          characterStore.$state._currentCharacter.coins.copper = randInt1;
-          characterStore.$state._currentCharacter.coins.silver = randInt2;
-          characterStore.$state._currentCharacter.coins.electrum = randInt3;
-          characterStore.$state._currentCharacter.coins.gold = randInt4;
-          characterStore.$state._currentCharacter.coins.platinum = randInt5;
+          expect(characterStore.$state._currentCharacter.coins.copper).toBe(0);
+          expect(characterStore.$state._currentCharacter.coins.silver).toBe(0);
+          expect(characterStore.$state._currentCharacter.coins.electrum).toBe(0);
+          expect(characterStore.$state._currentCharacter.coins.gold).toBe(20);
+          expect(characterStore.$state._currentCharacter.coins.platinum).toBe(15);
+        });
 
-          coinsStore.convertCoins({
-            coins: [CoinNameOptions.Copper],
-            convertTo: CoinNameOptions.Copper,
-          });
+        it("Doesn't exceed the #_maxConversion", () => {
+          const characterStore = useCharacterStore();
+          const coinsStore = useCoinsStore();
 
-          expect(characterStore.$state._currentCharacter.coins.copper).toBe(randInt1);
+          characterStore.$state._currentCharacter.coins.copper = 0;
+          characterStore.$state._currentCharacter.coins.silver = 0;
+          characterStore.$state._currentCharacter.coins.electrum = 0;
+          characterStore.$state._currentCharacter.coins.gold = 10;
+          characterStore.$state._currentCharacter.coins.platinum = 0;
 
-          coinsStore.convertCoins({
-            coins: [CoinNameOptions.Silver],
-            convertTo: CoinNameOptions.Silver,
-          });
+          coinsStore.convertCoins({ convertTo: CoinNameOptions.Platinum, convertAmount: 100 });
 
-          expect(characterStore.$state._currentCharacter.coins.silver).toBe(randInt2);
-
-          coinsStore.convertCoins({
-            coins: [CoinNameOptions.Electrum],
-            convertTo: CoinNameOptions.Electrum,
-          });
-
-          expect(characterStore.$state._currentCharacter.coins.electrum).toBe(randInt3);
-
-          coinsStore.convertCoins({
-            coins: [CoinNameOptions.Gold],
-            convertTo: CoinNameOptions.Gold,
-          });
-
-          expect(characterStore.$state._currentCharacter.coins.gold).toBe(randInt4);
-
-          coinsStore.convertCoins({
-            coins: [CoinNameOptions.Platinum],
-            convertTo: CoinNameOptions.Platinum,
-          });
-
-          expect(characterStore.$state._currentCharacter.coins.platinum).toBe(randInt5);
-        }
+          expect(characterStore.$state._currentCharacter.coins.copper).toBe(0);
+          expect(characterStore.$state._currentCharacter.coins.silver).toBe(0);
+          expect(characterStore.$state._currentCharacter.coins.electrum).toBe(0);
+          expect(characterStore.$state._currentCharacter.coins.gold).toBe(0);
+          expect(characterStore.$state._currentCharacter.coins.platinum).toBe(1);
+        });
       });
     });
 
@@ -1036,6 +640,152 @@ describe('stores/coins/coins.store', () => {
         coinsStore.setGold('0--0');
 
         expect(characterStore.$state._currentCharacter.coins.gold).toBe(0);
+      });
+    });
+
+    describe('#setMaxConversion', () => {
+      const min = 1;
+      const max = 100;
+      const generateRandomInt = (): number => Math.floor(Math.random() * (max - min + 1) + min);
+
+      it('Sets #maxConversion to 0 if no coin is provided', () => {
+        const coinsStore = useCoinsStore();
+        coinsStore._maxConversion = 10;
+
+        coinsStore.setMaxConversion();
+
+        expect(coinsStore.maxConversion).toBe(0);
+      });
+
+      it('Sets #maxConversion to what all coins would equal if they were all copper', () => {
+        const characterStore = useCharacterStore();
+        const coinsStore = useCoinsStore();
+
+        for (let i = 0; i < 100; i++) {
+          const randInt1 = generateRandomInt();
+          const randInt2 = generateRandomInt();
+          const randInt3 = generateRandomInt();
+          const randInt4 = generateRandomInt();
+          const randInt5 = generateRandomInt();
+
+          characterStore.$state._currentCharacter.coins.copper = randInt1;
+          characterStore.$state._currentCharacter.coins.silver = randInt2;
+          characterStore.$state._currentCharacter.coins.electrum = randInt3;
+          characterStore.$state._currentCharacter.coins.gold = randInt4;
+          characterStore.$state._currentCharacter.coins.platinum = randInt5;
+
+          coinsStore.setMaxConversion(CoinNameOptions.Copper);
+
+          expect(coinsStore.maxConversion).toBe(
+            randInt2 * 10 + randInt3 * 50 + randInt4 * 100 + randInt5 * 1000,
+          );
+        }
+      });
+
+      it('Sets #maxConversion to what all coins would equal if they were all silver', () => {
+        const characterStore = useCharacterStore();
+        const coinsStore = useCoinsStore();
+
+        for (let i = 0; i < 100; i++) {
+          const randInt1 = generateRandomInt();
+          const randInt2 = generateRandomInt();
+          const randInt3 = generateRandomInt();
+          const randInt4 = generateRandomInt();
+          const randInt5 = generateRandomInt();
+
+          characterStore.$state._currentCharacter.coins.copper = randInt1;
+          characterStore.$state._currentCharacter.coins.silver = randInt2;
+          characterStore.$state._currentCharacter.coins.electrum = randInt3;
+          characterStore.$state._currentCharacter.coins.gold = randInt4;
+          characterStore.$state._currentCharacter.coins.platinum = randInt5;
+
+          coinsStore.setMaxConversion(CoinNameOptions.Silver);
+
+          expect(coinsStore.maxConversion).toBe(
+            Math.floor(randInt1 / 10) + randInt3 * 5 + randInt4 * 10 + randInt5 * 100,
+          );
+        }
+      });
+
+      it('Sets #maxConversion to what all coins would equal if they were all electrum', () => {
+        const characterStore = useCharacterStore();
+        const coinsStore = useCoinsStore();
+
+        for (let i = 0; i < 100; i++) {
+          const randInt1 = generateRandomInt();
+          const randInt2 = generateRandomInt();
+          const randInt3 = generateRandomInt();
+          const randInt4 = generateRandomInt();
+          const randInt5 = generateRandomInt();
+
+          characterStore.$state._currentCharacter.coins.copper = randInt1;
+          characterStore.$state._currentCharacter.coins.silver = randInt2;
+          characterStore.$state._currentCharacter.coins.electrum = randInt3;
+          characterStore.$state._currentCharacter.coins.gold = randInt4;
+          characterStore.$state._currentCharacter.coins.platinum = randInt5;
+
+          coinsStore.setMaxConversion(CoinNameOptions.Electrum);
+
+          expect(coinsStore.maxConversion).toBe(
+            Math.floor(randInt1 / 50) + Math.floor(randInt2 / 5) + randInt4 * 2 + randInt5 * 20,
+          );
+        }
+      });
+
+      it('Sets #maxConversion to what all coins would equal if they were all gold', () => {
+        const characterStore = useCharacterStore();
+        const coinsStore = useCoinsStore();
+
+        for (let i = 0; i < 100; i++) {
+          const randInt1 = generateRandomInt();
+          const randInt2 = generateRandomInt();
+          const randInt3 = generateRandomInt();
+          const randInt4 = generateRandomInt();
+          const randInt5 = generateRandomInt();
+
+          characterStore.$state._currentCharacter.coins.copper = randInt1;
+          characterStore.$state._currentCharacter.coins.silver = randInt2;
+          characterStore.$state._currentCharacter.coins.electrum = randInt3;
+          characterStore.$state._currentCharacter.coins.gold = randInt4;
+          characterStore.$state._currentCharacter.coins.platinum = randInt5;
+
+          coinsStore.setMaxConversion(CoinNameOptions.Gold);
+
+          expect(coinsStore.maxConversion).toBe(
+            Math.floor(randInt1 / 100) +
+              Math.floor(randInt2 / 10) +
+              Math.floor(randInt3 / 2) +
+              randInt5 * 10,
+          );
+        }
+      });
+
+      it('Sets #maxConversion to what all coins would equal if they were all platinum', () => {
+        const characterStore = useCharacterStore();
+        const coinsStore = useCoinsStore();
+
+        for (let i = 0; i < 100; i++) {
+          const randInt1 = generateRandomInt();
+          const randInt2 = generateRandomInt();
+          const randInt3 = generateRandomInt();
+          const randInt4 = generateRandomInt();
+          const randInt5 = generateRandomInt();
+
+          characterStore.$state._currentCharacter.coins.copper = randInt1;
+          characterStore.$state._currentCharacter.coins.silver = randInt2;
+          characterStore.$state._currentCharacter.coins.electrum = randInt3;
+          characterStore.$state._currentCharacter.coins.gold = randInt4;
+          characterStore.$state._currentCharacter.coins.platinum = randInt5;
+
+          coinsStore.setMaxConversion(CoinNameOptions.Platinum);
+
+          expect(coinsStore.maxConversion).toBe(
+            Math.floor(randInt1 / 1000) +
+              Math.floor(randInt2 / 100) +
+              Math.floor(randInt3 / 20) +
+              Math.floor(randInt4 / 10),
+          );
+        }
       });
     });
 

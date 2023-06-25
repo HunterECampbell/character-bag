@@ -14,8 +14,8 @@ const props = defineProps<{
   value?: string;
 }>();
 
-const emitBlur = (): void => {
-  emit('blur');
+const emitBlur = (e: Event): void => {
+  emit('blur', (e.target as HTMLInputElement).value);
 };
 const handleInput = (e: Event): void => {
   emit('input', (e.target as HTMLInputElement).value);
