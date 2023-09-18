@@ -18,7 +18,7 @@ const props = defineProps<{
 const clearIfNumberAndZero = ref(false);
 
 const emitBlur = (e: Event): void => {
-  clearIfNumberAndZero.value = false;
+  resetClearIfNumberAndZero();
   emit('blur', (e.target as HTMLInputElement).value);
 };
 const handleInput = (e: Event): void => {
@@ -26,6 +26,9 @@ const handleInput = (e: Event): void => {
   emit('update:model-value', (e.target as HTMLInputElement).value);
 };
 
+const resetClearIfNumberAndZero = (): void => {
+  clearIfNumberAndZero.value = false;
+};
 const setClearIfNumberAndZero = (): void => {
   clearIfNumberAndZero.value = props.value === '0' || props.modelValue === '0';
 };
@@ -47,7 +50,7 @@ const setClearIfNumberAndZero = (): void => {
       @blur="emitBlur"
       @input="
         handleInput($event);
-        clearIfNumberAndZero = false;
+        resetClearIfNumberAndZero();
       "
     />
     <label :for="`my-input-${props.name}`" class="my-input-label transition">

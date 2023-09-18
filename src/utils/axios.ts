@@ -9,6 +9,8 @@ const setupAxios = (): AxiosInstance => {
 
   axiosInstance.defaults.withCredentials = true;
 
+  // TODO: Fix TS error
+  // @ts-expect-error Updated npm dependencies and this is now an invalid type
   axiosInstance.interceptors.request.use(requestInterceptors);
   axiosInstance.interceptors.response.use(responseInterceptors, responseErrorInterceptors);
 
