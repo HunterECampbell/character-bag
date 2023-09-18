@@ -45,7 +45,10 @@ const setClearIfNumberAndZero = (): void => {
       :disabled="props.disabled"
       @focus="setClearIfNumberAndZero"
       @blur="emitBlur"
-      @input="handleInput"
+      @input="
+        handleInput($event);
+        clearIfNumberAndZero = false;
+      "
     />
     <label :for="`my-input-${props.name}`" class="my-input-label transition">
       {{ props.name }}
