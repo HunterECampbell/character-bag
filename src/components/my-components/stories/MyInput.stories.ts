@@ -24,5 +24,8 @@ type Story = StoryObj<typeof MyInput>;
 export const NumberDefault: Story = {
   args: {
     type: 'number',
+    name: 'Number Default',
+    title: 'Number Default',
+    value: '0',
   },
 };

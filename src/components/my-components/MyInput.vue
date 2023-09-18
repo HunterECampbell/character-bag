@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { ref } from 'vue';
 import type { InputType } from '@/types';
 
 const emit = defineEmits(['blur', 'input', 'update:model-value']);
@@ -14,12 +15,19 @@ const props = defineProps<{
   value?: string;
 }>();
 
+const clearIfNumberAndZero = ref(false);
+
 const emitBlur = (e: Event): void => {
+  clearIfNumberAndZero.value = false;
   emit('blur', (e.target as HTMLInputElement).value);
 };
 const handleInput = (e: Event): void => {
   emit('input', (e.target as HTMLInputElement).value);
   emit('update:model-value', (e.target as HTMLInputElement).value);
+};
+
+const setClearIfNumberAndZero = (): void => {
+  clearIfNumberAndZero.value = props.value === '0' || props.modelValue === '0';
 };
 </script>
 
@@ -30,11 +38,12 @@ const handleInput = (e: Event): void => {
       class="my-input px-3 py-1 rounded-sm transition"
       :class="{ 'number-input': props.type === 'number' }"
       :title="props.title || props.name"
-      :type="type"
-      :value="modelValue ?? value"
-      :max="max"
-      :min="min"
-      :disabled="disabled"
+      :type="props.type"
+      :value="clearIfNumberAndZero ? '' : props.modelValue ?? props.value"
+      :max="props.max"
+      :min="props.min"
+      :disabled="props.disabled"
+      @focus="setClearIfNumberAndZero"
       @blur="emitBlur"
       @input="handleInput"
     />
