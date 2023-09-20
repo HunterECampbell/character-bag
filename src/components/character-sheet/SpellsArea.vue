@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed } from 'vue';
+import { computed, onMounted } from 'vue';
 import { useCharacterStore } from '@/stores/character/character.store';
 import { useSpellsStore } from '@/stores/character/spells/spells.store';
 
@@ -7,6 +7,10 @@ import MyTextarea from '../my-components/MyTextarea.vue';
 
 const characterStore = useCharacterStore();
 const spellsStore = useSpellsStore();
+
+onMounted(async () => {
+  await spellsStore.getSpellbook();
+});
 
 const spellComponentsComputed = computed({
   get(): string {
