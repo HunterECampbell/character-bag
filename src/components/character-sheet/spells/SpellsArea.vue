@@ -3,7 +3,8 @@ import { computed, onMounted } from 'vue';
 import { useCharacterStore } from '@/stores/character/character.store';
 import { useSpellsStore } from '@/stores/character/spells/spells.store';
 
-import MyTextarea from '../my-components/MyTextarea.vue';
+import MyTextarea from '@/components/my-components/MyTextarea.vue';
+import NullSpellbook from './NullSpellbook.vue';
 
 const characterStore = useCharacterStore();
 const spellsStore = useSpellsStore();
@@ -34,6 +35,10 @@ const setSpellComponents = (value: string): void => {
     <h1 id="spells-title" class="header my-0">
       {{ $t('character_sheet.spells.title') }}
     </h1>
+
+    <section id="spellbook-area" class="mt-6">
+      <NullSpellbook v-if="spellsStore.spellbook === null" />
+    </section>
 
     <my-textarea
       class="mt-6"

@@ -21,7 +21,7 @@ import DeathSaves from '@/components/character-sheet/DeathSaves.vue';
 import QuickStats from '@/components/character-sheet/QuickStats.vue';
 import CoinsArea from '@/components/character-sheet/CoinsArea.vue';
 import EquipmentArea from '@/components/character-sheet/EquipmentArea.vue';
-import SpellsArea from '@/components/character-sheet/SpellsArea.vue';
+import SpellsArea from '@/components/character-sheet/spells/SpellsArea.vue';
 import AbilityScores from '@/components/character-sheet/AbilityScores.vue';
 import SkillsArea from '@/components/character-sheet/SkillsArea.vue';
 import RacialTraits from '@/components/character-sheet/RacialTraits.vue';
