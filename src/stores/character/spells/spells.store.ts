@@ -7,16 +7,16 @@ export const useSpellsStore = defineStore('spells', {
   },
 
   getters: {
-    spells: (): string => {
+    spellComponents: (): string => {
       const characterStore = useCharacterStore();
-      return characterStore._currentCharacter.spells;
+      return characterStore._currentCharacter.spellComponents;
     },
   },
 
   actions: {
-    setSpells(value: string): void {
+    setSpellComponents(value: string): void {
       const characterStore = useCharacterStore();
-      characterStore._currentCharacter.spells = value;
+      characterStore._currentCharacter.spellComponents = value;
     },
   },
 });

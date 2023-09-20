@@ -9,27 +9,29 @@ describe('stores/character/spells.store', () => {
   });
 
   describe('#getters', () => {
-    describe('#spells', () => {
+    describe('#spellComponents', () => {
       it("Returns #character state's #_currentCharacter.spells", () => {
         const characterStore = useCharacterStore();
         const spellsStore = useSpellsStore();
-        characterStore.$state._currentCharacter.spells = 'Test Spells';
-        expect(spellsStore.spells).toBe(characterStore.$state._currentCharacter.spells);
+        characterStore.$state._currentCharacter.spellComponents = 'Test Spell Components';
+        expect(spellsStore.spellComponents).toBe(
+          characterStore.$state._currentCharacter.spellComponents,
+        );
       });
     });
   });
 
   describe('#actions', () => {
-    describe('#setSpells', () => {
-      it("Sets #character state's #_currentCharacter.spells", () => {
+    describe('#setSpellComponents', () => {
+      it("Sets #character state's #_currentCharacter.spellComponents", () => {
         const characterStore = useCharacterStore();
         const spellsStore = useSpellsStore();
-        characterStore.$state._currentCharacter.spells = '';
-        const newSpells = 'Test Spells';
+        characterStore.$state._currentCharacter.spellComponents = '';
+        const newSpellComponents = 'Test Spell Components';
 
-        spellsStore.setSpells(newSpells);
+        spellsStore.setSpellComponents(newSpellComponents);
 
-        expect(characterStore.$state._currentCharacter.spells).toBe(newSpells);
+        expect(characterStore.$state._currentCharacter.spellComponents).toBe(newSpellComponents);
       });
     });
   });

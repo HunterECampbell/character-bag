@@ -374,7 +374,8 @@
       "title": "Equipment"
     },
     "spells": {
-      "title": "Spells"
+      "title": "Spells",
+      "spell_components": "Spell Components"
     },
     "ability_scores": {
       "title": "Ability Scores",

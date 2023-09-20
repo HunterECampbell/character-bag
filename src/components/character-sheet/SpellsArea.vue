@@ -8,20 +8,20 @@ import MyTextarea from '../my-components/MyTextarea.vue';
 const characterStore = useCharacterStore();
 const spellsStore = useSpellsStore();
 
-const spellsComputed = computed({
+const spellComponentsComputed = computed({
   get(): string {
-    return spellsStore.spells;
+    return spellsStore.spellComponents;
   },
   set(value: string): void {
-    spellsStore.setSpells(value);
+    spellsStore.setSpellComponents(value);
   },
 });
 
 const saveCharacter = async (): Promise<void> => {
   await characterStore.saveCharacter(characterStore.currentCharacter);
 };
-const setSpells = (value: string): void => {
-  spellsComputed.value = value;
+const setSpellComponents = (value: string): void => {
+  spellComponentsComputed.value = value;
 };
 </script>
 
@@ -33,9 +33,9 @@ const setSpells = (value: string): void => {
 
     <my-textarea
       class="mt-6"
-      :name="$t('character_sheet.spells.title')"
-      :value="spellsComputed"
-      @input="setSpells"
+      :name="$t('character_sheet.spells.spell_components')"
+      :value="spellComponentsComputed"
+      @input="setSpellComponents"
       @blur="saveCharacter"
     />
   </section>
