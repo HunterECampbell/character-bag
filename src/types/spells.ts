@@ -1,4 +1,5 @@
 export interface Spell {
+  characterUUIDs: string[];
   spellUUID: string;
   spellName: string;
   spellLevel: SpellLevel;
@@ -17,7 +18,7 @@ export interface Spell {
 
 export interface Spellbook {
   userID: string;
-  spellbook: (Spell & { characterUUIDs: string[] })[];
+  spellbook: Spell[];
 }
 
 export type SpellLevel = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
