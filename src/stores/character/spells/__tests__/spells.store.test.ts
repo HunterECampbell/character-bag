@@ -4,9 +4,25 @@ import { initialState, useCharacterStore } from '@/stores/character/character.st
 import { useSpellsStore, type SpellStoreState } from '../spells.store';
 import { mockSpellbook } from '../mocks';
 
+import * as api from '../spells.api';
+import type { Spellbook } from '@/types';
+
+vi.mock('../spells.api', () => {
+  return {
+    createSpellbook: vi.fn(),
+    getSpellbook: vi.fn(),
+    saveSpellbook: vi.fn(),
+  };
+});
+
 describe('stores/character/spells.store', () => {
   beforeEach(() => {
     createTestingPinia({ initialState, stubActions: false });
+  });
+
+  afterEach(() => {
+    vi.clearAllMocks();
+    vi.restoreAllMocks();
   });
 
   describe('#state', () => {
@@ -191,6 +207,54 @@ describe('stores/character/spells.store', () => {
   });
 
   describe('#actions', () => {
+    describe('#createSpellbook', () => {
+      it('Calls the #api.createSpellbook', async () => {
+        const retSpellbook: Spellbook = { userID: '1', spellbook: [] };
+        vi.mocked(api.createSpellbook).mockResolvedValue(retSpellbook);
+        const characterStore = useCharacterStore();
+        const spellsStore = useSpellsStore();
+        characterStore._currentCharacter.userID = '1';
+        spellsStore._spellbook = { userID: '', spellbook: [] };
+        const { userID } = characterStore._currentCharacter;
+
+        await spellsStore.createSpellbook();
+
+        expect(api.createSpellbook).toHaveBeenCalledOnce();
+        expect(api.createSpellbook).toHaveBeenCalledWith(userID);
+        expect(spellsStore._spellbook).toEqual(retSpellbook);
+      });
+    });
+
+    describe('#getSpellbook', () => {
+      it('Calls the #api.getSpellbook', async () => {
+        vi.mocked(api.getSpellbook).mockResolvedValue(mockSpellbook);
+        const characterStore = useCharacterStore();
+        const spellsStore = useSpellsStore();
+        characterStore._currentCharacter.userID = '1';
+        spellsStore._spellbook = { userID: '', spellbook: [] };
+        const { userID } = characterStore._currentCharacter;
+
+        await spellsStore.getSpellbook();
+
+        expect(api.getSpellbook).toHaveBeenCalledOnce();
+        expect(api.getSpellbook).toHaveBeenCalledWith(userID);
+        expect(spellsStore._spellbook).toEqual(mockSpellbook);
+      });
+    });
+
+    describe('#saveSpellbook', () => {
+      it('Calls the #api.saveSpellbook', async () => {
+        vi.mocked(api.saveSpellbook);
+        const spellsStore = useSpellsStore();
+        spellsStore._spellbook = { userID: '', spellbook: [] };
+
+        await spellsStore.saveSpellbook(mockSpellbook);
+
+        expect(api.saveSpellbook).toHaveBeenCalledOnce();
+        expect(api.saveSpellbook).toHaveBeenCalledWith(mockSpellbook);
+      });
+    });
+
     describe('#setSpellComponents', () => {
       it("Sets #character state's #_currentCharacter.spellComponents", () => {
         const characterStore = useCharacterStore();

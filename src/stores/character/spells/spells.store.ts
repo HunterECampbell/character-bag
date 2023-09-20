@@ -1,6 +1,9 @@
 import { defineStore } from 'pinia';
+
+import * as api from './spells.api';
+
 import { useCharacterStore } from '../character.store';
-import type { Spell, Spellbook, SpellLevel, SpellSlots } from '@/types';
+import type { Spell, Spellbook, SpellSlots } from '@/types';
 
 export interface SpellStoreState {
   _spellbook: Spellbook;
@@ -196,6 +199,18 @@ export const useSpellsStore = defineStore('spells', {
   },
 
   actions: {
+    async createSpellbook(): Promise<void> {
+      const characterStore = useCharacterStore();
+      this._spellbook = await api.createSpellbook(characterStore._currentCharacter.userID);
+    },
+    async getSpellbook(): Promise<void> {
+      const characterStore = useCharacterStore();
+      this._spellbook = await api.getSpellbook(characterStore._currentCharacter.userID);
+    },
+    async saveSpellbook(spellbook: Spellbook): Promise<void> {
+      this._spellbook = spellbook;
+      await api.saveSpellbook(this._spellbook);
+    },
     setSpellComponents(value: string): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.spellComponents = value;
