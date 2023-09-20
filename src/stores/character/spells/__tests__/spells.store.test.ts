@@ -1,7 +1,7 @@
 import { createTestingPinia } from '@pinia/testing';
 
-import { initialState, useCharacterStore } from '@/stores/character/character.store';
-import { useSpellsStore, type SpellStoreState } from '../spells.store';
+import { useCharacterStore } from '@/stores/character/character.store';
+import { initialState, useSpellsStore, type SpellStoreState } from '../spells.store';
 import { mockSpellbook } from '../mocks';
 
 import * as api from '../spells.api';
@@ -15,7 +15,7 @@ vi.mock('../spells.api', () => {
   };
 });
 
-describe('stores/character/spells.store', () => {
+describe('stores/character/spells/spells.store', () => {
   beforeEach(() => {
     createTestingPinia({ initialState, stubActions: false });
   });

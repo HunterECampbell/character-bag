@@ -14,5 +14,5 @@ export async function getSpellbook(userID: string): Promise<Spellbook> {
 }
 
 export async function saveSpellbook(spellbook: Spellbook): Promise<void> {
-  await axiosInstance.put<void>('/v1/spellbook/', spellbook);
+  await axiosInstance.put<void>('/v1/spellbook', spellbook);
 }
