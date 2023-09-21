@@ -77,7 +77,7 @@ const openCreateModal = (): void => {
       id="create-modal"
       class="modal"
       width="60%"
-      :finish-button-label="$t('character_sheet.spells.null_spellbook.buttons.create')"
+      :finish-button-label="$t('character_sheet.spells.null_spellbook.buttons.create_abbreviated')"
       @click-outside="cancelCreateSpellbook"
       @cancel-click="cancelCreateSpellbook"
       @finish-click="createSpellbook"
@@ -122,7 +122,8 @@ const openCreateModal = (): void => {
   #actions-area {
     justify-content: center;
 
-    ::v-deep(.my-button):first-child {
+    #left-area,
+    #right-area {
       margin-bottom: 16px;
     }
   }

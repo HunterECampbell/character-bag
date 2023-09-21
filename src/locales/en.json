@@ -383,7 +383,8 @@
         "buttons": {
           "find": "Look For Spellbook",
           "searching": "Searching...",
-          "create": "Create Spellbook"
+          "create": "Create Spellbook",
+          "create_abbreviated": "Create"
         }
       }
     },
