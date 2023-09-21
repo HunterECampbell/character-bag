@@ -378,7 +378,7 @@
       "spell_components": "Spell Components",
       "null_spellbook": {
         "message": "Your spellbook cannot be found. How would you like to proceed?",
-        "warning": "Creating a new spellbook is like starting a fresh magic book. It's just for you, and all your characters can read it and learn spells from it. But, remember, starting a new spellbook means the previous one will be destroyed. Would you still like to proceed?",
+        "warning": "Creating a new spellbook is just for you.  All your characters can read and learn spells from it. But, starting a new spellbook means the previous one (if any) will be permanently destroyed. Would you still like to proceed?",
         "buttons": {
           "find": "Look For Spellbook",
           "create": "Create Spellbook"
