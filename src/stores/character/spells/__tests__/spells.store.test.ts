@@ -2,7 +2,7 @@ import { createTestingPinia } from '@pinia/testing';
 
 import { useCharacterStore } from '@/stores/character/character.store';
 import { initialState, useSpellsStore, type SpellStoreState } from '../spells.store';
-import { mockSpellbook } from '../mocks';
+import { mockSpellbook } from '../__mocks__/mocks';
 
 import * as api from '../spells.api';
 import type { Spellbook } from '@/types';
@@ -42,10 +42,10 @@ describe('stores/character/spells/spells.store', () => {
 
   describe('#getters', () => {
     describe('#cantrips', () => {
-      it("Returns #spell state's cantrips with #character state's #_currentCharacter.userID", () => {
+      it("Returns #spell state's cantrips with #character state's #_currentCharacter.characterUUID", () => {
         const characterStore = useCharacterStore();
         const spellsStore = useSpellsStore();
-        characterStore.$state._currentCharacter.userID = '1';
+        characterStore.$state._currentCharacter.characterUUID = '1';
         spellsStore.$state._spellbook = mockSpellbook;
         expect(spellsStore.cantrips).toEqual([
           spellsStore.$state._spellbook.spellbook[1],
@@ -55,90 +55,90 @@ describe('stores/character/spells/spells.store', () => {
     });
 
     describe('#level1Spells', () => {
-      it("Returns #spell state's Level 1 Spells with #character state's #_currentCharacter.userID", () => {
+      it("Returns #spell state's Level 1 Spells with #character state's #_currentCharacter.characterUUID", () => {
         const characterStore = useCharacterStore();
         const spellsStore = useSpellsStore();
-        characterStore.$state._currentCharacter.userID = '1';
+        characterStore.$state._currentCharacter.characterUUID = '1';
         spellsStore.$state._spellbook = mockSpellbook;
         expect(spellsStore.level1Spells).toEqual([spellsStore.$state._spellbook.spellbook[2]]);
       });
     });
 
     describe('#level2Spells', () => {
-      it("Returns #spell state's Level 2 Spells with #character state's #_currentCharacter.userID", () => {
+      it("Returns #spell state's Level 2 Spells with #character state's #_currentCharacter.characterUUID", () => {
         const characterStore = useCharacterStore();
         const spellsStore = useSpellsStore();
-        characterStore.$state._currentCharacter.userID = '1';
+        characterStore.$state._currentCharacter.characterUUID = '1';
         spellsStore.$state._spellbook = mockSpellbook;
         expect(spellsStore.level2Spells).toEqual([]);
       });
     });
 
     describe('#level3Spells', () => {
-      it("Returns #spell state's Level 3 Spells with #character state's #_currentCharacter.userID", () => {
+      it("Returns #spell state's Level 3 Spells with #character state's #_currentCharacter.characterUUID", () => {
         const characterStore = useCharacterStore();
         const spellsStore = useSpellsStore();
-        characterStore.$state._currentCharacter.userID = '1';
+        characterStore.$state._currentCharacter.characterUUID = '1';
         spellsStore.$state._spellbook = mockSpellbook;
         expect(spellsStore.level3Spells).toEqual([]);
       });
     });
 
     describe('#level4Spells', () => {
-      it("Returns #spell state's Level 4 Spells with #character state's #_currentCharacter.userID", () => {
+      it("Returns #spell state's Level 4 Spells with #character state's #_currentCharacter.characterUUID", () => {
         const characterStore = useCharacterStore();
         const spellsStore = useSpellsStore();
-        characterStore.$state._currentCharacter.userID = '1';
+        characterStore.$state._currentCharacter.characterUUID = '1';
         spellsStore.$state._spellbook = mockSpellbook;
         expect(spellsStore.level4Spells).toEqual([]);
       });
     });
 
     describe('#level5Spells', () => {
-      it("Returns #spell state's Level 5 Spells with #character state's #_currentCharacter.userID", () => {
+      it("Returns #spell state's Level 5 Spells with #character state's #_currentCharacter.characterUUID", () => {
         const characterStore = useCharacterStore();
         const spellsStore = useSpellsStore();
-        characterStore.$state._currentCharacter.userID = '1';
+        characterStore.$state._currentCharacter.characterUUID = '1';
         spellsStore.$state._spellbook = mockSpellbook;
         expect(spellsStore.level5Spells).toEqual([]);
       });
     });
 
     describe('#level6Spells', () => {
-      it("Returns #spell state's Level 6 Spells with #character state's #_currentCharacter.userID", () => {
+      it("Returns #spell state's Level 6 Spells with #character state's #_currentCharacter.characterUUID", () => {
         const characterStore = useCharacterStore();
         const spellsStore = useSpellsStore();
-        characterStore.$state._currentCharacter.userID = '2';
+        characterStore.$state._currentCharacter.characterUUID = '2';
         spellsStore.$state._spellbook = mockSpellbook;
         expect(spellsStore.level6Spells).toEqual([spellsStore.$state._spellbook.spellbook[3]]);
       });
     });
 
     describe('#level7Spells', () => {
-      it("Returns #spell state's Level 7 Spells with #character state's #_currentCharacter.userID", () => {
+      it("Returns #spell state's Level 7 Spells with #character state's #_currentCharacter.characterUUID", () => {
         const characterStore = useCharacterStore();
         const spellsStore = useSpellsStore();
-        characterStore.$state._currentCharacter.userID = '1';
+        characterStore.$state._currentCharacter.characterUUID = '1';
         spellsStore.$state._spellbook = mockSpellbook;
         expect(spellsStore.level7Spells).toEqual([]);
       });
     });
 
     describe('#level8Spells', () => {
-      it("Returns #spell state's Level 8 Spells with #character state's #_currentCharacter.userID", () => {
+      it("Returns #spell state's Level 8 Spells with #character state's #_currentCharacter.characterUUID", () => {
         const characterStore = useCharacterStore();
         const spellsStore = useSpellsStore();
-        characterStore.$state._currentCharacter.userID = '1';
+        characterStore.$state._currentCharacter.characterUUID = '1';
         spellsStore.$state._spellbook = mockSpellbook;
         expect(spellsStore.level8Spells).toEqual([]);
       });
     });
 
     describe('#level9Spells', () => {
-      it("Returns #spell state's Level 9 Spells with #character state's #_currentCharacter.userID", () => {
+      it("Returns #spell state's Level 9 Spells with #character state's #_currentCharacter.characterUUID", () => {
         const characterStore = useCharacterStore();
         const spellsStore = useSpellsStore();
-        characterStore.$state._currentCharacter.userID = '1';
+        characterStore.$state._currentCharacter.characterUUID = '1';
         spellsStore.$state._spellbook = mockSpellbook;
         expect(spellsStore.level9Spells).toEqual([]);
       });

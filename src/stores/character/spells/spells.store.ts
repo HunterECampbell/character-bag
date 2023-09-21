@@ -28,7 +28,7 @@ export const useSpellsStore = defineStore('spells', {
       return state._spellbook.spellbook
         .filter(
           (spell: Spell) =>
-            spell.characterUUIDs.includes(characterStore._currentCharacter.userID) &&
+            spell.characterUUIDs.includes(characterStore._currentCharacter.characterUUID) &&
             spell.spellLevel === 0,
         )
         .sort((a: Spell, b: Spell) => {
@@ -44,7 +44,7 @@ export const useSpellsStore = defineStore('spells', {
       return state._spellbook.spellbook
         .filter(
           (spell: Spell) =>
-            spell.characterUUIDs.includes(characterStore._currentCharacter.userID) &&
+            spell.characterUUIDs.includes(characterStore._currentCharacter.characterUUID) &&
             spell.spellLevel === 1,
         )
         .sort((a: Spell, b: Spell) => {
@@ -60,7 +60,7 @@ export const useSpellsStore = defineStore('spells', {
       return state._spellbook.spellbook
         .filter(
           (spell: Spell) =>
-            spell.characterUUIDs.includes(characterStore._currentCharacter.userID) &&
+            spell.characterUUIDs.includes(characterStore._currentCharacter.characterUUID) &&
             spell.spellLevel === 2,
         )
         .sort((a: Spell, b: Spell) => {
@@ -76,7 +76,7 @@ export const useSpellsStore = defineStore('spells', {
       return state._spellbook.spellbook
         .filter(
           (spell: Spell) =>
-            spell.characterUUIDs.includes(characterStore._currentCharacter.userID) &&
+            spell.characterUUIDs.includes(characterStore._currentCharacter.characterUUID) &&
             spell.spellLevel === 3,
         )
         .sort((a: Spell, b: Spell) => {
@@ -92,7 +92,7 @@ export const useSpellsStore = defineStore('spells', {
       return state._spellbook.spellbook
         .filter(
           (spell: Spell) =>
-            spell.characterUUIDs.includes(characterStore._currentCharacter.userID) &&
+            spell.characterUUIDs.includes(characterStore._currentCharacter.characterUUID) &&
             spell.spellLevel === 4,
         )
         .sort((a: Spell, b: Spell) => {
@@ -108,7 +108,7 @@ export const useSpellsStore = defineStore('spells', {
       return state._spellbook.spellbook
         .filter(
           (spell: Spell) =>
-            spell.characterUUIDs.includes(characterStore._currentCharacter.userID) &&
+            spell.characterUUIDs.includes(characterStore._currentCharacter.characterUUID) &&
             spell.spellLevel === 5,
         )
         .sort((a: Spell, b: Spell) => {
@@ -124,7 +124,7 @@ export const useSpellsStore = defineStore('spells', {
       return state._spellbook.spellbook
         .filter(
           (spell: Spell) =>
-            spell.characterUUIDs.includes(characterStore._currentCharacter.userID) &&
+            spell.characterUUIDs.includes(characterStore._currentCharacter.characterUUID) &&
             spell.spellLevel === 6,
         )
         .sort((a: Spell, b: Spell) => {
@@ -140,7 +140,7 @@ export const useSpellsStore = defineStore('spells', {
       return state._spellbook.spellbook
         .filter(
           (spell: Spell) =>
-            spell.characterUUIDs.includes(characterStore._currentCharacter.userID) &&
+            spell.characterUUIDs.includes(characterStore._currentCharacter.characterUUID) &&
             spell.spellLevel === 7,
         )
         .sort((a: Spell, b: Spell) => {
@@ -156,7 +156,7 @@ export const useSpellsStore = defineStore('spells', {
       return state._spellbook.spellbook
         .filter(
           (spell: Spell) =>
-            spell.characterUUIDs.includes(characterStore._currentCharacter.userID) &&
+            spell.characterUUIDs.includes(characterStore._currentCharacter.characterUUID) &&
             spell.spellLevel === 8,
         )
         .sort((a: Spell, b: Spell) => {
@@ -172,7 +172,7 @@ export const useSpellsStore = defineStore('spells', {
       return state._spellbook.spellbook
         .filter(
           (spell: Spell) =>
-            spell.characterUUIDs.includes(characterStore._currentCharacter.userID) &&
+            spell.characterUUIDs.includes(characterStore._currentCharacter.characterUUID) &&
             spell.spellLevel === 9,
         )
         .sort((a: Spell, b: Spell) => {
