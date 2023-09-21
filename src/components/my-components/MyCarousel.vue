@@ -76,7 +76,6 @@ const scrollHorizontallyIntoView = (elementStr: string) => {
       background: $primary-background;
       border: none;
       color: $primary-text;
-      text-decoration: none;
 
       &:hover {
         @extend .button-hover;

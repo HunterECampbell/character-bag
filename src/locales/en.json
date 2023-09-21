@@ -402,6 +402,23 @@
           "damage": "Damage",
           "healing": "Healing"
         }
+      },
+      "spell_modal": {
+        "spell_level": "Spell Level",
+        "icons": {
+          "learned": "Learned",
+          "attack": "Attack Spell",
+          "healing": "Healing Spell"
+        },
+        "inputs": {
+          "name": "Spell Name"
+        },
+        "buttons": {
+          "cancel": "Cancel",
+          "create": "Create Spell",
+          "learn": "Learn Spell",
+          "unlearn": "Unlearn Spell"
+        }
       }
     },
     "ability_scores": {

@@ -10,37 +10,31 @@ const characterStore = useCharacterStore();
 const props = defineProps<{
   spell: Spell;
 }>();
+
+const attackSpell = props.spell.damageDie || props.spell.damageType;
+const healingSpell = props.spell.healing;
+const learned = props.spell.characterUUIDs.includes(characterStore.currentCharacter.characterUUID);
 </script>
 
 <template>
   <button class="spell-display rounded flex flex-column">
     <div class="spell-icon-area flex justify-space-between align-center">
       <div class="icon-left-area">
-        <svg-icon
-          v-if="spell.characterUUIDs.includes(characterStore.currentCharacter.characterUUID)"
-          class="learned-spell-icon"
-          type="mdi"
-          :path="mdiCheckBold"
-        />
+        <svg-icon v-if="learned" class="learned-spell-icon" type="mdi" :path="mdiCheckBold" />
       </div>
 
       <div class="icon-right-area">
+        <svg-icon v-if="attackSpell" class="attack-spell-icon" type="mdi" :path="mdiSwordCross" />
         <svg-icon
-          v-if="props.spell.damageDie || props.spell.damageType"
-          class="attack-spell-icon"
-          type="mdi"
-          :path="mdiSwordCross"
-        />
-        <svg-icon
-          v-if="props.spell.healing"
-          class="attack-spell-icon ml-1"
+          v-if="healingSpell"
+          class="healing-spell-icon ml-1"
           type="mdi"
           :path="mdiBottleTonicPlus"
         />
       </div>
     </div>
 
-    <div class="spell-details-area flex flex-column">
+    <div class="spell-details-area flex flex-grow-1 flex-column">
       <h2 class="spell-name subheader my-0 px-2">{{ props.spell.spellName }}</h2>
 
       <div class="casting-details mt-2">
@@ -50,11 +44,8 @@ const props = defineProps<{
         </p>
       </div>
 
-      <div class="roll-details flex flex-center-row">
-        <div
-          v-if="props.spell.damageDie || props.spell.damageType"
-          class="details-area attack-details"
-        >
+      <div class="roll-details flex flex-grow-1 flex-center-row">
+        <div v-if="attackSpell" class="details-area attack-details">
           <p class="details-header attack-header">
             {{ $t('character_sheet.spells.spell_carousel.roll_details.damage') }}
           </p>
@@ -62,7 +53,7 @@ const props = defineProps<{
           <p class="attack-type">{{ props.spell.damageType }}</p>
         </div>
 
-        <div v-if="props.spell.healing" class="details-area healing-details">
+        <div v-if="healingSpell" class="details-area healing-details">
           <p class="details-header healing-header">
             {{ $t('character_sheet.spells.spell_carousel.roll_details.healing') }}
           </p>
@@ -71,7 +62,6 @@ const props = defineProps<{
       </div>
     </div>
   </button>
-  <!-- TODO: Spell Modal -->
 </template>
 
 <style lang="scss" scoped>
@@ -101,8 +91,6 @@ const props = defineProps<{
   }
 
   .spell-details-area {
-    flex-grow: 1;
-
     .spell-name {
       white-space: nowrap;
       overflow: hidden;
@@ -110,8 +98,6 @@ const props = defineProps<{
     }
 
     .roll-details {
-      flex-grow: 1;
-
       .details-area {
         @extend .mx-4;
 

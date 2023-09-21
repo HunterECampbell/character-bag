@@ -1,9 +1,10 @@
 <script lang="ts" setup>
 import { useI18n } from 'vue-i18n';
+import type { Spell } from '@/types';
 
 import MyCarousel from '@/components/my-components/MyCarousel.vue';
 import SpellDisplay from './SpellDisplay.vue';
-import type { Spell } from '@/types';
+import SpellModalDisplay from './SpellModalDisplay.vue';
 
 const { t } = useI18n();
 
@@ -53,6 +54,15 @@ const testSpell: Spell = {
     <template #slot-8>slot 8</template>
     <template #slot-9>slot 9</template>
   </MyCarousel>
+
+  <!-- TODO: show-modal needs to toggle -->
+  <SpellModalDisplay class="modal" :show-modal="true" :spell="testSpell" />
 </template>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.modal {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+</style>
