@@ -1,5 +1,11 @@
 <script lang="ts" setup>
+import { mdiBottleTonicPlus, mdiCheckBold, mdiSwordCross } from '@mdi/js';
 import type { Spell } from '@/types';
+import { useCharacterStore } from '@/stores/character/character.store';
+
+import SvgIcon from '@jamescoyle/vue-icon';
+
+const characterStore = useCharacterStore();
 
 const props = defineProps<{
   spell: Spell;
@@ -8,7 +14,31 @@ const props = defineProps<{
 
 <template>
   <button class="spell-display rounded flex flex-column">
-    <div class="spell-icon-area"></div>
+    <div class="spell-icon-area flex justify-space-between align-center">
+      <div class="icon-left-area">
+        <svg-icon
+          v-if="spell.characterUUIDs.includes(characterStore.currentCharacter.characterUUID)"
+          class="learned-spell-icon"
+          type="mdi"
+          :path="mdiCheckBold"
+        />
+      </div>
+
+      <div class="icon-right-area">
+        <svg-icon
+          v-if="props.spell.damageDie || props.spell.damageType"
+          class="attack-spell-icon"
+          type="mdi"
+          :path="mdiSwordCross"
+        />
+        <svg-icon
+          v-if="props.spell.healing"
+          class="attack-spell-icon ml-1"
+          type="mdi"
+          :path="mdiBottleTonicPlus"
+        />
+      </div>
+    </div>
 
     <div class="spell-details-area flex flex-column">
       <h2 class="spell-name subheader my-0 px-2">{{ props.spell.spellName }}</h2>
@@ -64,6 +94,10 @@ const props = defineProps<{
 
   p {
     font-size: 18px;
+  }
+
+  .spell-icon-area {
+    width: 100%;
   }
 
   .spell-details-area {
