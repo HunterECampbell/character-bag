@@ -5,6 +5,7 @@ import { useSpellsStore } from '@/stores/character/spells/spells.store';
 
 import MyTextarea from '@/components/my-components/MyTextarea.vue';
 import NullSpellbook from './NullSpellbook.vue';
+import SpellCarousel from './SpellCarousel.vue';
 
 const characterStore = useCharacterStore();
 const spellsStore = useSpellsStore();
@@ -38,6 +39,7 @@ const setSpellComponents = (value: string): void => {
 
     <section id="spellbook-area" class="mt-6">
       <NullSpellbook v-if="spellsStore.spellbook === null" />
+      <SpellCarousel v-else />
     </section>
 
     <my-textarea

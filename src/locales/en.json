@@ -386,6 +386,9 @@
           "create": "Create Spellbook",
           "create_abbreviated": "Create"
         }
+      },
+      "spell_carousel": {
+        "cantrips": "Cantrips"
       }
     },
     "ability_scores": {
