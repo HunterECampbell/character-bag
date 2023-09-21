@@ -405,17 +405,31 @@
       },
       "spell_modal": {
         "spell_level": "Spell Level",
+        "spell_details": "Spell Details",
+        "spell_effects": "Damage & Healing Effects",
+        "description": "Description",
         "icons": {
           "learned": "Learned",
           "attack": "Attack Spell",
           "healing": "Healing Spell"
         },
         "inputs": {
-          "name": "Spell Name"
+          "name": "Spell Name",
+          "saving_throw": "Saving Throw",
+          "school": "Spell School",
+          "casting_time": "Casting Time",
+          "range_area": "Range/Area",
+          "duration": "Duration",
+          "damage_die": "Damage Die",
+          "damage_type": "Damage Type",
+          "healing_die": "Healing Die",
+          "description": "Description",
+          "at_higher_levels": "At Higher Levels"
         },
         "buttons": {
           "cancel": "Cancel",
           "create": "Create Spell",
+          "save": "Save Spell",
           "learn": "Learn Spell",
           "unlearn": "Unlearn Spell"
         }

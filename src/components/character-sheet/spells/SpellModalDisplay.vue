@@ -7,7 +7,9 @@ import { useI18n } from 'vue-i18n';
 
 import MyButton from '@/components/my-components/MyButton.vue';
 import MyCard from '@/components/my-components/MyCard.vue';
+import MyDivider from '@/components/my-components/MyDivider.vue';
 import MyInput from '@/components/my-components/MyInput.vue';
+import MyTextarea from '@/components/my-components/MyTextarea.vue';
 import SvgIcon from '@jamescoyle/vue-icon';
 
 const characterStore = useCharacterStore();
@@ -49,6 +51,9 @@ const emitClose = (): void => {
 const learnSpell = (): void => {
   console.log('learn spell click');
 };
+const saveSpell = (): void => {
+  console.log('save spell click');
+};
 const setSpellLevel = (spellLevel: SpellLevel): void => {
   currentSpell.value.spellLevel = spellLevel;
 };
@@ -62,7 +67,7 @@ const unlearnSpell = (): void => {
     <MyCard
       v-click-outside="emitClickOutside"
       class="spell-modal-card px-4 py-8 flex flex-column"
-      height="50%"
+      height="70%"
       width="80%"
     >
       <div class="spell-icon-area flex justify-space-between align-center">
@@ -90,22 +95,22 @@ const unlearnSpell = (): void => {
         </div>
       </div>
 
-      <div class="spell-details-area py-4 overflow flex flex-grow-1 flex-column">
-        {{ currentSpell }}
-        <MyInput
-          v-model="currentSpell.spellName"
-          class="spell-name"
-          type="text"
-          :title="$t('character_sheet.spells.spell_modal.inputs.name')"
-          :name="$t('character_sheet.spells.spell_modal.inputs.name')"
-          large
-        />
+      <MyInput
+        v-model="currentSpell.spellName"
+        class="spell-name"
+        type="text"
+        :title="$t('character_sheet.spells.spell_modal.inputs.name')"
+        :name="`${$t('character_sheet.spells.spell_modal.inputs.name')}*`"
+        large
+      />
+      {{ currentSpell }}
 
-        <div class="spell-level-area flex flex-center-column">
+      <div class="spell-details-area my-4 overflow flex flex-grow-1 flex-column">
+        <div class="spell-level-area mt-2 flex flex-center-column">
           <h2 class="spell-level-header subheader mb-2">
-            {{ $t('character_sheet.spells.spell_modal.spell_level') }}
+            {{ $t('character_sheet.spells.spell_modal.spell_level') }}*
           </h2>
-          <div class="spell-level-selections flex flex-wrap">
+          <div class="spell-level-selections flex flex-wrap justify-center">
             <button
               v-for="level in spellLevelLabels"
               :key="level"
@@ -119,6 +124,110 @@ const unlearnSpell = (): void => {
               {{ level }}
             </button>
           </div>
+          <MyDivider />
+
+          <div class="subsection spell-details-area flex flex-wrap flex-column">
+            <h2 class="details-header subheader mt-0">
+              {{ $t('character_sheet.spells.spell_modal.spell_details') }}
+            </h2>
+            <div class="details-section saving-throw-and-school mt-n2 flex">
+              <MyInput
+                v-model="currentSpell.savingThrow"
+                class="details-input saving-throw"
+                type="text"
+                :title="$t('character_sheet.spells.spell_modal.inputs.saving_throw')"
+                :name="$t('character_sheet.spells.spell_modal.inputs.saving_throw')"
+              />
+              <MyInput
+                v-model="currentSpell.school"
+                class="details-input school"
+                type="text"
+                :title="$t('character_sheet.spells.spell_modal.inputs.school')"
+                :name="$t('character_sheet.spells.spell_modal.inputs.school')"
+              />
+            </div>
+
+            <div class="details-section casting-time-range-area-and-duration flex">
+              <MyInput
+                v-model="currentSpell.castingTime"
+                class="details-input casting-time"
+                type="text"
+                :title="$t('character_sheet.spells.spell_modal.inputs.casting_time')"
+                :name="$t('character_sheet.spells.spell_modal.inputs.casting_time')"
+              />
+              <MyInput
+                v-model="currentSpell.rangeArea"
+                class="details-input range-area"
+                type="text"
+                :title="$t('character_sheet.spells.spell_modal.inputs.range_area')"
+                :name="$t('character_sheet.spells.spell_modal.inputs.range_area')"
+              />
+              <MyInput
+                v-model="currentSpell.duration"
+                class="details-input duration"
+                type="text"
+                :title="$t('character_sheet.spells.spell_modal.inputs.duration')"
+                :name="$t('character_sheet.spells.spell_modal.inputs.duration')"
+              />
+            </div>
+
+            <div class="details-section components flex">
+              <!-- TODO: components - list adder/remover -->
+            </div>
+          </div>
+          <MyDivider />
+
+          <!-- TODO: Hide Logic -->
+          <div class="subsection damage-healing-area flex flex-wrap flex-column">
+            <h2 class="effect-header subheader mt-0">
+              {{ $t('character_sheet.spells.spell_modal.spell_effects') }}
+            </h2>
+            <div class="details-section damage flex">
+              <MyInput
+                v-model="currentSpell.damageDie"
+                class="details-input damage-die"
+                type="text"
+                :title="$t('character_sheet.spells.spell_modal.inputs.damage_die')"
+                :name="$t('character_sheet.spells.spell_modal.inputs.damage_die')"
+              />
+              <MyInput
+                v-model="currentSpell.damageType"
+                class="details-input damage-type"
+                type="text"
+                :title="$t('character_sheet.spells.spell_modal.inputs.damage_type')"
+                :name="$t('character_sheet.spells.spell_modal.inputs.damage_type')"
+              />
+            </div>
+
+            <div class="details-section healing flex">
+              <MyInput
+                v-model="currentSpell.healing"
+                class="details-input healing-die"
+                type="text"
+                :title="$t('character_sheet.spells.spell_modal.inputs.healing_die')"
+                :name="$t('character_sheet.spells.spell_modal.inputs.healing_die')"
+              />
+            </div>
+          </div>
+          <MyDivider />
+
+          <h2 class="description-header subheader mt-0">
+            {{ $t('character_sheet.spells.spell_modal.description') }}
+          </h2>
+          <!--
+            description
+            atHigherLevels
+           -->
+          <MyTextarea
+            v-model="currentSpell.description"
+            class="textarea-input description"
+            :name="$t('character_sheet.spells.spell_modal.inputs.description')"
+          />
+          <MyTextarea
+            v-model="currentSpell.atHigherLevels"
+            class="textarea-input at-higher-levels"
+            :name="$t('character_sheet.spells.spell_modal.inputs.at_higher_levels')"
+          />
         </div>
       </div>
 
@@ -127,14 +236,17 @@ const unlearnSpell = (): void => {
         <MyButton class="modal-button cancel-button" @click="emitClose">
           {{ $t('character_sheet.spells.spell_modal.buttons.cancel') }}
         </MyButton>
-        <MyButton class="modal-button create-button" @click="createSpell">
-          {{ $t('character_sheet.spells.spell_modal.buttons.create') }}
-        </MyButton>
         <MyButton class="modal-button learn-button" @click="learnSpell">
           {{ $t('character_sheet.spells.spell_modal.buttons.learn') }}
         </MyButton>
         <MyButton class="modal-button unlearn-button" @click="unlearnSpell">
           {{ $t('character_sheet.spells.spell_modal.buttons.unlearn') }}
+        </MyButton>
+        <MyButton class="modal-button create-button" @click="createSpell">
+          {{ $t('character_sheet.spells.spell_modal.buttons.create') }}
+        </MyButton>
+        <MyButton class="modal-button save-button" @click="saveSpell">
+          {{ $t('character_sheet.spells.spell_modal.buttons.save') }}
         </MyButton>
       </div>
     </MyCard>
@@ -175,12 +287,32 @@ const unlearnSpell = (): void => {
     .active-spell-level-button {
       background: $primary;
     }
+
+    .subsection {
+      width: 100%;
+
+      .details-input {
+        @extend .ma-2;
+      }
+    }
+
+    .textarea-input {
+      @extend .ma-2;
+
+      width: calc(100% - 20px);
+    }
   }
 
   .spell-modal-footer {
     .modal-button {
       @extend .ma-2;
     }
+  }
+}
+
+@media (max-width: 950px) {
+  .details-section {
+    flex-wrap: wrap;
   }
 }
 </style>
