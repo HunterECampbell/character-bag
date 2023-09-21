@@ -4,9 +4,12 @@ import { useSpellsStore } from '@/stores/character/spells/spells.store';
 
 import MyButton from '@/components/my-components/MyButton.vue';
 import MyModal from '@/components/my-components/MyModal.vue';
+import NavMenuSpellLibraryIcon from '@/assets/svg-components/nav-menu-spell-library-icon.vue';
 
 const spellsStore = useSpellsStore();
 
+const lookingForSpellbook = ref(false);
+const showNotFoundMessage = ref(false);
 const showCreateModal = ref(false);
 
 const cancelCreateSpellbook = (): void => {
@@ -16,7 +19,21 @@ const createSpellbook = async (): Promise<void> => {
   await spellsStore.createSpellbook();
 };
 const lookForSpellbook = async (): Promise<void> => {
-  await spellsStore.getSpellbook();
+  try {
+    lookingForSpellbook.value = true;
+    await spellsStore.getSpellbook();
+    lookingForSpellbook.value = false;
+
+    if (spellsStore.spellbook === null) {
+      showNotFoundMessage.value = true;
+      setTimeout(() => {
+        showNotFoundMessage.value = false;
+      }, 3000);
+    }
+  } catch (err) {
+    console.error('There was an error searching for the spellbook', err);
+    lookingForSpellbook.value = false;
+  }
 };
 const openCreateModal = (): void => {
   showCreateModal.value = true;
@@ -31,10 +48,23 @@ const openCreateModal = (): void => {
 
     <div id="actions-area" class="mx-auto flex justify-space-between flex-wrap">
       <div id="left-area">
-        <MyButton @click="lookForSpellbook">{{
-          $t('character_sheet.spells.null_spellbook.buttons.find')
-        }}</MyButton>
+        <MyButton :disabled="lookingForSpellbook || showNotFoundMessage" @click="lookForSpellbook">
+          {{
+            lookingForSpellbook
+              ? $t('character_sheet.spells.null_spellbook.buttons.searching')
+              : $t('character_sheet.spells.null_spellbook.buttons.find')
+          }}
+        </MyButton>
+        <p
+          :class="{
+            'hide-not-found-message': !showNotFoundMessage,
+          }"
+          class="mt-2 mb-0"
+        >
+          {{ $t('character_sheet.spells.null_spellbook.not_found') }}
+        </p>
       </div>
+
       <div id="right-area">
         <MyButton @click="openCreateModal">
           {{ $t('character_sheet.spells.null_spellbook.buttons.create') }}
@@ -52,9 +82,14 @@ const openCreateModal = (): void => {
       @cancel-click="cancelCreateSpellbook"
       @finish-click="createSpellbook"
     >
-      <h1 id="create-modal-title" class="subheader ma-0">
-        {{ $t('character_sheet.spells.null_spellbook.warning') }}
+      <NavMenuSpellLibraryIcon id="spellbook-icon" class="mx-auto mt-2 mb-5" />
+      <h1 id="create-modal-header" class="header ma-0">
+        {{ $t('character_sheet.spells.null_spellbook.buttons.create') }}
       </h1>
+
+      <p id="create-modal-message" class="subheader mt-4">
+        {{ $t('character_sheet.spells.null_spellbook.warning') }}
+      </p>
     </MyModal>
   </section>
 </template>
@@ -65,12 +100,21 @@ const openCreateModal = (): void => {
     $width: 450px;
 
     max-width: 450px;
+
+    .hide-not-found-message {
+      visibility: hidden;
+    }
   }
 
   .modal {
     position: absolute;
     top: 0;
     left: 0;
+
+    #spellbook-icon {
+      fill: white;
+      width: 150px;
+    }
   }
 }
 
