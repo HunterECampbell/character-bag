@@ -1,22 +1,219 @@
 import { defineStore } from 'pinia';
+
+import * as api from './spells.api';
+
 import { useCharacterStore } from '../character.store';
+import type { Spell, Spellbook, SpellSlots } from '@/types';
+
+export interface SpellStoreState {
+  _spellbook: Spellbook;
+}
+export const initialState: SpellStoreState = {
+  _spellbook: {
+    userID: '',
+    spellbook: [],
+  },
+};
 
 export const useSpellsStore = defineStore('spells', {
   persist: {
     storage: sessionStorage,
   },
 
+  state: (): SpellStoreState => initialState,
+
   getters: {
-    spells: (): string => {
+    cantrips: (state: SpellStoreState): Spell[] => {
       const characterStore = useCharacterStore();
-      return characterStore._currentCharacter.spells;
+      return state._spellbook.spellbook
+        .filter(
+          (spell: Spell) =>
+            spell.characterUUIDs.includes(characterStore._currentCharacter.characterUUID) &&
+            spell.spellLevel === 0,
+        )
+        .sort((a: Spell, b: Spell) => {
+          const aName = a.spellName.toUpperCase();
+          const bName = b.spellName.toUpperCase();
+          if (aName < bName) return -1;
+          if (aName > bName) return 1;
+          return 0;
+        });
+    },
+    level1Spells: (state: SpellStoreState): Spell[] => {
+      const characterStore = useCharacterStore();
+      return state._spellbook.spellbook
+        .filter(
+          (spell: Spell) =>
+            spell.characterUUIDs.includes(characterStore._currentCharacter.characterUUID) &&
+            spell.spellLevel === 1,
+        )
+        .sort((a: Spell, b: Spell) => {
+          const aName = a.spellName.toUpperCase();
+          const bName = b.spellName.toUpperCase();
+          if (aName < bName) return -1;
+          if (aName > bName) return 1;
+          return 0;
+        });
+    },
+    level2Spells: (state: SpellStoreState): Spell[] => {
+      const characterStore = useCharacterStore();
+      return state._spellbook.spellbook
+        .filter(
+          (spell: Spell) =>
+            spell.characterUUIDs.includes(characterStore._currentCharacter.characterUUID) &&
+            spell.spellLevel === 2,
+        )
+        .sort((a: Spell, b: Spell) => {
+          const aName = a.spellName.toUpperCase();
+          const bName = b.spellName.toUpperCase();
+          if (aName < bName) return -1;
+          if (aName > bName) return 1;
+          return 0;
+        });
+    },
+    level3Spells: (state: SpellStoreState): Spell[] => {
+      const characterStore = useCharacterStore();
+      return state._spellbook.spellbook
+        .filter(
+          (spell: Spell) =>
+            spell.characterUUIDs.includes(characterStore._currentCharacter.characterUUID) &&
+            spell.spellLevel === 3,
+        )
+        .sort((a: Spell, b: Spell) => {
+          const aName = a.spellName.toUpperCase();
+          const bName = b.spellName.toUpperCase();
+          if (aName < bName) return -1;
+          if (aName > bName) return 1;
+          return 0;
+        });
+    },
+    level4Spells: (state: SpellStoreState): Spell[] => {
+      const characterStore = useCharacterStore();
+      return state._spellbook.spellbook
+        .filter(
+          (spell: Spell) =>
+            spell.characterUUIDs.includes(characterStore._currentCharacter.characterUUID) &&
+            spell.spellLevel === 4,
+        )
+        .sort((a: Spell, b: Spell) => {
+          const aName = a.spellName.toUpperCase();
+          const bName = b.spellName.toUpperCase();
+          if (aName < bName) return -1;
+          if (aName > bName) return 1;
+          return 0;
+        });
+    },
+    level5Spells: (state: SpellStoreState): Spell[] => {
+      const characterStore = useCharacterStore();
+      return state._spellbook.spellbook
+        .filter(
+          (spell: Spell) =>
+            spell.characterUUIDs.includes(characterStore._currentCharacter.characterUUID) &&
+            spell.spellLevel === 5,
+        )
+        .sort((a: Spell, b: Spell) => {
+          const aName = a.spellName.toUpperCase();
+          const bName = b.spellName.toUpperCase();
+          if (aName < bName) return -1;
+          if (aName > bName) return 1;
+          return 0;
+        });
+    },
+    level6Spells: (state: SpellStoreState): Spell[] => {
+      const characterStore = useCharacterStore();
+      return state._spellbook.spellbook
+        .filter(
+          (spell: Spell) =>
+            spell.characterUUIDs.includes(characterStore._currentCharacter.characterUUID) &&
+            spell.spellLevel === 6,
+        )
+        .sort((a: Spell, b: Spell) => {
+          const aName = a.spellName.toUpperCase();
+          const bName = b.spellName.toUpperCase();
+          if (aName < bName) return -1;
+          if (aName > bName) return 1;
+          return 0;
+        });
+    },
+    level7Spells: (state: SpellStoreState): Spell[] => {
+      const characterStore = useCharacterStore();
+      return state._spellbook.spellbook
+        .filter(
+          (spell: Spell) =>
+            spell.characterUUIDs.includes(characterStore._currentCharacter.characterUUID) &&
+            spell.spellLevel === 7,
+        )
+        .sort((a: Spell, b: Spell) => {
+          const aName = a.spellName.toUpperCase();
+          const bName = b.spellName.toUpperCase();
+          if (aName < bName) return -1;
+          if (aName > bName) return 1;
+          return 0;
+        });
+    },
+    level8Spells: (state: SpellStoreState): Spell[] => {
+      const characterStore = useCharacterStore();
+      return state._spellbook.spellbook
+        .filter(
+          (spell: Spell) =>
+            spell.characterUUIDs.includes(characterStore._currentCharacter.characterUUID) &&
+            spell.spellLevel === 8,
+        )
+        .sort((a: Spell, b: Spell) => {
+          const aName = a.spellName.toUpperCase();
+          const bName = b.spellName.toUpperCase();
+          if (aName < bName) return -1;
+          if (aName > bName) return 1;
+          return 0;
+        });
+    },
+    level9Spells: (state: SpellStoreState): Spell[] => {
+      const characterStore = useCharacterStore();
+      return state._spellbook.spellbook
+        .filter(
+          (spell: Spell) =>
+            spell.characterUUIDs.includes(characterStore._currentCharacter.characterUUID) &&
+            spell.spellLevel === 9,
+        )
+        .sort((a: Spell, b: Spell) => {
+          const aName = a.spellName.toUpperCase();
+          const bName = b.spellName.toUpperCase();
+          if (aName < bName) return -1;
+          if (aName > bName) return 1;
+          return 0;
+        });
+    },
+    spellbook: (state: SpellStoreState): Spellbook => state._spellbook,
+    spellComponents: (): string => {
+      const characterStore = useCharacterStore();
+      return characterStore._currentCharacter.spellComponents;
+    },
+    spellSlotsTotal: (): SpellSlots => {
+      const characterStore = useCharacterStore();
+      return characterStore._currentCharacter.spellSlotsTotal;
+    },
+    spellSlotsUsed: (): SpellSlots => {
+      const characterStore = useCharacterStore();
+      return characterStore._currentCharacter.spellSlotsUsed;
     },
   },
 
   actions: {
-    setSpells(value: string): void {
+    async createSpellbook(): Promise<void> {
       const characterStore = useCharacterStore();
-      characterStore._currentCharacter.spells = value;
+      this._spellbook = await api.createSpellbook(characterStore._currentCharacter.userID);
+    },
+    async getSpellbook(): Promise<void> {
+      const characterStore = useCharacterStore();
+      this._spellbook = await api.getSpellbook(characterStore._currentCharacter.userID);
+    },
+    async saveSpellbook(spellbook: Spellbook): Promise<void> {
+      this._spellbook = spellbook;
+      await api.saveSpellbook(this._spellbook);
+    },
+    setSpellComponents(value: string): void {
+      const characterStore = useCharacterStore();
+      characterStore._currentCharacter.spellComponents = value;
     },
   },
 });

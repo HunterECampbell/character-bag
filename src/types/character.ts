@@ -1,4 +1,5 @@
 import type { Component, ComputedRef } from 'vue';
+import type { SpellSlots } from './spells';
 
 export interface AbilityScoreDisplayData {
   id: string;
@@ -85,7 +86,9 @@ export interface Character {
   speed: number;
   coins: Coins;
   equipment: string;
-  spells: string;
+  spellComponents: string;
+  spellSlotsTotal: SpellSlots;
+  spellSlotsUsed: SpellSlots;
   abilityScores: AbilityScores;
   skills: Skills;
   racialTraits: string;

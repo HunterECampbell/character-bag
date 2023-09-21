@@ -1,27 +1,32 @@
 <script lang="ts" setup>
-import { computed } from 'vue';
+import { computed, onMounted } from 'vue';
 import { useCharacterStore } from '@/stores/character/character.store';
 import { useSpellsStore } from '@/stores/character/spells/spells.store';
 
-import MyTextarea from '../my-components/MyTextarea.vue';
+import MyTextarea from '@/components/my-components/MyTextarea.vue';
+import NullSpellbook from './NullSpellbook.vue';
 
 const characterStore = useCharacterStore();
 const spellsStore = useSpellsStore();
 
-const spellsComputed = computed({
+onMounted(async () => {
+  await spellsStore.getSpellbook();
+});
+
+const spellComponentsComputed = computed({
   get(): string {
-    return spellsStore.spells;
+    return spellsStore.spellComponents;
   },
   set(value: string): void {
-    spellsStore.setSpells(value);
+    spellsStore.setSpellComponents(value);
   },
 });
 
 const saveCharacter = async (): Promise<void> => {
   await characterStore.saveCharacter(characterStore.currentCharacter);
 };
-const setSpells = (value: string): void => {
-  spellsComputed.value = value;
+const setSpellComponents = (value: string): void => {
+  spellComponentsComputed.value = value;
 };
 </script>
 
@@ -31,11 +36,15 @@ const setSpells = (value: string): void => {
       {{ $t('character_sheet.spells.title') }}
     </h1>
 
+    <section id="spellbook-area" class="mt-6">
+      <NullSpellbook v-if="spellsStore.spellbook === null" />
+    </section>
+
     <my-textarea
       class="mt-6"
-      :name="$t('character_sheet.spells.title')"
-      :value="spellsComputed"
-      @input="setSpells"
+      :name="$t('character_sheet.spells.spell_components')"
+      :value="spellComponentsComputed"
+      @input="setSpellComponents"
       @blur="saveCharacter"
     />
   </section>
