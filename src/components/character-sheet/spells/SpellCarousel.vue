@@ -1,6 +1,7 @@
 <script lang="ts" setup>
-import { useI18n } from 'vue-i18n';
 import type { Spell } from '@/types';
+import { ref } from 'vue';
+import { useI18n } from 'vue-i18n';
 
 import MyCarousel from '@/components/my-components/MyCarousel.vue';
 import SpellDisplay from './SpellDisplay.vue';
@@ -9,6 +10,7 @@ import { emptySpell } from '@/utils';
 
 const { t } = useI18n();
 
+const showSpellModal = ref(true);
 const tabLabels = [
   t('character_sheet.spells.spell_carousel.cantrips')[0],
   '1',
@@ -23,9 +25,9 @@ const tabLabels = [
 ];
 
 const testSpell: Spell = emptySpell;
-// {
+// const testSpell: Spell = {
 //   characterUUIDs: ['1'],
-//   spellUUID: '733cb5df-76a2-4e38-bfca-1e3f0a81e38d',
+//   spellUUID: '', //'733cb5df-76a2-4e38-bfca-1e3f0a81e38d',
 //   spellName: 'Chill Touch',
 //   spellLevel: 0,
 //   castingTime: '1 action',
@@ -58,7 +60,12 @@ const testSpell: Spell = emptySpell;
   </MyCarousel>
 
   <!-- TODO: show-modal needs to toggle -->
-  <SpellModalDisplay class="modal" :show-modal="true" :spell="testSpell" />
+  <SpellModalDisplay
+    class="modal"
+    :show-modal="showSpellModal"
+    :spell="testSpell"
+    @close="showSpellModal = false"
+  />
 </template>
 
 <style lang="scss" scoped>

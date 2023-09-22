@@ -429,10 +429,12 @@
         },
         "buttons": {
           "cancel": "Cancel",
-          "create": "Create Spell",
           "save": "Save Spell",
           "learn": "Learn Spell",
           "unlearn": "Unlearn Spell"
+        },
+        "alerts": {
+          "create_error": "There was a problem creating this spell."
         }
       }
     },

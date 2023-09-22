@@ -1,7 +1,10 @@
 <script lang="ts" setup>
 import { mdiBottleTonicPlus, mdiCheckBold, mdiSwordCross } from '@mdi/js';
 import { useCharacterStore } from '@/stores/character/character.store';
-import type { Spell, SpellLevel } from '@/types';
+import { useGeneralStore } from '@/stores/general/general.store';
+import { useSpellsStore } from '@/stores/character/spells/spells.store';
+import { AlertTypeOptions, type Spell, type SpellLevel } from '@/types';
+import { v4 as uuidv4 } from 'uuid';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
@@ -14,6 +17,8 @@ import MyTextarea from '@/components/my-components/MyTextarea.vue';
 import SvgIcon from '@jamescoyle/vue-icon';
 
 const characterStore = useCharacterStore();
+const generalStore = useGeneralStore();
+const spellsStore = useSpellsStore();
 const { t } = useI18n();
 
 const emit = defineEmits(['click-outside', 'close']);
@@ -50,33 +55,51 @@ const invalidSpell = computed(
     currentSpell.value.spellLevel === undefined,
 );
 
-const createSpell = (): void => {
-  console.log('create spell click');
-};
 const emitClose = (): void => {
   emit('close');
 };
 const learnSpell = (): void => {
-  console.log('learn spell click');
+  spellsStore.learnSpell({
+    spellUUID: currentSpell.value.spellUUID,
+    characterUUID: characterStore.currentCharacter.characterUUID,
+  });
   emitClose();
 };
-const saveSpell = (): void => {
-  console.log('save spell click');
+const saveSpell = async (): Promise<void> => {
+  if (!currentSpell.value.spellUUID) currentSpell.value.spellUUID = uuidv4();
+  if (!currentSpell.value.characterUUIDs.includes(characterStore._currentCharacter.characterUUID))
+    currentSpell.value.characterUUIDs.push(characterStore._currentCharacter.characterUUID);
+
+  spellsStore.addSpell(currentSpell.value);
+
+  try {
+    generalStore.setLoading({ value: true });
+    await spellsStore.saveSpellbook();
+    generalStore.setLoading({ value: false });
+    emitClose();
+  } catch (err) {
+    console.error('Could not create spell', err);
+    generalStore.setLoading({ value: false });
+    generalStore.showAlertModal({
+      type: AlertTypeOptions.Error,
+      message: t('character_sheet.spells.spell_modal.alerts.create_error'),
+    });
+  }
 };
 const setSpellLevel = (spellLevel: SpellLevel): void => {
   currentSpell.value.spellLevel = spellLevel;
 };
 const unlearnSpell = (): void => {
-  console.log('unlearn spell click');
+  spellsStore.unlearnSpell({
+    spellUUID: currentSpell.value.spellUUID,
+    characterUUID: characterStore.currentCharacter.characterUUID,
+  });
   emitClose();
 };
 </script>
 
 <template>
   <div v-if="props.showModal" class="spell-modal flex-center-column">
-    {{ originalSpell }}
-    {{ currentSpell }}
-    {{ dataHasChanged }}
     <MyCard
       v-click-outside="emitClose"
       class="spell-modal-card px-4 py-8 flex flex-column"
@@ -252,9 +275,6 @@ const unlearnSpell = (): void => {
         </MyButton>
         <MyButton class="modal-button unlearn-button" @click="unlearnSpell">
           {{ $t('character_sheet.spells.spell_modal.buttons.unlearn') }}
-        </MyButton>
-        <MyButton class="modal-button create-button" :disabled="invalidSpell" @click="createSpell">
-          {{ $t('character_sheet.spells.spell_modal.buttons.create') }}
         </MyButton>
         <MyButton
           class="modal-button save-button"

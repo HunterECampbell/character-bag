@@ -199,6 +199,15 @@ export const useSpellsStore = defineStore('spells', {
   },
 
   actions: {
+    addSpell(spell: Spell): void {
+      const spellExists = this._spellbook.spellbook.find(
+        (spellBeingLookedAt: Spell) => spellBeingLookedAt.spellUUID === spell.spellUUID,
+      );
+
+      if (spellExists) return;
+
+      this._spellbook.spellbook.push(spell);
+    },
     async createSpellbook(): Promise<void> {
       const characterStore = useCharacterStore();
       this._spellbook = await api.createSpellbook(characterStore._currentCharacter.userID);
@@ -207,13 +216,50 @@ export const useSpellsStore = defineStore('spells', {
       const characterStore = useCharacterStore();
       this._spellbook = await api.getSpellbook(characterStore._currentCharacter.userID);
     },
-    async saveSpellbook(spellbook: Spellbook): Promise<void> {
-      this._spellbook = spellbook;
+    learnSpell({ spellUUID, characterUUID }: { spellUUID: string; characterUUID: string }): void {
+      const selectedSpellIndex = this._spellbook.spellbook.findIndex(
+        (spell: Spell) => spell.spellUUID === spellUUID,
+      );
+
+      if (selectedSpellIndex === -1) return;
+      if (this._spellbook.spellbook[selectedSpellIndex].characterUUIDs.includes(characterUUID))
+        return;
+
+      this._spellbook.spellbook[selectedSpellIndex].characterUUIDs.push(characterUUID);
+    },
+    async saveSpellbook(): Promise<void> {
       await api.saveSpellbook(this._spellbook);
     },
     setSpellComponents(value: string): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.spellComponents = value;
+    },
+    unlearnSpell({ spellUUID, characterUUID }: { spellUUID: string; characterUUID: string }): void {
+      const selectedSpellIndex = this._spellbook.spellbook.findIndex(
+        (spell: Spell) => spell.spellUUID === spellUUID,
+      );
+
+      if (selectedSpellIndex === -1) return;
+
+      const selectedSpellsCharacterIndex = this._spellbook.spellbook[
+        selectedSpellIndex
+      ].characterUUIDs.findIndex((uuid: string) => uuid === characterUUID);
+
+      if (selectedSpellsCharacterIndex === -1) return;
+
+      this._spellbook.spellbook[selectedSpellIndex].characterUUIDs.splice(
+        selectedSpellsCharacterIndex,
+        1,
+      );
+    },
+    updateSpell({ spellUUID, spell }: { spellUUID: string; spell: Spell }): void {
+      const selectedSpellIndex = this._spellbook.spellbook.findIndex(
+        (spell: Spell) => spell.spellUUID === spellUUID,
+      );
+
+      if (selectedSpellIndex === -1) return;
+
+      this._spellbook.spellbook[selectedSpellIndex] = spell;
     },
   },
 });

@@ -207,6 +207,28 @@ describe('stores/character/spells/spells.store', () => {
   });
 
   describe('#actions', () => {
+    describe('#addSpell', () => {
+      it('Add spell to #_spellbook if it is a new spell', () => {
+        const spellsStore = useSpellsStore();
+        spellsStore._spellbook = { userID: '', spellbook: [] };
+
+        spellsStore.addSpell(mockSpellbook.spellbook[0]);
+
+        expect(
+          spellsStore._spellbook.spellbook[spellsStore._spellbook.spellbook.length - 1],
+        ).toEqual(mockSpellbook.spellbook[0]);
+      });
+
+      it('Does not add spell to #_spellbook if it already exists', () => {
+        const spellsStore = useSpellsStore();
+        spellsStore._spellbook = { userID: '', spellbook: [mockSpellbook.spellbook[0]] };
+
+        spellsStore.addSpell(mockSpellbook.spellbook[0]);
+
+        expect(spellsStore._spellbook.spellbook.length).toBe(1);
+      });
+    });
+
     describe('#createSpellbook', () => {
       it('Calls the #api.createSpellbook', async () => {
         const retSpellbook: Spellbook = { userID: '1', spellbook: [] };
@@ -242,16 +264,73 @@ describe('stores/character/spells/spells.store', () => {
       });
     });
 
+    describe('#learnSpell', () => {
+      it('Adds #_currentCharacter to specified spell', () => {
+        const characterStore = useCharacterStore();
+        const spellsStore = useSpellsStore();
+        characterStore._currentCharacter.characterUUID = 'mock-uuid';
+        const { characterUUID } = characterStore._currentCharacter;
+        spellsStore._spellbook = { userID: '', spellbook: [mockSpellbook.spellbook[0]] };
+
+        spellsStore.learnSpell({
+          spellUUID: spellsStore._spellbook.spellbook[0].spellUUID,
+          characterUUID,
+        });
+
+        expect(
+          spellsStore._spellbook.spellbook[0].characterUUIDs.includes(characterUUID),
+        ).toBeTruthy();
+      });
+
+      it('If character already knows the spell, does not add them again', () => {
+        const characterStore = useCharacterStore();
+        const spellsStore = useSpellsStore();
+        characterStore._currentCharacter.characterUUID = 'mock-uuid';
+        const { characterUUID } = characterStore._currentCharacter;
+        spellsStore._spellbook = { userID: '', spellbook: [mockSpellbook.spellbook[0]] };
+
+        spellsStore.learnSpell({
+          spellUUID: spellsStore._spellbook.spellbook[0].spellUUID,
+          characterUUID,
+        });
+        spellsStore.learnSpell({
+          spellUUID: spellsStore._spellbook.spellbook[0].spellUUID,
+          characterUUID,
+        });
+
+        expect(spellsStore._spellbook.spellbook[0].characterUUIDs).toEqual(['1', characterUUID]);
+      });
+
+      it('If spell is not found, does not add character to last spell in spellbook', () => {
+        const characterStore = useCharacterStore();
+        const spellsStore = useSpellsStore();
+        characterStore._currentCharacter.characterUUID = 'mock-uuid';
+        const { characterUUID } = characterStore._currentCharacter;
+        spellsStore._spellbook = { userID: '', spellbook: [mockSpellbook.spellbook[1]] };
+
+        spellsStore.learnSpell({
+          spellUUID: 'fake-uuid',
+          characterUUID,
+        });
+
+        expect(
+          spellsStore._spellbook.spellbook[
+            spellsStore._spellbook.spellbook.length - 1
+          ].characterUUIDs.includes(characterUUID),
+        ).toBeFalsy();
+      });
+    });
+
     describe('#saveSpellbook', () => {
       it('Calls the #api.saveSpellbook', async () => {
         vi.mocked(api.saveSpellbook);
         const spellsStore = useSpellsStore();
-        spellsStore._spellbook = { userID: '', spellbook: [] };
+        spellsStore._spellbook = mockSpellbook;
 
-        await spellsStore.saveSpellbook(mockSpellbook);
+        await spellsStore.saveSpellbook();
 
         expect(api.saveSpellbook).toHaveBeenCalledOnce();
-        expect(api.saveSpellbook).toHaveBeenCalledWith(mockSpellbook);
+        expect(api.saveSpellbook).toHaveBeenCalledWith(spellsStore._spellbook);
       });
     });
 
@@ -265,6 +344,87 @@ describe('stores/character/spells/spells.store', () => {
         spellsStore.setSpellComponents(newSpellComponents);
 
         expect(characterStore.$state._currentCharacter.spellComponents).toBe(newSpellComponents);
+      });
+    });
+
+    describe('#unlearnSpell', () => {
+      it('Removes #_currentCharacter from specified spell', () => {
+        const characterStore = useCharacterStore();
+        const spellsStore = useSpellsStore();
+        characterStore._currentCharacter.characterUUID =
+          mockSpellbook.spellbook[0].characterUUIDs[0];
+        const { characterUUID } = characterStore._currentCharacter;
+        spellsStore._spellbook = mockSpellbook;
+
+        expect(
+          spellsStore._spellbook.spellbook[0].characterUUIDs.includes(characterUUID),
+        ).toBeTruthy();
+
+        spellsStore.unlearnSpell({
+          spellUUID: spellsStore._spellbook.spellbook[0].spellUUID,
+          characterUUID,
+        });
+
+        expect(
+          spellsStore._spellbook.spellbook[0].characterUUIDs.includes(characterUUID),
+        ).toBeFalsy();
+      });
+
+      it('If spell is not found, does not remove any characters from the last spell in the spellbook', () => {
+        const characterStore = useCharacterStore();
+        const spellsStore = useSpellsStore();
+        characterStore._currentCharacter.characterUUID =
+          mockSpellbook.spellbook[0].characterUUIDs[0];
+        const { characterUUID } = characterStore._currentCharacter;
+        spellsStore._spellbook = mockSpellbook;
+
+        spellsStore.unlearnSpell({
+          spellUUID: 'fake-uuid',
+          characterUUID,
+        });
+
+        expect(
+          spellsStore._spellbook.spellbook[spellsStore._spellbook.spellbook.length - 1]
+            .characterUUIDs.length,
+        ).toBe(2);
+      });
+
+      it("If character is not found in spell's #characterUUIDs, does not remove any characters from the spell", () => {
+        const spellsStore = useSpellsStore();
+        spellsStore._spellbook = mockSpellbook;
+
+        spellsStore.unlearnSpell({
+          spellUUID: spellsStore._spellbook.spellbook[1].spellUUID,
+          characterUUID: 'fake-uuid',
+        });
+
+        expect(spellsStore._spellbook.spellbook[1].characterUUIDs.length).toBe(3);
+      });
+    });
+
+    describe('#updateSpell', () => {
+      it('Updates existing spell', () => {
+        const spellsStore = useSpellsStore();
+        spellsStore._spellbook = { userID: '', spellbook: [mockSpellbook.spellbook[0]] };
+
+        spellsStore.updateSpell({
+          spellUUID: mockSpellbook.spellbook[0].spellUUID,
+          spell: mockSpellbook.spellbook[1],
+        });
+
+        expect(spellsStore._spellbook.spellbook[0]).toEqual(mockSpellbook.spellbook[1]);
+      });
+
+      it("Doesn't update any spells if spell wasn't found", () => {
+        const spellsStore = useSpellsStore();
+        spellsStore._spellbook = { userID: '', spellbook: [mockSpellbook.spellbook[0]] };
+
+        spellsStore.updateSpell({
+          spellUUID: 'fake-uuid',
+          spell: mockSpellbook.spellbook[1],
+        });
+
+        expect(spellsStore._spellbook.spellbook[0]).toEqual(mockSpellbook.spellbook[0]);
       });
     });
   });

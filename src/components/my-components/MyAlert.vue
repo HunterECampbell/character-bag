@@ -67,7 +67,7 @@ const alertTypes = [
 <style lang="scss" scoped>
 #my-alert {
   position: absolute;
-  z-index: 1000;
+  z-index: 100000;
   color: black;
   text-align: left;
 
