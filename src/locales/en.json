@@ -406,6 +406,7 @@
       "spell_modal": {
         "spell_level": "Spell Level",
         "spell_details": "Spell Details",
+        "components": "Spell Components",
         "spell_effects": "Damage & Healing Effects",
         "description": "Description",
         "icons": {

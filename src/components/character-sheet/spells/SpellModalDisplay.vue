@@ -9,6 +9,7 @@ import MyButton from '@/components/my-components/MyButton.vue';
 import MyCard from '@/components/my-components/MyCard.vue';
 import MyDivider from '@/components/my-components/MyDivider.vue';
 import MyInput from '@/components/my-components/MyInput.vue';
+import MyListAdder from '@/components/my-components/MyListAdder.vue';
 import MyTextarea from '@/components/my-components/MyTextarea.vue';
 import SvgIcon from '@jamescoyle/vue-icon';
 
@@ -75,18 +76,18 @@ const unlearnSpell = (): void => {
           <p v-if="learned" class="icon-label learned-spell-icon-label">
             {{ $t('character_sheet.spells.spell_modal.icons.learned') }}:
           </p>
-          <svg-icon v-if="learned" class="learned-spell-icon" type="mdi" :path="mdiCheckBold" />
+          <SvgIcon v-if="learned" class="learned-spell-icon" type="mdi" :path="mdiCheckBold" />
         </div>
 
         <div class="icon-right-area flex-center-row">
           <p v-if="attackSpell" class="icon-label attack-spell-icon-label">
             {{ $t('character_sheet.spells.spell_modal.icons.attack') }}:
           </p>
-          <svg-icon v-if="attackSpell" class="attack-spell-icon" type="mdi" :path="mdiSwordCross" />
+          <SvgIcon v-if="attackSpell" class="attack-spell-icon" type="mdi" :path="mdiSwordCross" />
           <p v-if="healingSpell" class="icon-label healing-spell-icon-label ml-4">
             {{ $t('character_sheet.spells.spell_modal.icons.healing') }}:
           </p>
-          <svg-icon
+          <SvgIcon
             v-if="healingSpell"
             class="healing-spell-icon ml-1"
             type="mdi"
@@ -171,13 +172,15 @@ const unlearnSpell = (): void => {
               />
             </div>
 
-            <div class="details-section components flex">
-              <!-- TODO: components - list adder/remover -->
+            <div class="details-section components mt-6 flex flex-column">
+              <h2 class="details-header subheader mt-0 mb-2">
+                {{ $t('character_sheet.spells.spell_modal.components') }}
+              </h2>
+              <MyListAdder v-model="currentSpell.components" class="spell-components" />
             </div>
           </div>
           <MyDivider />
 
-          <!-- TODO: Hide Logic -->
           <div class="subsection damage-healing-area flex flex-wrap flex-column">
             <h2 class="effect-header subheader mt-0">
               {{ $t('character_sheet.spells.spell_modal.spell_effects') }}
@@ -214,10 +217,6 @@ const unlearnSpell = (): void => {
           <h2 class="description-header subheader mt-0">
             {{ $t('character_sheet.spells.spell_modal.description') }}
           </h2>
-          <!--
-            description
-            atHigherLevels
-           -->
           <MyTextarea
             v-model="currentSpell.description"
             class="textarea-input description"
@@ -296,10 +295,18 @@ const unlearnSpell = (): void => {
       }
     }
 
+    .components,
+    .textarea-input,
+    ::v-deep(.my-divider) {
+      width: calc(100% - 20px);
+    }
+
+    .components {
+      @extend .mx-2;
+    }
+
     .textarea-input {
       @extend .ma-2;
-
-      width: calc(100% - 20px);
     }
   }
 
