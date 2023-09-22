@@ -1,9 +1,14 @@
 <script lang="ts" setup>
+import { ref } from 'vue';
+
 const props = defineProps<{
   tabLabels: string[];
 }>();
 
-const scrollHorizontallyIntoView = (elementStr: string) => {
+const selectedTab = ref(props.tabLabels[0]);
+
+const scrollHorizontallyIntoView = (elementStr: string, tab: string) => {
+  selectedTab.value = tab;
   const element: Element | null = document.getElementById(elementStr);
   element?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 };
@@ -26,8 +31,9 @@ const scrollHorizontallyIntoView = (elementStr: string) => {
       <button
         v-for="tab in props.tabLabels"
         :key="`${tab}-tab`"
+        :class="{ 'selected-tab': selectedTab === tab }"
         class="tab ma-1 rounded-circle flex-center-row flex-wrap"
-        @click="scrollHorizontallyIntoView(`slot-${tab}`)"
+        @click="scrollHorizontallyIntoView(`slot-${tab}`, tab)"
       >
         {{ tab }}
       </button>
@@ -82,6 +88,9 @@ const scrollHorizontallyIntoView = (elementStr: string) => {
 
         background: $primary;
       }
+    }
+    .selected-tab {
+      background: $primary;
     }
   }
 }
