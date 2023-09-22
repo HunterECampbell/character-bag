@@ -73,13 +73,13 @@ const learned = props.spell.characterUUIDs.includes(characterStore.currentCharac
   max-width: $size;
   min-width: $size;
   background: $secondary-background;
-  border: solid 5px transparent;
+  border: solid 5px $primary;
   color: $primary-text;
 
   &:hover {
     @extend .button-hover;
 
-    border-color: $primary;
+    background: $primary;
   }
 
   p {

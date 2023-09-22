@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed, onMounted } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { useCharacterStore } from '@/stores/character/character.store';
 import { useSpellsStore } from '@/stores/character/spells/spells.store';
 
@@ -10,8 +10,11 @@ import SpellCarousel from './SpellCarousel.vue';
 const characterStore = useCharacterStore();
 const spellsStore = useSpellsStore();
 
+const updateCarousel = ref(0);
+
 onMounted(async () => {
   await spellsStore.getSpellbook();
+  updateCarousel.value++;
 });
 
 const spellComponentsComputed = computed({
@@ -39,7 +42,7 @@ const setSpellComponents = (value: string): void => {
 
     <section id="spellbook-area" class="mt-6">
       <NullSpellbook v-if="spellsStore.spellbook === null" />
-      <SpellCarousel v-else />
+      <SpellCarousel v-else :key="updateCarousel" />
     </section>
 
     <my-textarea
