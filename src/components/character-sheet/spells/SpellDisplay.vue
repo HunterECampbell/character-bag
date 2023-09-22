@@ -39,7 +39,14 @@ const learned = props.spell.characterUUIDs.includes(characterStore.currentCharac
 
       <div class="casting-details mt-2">
         <p class="casting-text my-0">
-          {{ props.spell.castingTime }} | {{ props.spell.rangeArea }} |
+          {{ props.spell.castingTime }}
+          <span
+            v-if="props.spell.castingTime && (props.spell.rangeArea || props.spell?.savingThrow)"
+          >
+            |
+          </span>
+          {{ props.spell.rangeArea }}
+          <span v-if="props.spell.rangeArea && props.spell.savingThrow">|</span>
           {{ props.spell.savingThrow }}
         </p>
       </div>
