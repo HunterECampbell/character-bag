@@ -2,7 +2,7 @@
 import { mdiBottleTonicPlus, mdiCheckBold, mdiSwordCross } from '@mdi/js';
 import { useCharacterStore } from '@/stores/character/character.store';
 import type { Spell, SpellLevel } from '@/types';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import MyButton from '@/components/my-components/MyButton.vue';
@@ -22,10 +22,9 @@ const props = defineProps<{
   spell: Spell;
 }>();
 
-const attackSpell = props.spell.damageDie || props.spell.damageType;
 const currentSpell = ref<Spell>(props.spell);
-const healingSpell = props.spell.healing;
 const learned = props.spell.characterUUIDs.includes(characterStore.currentCharacter.characterUUID);
+const originalSpell = { ...props.spell };
 const spellLevelLabels: string[] = [
   t('character_sheet.spells.spell_carousel.cantrips')[0],
   '1',
@@ -39,18 +38,27 @@ const spellLevelLabels: string[] = [
   '9',
 ];
 
+const attackSpell = computed(() => currentSpell.value.damageDie || currentSpell.value.damageType);
+const dataHasChanged = computed(
+  () => JSON.stringify(originalSpell) !== JSON.stringify(currentSpell.value),
+);
+const healingSpell = computed(() => currentSpell.value.healing);
+const invalidSpell = computed(
+  () =>
+    !currentSpell.value.spellName ||
+    currentSpell.value.spellLevel === null ||
+    currentSpell.value.spellLevel === undefined,
+);
+
 const createSpell = (): void => {
   console.log('create spell click');
 };
-const emitClickOutside = (): void => {
-  emit('click-outside');
-};
 const emitClose = (): void => {
-  console.log('close');
   emit('close');
 };
 const learnSpell = (): void => {
   console.log('learn spell click');
+  emitClose();
 };
 const saveSpell = (): void => {
   console.log('save spell click');
@@ -60,13 +68,17 @@ const setSpellLevel = (spellLevel: SpellLevel): void => {
 };
 const unlearnSpell = (): void => {
   console.log('unlearn spell click');
+  emitClose();
 };
 </script>
 
 <template>
   <div v-if="props.showModal" class="spell-modal flex-center-column">
+    {{ originalSpell }}
+    {{ currentSpell }}
+    {{ dataHasChanged }}
     <MyCard
-      v-click-outside="emitClickOutside"
+      v-click-outside="emitClose"
       class="spell-modal-card px-4 py-8 flex flex-column"
       height="70%"
       width="80%"
@@ -84,12 +96,13 @@ const unlearnSpell = (): void => {
             {{ $t('character_sheet.spells.spell_modal.icons.attack') }}:
           </p>
           <SvgIcon v-if="attackSpell" class="attack-spell-icon" type="mdi" :path="mdiSwordCross" />
+
           <p v-if="healingSpell" class="icon-label healing-spell-icon-label ml-4">
             {{ $t('character_sheet.spells.spell_modal.icons.healing') }}:
           </p>
           <SvgIcon
             v-if="healingSpell"
-            class="healing-spell-icon ml-1"
+            class="healing-spell-icon"
             type="mdi"
             :path="mdiBottleTonicPlus"
           />
@@ -104,7 +117,6 @@ const unlearnSpell = (): void => {
         :name="`${$t('character_sheet.spells.spell_modal.inputs.name')}*`"
         large
       />
-      {{ currentSpell }}
 
       <div class="spell-details-area my-4 overflow flex flex-grow-1 flex-column">
         <div class="spell-level-area mt-2 flex flex-center-column">
@@ -241,10 +253,14 @@ const unlearnSpell = (): void => {
         <MyButton class="modal-button unlearn-button" @click="unlearnSpell">
           {{ $t('character_sheet.spells.spell_modal.buttons.unlearn') }}
         </MyButton>
-        <MyButton class="modal-button create-button" @click="createSpell">
+        <MyButton class="modal-button create-button" :disabled="invalidSpell" @click="createSpell">
           {{ $t('character_sheet.spells.spell_modal.buttons.create') }}
         </MyButton>
-        <MyButton class="modal-button save-button" @click="saveSpell">
+        <MyButton
+          class="modal-button save-button"
+          :disabled="invalidSpell || !dataHasChanged"
+          @click="saveSpell"
+        >
           {{ $t('character_sheet.spells.spell_modal.buttons.save') }}
         </MyButton>
       </div>
