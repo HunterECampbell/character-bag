@@ -1,9 +1,8 @@
 <script lang="ts" setup>
 import { mdiBottleTonicPlus, mdiCheckBold, mdiSwordCross } from '@mdi/js';
 import { useCharacterStore } from '@/stores/character/character.store';
-import { useGeneralStore } from '@/stores/general/general.store';
 import { useSpellsStore } from '@/stores/character/spells/spells.store';
-import { AlertTypeOptions, type Spell, type SpellLevel } from '@/types';
+import type { Spell, SpellLevel } from '@/types';
 import { v4 as uuidv4 } from 'uuid';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -17,18 +16,16 @@ import MyTextarea from '@/components/my-components/MyTextarea.vue';
 import SvgIcon from '@jamescoyle/vue-icon';
 
 const characterStore = useCharacterStore();
-const generalStore = useGeneralStore();
 const spellsStore = useSpellsStore();
 const { t } = useI18n();
 
-const emit = defineEmits(['click-outside', 'close']);
+const emit = defineEmits(['close', 'save']);
 const props = defineProps<{
   showModal: boolean;
   spell: Spell;
 }>();
 
-const currentSpell = ref<Spell>(props.spell);
-const learned = props.spell.characterUUIDs.includes(characterStore.currentCharacter.characterUUID);
+const currentSpell = ref<Spell>({ ...props.spell });
 const originalSpell = { ...props.spell };
 const spellLevelLabels: string[] = [
   t('character_sheet.spells.spell_carousel.cantrips')[0],
@@ -54,16 +51,23 @@ const invalidSpell = computed(
     currentSpell.value.spellLevel === null ||
     currentSpell.value.spellLevel === undefined,
 );
+const learned = computed(() =>
+  currentSpell.value.characterUUIDs.includes(characterStore.currentCharacter.characterUUID),
+);
+const spellHasBeenCreated = computed(() => currentSpell.value.spellUUID);
 
 const emitClose = (): void => {
   emit('close');
+};
+const emitSave = (): void => {
+  emit('save');
 };
 const learnSpell = (): void => {
   spellsStore.learnSpell({
     spellUUID: currentSpell.value.spellUUID,
     characterUUID: characterStore.currentCharacter.characterUUID,
   });
-  emitClose();
+  emitSave();
 };
 const saveSpell = async (): Promise<void> => {
   if (!currentSpell.value.spellUUID) currentSpell.value.spellUUID = uuidv4();
@@ -71,20 +75,7 @@ const saveSpell = async (): Promise<void> => {
     currentSpell.value.characterUUIDs.push(characterStore._currentCharacter.characterUUID);
 
   spellsStore.addSpell(currentSpell.value);
-
-  try {
-    generalStore.setLoading({ value: true });
-    await spellsStore.saveSpellbook();
-    generalStore.setLoading({ value: false });
-    emitClose();
-  } catch (err) {
-    console.error('Could not create spell', err);
-    generalStore.setLoading({ value: false });
-    generalStore.showAlertModal({
-      type: AlertTypeOptions.Error,
-      message: t('character_sheet.spells.spell_modal.alerts.create_error'),
-    });
-  }
+  emitSave();
 };
 const setSpellLevel = (spellLevel: SpellLevel): void => {
   currentSpell.value.spellLevel = spellLevel;
@@ -94,7 +85,7 @@ const unlearnSpell = (): void => {
     spellUUID: currentSpell.value.spellUUID,
     characterUUID: characterStore.currentCharacter.characterUUID,
   });
-  emitClose();
+  emitSave();
 };
 </script>
 
@@ -106,7 +97,7 @@ const unlearnSpell = (): void => {
       height="70%"
       width="80%"
     >
-      <div class="spell-icon-area flex justify-space-between align-center">
+      <div class="spell-icon-area mb-2 flex justify-space-between align-center">
         <div class="icon-left-area flex-center-row">
           <p v-if="learned" class="icon-label learned-spell-icon-label">
             {{ $t('character_sheet.spells.spell_modal.icons.learned') }}:
@@ -266,14 +257,21 @@ const unlearnSpell = (): void => {
       </div>
 
       <div class="spell-modal-footer flex flex-wrap justify-end">
-        <!-- TODO: Hide Logic -->
         <MyButton class="modal-button cancel-button" @click="emitClose">
           {{ $t('character_sheet.spells.spell_modal.buttons.cancel') }}
         </MyButton>
-        <MyButton class="modal-button learn-button" @click="learnSpell">
+        <MyButton
+          v-if="!learned && spellHasBeenCreated"
+          class="modal-button learn-button"
+          @click="learnSpell"
+        >
           {{ $t('character_sheet.spells.spell_modal.buttons.learn') }}
         </MyButton>
-        <MyButton class="modal-button unlearn-button" @click="unlearnSpell">
+        <MyButton
+          v-if="learned && spellHasBeenCreated"
+          class="modal-button unlearn-button"
+          @click="unlearnSpell"
+        >
           {{ $t('character_sheet.spells.spell_modal.buttons.unlearn') }}
         </MyButton>
         <MyButton
