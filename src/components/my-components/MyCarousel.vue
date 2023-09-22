@@ -26,7 +26,7 @@ const scrollHorizontallyIntoView = (elementStr: string) => {
       <button
         v-for="tab in props.tabLabels"
         :key="`${tab}-tab`"
-        class="tab ma-2 rounded-circle flex-center-row flex-wrap"
+        class="tab ma-1 rounded-circle flex-center-row flex-wrap"
         @click="scrollHorizontallyIntoView(`slot-${tab}`)"
       >
         {{ tab }}
