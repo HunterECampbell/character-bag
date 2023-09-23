@@ -438,6 +438,27 @@ describe('stores/character/spells/spells.store', () => {
           9: [0, 0, 0, 0, 0, 0, 0, 0, 0],
         });
       });
+
+      it("Doesn't do anything to an empty used spell slot", () => {
+        const characterStore = useCharacterStore();
+        const spellsStore = useSpellsStore();
+        const emptyUsedSpellSlots = {
+          1: [],
+          2: [],
+          3: [],
+          4: [],
+          5: [],
+          6: [],
+          7: [],
+          8: [],
+          9: [],
+        };
+        characterStore.$state._currentCharacter.spellSlotsUsed = emptyUsedSpellSlots;
+
+        spellsStore.resetUsedSpellSlots();
+
+        expect(characterStore.$state._currentCharacter.spellSlotsUsed).toEqual(emptyUsedSpellSlots);
+      });
     });
 
     describe('#saveSpellbook', () => {
