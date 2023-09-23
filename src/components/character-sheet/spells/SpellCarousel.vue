@@ -14,13 +14,20 @@ const generalStore = useGeneralStore();
 const spellsStore = useSpellsStore();
 const { t } = useI18n();
 
+const emit = defineEmits([
+  'close-spell-selection-modal',
+  'officially-close-spell-selection-modal',
+  'open-spell-selection-modal',
+]);
 interface Props {
   allSpells?: boolean;
   disableLearnedSpells?: boolean;
+  useModalEmits?: boolean;
 }
 const props = withDefaults(defineProps<Props>(), {
   allSpells: false,
   disableLearnedSpells: false,
+  useModalEmits: false,
 });
 
 const refreshCarousel = ref(0);
@@ -42,9 +49,20 @@ const tabLabels = [
 const closeSpellModal = (): void => {
   showSpellModal.value = false;
   spellToOpen.value = emptySpell;
+  emitOpenSpellSelectionModal();
+};
+const emitCloseSpellSelectionModal = (): void => {
+  if (props.useModalEmits) emit('close-spell-selection-modal');
+};
+const emitOfficiallyCloseSpellSelectionModal = (): void => {
+  if (props.useModalEmits) emit('officially-close-spell-selection-modal');
+};
+const emitOpenSpellSelectionModal = (): void => {
+  if (props.useModalEmits) emit('open-spell-selection-modal');
 };
 const openSpell = (spell: Spell): void => {
   spellToOpen.value = spell;
+  emitCloseSpellSelectionModal();
   showSpellModal.value = true;
 };
 const saveSpellbook = async (): Promise<void> => {
@@ -56,6 +74,7 @@ const saveSpellbook = async (): Promise<void> => {
     generalStore.setLoading({ value: false });
 
     closeSpellModal();
+    emitOfficiallyCloseSpellSelectionModal();
   } catch (err) {
     console.error('Could not create spell', err);
     generalStore.setLoading({ value: false });

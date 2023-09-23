@@ -27,7 +27,10 @@ const emitSelectFromSpellbook = (): void => {
 </script>
 
 <template>
-  <div v-if="props.showModal" class="spell-modal flex-center-column">
+  <div
+    v-if="props.showModal"
+    class="select-spell-creation-type-modal spell-modal flex-center-column"
+  >
     <MyCard
       v-click-outside="emitClose"
       class="spell-modal-card px-4 py-8 flex flex-column"

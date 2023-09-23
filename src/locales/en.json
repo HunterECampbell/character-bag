@@ -425,6 +425,12 @@
           "cancel": "Cancel"
         }
       },
+      "select_spell_modal": {
+        "header": "Select a Spell to Learn",
+        "buttons": {
+          "cancel": "Cancel"
+        }
+      },
       "spell_modal": {
         "spell_level": "Spell Level",
         "spell_details": "Spell Details",
