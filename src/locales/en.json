@@ -406,6 +406,31 @@
           "healing": "Healing"
         }
       },
+      "create_type_modal": {
+        "header": "How Would You Like To Create Your Spell?",
+        "type_headers": {
+          "ai": "CharacterBagAI",
+          "select": "Select From Spellbook",
+          "manual": "Manually Create"
+        },
+        "type_messages": {
+          "ai": "Use CharacterBagAI to create your spell.",
+          "select": "Select an existing spell from your shared spellbook.",
+          "manual": "Fill out the spell details yourself."
+        },
+        "buttons": {
+          "ai": "CharacterBagAI",
+          "select": "Spellbook",
+          "manual": "Manual",
+          "cancel": "Cancel"
+        }
+      },
+      "select_spell_modal": {
+        "header": "Select a Spell to Learn",
+        "buttons": {
+          "cancel": "Cancel"
+        }
+      },
       "spell_modal": {
         "spell_level": "Spell Level",
         "spell_details": "Spell Details",

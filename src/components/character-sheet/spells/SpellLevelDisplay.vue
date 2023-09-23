@@ -12,11 +12,13 @@ interface Props {
   header: string;
   spellLevel: SpellLevel;
   allSpells?: boolean;
+  disableLearnedSpells?: boolean;
 }
 const props = withDefaults(defineProps<Props>(), {
   header: '',
   spellLevel: 0,
   allSpells: false,
+  disableLearnedSpells: false,
 });
 
 const allSpellOptions: Record<number, Spell[]> = {
@@ -63,6 +65,7 @@ const emitOpenSpell = (spell: Spell): void => {
         :key="spell.spellUUID"
         class="spell-item ma-4"
         :spell="spell"
+        :disable-if-learned="props.disableLearnedSpells"
         @click="emitOpenSpell(spell)"
       />
     </div>

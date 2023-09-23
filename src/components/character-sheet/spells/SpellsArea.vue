@@ -7,12 +7,16 @@ import MyButtonIconWithLabel from '@/components/my-components/MyButtonIconWithLa
 import MyTextarea from '@/components/my-components/MyTextarea.vue';
 import NavMenuSpellsIcon from '@/assets/svg-components/nav-menu-spells-icon.vue';
 import NullSpellbook from './NullSpellbook.vue';
+import SelectFromSpellbookModal from './SelectFromSpellbookModal.vue';
+import SelectSpellCreationTypeModal from './SelectSpellCreationTypeModal.vue';
 import SpellCarousel from './SpellCarousel.vue';
 import { emptySpell } from '@/utils';
 
 const characterStore = useCharacterStore();
 const spellsStore = useSpellsStore();
 
+const showCreationTypeModal = ref(false);
+const showSelectFromSpellbookModal = ref(false);
 const spellCarousel = ref();
 const updateCarousel = ref(0);
 
@@ -30,6 +34,23 @@ const spellComponentsComputed = computed({
   },
 });
 
+const closeCreationTypeModal = (): void => {
+  showCreationTypeModal.value = false;
+};
+const closeSelectFromSpellbookModal = (): void => {
+  showSelectFromSpellbookModal.value = false;
+};
+const manuallyCreateSpell = (): void => {
+  closeCreationTypeModal();
+  openSpell();
+};
+const openCreationTypeModal = (): void => {
+  showCreationTypeModal.value = true;
+};
+const openSelectFromSpellbookModal = (): void => {
+  closeCreationTypeModal();
+  showSelectFromSpellbookModal.value = true;
+};
 const openSpell = (): void => {
   spellCarousel.value.openSpell(emptySpell);
 };
@@ -51,14 +72,18 @@ const setSpellComponents = (value: string): void => {
       id="add-spell-button"
       class="mt-4"
       :label="$t('character_sheet.spells.buttons.add')"
-      @click="openSpell"
+      @click="openCreationTypeModal"
     >
       <NavMenuSpellsIcon id="add-spell-icon" />
     </MyButtonIconWithLabel>
 
     <section id="spellbook-area" class="mt-6">
       <NullSpellbook v-if="spellsStore.spellbook === null" />
-      <SpellCarousel v-else :key="updateCarousel" ref="spellCarousel" />
+      <SpellCarousel
+        v-if="spellsStore.spellbook && !showSelectFromSpellbookModal"
+        :key="updateCarousel"
+        ref="spellCarousel"
+      />
     </section>
 
     <my-textarea
@@ -69,6 +94,18 @@ const setSpellComponents = (value: string): void => {
       @blur="saveCharacter"
     />
   </section>
+
+  <SelectSpellCreationTypeModal
+    :show-modal="showCreationTypeModal"
+    @manually-create="manuallyCreateSpell"
+    @select-from-spellbook="openSelectFromSpellbookModal"
+    @close="closeCreationTypeModal"
+  />
+
+  <SelectFromSpellbookModal
+    :show-modal="showSelectFromSpellbookModal"
+    @close="closeSelectFromSpellbookModal"
+  />
 </template>
 
 <style lang="scss" scoped>

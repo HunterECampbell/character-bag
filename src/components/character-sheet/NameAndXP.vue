@@ -105,11 +105,11 @@ const toggleAddXPModal = (): void => {
       @blur="saveCharacter"
     />
 
-    <div id="race-and-class-area" class="mt-4 flex">
+    <div id="race-and-class-area" class="mt-2 flex">
       <my-input
         id="character-race-input"
         v-model="characterRace"
-        class="pr-2"
+        class="ma-2"
         type="text"
         :name="$t('character_sheet.name_and_xp.race')"
         @blur="saveCharacter"
@@ -117,7 +117,7 @@ const toggleAddXPModal = (): void => {
       <my-input
         id="character-class-input"
         v-model="characterClass"
-        class="pl-2"
+        class="ma-2"
         type="text"
         :name="$t('character_sheet.name_and_xp.class')"
         @blur="saveCharacter"
@@ -140,12 +140,12 @@ const toggleAddXPModal = (): void => {
         <CharacterSheetExperienceIcon />
       </my-button-icon-with-label>
 
-      <div id="current-and-remaining-xp-area" class="width-100-percent flex">
+      <div id="current-and-remaining-xp-area" class="mt-n2 width-100-percent flex">
         <my-input
           id="current-xp-input"
           :key="XPUpdated"
           v-model="characterCurrentXP"
-          :class="{ 'pr-2': characterLevel < 20 }"
+          class="ma-2"
           type="number"
           min="0"
           :name="$t('character_sheet.name_and_xp.current_xp')"
@@ -158,7 +158,7 @@ const toggleAddXPModal = (): void => {
           v-if="characterLevel < 20"
           id="xp-to-level-input"
           :value="nameAndXPStore.XPRemainingToNextLevel.toString()"
-          class="pl-2"
+          class="ma-2"
           type="number"
           :name="$t('character_sheet.name_and_xp.xp_to_level')"
           disabled
@@ -210,21 +210,10 @@ const toggleAddXPModal = (): void => {
   left: 0;
 }
 
-@media (max-height: $tablet) {
+@media (max-width: $tablet) {
   #race-and-class-area,
   #current-and-remaining-xp-area {
     flex-wrap: wrap;
-
-    #character-race-input,
-    #current-xp-input {
-      padding-right: 0 !important;
-    }
-
-    #character-class-input,
-    #xp-to-level-input {
-      padding-left: 0 !important;
-      padding-top: 8px;
-    }
   }
 }
 </style>
