@@ -379,6 +379,10 @@
       "buttons": {
         "add": "Add Spell"
       },
+      "spell_slots": {
+        "total": "Total Spell Slots",
+        "used": "Used Spell Slots"
+      },
       "null_spellbook": {
         "message": "Your spellbook cannot be found. How would you like to proceed?",
         "warning": "Creating a new spellbook is just for you.  All your characters can read and learn spells from it. But, starting a new spellbook means the previous one (if any) will be permanently destroyed. Would you still like to proceed?",
