@@ -23,4 +23,6 @@ export interface Spellbook {
 
 export type SpellLevel = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
 
-export type SpellSlots = Record<Exclude<SpellLevel, 0>, number>;
+export type SpellSlotsTotal = Record<Exclude<SpellLevel, 0>, number>;
+
+export type SpellSlotsUsed = Record<Exclude<SpellLevel, 0>, number[]>;

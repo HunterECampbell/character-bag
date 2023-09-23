@@ -3,7 +3,7 @@ import { defineStore } from 'pinia';
 import * as api from './spells.api';
 
 import { useCharacterStore } from '../character.store';
-import type { Spell, Spellbook, SpellSlots } from '@/types';
+import type { Spell, Spellbook, SpellSlotsTotal, SpellSlotsUsed } from '@/types';
 
 export interface SpellStoreState {
   _spellbook: Spellbook;
@@ -298,11 +298,11 @@ export const useSpellsStore = defineStore('spells', {
       const characterStore = useCharacterStore();
       return characterStore._currentCharacter.spellComponents;
     },
-    spellSlotsTotal: (): SpellSlots => {
+    spellSlotsTotal: (): SpellSlotsTotal => {
       const characterStore = useCharacterStore();
       return characterStore._currentCharacter.spellSlotsTotal;
     },
-    spellSlotsUsed: (): SpellSlots => {
+    spellSlotsUsed: (): SpellSlotsUsed => {
       const characterStore = useCharacterStore();
       return characterStore._currentCharacter.spellSlotsUsed;
     },
