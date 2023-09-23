@@ -5,7 +5,7 @@ import { initialState, useSpellsStore, type SpellStoreState } from '../spells.st
 import { mockSpellbook } from '../__mocks__/mocks';
 
 import * as api from '../spells.api';
-import type { Spell, Spellbook } from '@/types';
+import type { Spell, SpellSlotsTotal, SpellSlotsUsed, Spellbook } from '@/types';
 
 vi.mock('../spells.api', () => {
   return {
@@ -431,6 +431,72 @@ describe('stores/character/spells/spells.store', () => {
         spellsStore.setSpellComponents(newSpellComponents);
 
         expect(characterStore.$state._currentCharacter.spellComponents).toBe(newSpellComponents);
+      });
+    });
+
+    describe('#setSpellSlotsTotal', () => {
+      it("Sets #character state's #_currentCharacter.spellSlotsTotal", () => {
+        const characterStore = useCharacterStore();
+        const spellsStore = useSpellsStore();
+        characterStore.$state._currentCharacter.spellSlotsTotal = {
+          1: 0,
+          2: 0,
+          3: 0,
+          4: 0,
+          5: 0,
+          6: 0,
+          7: 0,
+          8: 0,
+          9: 0,
+        };
+        const newSpellSlotsTotal: SpellSlotsTotal = {
+          1: 1,
+          2: 2,
+          3: 3,
+          4: 4,
+          5: 5,
+          6: 6,
+          7: 7,
+          8: 8,
+          9: 9,
+        };
+
+        spellsStore.setSpellSlotsTotal(newSpellSlotsTotal);
+
+        expect(characterStore.$state._currentCharacter.spellSlotsTotal).toEqual(newSpellSlotsTotal);
+      });
+    });
+
+    describe('#setSpellSlotsUsed', () => {
+      it("Sets #character state's #_currentCharacter.spellSlotsUsed", () => {
+        const characterStore = useCharacterStore();
+        const spellsStore = useSpellsStore();
+        characterStore.$state._currentCharacter.spellSlotsUsed = {
+          1: [],
+          2: [],
+          3: [],
+          4: [],
+          5: [],
+          6: [],
+          7: [],
+          8: [],
+          9: [],
+        };
+        const newSpellSlotsUsed: SpellSlotsUsed = {
+          1: [1],
+          2: [1, 1],
+          3: [1, 1, 1],
+          4: [0, 0, 0, 0],
+          5: [0, 0, 0, 0, 0],
+          6: [0, 0, 0, 0, 0, 0],
+          7: [1, 1, 1, 1, 1, 1, 1],
+          8: [1, 1, 1, 1, 1, 1, 1, 1],
+          9: [0, 0, 0, 0, 0, 0, 0, 0, 0],
+        };
+
+        spellsStore.setSpellSlotsUsed(newSpellSlotsUsed);
+
+        expect(characterStore.$state._currentCharacter.spellSlotsUsed).toEqual(newSpellSlotsUsed);
       });
     });
 

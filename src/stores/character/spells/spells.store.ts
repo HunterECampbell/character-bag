@@ -344,6 +344,14 @@ export const useSpellsStore = defineStore('spells', {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.spellComponents = value;
     },
+    setSpellSlotsTotal(spellSlots: SpellSlotsTotal): void {
+      const characterStore = useCharacterStore();
+      characterStore._currentCharacter.spellSlotsTotal = spellSlots;
+    },
+    setSpellSlotsUsed(spellSlots: SpellSlotsUsed): void {
+      const characterStore = useCharacterStore();
+      characterStore._currentCharacter.spellSlotsUsed = spellSlots;
+    },
     unlearnSpell({ spellUUID, characterUUID }: { spellUUID: string; characterUUID: string }): void {
       const selectedSpellIndex = this._spellbook.spellbook.findIndex(
         (spell: Spell) => spell.spellUUID === spellUUID,

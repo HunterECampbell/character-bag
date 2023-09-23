@@ -59,6 +59,8 @@ const emitOpenSpell = (spell: Spell): void => {
   <div class="spell-level-display flex flex-column">
     <h1 class="header spell-level-header mt-4 mb-2">{{ props.header }}</h1>
 
+    <div class="spell-slots-area"></div>
+
     <div class="spell-level-body overflow flex flex-wrap flex-grow-1 flex-center-row">
       <SpellDisplay
         v-for="spell in theSpells"
