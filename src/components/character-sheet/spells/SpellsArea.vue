@@ -69,6 +69,7 @@ const setSpellComponents = (value: string): void => {
     </h1>
 
     <MyButtonIconWithLabel
+      v-if="spellsStore.spellbook"
       id="add-spell-button"
       class="mt-4"
       :label="$t('character_sheet.spells.buttons.add')"

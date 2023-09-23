@@ -2,6 +2,7 @@ import { defineStore } from 'pinia';
 import { useAbilityScoresStore } from '../abilityScores/abilityScores.store';
 import { useCharacterStore } from '../character.store';
 import { useDeathSavesStore } from '../deathSaves/deathSaves.store';
+import { useSpellsStore } from '../spells/spells.store';
 import type { HitDiceDie, Level } from '@/types';
 import { HitDiceDieOptions } from '@/types';
 import { constrainedNumberInput } from '@/utils';
@@ -156,6 +157,7 @@ export const useHealthAndRestsStore = defineStore('healthAndRests', {
 
     takeLongRest(): void {
       const characterStore = useCharacterStore();
+      const spellsStore = useSpellsStore();
 
       this.setCurrentHP(this.totalMaxHP);
 
@@ -165,7 +167,7 @@ export const useHealthAndRestsStore = defineStore('healthAndRests', {
         hitDiceValue = characterStore._currentCharacter.level;
       this.setRemainingHitDice(hitDiceValue);
 
-      // TODO: Refill Spell Slots
+      spellsStore.resetUsedSpellSlots();
     },
 
     takeShortRest(): void {

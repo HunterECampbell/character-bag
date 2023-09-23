@@ -379,6 +379,10 @@
       "buttons": {
         "add": "Add Spell"
       },
+      "spell_slots": {
+        "total": "Total Spell Slots",
+        "used": "Used Spell Slots"
+      },
       "null_spellbook": {
         "message": "Your spellbook cannot be found. How would you like to proceed?",
         "warning": "Creating a new spellbook is just for you.  All your characters can read and learn spells from it. But, starting a new spellbook means the previous one (if any) will be permanently destroyed. Would you still like to proceed?",
@@ -407,15 +411,15 @@
         }
       },
       "create_type_modal": {
-        "header": "How Would You Like To Create Your Spell?",
+        "header": "How Would You Like To Add Your Spell?",
         "type_headers": {
           "ai": "CharacterBagAI",
-          "select": "Select From Spellbook",
+          "select": "Learn From Spellbook",
           "manual": "Manually Create"
         },
         "type_messages": {
-          "ai": "Use CharacterBagAI to create your spell.",
-          "select": "Select an existing spell from your shared spellbook.",
+          "ai": "Ask CharacterBagAI to create your spell.",
+          "select": "Learn an existing spell from your shared spellbook.",
           "manual": "Fill out the spell details yourself."
         },
         "buttons": {
