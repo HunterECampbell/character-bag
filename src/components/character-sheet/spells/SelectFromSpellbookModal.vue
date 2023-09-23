@@ -26,7 +26,7 @@ const emitClose = (): void => {
     <MyCard
       v-click-outside="emitClose"
       class="spell-modal-card px-4 py-8 flex flex-column"
-      height="60%"
+      height="70%"
       width="80%"
     >
       <div class="spell-modal-header">

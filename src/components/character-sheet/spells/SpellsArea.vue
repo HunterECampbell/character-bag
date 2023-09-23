@@ -16,7 +16,7 @@ const characterStore = useCharacterStore();
 const spellsStore = useSpellsStore();
 
 const showCreationTypeModal = ref(false);
-const showSelectFromSpellbookModal = ref(true);
+const showSelectFromSpellbookModal = ref(false);
 const spellCarousel = ref();
 const updateCarousel = ref(0);
 
