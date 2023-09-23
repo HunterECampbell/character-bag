@@ -7,13 +7,22 @@ import MyCard from '@/components/my-components/MyCard.vue';
 import NavMenuSpellLibraryIconVue from '@/assets/svg-components/nav-menu-spell-library-icon.vue';
 import SvgIcon from '@jamescoyle/vue-icon';
 
-const emit = defineEmits(['close']);
+const emit = defineEmits(['ai-create', 'close', 'manually-create', 'select-from-spellbook']);
 const props = defineProps<{
   showModal: boolean;
 }>();
 
+const emitAICreate = (): void => {
+  emit('ai-create');
+};
 const emitClose = (): void => {
   emit('close');
+};
+const emitManuallyCreate = (): void => {
+  emit('manually-create');
+};
+const emitSelectFromSpellbook = (): void => {
+  emit('select-from-spellbook');
 };
 </script>
 
@@ -42,7 +51,7 @@ const emitClose = (): void => {
             </p>
           </div>
 
-          <MyButton class="type-button ai-button" @click="emitClose">
+          <MyButton class="type-button ai-button" @click="emitAICreate">
             {{ $t('character_sheet.spells.create_type_modal.buttons.ai') }}
           </MyButton>
         </div>
@@ -59,7 +68,7 @@ const emitClose = (): void => {
             </p>
           </div>
 
-          <MyButton class="type-button ai-button" @click="emitClose">
+          <MyButton class="type-button ai-button" @click="emitSelectFromSpellbook">
             {{ $t('character_sheet.spells.create_type_modal.buttons.select') }}
           </MyButton>
         </div>
@@ -76,7 +85,7 @@ const emitClose = (): void => {
             </p>
           </div>
 
-          <MyButton class="type-button ai-button" @click="emitClose">
+          <MyButton class="type-button ai-button" @click="emitManuallyCreate">
             {{ $t('character_sheet.spells.create_type_modal.buttons.manual') }}
           </MyButton>
         </div>

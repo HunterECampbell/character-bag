@@ -14,6 +14,7 @@ import { emptySpell } from '@/utils';
 const characterStore = useCharacterStore();
 const spellsStore = useSpellsStore();
 
+const showCreationTypeModal = ref(false);
 const spellCarousel = ref();
 const updateCarousel = ref(0);
 
@@ -31,6 +32,16 @@ const spellComponentsComputed = computed({
   },
 });
 
+const closeCreationTypeModal = (): void => {
+  showCreationTypeModal.value = false;
+};
+const manuallyCreateSpell = (): void => {
+  closeCreationTypeModal();
+  openSpell();
+};
+const openCreationTypeModal = (): void => {
+  showCreationTypeModal.value = true;
+};
 const openSpell = (): void => {
   spellCarousel.value.openSpell(emptySpell);
 };
@@ -52,7 +63,7 @@ const setSpellComponents = (value: string): void => {
       id="add-spell-button"
       class="mt-4"
       :label="$t('character_sheet.spells.buttons.add')"
-      @click="openSpell"
+      @click="openCreationTypeModal"
     >
       <NavMenuSpellsIcon id="add-spell-icon" />
     </MyButtonIconWithLabel>
@@ -71,7 +82,11 @@ const setSpellComponents = (value: string): void => {
     />
   </section>
 
-  <SelectSpellCreationTypeModal :show-modal="true" />
+  <SelectSpellCreationTypeModal
+    :show-modal="showCreationTypeModal"
+    @manually-create="manuallyCreateSpell"
+    @close="closeCreationTypeModal"
+  />
 </template>
 
 <style lang="scss" scoped>
