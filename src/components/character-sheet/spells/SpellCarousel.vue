@@ -6,7 +6,7 @@ import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import MyCarousel from '@/components/my-components/MyCarousel.vue';
-import SpellDisplay from './SpellDisplay.vue';
+import SpellLevelDisplay from '@/components/character-sheet/spells/SpellLevelDisplay.vue';
 import SpellModalDisplay from './SpellModalDisplay.vue';
 import { emptySpell } from '@/utils';
 
@@ -14,6 +14,14 @@ const generalStore = useGeneralStore();
 const spellsStore = useSpellsStore();
 const { t } = useI18n();
 
+interface Props {
+  allSpells?: boolean;
+}
+const props = withDefaults(defineProps<Props>(), {
+  allSpells: false,
+});
+
+const refreshCarousel = ref(0);
 const showSpellModal = ref(false);
 const spellToOpen = ref<Spell>(emptySpell);
 const tabLabels = [
@@ -41,6 +49,8 @@ const saveSpellbook = async (): Promise<void> => {
   try {
     generalStore.setLoading({ value: true });
     await spellsStore.saveSpellbook();
+    await spellsStore.getSpellbook();
+    refreshCarousel.value++;
     generalStore.setLoading({ value: false });
 
     closeSpellModal();
@@ -54,38 +64,91 @@ const saveSpellbook = async (): Promise<void> => {
   }
 };
 
-const testSpell: Spell = {
-  characterUUIDs: ['1'],
-  spellUUID: '733cb5df-76a2-4e38-bfca-1e3f0a81e38d',
-  spellName: 'Chill Touch',
-  spellLevel: 0,
-  castingTime: '1 action',
-  rangeArea: '120 feet',
-  components: ['V', 'S'],
-  duration: '1 round',
-  school: 'Necromancy',
-  savingThrow: 'Constitution',
-  damageDie: '1d8',
-  damageType: 'necrotic',
-  description:
-    "You create a ghostly, skeletal hand in the space of a creature within range. Make a ranged spell attack against the creature to assail it with the chill of the grave. On a hit, the target takes 1d8 necrotic damage, and it can't regain hit points until the start of your next turn.",
-  atHigherLevels:
-    "This spell's damage increases by 1d8 when you reach 5th level (2d8), 11th level (3d8), and 17th level (4d8).",
-};
+defineExpose({ openSpell });
 </script>
 
 <template>
-  <MyCarousel :tab-labels="tabLabels">
-    <template #slot-C><SpellDisplay :spell="testSpell" @click="openSpell(testSpell)" /></template>
-    <template #slot-1>slot 1</template>
-    <template #slot-2>slot 2</template>
-    <template #slot-3>slot 3</template>
-    <template #slot-4>slot 4</template>
-    <template #slot-5>slot 5</template>
-    <template #slot-6>slot 6</template>
-    <template #slot-7>slot 7</template>
-    <template #slot-8>slot 8</template>
-    <template #slot-9>slot 9</template>
+  <MyCarousel :key="refreshCarousel" :tab-labels="tabLabels">
+    <template #slot-C>
+      <SpellLevelDisplay
+        :header="$t('character_sheet.spells.spell_carousel.cantrips')"
+        :spell-level="0"
+        :all-spells="props.allSpells"
+        @open-spell="openSpell"
+      />
+    </template>
+    <template #slot-1>
+      <SpellLevelDisplay
+        :header="$t('character_sheet.spells.spell_carousel.level_1')"
+        :spell-level="1"
+        :all-spells="props.allSpells"
+        @open-spell="openSpell"
+      />
+    </template>
+    <template #slot-2>
+      <SpellLevelDisplay
+        :header="$t('character_sheet.spells.spell_carousel.level_2')"
+        :spell-level="2"
+        :all-spells="props.allSpells"
+        @open-spell="openSpell"
+      />
+    </template>
+    <template #slot-3>
+      <SpellLevelDisplay
+        :header="$t('character_sheet.spells.spell_carousel.level_3')"
+        :spell-level="3"
+        :all-spells="props.allSpells"
+        @open-spell="openSpell"
+      />
+    </template>
+    <template #slot-4>
+      <SpellLevelDisplay
+        :header="$t('character_sheet.spells.spell_carousel.level_4')"
+        :spell-level="4"
+        :all-spells="props.allSpells"
+        @open-spell="openSpell"
+      />
+    </template>
+    <template #slot-5>
+      <SpellLevelDisplay
+        :header="$t('character_sheet.spells.spell_carousel.level_5')"
+        :spell-level="5"
+        :all-spells="props.allSpells"
+        @open-spell="openSpell"
+      />
+    </template>
+    <template #slot-6>
+      <SpellLevelDisplay
+        :header="$t('character_sheet.spells.spell_carousel.level_6')"
+        :spell-level="6"
+        :all-spells="props.allSpells"
+        @open-spell="openSpell"
+      />
+    </template>
+    <template #slot-7>
+      <SpellLevelDisplay
+        :header="$t('character_sheet.spells.spell_carousel.level_7')"
+        :spell-level="7"
+        :all-spells="props.allSpells"
+        @open-spell="openSpell"
+      />
+    </template>
+    <template #slot-8>
+      <SpellLevelDisplay
+        :header="$t('character_sheet.spells.spell_carousel.level_8')"
+        :spell-level="8"
+        :all-spells="props.allSpells"
+        @open-spell="openSpell"
+      />
+    </template>
+    <template #slot-9>
+      <SpellLevelDisplay
+        :header="$t('character_sheet.spells.spell_carousel.level_9')"
+        :spell-level="9"
+        :all-spells="props.allSpells"
+        @open-spell="openSpell"
+      />
+    </template>
   </MyCarousel>
 
   <SpellModalDisplay

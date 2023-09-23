@@ -39,12 +39,19 @@ const learned = props.spell.characterUUIDs.includes(characterStore.currentCharac
 
       <div class="casting-details mt-2">
         <p class="casting-text my-0">
-          {{ props.spell.castingTime }} | {{ props.spell.rangeArea }} |
+          {{ props.spell.castingTime }}
+          <span
+            v-if="props.spell.castingTime && (props.spell.rangeArea || props.spell?.savingThrow)"
+          >
+            |
+          </span>
+          {{ props.spell.rangeArea }}
+          <span v-if="props.spell.rangeArea && props.spell.savingThrow">|</span>
           {{ props.spell.savingThrow }}
         </p>
       </div>
 
-      <div class="roll-details flex flex-grow-1 flex-center-row">
+      <div class="roll-details mt-4 flex flex-grow-1 justify-center align-start">
         <div v-if="attackSpell" class="details-area attack-details">
           <p class="details-header attack-header">
             {{ $t('character_sheet.spells.spell_carousel.roll_details.damage') }}
@@ -73,13 +80,13 @@ const learned = props.spell.characterUUIDs.includes(characterStore.currentCharac
   max-width: $size;
   min-width: $size;
   background: $secondary-background;
-  border: solid 5px transparent;
+  border: solid 5px $primary;
   color: $primary-text;
 
   &:hover {
     @extend .button-hover;
 
-    border-color: $primary;
+    background: $primary;
   }
 
   p {
@@ -91,10 +98,21 @@ const learned = props.spell.characterUUIDs.includes(characterStore.currentCharac
   }
 
   .spell-details-area {
+    max-width: 100%;
+    min-width: 100%;
+
     .spell-name {
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    .casting-details {
+      display: -webkit-box;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
     }
 
     .roll-details {
