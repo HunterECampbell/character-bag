@@ -111,52 +111,52 @@ const setSpellSlotsUsed = (index: number) => {
   <div class="spell-level-display flex flex-column">
     <h1 class="header spell-level-header mt-4 mb-2">{{ props.header }}</h1>
 
-    <div
-      v-if="props.spellLevel > 0"
-      class="spell-slots-area pa-4 mx-auto rounded flex flex-center-row"
-    >
-      <MyInput
-        :key="spellSlotsTotalUpdated"
-        v-model="spellSlotsTotal"
-        :class="{ 'mr-4': spellSlotsUsed.length }"
-        class="spell-slots-total"
-        type="number"
-        :min="spellSlotsTotalMin.toString()"
-        :max="spellSlotsTotalMax.toString()"
-        :name="$t('character_sheet.spells.spell_slots.total')"
-        :title="$t('character_sheet.spells.spell_slots.total')"
-        @blur="
-          spellSlotsTotalUpdated++;
-          saveCharacter();
-        "
-      />
-
+    <div class="spell-level-body overflow flex flex-wrap flex-grow-1 flex-center-row">
       <div
-        v-if="spellSlotsUsed.length"
-        :key="`used-${spellSlotsTotalUpdated}`"
-        class="used-spell-slot-area flex flex-column"
+        v-if="props.spellLevel > 0"
+        class="spell-slots-area pa-4 mx-auto rounded flex flex-center-row"
       >
-        <p class="used-header my-1">
-          {{ $t('character_sheet.spells.spell_slots.used') }}: {{ usedSlots }}/{{
-            spellSlotsUsed.length
-          }}
-        </p>
-        <div class="flex flex-wrap justify-center">
-          <button
-            v-for="(spellSlot, index) in spellSlotsUsed"
-            :key="`${props.spellLevel}-${spellSlot}`"
-            :class="{ 'active-slot': spellSlot === 1 }"
-            class="used-spell-slot ma-2 rounded-circle flex flex-wrap flex-center-row"
-            @click="
-              setSpellSlotsUsed(index);
-              saveCharacter();
-            "
-          />
+        <MyInput
+          :key="spellSlotsTotalUpdated"
+          v-model="spellSlotsTotal"
+          :class="{ 'mr-4': spellSlotsUsed.length }"
+          class="spell-slots-total"
+          type="number"
+          :min="spellSlotsTotalMin.toString()"
+          :max="spellSlotsTotalMax.toString()"
+          :name="$t('character_sheet.spells.spell_slots.total')"
+          :title="$t('character_sheet.spells.spell_slots.total')"
+          @blur="
+            spellSlotsTotalUpdated++;
+            saveCharacter();
+          "
+        />
+
+        <div
+          v-if="spellSlotsUsed.length"
+          :key="`used-${spellSlotsTotalUpdated}`"
+          class="used-spell-slot-area flex flex-column"
+        >
+          <p class="used-header my-1">
+            {{ $t('character_sheet.spells.spell_slots.used') }}: {{ usedSlots }}/{{
+              spellSlotsUsed.length
+            }}
+          </p>
+          <div class="flex flex-wrap justify-center">
+            <button
+              v-for="(spellSlot, index) in spellSlotsUsed"
+              :key="`${props.spellLevel}-${spellSlot}`"
+              :class="{ 'active-slot': spellSlot === 1 }"
+              class="used-spell-slot ma-2 rounded-circle flex flex-wrap flex-center-row"
+              @click="
+                setSpellSlotsUsed(index);
+                saveCharacter();
+              "
+            />
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="spell-level-body overflow flex flex-wrap flex-grow-1 flex-center-row">
       <SpellDisplay
         v-for="spell in theSpells"
         :key="spell.spellUUID"

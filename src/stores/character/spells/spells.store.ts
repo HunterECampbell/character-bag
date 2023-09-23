@@ -337,6 +337,16 @@ export const useSpellsStore = defineStore('spells', {
 
       this._spellbook.spellbook[selectedSpellIndex].characterUUIDs.push(characterUUID);
     },
+    resetUsedSpellSlots(): void {
+      const characterStore = useCharacterStore();
+      for (
+        let i = 1;
+        i < Object.keys(characterStore._currentCharacter.spellSlotsUsed).length + 1;
+        i++
+      ) {
+        characterStore._currentCharacter.spellSlotsUsed[i as keyof SpellSlotsUsed].fill(0);
+      }
+    },
     async saveSpellbook(): Promise<void> {
       await api.saveSpellbook(this._spellbook);
     },
