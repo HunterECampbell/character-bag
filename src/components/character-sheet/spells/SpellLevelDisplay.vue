@@ -157,14 +157,16 @@ const setSpellSlotsUsed = (index: number) => {
         </div>
       </div>
 
-      <SpellDisplay
-        v-for="spell in theSpells"
-        :key="spell.spellUUID"
-        class="spell-item ma-4"
-        :spell="spell"
-        :disable-if-learned="props.disableLearnedSpells"
-        @click="emitOpenSpell(spell)"
-      />
+      <div class="mb-4 flex flex-wrap justify-center">
+        <SpellDisplay
+          v-for="spell in theSpells"
+          :key="spell.spellUUID"
+          class="spell-item ma-4"
+          :spell="spell"
+          :disable-if-learned="props.disableLearnedSpells"
+          @click="emitOpenSpell(spell)"
+        />
+      </div>
     </div>
   </div>
 </template>

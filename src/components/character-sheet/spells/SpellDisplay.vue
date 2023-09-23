@@ -150,8 +150,11 @@ const learned = props.spell.characterUUIDs.includes(characterStore.currentCharac
           @extend .mt-1;
           @extend .mb-0;
 
-          font-size: 32px;
+          font-size: 28px;
           font-weight: bold;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          max-width: 100px;
         }
       }
     }
