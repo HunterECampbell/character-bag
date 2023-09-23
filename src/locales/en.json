@@ -407,15 +407,15 @@
         }
       },
       "create_type_modal": {
-        "header": "How Would You Like To Create Your Spell?",
+        "header": "How Would You Like To Add Your Spell?",
         "type_headers": {
           "ai": "CharacterBagAI",
-          "select": "Select From Spellbook",
+          "select": "Learn From Spellbook",
           "manual": "Manually Create"
         },
         "type_messages": {
-          "ai": "Use CharacterBagAI to create your spell.",
-          "select": "Select an existing spell from your shared spellbook.",
+          "ai": "Ask CharacterBagAI to create your spell.",
+          "select": "Learn an existing spell from your shared spellbook.",
           "manual": "Fill out the spell details yourself."
         },
         "buttons": {
