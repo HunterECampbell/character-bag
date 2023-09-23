@@ -111,10 +111,10 @@ const setSpellSlotsUsed = (index: number) => {
   <div class="spell-level-display flex flex-column">
     <h1 class="header spell-level-header mt-4 mb-2">{{ props.header }}</h1>
 
-    <div class="spell-level-body overflow flex flex-wrap flex-grow-1 flex-center-row">
+    <div class="spell-level-body overflow flex flex-column align-center">
       <div
         v-if="props.spellLevel > 0"
-        class="spell-slots-area pa-4 mx-auto rounded flex flex-center-row"
+        class="spell-slots-area pa-4 mx-auto mb-4 rounded flex flex-center-row"
       >
         <MyInput
           :key="spellSlotsTotalUpdated"
