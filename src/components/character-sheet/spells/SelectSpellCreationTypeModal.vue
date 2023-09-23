@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { mdiBookEdit } from '@mdi/js';
+import { useSpellsStore } from '@/stores/character/spells/spells.store';
 
 import BagAiIcon from '@/assets/svg-components/bag-ai-icon.vue';
 import MyButton from '@/components/my-components/MyButton.vue';
@@ -11,6 +12,8 @@ const emit = defineEmits(['ai-create', 'close', 'manually-create', 'select-from-
 const props = defineProps<{
   showModal: boolean;
 }>();
+
+const spellsStore = useSpellsStore();
 
 const emitAICreate = (): void => {
   emit('ai-create');
@@ -42,7 +45,7 @@ const emitSelectFromSpellbook = (): void => {
       </div>
 
       <div class="spell-modal-body overflow flex-grow-1 flex flex-center-row flex-wrap">
-        <div v-show="false" class="type-area ai-type-area">
+        <div v-if="false" class="type-area ai-type-area">
           <BagAiIcon class="type-icon ai-icon" />
 
           <div class="type-body">
@@ -59,7 +62,7 @@ const emitSelectFromSpellbook = (): void => {
           </MyButton>
         </div>
 
-        <div class="type-area select-type-area">
+        <div v-if="spellsStore.spellbook.spellbook.length" class="type-area select-type-area">
           <NavMenuSpellLibraryIconVue class="type-icon select-icon" />
 
           <div class="type-body">
@@ -122,15 +125,14 @@ const emitSelectFromSpellbook = (): void => {
       @extend .align-center;
       @extend .flex-grow-1;
 
-      &:nth-child(2) .type-icon {
-        fill: $primary-text;
-      }
-
       .type-icon {
         $size: 100px;
 
         width: $size;
         height: $size;
+      }
+      .select-icon {
+        fill: $primary-text;
       }
 
       .type-subheader {
