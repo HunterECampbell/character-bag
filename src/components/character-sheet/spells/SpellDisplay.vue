@@ -7,9 +7,13 @@ import SvgIcon from '@jamescoyle/vue-icon';
 
 const characterStore = useCharacterStore();
 
-const props = defineProps<{
+interface Props {
   spell: Spell;
-}>();
+  disableIfLearned?: boolean;
+}
+const props = withDefaults(defineProps<Props>(), {
+  disableIfLearned: false,
+});
 
 const attackSpell = props.spell.damageDie || props.spell.damageType;
 const healingSpell = props.spell.healing;
@@ -17,7 +21,10 @@ const learned = props.spell.characterUUIDs.includes(characterStore.currentCharac
 </script>
 
 <template>
-  <button class="spell-display rounded flex flex-column">
+  <button
+    class="spell-display rounded flex flex-column"
+    :disabled="props.disableIfLearned && learned"
+  >
     <div class="spell-icon-area flex justify-space-between align-center">
       <div class="icon-left-area">
         <svg-icon v-if="learned" class="learned-spell-icon" type="mdi" :path="mdiCheckBold" />
@@ -87,6 +94,17 @@ const learned = props.spell.characterUUIDs.includes(characterStore.currentCharac
     @extend .button-hover;
 
     background: $primary;
+  }
+  &:disabled {
+    box-shadow: none;
+    border-color: transparent;
+    background: lighten($primary-background, 10%);
+    color: darken($primary-text, 50%);
+  }
+  &:disabled:hover {
+    @extend .button-hover-disabled;
+
+    background: lighten($primary-background, 10%);
   }
 
   p {

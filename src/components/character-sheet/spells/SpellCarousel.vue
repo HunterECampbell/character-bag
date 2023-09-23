@@ -16,9 +16,11 @@ const { t } = useI18n();
 
 interface Props {
   allSpells?: boolean;
+  disableLearnedSpells?: boolean;
 }
 const props = withDefaults(defineProps<Props>(), {
   allSpells: false,
+  disableLearnedSpells: false,
 });
 
 const refreshCarousel = ref(0);
@@ -74,6 +76,7 @@ defineExpose({ openSpell });
         :header="$t('character_sheet.spells.spell_carousel.cantrips')"
         :spell-level="0"
         :all-spells="props.allSpells"
+        :disable-learned-spells="props.disableLearnedSpells"
         @open-spell="openSpell"
       />
     </template>
@@ -82,6 +85,7 @@ defineExpose({ openSpell });
         :header="$t('character_sheet.spells.spell_carousel.level_1')"
         :spell-level="1"
         :all-spells="props.allSpells"
+        :disable-learned-spells="props.disableLearnedSpells"
         @open-spell="openSpell"
       />
     </template>
@@ -90,6 +94,7 @@ defineExpose({ openSpell });
         :header="$t('character_sheet.spells.spell_carousel.level_2')"
         :spell-level="2"
         :all-spells="props.allSpells"
+        :disable-learned-spells="props.disableLearnedSpells"
         @open-spell="openSpell"
       />
     </template>
@@ -98,6 +103,7 @@ defineExpose({ openSpell });
         :header="$t('character_sheet.spells.spell_carousel.level_3')"
         :spell-level="3"
         :all-spells="props.allSpells"
+        :disable-learned-spells="props.disableLearnedSpells"
         @open-spell="openSpell"
       />
     </template>
@@ -106,6 +112,7 @@ defineExpose({ openSpell });
         :header="$t('character_sheet.spells.spell_carousel.level_4')"
         :spell-level="4"
         :all-spells="props.allSpells"
+        :disable-learned-spells="props.disableLearnedSpells"
         @open-spell="openSpell"
       />
     </template>
@@ -114,6 +121,7 @@ defineExpose({ openSpell });
         :header="$t('character_sheet.spells.spell_carousel.level_5')"
         :spell-level="5"
         :all-spells="props.allSpells"
+        :disable-learned-spells="props.disableLearnedSpells"
         @open-spell="openSpell"
       />
     </template>
@@ -122,6 +130,7 @@ defineExpose({ openSpell });
         :header="$t('character_sheet.spells.spell_carousel.level_6')"
         :spell-level="6"
         :all-spells="props.allSpells"
+        :disable-learned-spells="props.disableLearnedSpells"
         @open-spell="openSpell"
       />
     </template>
@@ -130,6 +139,7 @@ defineExpose({ openSpell });
         :header="$t('character_sheet.spells.spell_carousel.level_7')"
         :spell-level="7"
         :all-spells="props.allSpells"
+        :disable-learned-spells="props.disableLearnedSpells"
         @open-spell="openSpell"
       />
     </template>
@@ -138,6 +148,7 @@ defineExpose({ openSpell });
         :header="$t('character_sheet.spells.spell_carousel.level_8')"
         :spell-level="8"
         :all-spells="props.allSpells"
+        :disable-learned-spells="props.disableLearnedSpells"
         @open-spell="openSpell"
       />
     </template>
@@ -146,6 +157,7 @@ defineExpose({ openSpell });
         :header="$t('character_sheet.spells.spell_carousel.level_9')"
         :spell-level="9"
         :all-spells="props.allSpells"
+        :disable-learned-spells="props.disableLearnedSpells"
         @open-spell="openSpell"
       />
     </template>
