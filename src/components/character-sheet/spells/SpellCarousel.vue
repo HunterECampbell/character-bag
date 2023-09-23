@@ -21,6 +21,7 @@ const props = withDefaults(defineProps<Props>(), {
   allSpells: false,
 });
 
+const refreshCarousel = ref(0);
 const showSpellModal = ref(false);
 const spellToOpen = ref<Spell>(emptySpell);
 const tabLabels = [
@@ -48,6 +49,8 @@ const saveSpellbook = async (): Promise<void> => {
   try {
     generalStore.setLoading({ value: true });
     await spellsStore.saveSpellbook();
+    await spellsStore.getSpellbook();
+    refreshCarousel.value++;
     generalStore.setLoading({ value: false });
 
     closeSpellModal();
@@ -60,10 +63,12 @@ const saveSpellbook = async (): Promise<void> => {
     });
   }
 };
+
+defineExpose({ openSpell });
 </script>
 
 <template>
-  <MyCarousel :tab-labels="tabLabels">
+  <MyCarousel :key="refreshCarousel" :tab-labels="tabLabels">
     <template #slot-C>
       <SpellLevelDisplay
         :header="$t('character_sheet.spells.spell_carousel.cantrips')"

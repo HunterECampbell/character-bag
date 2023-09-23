@@ -51,7 +51,7 @@ const learned = props.spell.characterUUIDs.includes(characterStore.currentCharac
         </p>
       </div>
 
-      <div class="roll-details flex flex-grow-1 flex-center-row">
+      <div class="roll-details mt-4 flex flex-grow-1 justify-center align-start">
         <div v-if="attackSpell" class="details-area attack-details">
           <p class="details-header attack-header">
             {{ $t('character_sheet.spells.spell_carousel.roll_details.damage') }}
@@ -98,10 +98,21 @@ const learned = props.spell.characterUUIDs.includes(characterStore.currentCharac
   }
 
   .spell-details-area {
+    max-width: 100%;
+    min-width: 100%;
+
     .spell-name {
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    .casting-details {
+      display: -webkit-box;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
     }
 
     .roll-details {

@@ -5,7 +5,7 @@ import { initialState, useSpellsStore, type SpellStoreState } from '../spells.st
 import { mockSpellbook } from '../__mocks__/mocks';
 
 import * as api from '../spells.api';
-import type { Spellbook } from '@/types';
+import type { Spell, Spellbook } from '@/types';
 
 vi.mock('../spells.api', () => {
   return {
@@ -493,23 +493,21 @@ describe('stores/character/spells/spells.store', () => {
       it('Updates existing spell', () => {
         const spellsStore = useSpellsStore();
         spellsStore._spellbook = { userID: '', spellbook: [mockSpellbook.spellbook[0]] };
+        const updatedSpell: Spell = mockSpellbook.spellbook[0];
+        updatedSpell.spellName = 'updated name';
 
-        spellsStore.updateSpell({
-          spellUUID: mockSpellbook.spellbook[0].spellUUID,
-          spell: mockSpellbook.spellbook[1],
-        });
+        spellsStore.updateSpell(updatedSpell);
 
-        expect(spellsStore._spellbook.spellbook[0]).toEqual(mockSpellbook.spellbook[1]);
+        expect(spellsStore._spellbook.spellbook[0]).toEqual(updatedSpell);
       });
 
       it("Doesn't update any spells if spell wasn't found", () => {
         const spellsStore = useSpellsStore();
         spellsStore._spellbook = { userID: '', spellbook: [mockSpellbook.spellbook[0]] };
+        const fakeSpell: Spell = mockSpellbook.spellbook[1];
+        fakeSpell.spellUUID = 'fake-uuid';
 
-        spellsStore.updateSpell({
-          spellUUID: 'fake-uuid',
-          spell: mockSpellbook.spellbook[1],
-        });
+        spellsStore.updateSpell(fakeSpell);
 
         expect(spellsStore._spellbook.spellbook[0]).toEqual(mockSpellbook.spellbook[0]);
       });

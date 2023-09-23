@@ -3,13 +3,17 @@ import { computed, onMounted, ref } from 'vue';
 import { useCharacterStore } from '@/stores/character/character.store';
 import { useSpellsStore } from '@/stores/character/spells/spells.store';
 
+import MyButtonIconWithLabel from '@/components/my-components/MyButtonIconWithLabel.vue';
 import MyTextarea from '@/components/my-components/MyTextarea.vue';
+import NavMenuSpellsIcon from '@/assets/svg-components/nav-menu-spells-icon.vue';
 import NullSpellbook from './NullSpellbook.vue';
 import SpellCarousel from './SpellCarousel.vue';
+import { emptySpell } from '@/utils';
 
 const characterStore = useCharacterStore();
 const spellsStore = useSpellsStore();
 
+const spellCarousel = ref();
 const updateCarousel = ref(0);
 
 onMounted(async () => {
@@ -26,6 +30,9 @@ const spellComponentsComputed = computed({
   },
 });
 
+const openSpell = (): void => {
+  spellCarousel.value.openSpell(emptySpell);
+};
 const saveCharacter = async (): Promise<void> => {
   await characterStore.saveCharacter(characterStore.currentCharacter);
 };
@@ -40,9 +47,18 @@ const setSpellComponents = (value: string): void => {
       {{ $t('character_sheet.spells.title') }}
     </h1>
 
+    <MyButtonIconWithLabel
+      id="add-spell-button"
+      class="mt-4"
+      :label="$t('character_sheet.spells.buttons.add')"
+      @click="openSpell"
+    >
+      <NavMenuSpellsIcon id="add-spell-icon" />
+    </MyButtonIconWithLabel>
+
     <section id="spellbook-area" class="mt-6">
       <NullSpellbook v-if="spellsStore.spellbook === null" />
-      <SpellCarousel v-else :key="updateCarousel" />
+      <SpellCarousel v-else :key="updateCarousel" ref="spellCarousel" />
     </section>
 
     <my-textarea
@@ -55,4 +71,11 @@ const setSpellComponents = (value: string): void => {
   </section>
 </template>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+#spells-area {
+  #add-spell-icon {
+    fill: white;
+    height: 90px;
+  }
+}
+</style>

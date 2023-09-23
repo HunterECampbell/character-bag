@@ -362,9 +362,9 @@ export const useSpellsStore = defineStore('spells', {
         1,
       );
     },
-    updateSpell({ spellUUID, spell }: { spellUUID: string; spell: Spell }): void {
+    updateSpell(spell: Spell): void {
       const selectedSpellIndex = this._spellbook.spellbook.findIndex(
-        (spell: Spell) => spell.spellUUID === spellUUID,
+        (spellBeingLookedAt: Spell) => spellBeingLookedAt.spellUUID === spell.spellUUID,
       );
 
       if (selectedSpellIndex === -1) return;

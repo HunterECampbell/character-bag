@@ -70,11 +70,14 @@ const learnSpell = (): void => {
   emitSave();
 };
 const saveSpell = async (): Promise<void> => {
+  const shouldUpdate = currentSpell.value.spellUUID;
   if (!currentSpell.value.spellUUID) currentSpell.value.spellUUID = uuidv4();
   if (!currentSpell.value.characterUUIDs.includes(characterStore._currentCharacter.characterUUID))
     currentSpell.value.characterUUIDs.push(characterStore._currentCharacter.characterUUID);
 
-  spellsStore.addSpell(currentSpell.value);
+  shouldUpdate
+    ? spellsStore.updateSpell(currentSpell.value)
+    : spellsStore.addSpell(currentSpell.value);
   emitSave();
 };
 const setSpellLevel = (spellLevel: SpellLevel): void => {
