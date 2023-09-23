@@ -7,6 +7,7 @@ import MyButtonIconWithLabel from '@/components/my-components/MyButtonIconWithLa
 import MyTextarea from '@/components/my-components/MyTextarea.vue';
 import NavMenuSpellsIcon from '@/assets/svg-components/nav-menu-spells-icon.vue';
 import NullSpellbook from './NullSpellbook.vue';
+import SelectSpellCreationTypeModal from './SelectSpellCreationTypeModal.vue';
 import SpellCarousel from './SpellCarousel.vue';
 import { emptySpell } from '@/utils';
 
@@ -69,6 +70,8 @@ const setSpellComponents = (value: string): void => {
       @blur="saveCharacter"
     />
   </section>
+
+  <SelectSpellCreationTypeModal :show-modal="true" />
 </template>
 
 <style lang="scss" scoped>

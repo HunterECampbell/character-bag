@@ -9,6 +9,7 @@ export { default as AlignmentNeutralGoodIcon } from './alignment-neutral-good-ic
 export { default as AlignmentNeutralIcon } from './alignment-neutral-icon.vue';
 export { default as ArmorNonmetalShieldIcon } from './armor-nonmetal-shield-icon.vue';
 export { default as BagAddCharacterIcon } from './bag-add-character-icon.vue';
+export { default as BagAiIcon } from './bag-ai-icon.vue';
 export { default as BagLoginIcon } from './bag-login-icon.vue';
 export { default as BagLogoIcon } from './bag-logo-icon.vue';
 export { default as BagSignupIcon } from './bag-signup-icon.vue';

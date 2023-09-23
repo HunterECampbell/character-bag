@@ -33,6 +33,9 @@ export const values = {
   BagAddCharacterIcon: {
     component: comps.BagAddCharacterIcon,
   },
+  BagAiIcon: {
+    component: comps.BagAiIcon,
+  },
   BagLoginIcon: {
     component: comps.BagLoginIcon,
   },
