@@ -1,6 +1,14 @@
 # CHANGELOG
 
-## 0.1.0
+## 0.2.0 - Landing Page
+
+- Built the Login Page
+- Setup login logic
+- Wrote snapshot tests
+- Made responsive and localized
+- Updated hover color
+
+## 0.1.0 - Setup Frontend
 
 - Setup Vue with a store and router
 - Setup SCSS, i18n, eslint, vite, and vitest
