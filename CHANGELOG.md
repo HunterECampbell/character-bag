@@ -1,5 +1,27 @@
 # CHANGELOG
 
+## 0.8.1 - Class Rename - Feb 6, 2023
+
+- Change "class" to "characterClass" because "class" is a reserved keyword
+
+## 0.8.0 - Save, Delete, Reorder - Feb 6, 2023
+
+- Added store actions and tests for Reordering characters, deleting characters, and saving characters
+- Used store's character actions
+
+## 0.7.0 - Bug Fixes - Feb 4, 2023
+
+- Fixed logout theme changes
+- Updated aws version
+
+## 0.6.0 - Settings Page - Feb 3, 2023
+
+- Fixed Skills store location
+- Added theme to store with tests
+- Built Settings Page with theme options
+- Made responsive
+- Wrote unit tests
+
 ## 0.5.9 - Character Sheet Responsiveness - Feb 3, 2023
 
 - Made entire Character Sheet responsive
