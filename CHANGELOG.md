@@ -1,11 +1,29 @@
 # CHANGELOG
 
+## 1.2.1 - Storybook - Sep 18, 2023
+
+- Updated dependencies
+- Added storybook with example stories
+- Fixed number inputs to clear "0" on focus
+
+## 1.2.0 - Coin Converter Upgrade - Jun 24, 2023
+
+- Fixed alignment UI bugs
+- Upgraded coin converter
+- Upgraded coin converter unit tests
+
+## 1.1.0 - Character Sheet's Alignment - Jun 21, 2023
+
+- Built Alignment area
+- Upgraded Vite
+- Wrote unit tests
+
 ## 0.12.0 - Welcome Page - Mar 20, 2023
 
 - Added login button to header
 - Built Welcome Page
 - Made responsive
-- Published alpha!
+- 🎉🎉🎉 Published alpha!! 🎉🎉🎉
 
 ## 0.11.0 - Character Sheet's Coins - Mar 15, 2023
 
