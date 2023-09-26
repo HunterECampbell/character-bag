@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 0.5.2 - Tests - Jan 30, 2023
+
+- Fixed bugs
+- Moved Name and XP logic to store and wrote tests for store actions
+- Moved Health and Rests logic to store and wrote tests for store actions
+- Fixed number inputs
+- Disabled Heal button if health is full
+- Added Hit Dice logic and tests
+- Fixed XP Progress logic
+- Added number input constraints for max and min
+
 ## 0.5.1 - Character Sheet's Health and Rests Area - Jan 25, 2023
 
 - Fixed data not clearing when switching characters
