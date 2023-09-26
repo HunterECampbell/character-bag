@@ -1,6 +1,15 @@
 # CHANGELOG
 
-## 0.4.0 - Character Bag Pag - Jan 21, 2023
+## 0.5.0 - Character Sheet Page - Jan 24, 2023
+
+- Built Character Sheet Page template
+- Updated website to use a dark theme
+- Built circular progress bar component
+- Built Name and XP area
+- Added XP update logic
+- Built Add XP modal
+
+## 0.4.0 - Character Bag Page - Jan 21, 2023
 
 - Built Character Bag Page
 - Add character mocks and tests
