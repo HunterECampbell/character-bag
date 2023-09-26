@@ -1,5 +1,46 @@
 # CHANGELOG
 
+## 0.5.9 - Character Sheet Responsiveness - Feb 3, 2023
+
+- Made entire Character Sheet responsive
+
+## 0.5.8 - Character Sheet's Skills - Feb 2, 2023
+
+- Built Skills store and tests
+- Built Skills area
+
+## 0.5.7 - Character Sheet's Ability Scores - Feb 1, 2023
+
+- Added Ability Scores store actions and tests
+- Built Ability Score area
+- Added constitution bonus to short rest
+
+## 0.5.6 - Character Sheet's Racial Traits and Class Features - Feb 1, 2023
+
+- Built Racial Traits and Class Features area
+- Wrote unit tests
+
+## 0.5.5 - Character Sheet's Textareas - Feb 1, 2023
+
+- Built Equipment area
+- Built Spells area
+- Built Proficiencies area
+- Built Notes area
+- Built Inventory area
+- Built Descriptions area
+- Wrote unit tests
+
+## 0.5.4 - Character Sheet's Quick Stats - Jan 31, 2023
+
+- Fix alert text color
+- Built Quick Stats area
+- Wrote unit tests
+
+## 0.5.3 - Character Sheet's Death Save - Jan 30, 2023
+
+- Built Death Saves area
+- Wrote unit tests
+
 ## 0.5.2 - Tests - Jan 30, 2023
 
 - Fixed bugs
