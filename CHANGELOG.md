@@ -1,5 +1,46 @@
 # CHANGELOG
 
+## 0.12.0 - Welcome Page - Mar 20, 2023
+
+- Added login button to header
+- Built Welcome Page
+- Made responsive
+- Published alpha!
+
+## 0.11.0 - Character Sheet's Coins - Mar 15, 2023
+
+- Built coins store with tests
+- Built Coins area
+- Built Add Coins modal
+- Built Remove Coins modal
+- Built Convert Coins modal
+- Fixed some UI bugs
+- Updated dependencies
+- Fixed modal header icons
+- Fixed Death Saves wrapping
+- Fixed reordering characters header's responsiveness
+- Fixed lint errors
+
+## 0.10.0 - API and Test Updates - Mar 13, 2023
+
+- Convert user UUID to use Google's user ID
+- Added authentication to APIs
+- Tied up real backend
+- Updated broken API calls and wrote tests
+- Automatically save character changes
+
+## 0.9.0 - Consent Forms and Email Us - Feb 11, 2023
+
+- Built Consent Form
+- Built Terms and Conditions
+- Require consent forms to be checkboxed to use the site
+- Built Footer and added consent forms to footer
+- Built Contact Us Page
+- Autopopulate email field is user is logged in
+- Made responsive
+- Updated API consumptions from POST to PUT
+- Added baseURL variable in mocks
+
 ## 0.8.1 - Class Rename - Feb 6, 2023
 
 - Change "class" to "characterClass" because "class" is a reserved keyword
