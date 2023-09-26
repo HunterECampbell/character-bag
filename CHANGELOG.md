@@ -1,6 +1,16 @@
 # CHANGELOG
 
-## 0.5.0 - Character Sheet Page - Jan 24, 2023
+## 0.5.1 - Character Sheet's Health and Rests Area - Jan 25, 2023
+
+- Fixed data not clearing when switching characters
+- Fixed Add XP bugs
+- Built Health and Rests area
+- Built Heal modal
+- Built Take Damage modal
+- Built Long Rest modal
+- Built Short Rest modal
+
+## 0.5.0 - Character Sheet's Name and XP Area - Jan 24, 2023
 
 - Built Character Sheet Page template
 - Updated website to use a dark theme
