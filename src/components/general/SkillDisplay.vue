@@ -29,14 +29,16 @@ const emitInputUpdate = (value: string): void => {
         :value="skillsStore[props.skillData.id as keyof typeof skillsStore].toString()"
         class="skill-bonus-input"
         type="number"
-        min="-5"
+        min="0"
         max="30"
-        :name="$t('character_sheet.skills.bonus')"
-        :title="`${props.skillData.name} ${$t('character_sheet.skills.bonus')}`"
+        :title="props.skillData.name"
         large
         @blur="emitBlur"
         @input="emitInputUpdate"
       />
+      <p class="ability-score-bonus subtext mt-1 mb-2">
+        {{ $t('character_sheet.skills.bonus') }}: <b>{{ props.skillData.bonus }}</b>
+      </p>
     </div>
   </div>
 </template>

@@ -26,54 +26,54 @@ const abilityScores: AbilityScoreDisplayData[] = [
     name: t('character_sheet.ability_scores.strength.title'),
     abbreviation: t('character_sheet.ability_scores.strength.abbreviation'),
     icon: statsStrengthIcon,
-    bonus: computed((): number => {
-      return abilityScoresStore.calculateAbilityScoreBonus(abilityScoresStore.strength);
-    }),
+    bonus: computed((): number =>
+      abilityScoresStore.calculateAbilityScoreBonus(abilityScoresStore.strength),
+    ),
   },
   {
     id: 'dexterity',
     name: t('character_sheet.ability_scores.dexterity.title'),
     abbreviation: t('character_sheet.ability_scores.dexterity.abbreviation'),
     icon: statsDexterityIcon,
-    bonus: computed((): number => {
-      return abilityScoresStore.calculateAbilityScoreBonus(abilityScoresStore.dexterity);
-    }),
+    bonus: computed((): number =>
+      abilityScoresStore.calculateAbilityScoreBonus(abilityScoresStore.dexterity),
+    ),
   },
   {
     id: 'constitution',
     name: t('character_sheet.ability_scores.constitution.title'),
     abbreviation: t('character_sheet.ability_scores.constitution.abbreviation'),
     icon: statsConstitutionIcon,
-    bonus: computed((): number => {
-      return abilityScoresStore.calculateAbilityScoreBonus(abilityScoresStore.constitution);
-    }),
+    bonus: computed((): number =>
+      abilityScoresStore.calculateAbilityScoreBonus(abilityScoresStore.constitution),
+    ),
   },
   {
     id: 'intelligence',
     name: t('character_sheet.ability_scores.intelligence.title'),
     abbreviation: t('character_sheet.ability_scores.intelligence.abbreviation'),
     icon: statsIntelligenceIcon,
-    bonus: computed((): number => {
-      return abilityScoresStore.calculateAbilityScoreBonus(abilityScoresStore.intelligence);
-    }),
+    bonus: computed((): number =>
+      abilityScoresStore.calculateAbilityScoreBonus(abilityScoresStore.intelligence),
+    ),
   },
   {
     id: 'wisdom',
     name: t('character_sheet.ability_scores.wisdom.title'),
     abbreviation: t('character_sheet.ability_scores.wisdom.abbreviation'),
     icon: statsWisdomIcon,
-    bonus: computed((): number => {
-      return abilityScoresStore.calculateAbilityScoreBonus(abilityScoresStore.wisdom);
-    }),
+    bonus: computed((): number =>
+      abilityScoresStore.calculateAbilityScoreBonus(abilityScoresStore.wisdom),
+    ),
   },
   {
     id: 'charisma',
     name: t('character_sheet.ability_scores.charisma.title'),
     abbreviation: t('character_sheet.ability_scores.charisma.abbreviation'),
     icon: statsCharismaIcon,
-    bonus: computed((): number => {
-      return abilityScoresStore.calculateAbilityScoreBonus(abilityScoresStore.charisma);
-    }),
+    bonus: computed((): number =>
+      abilityScoresStore.calculateAbilityScoreBonus(abilityScoresStore.charisma),
+    ),
   },
 ];
 

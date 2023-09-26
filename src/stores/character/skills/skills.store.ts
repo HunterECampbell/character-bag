@@ -100,130 +100,134 @@ export const useSkillsStore = defineStore('skillsStore', {
   },
 
   actions: {
+    calculateSkillBonus(value: number): number {
+      return Math.floor((value - 10) / 2);
+    },
+
     setAcrobatics(value: number): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.skills.acrobatics = isNaN(value)
         ? 0
-        : constrainedNumberInput({ value, min: -5, max: 10 });
+        : constrainedNumberInput({ value, max: 30 });
     },
 
     setAnimalHandling(value: number): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.skills.animalHandling = isNaN(value)
         ? 0
-        : constrainedNumberInput({ value, min: -5, max: 10 });
+        : constrainedNumberInput({ value, max: 30 });
     },
 
     setArcana(value: number): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.skills.arcana = isNaN(value)
         ? 0
-        : constrainedNumberInput({ value, min: -5, max: 10 });
+        : constrainedNumberInput({ value, max: 30 });
     },
 
     setAthletics(value: number): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.skills.athletics = isNaN(value)
         ? 0
-        : constrainedNumberInput({ value, min: -5, max: 10 });
+        : constrainedNumberInput({ value, max: 30 });
     },
 
     setDeception(value: number): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.skills.deception = isNaN(value)
         ? 0
-        : constrainedNumberInput({ value, min: -5, max: 10 });
+        : constrainedNumberInput({ value, max: 30 });
     },
 
     setHistory(value: number): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.skills.history = isNaN(value)
         ? 0
-        : constrainedNumberInput({ value, min: -5, max: 10 });
+        : constrainedNumberInput({ value, max: 30 });
     },
 
     setInsight(value: number): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.skills.insight = isNaN(value)
         ? 0
-        : constrainedNumberInput({ value, min: -5, max: 10 });
+        : constrainedNumberInput({ value, max: 30 });
     },
 
     setIntimidation(value: number): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.skills.intimidation = isNaN(value)
         ? 0
-        : constrainedNumberInput({ value, min: -5, max: 10 });
+        : constrainedNumberInput({ value, max: 30 });
     },
 
     setInvestigation(value: number): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.skills.investigation = isNaN(value)
         ? 0
-        : constrainedNumberInput({ value, min: -5, max: 10 });
+        : constrainedNumberInput({ value, max: 30 });
     },
 
     setMedicine(value: number): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.skills.medicine = isNaN(value)
         ? 0
-        : constrainedNumberInput({ value, min: -5, max: 10 });
+        : constrainedNumberInput({ value, max: 30 });
     },
 
     setNature(value: number): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.skills.nature = isNaN(value)
         ? 0
-        : constrainedNumberInput({ value, min: -5, max: 10 });
+        : constrainedNumberInput({ value, max: 30 });
     },
 
     setPerception(value: number): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.skills.perception = isNaN(value)
         ? 0
-        : constrainedNumberInput({ value, min: -5, max: 10 });
+        : constrainedNumberInput({ value, max: 30 });
     },
 
     setPerformance(value: number): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.skills.performance = isNaN(value)
         ? 0
-        : constrainedNumberInput({ value, min: -5, max: 10 });
+        : constrainedNumberInput({ value, max: 30 });
     },
 
     setPersuasion(value: number): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.skills.persuasion = isNaN(value)
         ? 0
-        : constrainedNumberInput({ value, min: -5, max: 10 });
+        : constrainedNumberInput({ value, max: 30 });
     },
 
     setReligion(value: number): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.skills.religion = isNaN(value)
         ? 0
-        : constrainedNumberInput({ value, min: -5, max: 10 });
+        : constrainedNumberInput({ value, max: 30 });
     },
 
     setSleightOfHand(value: number): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.skills.sleightOfHand = isNaN(value)
         ? 0
-        : constrainedNumberInput({ value, min: -5, max: 10 });
+        : constrainedNumberInput({ value, max: 30 });
     },
 
     setStealth(value: number): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.skills.stealth = isNaN(value)
         ? 0
-        : constrainedNumberInput({ value, min: -5, max: 10 });
+        : constrainedNumberInput({ value, max: 30 });
     },
 
     setSurvival(value: number): void {
       const characterStore = useCharacterStore();
       characterStore._currentCharacter.skills.survival = isNaN(value)
         ? 0
-        : constrainedNumberInput({ value, min: -5, max: 10 });
+        : constrainedNumberInput({ value, max: 30 });
     },
   },
 });
