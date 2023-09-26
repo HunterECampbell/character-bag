@@ -1,5 +1,45 @@
 # CHANGELOG
 
+## 1.3.5 - Changelog - Sep 26, 2023
+
+- Added changelog
+
+## 1.3.4 - Skills UI Update - Sep 26, 2023
+
+- Change skill input from bonus to level
+- Automatically calculates bonus from level input
+- Updated loading background for Character Bag Page
+- Updated loading message when saving spells
+
+## 1.3.3 - Spells Upgrade 4 - Sep 23, 2023
+
+- Updated wording for spell creation
+- Small bug fixes
+- Built spell slots store actions and tests
+- Built spell slots displays
+- Reset spell slots on long rests
+
+## 1.3.2 - Spells Upgrade 3 - Sep 22, 2023
+
+- Built Spell Creation Type modal
+- Added disabled states to spells
+- Built Learn From Spellbook creation type
+- Made responsive
+
+## 1.3.1 - Spells Upgrade 2 - Sep 22, 2023
+
+- Built Spell Carousel
+- Added more spell store actions and tests
+- Fixed some UI bugs
+- Built Manual Spell creation type
+
+## 1.3.0 - Spells Upgrade 1 - Sep 20, 2023
+
+- Change spells textbox to be spell components
+- Added new spell store actions and tests
+- Built null spellbook area
+- Made responsive
+
 ## 1.2.1 - Storybook - Sep 18, 2023
 
 - Updated dependencies
