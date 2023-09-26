@@ -193,6 +193,19 @@ describe('stores/character/skills.store', () => {
   });
 
   describe('#actions', () => {
+    describe('#calculateSkillBonus', () => {
+      it('Calculates bonus based on ability ', () => {
+        const skillsStore = useSkillsStore();
+
+        let mock = 0;
+        while (mock <= 30) {
+          const retVal = skillsStore.calculateSkillBonus(mock);
+          expect(retVal).toBe(Math.floor((mock - 10) / 2));
+          mock++;
+        }
+      });
+    });
+
     describe('#setAcrobatics', () => {
       it("Sets #character state's #_currentCharacter.skills.acrobatics", () => {
         const characterStore = useCharacterStore();
@@ -205,24 +218,24 @@ describe('stores/character/skills.store', () => {
         expect(characterStore.$state._currentCharacter.skills.acrobatics).toBe(newAcrobatics);
       });
 
-      it("Prevents #character state's #_currentCharacter.skills.acrobatics from being less than -5", () => {
+      it("Prevents #character state's #_currentCharacter.skills.acrobatics from being less than 0", () => {
         const characterStore = useCharacterStore();
         const skillsStore = useSkillsStore();
         characterStore.$state._currentCharacter.skills.acrobatics = 0;
 
         skillsStore.setAcrobatics(-10);
 
-        expect(characterStore.$state._currentCharacter.skills.acrobatics).toBe(-5);
+        expect(characterStore.$state._currentCharacter.skills.acrobatics).toBe(0);
       });
 
-      it("Prevents #character state's #_currentCharacter.skills.acrobatics from being greater than 10", () => {
+      it("Prevents #character state's #_currentCharacter.skills.acrobatics from being greater than 30", () => {
         const characterStore = useCharacterStore();
         const skillsStore = useSkillsStore();
         characterStore.$state._currentCharacter.skills.acrobatics = 0;
 
         skillsStore.setAcrobatics(100);
 
-        expect(characterStore.$state._currentCharacter.skills.acrobatics).toBe(10);
+        expect(characterStore.$state._currentCharacter.skills.acrobatics).toBe(30);
       });
     });
 
@@ -240,24 +253,24 @@ describe('stores/character/skills.store', () => {
         );
       });
 
-      it("Prevents #character state's #_currentCharacter.skills.animalHandling from being less than -5", () => {
+      it("Prevents #character state's #_currentCharacter.skills.animalHandling from being less than 0", () => {
         const characterStore = useCharacterStore();
         const skillsStore = useSkillsStore();
         characterStore.$state._currentCharacter.skills.animalHandling = 0;
 
         skillsStore.setAnimalHandling(-10);
 
-        expect(characterStore.$state._currentCharacter.skills.animalHandling).toBe(-5);
+        expect(characterStore.$state._currentCharacter.skills.animalHandling).toBe(0);
       });
 
-      it("Prevents #character state's #_currentCharacter.skills.animalHandling from being greater than 10", () => {
+      it("Prevents #character state's #_currentCharacter.skills.animalHandling from being greater than 30", () => {
         const characterStore = useCharacterStore();
         const skillsStore = useSkillsStore();
         characterStore.$state._currentCharacter.skills.animalHandling = 0;
 
         skillsStore.setAnimalHandling(100);
 
-        expect(characterStore.$state._currentCharacter.skills.animalHandling).toBe(10);
+        expect(characterStore.$state._currentCharacter.skills.animalHandling).toBe(30);
       });
     });
 
@@ -273,24 +286,24 @@ describe('stores/character/skills.store', () => {
         expect(characterStore.$state._currentCharacter.skills.arcana).toBe(newArcana);
       });
 
-      it("Prevents #character state's #_currentCharacter.skills.arcana from being less than -5", () => {
+      it("Prevents #character state's #_currentCharacter.skills.arcana from being less than 0", () => {
         const characterStore = useCharacterStore();
         const skillsStore = useSkillsStore();
         characterStore.$state._currentCharacter.skills.arcana = 0;
 
         skillsStore.setArcana(-10);
 
-        expect(characterStore.$state._currentCharacter.skills.arcana).toBe(-5);
+        expect(characterStore.$state._currentCharacter.skills.arcana).toBe(0);
       });
 
-      it("Prevents #character state's #_currentCharacter.skills.arcana from being greater than 10", () => {
+      it("Prevents #character state's #_currentCharacter.skills.arcana from being greater than 30", () => {
         const characterStore = useCharacterStore();
         const skillsStore = useSkillsStore();
         characterStore.$state._currentCharacter.skills.arcana = 0;
 
         skillsStore.setArcana(100);
 
-        expect(characterStore.$state._currentCharacter.skills.arcana).toBe(10);
+        expect(characterStore.$state._currentCharacter.skills.arcana).toBe(30);
       });
     });
 
@@ -306,24 +319,24 @@ describe('stores/character/skills.store', () => {
         expect(characterStore.$state._currentCharacter.skills.athletics).toBe(newAthletics);
       });
 
-      it("Prevents #character state's #_currentCharacter.skills.athletics from being less than -5", () => {
+      it("Prevents #character state's #_currentCharacter.skills.athletics from being less than 0", () => {
         const characterStore = useCharacterStore();
         const skillsStore = useSkillsStore();
         characterStore.$state._currentCharacter.skills.athletics = 0;
 
         skillsStore.setAthletics(-10);
 
-        expect(characterStore.$state._currentCharacter.skills.athletics).toBe(-5);
+        expect(characterStore.$state._currentCharacter.skills.athletics).toBe(0);
       });
 
-      it("Prevents #character state's #_currentCharacter.skills.athletics from being greater than 10", () => {
+      it("Prevents #character state's #_currentCharacter.skills.athletics from being greater than 30", () => {
         const characterStore = useCharacterStore();
         const skillsStore = useSkillsStore();
         characterStore.$state._currentCharacter.skills.athletics = 0;
 
         skillsStore.setAthletics(100);
 
-        expect(characterStore.$state._currentCharacter.skills.athletics).toBe(10);
+        expect(characterStore.$state._currentCharacter.skills.athletics).toBe(30);
       });
     });
 
@@ -339,24 +352,24 @@ describe('stores/character/skills.store', () => {
         expect(characterStore.$state._currentCharacter.skills.deception).toBe(newDeception);
       });
 
-      it("Prevents #character state's #_currentCharacter.skills.deception from being less than -5", () => {
+      it("Prevents #character state's #_currentCharacter.skills.deception from being less than 0", () => {
         const characterStore = useCharacterStore();
         const skillsStore = useSkillsStore();
         characterStore.$state._currentCharacter.skills.deception = 0;
 
         skillsStore.setDeception(-10);
 
-        expect(characterStore.$state._currentCharacter.skills.deception).toBe(-5);
+        expect(characterStore.$state._currentCharacter.skills.deception).toBe(0);
       });
 
-      it("Prevents #character state's #_currentCharacter.skills.deception from being greater than 10", () => {
+      it("Prevents #character state's #_currentCharacter.skills.deception from being greater than 30", () => {
         const characterStore = useCharacterStore();
         const skillsStore = useSkillsStore();
         characterStore.$state._currentCharacter.skills.deception = 0;
 
         skillsStore.setDeception(100);
 
-        expect(characterStore.$state._currentCharacter.skills.deception).toBe(10);
+        expect(characterStore.$state._currentCharacter.skills.deception).toBe(30);
       });
     });
 
@@ -372,24 +385,24 @@ describe('stores/character/skills.store', () => {
         expect(characterStore.$state._currentCharacter.skills.history).toBe(newHistory);
       });
 
-      it("Prevents #character state's #_currentCharacter.skills.history from being less than -5", () => {
+      it("Prevents #character state's #_currentCharacter.skills.history from being less than 0", () => {
         const characterStore = useCharacterStore();
         const skillsStore = useSkillsStore();
         characterStore.$state._currentCharacter.skills.history = 0;
 
         skillsStore.setHistory(-10);
 
-        expect(characterStore.$state._currentCharacter.skills.history).toBe(-5);
+        expect(characterStore.$state._currentCharacter.skills.history).toBe(0);
       });
 
-      it("Prevents #character state's #_currentCharacter.skills.history from being greater than 10", () => {
+      it("Prevents #character state's #_currentCharacter.skills.history from being greater than 30", () => {
         const characterStore = useCharacterStore();
         const skillsStore = useSkillsStore();
         characterStore.$state._currentCharacter.skills.history = 0;
 
         skillsStore.setHistory(100);
 
-        expect(characterStore.$state._currentCharacter.skills.history).toBe(10);
+        expect(characterStore.$state._currentCharacter.skills.history).toBe(30);
       });
     });
 
@@ -405,24 +418,24 @@ describe('stores/character/skills.store', () => {
         expect(characterStore.$state._currentCharacter.skills.insight).toBe(newInsight);
       });
 
-      it("Prevents #character state's #_currentCharacter.skills.insight from being less than -5", () => {
+      it("Prevents #character state's #_currentCharacter.skills.insight from being less than 0", () => {
         const characterStore = useCharacterStore();
         const skillsStore = useSkillsStore();
         characterStore.$state._currentCharacter.skills.insight = 0;
 
         skillsStore.setInsight(-10);
 
-        expect(characterStore.$state._currentCharacter.skills.insight).toBe(-5);
+        expect(characterStore.$state._currentCharacter.skills.insight).toBe(0);
       });
 
-      it("Prevents #character state's #_currentCharacter.skills.insight from being greater than 10", () => {
+      it("Prevents #character state's #_currentCharacter.skills.insight from being greater than 30", () => {
         const characterStore = useCharacterStore();
         const skillsStore = useSkillsStore();
         characterStore.$state._currentCharacter.skills.insight = 0;
 
         skillsStore.setInsight(100);
 
-        expect(characterStore.$state._currentCharacter.skills.insight).toBe(10);
+        expect(characterStore.$state._currentCharacter.skills.insight).toBe(30);
       });
     });
 
@@ -438,24 +451,24 @@ describe('stores/character/skills.store', () => {
         expect(characterStore.$state._currentCharacter.skills.intimidation).toBe(newIntimidation);
       });
 
-      it("Prevents #character state's #_currentCharacter.skills.intimidation from being less than -5", () => {
+      it("Prevents #character state's #_currentCharacter.skills.intimidation from being less than 0", () => {
         const characterStore = useCharacterStore();
         const skillsStore = useSkillsStore();
         characterStore.$state._currentCharacter.skills.intimidation = 0;
 
         skillsStore.setIntimidation(-10);
 
-        expect(characterStore.$state._currentCharacter.skills.intimidation).toBe(-5);
+        expect(characterStore.$state._currentCharacter.skills.intimidation).toBe(0);
       });
 
-      it("Prevents #character state's #_currentCharacter.skills.intimidation from being greater than 10", () => {
+      it("Prevents #character state's #_currentCharacter.skills.intimidation from being greater than 30", () => {
         const characterStore = useCharacterStore();
         const skillsStore = useSkillsStore();
         characterStore.$state._currentCharacter.skills.intimidation = 0;
 
         skillsStore.setIntimidation(100);
 
-        expect(characterStore.$state._currentCharacter.skills.intimidation).toBe(10);
+        expect(characterStore.$state._currentCharacter.skills.intimidation).toBe(30);
       });
     });
 
@@ -471,24 +484,24 @@ describe('stores/character/skills.store', () => {
         expect(characterStore.$state._currentCharacter.skills.investigation).toBe(newInvestigation);
       });
 
-      it("Prevents #character state's #_currentCharacter.skills.investigation from being less than -5", () => {
+      it("Prevents #character state's #_currentCharacter.skills.investigation from being less than 0", () => {
         const characterStore = useCharacterStore();
         const skillsStore = useSkillsStore();
         characterStore.$state._currentCharacter.skills.investigation = 0;
 
         skillsStore.setInvestigation(-10);
 
-        expect(characterStore.$state._currentCharacter.skills.investigation).toBe(-5);
+        expect(characterStore.$state._currentCharacter.skills.investigation).toBe(0);
       });
 
-      it("Prevents #character state's #_currentCharacter.skills.investigation from being greater than 10", () => {
+      it("Prevents #character state's #_currentCharacter.skills.investigation from being greater than 30", () => {
         const characterStore = useCharacterStore();
         const skillsStore = useSkillsStore();
         characterStore.$state._currentCharacter.skills.investigation = 0;
 
         skillsStore.setInvestigation(100);
 
-        expect(characterStore.$state._currentCharacter.skills.investigation).toBe(10);
+        expect(characterStore.$state._currentCharacter.skills.investigation).toBe(30);
       });
     });
 
@@ -504,24 +517,24 @@ describe('stores/character/skills.store', () => {
         expect(characterStore.$state._currentCharacter.skills.medicine).toBe(newMedicine);
       });
 
-      it("Prevents #character state's #_currentCharacter.skills.medicine from being less than -5", () => {
+      it("Prevents #character state's #_currentCharacter.skills.medicine from being less than 0", () => {
         const characterStore = useCharacterStore();
         const skillsStore = useSkillsStore();
         characterStore.$state._currentCharacter.skills.medicine = 0;
 
         skillsStore.setMedicine(-10);
 
-        expect(characterStore.$state._currentCharacter.skills.medicine).toBe(-5);
+        expect(characterStore.$state._currentCharacter.skills.medicine).toBe(0);
       });
 
-      it("Prevents #character state's #_currentCharacter.skills.medicine from being greater than 10", () => {
+      it("Prevents #character state's #_currentCharacter.skills.medicine from being greater than 30", () => {
         const characterStore = useCharacterStore();
         const skillsStore = useSkillsStore();
         characterStore.$state._currentCharacter.skills.medicine = 0;
 
         skillsStore.setMedicine(100);
 
-        expect(characterStore.$state._currentCharacter.skills.medicine).toBe(10);
+        expect(characterStore.$state._currentCharacter.skills.medicine).toBe(30);
       });
     });
 
@@ -537,24 +550,24 @@ describe('stores/character/skills.store', () => {
         expect(characterStore.$state._currentCharacter.skills.nature).toBe(newNature);
       });
 
-      it("Prevents #character state's #_currentCharacter.skills.nature from being less than -5", () => {
+      it("Prevents #character state's #_currentCharacter.skills.nature from being less than 0", () => {
         const characterStore = useCharacterStore();
         const skillsStore = useSkillsStore();
         characterStore.$state._currentCharacter.skills.nature = 0;
 
         skillsStore.setNature(-10);
 
-        expect(characterStore.$state._currentCharacter.skills.nature).toBe(-5);
+        expect(characterStore.$state._currentCharacter.skills.nature).toBe(0);
       });
 
-      it("Prevents #character state's #_currentCharacter.skills.nature from being greater than 10", () => {
+      it("Prevents #character state's #_currentCharacter.skills.nature from being greater than 30", () => {
         const characterStore = useCharacterStore();
         const skillsStore = useSkillsStore();
         characterStore.$state._currentCharacter.skills.nature = 0;
 
         skillsStore.setNature(100);
 
-        expect(characterStore.$state._currentCharacter.skills.nature).toBe(10);
+        expect(characterStore.$state._currentCharacter.skills.nature).toBe(30);
       });
     });
 
@@ -570,24 +583,24 @@ describe('stores/character/skills.store', () => {
         expect(characterStore.$state._currentCharacter.skills.perception).toBe(newPerception);
       });
 
-      it("Prevents #character state's #_currentCharacter.skills.perception from being less than -5", () => {
+      it("Prevents #character state's #_currentCharacter.skills.perception from being less than 0", () => {
         const characterStore = useCharacterStore();
         const skillsStore = useSkillsStore();
         characterStore.$state._currentCharacter.skills.perception = 0;
 
         skillsStore.setPerception(-10);
 
-        expect(characterStore.$state._currentCharacter.skills.perception).toBe(-5);
+        expect(characterStore.$state._currentCharacter.skills.perception).toBe(0);
       });
 
-      it("Prevents #character state's #_currentCharacter.skills.perception from being greater than 10", () => {
+      it("Prevents #character state's #_currentCharacter.skills.perception from being greater than 30", () => {
         const characterStore = useCharacterStore();
         const skillsStore = useSkillsStore();
         characterStore.$state._currentCharacter.skills.perception = 0;
 
         skillsStore.setPerception(100);
 
-        expect(characterStore.$state._currentCharacter.skills.perception).toBe(10);
+        expect(characterStore.$state._currentCharacter.skills.perception).toBe(30);
       });
     });
 
@@ -603,24 +616,24 @@ describe('stores/character/skills.store', () => {
         expect(characterStore.$state._currentCharacter.skills.performance).toBe(newPerformance);
       });
 
-      it("Prevents #character state's #_currentCharacter.skills.performance from being less than -5", () => {
+      it("Prevents #character state's #_currentCharacter.skills.performance from being less than 0", () => {
         const characterStore = useCharacterStore();
         const skillsStore = useSkillsStore();
         characterStore.$state._currentCharacter.skills.performance = 0;
 
         skillsStore.setPerformance(-10);
 
-        expect(characterStore.$state._currentCharacter.skills.performance).toBe(-5);
+        expect(characterStore.$state._currentCharacter.skills.performance).toBe(0);
       });
 
-      it("Prevents #character state's #_currentCharacter.skills.performance from being greater than 10", () => {
+      it("Prevents #character state's #_currentCharacter.skills.performance from being greater than 30", () => {
         const characterStore = useCharacterStore();
         const skillsStore = useSkillsStore();
         characterStore.$state._currentCharacter.skills.performance = 0;
 
         skillsStore.setPerformance(100);
 
-        expect(characterStore.$state._currentCharacter.skills.performance).toBe(10);
+        expect(characterStore.$state._currentCharacter.skills.performance).toBe(30);
       });
     });
 
@@ -636,24 +649,24 @@ describe('stores/character/skills.store', () => {
         expect(characterStore.$state._currentCharacter.skills.persuasion).toBe(newPersuasion);
       });
 
-      it("Prevents #character state's #_currentCharacter.skills.persuasion from being less than -5", () => {
+      it("Prevents #character state's #_currentCharacter.skills.persuasion from being less than 0", () => {
         const characterStore = useCharacterStore();
         const skillsStore = useSkillsStore();
         characterStore.$state._currentCharacter.skills.persuasion = 0;
 
         skillsStore.setPersuasion(-10);
 
-        expect(characterStore.$state._currentCharacter.skills.persuasion).toBe(-5);
+        expect(characterStore.$state._currentCharacter.skills.persuasion).toBe(0);
       });
 
-      it("Prevents #character state's #_currentCharacter.skills.persuasion from being greater than 10", () => {
+      it("Prevents #character state's #_currentCharacter.skills.persuasion from being greater than 30", () => {
         const characterStore = useCharacterStore();
         const skillsStore = useSkillsStore();
         characterStore.$state._currentCharacter.skills.persuasion = 0;
 
         skillsStore.setPersuasion(100);
 
-        expect(characterStore.$state._currentCharacter.skills.persuasion).toBe(10);
+        expect(characterStore.$state._currentCharacter.skills.persuasion).toBe(30);
       });
     });
 
@@ -669,24 +682,24 @@ describe('stores/character/skills.store', () => {
         expect(characterStore.$state._currentCharacter.skills.religion).toBe(newReligion);
       });
 
-      it("Prevents #character state's #_currentCharacter.skills.religion from being less than -5", () => {
+      it("Prevents #character state's #_currentCharacter.skills.religion from being less than 0", () => {
         const characterStore = useCharacterStore();
         const skillsStore = useSkillsStore();
         characterStore.$state._currentCharacter.skills.religion = 0;
 
         skillsStore.setReligion(-10);
 
-        expect(characterStore.$state._currentCharacter.skills.religion).toBe(-5);
+        expect(characterStore.$state._currentCharacter.skills.religion).toBe(0);
       });
 
-      it("Prevents #character state's #_currentCharacter.skills.religion from being greater than 10", () => {
+      it("Prevents #character state's #_currentCharacter.skills.religion from being greater than 30", () => {
         const characterStore = useCharacterStore();
         const skillsStore = useSkillsStore();
         characterStore.$state._currentCharacter.skills.religion = 0;
 
         skillsStore.setReligion(100);
 
-        expect(characterStore.$state._currentCharacter.skills.religion).toBe(10);
+        expect(characterStore.$state._currentCharacter.skills.religion).toBe(30);
       });
     });
 
@@ -702,24 +715,24 @@ describe('stores/character/skills.store', () => {
         expect(characterStore.$state._currentCharacter.skills.sleightOfHand).toBe(newSleightOfHand);
       });
 
-      it("Prevents #character state's #_currentCharacter.skills.sleightOfHand from being less than -5", () => {
+      it("Prevents #character state's #_currentCharacter.skills.sleightOfHand from being less than 0", () => {
         const characterStore = useCharacterStore();
         const skillsStore = useSkillsStore();
         characterStore.$state._currentCharacter.skills.sleightOfHand = 0;
 
         skillsStore.setSleightOfHand(-10);
 
-        expect(characterStore.$state._currentCharacter.skills.sleightOfHand).toBe(-5);
+        expect(characterStore.$state._currentCharacter.skills.sleightOfHand).toBe(0);
       });
 
-      it("Prevents #character state's #_currentCharacter.skills.sleightOfHand from being greater than 10", () => {
+      it("Prevents #character state's #_currentCharacter.skills.sleightOfHand from being greater than 30", () => {
         const characterStore = useCharacterStore();
         const skillsStore = useSkillsStore();
         characterStore.$state._currentCharacter.skills.sleightOfHand = 0;
 
         skillsStore.setSleightOfHand(100);
 
-        expect(characterStore.$state._currentCharacter.skills.sleightOfHand).toBe(10);
+        expect(characterStore.$state._currentCharacter.skills.sleightOfHand).toBe(30);
       });
     });
 
@@ -735,24 +748,24 @@ describe('stores/character/skills.store', () => {
         expect(characterStore.$state._currentCharacter.skills.stealth).toBe(newStealth);
       });
 
-      it("Prevents #character state's #_currentCharacter.skills.stealth from being less than -5", () => {
+      it("Prevents #character state's #_currentCharacter.skills.stealth from being less than 0", () => {
         const characterStore = useCharacterStore();
         const skillsStore = useSkillsStore();
         characterStore.$state._currentCharacter.skills.stealth = 0;
 
         skillsStore.setStealth(-10);
 
-        expect(characterStore.$state._currentCharacter.skills.stealth).toBe(-5);
+        expect(characterStore.$state._currentCharacter.skills.stealth).toBe(0);
       });
 
-      it("Prevents #character state's #_currentCharacter.skills.stealth from being greater than 10", () => {
+      it("Prevents #character state's #_currentCharacter.skills.stealth from being greater than 30", () => {
         const characterStore = useCharacterStore();
         const skillsStore = useSkillsStore();
         characterStore.$state._currentCharacter.skills.stealth = 0;
 
         skillsStore.setStealth(100);
 
-        expect(characterStore.$state._currentCharacter.skills.stealth).toBe(10);
+        expect(characterStore.$state._currentCharacter.skills.stealth).toBe(30);
       });
     });
 
@@ -768,24 +781,24 @@ describe('stores/character/skills.store', () => {
         expect(characterStore.$state._currentCharacter.skills.survival).toBe(newSurvival);
       });
 
-      it("Prevents #character state's #_currentCharacter.skills.survival from being less than -5", () => {
+      it("Prevents #character state's #_currentCharacter.skills.survival from being less than 0", () => {
         const characterStore = useCharacterStore();
         const skillsStore = useSkillsStore();
         characterStore.$state._currentCharacter.skills.survival = 0;
 
         skillsStore.setSurvival(-10);
 
-        expect(characterStore.$state._currentCharacter.skills.survival).toBe(-5);
+        expect(characterStore.$state._currentCharacter.skills.survival).toBe(0);
       });
 
-      it("Prevents #character state's #_currentCharacter.skills.survival from being greater than 10", () => {
+      it("Prevents #character state's #_currentCharacter.skills.survival from being greater than 30", () => {
         const characterStore = useCharacterStore();
         const skillsStore = useSkillsStore();
         characterStore.$state._currentCharacter.skills.survival = 0;
 
         skillsStore.setSurvival(100);
 
-        expect(characterStore.$state._currentCharacter.skills.survival).toBe(10);
+        expect(characterStore.$state._currentCharacter.skills.survival).toBe(30);
       });
     });
   });

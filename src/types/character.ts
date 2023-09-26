@@ -180,4 +180,5 @@ export interface SkillsDisplayData {
   id: string;
   name: string;
   abbreviation: string;
+  bonus: ComputedRef<number>;
 }

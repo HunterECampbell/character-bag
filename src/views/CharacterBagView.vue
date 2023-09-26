@@ -125,60 +125,65 @@ const toggleDragging = (): void => {
 
 <template>
   <div id="character-bag-view" class="size-100-percent overflow flex flex-column align-center">
-    <my-button
-      v-if="!dragging"
-      id="create-new-character-button"
-      class="rounded-circle my-4"
-      :title="$t('character_bag.buttons.titles.create_new')"
-      @click="createNewCharacter"
+    <div
+      v-if="!generalStore.loading"
+      class="size-100-percent overflow flex flex-column align-center"
     >
-      <BagAddCharacterIcon id="add-character-icon" />
-    </my-button>
-    <div v-else id="reordering-title-area" class="my-4 flex-center-column">
-      <h1 id="reordering-title">{{ $t('character_bag.reordering') }}</h1>
-    </div>
-
-    <my-button-icon
-      v-if="allCharacters.length"
-      id="reorder-characters-button"
-      class="raised mt-n16 mb-4"
-      :title="$t('character_bag.buttons.titles.reorder')"
-      :disabled="allCharacters.length === 1"
-      @click="toggleDragging"
-    >
-      <GeneralDragAndDropIcon id="drag-and-drop-icon" />
-    </my-button-icon>
-
-    <my-card
-      v-if="allCharacters.length"
-      id="characters-area"
-      class="mb-4 flex-center-column"
-      width="80%"
-      height="70%"
-    >
-      <draggable
-        v-model="allCharacters"
-        v-bind="dragOptions"
-        class="draggable-step overflow flex-center-row flex-wrap"
-        item-key="uuid"
-        :disabled="!dragging"
+      <my-button
+        v-if="!dragging"
+        id="create-new-character-button"
+        class="rounded-circle my-4"
+        :title="$t('character_bag.buttons.titles.create_new')"
+        @click="createNewCharacter"
       >
-        <template #item="{ element }">
-          <ButtonBasicCharacter
-            :key="element.uuid"
-            class="ma-3"
-            :class="{ dragging }"
-            :basic-character="element"
-            @click="getCharacter(userStore.userData.id, element)"
-          />
-        </template>
-      </draggable>
-    </my-card>
-    <div v-else id="empty-characters-area" class="flex-center-column">
-      <h1 class="empty-message mb-0">
-        {{ $t('character_bag.empty_message_1') }} {{ userStore.userData.given_name }}!
-      </h1>
-      <h1 class="empty-message mt-0">{{ $t('character_bag.empty_message_2') }}</h1>
+        <BagAddCharacterIcon id="add-character-icon" />
+      </my-button>
+      <div v-else id="reordering-title-area" class="my-4 flex-center-column">
+        <h1 id="reordering-title">{{ $t('character_bag.reordering') }}</h1>
+      </div>
+
+      <my-button-icon
+        v-if="allCharacters.length"
+        id="reorder-characters-button"
+        class="raised mt-n16 mb-4"
+        :title="$t('character_bag.buttons.titles.reorder')"
+        :disabled="allCharacters.length === 1"
+        @click="toggleDragging"
+      >
+        <GeneralDragAndDropIcon id="drag-and-drop-icon" />
+      </my-button-icon>
+
+      <my-card
+        v-if="allCharacters.length"
+        id="characters-area"
+        class="mb-4 flex-center-column"
+        width="80%"
+        height="70%"
+      >
+        <draggable
+          v-model="allCharacters"
+          v-bind="dragOptions"
+          class="draggable-step overflow flex-center-row flex-wrap"
+          item-key="uuid"
+          :disabled="!dragging"
+        >
+          <template #item="{ element }">
+            <ButtonBasicCharacter
+              :key="element.uuid"
+              class="ma-3"
+              :class="{ dragging }"
+              :basic-character="element"
+              @click="getCharacter(userStore.userData.id, element)"
+            />
+          </template>
+        </draggable>
+      </my-card>
+      <div v-else id="empty-characters-area" class="flex-center-column">
+        <h1 class="empty-message mb-0">
+          {{ $t('character_bag.empty_message_1') }} {{ userStore.userData.given_name }}!
+        </h1>
+        <h1 class="empty-message mt-0">{{ $t('character_bag.empty_message_2') }}</h1>
+      </div>
     </div>
   </div>
 </template>

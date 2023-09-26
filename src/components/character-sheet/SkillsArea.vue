@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useCharacterStore } from '@/stores/character/character.store';
 import { useSkillsStore } from '@/stores/character/skills/skills.store';
@@ -18,91 +18,109 @@ const skills: SkillsDisplayData[] = [
     id: 'acrobatics',
     name: t('character_sheet.skills.acrobatics'),
     abbreviation: t('character_sheet.ability_scores.dexterity.abbreviation'),
+    bonus: computed((): number => skillsStore.calculateSkillBonus(skillsStore.acrobatics)),
   },
   {
     id: 'animalHandling',
     name: t('character_sheet.skills.animal_handling'),
     abbreviation: t('character_sheet.ability_scores.wisdom.abbreviation'),
+    bonus: computed((): number => skillsStore.calculateSkillBonus(skillsStore.animalHandling)),
   },
   {
     id: 'arcana',
     name: t('character_sheet.skills.arcana'),
     abbreviation: t('character_sheet.ability_scores.intelligence.abbreviation'),
+    bonus: computed((): number => skillsStore.calculateSkillBonus(skillsStore.arcana)),
   },
   {
     id: 'athletics',
     name: t('character_sheet.skills.athletics'),
     abbreviation: t('character_sheet.ability_scores.strength.abbreviation'),
+    bonus: computed((): number => skillsStore.calculateSkillBonus(skillsStore.athletics)),
   },
   {
     id: 'deception',
     name: t('character_sheet.skills.deception'),
     abbreviation: t('character_sheet.ability_scores.charisma.abbreviation'),
+    bonus: computed((): number => skillsStore.calculateSkillBonus(skillsStore.deception)),
   },
   {
     id: 'history',
     name: t('character_sheet.skills.history'),
     abbreviation: t('character_sheet.ability_scores.intelligence.abbreviation'),
+    bonus: computed((): number => skillsStore.calculateSkillBonus(skillsStore.history)),
   },
   {
     id: 'insight',
     name: t('character_sheet.skills.insight'),
     abbreviation: t('character_sheet.ability_scores.wisdom.abbreviation'),
+    bonus: computed((): number => skillsStore.calculateSkillBonus(skillsStore.insight)),
   },
   {
     id: 'intimidation',
     name: t('character_sheet.skills.intimidation'),
     abbreviation: t('character_sheet.ability_scores.charisma.abbreviation'),
+    bonus: computed((): number => skillsStore.calculateSkillBonus(skillsStore.intimidation)),
   },
   {
     id: 'investigation',
     name: t('character_sheet.skills.investigation'),
     abbreviation: t('character_sheet.ability_scores.intelligence.abbreviation'),
+    bonus: computed((): number => skillsStore.calculateSkillBonus(skillsStore.investigation)),
   },
   {
     id: 'medicine',
     name: t('character_sheet.skills.medicine'),
     abbreviation: t('character_sheet.ability_scores.wisdom.abbreviation'),
+    bonus: computed((): number => skillsStore.calculateSkillBonus(skillsStore.medicine)),
   },
   {
     id: 'nature',
     name: t('character_sheet.skills.nature'),
     abbreviation: t('character_sheet.ability_scores.intelligence.abbreviation'),
+    bonus: computed((): number => skillsStore.calculateSkillBonus(skillsStore.nature)),
   },
   {
     id: 'perception',
     name: t('character_sheet.skills.perception'),
     abbreviation: t('character_sheet.ability_scores.wisdom.abbreviation'),
+    bonus: computed((): number => skillsStore.calculateSkillBonus(skillsStore.perception)),
   },
   {
     id: 'performance',
     name: t('character_sheet.skills.performance'),
     abbreviation: t('character_sheet.ability_scores.charisma.abbreviation'),
+    bonus: computed((): number => skillsStore.calculateSkillBonus(skillsStore.performance)),
   },
   {
     id: 'persuasion',
     name: t('character_sheet.skills.persuasion'),
     abbreviation: t('character_sheet.ability_scores.charisma.abbreviation'),
+    bonus: computed((): number => skillsStore.calculateSkillBonus(skillsStore.persuasion)),
   },
   {
     id: 'religion',
     name: t('character_sheet.skills.religion'),
     abbreviation: t('character_sheet.ability_scores.intelligence.abbreviation'),
+    bonus: computed((): number => skillsStore.calculateSkillBonus(skillsStore.religion)),
   },
   {
     id: 'sleightOfHand',
     name: t('character_sheet.skills.sleight_of_hand'),
     abbreviation: t('character_sheet.ability_scores.dexterity.abbreviation'),
+    bonus: computed((): number => skillsStore.calculateSkillBonus(skillsStore.sleightOfHand)),
   },
   {
     id: 'stealth',
     name: t('character_sheet.skills.stealth'),
     abbreviation: t('character_sheet.ability_scores.dexterity.abbreviation'),
+    bonus: computed((): number => skillsStore.calculateSkillBonus(skillsStore.stealth)),
   },
   {
     id: 'survival',
     name: t('character_sheet.skills.survival'),
     abbreviation: t('character_sheet.ability_scores.wisdom.abbreviation'),
+    bonus: computed((): number => skillsStore.calculateSkillBonus(skillsStore.survival)),
   },
 ];
 

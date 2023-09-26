@@ -67,11 +67,16 @@ const openSpell = (spell: Spell): void => {
 };
 const saveSpellbook = async (): Promise<void> => {
   try {
-    generalStore.setLoading({ value: true });
+    generalStore.setLoading({
+      value: true,
+      message: t('character_sheet.spells.spell_modal.loading.saving_spell'),
+    });
     await spellsStore.saveSpellbook();
     await spellsStore.getSpellbook();
     refreshCarousel.value++;
-    generalStore.setLoading({ value: false });
+    generalStore.setLoading({
+      value: false,
+    });
 
     closeSpellModal();
     emitOfficiallyCloseSpellSelectionModal();

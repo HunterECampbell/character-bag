@@ -465,6 +465,9 @@
           "learn": "Learn Spell",
           "unlearn": "Unlearn Spell"
         },
+        "loading": {
+          "saving_spell": "Saving Spell..."
+        },
         "alerts": {
           "create_error": "There was a problem creating this spell."
         }
