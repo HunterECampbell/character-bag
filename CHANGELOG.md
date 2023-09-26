@@ -1,25 +1,36 @@
 # CHANGELOG
 
-## 0.3.0 - Main Header - Oct 21, 2021
+## 0.4.0 - Character Bag Pag - Jan 21, 2023
 
-- Built main Header
+- Built Character Bag Page
+- Add character mocks and tests
+- Allow reordering of characters with drag and drop
+- Made responsive
 - Wrote unit tests
-- Added /ForgotPassword route
 
-## 0.2.0 - Landing Page - Oct 30, 2021
+## 0.3.0 - Header - Jan 21, 2023
 
-- Built the Login Page
-- Setup login logic
+- Built header
+- Added state persistence
+- Added profile settings
+
+## 0.2.0 - Login Page - Jan 19, 2023
+
+- Replaced naiveUI with Quasar
+- Removed Quasar to use self-made components
+- Build card component
+- Added custom built icons
+- Built Login Page
+- Added Google Auth
+- Setup login logic and API consumption
+- Setup axios interceptor
+- Built loader component
+- Built alert component
+- Made responsive
 - Wrote unit tests
-- Made responsive and localized
-- Updated hover color
 
-## 0.1.0 - Setup Frontend - Oct 29, 2021
+## 0.1.0 - Setup Frontend - Jan 14, 2023
 
-- Setup Vue with a store and router
-- Setup SCSS, i18n, eslint, vite, and vitest
+- Deleted all previous work
+- Setup Vue 3, eslint, prettier, i18n, scss, msw, axios, and naiveUI
 - Added favicon
-- Add developer port (9000)
-- Setup background
-- Styled scrollbar
-- Setup example test file
