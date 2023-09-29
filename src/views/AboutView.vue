@@ -37,7 +37,7 @@ useHead({
       <section id="what-is-area" class="section-area">
         <img
           class="img"
-          src="@/assets/gifs/character-creation.gif"
+          src="@/assets/images/what_is_character_bag.png"
           :alt="$t('about.what_is.header')"
         />
 
@@ -55,7 +55,7 @@ useHead({
 
         <img
           class="img"
-          src="@/assets/gifs/xp-management.gif"
+          src="@/assets/images/xp_management.png"
           :alt="$t('about.xp_management.header')"
         />
       </section>
@@ -66,13 +66,17 @@ useHead({
           <p class="message-description">{{ $t('about.health.description') }}</p>
         </div>
 
-        <img class="img" src="@/assets/gifs/health.gif" :alt="$t('about.health.header')" />
+        <img
+          class="img"
+          src="@/assets/images/health_management.png"
+          :alt="$t('about.health.header')"
+        />
       </section>
 
       <section id="quick-stats-area" class="section-area">
         <img
           class="img"
-          src="@/assets/gifs/quick-stats.gif"
+          src="@/assets/images/quick_stats.png"
           :alt="$t('about.quick_stats.header')"
         />
 
@@ -83,7 +87,11 @@ useHead({
       </section>
 
       <section id="coins-area" class="section-area">
-        <img class="img" src="@/assets/gifs/coins.gif" :alt="$t('about.coins.header')" />
+        <img
+          class="img"
+          src="@/assets/images/coin_management.png"
+          :alt="$t('about.coins.header')"
+        />
 
         <div class="message-area message-right">
           <h2 class="message-header">{{ $t('about.coins.header') }}</h2>
@@ -97,7 +105,11 @@ useHead({
           <p class="message-description">{{ $t('about.spells.description') }}</p>
         </div>
 
-        <img class="img" src="@/assets/gifs/coins.gif" :alt="$t('about.spells.header')" />
+        <img
+          class="img"
+          src="@/assets/images/spell_management.png"
+          :alt="$t('about.spells.header')"
+        />
       </section>
 
       <section id="abilities-and-skills-area" class="section-area">
@@ -108,13 +120,13 @@ useHead({
 
         <img
           class="img"
-          src="@/assets/gifs/abilities-and-skills.gif"
+          src="@/assets/images/ability_scores_and_skills.png"
           :alt="$t('about.abilities.header')"
         />
       </section>
 
       <section id="themes-area" class="section-area">
-        <img class="img" src="@/assets/gifs/themes.gif" :alt="$t('about.themes.header')" />
+        <img class="img" src="@/assets/images/themes.png" :alt="$t('about.themes.header')" />
 
         <div class="message-area message-right">
           <h2 class="message-header">{{ $t('about.themes.header') }}</h2>
