@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { RouteNameOptions } from '@/types';
 import { useHead } from '@unhead/vue';
 import { useI18n } from 'vue-i18n';
 
@@ -20,13 +21,24 @@ useHead({
     <div id="width-wrapper" class="mb-12 mx-auto">
       <h1 id="welcome">{{ $t('about.header') }}</h1>
 
+      <h2 id="alpha-title" class="mb-2">{{ $t('pages.developing.message_title') }}</h2>
+      <p id="alpha-message" class="mt-0 mb-8">
+        {{ $t('pages.developing.message') }}
+        <router-link
+          class="contact-us-link px-2 rounded"
+          :to="{ name: RouteNameOptions.ContactUs }"
+        >
+          {{ $t('footer.links.contact_us') }} </router-link
+        >!
+      </p>
+
       <p id="brief-summary">{{ $t('about.summary') }}</p>
 
       <section id="what-is-area" class="section-area">
         <img
-          class="gif"
+          class="img"
           src="@/assets/gifs/character-creation.gif"
-          :alt="$t('about.what_is.alt')"
+          :alt="$t('about.what_is.header')"
         />
 
         <div class="message-area message-right">
@@ -42,9 +54,9 @@ useHead({
         </div>
 
         <img
-          class="gif"
+          class="img"
           src="@/assets/gifs/xp-management.gif"
-          :alt="$t('about.xp_management.alt')"
+          :alt="$t('about.xp_management.header')"
         />
       </section>
 
@@ -54,11 +66,15 @@ useHead({
           <p class="message-description">{{ $t('about.health.description') }}</p>
         </div>
 
-        <img class="gif" src="@/assets/gifs/health.gif" :alt="$t('about.health.alt')" />
+        <img class="img" src="@/assets/gifs/health.gif" :alt="$t('about.health.header')" />
       </section>
 
       <section id="quick-stats-area" class="section-area">
-        <img class="gif" src="@/assets/gifs/quick-stats.gif" :alt="$t('about.quick_stats.alt')" />
+        <img
+          class="img"
+          src="@/assets/gifs/quick-stats.gif"
+          :alt="$t('about.quick_stats.header')"
+        />
 
         <div class="message-area message-right">
           <h2 class="message-header">{{ $t('about.quick_stats.header') }}</h2>
@@ -67,12 +83,21 @@ useHead({
       </section>
 
       <section id="coins-area" class="section-area">
-        <img class="gif" src="@/assets/gifs/coins.gif" :alt="$t('about.coins.alt')" />
+        <img class="img" src="@/assets/gifs/coins.gif" :alt="$t('about.coins.header')" />
 
         <div class="message-area message-right">
           <h2 class="message-header">{{ $t('about.coins.header') }}</h2>
           <p class="message-description">{{ $t('about.coins.description') }}</p>
         </div>
+      </section>
+
+      <section id="spells-area" class="section-area">
+        <div class="message-area message-left">
+          <h2 class="message-header">{{ $t('about.spells.header') }}</h2>
+          <p class="message-description">{{ $t('about.spells.description') }}</p>
+        </div>
+
+        <img class="img" src="@/assets/gifs/coins.gif" :alt="$t('about.spells.header')" />
       </section>
 
       <section id="abilities-and-skills-area" class="section-area">
@@ -82,19 +107,19 @@ useHead({
         </div>
 
         <img
-          class="gif"
+          class="img"
           src="@/assets/gifs/abilities-and-skills.gif"
-          :alt="$t('about.abilities.alt')"
+          :alt="$t('about.abilities.header')"
         />
       </section>
 
       <section id="themes-area" class="section-area">
-        <div class="message-area message-left">
+        <img class="img" src="@/assets/gifs/themes.gif" :alt="$t('about.themes.header')" />
+
+        <div class="message-area message-right">
           <h2 class="message-header">{{ $t('about.themes.header') }}</h2>
           <p class="message-description">{{ $t('about.themes.description') }}</p>
         </div>
-
-        <img class="gif" src="@/assets/gifs/themes.gif" :alt="$t('about.themes.alt')" />
       </section>
 
       <p id="conclusion">{{ $t('about.conclusion') }}</p>
@@ -124,7 +149,16 @@ useHead({
 
         <div class="q-and-a-area">
           <p class="question">{{ $t('about.faqs.faq_5.question') }}</p>
-          <p class="answer">{{ $t('about.faqs.faq_5.answer') }}</p>
+          <p class="answer">
+            {{ $t('about.faqs.faq_5.answer_1') }}
+            <router-link
+              class="contact-us-link px-2 rounded"
+              :to="{ name: RouteNameOptions.ContactUs }"
+            >
+              {{ $t('footer.links.contact_us') }}
+            </router-link>
+            {{ $t('about.faqs.faq_5.answer_2') }}
+          </p>
         </div>
       </section>
     </div>
@@ -141,6 +175,14 @@ useHead({
     #welcome {
       font-size: 48px;
       text-align: center;
+    }
+
+    #alpha-message {
+      font-size: 22px;
+    }
+
+    .contact-us-link {
+      background: rgba($primary-text, 0.9);
     }
 
     #brief-summary,
@@ -182,18 +224,18 @@ useHead({
       @extend .flex;
       @extend .my-16;
 
-      .gif {
+      .img {
         @extend .rounded;
         @extend .pa-3;
 
-        $gif-width: 700px;
-        $gif-height: calc($gif-width / 2);
-        height: $gif-height;
-        min-height: $gif-height;
-        max-height: $gif-height;
-        width: $gif-width;
-        min-width: $gif-width;
-        max-width: $gif-width;
+        $img-width: 700px;
+        $img-height: calc($img-width / 2);
+        height: $img-height;
+        min-height: $img-height;
+        max-height: $img-height;
+        width: $img-width;
+        min-width: $img-width;
+        max-width: $img-width;
         border: solid 3px $primary;
       }
 
@@ -230,15 +272,15 @@ useHead({
   .section-area {
     flex-direction: column;
 
-    .gif {
-      $gif-width: 600px !important;
-      $gif-height: 300px !important;
-      height: $gif-height;
-      min-height: $gif-height;
-      max-height: $gif-height;
-      width: $gif-width;
-      min-width: $gif-width;
-      max-width: $gif-width;
+    .img {
+      $img-width: 600px !important;
+      $img-height: 300px !important;
+      height: $img-height;
+      min-height: $img-height;
+      max-height: $img-height;
+      width: $img-width;
+      min-width: $img-width;
+      max-width: $img-width;
       order: 2;
     }
 
@@ -258,15 +300,15 @@ useHead({
   .section-area {
     flex-direction: column;
 
-    .gif {
-      $gif-width: 275px !important;
-      $gif-height: 137.5px !important;
-      height: $gif-height;
-      min-height: $gif-height;
-      max-height: $gif-height;
-      width: $gif-width;
-      min-width: $gif-width;
-      max-width: $gif-width;
+    .img {
+      $img-width: 275px !important;
+      $img-height: 137.5px !important;
+      height: $img-height;
+      min-height: $img-height;
+      max-height: $img-height;
+      width: $img-width;
+      min-width: $img-width;
+      max-width: $img-width;
       order: 2;
     }
 
