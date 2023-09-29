@@ -1,7 +1,21 @@
 <script lang="ts" setup>
-import PrivacyPolicy from '@/components/consent-forms/PrivacyPolicy.vue';
+import { useHead } from '@unhead/vue';
+import { useI18n } from 'vue-i18n';
 
 import MyCard from '@/components/my-components/MyCard.vue';
+import PrivacyPolicy from '@/components/consent-forms/PrivacyPolicy.vue';
+
+const { t } = useI18n();
+
+useHead({
+  title: t('pages.privacy_policy'),
+  meta: [
+    {
+      name: t('pages.meta_tags.privacy_policy.name'),
+      content: t('pages.meta_tags.privacy_policy.content'),
+    },
+  ],
+});
 </script>
 
 <template>

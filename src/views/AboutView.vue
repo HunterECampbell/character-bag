@@ -1,4 +1,19 @@
-<script lang="ts" setup></script>
+<script lang="ts" setup>
+import { useHead } from '@unhead/vue';
+import { useI18n } from 'vue-i18n';
+
+const { t } = useI18n();
+
+useHead({
+  title: t('pages.about_page'),
+  meta: [
+    {
+      name: t('pages.meta_tags.about_page.name'),
+      content: t('pages.meta_tags.about_page.content'),
+    },
+  ],
+});
+</script>
 
 <template>
   <div id="about-view" class="text-left overflow">

@@ -5,10 +5,50 @@
       "close": "Close"
     }
   },
+
   "pages": {
+    "about_page": "Welcome",
+    "login": "Login",
     "character_bag": "Character Bag",
     "character_sheet": "Character Sheet",
-    "settings": "Settings"
+    "settings": "Settings",
+    "privacy_policy": "Privacy Policy",
+    "terms_and_conditions": "Terms and Conditions",
+    "contact_us": "Contact Us",
+    "meta_tags": {
+      "about_page": {
+        "name": "Digital Character Sheet Tool for Fantasy Role-Playing Enthusiasts",
+        "content": "Discover Character Bag, a cutting-edge digital character sheet tool designed for avid fantasy role-playing enthusiasts. Organize and manage your unique characters seamlessly, enhancing your tabletop adventures in a user-friendly and intuitive online environment."
+      },
+      "login": {
+        "name": "Secure Character Access: Login for Personalized RPG Character Management",
+        "content": "Effortlessly access and manage your personalized RPG characters by logging into Character Bag. Enjoy a secure login process that grants you exclusive control over your digital character sheets, enhancing your role-playing adventures."
+      },
+      "character_bag": {
+        "name": "Effortless Character Access: Your Digital Bag of RPG Characters",
+        "content": "Your Character Bag offers a swift peek into your virtual bag, granting you instant access to your curated collection of role-playing game characters. Seamlessly open character sheets and dive into epic adventures with just a click, all in this streamlined digital RPG companion."
+      },
+      "character_sheet": {
+        "name": "Complete RPG Character Sheets for Immersive Adventures",
+        "content": "Explore meticulously detailed character sheets on Character Bag, your ideal RPG companion. Access all essential character information swiftly, empowering you to dive straight into your immersive role-playing adventures with confidence and excitement."
+      },
+      "settings": {
+        "name": "Personalize Your Experience: Customization and Account Management",
+        "content": "Tailor your Character Bag experience effortlessly on our settings page. Choose your preferred color theme to match your style, or manage your account, including secure account deletion. Empowering you to craft the perfect RPG character management environment for your adventures."
+      },
+      "privacy_policy": {
+        "name": "Transparency and Trust: Our RPG Character Management Privacy Policy",
+        "content": "Explore Character Bag's comprehensive privacy policy, ensuring transparency and trust in how we handle your RPG character data. Learn about our commitment to your privacy and easily provide consent for a secure character management experience."
+      },
+      "terms_and_conditions": {
+        "name": "Understanding Your RPG Journey: Terms and Conditions Agreement",
+        "content": "Foster a trustworthy RPG journey with Character Bag by familiarizing yourself with our terms and conditions. Your agreement ensures a fair and secure character management experience, setting the foundation for an exciting adventure in our digital realm."
+      },
+      "contact_us": {
+        "name": "Connect with Us: Reach the Developer for Support and Feedback",
+        "content": "Contact the Character Bag developer with ease - whether you need assistance, want to report a bug, express gratitude, or provide feedback. We're here to help and improve your experience on our character management platform."
+      }
+    }
   },
 
   "alert": {
