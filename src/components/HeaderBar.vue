@@ -48,6 +48,7 @@ const profileOptions: ProfileOption[] = [
 
 const header = computed((): string => {
   if (onLoginPage.value) return '';
+  else if (onAboutPage.value) return t('pages.developing.title');
   else if (onCharacterBagPage.value) return t('pages.character_bag');
   else if (onCharacterSheetPage.value) return t('pages.character_sheet');
   else if (onSettingsPage.value) return t('pages.settings');

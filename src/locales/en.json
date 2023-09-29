@@ -15,6 +15,10 @@
     "privacy_policy": "Privacy Policy",
     "terms_and_conditions": "Terms and Conditions",
     "contact_us": "Contact Us",
+    "developing": {
+      "title": "Character Bag - Alpha",
+      "tooltip": "Welcome to Character Bag's Alpha! As a solo developer, I'm actively testing and improving this site. Your feedback is incredibly valuable in helping me shape and enhance the experience. Expect occasional quirks as I work diligently to make this the best it can be!"
+    },
     "meta_tags": {
       "about_page": {
         "name": "Digital Character Sheet Tool for Fantasy Role-Playing Enthusiasts",
