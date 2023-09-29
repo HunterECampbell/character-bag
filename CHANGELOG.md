@@ -4,6 +4,7 @@
 
 - Added meta tags to each page for SEO optimization
 - Updated About Page
+- Renamed About Page to Welcome Page
 
 ## 1.3.5 - Changelog - Sep 26, 2023
 

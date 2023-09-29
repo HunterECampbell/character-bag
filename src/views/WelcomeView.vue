@@ -6,20 +6,20 @@ import { useI18n } from 'vue-i18n';
 const { t } = useI18n();
 
 useHead({
-  title: t('pages.about_page'),
+  title: t('pages.welcome_page'),
   meta: [
     {
-      name: t('pages.meta_tags.about_page.name'),
-      content: t('pages.meta_tags.about_page.content'),
+      name: t('pages.meta_tags.welcome_page.name'),
+      content: t('pages.meta_tags.welcome_page.content'),
     },
   ],
 });
 </script>
 
 <template>
-  <div id="about-view" class="text-left overflow">
+  <div id="welcome-view" class="text-left overflow">
     <div id="width-wrapper" class="mb-12 mx-auto">
-      <h1 id="welcome">{{ $t('about.header') }}</h1>
+      <h1 id="welcome">{{ $t('welcome.header') }}</h1>
 
       <h2 id="alpha-title" class="mb-2">{{ $t('pages.developing.message_title') }}</h2>
       <p id="alpha-message" class="mt-0 mb-8">
@@ -32,44 +32,44 @@ useHead({
         >!
       </p>
 
-      <p id="brief-summary">{{ $t('about.summary') }}</p>
+      <p id="brief-summary">{{ $t('welcome.summary') }}</p>
 
       <section id="what-is-area" class="section-area">
         <img
           class="img"
           src="@/assets/images/what_is_character_bag.png"
-          :alt="$t('about.what_is.header')"
+          :alt="$t('welcome.what_is.header')"
         />
 
         <div class="message-area message-right">
-          <h2 class="message-header">{{ $t('about.what_is.header') }}</h2>
-          <p class="message-description">{{ $t('about.what_is.description') }}</p>
+          <h2 class="message-header">{{ $t('welcome.what_is.header') }}</h2>
+          <p class="message-description">{{ $t('welcome.what_is.description') }}</p>
         </div>
       </section>
 
       <section id="xp-management-area" class="section-area">
         <div class="message-area message-left">
-          <h2 class="message-header">{{ $t('about.xp_management.header') }}</h2>
-          <p class="message-description">{{ $t('about.xp_management.description') }}</p>
+          <h2 class="message-header">{{ $t('welcome.xp_management.header') }}</h2>
+          <p class="message-description">{{ $t('welcome.xp_management.description') }}</p>
         </div>
 
         <img
           class="img"
           src="@/assets/images/xp_management.png"
-          :alt="$t('about.xp_management.header')"
+          :alt="$t('welcome.xp_management.header')"
         />
       </section>
 
       <section id="health-area" class="section-area">
         <div class="message-area message-left">
-          <h2 class="message-header">{{ $t('about.health.header') }}</h2>
-          <p class="message-description">{{ $t('about.health.description') }}</p>
+          <h2 class="message-header">{{ $t('welcome.health.header') }}</h2>
+          <p class="message-description">{{ $t('welcome.health.description') }}</p>
         </div>
 
         <img
           class="img"
           src="@/assets/images/health_management.png"
-          :alt="$t('about.health.header')"
+          :alt="$t('welcome.health.header')"
         />
       </section>
 
@@ -77,12 +77,12 @@ useHead({
         <img
           class="img"
           src="@/assets/images/quick_stats.png"
-          :alt="$t('about.quick_stats.header')"
+          :alt="$t('welcome.quick_stats.header')"
         />
 
         <div class="message-area message-right">
-          <h2 class="message-header">{{ $t('about.quick_stats.header') }}</h2>
-          <p class="message-description">{{ $t('about.quick_stats.description') }}</p>
+          <h2 class="message-header">{{ $t('welcome.quick_stats.header') }}</h2>
+          <p class="message-description">{{ $t('welcome.quick_stats.description') }}</p>
         </div>
       </section>
 
@@ -90,86 +90,86 @@ useHead({
         <img
           class="img"
           src="@/assets/images/coin_management.png"
-          :alt="$t('about.coins.header')"
+          :alt="$t('welcome.coins.header')"
         />
 
         <div class="message-area message-right">
-          <h2 class="message-header">{{ $t('about.coins.header') }}</h2>
-          <p class="message-description">{{ $t('about.coins.description') }}</p>
+          <h2 class="message-header">{{ $t('welcome.coins.header') }}</h2>
+          <p class="message-description">{{ $t('welcome.coins.description') }}</p>
         </div>
       </section>
 
       <section id="spells-area" class="section-area">
         <div class="message-area message-left">
-          <h2 class="message-header">{{ $t('about.spells.header') }}</h2>
-          <p class="message-description">{{ $t('about.spells.description') }}</p>
+          <h2 class="message-header">{{ $t('welcome.spells.header') }}</h2>
+          <p class="message-description">{{ $t('welcome.spells.description') }}</p>
         </div>
 
         <img
           class="img"
           src="@/assets/images/spell_management.png"
-          :alt="$t('about.spells.header')"
+          :alt="$t('welcome.spells.header')"
         />
       </section>
 
       <section id="abilities-and-skills-area" class="section-area">
         <div class="message-area message-left">
-          <h2 class="message-header">{{ $t('about.abilities.header') }}</h2>
-          <p class="message-description">{{ $t('about.abilities.description') }}</p>
+          <h2 class="message-header">{{ $t('welcome.abilities.header') }}</h2>
+          <p class="message-description">{{ $t('welcome.abilities.description') }}</p>
         </div>
 
         <img
           class="img"
           src="@/assets/images/ability_scores_and_skills.png"
-          :alt="$t('about.abilities.header')"
+          :alt="$t('welcome.abilities.header')"
         />
       </section>
 
       <section id="themes-area" class="section-area">
-        <img class="img" src="@/assets/images/themes.png" :alt="$t('about.themes.header')" />
+        <img class="img" src="@/assets/images/themes.png" :alt="$t('welcome.themes.header')" />
 
         <div class="message-area message-right">
-          <h2 class="message-header">{{ $t('about.themes.header') }}</h2>
-          <p class="message-description">{{ $t('about.themes.description') }}</p>
+          <h2 class="message-header">{{ $t('welcome.themes.header') }}</h2>
+          <p class="message-description">{{ $t('welcome.themes.description') }}</p>
         </div>
       </section>
 
-      <p id="conclusion">{{ $t('about.conclusion') }}</p>
+      <p id="conclusion">{{ $t('welcome.conclusion') }}</p>
 
       <section id="faqs-area">
-        <h2 class="message-header mt-8 mb-0">{{ $t('about.faqs.header') }}</h2>
+        <h2 class="message-header mt-8 mb-0">{{ $t('welcome.faqs.header') }}</h2>
 
         <div class="q-and-a-area">
-          <p class="question mt-3">{{ $t('about.faqs.faq_1.question') }}</p>
-          <p class="answer">{{ $t('about.faqs.faq_1.answer') }}</p>
+          <p class="question mt-3">{{ $t('welcome.faqs.faq_1.question') }}</p>
+          <p class="answer">{{ $t('welcome.faqs.faq_1.answer') }}</p>
         </div>
 
         <div class="q-and-a-area">
-          <p class="question">{{ $t('about.faqs.faq_2.question') }}</p>
-          <p class="answer">{{ $t('about.faqs.faq_2.answer') }}</p>
+          <p class="question">{{ $t('welcome.faqs.faq_2.question') }}</p>
+          <p class="answer">{{ $t('welcome.faqs.faq_2.answer') }}</p>
         </div>
 
         <div class="q-and-a-area">
-          <p class="question">{{ $t('about.faqs.faq_3.question') }}</p>
-          <p class="answer">{{ $t('about.faqs.faq_3.answer') }}</p>
+          <p class="question">{{ $t('welcome.faqs.faq_3.question') }}</p>
+          <p class="answer">{{ $t('welcome.faqs.faq_3.answer') }}</p>
         </div>
 
         <div class="q-and-a-area">
-          <p class="question">{{ $t('about.faqs.faq_4.question') }}</p>
-          <p class="answer">{{ $t('about.faqs.faq_4.answer') }}</p>
+          <p class="question">{{ $t('welcome.faqs.faq_4.question') }}</p>
+          <p class="answer">{{ $t('welcome.faqs.faq_4.answer') }}</p>
         </div>
 
         <div class="q-and-a-area">
-          <p class="question">{{ $t('about.faqs.faq_5.question') }}</p>
+          <p class="question">{{ $t('welcome.faqs.faq_5.question') }}</p>
           <p class="answer">
-            {{ $t('about.faqs.faq_5.answer_1') }}
+            {{ $t('welcome.faqs.faq_5.answer_1') }}
             <router-link
               class="contact-us-link px-2 rounded"
               :to="{ name: RouteNameOptions.ContactUs }"
             >
               {{ $t('footer.links.contact_us') }}
             </router-link>
-            {{ $t('about.faqs.faq_5.answer_2') }}
+            {{ $t('welcome.faqs.faq_5.answer_2') }}
           </p>
         </div>
       </section>
@@ -178,7 +178,7 @@ useHead({
 </template>
 
 <style lang="scss" scoped>
-#about-view {
+#welcome-view {
   max-height: 100%;
 
   #width-wrapper {

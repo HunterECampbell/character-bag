@@ -48,14 +48,14 @@ const profileOptions: ProfileOption[] = [
 
 const header = computed((): string => {
   if (onLoginPage.value) return '';
-  else if (onAboutPage.value) return t('pages.developing.title');
+  else if (onWelcomePage.value) return t('pages.developing.title');
   else if (onCharacterBagPage.value) return t('pages.character_bag');
   else if (onCharacterSheetPage.value) return t('pages.character_sheet');
   else if (onSettingsPage.value) return t('pages.settings');
   else return '';
 });
-const onAboutPage = computed((): boolean => {
-  return route.name === RouteNameOptions.About;
+const onWelcomePage = computed((): boolean => {
+  return route.name === RouteNameOptions.Welcome;
 });
 const onCharacterBagPage = computed((): boolean => {
   return route.name === RouteNameOptions.CharacterBag;
@@ -77,7 +77,7 @@ const goHome = (): void => {
   if (!sessionStorage.getItem(SessionStorageOptions.LoggedIn) && !onLoginPage.value)
     router.push({ name: RouteNameOptions.Login });
   else if (!sessionStorage.getItem(SessionStorageOptions.LoggedIn) && onLoginPage.value)
-    router.push({ name: RouteNameOptions.About });
+    router.push({ name: RouteNameOptions.Welcome });
 
   if (sessionStorage.getItem(SessionStorageOptions.LoggedIn) && !onCharacterBagPage.value)
     router.push({ name: RouteNameOptions.CharacterBag });
@@ -100,7 +100,7 @@ const toggleProfileOptions = (): void => {
       <my-button-icon
         id="home-button"
         :title="$t('header.buttons.titles.home')"
-        :disabled="onAboutPage || onCharacterBagPage"
+        :disabled="onWelcomePage || onCharacterBagPage"
         @click="goHome"
       >
         <BagLogoIcon id="header-bag-logo" />

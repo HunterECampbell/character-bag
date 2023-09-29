@@ -1,5 +1,5 @@
 export enum RouteNameOptions {
-  About = 'About',
+  Welcome = 'Welcome',
 
   Login = 'Login',
 
