@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { onBeforeUnmount, ref } from 'vue';
+import { useHead } from '@unhead/vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import { emptyCharacterMock } from '@/mocks/allCharacters';
@@ -37,6 +38,16 @@ const healthAndRestsStore = useHealthAndRestsStore();
 const router = useRouter();
 const { t } = useI18n();
 const userStore = useUserStore();
+
+useHead({
+  title: t('pages.character_sheet'),
+  meta: [
+    {
+      name: t('pages.meta_tags.character_sheet.name'),
+      content: t('pages.meta_tags.character_sheet.content'),
+    },
+  ],
+});
 
 onBeforeUnmount(() => {
   characterStore.setCurrentCharacterData(emptyCharacterMock);

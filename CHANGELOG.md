@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 1.3.6 - Meta Tags & About Page Update - Sep 28, 2023
+
+- Added meta tags to each page for SEO optimization
+- Updated About Page
+- Renamed About Page to Welcome Page
+
 ## 1.3.5 - Changelog - Sep 26, 2023
 
 - Added changelog

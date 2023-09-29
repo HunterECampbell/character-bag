@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { computed, onBeforeMount, ref } from 'vue';
+import { useHead } from '@unhead/vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import { useCharacterStore } from '@/stores/character/character.store';
@@ -20,6 +21,16 @@ const generalStore = useGeneralStore();
 const router = useRouter();
 const { t } = useI18n();
 const userStore = useUserStore();
+
+useHead({
+  title: t('pages.character_bag'),
+  meta: [
+    {
+      name: t('pages.meta_tags.character_bag.name'),
+      content: t('pages.meta_tags.character_bag.content'),
+    },
+  ],
+});
 
 onBeforeMount(async () => {
   generalStore.setLoading({

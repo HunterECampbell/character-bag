@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { ref } from 'vue';
+import { useHead } from '@unhead/vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import { useGeneralStore } from '@/stores/general/general.store';
@@ -19,6 +20,16 @@ const generalStore = useGeneralStore();
 const router = useRouter();
 const { t } = useI18n();
 const userStore = useUserStore();
+
+useHead({
+  title: t('pages.login'),
+  meta: [
+    {
+      name: t('pages.meta_tags.login.name'),
+      content: t('pages.meta_tags.login.content'),
+    },
+  ],
+});
 
 useOneTap({
   cancelOnTapOutside: false,

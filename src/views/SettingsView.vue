@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { ref } from 'vue';
+import { useHead } from '@unhead/vue';
 import { useI18n } from 'vue-i18n';
 import { useGeneralStore } from '@/stores/general/general.store';
 import { useUserStore } from '@/stores/user/user.store';
@@ -17,6 +18,16 @@ import ThemePicker from '@/components/general/ThemePicker.vue';
 const generalStore = useGeneralStore();
 const { t } = useI18n();
 const userStore = useUserStore();
+
+useHead({
+  title: t('pages.settings'),
+  meta: [
+    {
+      name: t('pages.meta_tags.settings.name'),
+      content: t('pages.meta_tags.settings.content'),
+    },
+  ],
+});
 
 const showDeleteModal = ref(false);
 

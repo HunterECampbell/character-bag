@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { onMounted, ref } from 'vue';
+import { useHead } from '@unhead/vue';
 import { useI18n } from 'vue-i18n';
 import { useEmailStore } from '@/stores/email/email.store';
 import { useGeneralStore } from '@/stores/general/general.store';
@@ -15,6 +16,16 @@ const emailStore = useEmailStore();
 const generalStore = useGeneralStore();
 const userStore = useUserStore();
 const { t } = useI18n();
+
+useHead({
+  title: t('pages.contact_us'),
+  meta: [
+    {
+      name: t('pages.meta_tags.contact_us.name'),
+      content: t('pages.meta_tags.contact_us.content'),
+    },
+  ],
+});
 
 onMounted(() => {
   if (userStore.userData.email) email.value = userStore.userData.email;
