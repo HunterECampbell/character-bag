@@ -13,7 +13,7 @@ import { RouteNameOptions } from '@/types';
     </router-link>
 
     <router-link
-      id="privacy-policy-link"
+      id="terms-and-conditions-link"
       class="router-link pl-6"
       :to="{ name: RouteNameOptions.TermsAndConditions }"
     >
