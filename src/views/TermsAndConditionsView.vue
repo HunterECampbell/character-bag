@@ -11,7 +11,7 @@ useHead({
   title: t('pages.terms_and_conditions'),
   meta: [
     {
-      name: t('pages.meta_tags.terms_and_conditions.name'),
+      name: 'description',
       content: t('pages.meta_tags.terms_and_conditions.content'),
     },
   ],

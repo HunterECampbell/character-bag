@@ -21,7 +21,7 @@ useHead({
   title: t('pages.contact_us'),
   meta: [
     {
-      name: t('pages.meta_tags.contact_us.name'),
+      name: 'description',
       content: t('pages.meta_tags.contact_us.content'),
     },
   ],

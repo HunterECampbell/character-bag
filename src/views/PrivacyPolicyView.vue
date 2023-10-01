@@ -11,7 +11,7 @@ useHead({
   title: t('pages.privacy_policy'),
   meta: [
     {
-      name: t('pages.meta_tags.privacy_policy.name'),
+      name: 'description',
       content: t('pages.meta_tags.privacy_policy.content'),
     },
   ],

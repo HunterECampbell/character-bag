@@ -9,7 +9,7 @@ useHead({
   title: t('pages.welcome_page'),
   meta: [
     {
-      name: t('pages.meta_tags.welcome_page.name'),
+      name: 'description',
       content: t('pages.meta_tags.welcome_page.content'),
     },
   ],

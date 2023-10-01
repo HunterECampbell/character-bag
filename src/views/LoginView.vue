@@ -25,7 +25,7 @@ useHead({
   title: t('pages.login'),
   meta: [
     {
-      name: t('pages.meta_tags.login.name'),
+      name: 'description',
       content: t('pages.meta_tags.login.content'),
     },
   ],

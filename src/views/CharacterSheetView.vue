@@ -43,7 +43,7 @@ useHead({
   title: t('pages.character_sheet'),
   meta: [
     {
-      name: t('pages.meta_tags.character_sheet.name'),
+      name: 'description',
       content: t('pages.meta_tags.character_sheet.content'),
     },
   ],

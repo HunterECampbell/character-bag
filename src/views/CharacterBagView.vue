@@ -26,7 +26,7 @@ useHead({
   title: t('pages.character_bag'),
   meta: [
     {
-      name: t('pages.meta_tags.character_bag.name'),
+      name: 'description',
       content: t('pages.meta_tags.character_bag.content'),
     },
   ],

@@ -23,7 +23,7 @@ useHead({
   title: t('pages.settings'),
   meta: [
     {
-      name: t('pages.meta_tags.settings.name'),
+      name: 'description',
       content: t('pages.meta_tags.settings.content'),
     },
   ],
