@@ -1,3 +1,17 @@
+export type RouteName =
+  | 'Welcome'
+  | 'Login'
+  | 'PrivacyPolicy'
+  | 'TermsAndConditions'
+  | 'ContactUs'
+  | 'CharacterBag'
+  | 'CharacterSheet'
+  | 'CharacterDetails'
+  | 'Combat'
+  | 'SkillsAndAttributes'
+  | 'Inventory'
+  | 'Notes'
+  | 'Settings';
 export enum RouteNameOptions {
   Welcome = 'Welcome',
 
@@ -9,5 +23,10 @@ export enum RouteNameOptions {
 
   CharacterBag = 'CharacterBag',
   CharacterSheet = 'CharacterSheet',
+  CharacterDetails = 'CharacterDetails',
+  Combat = 'Combat',
+  SkillsAndAttributes = 'SkillsAndAttributes',
+  Inventory = 'Inventory',
+  Notes = 'Notes',
   Settings = 'Settings',
 }

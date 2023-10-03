@@ -90,7 +90,7 @@ const createNewCharacter = async (): Promise<void> => {
     await characterStore.createNewCharacter(userStore.userData.id);
     generalStore.setLoading({ value: false });
     router.push({
-      name: RouteNameOptions.CharacterSheet,
+      name: RouteNameOptions.CharacterDetails,
       params: { characterUUID: characterStore.currentCharacter.characterUUID },
     });
   } catch (err) {
@@ -114,7 +114,7 @@ const getCharacter = async (userID: string, character: BasicCharacter): Promise<
     try {
       await characterStore.getCharacter({ userID, characterUUID: character.characterUUID });
       router.push({
-        name: RouteNameOptions.CharacterSheet,
+        name: RouteNameOptions.CharacterDetails,
         params: { characterUUID: character.characterUUID },
       });
       generalStore.setLoading({ value: false });

@@ -32,7 +32,8 @@ const setNotes = (value: string): void => {
     </h1>
 
     <my-textarea
-      class="mt-6"
+      id="notes-textarea"
+      class="mt-6 flex-grow-1"
       :name="$t('character_sheet.notes.title')"
       :value="notesComputed"
       @input="setNotes"
@@ -41,4 +42,10 @@ const setNotes = (value: string): void => {
   </section>
 </template>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+#notes-textarea {
+  ::v-deep(.my-textarea) {
+    height: 400px;
+  }
+}
+</style>

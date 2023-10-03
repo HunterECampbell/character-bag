@@ -157,7 +157,9 @@ const tryToFinishLogin = async (): Promise<void> => {
     hasAcceptedPrivacyPolicy: acceptedPrivacyPolicy.value,
     hasAcceptedTermsAndConditions: acceptedTermsAndConditions.value,
   });
-  router.push({ name: RouteNameOptions.CharacterBag });
+
+  const redirect = (router.currentRoute.value.query.redirect as string) || '';
+  redirect ? router.push({ path: redirect }) : router.push({ name: RouteNameOptions.CharacterBag });
 };
 </script>
 

@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 1.4.0 - Updated Character Sheet - Oct 2, 2023
+
+- Add project version to alpha label
+- Add redirection route when logged out
+- Update Character Sheet to have tabs to reduce scrolling
+
 ## 1.3.6 - Meta Tags & About Page Update - Sep 28, 2023
 
 - Added meta tags to each page for SEO optimization

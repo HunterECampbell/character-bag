@@ -1,40 +1,22 @@
 <script lang="ts" setup>
-import { onBeforeUnmount, ref } from 'vue';
+import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { useHead } from '@unhead/vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import { emptyCharacterMock } from '@/mocks/allCharacters';
 import { useCharacterStore } from '@/stores/character/character.store';
 import { useGeneralStore } from '@/stores/general/general.store';
-import { useHealthAndRestsStore } from '@/stores/character/healthAndRests/healthAndRests.store';
 import { useUserStore } from '@/stores/user/user.store';
-import { AlertTypeOptions, RouteNameOptions } from '@/types';
+import { AlertTypeOptions, type RouteName, RouteNameOptions } from '@/types';
 
 import GeneralDeleteCharacterIcon from '@/assets/svg-components/general-delete-character-icon.vue';
+import MyButton from '@/components/my-components/MyButton.vue';
 import MyButtonIconWithLabel from '@/components/my-components/MyButtonIconWithLabel.vue';
 import MyCard from '@/components/my-components/MyCard.vue';
-import MyDivider from '@/components/my-components/MyDivider.vue';
 import MyModal from '@/components/my-components/MyModal.vue';
-
-import NameAndXP from '@/components/character-sheet/NameAndXP.vue';
-import HealthAndRests from '@/components/character-sheet/HealthAndRests.vue';
-import DeathSaves from '@/components/character-sheet/DeathSaves.vue';
-import QuickStats from '@/components/character-sheet/QuickStats.vue';
-import CoinsArea from '@/components/character-sheet/CoinsArea.vue';
-import EquipmentArea from '@/components/character-sheet/EquipmentArea.vue';
-import SpellsArea from '@/components/character-sheet/spells/SpellsArea.vue';
-import AbilityScores from '@/components/character-sheet/AbilityScores.vue';
-import SkillsArea from '@/components/character-sheet/SkillsArea.vue';
-import RacialTraits from '@/components/character-sheet/RacialTraits.vue';
-import ClassFeatures from '@/components/character-sheet/ClassFeatures.vue';
-import ProficienciesArea from '@/components/character-sheet/ProficienciesArea.vue';
-import InventoryArea from '@/components/character-sheet/InventoryArea.vue';
-import DescriptionArea from '@/components/character-sheet/description/DescriptionArea.vue';
-import NotesArea from '@/components/character-sheet/NotesArea.vue';
 
 const characterStore = useCharacterStore();
 const generalStore = useGeneralStore();
-const healthAndRestsStore = useHealthAndRestsStore();
 const router = useRouter();
 const { t } = useI18n();
 const userStore = useUserStore();
@@ -49,12 +31,39 @@ useHead({
   ],
 });
 
+onMounted(async () => {
+  const currentPath: string = router.currentRoute.value.path;
+  const params: string[] = currentPath.split('/').filter((path: string) => path);
+
+  const availableTabs: Record<string, RouteName> = {
+    'character-details': RouteNameOptions.CharacterDetails,
+    combat: RouteNameOptions.Combat,
+    'skills-and-attributes': RouteNameOptions.SkillsAndAttributes,
+    inventory: RouteNameOptions.Inventory,
+    notes: RouteNameOptions.Notes,
+  };
+  currentTab.value = availableTabs[params[2]];
+
+  if (!characterStore.currentCharacter.characterUUID) {
+    const urlCharacterUUID = params[1];
+
+    await characterStore.getCharacter({
+      userID: userStore.userData.id,
+      characterUUID: urlCharacterUUID,
+    });
+  }
+});
 onBeforeUnmount(() => {
   characterStore.setCurrentCharacterData(emptyCharacterMock);
 });
 
+const currentTab = ref<RouteName>();
 const showDeleteModal = ref(false);
 
+const changeTabs = (tab: RouteName) => {
+  currentTab.value = tab;
+  router.push({ name: tab });
+};
 const deleteCharacter = async (): Promise<void> => {
   generalStore.setLoading({ value: true, message: t('character_sheet.delete.loading_message') });
 
@@ -87,50 +96,57 @@ const toggleDeleteModal = (): void => {
     height="90%"
     width="80%"
   >
-    <NameAndXP />
-    <my-divider />
+    <div id="tabs-area" class="mt-1 mb-8 flex flex-wrap justify-center">
+      <MyButton
+        class="character-sheet-tab"
+        :class="{ 'active-tab': currentTab === RouteNameOptions.CharacterDetails }"
+        width="200px"
+        @click="changeTabs(RouteNameOptions.CharacterDetails)"
+      >
+        {{ $t('character_sheet.tabs.character_details') }}
+      </MyButton>
 
-    <HealthAndRests />
-    <my-divider />
+      <MyButton
+        :key="currentTab"
+        class="character-sheet-tab"
+        :class="{ 'active-tab': currentTab === RouteNameOptions.Combat }"
+        width="200px"
+        @click="changeTabs(RouteNameOptions.Combat)"
+      >
+        {{ $t('character_sheet.tabs.combat') }}
+      </MyButton>
 
-    <DeathSaves v-if="healthAndRestsStore.currentHP === 0" />
-    <my-divider v-if="healthAndRestsStore.currentHP === 0" />
+      <MyButton
+        class="character-sheet-tab"
+        :class="{ 'active-tab': currentTab === RouteNameOptions.SkillsAndAttributes }"
+        width="200px"
+        @click="changeTabs(RouteNameOptions.SkillsAndAttributes)"
+      >
+        {{ $t('character_sheet.tabs.skills_and_attributes') }}
+      </MyButton>
 
-    <QuickStats />
-    <my-divider />
+      <MyButton
+        class="character-sheet-tab"
+        :class="{ 'active-tab': currentTab === RouteNameOptions.Inventory }"
+        width="200px"
+        @click="changeTabs(RouteNameOptions.Inventory)"
+      >
+        {{ $t('character_sheet.tabs.inventory') }}
+      </MyButton>
 
-    <CoinsArea />
-    <my-divider />
+      <MyButton
+        class="character-sheet-tab"
+        :class="{ 'active-tab': currentTab === RouteNameOptions.Notes }"
+        width="200px"
+        @click="changeTabs(RouteNameOptions.Notes)"
+      >
+        {{ $t('character_sheet.tabs.notes') }}
+      </MyButton>
+    </div>
 
-    <EquipmentArea />
-    <my-divider />
-
-    <SpellsArea />
-    <my-divider />
-
-    <AbilityScores />
-    <my-divider />
-
-    <SkillsArea />
-    <my-divider />
-
-    <RacialTraits />
-    <my-divider />
-
-    <ClassFeatures />
-    <my-divider />
-
-    <ProficienciesArea />
-    <my-divider />
-
-    <InventoryArea />
-    <my-divider />
-
-    <DescriptionArea />
-    <my-divider />
-
-    <NotesArea />
-    <my-divider />
+    <div id="character-sheet-body" class="flex-grow-1">
+      <router-view />
+    </div>
 
     <my-button-icon-with-label
       id="delete-character-button"
@@ -161,6 +177,15 @@ const toggleDeleteModal = (): void => {
 </template>
 
 <style lang="scss" scoped>
+#tabs-area {
+  .character-sheet-tab {
+    @extend .ma-2;
+  }
+  .active-tab {
+    background: $primary;
+  }
+}
+
 #delete-character-button {
   &:hover {
     background: $error;

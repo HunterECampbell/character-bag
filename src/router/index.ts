@@ -10,7 +10,12 @@ import TermsAndConditionsView from '@/views/TermsAndConditionsView.vue';
 import ContactUsView from '@/views/ContactUsView.vue';
 
 import CharacterBagView from '@/views/CharacterBagView.vue';
-import CharacterSheetView from '@/views/CharacterSheetView.vue';
+import CharacterSheetView from '@/views/characterSheet/CharacterSheetView.vue';
+import CharacterDetailsView from '@/views/characterSheet/CharacterDetailsView.vue';
+import CombatView from '@/views/characterSheet/CombatView.vue';
+import SkillsAndAttributesView from '@/views/characterSheet/SkillsAndAttributesView.vue';
+import InventoryView from '@/views/characterSheet/InventoryView.vue';
+import NotesView from '@/views/characterSheet/NotesView.vue';
 import SettingsView from '@/views/SettingsView.vue';
 
 const router = createRouter({
@@ -60,6 +65,33 @@ const router = createRouter({
       name: RouteNameOptions.CharacterSheet,
       component: CharacterSheetView,
       meta: { requiresAuth: true },
+      children: [
+        {
+          path: 'character-details',
+          name: RouteNameOptions.CharacterDetails,
+          component: CharacterDetailsView,
+        },
+        {
+          path: 'combat',
+          name: RouteNameOptions.Combat,
+          component: CombatView,
+        },
+        {
+          path: 'skills-and-attributes',
+          name: RouteNameOptions.SkillsAndAttributes,
+          component: SkillsAndAttributesView,
+        },
+        {
+          path: 'inventory',
+          name: RouteNameOptions.Inventory,
+          component: InventoryView,
+        },
+        {
+          path: 'notes',
+          name: RouteNameOptions.Notes,
+          component: NotesView,
+        },
+      ],
     },
     // TODO: Need a general settings and character settings
     {
