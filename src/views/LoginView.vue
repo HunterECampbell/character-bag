@@ -2,7 +2,7 @@
 import { ref } from 'vue';
 import { useHead } from '@unhead/vue';
 import { useI18n } from 'vue-i18n';
-import { useRouter, type RouteLocationPathRaw } from 'vue-router';
+import { useRouter } from 'vue-router';
 import { useGeneralStore } from '@/stores/general/general.store';
 import { useUserStore } from '@/stores/user/user.store';
 import { decodeCredential, useOneTap, type CredentialResponse } from 'vue3-google-signin';
