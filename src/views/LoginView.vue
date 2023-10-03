@@ -2,7 +2,7 @@
 import { ref } from 'vue';
 import { useHead } from '@unhead/vue';
 import { useI18n } from 'vue-i18n';
-import { useRouter } from 'vue-router';
+import { useRouter, type RouteLocationPathRaw } from 'vue-router';
 import { useGeneralStore } from '@/stores/general/general.store';
 import { useUserStore } from '@/stores/user/user.store';
 import { decodeCredential, useOneTap, type CredentialResponse } from 'vue3-google-signin';
@@ -157,7 +157,15 @@ const tryToFinishLogin = async (): Promise<void> => {
     hasAcceptedPrivacyPolicy: acceptedPrivacyPolicy.value,
     hasAcceptedTermsAndConditions: acceptedTermsAndConditions.value,
   });
-  router.push({ name: RouteNameOptions.CharacterBag });
+  console.log(
+    'here',
+    window.location,
+    router.currentRoute,
+    typeof router.currentRoute.value.query.redirect,
+    router.currentRoute.value.query.redirect,
+  );
+  const redirect = (router.currentRoute.value.query.redirect as string) || '';
+  redirect ? router.push({ path: redirect }) : router.push({ name: RouteNameOptions.CharacterBag });
 };
 </script>
 

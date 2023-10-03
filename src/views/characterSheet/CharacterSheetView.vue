@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { onBeforeUnmount, ref } from 'vue';
+import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { useHead } from '@unhead/vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
@@ -49,6 +49,18 @@ useHead({
   ],
 });
 
+onMounted(async () => {
+  if (!characterStore.currentCharacter.characterUUID) {
+    const currentPath: string = router.currentRoute.value.path;
+    const params: string[] = currentPath.split('/').filter((path: string) => path);
+    const urlCharacterUUID = params[1];
+
+    await characterStore.getCharacter({
+      userID: userStore.userData.id,
+      characterUUID: urlCharacterUUID,
+    });
+  }
+});
 onBeforeUnmount(() => {
   characterStore.setCurrentCharacterData(emptyCharacterMock);
 });
@@ -87,7 +99,11 @@ const toggleDeleteModal = (): void => {
     height="90%"
     width="80%"
   >
-    <NameAndXP />
+    <div id="tabs-area" class="flex flex-wrap"></div>
+
+    <div id="character-sheet-body" class="flex-grow-1"></div>
+
+    <!-- <NameAndXP />
     <my-divider />
 
     <HealthAndRests />
@@ -130,7 +146,7 @@ const toggleDeleteModal = (): void => {
     <my-divider />
 
     <NotesArea />
-    <my-divider />
+    <my-divider /> -->
 
     <my-button-icon-with-label
       id="delete-character-button"

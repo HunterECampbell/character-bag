@@ -9,5 +9,9 @@ export enum RouteNameOptions {
 
   CharacterBag = 'CharacterBag',
   CharacterSheet = 'CharacterSheet',
+  CharacterDetails = 'CharacterDetails',
+  Combat = 'Combat',
+  SkillsAndAttributes = 'SkillsAndAttributes',
+  Inventory = 'Inventory',
   Settings = 'Settings',
 }

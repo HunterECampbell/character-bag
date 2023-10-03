@@ -47,7 +47,7 @@ const profileOptions: ProfileOption[] = [
 ];
 
 const header = computed((): string => {
-  if (onLoginPage.value) return '';
+  if (onLoginPage.value) return `${t('pages.developing.title')} - ${APP_VERSION}`;
   else if (onWelcomePage.value) return `${t('pages.developing.title')} - ${APP_VERSION}`;
   else if (onCharacterBagPage.value) return t('pages.character_bag');
   else if (onCharacterSheetPage.value) return t('pages.character_sheet');
@@ -61,7 +61,13 @@ const onCharacterBagPage = computed((): boolean => {
   return route.name === RouteNameOptions.CharacterBag;
 });
 const onCharacterSheetPage = computed((): boolean => {
-  return route.name === RouteNameOptions.CharacterSheet;
+  return (
+    route.name === RouteNameOptions.CharacterSheet ||
+    route.name === RouteNameOptions.CharacterDetails ||
+    route.name === RouteNameOptions.Combat ||
+    route.name === RouteNameOptions.SkillsAndAttributes ||
+    route.name === RouteNameOptions.Inventory
+  );
 });
 const onLoginPage = computed((): boolean => {
   return route.name === RouteNameOptions.Login;
