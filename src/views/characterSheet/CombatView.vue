@@ -4,9 +4,9 @@ import { useHealthAndRestsStore } from '@/stores/character/healthAndRests/health
 import HealthAndRests from '@/components/character-sheet/HealthAndRests.vue';
 import DeathSaves from '@/components/character-sheet/DeathSaves.vue';
 import QuickStats from '@/components/character-sheet/QuickStats.vue';
+import ProficienciesArea from '@/components/character-sheet/ProficienciesArea.vue';
 import EquipmentArea from '@/components/character-sheet/EquipmentArea.vue';
 import SpellsArea from '@/components/character-sheet/spells/SpellsArea.vue';
-import ProficienciesArea from '@/components/character-sheet/ProficienciesArea.vue';
 
 import MyDivider from '@/components/my-components/MyDivider.vue';
 
@@ -31,6 +31,7 @@ const healthAndRestsStore = useHealthAndRestsStore();
     <MyDivider />
 
     <SpellsArea />
+    <MyDivider />
   </div>
 </template>
 

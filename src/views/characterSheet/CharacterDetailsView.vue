@@ -19,6 +19,7 @@ import MyDivider from '@/components/my-components/MyDivider.vue';
     <MyDivider />
 
     <DescriptionArea />
+    <MyDivider />
   </div>
 </template>
 

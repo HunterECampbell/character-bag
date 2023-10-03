@@ -6,7 +6,6 @@ import { useRouter } from 'vue-router';
 import { emptyCharacterMock } from '@/mocks/allCharacters';
 import { useCharacterStore } from '@/stores/character/character.store';
 import { useGeneralStore } from '@/stores/general/general.store';
-import { useHealthAndRestsStore } from '@/stores/character/healthAndRests/healthAndRests.store';
 import { useUserStore } from '@/stores/user/user.store';
 import { AlertTypeOptions, type RouteName, RouteNameOptions } from '@/types';
 
@@ -17,15 +16,8 @@ import MyCard from '@/components/my-components/MyCard.vue';
 import MyDivider from '@/components/my-components/MyDivider.vue';
 import MyModal from '@/components/my-components/MyModal.vue';
 
-import CoinsArea from '@/components/character-sheet/CoinsArea.vue';
-import AbilityScores from '@/components/character-sheet/AbilityScores.vue';
-import SkillsArea from '@/components/character-sheet/SkillsArea.vue';
-import InventoryArea from '@/components/character-sheet/InventoryArea.vue';
-import NotesArea from '@/components/character-sheet/NotesArea.vue';
-
 const characterStore = useCharacterStore();
 const generalStore = useGeneralStore();
-const healthAndRestsStore = useHealthAndRestsStore();
 const router = useRouter();
 const { t } = useI18n();
 const userStore = useUserStore();
@@ -156,24 +148,6 @@ const toggleDeleteModal = (): void => {
     <div id="character-sheet-body" class="flex-grow-1">
       <router-view />
     </div>
-
-    <!--
-    <CoinsArea />
-    <MyDivider />
-
-    <AbilityScores />
-    <MyDivider />
-
-    <SkillsArea />
-    <MyDivider />
-
-    <InventoryArea />
-    <MyDivider />
-
-    <NotesArea />
-    <MyDivider /> -->
-
-    <MyDivider />
 
     <my-button-icon-with-label
       id="delete-character-button"
