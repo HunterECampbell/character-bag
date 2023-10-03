@@ -8,9 +8,10 @@ import { useCharacterStore } from '@/stores/character/character.store';
 import { useGeneralStore } from '@/stores/general/general.store';
 import { useHealthAndRestsStore } from '@/stores/character/healthAndRests/healthAndRests.store';
 import { useUserStore } from '@/stores/user/user.store';
-import { AlertTypeOptions, RouteNameOptions } from '@/types';
+import { AlertTypeOptions, type RouteName, RouteNameOptions } from '@/types';
 
 import GeneralDeleteCharacterIcon from '@/assets/svg-components/general-delete-character-icon.vue';
+import MyButton from '@/components/my-components/MyButton.vue';
 import MyButtonIconWithLabel from '@/components/my-components/MyButtonIconWithLabel.vue';
 import MyCard from '@/components/my-components/MyCard.vue';
 import MyDivider from '@/components/my-components/MyDivider.vue';
@@ -65,8 +66,13 @@ onBeforeUnmount(() => {
   characterStore.setCurrentCharacterData(emptyCharacterMock);
 });
 
+const currentTab = ref<RouteName>(RouteNameOptions.CharacterDetails);
 const showDeleteModal = ref(false);
 
+const changeTabs = (tab: RouteName) => {
+  currentTab.value = tab;
+  router.push({ name: tab });
+};
 const deleteCharacter = async (): Promise<void> => {
   generalStore.setLoading({ value: true, message: t('character_sheet.delete.loading_message') });
 
@@ -99,7 +105,40 @@ const toggleDeleteModal = (): void => {
     height="90%"
     width="80%"
   >
-    <div id="tabs-area" class="flex flex-wrap"></div>
+    <div id="tabs-area" class="flex flex-wrap justify-center">
+      <MyButton
+        class="character-sheet-tab"
+        :class="{ 'active-tab': currentTab === RouteNameOptions.CharacterDetails }"
+        width="200px"
+        @click="changeTabs(RouteNameOptions.CharacterDetails)"
+      >
+        {{ $t('character_sheet.tabs.character_details') }}
+      </MyButton>
+      <MyButton
+        class="character-sheet-tab"
+        :class="{ 'active-tab': currentTab === RouteNameOptions.Combat }"
+        width="200px"
+        @click="changeTabs(RouteNameOptions.Combat)"
+      >
+        {{ $t('character_sheet.tabs.combat') }}
+      </MyButton>
+      <MyButton
+        class="character-sheet-tab"
+        :class="{ 'active-tab': currentTab === RouteNameOptions.SkillsAndAttributes }"
+        width="200px"
+        @click="changeTabs(RouteNameOptions.SkillsAndAttributes)"
+      >
+        {{ $t('character_sheet.tabs.skills_and_attributes') }}
+      </MyButton>
+      <MyButton
+        class="character-sheet-tab"
+        :class="{ 'active-tab': currentTab === RouteNameOptions.Inventory }"
+        width="200px"
+        @click="changeTabs(RouteNameOptions.Inventory)"
+      >
+        {{ $t('character_sheet.tabs.inventory') }}
+      </MyButton>
+    </div>
 
     <div id="character-sheet-body" class="flex-grow-1"></div>
 
@@ -177,6 +216,15 @@ const toggleDeleteModal = (): void => {
 </template>
 
 <style lang="scss" scoped>
+#tabs-area {
+  .character-sheet-tab {
+    @extend .ma-2;
+  }
+  .active-tab {
+    background: $primary;
+  }
+}
+
 #delete-character-button {
   &:hover {
     background: $error;

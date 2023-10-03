@@ -277,6 +277,12 @@
   },
 
   "character_sheet": {
+    "tabs": {
+      "character_details": "Character Details",
+      "combat": "Combat",
+      "skills_and_attributes": "Skills & Attributes",
+      "inventory": "Inventory"
+    },
     "name_and_xp": {
       "name": "Character Name",
       "race": "Race",
