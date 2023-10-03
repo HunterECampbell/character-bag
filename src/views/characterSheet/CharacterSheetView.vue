@@ -13,7 +13,6 @@ import GeneralDeleteCharacterIcon from '@/assets/svg-components/general-delete-c
 import MyButton from '@/components/my-components/MyButton.vue';
 import MyButtonIconWithLabel from '@/components/my-components/MyButtonIconWithLabel.vue';
 import MyCard from '@/components/my-components/MyCard.vue';
-import MyDivider from '@/components/my-components/MyDivider.vue';
 import MyModal from '@/components/my-components/MyModal.vue';
 
 const characterStore = useCharacterStore();
