@@ -1,7 +1,7 @@
 <script lang="ts" setup></script>
 
 <template>
-  <div>skills & attributes</div>
+  <div id="skills-and-attributes-view"></div>
 </template>
 
 <style lang="scss" scoped></style>

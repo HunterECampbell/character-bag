@@ -17,7 +17,6 @@ import MyCard from '@/components/my-components/MyCard.vue';
 import MyDivider from '@/components/my-components/MyDivider.vue';
 import MyModal from '@/components/my-components/MyModal.vue';
 
-import NameAndXP from '@/components/character-sheet/NameAndXP.vue';
 import HealthAndRests from '@/components/character-sheet/HealthAndRests.vue';
 import DeathSaves from '@/components/character-sheet/DeathSaves.vue';
 import QuickStats from '@/components/character-sheet/QuickStats.vue';
@@ -26,11 +25,8 @@ import EquipmentArea from '@/components/character-sheet/EquipmentArea.vue';
 import SpellsArea from '@/components/character-sheet/spells/SpellsArea.vue';
 import AbilityScores from '@/components/character-sheet/AbilityScores.vue';
 import SkillsArea from '@/components/character-sheet/SkillsArea.vue';
-import RacialTraits from '@/components/character-sheet/RacialTraits.vue';
-import ClassFeatures from '@/components/character-sheet/ClassFeatures.vue';
 import ProficienciesArea from '@/components/character-sheet/ProficienciesArea.vue';
 import InventoryArea from '@/components/character-sheet/InventoryArea.vue';
-import DescriptionArea from '@/components/character-sheet/description/DescriptionArea.vue';
 import NotesArea from '@/components/character-sheet/NotesArea.vue';
 
 const characterStore = useCharacterStore();
@@ -105,7 +101,7 @@ const toggleDeleteModal = (): void => {
     height="90%"
     width="80%"
   >
-    <div id="tabs-area" class="flex flex-wrap justify-center">
+    <div id="tabs-area" class="mt-1 mb-8 flex flex-wrap justify-center">
       <MyButton
         class="character-sheet-tab"
         :class="{ 'active-tab': currentTab === RouteNameOptions.CharacterDetails }"
@@ -140,52 +136,45 @@ const toggleDeleteModal = (): void => {
       </MyButton>
     </div>
 
-    <div id="character-sheet-body" class="flex-grow-1"></div>
+    <div id="character-sheet-body" class="flex-grow-1">
+      <router-view />
+    </div>
 
-    <!-- <NameAndXP />
-    <my-divider />
-
+    <!--
     <HealthAndRests />
-    <my-divider />
+    <MyDivider />
 
     <DeathSaves v-if="healthAndRestsStore.currentHP === 0" />
-    <my-divider v-if="healthAndRestsStore.currentHP === 0" />
+    <MyDivider v-if="healthAndRestsStore.currentHP === 0" />
 
     <QuickStats />
-    <my-divider />
+    <MyDivider />
 
     <CoinsArea />
-    <my-divider />
+    <MyDivider />
 
     <EquipmentArea />
-    <my-divider />
+    <MyDivider />
 
     <SpellsArea />
-    <my-divider />
+    <MyDivider />
 
     <AbilityScores />
-    <my-divider />
+    <MyDivider />
 
     <SkillsArea />
-    <my-divider />
-
-    <RacialTraits />
-    <my-divider />
-
-    <ClassFeatures />
-    <my-divider />
+    <MyDivider />
 
     <ProficienciesArea />
-    <my-divider />
+    <MyDivider />
 
     <InventoryArea />
-    <my-divider />
-
-    <DescriptionArea />
-    <my-divider />
+    <MyDivider />
 
     <NotesArea />
-    <my-divider /> -->
+    <MyDivider /> -->
+
+    <MyDivider />
 
     <my-button-icon-with-label
       id="delete-character-button"

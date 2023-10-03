@@ -1,7 +1,7 @@
 <script lang="ts" setup></script>
 
 <template>
-  <div>combat</div>
+  <div id="combat-view"></div>
 </template>
 
 <style lang="scss" scoped></style>
