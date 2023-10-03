@@ -157,13 +157,7 @@ const tryToFinishLogin = async (): Promise<void> => {
     hasAcceptedPrivacyPolicy: acceptedPrivacyPolicy.value,
     hasAcceptedTermsAndConditions: acceptedTermsAndConditions.value,
   });
-  console.log(
-    'here',
-    window.location,
-    router.currentRoute,
-    typeof router.currentRoute.value.query.redirect,
-    router.currentRoute.value.query.redirect,
-  );
+
   const redirect = (router.currentRoute.value.query.redirect as string) || '';
   redirect ? router.push({ path: redirect }) : router.push({ name: RouteNameOptions.CharacterBag });
 };

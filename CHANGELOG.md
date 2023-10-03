@@ -3,6 +3,7 @@
 ## 1.4.0 - Updated Character Sheet -
 
 - Add project version to alpha label
+- Add redirection route when logged out
 
 ## 1.3.6 - Meta Tags & About Page Update - Sep 28, 2023
 
