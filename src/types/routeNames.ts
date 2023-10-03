@@ -10,6 +10,7 @@ export type RouteName =
   | 'Combat'
   | 'SkillsAndAttributes'
   | 'Inventory'
+  | 'Notes'
   | 'Settings';
 export enum RouteNameOptions {
   Welcome = 'Welcome',
@@ -26,5 +27,6 @@ export enum RouteNameOptions {
   Combat = 'Combat',
   SkillsAndAttributes = 'SkillsAndAttributes',
   Inventory = 'Inventory',
+  Notes = 'Notes',
   Settings = 'Settings',
 }

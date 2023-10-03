@@ -15,6 +15,7 @@ import CharacterDetailsView from '@/views/characterSheet/CharacterDetailsView.vu
 import CombatView from '@/views/characterSheet/CombatView.vue';
 import SkillsAndAttributesView from '@/views/characterSheet/SkillsAndAttributesView.vue';
 import InventoryView from '@/views/characterSheet/InventoryView.vue';
+import NotesView from '@/views/characterSheet/NotesView.vue';
 import SettingsView from '@/views/SettingsView.vue';
 
 const router = createRouter({
@@ -84,6 +85,11 @@ const router = createRouter({
           path: 'inventory',
           name: RouteNameOptions.Inventory,
           component: InventoryView,
+        },
+        {
+          path: 'notes',
+          name: RouteNameOptions.Notes,
+          component: NotesView,
         },
       ],
     },

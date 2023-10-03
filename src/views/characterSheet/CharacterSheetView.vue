@@ -17,15 +17,9 @@ import MyCard from '@/components/my-components/MyCard.vue';
 import MyDivider from '@/components/my-components/MyDivider.vue';
 import MyModal from '@/components/my-components/MyModal.vue';
 
-import HealthAndRests from '@/components/character-sheet/HealthAndRests.vue';
-import DeathSaves from '@/components/character-sheet/DeathSaves.vue';
-import QuickStats from '@/components/character-sheet/QuickStats.vue';
 import CoinsArea from '@/components/character-sheet/CoinsArea.vue';
-import EquipmentArea from '@/components/character-sheet/EquipmentArea.vue';
-import SpellsArea from '@/components/character-sheet/spells/SpellsArea.vue';
 import AbilityScores from '@/components/character-sheet/AbilityScores.vue';
 import SkillsArea from '@/components/character-sheet/SkillsArea.vue';
-import ProficienciesArea from '@/components/character-sheet/ProficienciesArea.vue';
 import InventoryArea from '@/components/character-sheet/InventoryArea.vue';
 import NotesArea from '@/components/character-sheet/NotesArea.vue';
 
@@ -47,9 +41,19 @@ useHead({
 });
 
 onMounted(async () => {
+  const currentPath: string = router.currentRoute.value.path;
+  const params: string[] = currentPath.split('/').filter((path: string) => path);
+
+  const availableTabs: Record<string, RouteName> = {
+    'character-details': RouteNameOptions.CharacterDetails,
+    combat: RouteNameOptions.Combat,
+    'skills-and-attributes': RouteNameOptions.SkillsAndAttributes,
+    inventory: RouteNameOptions.Inventory,
+    notes: RouteNameOptions.Notes,
+  };
+  currentTab.value = availableTabs[params[2]];
+
   if (!characterStore.currentCharacter.characterUUID) {
-    const currentPath: string = router.currentRoute.value.path;
-    const params: string[] = currentPath.split('/').filter((path: string) => path);
     const urlCharacterUUID = params[1];
 
     await characterStore.getCharacter({
@@ -62,7 +66,7 @@ onBeforeUnmount(() => {
   characterStore.setCurrentCharacterData(emptyCharacterMock);
 });
 
-const currentTab = ref<RouteName>(RouteNameOptions.CharacterDetails);
+const currentTab = ref<RouteName>();
 const showDeleteModal = ref(false);
 
 const changeTabs = (tab: RouteName) => {
@@ -110,7 +114,9 @@ const toggleDeleteModal = (): void => {
       >
         {{ $t('character_sheet.tabs.character_details') }}
       </MyButton>
+
       <MyButton
+        :key="currentTab"
         class="character-sheet-tab"
         :class="{ 'active-tab': currentTab === RouteNameOptions.Combat }"
         width="200px"
@@ -118,6 +124,7 @@ const toggleDeleteModal = (): void => {
       >
         {{ $t('character_sheet.tabs.combat') }}
       </MyButton>
+
       <MyButton
         class="character-sheet-tab"
         :class="{ 'active-tab': currentTab === RouteNameOptions.SkillsAndAttributes }"
@@ -126,6 +133,7 @@ const toggleDeleteModal = (): void => {
       >
         {{ $t('character_sheet.tabs.skills_and_attributes') }}
       </MyButton>
+
       <MyButton
         class="character-sheet-tab"
         :class="{ 'active-tab': currentTab === RouteNameOptions.Inventory }"
@@ -134,6 +142,15 @@ const toggleDeleteModal = (): void => {
       >
         {{ $t('character_sheet.tabs.inventory') }}
       </MyButton>
+
+      <MyButton
+        class="character-sheet-tab"
+        :class="{ 'active-tab': currentTab === RouteNameOptions.Notes }"
+        width="200px"
+        @click="changeTabs(RouteNameOptions.Notes)"
+      >
+        {{ $t('character_sheet.tabs.notes') }}
+      </MyButton>
     </div>
 
     <div id="character-sheet-body" class="flex-grow-1">
@@ -141,31 +158,13 @@ const toggleDeleteModal = (): void => {
     </div>
 
     <!--
-    <HealthAndRests />
-    <MyDivider />
-
-    <DeathSaves v-if="healthAndRestsStore.currentHP === 0" />
-    <MyDivider v-if="healthAndRestsStore.currentHP === 0" />
-
-    <QuickStats />
-    <MyDivider />
-
     <CoinsArea />
-    <MyDivider />
-
-    <EquipmentArea />
-    <MyDivider />
-
-    <SpellsArea />
     <MyDivider />
 
     <AbilityScores />
     <MyDivider />
 
     <SkillsArea />
-    <MyDivider />
-
-    <ProficienciesArea />
     <MyDivider />
 
     <InventoryArea />
