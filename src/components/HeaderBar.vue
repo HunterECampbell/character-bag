@@ -3,7 +3,6 @@ import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import { mdiCog, mdiLogout } from '@mdi/js';
-import { version } from '../../package.json';
 import { useUserStore } from '@/stores/user/user.store';
 import { RouteNameOptions, SessionStorageOptions, type UserData } from '@/types';
 import { logout } from '@/utils';
@@ -49,7 +48,7 @@ const profileOptions: ProfileOption[] = [
 
 const header = computed((): string => {
   if (onLoginPage.value) return '';
-  else if (onWelcomePage.value) return `${t('pages.developing.title')} - ${version}`;
+  else if (onWelcomePage.value) return `${t('pages.developing.title')} - ${APP_VERSION}`;
   else if (onCharacterBagPage.value) return t('pages.character_bag');
   else if (onCharacterSheetPage.value) return t('pages.character_sheet');
   else if (onSettingsPage.value) return t('pages.settings');

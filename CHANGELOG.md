@@ -2,6 +2,8 @@
 
 ## 1.4.0 - Updated Character Sheet -
 
+- Add project version to alpha label
+
 ## 1.3.6 - Meta Tags & About Page Update - Sep 28, 2023
 
 - Added meta tags to each page for SEO optimization
