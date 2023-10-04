@@ -9,6 +9,7 @@ import { useGeneralStore } from '@/stores/general/general.store';
 import { useUserStore } from '@/stores/user/user.store';
 import { AlertTypeOptions, type RouteName, RouteNameOptions } from '@/types';
 
+import DiceRollerDisplay from '@/components/general/DiceRollerDisplay.vue';
 import GeneralDeleteCharacterIcon from '@/assets/svg-components/general-delete-character-icon.vue';
 import MyButton from '@/components/my-components/MyButton.vue';
 import MyButtonIconWithLabel from '@/components/my-components/MyButtonIconWithLabel.vue';
@@ -156,6 +157,8 @@ const toggleDeleteModal = (): void => {
       <GeneralDeleteCharacterIcon id="delete-character-icon" />
     </my-button-icon-with-label>
   </my-card>
+
+  <DiceRollerDisplay />
 
   <my-modal
     v-if="showDeleteModal"
