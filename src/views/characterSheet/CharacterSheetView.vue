@@ -156,9 +156,9 @@ const toggleDeleteModal = (): void => {
     >
       <GeneralDeleteCharacterIcon id="delete-character-icon" />
     </my-button-icon-with-label>
-  </my-card>
 
-  <DiceRollerDisplay />
+    <DiceRollerDisplay />
+  </my-card>
 
   <my-modal
     v-if="showDeleteModal"
