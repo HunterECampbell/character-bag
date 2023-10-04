@@ -100,7 +100,7 @@ const toggleDiceMenu = (): void => {
 $footer-size: 64px;
 
 .active {
-  background: $primary;
+  background: $primary !important;
 }
 
 .dice-roller-display {
@@ -116,7 +116,13 @@ $footer-size: 64px;
 
         .dice-type-button {
           color: $primary-text;
+          background: $primary-background;
+          border: none;
           font-size: 18px;
+
+          &:hover {
+            background: $primary;
+          }
         }
       }
     }
