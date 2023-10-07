@@ -1,41 +1,96 @@
 <script lang="ts" setup>
 import { mdiDiceD20 } from '@mdi/js';
+import { useDiceStore } from '@/stores/dice/dice.store';
 import { constrainedNumberInput } from '@/utils';
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
 
+import MyButton from '../my-components/MyButton.vue';
 import MyButtonIcon from '../my-components/MyButtonIcon.vue';
 import MyCard from '../my-components/MyCard.vue';
 import MyInput from '../my-components/MyInput.vue';
+import MyProgressCircular from '../my-components/MyProgressCircular.vue';
 import MyToggle from '../my-components/MyToggle.vue';
 import SvgIcon from '@jamescoyle/vue-icon';
+
+const diceStore = useDiceStore();
+
+onMounted(() => {
+  updateMaxRollValue();
+});
 
 const howMany = ref<[number, number]>([1, 0]);
 const howManyUpdate = ref(0);
 const diceType = ref<[number | '%', number | '%']>([6, 0]);
 const diceTypeUpdate = ref(0);
-const showDiceMenu = ref(true); // TODO: Should be false !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+const maxRollValue = ref(0);
+const maxRollValueUpdated = ref(0);
+const originalDiceType = ref(diceType.value[0]);
+const rolledValue = ref(0);
+const showDiceMenu = ref(false);
 const usePercentDie = ref(false);
 
 const closeDiceMenu = (): void => {
   showDiceMenu.value = false;
+  resetEverything();
+};
+const resetEverything = (): void => {
+  howMany.value = [1, 0];
+  diceType.value = [6, 0];
+  maxRollValue.value = 0;
+  originalDiceType.value = diceType.value[0];
+  rolledValue.value = 0;
+  usePercentDie.value = false;
+  updateMaxRollValue();
+};
+const rollDice = (): void => {
+  const firstResult = usePercentDie.value
+    ? diceStore.rollPercentDice(howMany.value[0])
+    : diceStore.rollDice({ howMany: howMany.value[0], diceType: diceType.value[0] as number });
+  const secondResult = diceStore.rollDice({
+    howMany: howMany.value[1],
+    diceType: diceType.value[1] as number,
+  });
+
+  rolledValue.value = firstResult + secondResult;
 };
 const setDiceTypeAtIndex = ({ index, type }: { index: 0 | 1; type: number | '%' }): void => {
-  if (type === '%') diceType.value[index] = '%';
-  else {
+  if (type === '%') {
+    if (diceType.value[0] !== '%') originalDiceType.value = diceType.value[0];
+    diceType.value[index] = usePercentDie.value ? type : originalDiceType.value;
+  } else {
     diceType.value[index] = isNaN(type)
       ? 0
       : constrainedNumberInput({ value: type, min: 0, max: 1000 });
   }
+
   diceTypeUpdate.value++;
+  updateMaxRollValue();
 };
 const setHowManyAtIndex = ({ index, howManyDice }: { index: 0 | 1; howManyDice: number }): void => {
   howMany.value[index] = isNaN(howManyDice)
     ? 0
     : constrainedNumberInput({ value: howManyDice, min: 0, max: 1000 });
+
   howManyUpdate.value++;
+  updateMaxRollValue();
+};
+const setUsePercentDie = (value: boolean): void => {
+  usePercentDie.value = value;
 };
 const toggleDiceMenu = (): void => {
   showDiceMenu.value = !showDiceMenu.value;
+};
+const updateMaxRollValue = (): void => {
+  const maxPercentValue = 100 * howMany.value[0];
+
+  const maxFirstValue = usePercentDie.value
+    ? maxPercentValue
+    : howMany.value[0] * (diceType.value[0] as number);
+  const maxSecondValue = howMany.value[1] * (diceType.value[1] as number);
+
+  maxRollValue.value = maxFirstValue + maxSecondValue;
+  rolledValue.value = 0;
+  maxRollValueUpdated.value++;
 };
 </script>
 
@@ -45,7 +100,7 @@ const toggleDiceMenu = (): void => {
       v-if="showDiceMenu"
       v-click-outside="closeDiceMenu"
       class="dice-roller-menu mb-2"
-      height="400px"
+      height="500px"
       width="300px"
     >
       <h1 class="menu-title header mb-2">
@@ -69,19 +124,25 @@ const toggleDiceMenu = (): void => {
           <MyInput
             :key="diceTypeUpdate"
             class="dice-input dice-type"
-            type="number"
+            :type="usePercentDie ? 'text' : 'number'"
             min="0"
             max="1000"
+            :disabled="usePercentDie"
             :title="$t('character_sheet.dice_roller.inputs.first.dice_type')"
             :value="diceType[0].toString()"
             large
             @blur="setDiceTypeAtIndex({ index: 0, type: parseInt($event) })"
           />
         </div>
+
         <MyToggle
           class="percent-toggle mt-1"
           :toggled-on="usePercentDie"
           :name="$t('character_sheet.dice_roller.inputs.toggle')"
+          @change="
+            setUsePercentDie($event);
+            setDiceTypeAtIndex({ index: 0, type: '%' });
+          "
         />
 
         <div class="dice mt-3 flex-center-row">
@@ -110,6 +171,20 @@ const toggleDiceMenu = (): void => {
           />
         </div>
       </div>
+
+      <MyButton class="roll-button mt-4" width="150px" @click="rollDice">
+        {{ $t('character_sheet.dice_roller.roll') }}
+      </MyButton>
+      <p class="max-roll mt-2 mb-n1">
+        {{ $t('character_sheet.dice_roller.max') }} {{ maxRollValue }}
+      </p>
+
+      <MyProgressCircular
+        :key="maxRollValueUpdated"
+        class="roll-progress"
+        :display-value="rolledValue"
+        :progress="rolledValue / maxRollValue"
+      />
     </MyCard>
 
     <MyButtonIcon

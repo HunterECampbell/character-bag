@@ -34,6 +34,26 @@ describe('stores/dice/dice.store', () => {
           expect(result).toBeGreaterThanOrEqual(howMany);
         }
       });
+
+      it('Returns 0 if #howMany is 0', () => {
+        const store = useDiceStore();
+
+        for (let i = 0; i < 1000; i++) {
+          const result = store.rollDice({ howMany: 0, diceType: 20 });
+
+          expect(result).toBe(0);
+        }
+      });
+
+      it('Returns 0 if #diceType is 0', () => {
+        const store = useDiceStore();
+
+        for (let i = 0; i < 1000; i++) {
+          const result = store.rollDice({ howMany: 100, diceType: 0 });
+
+          expect(result).toBe(0);
+        }
+      });
     });
 
     describe('#rollPercentDice', () => {
@@ -69,6 +89,16 @@ describe('stores/dice/dice.store', () => {
           expect(result).toBeLessThanOrEqual(howMany * 100);
           expect(result).toBeGreaterThanOrEqual(howMany * 10);
           expect(result % 10).toBe(0);
+        }
+      });
+
+      it('Returns 0 if param is 0', () => {
+        const store = useDiceStore();
+
+        for (let i = 0; i < 1000; i++) {
+          const result = store.rollPercentDice(0);
+
+          expect(result).toBe(0);
         }
       });
     });

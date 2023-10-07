@@ -299,6 +299,7 @@
     "dice_roller": {
       "title": "Roll Dice",
       "roll": "Roll",
+      "max": "Max:",
       "inputs": {
         "first": {
           "how_many": "First Dice How Many",
