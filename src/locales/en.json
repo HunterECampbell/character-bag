@@ -6,6 +6,18 @@
     }
   },
 
+  "dice_types": {
+    "dice_abbreviation": "d",
+    "d2": "d2",
+    "d4": "d4",
+    "d6": "d6",
+    "d8": "d8",
+    "d10": "d10",
+    "d12": "d12",
+    "d20": "d20",
+    "d%": "d%"
+  },
+
   "pages": {
     "welcome_page": "Character Bag: Enhance Your Adventure - Digital Character Sheet",
     "login": "Login",
@@ -283,6 +295,22 @@
       "skills_and_attributes": "Skills & Attributes",
       "inventory": "Inventory",
       "notes": "Notes"
+    },
+    "dice_roller": {
+      "title": "Roll Dice",
+      "roll": "Roll",
+      "max": "Max:",
+      "inputs": {
+        "first": {
+          "how_many": "First Dice How Many",
+          "dice_type": "First Dice Dice Type"
+        },
+        "second": {
+          "how_many": "Second Dice How Many",
+          "dice_type": "Second Dice Dice Type"
+        },
+        "toggle": "Use As Percent Die"
+      }
     },
     "name_and_xp": {
       "name": "Character Name",

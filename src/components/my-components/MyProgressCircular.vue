@@ -5,9 +5,9 @@ import MyInput from './MyInput.vue';
 
 const emit = defineEmits(['blur', 'input-update']);
 const props = defineProps<{
-  label: string;
   displayValue?: string | number;
   inputType?: InputType;
+  label?: string;
   max?: string;
   min?: string;
   progress?: number;
@@ -89,7 +89,6 @@ const emitInputUpdate = (value: string): void => {
         display: flex;
         align-items: center;
         justify-content: center;
-        z-index: 1;
       }
 
       .progress-display-value {

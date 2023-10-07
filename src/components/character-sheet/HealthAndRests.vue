@@ -405,7 +405,8 @@ const toggleTakeDamageModal = (): void => {
         <div id="short-rest-roll-area">
           <h2 id="short-rest-roll-title-1" class="short-rest-subtitle mt-10 mb-1">
             {{ $t('character_sheet.health_and_rests.short_rest_modal.roll.start') }}
-            {{ shortRestHitDice }}d{{ shortRestDice }} + {{ constitutionBonus }}
+            {{ shortRestHitDice }}{{ $t('dice_types.dice_abbreviation') }}{{ shortRestDice }} +
+            {{ constitutionBonus }}
             <span v-if="shortRestHitDice > 1">
               {{ $t('character_sheet.health_and_rests.short_rest_modal.roll.end') }}
             </span>
