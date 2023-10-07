@@ -20,7 +20,7 @@ onMounted(() => {
 
 const howMany = ref<[number, number]>([1, 0]);
 const howManyUpdate = ref(0);
-const diceType = ref<[number | '%', number | '%']>([6, 0]);
+const diceType = ref<[number | '%', number | '%']>([20, 0]);
 const diceTypeUpdate = ref(0);
 const maxRollValue = ref(0);
 const maxRollValueUpdated = ref(0);
@@ -42,7 +42,7 @@ const closeDiceMenu = (): void => {
 };
 const resetEverything = (): void => {
   howMany.value = [1, 0];
-  diceType.value = [6, 0];
+  diceType.value = [20, 0];
   maxRollValue.value = 0;
   originalDiceType.value = diceType.value[0];
   rolledValue.value = 0;
