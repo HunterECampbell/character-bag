@@ -35,5 +35,42 @@ describe('stores/dice/dice.store', () => {
         }
       });
     });
+
+    describe('#rollPercentDice', () => {
+      it("Doesn't exceed the random generator boundaries", () => {
+        const store = useDiceStore();
+
+        for (let i = 0; i < 1000; i++) {
+          const result = store.rollPercentDice(1);
+
+          expect(result).toBeLessThanOrEqual(100);
+          expect(result).toBeGreaterThanOrEqual(10);
+        }
+      });
+
+      it('Is always divisible by 10', () => {
+        const store = useDiceStore();
+
+        for (let i = 0; i < 1000; i++) {
+          const result = store.rollPercentDice(1);
+
+          expect(result % 10).toBe(0);
+        }
+      });
+
+      it("Random tests don't exceed the random generator boundaries", () => {
+        const store = useDiceStore();
+
+        for (let i = 0; i < 1000; i++) {
+          const howMany: number = Math.floor(Math.random() * (1000 - 1 + 1) + 1);
+
+          const result = store.rollPercentDice(howMany);
+
+          expect(result).toBeLessThanOrEqual(howMany * 100);
+          expect(result).toBeGreaterThanOrEqual(howMany * 10);
+          expect(result % 10).toBe(0);
+        }
+      });
+    });
   });
 });
