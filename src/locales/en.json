@@ -298,9 +298,18 @@
     },
     "dice_roller": {
       "title": "Roll Dice",
-      "dice_type": "Dice Type",
-      "how_many": "How Many",
-      "roll": "Roll"
+      "roll": "Roll",
+      "inputs": {
+        "first": {
+          "how_many": "First Dice How Many",
+          "dice_type": "First Dice Dice Type"
+        },
+        "second": {
+          "how_many": "Second Dice How Many",
+          "dice_type": "Second Dice Dice Type"
+        },
+        "toggle": "Use As Percent Die"
+      }
     },
     "name_and_xp": {
       "name": "Character Name",

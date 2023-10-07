@@ -1,3 +1,8 @@
+export type DiceType = number | 'percent';
+export enum DiceTypeOptions {
+  Percent = 'percent',
+}
+
 export type HitDiceDie = 6 | 8 | 10 | 12;
 export enum HitDiceDieOptions {
   D6 = 6,

@@ -1,57 +1,38 @@
 <script lang="ts" setup>
-import { useI18n } from 'vue-i18n';
 import { mdiDiceD20 } from '@mdi/js';
+import { constrainedNumberInput } from '@/utils';
 import { ref } from 'vue';
 
 import MyButtonIcon from '../my-components/MyButtonIcon.vue';
 import MyCard from '../my-components/MyCard.vue';
+import MyInput from '../my-components/MyInput.vue';
+import MyToggle from '../my-components/MyToggle.vue';
 import SvgIcon from '@jamescoyle/vue-icon';
 
-const { t } = useI18n();
-
-const diceOptions: { id: number | 'percent'; title: string }[] = [
-  {
-    id: 2,
-    title: t('dice_types.d2'),
-  },
-  {
-    id: 4,
-    title: t('dice_types.d4'),
-  },
-  {
-    id: 6,
-    title: t('dice_types.d6'),
-  },
-  {
-    id: 8,
-    title: t('dice_types.d8'),
-  },
-  {
-    id: 10,
-    title: t('dice_types.d10'),
-  },
-  {
-    id: 12,
-    title: t('dice_types.d12'),
-  },
-  {
-    id: 20,
-    title: t('dice_types.d20'),
-  },
-  {
-    id: 'percent',
-    title: t('dice_types.d%'),
-  },
-];
-const diceType = ref<(number | 'percent')[]>([6]);
-const howMany = ref<number[]>([1]);
+const howMany = ref<[number, number]>([1, 0]);
+const howManyUpdate = ref(0);
+const diceType = ref<[number | '%', number | '%']>([6, 0]);
+const diceTypeUpdate = ref(0);
 const showDiceMenu = ref(true); // TODO: Should be false !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+const usePercentDie = ref(false);
 
 const closeDiceMenu = (): void => {
   showDiceMenu.value = false;
 };
-const setFirstDiceType = (value: number | 'percent'): void => {
-  diceType.value[0] = value;
+const setDiceTypeAtIndex = ({ index, type }: { index: 0 | 1; type: number | '%' }): void => {
+  if (type === '%') diceType.value[index] = '%';
+  else {
+    diceType.value[index] = isNaN(type)
+      ? 0
+      : constrainedNumberInput({ value: type, min: 0, max: 1000 });
+  }
+  diceTypeUpdate.value++;
+};
+const setHowManyAtIndex = ({ index, howManyDice }: { index: 0 | 1; howManyDice: number }): void => {
+  howMany.value[index] = isNaN(howManyDice)
+    ? 0
+    : constrainedNumberInput({ value: howManyDice, min: 0, max: 1000 });
+  howManyUpdate.value++;
 };
 const toggleDiceMenu = (): void => {
   showDiceMenu.value = !showDiceMenu.value;
@@ -67,21 +48,66 @@ const toggleDiceMenu = (): void => {
       height="400px"
       width="300px"
     >
-      <h1 class="menu-title header">
+      <h1 class="menu-title header mb-2">
         {{ $t('character_sheet.dice_roller.title') }}
       </h1>
 
-      <div class="dice-area overflow flex flex-column align-center">
-        <div class="dice-type-area flex flex-wrap flex-center-row">
-          <MyButtonIcon
-            v-for="dice in diceOptions"
-            :key="`${dice.id}-0`"
-            :class="{ active: dice.id === diceType[0] }"
-            class="dice-type-button ma-1"
-            @click="setFirstDiceType(dice.id)"
-          >
-            {{ dice.title }}
-          </MyButtonIcon>
+      <div class="dice-area flex flex-column">
+        <div class="dice flex-center-row">
+          <MyInput
+            :key="howManyUpdate"
+            class="dice-input how-many"
+            type="number"
+            min="0"
+            max="1000"
+            :title="$t('character_sheet.dice_roller.inputs.first.how_many')"
+            :value="howMany[0].toString()"
+            large
+            @blur="setHowManyAtIndex({ index: 0, howManyDice: parseInt($event) })"
+          />
+          <p class="dice-abbreviation px-2">{{ $t('dice_types.dice_abbreviation') }}</p>
+          <MyInput
+            :key="diceTypeUpdate"
+            class="dice-input dice-type"
+            type="number"
+            min="0"
+            max="1000"
+            :title="$t('character_sheet.dice_roller.inputs.first.dice_type')"
+            :value="diceType[0].toString()"
+            large
+            @blur="setDiceTypeAtIndex({ index: 0, type: parseInt($event) })"
+          />
+        </div>
+        <MyToggle
+          class="percent-toggle mt-1"
+          :toggled-on="usePercentDie"
+          :name="$t('character_sheet.dice_roller.inputs.toggle')"
+        />
+
+        <div class="dice mt-3 flex-center-row">
+          <MyInput
+            :key="howManyUpdate"
+            class="dice-input how-many"
+            type="number"
+            min="0"
+            max="1000"
+            :title="$t('character_sheet.dice_roller.inputs.second.how_many')"
+            :value="howMany[1].toString()"
+            large
+            @blur="setHowManyAtIndex({ index: 1, howManyDice: parseInt($event) })"
+          />
+          <p class="dice-abbreviation px-2">{{ $t('dice_types.dice_abbreviation') }}</p>
+          <MyInput
+            :key="diceTypeUpdate"
+            class="dice-input dice-type"
+            type="number"
+            min="0"
+            max="1000"
+            :title="$t('character_sheet.dice_roller.inputs.second.dice_type')"
+            :value="diceType[1].toString()"
+            large
+            @blur="setDiceTypeAtIndex({ index: 1, type: parseInt($event) })"
+          />
         </div>
       </div>
     </MyCard>
@@ -111,18 +137,20 @@ $footer-size: 64px;
     border: solid 4px $primary;
 
     .dice-area {
-      .dice-type-area {
-        width: 80%;
+      .dice {
+        width: 100%;
+        height: 48px;
 
-        .dice-type-button {
-          color: $primary-text;
-          background: $primary-background;
-          border: none;
-          font-size: 18px;
+        .dice-input {
+          width: 100px;
+        }
 
-          &:hover {
-            background: $primary;
-          }
+        .dice-abbreviation {
+          font-size: 24px;
+        }
+
+        .percent-toggle {
+          align-self: flex-end;
         }
       }
     }
