@@ -25,13 +25,20 @@ const diceTypeUpdate = ref(0);
 const maxRollValue = ref(0);
 const maxRollValueUpdated = ref(0);
 const originalDiceType = ref(diceType.value[0]);
+const recentlyClosed = ref(false);
 const rolledValue = ref(0);
 const showDiceMenu = ref(false);
 const usePercentDie = ref(false);
 
 const closeDiceMenu = (): void => {
+  recentlyClosed.value = true;
+
   showDiceMenu.value = false;
   resetEverything();
+
+  setTimeout(() => {
+    recentlyClosed.value = false;
+  }, 100);
 };
 const resetEverything = (): void => {
   howMany.value = [1, 0];
@@ -78,7 +85,10 @@ const setUsePercentDie = (value: boolean): void => {
   usePercentDie.value = value;
 };
 const toggleDiceMenu = (): void => {
-  showDiceMenu.value = !showDiceMenu.value;
+  if (!recentlyClosed.value) {
+    showDiceMenu.value = !showDiceMenu.value;
+    resetEverything();
+  }
 };
 const updateMaxRollValue = (): void => {
   const maxPercentValue = 100 * howMany.value[0];
@@ -181,7 +191,7 @@ const updateMaxRollValue = (): void => {
 
       <MyProgressCircular
         :key="maxRollValueUpdated"
-        class="roll-progress"
+        class="roll-progress pb-4"
         :display-value="rolledValue"
         :progress="rolledValue / maxRollValue"
       />
@@ -256,6 +266,19 @@ $footer-size: 64px;
 @media (max-width: $phone) {
   .dice-roller-display {
     bottom: calc($footer-size + 32px);
+  }
+}
+
+@media (max-height: 750px) {
+  .dice-roller-menu {
+    overflow: auto;
+    height: 400px !important;
+  }
+}
+
+@media (max-height: 400px) {
+  .dice-roller-display {
+    display: none;
   }
 }
 </style>

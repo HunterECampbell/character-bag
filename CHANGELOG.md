@@ -4,6 +4,7 @@
 
 - Setup dice roller logic with tests
 - Build toggle component with storybook story
+- Build dice roller
 
 ## 1.4.0 - Updated Character Sheet - Oct 2, 2023
 
