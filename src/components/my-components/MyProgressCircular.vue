@@ -97,6 +97,7 @@ const emitInputUpdate = (value: string): void => {
 
       .progress-input-area {
         width: calc($progress-bar-size - 32px);
+        z-index: 1;
 
         .progress-input ::v-deep(.my-input) {
           text-align: center;

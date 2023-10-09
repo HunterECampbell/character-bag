@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { ref } from 'vue';
 import type { InputType } from '@/types';
+import type { KeyboardEvent } from 'react';
 
 const emit = defineEmits(['blur', 'input', 'update:model-value']);
 const props = defineProps<{
@@ -16,10 +17,19 @@ const props = defineProps<{
 }>();
 
 const clearIfNumberAndZero = ref(false);
+const tabbing = ref(false);
 
-const emitBlur = (e: Event): void => {
+const emitBlur = (e: Event | KeyboardEvent): void => {
+  if ((e as KeyboardEvent).key === 'Tab') tabbing.value = true;
+
   resetClearIfNumberAndZero();
-  emit('blur', (e.target as HTMLInputElement).value);
+  if (!tabbing.value) {
+    emit('blur', (e.target as HTMLInputElement).value);
+  }
+
+  setTimeout(() => {
+    tabbing.value = false;
+  }, 0);
 };
 const handleInput = (e: Event): void => {
   emit('input', (e.target as HTMLInputElement).value);
@@ -37,7 +47,7 @@ const setClearIfNumberAndZero = (): void => {
 <template>
   <div class="my-input-area width-100-percent flex flex-column" :class="{ 'large-input': large }">
     <input
-      :id="`my-input-${props.name}`"
+      :id="`my-input-${props.name}-${props.title}`"
       class="my-input px-3 py-1 rounded-sm transition"
       :class="{ 'number-input': props.type === 'number' }"
       :title="props.title || props.name"
@@ -48,12 +58,13 @@ const setClearIfNumberAndZero = (): void => {
       :disabled="props.disabled"
       @focus="setClearIfNumberAndZero"
       @blur="emitBlur"
+      @keydown.tab="emitBlur"
       @input="
         handleInput($event);
         resetClearIfNumberAndZero();
       "
     />
-    <label :for="`my-input-${props.name}`" class="my-input-label transition">
+    <label :for="`my-input-${props.name}-${props.title}`" class="my-input-label transition">
       {{ props.name }}
     </label>
   </div>

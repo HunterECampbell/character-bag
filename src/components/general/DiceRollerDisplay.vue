@@ -217,6 +217,7 @@ $footer-size: 64px;
 .dice-roller-display {
   position: fixed;
   bottom: calc($footer-size + 44px);
+  z-index: 2;
 
   .dice-roller-menu {
     border: solid 4px $primary;
