@@ -72,15 +72,10 @@ const sendEmail = async (): Promise<void> => {
 </script>
 
 <template>
-  <my-card
-    id="contact-us-view"
-    class="px-6 py-2 overflow flex flex-column"
-    height="80%"
-    width="60%"
-  >
+  <MyCard id="contact-us-view" class="px-6 py-2 overflow flex flex-column" height="80%" width="60%">
     <h1 id="contact-us-header" class="modal-header">{{ $t('contact_us.title') }}</h1>
 
-    <my-input
+    <MyInput
       id="email-input"
       v-model="email"
       type="text"
@@ -92,7 +87,7 @@ const sendEmail = async (): Promise<void> => {
       {{ $t('contact_us.invalid_email') }}
     </p>
 
-    <my-textarea
+    <MyTextarea
       id="message-textarea"
       v-model="message"
       class="mt-4"
@@ -100,16 +95,16 @@ const sendEmail = async (): Promise<void> => {
     />
 
     <div id="footer-area" class="my-4 flex justify-end align-end">
-      <my-button
+      <MyButton
         id="send-button"
         height="48px"
         :disabled="!email || !isValidEmail || !message"
         @click="sendEmail"
       >
         {{ $t('contact_us.buttons.send') }}
-      </my-button>
+      </MyButton>
     </div>
-  </my-card>
+  </MyCard>
 </template>
 
 <style lang="scss" scoped>

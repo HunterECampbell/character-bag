@@ -96,7 +96,7 @@ const toggleAddXPModal = (): void => {
 
 <template>
   <section id="name-and-xp-area" class="width-100-percent flex-column-center">
-    <my-input
+    <MyInput
       id="character-name-input"
       v-model="characterName"
       type="text"
@@ -106,7 +106,7 @@ const toggleAddXPModal = (): void => {
     />
 
     <div id="race-and-class-area" class="mt-2 flex">
-      <my-input
+      <MyInput
         id="character-race-input"
         v-model="characterRace"
         class="ma-2"
@@ -114,7 +114,7 @@ const toggleAddXPModal = (): void => {
         :name="$t('character_sheet.name_and_xp.race')"
         @blur="saveCharacter"
       />
-      <my-input
+      <MyInput
         id="character-class-input"
         v-model="characterClass"
         class="ma-2"
@@ -125,23 +125,23 @@ const toggleAddXPModal = (): void => {
     </div>
 
     <div id="xp-area" class="mt-8 flex-center-column">
-      <my-progress-circular
+      <MyProgressCircular
         :label="$t('character_sheet.name_and_xp.level')"
         :progress="nameAndXPStore.XPProgress"
         :display-value="characterLevel"
       />
 
-      <my-button-icon-with-label
+      <MyButtonIconWithLabel
         id="add-xp-button"
         class="mb-6 mt-8"
         :label="$t('character_sheet.name_and_xp.buttons.add_xp')"
         @click="toggleAddXPModal"
       >
         <CharacterSheetExperienceIcon />
-      </my-button-icon-with-label>
+      </MyButtonIconWithLabel>
 
       <div id="current-and-remaining-xp-area" class="mt-n2 width-100-percent flex">
-        <my-input
+        <MyInput
           id="current-xp-input"
           :key="XPUpdated"
           v-model="characterCurrentXP"
@@ -154,7 +154,7 @@ const toggleAddXPModal = (): void => {
             saveCharacter();
           "
         />
-        <my-input
+        <MyInput
           v-if="characterLevel < 20"
           id="xp-to-level-input"
           :value="nameAndXPStore.XPRemainingToNextLevel.toString()"
@@ -167,7 +167,7 @@ const toggleAddXPModal = (): void => {
       </div>
     </div>
 
-    <my-modal
+    <MyModal
       v-if="showXPModal"
       id="add-xp-modal"
       width="80%"
@@ -180,7 +180,7 @@ const toggleAddXPModal = (): void => {
       <h1 id="add-xp-modal-title" class="modal-header ma-0">
         {{ $t('character_sheet.name_and_xp.add_xp_modal.title') }}
       </h1>
-      <my-input
+      <MyInput
         id="add-xp-input"
         :key="XPUpdated"
         v-model="gainedXPComputed"
@@ -193,7 +193,7 @@ const toggleAddXPModal = (): void => {
         @keyup.esc="cancelGainedXP"
         @keyup.enter="addXP"
       />
-    </my-modal>
+    </MyModal>
   </section>
 </template>
 

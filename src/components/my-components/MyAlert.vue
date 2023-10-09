@@ -36,7 +36,7 @@ const alertTypes = [
       >
         <div class="alert-title-area flex justify-space-between align-center">
           <div class="alert-icon-and-title-area flex align-center">
-            <svg-icon
+            <SvgIcon
               :id="`${alertType.name}-icon`"
               :data-testid="`${alertType.name}-icon`"
               type="mdi"
@@ -53,7 +53,7 @@ const alertTypes = [
             :title="$t('general.buttons.close')"
             @click="generalStore.hideAlertModal"
           >
-            <svg-icon type="mdi" size="16px" :path="mdiClose" />
+            <SvgIcon type="mdi" size="16px" :path="mdiClose" />
           </button>
         </div>
         <p datat-testid="alert-message" class="alert-message pl-8 mt-n1">

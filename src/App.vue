@@ -25,10 +25,10 @@ onBeforeMount(() => {
   <RouterView />
   <FooterBar />
 
-  <my-alert
+  <MyAlert
     :class="{ 'show-alert': generalStore.showAlert, 'hide-alert': !generalStore.showAlert }"
   />
-  <my-loader v-if="generalStore.loading" />
+  <MyLoader v-if="generalStore.loading" />
 </template>
 
 <style lang="scss" scoped>

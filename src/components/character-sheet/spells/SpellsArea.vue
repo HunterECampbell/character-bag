@@ -87,7 +87,7 @@ const setSpellComponents = (value: string): void => {
       />
     </section>
 
-    <my-textarea
+    <MyTextarea
       class="mt-6"
       :name="$t('character_sheet.spells.spell_components')"
       :value="spellComponentsComputed"

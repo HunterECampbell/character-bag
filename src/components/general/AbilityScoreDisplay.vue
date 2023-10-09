@@ -28,7 +28,7 @@ const emitInputUpdate = (value: string): void => {
 
     <component :is="props.abilityScoreData.icon" class="ability-score-icon px-4" />
 
-    <my-input
+    <MyInput
       :value="abilityScoreStore[props.abilityScoreData.id as keyof typeof abilityScoreStore].toString()"
       class="ability-score-level-input"
       type="number"

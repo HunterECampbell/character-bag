@@ -25,7 +25,7 @@ const emitInputUpdate = (value: string): void => {
     <p class="skill-abbreviation sub-text mt-0 mb-2">({{ props.skillData.abbreviation }})</p>
 
     <div class="skill-input-area mt-n3 flex-center-column">
-      <my-input
+      <MyInput
         :value="skillsStore[props.skillData.id as keyof typeof skillsStore].toString()"
         class="skill-bonus-input"
         type="number"

@@ -34,7 +34,7 @@ const emitInputUpdate = (value: string): void => {
             v-if="props.useInput && props.inputType && props.displayValue"
             class="progress-input-area"
           >
-            <my-input
+            <MyInput
               class="progress-input"
               :value="props.displayValue.toString()"
               :type="props.inputType"

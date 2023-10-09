@@ -3,6 +3,7 @@
 ## 1.5.1 - Small Updates - ???
 
 - Move Delete Character button to Notes section
+- Changed used components from my-component to MyComponent
 
 ## 1.5.0 - Dice Roller - Oct 3, 2023
 

@@ -27,12 +27,12 @@ const learned = props.spell.characterUUIDs.includes(characterStore.currentCharac
   >
     <div class="spell-icon-area flex justify-space-between align-center">
       <div class="icon-left-area">
-        <svg-icon v-if="learned" class="learned-spell-icon" type="mdi" :path="mdiCheckBold" />
+        <SvgIcon v-if="learned" class="learned-spell-icon" type="mdi" :path="mdiCheckBold" />
       </div>
 
       <div class="icon-right-area">
-        <svg-icon v-if="attackSpell" class="attack-spell-icon" type="mdi" :path="mdiSwordCross" />
-        <svg-icon
+        <SvgIcon v-if="attackSpell" class="attack-spell-icon" type="mdi" :path="mdiSwordCross" />
+        <SvgIcon
           v-if="healingSpell"
           class="healing-spell-icon ml-1"
           type="mdi"

@@ -9,7 +9,7 @@ const props = defineProps<{
 </script>
 
 <template>
-  <my-button
+  <MyButton
     class="my-button-icon-with-label"
     :title="props.label"
     :size="props.size || '150px'"
@@ -19,7 +19,7 @@ const props = defineProps<{
     <div class="button-icon-area">
       <slot />
     </div>
-  </my-button>
+  </MyButton>
 </template>
 
 <style lang="scss" scoped>

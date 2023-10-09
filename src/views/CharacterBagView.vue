@@ -140,7 +140,7 @@ const toggleDragging = (): void => {
       v-if="!generalStore.loading"
       class="size-100-percent overflow flex flex-column align-center"
     >
-      <my-button
+      <MyButton
         v-if="!dragging"
         id="create-new-character-button"
         class="rounded-circle my-4"
@@ -148,12 +148,12 @@ const toggleDragging = (): void => {
         @click="createNewCharacter"
       >
         <BagAddCharacterIcon id="add-character-icon" />
-      </my-button>
+      </MyButton>
       <div v-else id="reordering-title-area" class="my-4 flex-center-column">
         <h1 id="reordering-title">{{ $t('character_bag.reordering') }}</h1>
       </div>
 
-      <my-button-icon
+      <MyButtonIcon
         v-if="allCharacters.length"
         id="reorder-characters-button"
         class="raised mt-n16 mb-4"
@@ -162,9 +162,9 @@ const toggleDragging = (): void => {
         @click="toggleDragging"
       >
         <GeneralDragAndDropIcon id="drag-and-drop-icon" />
-      </my-button-icon>
+      </MyButtonIcon>
 
-      <my-card
+      <MyCard
         v-if="allCharacters.length"
         id="characters-area"
         class="mb-4 flex-center-column"
@@ -188,7 +188,7 @@ const toggleDragging = (): void => {
             />
           </template>
         </draggable>
-      </my-card>
+      </MyCard>
       <div v-else id="empty-characters-area" class="flex-center-column">
         <h1 class="empty-message mb-0">
           {{ $t('character_bag.empty_message_1') }} {{ userStore.userData.given_name }}!

@@ -31,7 +31,7 @@ const setRacialTraits = (value: string): void => {
       {{ $t('character_sheet.racial_traits.title') }}
     </h1>
 
-    <my-textarea
+    <MyTextarea
       class="mt-6"
       :name="$t('character_sheet.racial_traits.title')"
       :value="racialTraitsComputed"

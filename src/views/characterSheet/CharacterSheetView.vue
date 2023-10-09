@@ -62,7 +62,7 @@ const changeTabs = (tab: RouteName) => {
 </script>
 
 <template>
-  <my-card
+  <MyCard
     id="character-sheet-view"
     class="pa-4 pb-6 overflow flex flex-column"
     height="90%"
@@ -117,11 +117,11 @@ const changeTabs = (tab: RouteName) => {
     </div>
 
     <div id="character-sheet-body" class="flex-grow-1">
-      <router-view />
+      <RouterView />
     </div>
 
     <DiceRollerDisplay />
-  </my-card>
+  </MyCard>
 </template>
 
 <style lang="scss" scoped>

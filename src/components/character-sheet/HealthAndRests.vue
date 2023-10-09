@@ -216,7 +216,7 @@ const toggleTakeDamageModal = (): void => {
     </h1>
 
     <div id="max-and-temporary-hp-area" class="mt-6 flex">
-      <my-input
+      <MyInput
         id="character-max-hp-input"
         :key="maxHPUpdate"
         v-model="characterMaxHP"
@@ -229,7 +229,7 @@ const toggleTakeDamageModal = (): void => {
           saveCharacter();
         "
       />
-      <my-input
+      <MyInput
         id="character-temporary-hp-input"
         :key="temporaryHPUpdate"
         v-model="characterTemporaryHP"
@@ -244,7 +244,7 @@ const toggleTakeDamageModal = (): void => {
       />
     </div>
 
-    <my-progress-circular
+    <MyProgressCircular
       id="character-current-hp-progress"
       :key="currentHPUpdate"
       class="mt-6"
@@ -263,7 +263,7 @@ const toggleTakeDamageModal = (): void => {
     />
 
     <div id="rest-and-health-buttons-area" class="mt-8 flex-center-row">
-      <my-button-icon-with-label
+      <MyButtonIconWithLabel
         id="long-rest-button"
         class="modal-button"
         :label="$t('character_sheet.health_and_rests.buttons.long_rest')"
@@ -271,9 +271,9 @@ const toggleTakeDamageModal = (): void => {
         @click="toggleLongRestModal"
       >
         <CharacterSheetLongRestIcon />
-      </my-button-icon-with-label>
+      </MyButtonIconWithLabel>
 
-      <my-button-icon-with-label
+      <MyButtonIconWithLabel
         id="short-rest-button"
         class="modal-button"
         :label="$t('character_sheet.health_and_rests.buttons.short_rest')"
@@ -281,9 +281,9 @@ const toggleTakeDamageModal = (): void => {
         @click="toggleShortRestModal"
       >
         <CharacterSheetShortRestIcon />
-      </my-button-icon-with-label>
+      </MyButtonIconWithLabel>
 
-      <my-button-icon-with-label
+      <MyButtonIconWithLabel
         id="heal-button"
         class="modal-button"
         :label="$t('character_sheet.health_and_rests.buttons.heal')"
@@ -293,9 +293,9 @@ const toggleTakeDamageModal = (): void => {
         @click="toggleHealModal"
       >
         <CharacterSheetHealIcon />
-      </my-button-icon-with-label>
+      </MyButtonIconWithLabel>
 
-      <my-button-icon-with-label
+      <MyButtonIconWithLabel
         id="take-damage-button"
         class="modal-button"
         :label="$t('character_sheet.health_and_rests.buttons.take_damage')"
@@ -303,10 +303,10 @@ const toggleTakeDamageModal = (): void => {
         @click="toggleTakeDamageModal"
       >
         <CharacterSheetTakeDamageIcon />
-      </my-button-icon-with-label>
+      </MyButtonIconWithLabel>
     </div>
 
-    <my-modal
+    <MyModal
       v-if="showLongRestModal"
       id="long-rest-modal"
       class="modal"
@@ -340,9 +340,9 @@ const toggleTakeDamageModal = (): void => {
           </li>
         </ul>
       </div>
-    </my-modal>
+    </MyModal>
 
-    <my-modal
+    <MyModal
       v-if="showShortRestModal"
       id="short-rest-modal"
       class="modal"
@@ -372,7 +372,7 @@ const toggleTakeDamageModal = (): void => {
             {{ $t('character_sheet.health_and_rests.short_rest_modal.hit_dice') }}
           </h2>
           <div id="short-rest-hit-dice-buttons-area" class="flex-center-row flex-wrap">
-            <my-button-icon
+            <MyButtonIcon
               v-for="index in characterLevel"
               :key="index"
               class="circle-button ma-2"
@@ -381,7 +381,7 @@ const toggleTakeDamageModal = (): void => {
               @click="selectShortRestHitDice(index as Level)"
             >
               <p class="my-0">{{ index }}</p>
-            </my-button-icon>
+            </MyButtonIcon>
           </div>
         </div>
 
@@ -390,7 +390,7 @@ const toggleTakeDamageModal = (): void => {
             {{ $t('character_sheet.health_and_rests.short_rest_modal.dice') }}
           </h2>
           <div id="short-rest-dice-buttons-area" class="flex-center-row">
-            <my-button-icon
+            <MyButtonIcon
               v-for="index in dice"
               :key="index"
               class="circle-button mx-2"
@@ -398,7 +398,7 @@ const toggleTakeDamageModal = (): void => {
               @click="selectShortRestDice(index)"
             >
               <p class="smaller-text my-0">d{{ index }}</p>
-            </my-button-icon>
+            </MyButtonIcon>
           </div>
         </div>
 
@@ -417,10 +417,10 @@ const toggleTakeDamageModal = (): void => {
             }}
             "{{ $t('character_sheet.health_and_rests.short_rest_modal.recovery') }}".
           </h2>
-          <my-button @click="healthAndRestsStore.autoRollShortRest">
+          <MyButton @click="healthAndRestsStore.autoRollShortRest">
             {{ $t('character_sheet.health_and_rests.short_rest_modal.buttons.generate') }}
-          </my-button>
-          <my-progress-circular
+          </MyButton>
+          <MyProgressCircular
             id="short-rest-recovery-progress"
             :key="shortRestRecoveryUpdated"
             class="mt-6"
@@ -444,9 +444,9 @@ const toggleTakeDamageModal = (): void => {
           {{ $t('character_sheet.health_and_rests.short_rest_modal.no_hit_dice.second') }}
         </h2>
       </div>
-    </my-modal>
+    </MyModal>
 
-    <my-modal
+    <MyModal
       v-if="showHealModal"
       id="heal-modal"
       class="modal"
@@ -460,7 +460,7 @@ const toggleTakeDamageModal = (): void => {
       <h1 id="heal-modal-title" class="modal-header ma-0">
         {{ $t('character_sheet.health_and_rests.heal_modal.title') }}
       </h1>
-      <my-input
+      <MyInput
         id="heal-input"
         :key="healthGainedUpdated"
         v-model="healthGainedComputed"
@@ -474,9 +474,9 @@ const toggleTakeDamageModal = (): void => {
         @keyup.esc="cancelHeal"
         @keyup.enter="heal"
       />
-    </my-modal>
+    </MyModal>
 
-    <my-modal
+    <MyModal
       v-if="showTakeDamageModal"
       id="take-damage-modal"
       class="modal"
@@ -492,7 +492,7 @@ const toggleTakeDamageModal = (): void => {
       <h1 id="take-damage-modal-title" class="modal-header ma-0">
         {{ $t('character_sheet.health_and_rests.take_damage_modal.title') }}
       </h1>
-      <my-input
+      <MyInput
         id="take-damage-input"
         :key="damageReceivedUpdated"
         v-model="damageReceivedComputed"
@@ -506,7 +506,7 @@ const toggleTakeDamageModal = (): void => {
         @keyup.esc="cancelTakeDamage"
         @keyup.enter="takeDamage"
       />
-    </my-modal>
+    </MyModal>
   </section>
 </template>
 
