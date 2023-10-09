@@ -4,6 +4,7 @@
 
 - Move Delete Character button to Notes section
 - Changed used components from my-component to MyComponent
+- Added totals messaging to Healing and Damage modals
 
 ## 1.5.0 - Dice Roller - Oct 3, 2023
 

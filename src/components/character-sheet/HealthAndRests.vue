@@ -37,6 +37,12 @@ const showShortRestModal = ref(false);
 const showTakeDamageModal = ref(false);
 const temporaryHPUpdate = ref(0);
 
+const availableHealing = computed(
+  () =>
+    parseInt(characterMaxHP.value) +
+    parseInt(characterTemporaryHP.value) -
+    parseInt(characterCurrentHP.value),
+);
 const characterCurrentHP = computed({
   get(): string {
     return healthAndRestsStore.currentHP.toString();
@@ -474,6 +480,10 @@ const toggleTakeDamageModal = (): void => {
         @keyup.esc="cancelHeal"
         @keyup.enter="heal"
       />
+      <p class="input-message">
+        {{ $t('character_sheet.health_and_rests.heal_modal.max_healing') }}
+        {{ availableHealing }} {{ $t('character_sheet.health_and_rests.hp') }}
+      </p>
     </MyModal>
 
     <MyModal
@@ -506,6 +516,10 @@ const toggleTakeDamageModal = (): void => {
         @keyup.esc="cancelTakeDamage"
         @keyup.enter="takeDamage"
       />
+      <p class="input-message">
+        {{ $t('character_sheet.health_and_rests.take_damage_modal.current_health') }}
+        {{ characterCurrentHP }} {{ $t('character_sheet.health_and_rests.hp') }}
+      </p>
     </MyModal>
   </section>
 </template>
@@ -552,6 +566,13 @@ const toggleTakeDamageModal = (): void => {
     }
     .circle-button-selected {
       background: $primary;
+    }
+
+    .input-message {
+      @extend .mt-1;
+      @extend .mb-0;
+
+      text-align: left;
     }
   }
 }

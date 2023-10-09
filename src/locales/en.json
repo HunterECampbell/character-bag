@@ -335,6 +335,7 @@
       "max_hp": "Max HP (Hit Points)",
       "temporary_hp": "Temporary HP",
       "current_hp": "Current HP",
+      "hp": "HP",
       "buttons": {
         "long_rest": "Long Rest",
         "short_rest": "Short Rest",
@@ -377,6 +378,7 @@
       "heal_modal": {
         "title": "Heal",
         "health_gained": "Health Gained",
+        "max_healing": "Max Healing:",
         "buttons": {
           "add": "Add"
         }
@@ -384,6 +386,7 @@
       "take_damage_modal": {
         "title": "Take Damage",
         "damage_received": "Damage Received",
+        "current_health": "Current Health:",
         "buttons": {
           "receive_damage": "Receive Damage"
         }
