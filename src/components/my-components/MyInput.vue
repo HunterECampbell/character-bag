@@ -42,7 +42,7 @@ const setClearIfNumberAndZero = (): void => {
       :class="{ 'number-input': props.type === 'number' }"
       :title="props.title || props.name"
       :type="props.type"
-      :value="clearIfNumberAndZero ? '' : props.modelValue ?? props.value"
+      :value="clearIfNumberAndZero ? '' : props.modelValue || props.value"
       :max="props.max"
       :min="props.min"
       :disabled="props.disabled"

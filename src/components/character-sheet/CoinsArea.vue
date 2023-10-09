@@ -33,7 +33,7 @@ interface CoinSelectionDisplayData {
 }
 
 const coinUpdated = ref(0);
-const convertToAmount = ref(0);
+const convertToAmount = ref('0');
 const convertToAmountUpdate = ref(0);
 const selectedCoinAmounts = ref<Coins>({
   copper: 0,
@@ -154,16 +154,16 @@ const cancelRemoveCoins = (): void => {
 const convertCoins = (): void => {
   coinsStore.convertCoins({
     convertTo: selectedConvertTo.value as CoinName,
-    convertAmount: convertToAmount.value,
+    convertAmount: parseInt(convertToAmount.value),
   });
   saveCharacter();
   toggleShowConvertModal();
   selectedConvertTo.value = '' as CoinName;
 };
 const updateConvertToAmount = (value: number): void => {
-  convertToAmount.value = isNaN(value) ? 0 : constrainedNumberInput({ value });
-  if (convertToAmount.value > coinsStore.maxConversion)
-    convertToAmount.value = coinsStore.maxConversion;
+  convertToAmount.value = isNaN(value) ? '0' : constrainedNumberInput({ value, min: 0 }).toString();
+  if (parseInt(convertToAmount.value) > coinsStore.maxConversion)
+    convertToAmount.value = coinsStore.maxConversion.toString();
 };
 const removeCoins = (): void => {
   coinsStore.removeCoins(selectedCoinAmounts.value);
@@ -184,7 +184,7 @@ const toggleShowConvertModal = (): void => {
   showConvertModal.value = !showConvertModal.value;
 
   selectedConvertTo.value = '' as CoinName;
-  convertToAmount.value = 0;
+  convertToAmount.value = '0';
   coinsStore.setMaxConversion(selectedConvertTo.value);
 };
 const toggleShowRemoveModal = (): void => {
@@ -339,7 +339,7 @@ const updateSelectedConvertTo = (coin: CoinName): void => {
           <MyInput
             id="convert-how-much-input"
             :key="convertToAmountUpdate"
-            :value="convertToAmount.toString()"
+            v-model="convertToAmount"
             class="mt-2"
             type="number"
             min="0"
