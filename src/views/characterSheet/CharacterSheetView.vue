@@ -133,4 +133,14 @@ const changeTabs = (tab: RouteName) => {
     background: $primary;
   }
 }
+
+@media (min-height: 1000px) {
+  #character-sheet-view {
+    overflow: hidden;
+
+    #character-sheet-body {
+      overflow: auto;
+    }
+  }
+}
 </style>
