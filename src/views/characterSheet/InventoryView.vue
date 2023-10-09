@@ -11,7 +11,6 @@ import MyDivider from '@/components/my-components/MyDivider.vue';
     <MyDivider />
 
     <InventoryArea />
-    <MyDivider />
   </div>
 </template>
 

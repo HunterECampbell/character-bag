@@ -31,7 +31,6 @@ const healthAndRestsStore = useHealthAndRestsStore();
     <MyDivider />
 
     <SpellsArea />
-    <MyDivider />
   </div>
 </template>
 

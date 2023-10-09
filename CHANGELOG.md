@@ -2,7 +2,7 @@
 
 ## 1.5.1 - Small Updates - ???
 
--
+- Move Delete Character button to Notes section
 
 ## 1.5.0 - Dice Roller - Oct 3, 2023
 
