@@ -33,7 +33,7 @@ interface CoinSelectionDisplayData {
 }
 
 const coinUpdated = ref(0);
-const convertToAmount = ref(0);
+const convertToAmount = ref('0');
 const convertToAmountUpdate = ref(0);
 const selectedCoinAmounts = ref<Coins>({
   copper: 0,
@@ -154,16 +154,16 @@ const cancelRemoveCoins = (): void => {
 const convertCoins = (): void => {
   coinsStore.convertCoins({
     convertTo: selectedConvertTo.value as CoinName,
-    convertAmount: convertToAmount.value,
+    convertAmount: parseInt(convertToAmount.value),
   });
   saveCharacter();
   toggleShowConvertModal();
   selectedConvertTo.value = '' as CoinName;
 };
 const updateConvertToAmount = (value: number): void => {
-  convertToAmount.value = isNaN(value) ? 0 : constrainedNumberInput({ value });
-  if (convertToAmount.value > coinsStore.maxConversion)
-    convertToAmount.value = coinsStore.maxConversion;
+  convertToAmount.value = isNaN(value) ? '0' : constrainedNumberInput({ value, min: 0 }).toString();
+  if (parseInt(convertToAmount.value) > coinsStore.maxConversion)
+    convertToAmount.value = coinsStore.maxConversion.toString();
 };
 const removeCoins = (): void => {
   coinsStore.removeCoins(selectedCoinAmounts.value);
@@ -184,7 +184,7 @@ const toggleShowConvertModal = (): void => {
   showConvertModal.value = !showConvertModal.value;
 
   selectedConvertTo.value = '' as CoinName;
-  convertToAmount.value = 0;
+  convertToAmount.value = '0';
   coinsStore.setMaxConversion(selectedConvertTo.value);
 };
 const toggleShowRemoveModal = (): void => {
@@ -226,32 +226,32 @@ const updateSelectedConvertTo = (coin: CoinName): void => {
     <h1 id="coins-title" class="header my-0">{{ $t('character_sheet.coins.title') }}</h1>
 
     <div id="coins-buttons-area" class="mt-4">
-      <my-button-icon-with-label
+      <MyButtonIconWithLabel
         id="convert-button"
         class="coin-button"
         :label="$t('character_sheet.coins.buttons.convert')"
         @click="toggleShowConvertModal"
       >
         <GeneralConvertIcon id="convert-icon" class="button-icon" />
-      </my-button-icon-with-label>
+      </MyButtonIconWithLabel>
 
-      <my-button-icon-with-label
+      <MyButtonIconWithLabel
         id="add-button"
         class="coin-button"
         :label="$t('character_sheet.coins.buttons.add')"
         @click="toggleShowAddModal"
       >
         <GeneralAddIcon id="add-icon" class="button-icon" />
-      </my-button-icon-with-label>
+      </MyButtonIconWithLabel>
 
-      <my-button-icon-with-label
+      <MyButtonIconWithLabel
         id="remove-button"
         class="coin-button"
         :label="$t('character_sheet.coins.buttons.remove')"
         @click="toggleShowRemoveModal"
       >
         <GeneralMinusIcon id="remove-icon" class="button-icon" />
-      </my-button-icon-with-label>
+      </MyButtonIconWithLabel>
     </div>
 
     <div id="coins-display-area" class="mt-4 flex-center-row flex-wrap">
@@ -268,7 +268,7 @@ const updateSelectedConvertTo = (coin: CoinName): void => {
       />
     </div>
 
-    <my-modal
+    <MyModal
       v-if="showConvertModal"
       id="convert-modal"
       class="modal"
@@ -336,10 +336,10 @@ const updateSelectedConvertTo = (coin: CoinName): void => {
             }})
           </p>
 
-          <my-input
+          <MyInput
             id="convert-how-much-input"
             :key="convertToAmountUpdate"
-            :value="convertToAmount.toString()"
+            v-model="convertToAmount"
             class="mt-2"
             type="number"
             min="0"
@@ -352,9 +352,9 @@ const updateSelectedConvertTo = (coin: CoinName): void => {
           />
         </div>
       </div>
-    </my-modal>
+    </MyModal>
 
-    <my-modal
+    <MyModal
       v-if="showAddModal"
       id="add-modal"
       class="modal"
@@ -384,9 +384,9 @@ const updateSelectedConvertTo = (coin: CoinName): void => {
           @input-update="updateSelectedCoinAmounts"
         />
       </div>
-    </my-modal>
+    </MyModal>
 
-    <my-modal
+    <MyModal
       v-if="showRemoveModal"
       id="remove-modal"
       class="modal"
@@ -416,7 +416,7 @@ const updateSelectedConvertTo = (coin: CoinName): void => {
           @input-update="updateSelectedCoinAmounts"
         />
       </div>
-    </my-modal>
+    </MyModal>
   </section>
 </template>
 

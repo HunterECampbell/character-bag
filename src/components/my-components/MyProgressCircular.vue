@@ -34,7 +34,7 @@ const emitInputUpdate = (value: string): void => {
             v-if="props.useInput && props.inputType && props.displayValue"
             class="progress-input-area"
           >
-            <my-input
+            <MyInput
               class="progress-input"
               :value="props.displayValue.toString()"
               :type="props.inputType"
@@ -97,6 +97,7 @@ const emitInputUpdate = (value: string): void => {
 
       .progress-input-area {
         width: calc($progress-bar-size - 32px);
+        z-index: 1;
 
         .progress-input ::v-deep(.my-input) {
           text-align: center;

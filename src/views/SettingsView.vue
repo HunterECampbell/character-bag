@@ -54,7 +54,7 @@ const toggleDeleteModal = (): void => {
 </script>
 
 <template>
-  <my-card
+  <MyCard
     id="settings-view"
     class="pb-6 px-4 overflow flex align-center flex-column"
     width="80%"
@@ -68,20 +68,20 @@ const toggleDeleteModal = (): void => {
       <ThemePicker class="ma-2" />
     </div>
 
-    <my-divider />
+    <MyDivider />
 
     <div id="delete-account-area">
-      <my-button-icon-with-label
+      <MyButtonIconWithLabel
         id="delete-account-button"
         :label="$t('settings.delete_account.buttons.delete')"
         @click="toggleDeleteModal"
       >
         <GeneralDeleteBagIcon id="delete-account-icon" />
-      </my-button-icon-with-label>
+      </MyButtonIconWithLabel>
     </div>
-  </my-card>
+  </MyCard>
 
-  <my-modal
+  <MyModal
     v-if="showDeleteModal"
     id="delete-account-modal"
     width="80%"
@@ -112,7 +112,7 @@ const toggleDeleteModal = (): void => {
         </li>
       </ul>
     </div>
-  </my-modal>
+  </MyModal>
 </template>
 
 <style lang="scss" scoped>

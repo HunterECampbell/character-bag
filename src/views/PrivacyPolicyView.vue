@@ -19,9 +19,9 @@ useHead({
 </script>
 
 <template>
-  <my-card height="90%" width="80%" class="overflow">
+  <MyCard height="90%" width="80%" class="overflow">
     <PrivacyPolicy id="privacy-policy-view" class="pa-8" />
-  </my-card>
+  </MyCard>
 </template>
 
 <style lang="scss" scoped></style>

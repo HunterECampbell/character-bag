@@ -31,7 +31,7 @@ const setNotes = (value: string): void => {
       {{ $t('character_sheet.notes.title') }}
     </h1>
 
-    <my-textarea
+    <MyTextarea
       id="notes-textarea"
       class="mt-6 flex-grow-1"
       :name="$t('character_sheet.notes.title')"

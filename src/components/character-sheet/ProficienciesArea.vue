@@ -31,7 +31,7 @@ const setProficiencies = (value: string): void => {
       {{ $t('character_sheet.proficiencies.title') }}
     </h1>
 
-    <my-textarea
+    <MyTextarea
       class="mt-6"
       :name="$t('character_sheet.proficiencies.title')"
       :value="proficienciesComputed"

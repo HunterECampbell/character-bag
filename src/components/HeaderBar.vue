@@ -103,27 +103,27 @@ const toggleProfileOptions = (): void => {
     </div>
 
     <div id="center-header-area" class="grid">
-      <my-button-icon
+      <MyButtonIcon
         id="home-button"
         :title="$t('header.buttons.titles.home')"
         :disabled="onWelcomePage || onCharacterBagPage"
         @click="goHome"
       >
         <BagLogoIcon id="header-bag-logo" />
-      </my-button-icon>
+      </MyButtonIcon>
     </div>
 
     <div id="right-header-area" class="pr-4 grid">
-      <my-button
+      <MyButton
         v-if="!userData.given_name && !onLoginPage"
         id="login-button"
         :title="$t('header.buttons.titles.login')"
         @click="goToLogin"
       >
         <p id="login" class="my-0">{{ $t('header.buttons.titles.login') }}</p>
-      </my-button>
+      </MyButton>
 
-      <my-button
+      <MyButton
         v-if="userData.given_name && !onLoginPage"
         id="profile-button"
         class="flex-center-row"
@@ -137,7 +137,7 @@ const toggleProfileOptions = (): void => {
           :src="userData.picture"
         />
         <p id="username" class="my-0 ml-3">{{ userData.given_name }}</p>
-      </my-button>
+      </MyButton>
       <div
         v-if="showProfileOptions"
         id="profile-options"
@@ -150,7 +150,7 @@ const toggleProfileOptions = (): void => {
           class="profile-list-item px-4 flex align-center"
           @click="profileOption.func"
         >
-          <svg-icon class="profile-list-item-icon" type="mdi" :path="profileOption.icon" />
+          <SvgIcon class="profile-list-item-icon" type="mdi" :path="profileOption.icon" />
           <p class="profile-list-item-text pl-3">{{ profileOption.name }}</p>
         </div>
       </div>

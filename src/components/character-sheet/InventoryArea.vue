@@ -31,7 +31,7 @@ const setInventory = (value: string): void => {
       {{ $t('character_sheet.inventory.title') }}
     </h1>
 
-    <my-textarea
+    <MyTextarea
       class="mt-6"
       :name="$t('character_sheet.inventory.title')"
       :value="inventoryComputed"

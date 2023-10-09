@@ -15,7 +15,6 @@ import MyDivider from '@/components/my-components/MyDivider.vue';
     <MyDivider />
 
     <SkillsArea />
-    <MyDivider />
 
     <!-- TODO: Advantages/Disadvantages -->
 

@@ -25,7 +25,7 @@ const saveCharacter = async (): Promise<void> => {
           {{ $t('character_sheet.death_saves.succeeded') }}
         </h2>
         <div class="flex-center-row">
-          <my-button-icon
+          <MyButtonIcon
             v-for="index in 3"
             :key="index"
             class="succeeded-button save-button"
@@ -43,7 +43,7 @@ const saveCharacter = async (): Promise<void> => {
           {{ $t('character_sheet.death_saves.failed') }}
         </h2>
         <div class="flex-center-row">
-          <my-button-icon
+          <MyButtonIcon
             v-for="index in 3"
             :key="index"
             class="failed-button save-button"

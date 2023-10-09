@@ -62,7 +62,7 @@ const setSpeed = (value: string): void => {
     </h1>
 
     <div id="quick-stats-display-area" class="mt-8 flex-center-row flex-wrap">
-      <my-progress-circular
+      <MyProgressCircular
         id="armor-class"
         :key="armorClassUpdated"
         class="quick-stat mx-8"
@@ -79,14 +79,14 @@ const setSpeed = (value: string): void => {
         @input-update="setArmorClass"
       />
 
-      <my-progress-circular
+      <MyProgressCircular
         id="proficiency-bonus"
         class="quick-stat mx-8"
         :label="$t('character_sheet.quick_stats.proficiency_bonus')"
         :display-value="proficiencyBonusComputed"
       />
 
-      <my-progress-circular
+      <MyProgressCircular
         id="initiative"
         :key="initiativeUpdated"
         class="quick-stat mx-8"
@@ -103,7 +103,7 @@ const setSpeed = (value: string): void => {
         @input-update="setInitiative"
       />
 
-      <my-progress-circular
+      <MyProgressCircular
         id="speed"
         :key="speedUpdated"
         class="quick-stat mx-8"

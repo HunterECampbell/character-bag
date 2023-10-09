@@ -34,7 +34,7 @@ const emitInputUpdate = (value: string): void => {
 
     <component :is="props.coinData.icon" class="coin-icon px-4" />
 
-    <my-input
+    <MyInput
       :value="useStoreValues ? coinsStore[props.coinData.id as keyof typeof coinsStore].toString() : coinData.value.toString()"
       class="coin-input"
       type="number"

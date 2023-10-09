@@ -79,7 +79,7 @@ const emitAcceptTerms = (value: boolean): void => {
     </section>
 
     <section v-if="props.showCheckbox" id="agree-checkbox-area" class="mt-4">
-      <my-checkbox :title="$t('terms_and_conditions.checkbox')" @change="emitAcceptTerms" />
+      <MyCheckbox :title="$t('terms_and_conditions.checkbox')" @change="emitAcceptTerms" />
     </section>
   </div>
 </template>

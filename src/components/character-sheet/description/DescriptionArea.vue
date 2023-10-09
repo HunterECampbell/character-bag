@@ -56,7 +56,7 @@ const setLanguages = (value: string): void => {
 
     <AlignmentArea />
 
-    <my-textarea
+    <MyTextarea
       class="mt-6"
       :name="$t('character_sheet.description.languages')"
       :value="languagesComputed"
@@ -64,7 +64,7 @@ const setLanguages = (value: string): void => {
       @blur="saveCharacter"
     />
 
-    <my-textarea
+    <MyTextarea
       class="mt-6"
       :name="$t('character_sheet.description.description')"
       :value="descriptionComputed"
@@ -72,7 +72,7 @@ const setLanguages = (value: string): void => {
       @blur="saveCharacter"
     />
 
-    <my-textarea
+    <MyTextarea
       class="mt-6"
       :name="$t('character_sheet.description.background')"
       :value="backgroundComputed"

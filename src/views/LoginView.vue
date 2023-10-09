@@ -164,7 +164,7 @@ const tryToFinishLogin = async (): Promise<void> => {
 </script>
 
 <template>
-  <my-card
+  <MyCard
     id="login-view"
     class="py-16 flex-center-column"
     :width="windowWidth > tablet ? '40%' : '80%'"
@@ -180,9 +180,9 @@ const tryToFinishLogin = async (): Promise<void> => {
       <!-- https://vue3-google-signin.vercel.app/ -->
       <GoogleSignInButton id="login-btn" @success="loginSucceeded" @error="loginFailed" />
     </section>
-  </my-card>
+  </MyCard>
 
-  <my-modal
+  <MyModal
     v-if="showTermsAndConditions"
     id="terms-and-conditions-modal"
     :key="termsAndConditionsKey"
@@ -195,9 +195,9 @@ const tryToFinishLogin = async (): Promise<void> => {
     @finish-click="finishTermsAndConditions"
   >
     <TermsAndConditions show-checkbox @accepted-terms="setAcceptedTermsAndConditions" />
-  </my-modal>
+  </MyModal>
 
-  <my-modal
+  <MyModal
     v-if="showPrivacyPolicy"
     id="privacy-policy-modal"
     :key="privacyPolicyKey"
@@ -210,7 +210,7 @@ const tryToFinishLogin = async (): Promise<void> => {
     @finish-click="finishPrivacyPolicy"
   >
     <PrivacyPolicy show-checkbox @accepted-policy="setAcceptedPrivacyPolicy" />
-  </my-modal>
+  </MyModal>
 </template>
 
 <style lang="scss" scoped>

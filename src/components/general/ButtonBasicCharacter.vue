@@ -9,7 +9,7 @@ const props = defineProps<{
 </script>
 
 <template>
-  <my-button
+  <MyButton
     class="button-basic-character"
     :title="props.basicCharacter.name || $t('character_bag.no_name')"
     size="200px"
@@ -21,7 +21,7 @@ const props = defineProps<{
       {{ props.basicCharacter.race || $t('character_bag.no_race') }} |
       {{ props.basicCharacter.characterClass || $t('character_bag.no_class') }}
     </p>
-  </my-button>
+  </MyButton>
 </template>
 
 <style lang="scss" scoped>
