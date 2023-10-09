@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## 1.5.1 - Small Updates - ???
+## 1.5.1 - Small Updates - Oct 9, 2023
 
 - Move Delete Character button to Notes section
 - Changed used components from my-component to MyComponent
