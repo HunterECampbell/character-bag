@@ -8,6 +8,7 @@
 - Fix number inputs to stop forcing 0 at start of input
 - Make character sheet tabs to scroll only on phone views
 - Fix tabbing for MyInput being used in v-for
+- Reverted skill modifier input display
 
 ## 1.5.0 - Dice Roller - Oct 3, 2023
 

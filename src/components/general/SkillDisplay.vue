@@ -32,13 +32,11 @@ const emitInputUpdate = (value: string): void => {
         min="0"
         max="30"
         :title="props.skillData.name"
+        :name="$t('character_sheet.skills.bonus')"
         large
         @blur="emitBlur"
         @input="emitInputUpdate"
       />
-      <p class="ability-score-bonus subtext mt-1 mb-2">
-        {{ $t('character_sheet.skills.bonus') }}: <b>{{ props.skillData.bonus }}</b>
-      </p>
     </div>
   </div>
 </template>
