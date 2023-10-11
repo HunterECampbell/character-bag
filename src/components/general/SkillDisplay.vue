@@ -29,8 +29,8 @@ const emitInputUpdate = (value: string): void => {
         :value="skillsStore[props.skillData.id as keyof typeof skillsStore].toString()"
         class="skill-bonus-input"
         type="number"
-        min="0"
-        max="30"
+        min="-5"
+        max="10"
         :title="props.skillData.name"
         :name="$t('character_sheet.skills.bonus')"
         large
